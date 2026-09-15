@@ -1,0 +1,237 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
+import { createHash } from "node:crypto";
+import { createController, startCanvasServer } from "./server.mjs";
+
+const require = createRequire(new URL("../../../tools/ui-framework-pilot/package.json", import.meta.url));
+let chromium;
+try {
+    ({ chromium } = require("@playwright/test"));
+} catch (error) {
+    throw new Error("Browser tests need the pilot dev dependencies. Run npm ci in tools\\ui-framework-pilot using the approved registry.", { cause: error });
+}
+const repo = fileURLToPath(new URL("../../../", import.meta.url));
+const root = await mkdtemp(join(tmpdir(), "design-workbench-browser-"));
+const evidence = join(repo, ".design-workbench", "validation");
+await mkdir(evidence, { recursive: true });
+const imagePath = join(root, "image.png");
+await writeFile(imagePath, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aQf8AAAAASUVORK5CYII=", "base64"));
+const variants = Array.from({ length: 5 }, (_, index) => ({
+    id: `image-${index + 1}`, title: `Direction ${index + 1}`, prompt: `Original city composition ${index + 1}`,
+    referenceIds: [], status: "complete", imagePath,
+}));
+const settings = { model: "mock-provider-not-foundry", size: "3840x2160", quality: "max" };
+let project = {
+    schemaVersion: 1, projectId: "browser-test", title: "City design <script>window.bad=true</script>",
+    brief: "A browser interaction fixture, not AI-generated artwork.", aiTestMode: true,
+    revision: 1, phase: "exploration", rounds: [{ id: "round-1", kind: "exploration", status: "complete", rationale: "Five deliberate directions.", settings, variants }],
+    feedback: [], feedbackDrafts: {}, approvedDirectionIds: [], approvedMaterialIds: [], specification: null,
+};
+const deliveries = [];
+let createdProject;
+const workbench = {
+    getState: async (projectId) => structuredClone(projectId === project.projectId ? project : createdProject),
+    resolveImage: async (_projectId, imageId) => {
+        assert(variants.some((variant) => variant.id === imageId));
+        return imagePath;
+    },
+    saveFeedbackDraft: async (_projectId, input) => {
+        assert.equal(input.expectedRevision, project.revision);
+        project.feedbackDrafts[input.roundId] = input;
+        project.revision++;
+        return structuredClone(project);
+    },
+    recordFeedback: async (_projectId, input) => {
+        assert.equal(input.expectedRevision, project.revision);
+        assert.equal(input.ratings.length, 5);
+        assert.equal(input.actor, "human");
+        project.feedback.push({ id: "feedback-1", ...input });
+        project.revision++;
+        if (input.decision === "approve-direction") {
+            project.phase = "materials";
+            project.approvedDirectionIds = input.ratings.filter((rating) => rating.selected).map((rating) => rating.imageId);
+        }
+        return structuredClone(project);
+    },
+    openProject: async (input) => {
+        createdProject = { ...project, ...input, rounds: [], feedback: [], feedbackDrafts: {}, revision: 1, phase: "exploration" };
+        return structuredClone(createdProject);
+    },
+};
+const provider = { settings, preflight: async () => ({ mode: "mock", authenticated: true }) };
+const frameworkPath = join(root, ".design-workbench", "projects", project.projectId, "implementation", "run.json");
+let framework;
+let contractProposal;
+let proposalHash;
+const approvals = [];
+const contractApprovals = [];
+const saveFramework = async () => {
+    await mkdir(dirname(frameworkPath), { recursive: true });
+    await writeFile(frameworkPath, JSON.stringify(framework));
+};
+const controller = createController({
+    workbench, provider, root, notify: async (event) => { deliveries.push(event); return "test-message"; },
+    recordApproval: async (input) => {
+        assert.equal(input.actor, "human");
+        assert.equal(input.source, "local-browser");
+        assert.equal(input.expectedRevision, framework.revision);
+        assert.equal(input.expectedProjectRevision, project.revision);
+        assert.equal(input.expectedArtifactHash, framework.cycles[0].artifactHash);
+        assert.equal(input.expectedAcceptanceHash, framework.acceptanceHash);
+        assert.equal(input.handsOnConfirmed, true);
+        assert.deepEqual(input.handsOnScenarios, ["orbit", "selection"]);
+        approvals.push(input);
+        framework.status = "DONE";
+        framework.revision++;
+        await saveFramework();
+    },
+    approveContract: async (input) => {
+        assert.equal(input.actor, "human");
+        assert.equal(input.source, "local-browser");
+        assert.equal(input.proposalId, contractProposal.proposalId);
+        assert.equal(input.expectedProposalHash, proposalHash);
+        assert.equal(input.expectedSourceSpecificationHash, contractProposal.sourceSpecificationHash);
+        assert.equal(input.calibrationConfirmed, true);
+        assert.equal(input.guardsConfirmed, true);
+        contractApprovals.push(input);
+        await writeFile(join(dirname(frameworkPath), "framework-acceptance.json"), JSON.stringify({
+            status: "APPROVED", contract: contractProposal.contract,
+            approval: { actor: "human", source: "local-browser", approvedAt: new Date().toISOString() },
+        }));
+    },
+});
+const panel = { projectId: project.projectId };
+const connection = await startCanvasServer({ panel, controller, workbench, provider });
+let browser;
+try {
+    browser = await chromium.launch({ channel: "msedge", headless: true });
+    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(connection.url);
+    await page.locator(".card").last().waitFor();
+    assert.equal(await page.locator(".card").count(), 5);
+    assert.equal(await page.evaluate(() => window.bad), undefined);
+    await page.getByRole("button", { name: "Submit & generate next five" }).click();
+    await page.getByRole("status").filter({ hasText: "Give each of the five images" }).waitFor();
+    for (let index = 1; index <= 5; index++) {
+        await page.getByRole("spinbutton", { name: `Direction ${index} score` }).fill(String(index + 4));
+    }
+    await page.getByRole("textbox", { name: "Direction 1: What works" }).fill("Keep the landmark silhouettes.");
+    await page.getByRole("textbox", { name: "Overall guidance" }).fill("Make the scene coherent across camera angles.");
+    await page.getByRole("checkbox", { name: "Select Direction 1 as reference" }).check();
+    await page.getByRole("checkbox", { name: "Select Direction 3 as reference" }).check();
+    await page.getByRole("button", { name: "Compare selected" }).click();
+    assert.equal(await page.locator("#viewer-images img").count(), 2);
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    await page.getByRole("button", { name: "Save feedback draft" }).click();
+    await page.getByRole("status").filter({ hasText: "draft saved" }).waitFor();
+    await page.reload();
+    await page.locator(".card").last().waitFor();
+    assert.equal(await page.getByRole("spinbutton", { name: "Direction 1 score" }).inputValue(), "5");
+    assert.equal(await page.getByRole("textbox", { name: "Direction 1: What works" }).inputValue(), "Keep the landmark silhouettes.");
+    await page.screenshot({ path: join(evidence, "canvas-desktop.png"), fullPage: true });
+    await page.setViewportSize({ width: 420, height: 900 });
+    await page.screenshot({ path: join(evidence, "canvas-side-panel.png"), fullPage: true });
+    const overflow = await page.evaluate(() => ({
+        fits: document.documentElement.scrollWidth <= innerWidth,
+        elements: [...document.querySelectorAll("main *")].filter((element) => element.getBoundingClientRect().right > innerWidth).map((element) => `${element.tagName}#${element.id}.${element.className}`),
+    }));
+    assert.equal(overflow.fits, true, JSON.stringify(overflow.elements));
+    await page.getByRole("button", { name: "Approve direction & develop views" }).click();
+    await page.getByRole("heading", { name: "Recorded human feedback" }).waitFor();
+    assert.equal(deliveries.length, 1);
+    assert.equal(project.phase, "materials");
+    assert.deepEqual(project.approvedDirectionIds, ["image-1", "image-3"]);
+    await page.getByRole("button", { name: "New project", exact: true }).click();
+    await page.getByRole("textbox", { name: "Project title", exact: true }).fill("My next city");
+    await page.getByRole("textbox", { name: "What do you want to build?" }).fill("An original miniature harbor city interface.");
+    await page.getByRole("button", { name: "Create & explore five directions" }).click();
+    await page.getByRole("status").filter({ hasText: 'Project "my-next-city" saved' }).waitFor();
+    assert.equal(createdProject.aiTestMode, false);
+    assert.equal(createdProject.projectId, "my-next-city");
+    assert.equal(panel.projectId, "browser-test");
+    assert.equal(deliveries.length, 2);
+    project.phase = "handoff";
+    project.revision++;
+    contractProposal = {
+        schemaVersion: 1, proposalId: "contract-11111111-1111-4111-8111-111111111111",
+        status: "DRAFT", sourceSpecificationHash: "c".repeat(64),
+        contract: {
+            intent: "Synthetic browser contract, not a real calibration or approval.",
+            visual: { minimumScore: 85, calibration: { status: "pending", examples: [
+                { id: "image-1", imageHash: "d".repeat(64), score: 50, reason: "Synthetic low anchor." },
+                { id: "image-3", imageHash: "e".repeat(64), score: 90, reason: "Synthetic high anchor." },
+            ] } },
+        }, scenarios: [{ id: "orbit", kind: "held-out" }],
+    };
+    const proposalBytes = JSON.stringify(contractProposal);
+    proposalHash = createHash("sha256").update(proposalBytes).digest("hex");
+    await mkdir(join(dirname(frameworkPath), "contract-proposals"), { recursive: true });
+    await writeFile(join(dirname(frameworkPath), "contract-proposals", `${contractProposal.proposalId}.json`), proposalBytes);
+    await writeFile(join(dirname(frameworkPath), "workbench-proposal.json"), JSON.stringify({
+        proposalId: contractProposal.proposalId, sha256: proposalHash,
+        sourceSpecificationHash: contractProposal.sourceSpecificationHash,
+    }));
+    await page.getByRole("button", { name: "Reload saved state" }).click();
+    await page.getByRole("heading", { name: "Framework acceptance contract" }).waitFor();
+    assert.equal(await page.locator("#contract-images img").count(), 2);
+    assert.equal(await page.locator("#contract-approval-controls").isVisible(), false);
+    assert.equal((await page.request.post(`${connection.url}api/approve-contract`, { data: {} })).status(), 400);
+    assert.equal(contractApprovals.length, 0);
+    project.aiTestMode = false;
+    project.revision++;
+    await page.getByRole("button", { name: "Reload saved state" }).click();
+    const approveContract = page.getByRole("button", { name: "Approve checks & start framework loop", exact: true });
+    await approveContract.waitFor();
+    assert.equal(await approveContract.isDisabled(), true);
+    await page.getByRole("checkbox", { name: "I inspected the calibration examples", exact: false }).check();
+    assert.equal(await approveContract.isDisabled(), true);
+    await page.getByRole("checkbox", { name: "I approve the required checks", exact: false }).check();
+    await approveContract.click();
+    await page.getByRole("status").filter({ hasText: "Framework checks approved" }).waitFor();
+    assert.equal(contractApprovals.length, 1);
+    assert.equal(deliveries.length, 3);
+    project.aiTestMode = true;
+    project.revision++;
+    framework = {
+        revision: 1, projectRevision: project.revision, status: "AWAITING_HUMAN_APPROVAL",
+        acceptanceHash: "b".repeat(64), cycles: [{ artifactHash: "a".repeat(64) }],
+        contract: { humanScenarios: [{ id: "orbit", description: "Orbit and zoom the real world." }, { id: "selection", description: "Select landmarks with pointer and keyboard." }] },
+    };
+    await saveFramework();
+    await page.getByRole("button", { name: "Reload saved state" }).click();
+    await page.getByRole("heading", { name: "Reference package ready" }).waitFor();
+    assert.equal(await page.locator("#human-approval").isVisible(), false);
+    assert.equal((await page.request.post(`${connection.url}api/approve-framework`, { data: {} })).status(), 400);
+    assert.equal(approvals.length, 0);
+    project.aiTestMode = false;
+    project.revision++;
+    framework.projectRevision = project.revision;
+    await saveFramework();
+    await page.getByRole("button", { name: "Reload saved state" }).click();
+    await page.getByRole("heading", { name: "Final hands-on review" }).waitFor();
+    const approve = page.getByRole("button", { name: "Approve this verified framework", exact: true });
+    assert.equal(await approve.isDisabled(), true);
+    await page.getByRole("checkbox", { name: "orbit: Orbit and zoom the real world." }).check();
+    await page.getByRole("checkbox", { name: "selection: Select landmarks with pointer and keyboard." }).check();
+    assert.equal(await approve.isDisabled(), true);
+    await page.getByRole("checkbox", { name: "I personally tested this build", exact: false }).check();
+    await approve.click();
+    await page.getByRole("status").filter({ hasText: "hands-on approval has been recorded" }).waitFor();
+    assert.equal(approvals.length, 1);
+    assert.equal(framework.status, "DONE");
+    assert.equal(await page.locator("#human-approval").isVisible(), false);
+    assert.deepEqual(errors, []);
+    const report = { status: "PASS", at: new Date().toISOString(), checks: ["five cards", "safe text rendering", "score validation", "comparison", "persisted draft reload", "desktop/side-panel layout", "human feedback notification", "fresh project", "visible calibration and contract-review confirmations", "AI/human contract provenance separation", "AI pilot final-approval rejection", "human checklist and build-bound approval"], provider: "mock", liveFoundry: "NOT_RUN", humanApproval: "synthetic test only; no real project was approved" };
+    await writeFile(join(evidence, "canvas-smoke.json"), JSON.stringify(report, null, 2));
+    process.stdout.write(`${JSON.stringify(report)}\n`);
+} finally {
+    if (browser) await browser.close();
+    await connection.close();
+    await rm(root, { recursive: true, force: true });
+}

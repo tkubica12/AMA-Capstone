@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Design workbench</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <main>
+        <header class="hero">
+            <div class="eyebrow">DESIGN WORKBENCH <span id="mode" class="badge"></span></div>
+            <h1 id="title">Loading your project...</h1>
+            <p id="brief" class="brief"></p>
+            <nav aria-label="Project actions">
+                <button id="new-project" class="secondary">New project</button>
+                <button id="preflight" class="secondary">Check Foundry</button>
+                <button id="refresh-state" class="secondary">Reload saved state</button>
+                <button id="resume" class="secondary">Continue with agent</button>
+            </nav>
+        </header>
+        <div id="message" role="status" aria-live="polite" hidden></div>
+        <ol class="stages" aria-label="Design stages">
+            <li data-phase="exploration">01 <span>Explore direction</span></li>
+            <li data-phase="materials">02 <span>Build reference set</span></li>
+            <li data-phase="handoff">03 <span>Build &amp; verify</span></li>
+        </ol>
+        <section class="toolbar">
+            <label for="round">Round <select id="round"></select></label>
+            <span id="progress"></span>
+            <button id="generate" hidden>Generate this batch</button>
+            <button id="retry" class="secondary" hidden>Retry unsuccessful images</button>
+            <button id="compare" class="secondary">Compare selected</button>
+        </section>
+        <p id="rationale" class="rationale"></p>
+        <div id="settings" class="settings"></div>
+        <section id="gallery" class="gallery" aria-label="Five visual variants"></section>
+        <section id="feedback-panel" class="feedback-panel" hidden>
+            <div>
+                <h2>Your direction for the next step</h2>
+                <p>Score all five images. Mark the images to carry forward as references. Likes and dislikes are optional.</p>
+            </div>
+            <label for="overall">Overall guidance</label>
+            <textarea id="overall" rows="3" placeholder="Keep the miniature landmarks, simplify the map, make shipment paths easier to follow..."></textarea>
+            <div class="feedback-actions">
+                <button id="save-draft" class="secondary">Save feedback draft</button>
+                <button id="iterate">Submit &amp; generate next five</button>
+                <button id="approve" class="secondary">Approve direction &amp; develop views</button>
+            </div>
+            <p class="fine">Submitted feedback is saved before the agent is notified. New image requests use your Foundry deployment and incur its normal charges. No automatic retries of uncertain requests.</p>
+        </section>
+        <section id="history" class="history" hidden></section>
+        <section id="handoff" class="handoff" hidden>
+            <h2>Reference package ready</h2>
+            <p>Build a real, interactive framework from the approved direction. The software can surpass the concept art; final acceptance still needs your hands-on approval.</p>
+            <button id="build">Start framework loop</button>
+            <pre id="framework-state"></pre>
+            <details id="framework-details-panel" hidden><summary>Full evidence and run state</summary><pre id="framework-details"></pre></details>
+            <section id="contract-review" hidden>
+                <h3>Framework acceptance contract</h3>
+                <p id="contract-status"></p>
+                <p>These examples calibrate the quality bar. Approving the checks does not approve the eventual software.</p>
+                <div id="contract-images"></div>
+                <details><summary>Scoring, required checks, camera scenarios and limits</summary><pre id="contract-rubric"></pre></details>
+                <div id="contract-approval-controls">
+                    <label class="approval-check"><input id="calibration-confirmed" type="checkbox"> I inspected the calibration examples and agree with their scores and explanations.</label>
+                    <label class="approval-check"><input id="guards-confirmed" type="checkbox"> I approve the required checks, scenarios, stopping limits and final hands-on review.</label>
+                    <button id="approve-contract" disabled>Approve checks &amp; start framework loop</button>
+                </div>
+            </section>
+            <section id="human-approval" hidden>
+                <h3>Final hands-on review</h3>
+                <p id="approval-version"></p>
+                <p>Open the running framework and exercise every scenario below. Concept images and AI scores are not a substitute for this review.</p>
+                <fieldset id="human-scenarios"><legend>Scenarios I have personally verified</legend></fieldset>
+                <label class="approval-check"><input id="hands-on-confirmed" type="checkbox"> I personally tested this build and approve its visual quality, interactions and motion.</label>
+                <button id="approve-framework" disabled>Approve this verified framework</button>
+                <p class="fine">Approval is tied to the exact artifact and acceptance contract. Changes invalidate it. To request repairs instead, describe the remaining issues to the agent in chat.</p>
+            </section>
+        </section>
+        <footer><span id="location"></span><span>Local files. Resumable projects. Explicit approval.</span></footer>
+    </main>
+    <dialog id="viewer">
+        <div class="dialog-toolbar"><h2 id="viewer-title"></h2><button id="close-viewer" class="secondary">Close</button></div>
+        <div id="viewer-images"></div>
+    </dialog>
+    <dialog id="create-dialog">
+        <form id="create-form">
+            <h2>Start a visual project</h2>
+            <label for="project-title">Project title</label>
+            <input id="project-title" required maxlength="200" placeholder="My interactive world">
+            <label for="project-id">Folder ID</label>
+            <input id="project-id" required pattern="[a-z0-9][a-z0-9-]{0,63}" maxlength="64" placeholder="my-interactive-world">
+            <label for="project-brief">What do you want to build?</label>
+            <textarea id="project-brief" required rows="7" maxlength="24000" placeholder="Describe the UI, world, audience, interactions and visual preferences. The agent will prepare five different directions."></textarea>
+            <p class="fine">Starts a separate project without changing existing work. Uses the deployment and resolution configured in .env.</p>
+            <div class="feedback-actions"><button type="submit">Create &amp; explore five directions</button><button id="cancel-create" type="button" class="secondary">Cancel</button></div>
+        </form>
+    </dialog>
+</body>
+</html>

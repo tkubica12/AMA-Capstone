@@ -1,0 +1,1024 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
+import fsPromises from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
+import { hostname } from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { pathToFileURL } from 'node:url';
+import { deflateSync } from 'node:zlib';
+import { createWorkbench } from './core.mjs';
+import { DEFAULT_SETTINGS, FoundryError } from './foundry.mjs';
+
+function png() {
+    function chunk(type, content) {
+        const buffer = Buffer.alloc(content.length + 12);
+        buffer.writeUInt32BE(content.length);
+        buffer.write(type, 4);
+        content.copy(buffer, 8);
+        let crc = 0xffffffff;
+        for (const byte of buffer.subarray(4, -4)) {
+            crc ^= byte;
+            for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+        }
+        buffer.writeUInt32BE((crc ^ 0xffffffff) >>> 0, buffer.length - 4);
+        return buffer;
+    }
+    const header = Buffer.alloc(13);
+    header.writeUInt32BE(1024);
+    header.writeUInt32BE(1024, 4);
+    header[8] = 8;
+    header[9] = 6;
+    return Buffer.concat([
+        Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header),
+        chunk('IDAT', deflateSync(Buffer.alloc((1024 * 4 + 1) * 1024))), chunk('IEND', Buffer.alloc(0)),
+    ]);
+}
+
+const buffer = png();
+const imageSettings = { ...DEFAULT_SETTINGS, size: '1024x1024' };
+const plan = (expectedRevision, options = {}) => ({
+    expectedRevision, kind: 'exploration', rationale: 'Compare five intentionally distinct visual languages.',
+    variants: Array.from({ length: 5 }, (_, index) => ({
+        title: `Direction ${index + 1}`, prompt: `Deliberate architectural direction ${index + 1}`, referenceIds: [],
+    })), ...options,
+});
+const feedback = (state, options = {}) => ({
+    expectedRevision: state.revision, roundId: state.rounds.at(-1).id,
+    actor: 'human', decision: 'iterate', overall: 'Keep the canonical layout; improve the materials.',
+    ratings: state.rounds.at(-1).variants.map((variant, index) => ({
+        imageId: variant.id, score: index + 5, likes: 'Clear volume', dislikes: 'Too dark', selected: index === 0,
+    })), ...options,
+});
+const specification = (expectedRevision) => ({
+    expectedRevision, styleGuide: '# Style guide\nStone, warm wood, and soft light.',
+    scene: { origin: [0, 0, 0], units: 'meters', zones: [{ id: 'atrium', position: [0, 0, 0] }] },
+    scenarios: [{ id: 'visitor-arrival', steps: ['Enter', 'Find reception'] }],
+    acceptance: { accessibility: ['Step-free route'], consistency: ['Use canonical coordinates'] },
+});
+
+async function fixture(t, generate, projectOptions = {}) {
+    const root = path.resolve('.github', 'extensions', 'design-workbench', '.test-artifacts', `core-${randomUUID()}`);
+    await mkdir(root, { recursive: true });
+    t.after(() => rm(root, { recursive: true, force: true }));
+    const calls = [];
+    const provider = {
+        settings: imageSettings,
+        async generate(request) {
+            calls.push(request);
+            return generate ? generate(request, calls.length)
+                : { buffer, extension: 'png', usage: { output_tokens: 12 }, requestId: `request-${calls.length}` };
+        },
+    };
+    const service = await createWorkbench({ root, provider });
+    const state = await service.openProject({
+        projectId: 'test-design', title: 'Atrium design', brief: 'Explore a coherent visitor center.',
+        ...projectOptions,
+    });
+    return { root, service, state, calls, provider, base: path.join(root, '.design-workbench', 'projects', state.projectId) };
+}
+
+async function completeExploration(f) {
+    const planned = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    return f.service.generateRound(f.state.projectId, { roundId: planned.rounds[0].id });
+}
+
+async function planMaterials(f, actor = 'human') {
+    let state = await completeExploration(f);
+    state = await f.service.recordFeedback(state.projectId, feedback(state, { decision: 'approve-direction', actor }));
+    state = await f.service.saveSpecification(state.projectId, specification(state.revision));
+    const input = plan(state.revision, { kind: 'materials' });
+    for (const variant of input.variants) variant.referenceIds = [...state.approvedDirectionIds];
+    return f.service.planRound(state.projectId, input);
+}
+
+test('strict project IDs and persisted reopening never overwrite original fields or AI provenance', async (t) => {
+    const f = await fixture(t);
+    for (const projectId of ['../escape', '..\\escape', '/root', 'C:\\outside', '-first', 'CAPS', '', 'a'.repeat(65)]) {
+        await assert.rejects(f.service.openProject({ projectId, title: 'x', brief: 'x' }), { code: 'invalid_id' });
+        await assert.rejects(f.service.getState(projectId), { code: 'invalid_id' });
+    }
+    const second = await createWorkbench({ root: f.root, provider: f.provider });
+    const reopened = await second.openProject({
+        projectId: f.state.projectId, title: 'Replaced', brief: 'Replaced', aiTestMode: true,
+    });
+    assert.deepEqual(reopened, f.state);
+    assert.equal(reopened.aiTestMode, false);
+    assert.equal((await f.service.getState(f.state.projectId)).revision, 1);
+    await assert.rejects(f.service.resolveImage(f.state.projectId, '..\\outside'), { code: 'invalid_id' });
+    await assert.rejects(f.service.getState('does-not-exist'), { code: 'project_not_found' });
+});
+
+test('createOnly rejects matching and mismatching collisions without changing brief, title or provenance', async (t) => {
+    const f = await fixture(t);
+    for (const input of [
+        { title: f.state.title, brief: f.state.brief, aiTestMode: f.state.aiTestMode },
+        { title: 'Different title', brief: f.state.brief, aiTestMode: true },
+        { title: f.state.title, brief: 'Different brief', aiTestMode: true },
+        { title: 'Different title', brief: 'Different brief', aiTestMode: false },
+    ]) {
+        await assert.rejects(f.service.openProject({
+            projectId: f.state.projectId, createOnly: true, ...input,
+        }), { code: 'project_exists', status: 409 });
+        assert.deepEqual(await f.service.getState(f.state.projectId), f.state);
+    }
+    const reopened = await f.service.openProject({
+        projectId: f.state.projectId, title: 'Ignored', brief: 'Ignored', aiTestMode: true, createOnly: false,
+    });
+    assert.deepEqual(reopened, f.state);
+    for (const createOnly of ['true', 1, null, {}]) {
+        await assert.rejects(f.service.openProject({ projectId: f.state.projectId, createOnly }), { code: 'invalid_input' });
+    }
+    assert.equal(f.calls.length, 0);
+});
+
+test('concurrent local createOnly calls create one project and reject the other', async (t) => {
+    const f = await fixture(t);
+    const other = await createWorkbench({ root: f.root, provider: f.provider });
+    const first = { projectId: 'new-local-project', title: 'First title', brief: 'First brief', aiTestMode: false, createOnly: true };
+    const second = { ...first, title: 'Second title', brief: 'Second brief', aiTestMode: true };
+    const results = await Promise.allSettled([f.service.openProject(first), other.openProject(second)]);
+    const created = results.filter((result) => result.status === 'fulfilled');
+    const rejected = results.filter((result) => result.status === 'rejected');
+    assert.equal(created.length, 1);
+    assert.equal(rejected.length, 1);
+    assert.equal(rejected[0].reason.code, 'project_exists');
+    assert.equal(rejected[0].reason.status, 409);
+    assert.equal(created[0].value.revision, 1);
+    assert.deepEqual(await other.getState(first.projectId), created[0].value);
+    const auditFile = path.join(f.root, '.design-workbench', 'projects', first.projectId, 'events.jsonl');
+    assert.equal((await readFile(auditFile, 'utf8')).trim().split('\n').length, 1);
+});
+
+test('concurrent cross-process createOnly calls preserve exactly one original project', async (t) => {
+    const f = await fixture(t);
+    const moduleUrl = pathToFileURL(path.resolve('.github', 'extensions', 'design-workbench', 'core.mjs')).href;
+    const code = `
+        import { createWorkbench } from ${JSON.stringify(moduleUrl)};
+        const service = await createWorkbench({ root: process.argv[1], provider: {
+            settings: ${JSON.stringify(imageSettings)}, generate: async () => { throw new Error('not called'); }
+        } });
+        try {
+            const state = await service.openProject({
+                projectId: 'new-process-project', title: process.argv[2], brief: process.argv[2] + ' brief',
+                aiTestMode: process.argv[3] === 'true', createOnly: true
+            });
+            process.stdout.write(JSON.stringify({ state }));
+        } catch (error) { process.stdout.write(JSON.stringify({ error: error.code, status: error.status })); }
+    `;
+    const results = await Promise.all([
+        childRun(code, [f.root, 'First process', 'false']),
+        childRun(code, [f.root, 'Second process', 'true']),
+    ]);
+    assert.ok(results.every((result) => result.code === 0), JSON.stringify(results));
+    const responses = results.map((result) => JSON.parse(result.stdout));
+    const created = responses.filter((result) => result.state);
+    const rejected = responses.filter((result) => result.error);
+    assert.equal(created.length, 1);
+    assert.deepEqual(rejected, [{ error: 'project_exists', status: 409 }]);
+    const persisted = await f.service.getState('new-process-project');
+    assert.deepEqual(persisted, created[0].state);
+    assert.equal(persisted.revision, 1);
+    assert.equal(persisted.brief, `${persisted.title} brief`);
+    assert.equal(persisted.aiTestMode, persisted.title === 'Second process');
+});
+
+test('planning is immutable, requires exactly five distinct variants, and makes no provider calls', async (t) => {
+    const f = await fixture(t);
+    for (const count of [0, 4, 6]) {
+        const input = plan(f.state.revision);
+        input.variants = Array.from({ length: count }, (_, i) => ({ title: `name ${i}`, prompt: `prompt ${i}`, referenceIds: [] }));
+        await assert.rejects(f.service.planRound(f.state.projectId, input), { code: 'invalid_variants' });
+    }
+    const duplicate = plan(f.state.revision);
+    duplicate.variants[1].title = duplicate.variants[0].title.toUpperCase();
+    await assert.rejects(f.service.planRound(f.state.projectId, duplicate), { code: 'duplicate_variant' });
+    const badRef = plan(f.state.revision);
+    badRef.variants[0].referenceIds = ['image-does-not-exist'];
+    await assert.rejects(f.service.planRound(f.state.projectId, badRef), { code: 'image_not_found' });
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    assert.equal(f.calls.length, 0);
+    assert.equal(state.rounds[0].variants.length, 5);
+    assert.equal(state.rounds[0].status, 'planned');
+    const saved = JSON.parse(await readFile(path.join(f.base, 'rounds', state.rounds[0].id, 'plan.json')));
+    assert.deepEqual(saved.settings, imageSettings);
+    assert.equal(saved.feedbackUsedRevision, null);
+    await assert.rejects(f.service.planRound(f.state.projectId, plan(state.revision)), { code: 'feedback_required' });
+    await assert.rejects(f.service.resolveImage(f.state.projectId, state.rounds[0].variants[0].id), { code: 'image_not_ready' });
+});
+
+test('per-round user model, size and quality are snapshotted without modifying defaults', async (t) => {
+    const f = await fixture(t);
+    f.provider.settings = { ...DEFAULT_SETTINGS };
+    assert.deepEqual(f.service.settings, DEFAULT_SETTINGS);
+    const exposed = f.service.settings;
+    exposed.deployment = 'must-not-change-defaults';
+    exposed.quality = 'low';
+    assert.deepEqual(f.service.settings, DEFAULT_SETTINGS);
+    const overrides = { model: 'user-selected-image-deployment', size: '1024x1024', quality: 'high' };
+    const expected = { ...DEFAULT_SETTINGS, deployment: overrides.model, size: overrides.size, quality: overrides.quality };
+    const planned = await f.service.planRound(f.state.projectId, plan(f.state.revision, { settings: overrides }));
+    assert.deepEqual(planned.rounds[0].settings, expected);
+    assert.deepEqual(f.provider.settings, DEFAULT_SETTINGS);
+    assert.deepEqual(f.service.settings, DEFAULT_SETTINGS);
+    assert.equal(f.calls.length, 0);
+    overrides.model = 'changed-after-plan';
+    overrides.quality = 'low';
+    const persisted = JSON.parse(await readFile(path.join(f.base, 'rounds', planned.rounds[0].id, 'plan.json')));
+    assert.deepEqual(persisted.settings, expected);
+    const reloaded = await createWorkbench({ root: f.root, provider: f.provider });
+    let complete = await reloaded.generateRound(planned.projectId, { roundId: planned.rounds[0].id });
+    assert.equal(complete.rounds[0].status, 'complete');
+    assert.equal(f.calls.length, 5);
+    assert.ok(f.calls.every((request) => JSON.stringify(request.settings) === JSON.stringify(expected)));
+    assert.deepEqual(reloaded.settings, DEFAULT_SETTINGS);
+    complete = await reloaded.recordFeedback(complete.projectId, feedback(complete));
+    const next = await reloaded.planRound(complete.projectId, plan(complete.revision));
+    assert.deepEqual(next.rounds[1].settings, DEFAULT_SETTINGS);
+    assert.deepEqual(next.rounds[0].settings, expected);
+});
+
+test('round overrides reject endpoint, authentication and unsupported fields instead of ignoring them', async (t) => {
+    const f = await fixture(t);
+    for (const settings of [
+        { endpoint: DEFAULT_SETTINGS.endpoint }, { auth: 'azure-cli' },
+        { tenantId: null }, { deployment: 'bypass-model-field' }, { n: 1 }, { outputFormat: 'png' },
+        { apiVersion: 'preview' }, { apiKey: 'do-not-store' },
+        { model: '' }, { model: 'unsafe/model' }, { model: 'model;whoami' },
+        { model: 123 }, { model: null }, { model: undefined },
+        { size: '3840x3840' }, { size: 'auto' }, { quality: 'unsupported' },
+        null, [], 'high',
+    ]) {
+        await assert.rejects(f.service.planRound(f.state.projectId, plan(f.state.revision, { settings })), { type: 'invalid_configuration' });
+        assert.equal((await f.service.getState(f.state.projectId)).revision, f.state.revision);
+        assert.deepEqual(f.service.settings, imageSettings);
+    }
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision, { settings: { model: 'another-deployment' } }));
+    assert.deepEqual(state.rounds[0].settings, { ...imageSettings, deployment: 'another-deployment' });
+    assert.equal(f.calls.length, 0);
+});
+
+test('service settings getter exposes safe provider configuration errors without requesting credentials', async (t) => {
+    const f = await fixture(t);
+    Object.defineProperty(f.provider, 'settings', {
+        get() { throw new Error('credential-material-must-not-escape'); },
+    });
+    assert.throws(() => f.service.settings, (error) => {
+        assert.equal(error.code, 'invalid_provider');
+        assert.equal(error.message.includes('credential-material'), false);
+        return true;
+    });
+    assert.equal(f.calls.length, 0);
+});
+
+test('stale revision and parallel service mutations cannot lose an update', async (t) => {
+    const f = await fixture(t);
+    const other = await createWorkbench({ root: f.root, provider: f.provider });
+    const results = await Promise.allSettled([
+        f.service.planRound(f.state.projectId, plan(f.state.revision)),
+        other.planRound(f.state.projectId, plan(f.state.revision)),
+    ]);
+    assert.equal(results.filter((result) => result.status === 'fulfilled').length, 1);
+    assert.equal(results.find((result) => result.status === 'rejected').reason.code, 'revision_conflict');
+    assert.equal((await other.getState(f.state.projectId)).rounds.length, 1);
+    await assert.rejects(other.planRound(f.state.projectId, plan(1)), { code: 'revision_conflict' });
+});
+
+test('partial feedback drafts persist and reopen as plain JSON without approving or submitting', async (t) => {
+    const f = await fixture(t);
+    assert.deepEqual(f.state.feedbackDrafts, {});
+    const planned = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    const round = planned.rounds[0];
+    const saved = await f.service.saveFeedbackDraft(planned.projectId, {
+        expectedRevision: planned.revision, roundId: round.id,
+        ratings: [
+            { imageId: round.variants[0].id, score: null, likes: 'Warm palette', selected: true },
+            { imageId: round.variants[1].id, dislikes: 'Needs a clearer silhouette' },
+            { imageId: round.variants[2].id, score: 10 },
+        ],
+        overall: '',
+    });
+    const draft = saved.feedbackDrafts[round.id];
+    assert.equal(saved.revision, planned.revision + 1);
+    assert.equal(draft.revision, saved.revision);
+    assert.deepEqual(draft.ratings.map((rating) => rating.score), [null, null, 10]);
+    assert.equal(draft.overall, '');
+    assert.equal(Object.hasOwn(draft, 'actor'), false);
+    assert.equal(Object.hasOwn(draft, 'decision'), false);
+    assert.equal(saved.phase, 'exploration');
+    assert.deepEqual(saved.feedback, []);
+    assert.deepEqual(saved.approvedDirectionIds, []);
+    assert.deepEqual(saved.approvedMaterialIds, []);
+    assert.equal(f.calls.length, 0);
+    assert.deepEqual(JSON.parse(await readFile(path.join(f.base, 'project.json'))).feedbackDrafts[round.id], draft);
+    const reloaded = await createWorkbench({ root: f.root, provider: f.provider });
+    assert.deepEqual((await reloaded.getState(saved.projectId)).feedbackDrafts, saved.feedbackDrafts);
+    assert.deepEqual((await reloaded.openProject({ projectId: saved.projectId })).feedbackDrafts, saved.feedbackDrafts);
+    const cleared = await reloaded.saveFeedbackDraft(saved.projectId, {
+        expectedRevision: saved.revision, roundId: round.id, ratings: [], overall: 'Fresh notes',
+    });
+    assert.deepEqual(cleared.feedbackDrafts[round.id].ratings, []);
+    assert.equal(cleared.feedbackDrafts[round.id].createdAt, draft.createdAt);
+    assert.equal(cleared.feedbackDrafts[round.id].overall, 'Fresh notes');
+    const audit = (await readFile(path.join(f.base, 'events.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse);
+    assert.equal(audit.at(-1).type, 'feedback-draft-saved');
+    assert.equal(audit.at(-1).revision, cleared.revision);
+});
+
+test('drafts reject invalid partial ratings, spoofed provenance, foreign images, and stale revisions', async (t) => {
+    const f = await fixture(t);
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    const round = state.rounds[0];
+    const base = {
+        expectedRevision: state.revision, roundId: round.id, ratings: [], overall: '',
+    };
+    const rating = { imageId: round.variants[0].id, score: 8 };
+    for (const bad of [
+        { actor: 'human' }, { actor: 'ai-test' }, { decision: 'approve-direction' },
+        { ratings: [rating, rating] }, { ratings: Array(5) },
+        { ratings: [null] }, { ratings: [rating, ...round.variants.map((variant) => ({ imageId: variant.id }))] },
+        { ratings: [{ ...rating, imageId: 'image-other-round' }] },
+        { ratings: [{ ...rating, imageId: '..\\outside' }] },
+        { ratings: [{ ...rating, selected: 'yes' }] }, { ratings: [{ ...rating, actor: 'human' }] },
+        { ratings: [{ ...rating, likes: 123 }] }, { ratings: [{ ...rating, dislikes: 'x'.repeat(8001) }] },
+        { overall: 123 }, { overall: null }, { overall: 'x'.repeat(32001) },
+        ...[0, 11, -1, 4.5, '7', false, NaN].map((score) => ({ ratings: [{ ...rating, score }] })),
+    ]) {
+        await assert.rejects(f.service.saveFeedbackDraft(state.projectId, { ...base, ...bad }));
+        assert.equal((await f.service.getState(state.projectId)).revision, state.revision);
+    }
+    const other = await createWorkbench({ root: f.root, provider: f.provider });
+    const results = await Promise.allSettled([
+        f.service.saveFeedbackDraft(state.projectId, { ...base, overall: 'First panel' }),
+        other.saveFeedbackDraft(state.projectId, { ...base, overall: 'Second panel' }),
+    ]);
+    assert.equal(results.filter((result) => result.status === 'fulfilled').length, 1);
+    assert.equal(results.find((result) => result.status === 'rejected').reason.code, 'revision_conflict');
+    const saved = results.find((result) => result.status === 'fulfilled').value;
+    assert.equal((await other.getState(state.projectId)).feedbackDrafts[round.id].overall, saved.feedbackDrafts[round.id].overall);
+});
+
+test('feedback submission removes its draft atomically while preserving submitted actor and draft revision', async (t) => {
+    const f = await fixture(t);
+    let state = await completeExploration(f);
+    const roundId = state.rounds[0].id;
+    state = await f.service.saveFeedbackDraft(state.projectId, {
+        expectedRevision: state.revision, roundId, ratings: feedback(state).ratings, overall: 'Prepared notes',
+    });
+    const draftRevision = state.revision;
+    await assert.rejects(f.service.planRound(state.projectId, plan(state.revision)), { code: 'feedback_required' });
+    const invalidSubmission = feedback(state);
+    invalidSubmission.ratings[0].score = null;
+    await assert.rejects(f.service.recordFeedback(state.projectId, invalidSubmission), { code: 'invalid_ratings' });
+    assert.equal((await f.service.getState(state.projectId)).feedbackDrafts[roundId].revision, draftRevision);
+    state = await f.service.recordFeedback(state.projectId, feedback(state));
+    assert.deepEqual(state.feedbackDrafts, {});
+    assert.equal(state.feedback[0].actor, 'human');
+    assert.equal(state.feedback[0].draftRevision, draftRevision);
+    assert.deepEqual(JSON.parse(await readFile(path.join(f.base, 'project.json'))).feedbackDrafts, {});
+    const submitted = JSON.parse(await readFile(path.join(f.base, 'feedback', `${state.feedback[0].id}.json`)));
+    assert.deepEqual(submitted, state.feedback[0]);
+    await assert.rejects(f.service.saveFeedbackDraft(state.projectId, {
+        expectedRevision: state.revision, roundId, ratings: [], overall: 'Try to change submitted review',
+    }), { code: 'feedback_exists' });
+    state = await f.service.planRound(state.projectId, plan(state.revision));
+    await assert.rejects(f.service.saveFeedbackDraft(state.projectId, {
+        expectedRevision: state.revision, roundId: state.rounds[1].id,
+        ratings: [{ imageId: state.rounds[0].variants[0].id, score: 9 }], overall: '',
+    }), { code: 'invalid_ratings' });
+});
+
+test('older schema-version-one projects gain an empty draft map without changing their revision', async (t) => {
+    const f = await fixture(t);
+    const legacy = structuredClone(f.state);
+    delete legacy.feedbackDrafts;
+    await writeFile(path.join(f.base, 'project.json'), JSON.stringify(legacy));
+    const state = await f.service.getState(legacy.projectId);
+    assert.deepEqual(state.feedbackDrafts, {});
+    assert.equal(state.revision, legacy.revision);
+    const planned = await f.service.planRound(state.projectId, plan(state.revision));
+    assert.deepEqual(planned.feedbackDrafts, {});
+    assert.deepEqual(JSON.parse(await readFile(path.join(f.base, 'project.json'))).feedbackDrafts, {});
+});
+
+test('service preflight forwards read-only provider checks without generation or state changes', async (t) => {
+    const f = await fixture(t);
+    await assert.rejects(f.service.preflight(), { code: 'preflight_unsupported' });
+    let preflights = 0;
+    f.provider.preflight = async function () {
+        preflights++;
+        assert.equal(this, f.provider);
+        return { ok: true, generated: false, auth: 'verified', settings: this.settings };
+    };
+    assert.equal((await f.service.preflight()).generated, false);
+    assert.equal(preflights, 1);
+    assert.equal(f.calls.length, 0);
+    assert.equal((await f.service.getState(f.state.projectId)).revision, f.state.revision);
+});
+
+test('partial success survives reload; explicit retry never repeats good slots; limit two in flight', async (t) => {
+    let inFlight = 0;
+    let maximum = 0;
+    const failed = new Set();
+    const f = await fixture(t, async ({ prompt }) => {
+        inFlight++;
+        maximum = Math.max(maximum, inFlight);
+        try {
+            await new Promise((resolve) => setTimeout(resolve, 15));
+            if (prompt.endsWith('3') && !failed.has(prompt)) {
+                failed.add(prompt);
+                throw new FoundryError('rate_limited', 'Rate limited.', { status: 429 });
+            }
+            return { buffer, extension: 'png', usage: { output_tokens: 1 }, requestId: 'paid-request' };
+        } finally { inFlight--; }
+    });
+    let state = await completeExploration(f);
+    const round = state.rounds[0];
+    assert.ok(maximum >= 1 && maximum <= 2);
+    assert.equal(round.status, 'partial');
+    assert.equal(round.variants.filter((variant) => variant.status === 'succeeded').length, 4);
+    assert.equal(f.calls.length, 5);
+    await assert.rejects(f.service.recordFeedback(state.projectId, feedback(state)), { code: 'round_incomplete' });
+    const reloaded = await createWorkbench({ root: f.root, provider: f.provider });
+    state = await reloaded.generateRound(state.projectId, { roundId: round.id });
+    assert.equal(f.calls.length, 5);
+    const goodPaths = state.rounds[0].variants.filter((variant) => variant.status === 'succeeded').map((variant) => variant.imagePath);
+    state = await reloaded.generateRound(state.projectId, { roundId: round.id, retryFailed: true });
+    assert.equal(state.rounds[0].status, 'complete');
+    assert.equal(f.calls.length, 6);
+    assert.equal(state.rounds[0].variants[2].attempts.length, 2);
+    assert.deepEqual(state.rounds[0].variants.filter((variant) => variant.attempts.length === 1).map((variant) => variant.imagePath), goodPaths);
+    await reloaded.generateRound(state.projectId, { roundId: round.id, retryFailed: true, acknowledgeUnknown: true });
+    assert.equal(f.calls.length, 6);
+    for (const variant of state.rounds[0].variants) {
+        const file = await reloaded.resolveImage(state.projectId, variant.id);
+        assert.ok(path.isAbsolute(file));
+        assert.deepEqual(await readFile(file), buffer);
+    }
+    const immutablePlan = JSON.parse(await readFile(path.join(f.base, 'rounds', round.id, 'plan.json')));
+    assert.ok(immutablePlan.variants.every((variant) => variant.status === 'pending'));
+});
+
+test('simultaneous generation panels and other projects cannot duplicate active calls or exceed two', async (t) => {
+    let release;
+    let started;
+    const began = new Promise((resolve) => { started = resolve; });
+    const gate = new Promise((resolve) => { release = resolve; });
+    const f = await fixture(t, async () => {
+        started();
+        await gate;
+        return { buffer, extension: 'png', usage: null, requestId: null };
+    });
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    const active = f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+    await began;
+    const other = await createWorkbench({ root: f.root, provider: f.provider });
+    const during = await other.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true });
+    assert.equal(during.rounds[0].status, 'generating');
+    const newProject = await other.openProject({ projectId: 'second-design', title: 'Second', brief: 'Second project' });
+    const secondPlan = await other.planRound(newProject.projectId, plan(newProject.revision));
+    const second = await other.generateRound(newProject.projectId, { roundId: secondPlan.rounds[0].id });
+    assert.equal(second.rounds[0].status, 'planned');
+    assert.ok(f.calls.length <= 2);
+    release();
+    assert.equal((await active).rounds[0].status, 'complete');
+    assert.equal(f.calls.length, 5);
+});
+
+test('unknown paid outcomes require both explicit retry and acknowledgement', async (t) => {
+    let failures = 1;
+    const f = await fixture(t, async ({ prompt }) => {
+        if (prompt.endsWith('2') && failures--) throw new FoundryError('unknown_outcome', 'Unknown paid outcome.', { unknownOutcome: true });
+        return { buffer, extension: 'png' };
+    });
+    let state = await completeExploration(f);
+    assert.equal(state.rounds[0].variants[1].status, 'unknown');
+    assert.equal(state.rounds[0].status, 'unknown');
+    await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id, acknowledgeUnknown: true });
+    assert.equal(f.calls.length, 5);
+    await assert.rejects(f.service.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true }), { code: 'unknown_acknowledgement_required' });
+    state = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true, acknowledgeUnknown: true });
+    assert.equal(state.rounds[0].status, 'complete');
+    assert.equal(state.rounds[0].variants[1].attempts[1].acknowledgedUnknown, true);
+});
+
+test('feedback validation, provenance, immutable submissions, and feedback-linked iteration', async (t) => {
+    const f = await fixture(t);
+    let state = await completeExploration(f);
+    const bad = [
+        { ratings: feedback(state).ratings.slice(0, 4) },
+        { ratings: feedback(state).ratings.map((rating) => ({ ...rating, score: 1.1 })) },
+        { ratings: feedback(state).ratings.map((rating) => ({ ...rating, score: 11 })) },
+        { ratings: feedback(state).ratings.map((rating) => ({ ...rating, score: '7' })) },
+        { ratings: feedback(state).ratings.map((rating) => ({ ...rating, selected: 'true' })) },
+        { ratings: feedback(state).ratings.map((rating) => ({ ...rating, imageId: state.rounds[0].variants[0].id })) },
+        { decision: 'approve-materials' }, { actor: 'robot' }, { actor: 'ai-test' },
+        { decision: 'approve-direction', ratings: feedback(state).ratings.map((rating) => ({ ...rating, selected: false })) },
+    ];
+    for (const override of bad) await assert.rejects(f.service.recordFeedback(state.projectId, feedback(state, override)));
+    assert.equal((await f.service.getState(state.projectId)).feedback.length, 0);
+    state = await f.service.recordFeedback(state.projectId, feedback(state));
+    const recorded = state.feedback[0];
+    assert.equal(recorded.actor, 'human');
+    assert.equal(state.phase, 'exploration');
+    await assert.rejects(f.service.recordFeedback(state.projectId, feedback(state)), { code: 'feedback_exists' });
+    const iteration = plan(state.revision);
+    iteration.variants[0].referenceIds = [state.rounds[0].variants[0].id];
+    state = await f.service.planRound(state.projectId, iteration);
+    assert.equal(state.rounds[1].feedbackUsedRevision, recorded.revision);
+    assert.equal(state.rounds[1].feedbackUsedId, recorded.id);
+    assert.equal(state.rounds[1].variants[0].referenceLineage[0].sha256, state.rounds[0].variants[0].sha256);
+    const persisted = JSON.parse(await readFile(path.join(f.base, 'feedback', `${recorded.id}.json`)));
+    assert.deepEqual(persisted, recorded);
+});
+
+test('AI test actor is accepted only for explicitly created AI-test projects', async (t) => {
+    const f = await fixture(t, undefined, { aiTestMode: true });
+    const complete = await completeExploration(f);
+    const state = await f.service.recordFeedback(complete.projectId, feedback(complete, { actor: 'ai-test', decision: 'approve-direction' }));
+    assert.equal(state.feedback[0].actor, 'ai-test');
+    assert.equal(state.aiTestMode, true);
+    assert.equal(state.phase, 'materials');
+});
+
+test('direction approval, canonical specification, iterative materials, and current-image handoff', async (t) => {
+    const f = await fixture(t);
+    await assert.rejects(f.service.saveSpecification(f.state.projectId, specification(f.state.revision)), { code: 'direction_required' });
+    await assert.rejects(f.service.planRound(f.state.projectId, plan(f.state.revision, { kind: 'materials' })), { code: 'phase_conflict' });
+    let state = await completeExploration(f);
+    state = await f.service.recordFeedback(state.projectId, feedback(state, { decision: 'approve-direction' }));
+    const directionId = state.approvedDirectionIds[0];
+    assert.equal(state.phase, 'materials');
+    await assert.rejects(f.service.planRound(state.projectId, plan(state.revision, { kind: 'materials' })), { code: 'specification_required' });
+    await assert.rejects(f.service.saveSpecification(state.projectId, { ...specification(state.revision), scene: {} }), { code: 'invalid_specification' });
+    state = await f.service.saveSpecification(state.projectId, specification(state.revision));
+    assert.match(await readFile(path.join(f.base, 'approved', 'style-guide.md'), 'utf8'), /warm wood/);
+    assert.equal(JSON.parse(await readFile(path.join(f.base, 'scene', 'scene.json'))).units, 'meters');
+    assert.equal(JSON.parse(await readFile(path.join(f.base, 'scene', 'scenarios.json'))).length, 1);
+    assert.equal(JSON.parse(await readFile(path.join(f.base, 'approved', 'acceptance.json'))).accessibility[0], 'Step-free route');
+    for (let index = 0; index < 2; index++) {
+        const materialPlan = plan(state.revision, { kind: 'materials' });
+        for (const variant of materialPlan.variants) variant.referenceIds = [directionId];
+        state = await f.service.planRound(state.projectId, materialPlan);
+        assert.deepEqual(state.rounds.at(-1).specificationSnapshot, state.specification);
+        await assert.rejects(f.service.saveSpecification(state.projectId, specification(state.revision)), { code: 'round_incomplete' });
+        state = await f.service.generateRound(state.projectId, { roundId: state.rounds.at(-1).id });
+        if (index === 0) {
+            state = await f.service.recordFeedback(state.projectId, feedback(state));
+            state = await f.service.saveSpecification(state.projectId, specification(state.revision));
+        }
+    }
+    assert.ok(f.calls.slice(5).every((request) => request.references.length === 1 && path.isAbsolute(request.references[0])));
+    const incorrect = feedback(state, { decision: 'approve-materials' });
+    incorrect.ratings[0].imageId = directionId;
+    await assert.rejects(f.service.recordFeedback(state.projectId, incorrect), { code: 'invalid_ratings' });
+    state = await f.service.recordFeedback(state.projectId, feedback(state, { decision: 'approve-materials' }));
+    assert.equal(state.phase, 'handoff');
+    assert.deepEqual(state.approvedDirectionIds, [directionId]);
+    assert.deepEqual(state.approvedMaterialIds, [state.rounds.at(-1).variants[0].id]);
+    await assert.rejects(f.service.saveSpecification(state.projectId, specification(state.revision)), { code: 'direction_required' });
+    await assert.rejects(f.service.planRound(state.projectId, plan(state.revision, { kind: 'materials' })), { code: 'phase_conflict' });
+    const reread = await (await createWorkbench({ root: f.root, provider: f.provider })).getState(state.projectId);
+    assert.deepEqual(reread, state);
+    const audit = (await readFile(path.join(f.base, 'events.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse);
+    assert.deepEqual(audit.map((event) => event.revision), Array.from({ length: state.revision }, (_, index) => index + 1));
+    assert.equal(new Set(audit.map((event) => event.id)).size, audit.length);
+});
+
+for (const actor of ['human', 'ai-test']) {
+    test(`completed material corrections bind ${actor} approval without rewriting generation provenance`, async (t) => {
+        const f = await fixture(t, undefined, { aiTestMode: actor === 'ai-test' });
+        let state = await planMaterials(f, actor);
+        const roundId = state.rounds.at(-1).id;
+        state = await f.service.generateRound(state.projectId, { roundId });
+        const originalRound = structuredClone(state.rounds.at(-1));
+        const originalSpecification = structuredClone(state.specification);
+        const originalPlan = await readFile(path.join(f.base, 'rounds', roundId, 'plan.json'));
+        const staleApproval = feedback(state, { decision: 'approve-materials', actor });
+        assert.equal(f.calls.length, 10);
+        state = await f.service.saveSpecification(state.projectId, {
+            expectedRevision: state.revision,
+            styleGuide: `${state.specification.styleGuide}\nKeep the road outside the dome footprint.`,
+            scene: { ...state.specification.scene, roadEndpoint: [7, 0, 4], domeCenter: [9, 0, 5] },
+            scenarios: [...state.specification.scenarios, { id: 'road-clearance', steps: ['Inspect road/dome clearance'] }],
+            acceptance: { ...state.specification.acceptance, minimumRoadDomeClearance: 1 },
+        });
+        assert.equal(state.phase, 'materials');
+        assert.equal(state.feedback.length, 1);
+        assert.deepEqual(state.rounds.at(-1), originalRound);
+        assert.deepEqual(state.rounds.at(-1).specificationSnapshot, originalSpecification);
+        assert.deepEqual(await readFile(path.join(f.base, 'rounds', roundId, 'plan.json')), originalPlan);
+        assert.notEqual(state.specificationRevision, originalRound.specificationRevision);
+        assert.equal(f.calls.length, 10);
+        await assert.rejects(f.service.recordFeedback(state.projectId, staleApproval), { code: 'revision_conflict' });
+        const approvedProjectRevision = state.revision;
+        const approvedSpecificationRevision = state.specificationRevision;
+        const approvedSpecification = structuredClone(state.specification);
+        const archivedSpecification = await readFile(path.join(f.base, 'specifications', `revision-${approvedSpecificationRevision}.json`));
+        state = await f.service.recordFeedback(state.projectId, feedback(state, { decision: 'approve-materials', actor }));
+        const approval = state.feedback.at(-1);
+        assert.equal(state.phase, 'handoff');
+        assert.equal(approval.actor, actor);
+        assert.equal(approval.reviewedProjectRevision, approvedProjectRevision);
+        assert.equal(approval.approvedSpecificationRevision, approvedSpecificationRevision);
+        assert.equal(approval.approvedSpecificationHash, createHash('sha256').update(archivedSpecification).digest('hex'));
+        assert.equal(approval.generationSpecificationRevision, originalRound.specificationRevision);
+        assert.deepEqual(state.rounds.at(-1), originalRound);
+        assert.deepEqual(state.specification, approvedSpecification);
+        assert.equal(f.calls.length, 10);
+        assert.deepEqual(JSON.parse(await readFile(path.join(f.base, 'feedback', `${approval.id}.json`))), approval);
+        await assert.rejects(f.service.saveSpecification(state.projectId, specification(state.revision)), { code: 'direction_required' });
+        assert.deepEqual(JSON.parse(await readFile(path.join(f.base, 'scene', 'scene.json'))), approvedSpecification.scene);
+        assert.ok(Array.isArray(JSON.parse(await readFile(path.join(f.base, 'scene', 'scenarios.json')))));
+        assert.deepEqual(
+            JSON.parse(await readFile(path.join(f.base, 'specifications', `revision-${originalRound.specificationRevision}.json`))),
+            originalSpecification,
+        );
+        const reloaded = await createWorkbench({ root: f.root, provider: f.provider });
+        assert.deepEqual(await reloaded.getState(state.projectId), state);
+    });
+}
+
+test('material specification corrections reject planned, generating, partial and missing-image rounds', async (t) => {
+    let blockMaterials = false;
+    let arrivals = 0;
+    let entered;
+    let release;
+    let failLast = true;
+    const started = new Promise((resolve) => { entered = resolve; });
+    const gate = new Promise((resolve) => { release = resolve; });
+    const f = await fixture(t, async ({ prompt }) => {
+        if (blockMaterials) {
+            if (++arrivals === 2) entered();
+            await gate;
+            if (prompt.endsWith('5') && failLast) {
+                failLast = false;
+                throw new FoundryError('rate_limited', 'Synthetic material rate limit.', { status: 429 });
+            }
+        }
+        return { buffer, extension: 'png' };
+    });
+    let state = await planMaterials(f);
+    const roundId = state.rounds.at(-1).id;
+    const generationSpecification = structuredClone(state.specification);
+    await assert.rejects(f.service.saveSpecification(state.projectId, specification(state.revision)), { code: 'round_incomplete' });
+    blockMaterials = true;
+    const generation = f.service.generateRound(state.projectId, { roundId });
+    try {
+        await started;
+        const during = await f.service.getState(state.projectId);
+        assert.equal(during.rounds.at(-1).status, 'generating');
+        await assert.rejects(f.service.saveSpecification(state.projectId, specification(during.revision)), { code: 'round_incomplete' });
+        assert.deepEqual((await f.service.getState(state.projectId)).specification, generationSpecification);
+    } finally {
+        release();
+        state = await generation;
+    }
+    assert.equal(state.rounds.at(-1).status, 'partial');
+    await assert.rejects(f.service.saveSpecification(state.projectId, specification(state.revision)), { code: 'round_incomplete' });
+    assert.equal(f.calls.length, 10);
+    state = await f.service.generateRound(state.projectId, { roundId, retryFailed: true });
+    assert.equal(state.rounds.at(-1).status, 'complete');
+    const missing = path.join(f.base, state.rounds.at(-1).variants[4].imagePath);
+    await rm(missing);
+    await assert.rejects(f.service.saveSpecification(state.projectId, specification(state.revision)), { code: 'image_missing' });
+    assert.equal((await f.service.getState(state.projectId)).revision, state.revision);
+    await writeFile(missing, buffer);
+    const corrected = await f.service.saveSpecification(state.projectId, specification(state.revision));
+    assert.equal(corrected.specificationRevision, corrected.revision);
+    assert.equal(f.calls.length, 11);
+});
+
+function childRun(code, args = []) {
+    const child = spawn(process.execPath, ['--input-type=module', '--eval', code, ...args], {
+        cwd: process.cwd(), windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk) => { stdout += chunk; });
+    child.stderr.on('data', (chunk) => { stderr += chunk; });
+    return new Promise((resolve, reject) => {
+        child.on('error', reject);
+        child.on('close', (code) => resolve({ code, stdout, stderr, pid: child.pid }));
+    });
+}
+
+test('separate Node processes honor revision and filesystem locks', async (t) => {
+    const f = await fixture(t);
+    const moduleUrl = pathToFileURL(path.resolve('.github', 'extensions', 'design-workbench', 'core.mjs')).href;
+    const code = `
+        import { createWorkbench } from ${JSON.stringify(moduleUrl)};
+        const service = await createWorkbench({ root: process.argv[1], provider: {
+            settings: ${JSON.stringify(imageSettings)}, generate: async () => { throw new Error('not called'); }
+        } });
+        try {
+            await service.planRound('test-design', ${JSON.stringify(plan(1))});
+            process.stdout.write('planned');
+        } catch (error) { process.stdout.write(error.code); }
+    `;
+    const results = await Promise.all([childRun(code, [f.root]), childRun(code, [f.root])]);
+    assert.ok(results.every((result) => result.code === 0), JSON.stringify(results));
+    assert.deepEqual(results.map((result) => result.stdout).sort(), ['planned', 'revision_conflict']);
+    assert.equal((await f.service.getState(f.state.projectId)).rounds.length, 1);
+});
+
+test('crashed paid reservations become unknown and dead process locks are safely recovered', async (t) => {
+    const f = await fixture(t);
+    let state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    const moduleUrl = pathToFileURL(path.resolve('.github', 'extensions', 'design-workbench', 'core.mjs')).href;
+    const result = await childRun(`
+        import { createWorkbench } from ${JSON.stringify(moduleUrl)};
+        const service = await createWorkbench({ root: process.argv[1], provider: {
+            settings: ${JSON.stringify(imageSettings)}, generate: async () => { process.exit(77); }
+        } });
+        await service.generateRound('test-design', { roundId: process.argv[2] });
+    `, [f.root, state.rounds[0].id]);
+    assert.equal(result.code, 77, result.stderr);
+    // A crash can also leave the short state lock behind. Both owners are
+    // provably dead, not merely slow or older than a guessed lease timeout.
+    await writeFile(path.join(f.base, '.lock'), JSON.stringify({
+        id: 'dead-owner', pid: result.pid, host: hostname(), createdAt: new Date().toISOString(),
+    }));
+    state = await f.service.getState(f.state.projectId);
+    assert.ok(state.rounds[0].variants.some((variant) => variant.status === 'unknown'));
+    await assert.rejects(f.service.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true }), { code: 'unknown_acknowledgement_required' });
+    state = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true, acknowledgeUnknown: true });
+    assert.equal(state.rounds[0].status, 'complete');
+    assert.equal(f.calls.length, 5);
+});
+
+test('ambiguous or active locks are never stolen by age', async (t) => {
+    const f = await fixture(t);
+    const lock = path.join(f.root, '.design-workbench', '.generation.lock');
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    const owner = { id: 'alive-owner', pid: process.pid, host: hostname(), createdAt: '1990-01-01T00:00:00Z' };
+    await writeFile(lock, JSON.stringify(owner));
+    const unchanged = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+    assert.equal(unchanged.rounds[0].status, 'planned');
+    assert.equal(f.calls.length, 0);
+    assert.deepEqual(JSON.parse(await readFile(lock)), owner);
+    await writeFile(lock, '');
+    await assert.rejects(f.service.generateRound(state.projectId, { roundId: state.rounds[0].id }), { code: 'lock_recovery_required' });
+});
+
+test('transient Windows lock acquisition errors retry local persistence without repeating generation', async (t) => {
+    if (process.platform !== 'win32') { t.skip('Windows-only delete-pending lock behavior.'); return; }
+    let generating = false;
+    const f = await fixture(t, async () => {
+        generating = true;
+        return { buffer, extension: 'png' };
+    });
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    const file = path.join(f.base, '.lock');
+    const originalOpen = fsPromises.open;
+    const faults = ['EPERM', 'EACCES', 'EBUSY'];
+    const mock = t.mock.method(fsPromises, 'open', async (target, flags, ...options) => {
+        if (target === file && flags === 'wx' && generating && faults.length) {
+            const error = new Error('Injected Windows delete-pending lock contention.');
+            error.code = faults.shift();
+            error.syscall = 'open';
+            throw error;
+        }
+        return originalOpen(target, flags, ...options);
+    });
+    syncBuiltinESMExports();
+    t.after(() => { mock.mock.restore(); syncBuiltinESMExports(); });
+    const complete = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+    assert.equal(faults.length, 0);
+    assert.equal(complete.rounds[0].status, 'complete');
+    assert.equal(f.calls.length, 5);
+    assert.ok(complete.rounds[0].variants.every((variant) => variant.attempts.length === 1));
+});
+
+test('persistent Windows lock access denial fails explicitly without generation or unbounded retries', async (t) => {
+    if (process.platform !== 'win32') { t.skip('Windows-only lock access behavior.'); return; }
+    const f = await fixture(t);
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    const file = path.join(f.root, '.design-workbench', '.generation.lock');
+    const originalOpen = fsPromises.open;
+    let attempts = 0;
+    const mock = t.mock.method(fsPromises, 'open', async (target, flags, ...options) => {
+        if (target === file && flags === 'wx') {
+            attempts++;
+            const error = new Error('Injected persistent Windows access denial.');
+            error.code = 'EPERM';
+            error.syscall = 'open';
+            throw error;
+        }
+        return originalOpen(target, flags, ...options);
+    });
+    syncBuiltinESMExports();
+    t.after(() => { mock.mock.restore(); syncBuiltinESMExports(); });
+    const started = Date.now();
+    await assert.rejects(f.service.generateRound(state.projectId, { roundId: state.rounds[0].id }), { code: 'lock_unavailable', status: 423 });
+    assert.ok(attempts > 1);
+    assert.ok(Date.now() - started < 5000);
+    assert.equal(f.calls.length, 0);
+    assert.equal((await f.service.getState(state.projectId)).revision, state.revision);
+});
+
+test('transient Windows atomic rename contention preserves the destination until replacement succeeds', async (t) => {
+    if (process.platform !== 'win32') { t.skip('Windows-only atomic rename contention.'); return; }
+    const f = await fixture(t);
+    const file = path.join(f.base, 'project.json');
+    const original = await readFile(file);
+    const originalRename = fsPromises.rename;
+    const faults = ['EPERM', 'EBUSY'];
+    let attempts = 0;
+    const sources = new Set();
+    const mock = t.mock.method(fsPromises, 'rename', async (source, destination) => {
+        if (destination === file) {
+            attempts++;
+            sources.add(source);
+            assert.deepEqual(await readFile(file), original);
+            if (faults.length) {
+                const error = new Error('Injected transient Windows rename denial.');
+                error.code = faults.shift();
+                error.syscall = 'rename';
+                throw error;
+            }
+        }
+        return originalRename(source, destination);
+    });
+    syncBuiltinESMExports();
+    t.after(() => { mock.mock.restore(); syncBuiltinESMExports(); });
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    assert.equal(attempts, 3);
+    assert.equal(sources.size, 1);
+    assert.equal(state.rounds[0].status, 'planned');
+    assert.equal(JSON.parse(await readFile(file)).revision, state.revision);
+    assert.equal(f.calls.length, 0);
+});
+
+test('persistent Windows rename denial preserves its final error and original snapshot for recovery', async (t) => {
+    if (process.platform !== 'win32') { t.skip('Windows-only atomic rename contention.'); return; }
+    const f = await fixture(t);
+    const file = path.join(f.base, 'project.json');
+    const original = await readFile(file);
+    const originalRename = fsPromises.rename;
+    let attempts = 0;
+    let lastError;
+    const mock = t.mock.method(fsPromises, 'rename', async (source, destination) => {
+        if (destination === file) {
+            attempts++;
+            assert.deepEqual(await readFile(file), original);
+            lastError = new Error('Injected persistent Windows rename denial.');
+            Object.assign(lastError, { code: 'EPERM', syscall: 'rename', path: source, dest: destination });
+            throw lastError;
+        }
+        return originalRename(source, destination);
+    });
+    syncBuiltinESMExports();
+    t.after(() => { mock.mock.restore(); syncBuiltinESMExports(); });
+    const started = performance.now();
+    await assert.rejects(f.service.planRound(f.state.projectId, plan(f.state.revision)), (error) => error === lastError);
+    assert.ok(attempts > 1);
+    assert.ok(performance.now() - started < 5000);
+    assert.deepEqual(await readFile(file), original);
+    assert.equal((await readdir(f.base)).some((name) => name.endsWith('.writing')), false);
+    assert.equal(f.calls.length, 0);
+    mock.mock.restore();
+    syncBuiltinESMExports();
+    const recovered = await f.service.getState(f.state.projectId);
+    assert.equal(recovered.revision, f.state.revision + 1);
+    assert.equal(recovered.rounds.length, 1);
+    assert.equal(recovered.rounds[0].status, 'planned');
+});
+
+test('local panels queue fairly behind an in-progress commit without polling its filesystem lock', async (t) => {
+    const f = await fixture(t);
+    const other = await createWorkbench({ root: f.root, provider: f.provider });
+    const file = path.join(f.base, 'project.json');
+    const lockFile = path.join(f.base, '.lock');
+    const originalRename = fsPromises.rename;
+    const originalOpen = fsPromises.open;
+    let release;
+    let entered;
+    const gate = new Promise((resolve) => { release = resolve; });
+    const blocked = new Promise((resolve) => { entered = resolve; });
+    let lockOpens = 0;
+    const openMock = t.mock.method(fsPromises, 'open', async (target, flags, ...options) => {
+        if (target === lockFile && flags === 'wx') lockOpens++;
+        return originalOpen(target, flags, ...options);
+    });
+    const renameMock = t.mock.method(fsPromises, 'rename', async (source, destination) => {
+        if (destination === file) { entered(); await gate; }
+        return originalRename(source, destination);
+    });
+    syncBuiltinESMExports();
+    t.after(() => { openMock.mock.restore(); renameMock.mock.restore(); syncBuiltinESMExports(); });
+    const planning = f.service.planRound(f.state.projectId, plan(f.state.revision));
+    await blocked;
+    const reading = other.getState(f.state.projectId);
+    try {
+        await new Promise((resolve) => setTimeout(resolve, 75));
+        assert.equal(lockOpens, 1);
+    } finally {
+        release();
+        await Promise.allSettled([planning, reading]);
+    }
+    const [planned, read] = await Promise.all([planning, reading]);
+    assert.equal(lockOpens, 2);
+    assert.equal(read.revision, planned.revision);
+    assert.deepEqual(read.rounds, planned.rounds);
+});
+
+test('each paid call sees its durable reservation and original plan settings', async (t) => {
+    let f;
+    f = await fixture(t, async (request) => {
+        const stored = JSON.parse(await readFile(path.join(f.base, 'project.json')));
+        const planned = stored.rounds[0];
+        const variant = planned.variants.find((item) => item.prompt === request.prompt);
+        assert.equal(variant.status, 'generating');
+        assert.equal(variant.attempts.at(-1).status, 'generating');
+        assert.equal(request.settings.quality, 'max');
+        assert.equal(request.settings.size, '1024x1024');
+        return { buffer, extension: 'png', usage: { output_tokens: 2, token: 'must-not-save' } };
+    });
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    f.provider.settings = { ...imageSettings, quality: 'low', size: '1536x1024' };
+    const generated = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+    assert.equal(generated.rounds[0].status, 'complete');
+    assert.equal(generated.rounds[0].variants[0].usage.token, undefined);
+});
+
+test('completed output saved just before a crash is adopted, not generated or charged twice', async (t) => {
+    const f = await fixture(t);
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    const round = state.rounds[0];
+    const variant = round.variants[0];
+    const attemptId = `attempt-${randomUUID()}`;
+    const imagePath = path.join('rounds', round.id, 'images', `${variant.id}-${attemptId}.png`);
+    await mkdir(path.dirname(path.join(f.base, imagePath)), { recursive: true });
+    await writeFile(path.join(f.base, imagePath), buffer);
+    variant.status = 'generating';
+    variant.attempts.push({ id: attemptId, number: 1, status: 'generating', runId: 'missing-lease', startedAt: new Date().toISOString() });
+    await writeFile(path.join(f.base, 'project.json'), JSON.stringify(state));
+    const recovered = await f.service.getState(state.projectId);
+    assert.equal(recovered.rounds[0].variants[0].status, 'succeeded');
+    assert.equal(recovered.rounds[0].variants[0].recovered, true);
+    assert.equal(recovered.rounds[0].variants[0].usage, null);
+    const complete = await f.service.generateRound(state.projectId, { roundId: round.id });
+    assert.equal(complete.rounds[0].status, 'complete');
+    assert.equal(f.calls.length, 4);
+});
+
+test('tampered completed image cannot be used as an immutable reference or served', async (t) => {
+    const f = await fixture(t);
+    const state = await completeExploration(f);
+    const variant = state.rounds[0].variants[0];
+    const changed = Buffer.from(buffer);
+    changed[changed.length - 1] ^= 1;
+    await writeFile(path.join(f.base, variant.imagePath), changed);
+    await assert.rejects(f.service.resolveImage(state.projectId, variant.id), { code: 'image_changed' });
+    await assert.rejects(f.service.recordFeedback(state.projectId, feedback(state, { decision: 'approve-direction' })), { code: 'image_changed' });
+});
+
+test('interrupted atomic transaction rolls forward once and repairs a partial audit entry', async (t) => {
+    const f = await fixture(t);
+    const state = structuredClone(f.state);
+    state.revision++;
+    state.title = 'Recovered transaction';
+    state.updatedAt = new Date().toISOString();
+    const event = { id: randomUUID(), revision: state.revision, at: state.updatedAt, type: 'recovery-test' };
+    await writeFile(path.join(f.base, '.transaction.json'), JSON.stringify({ state, event, artifacts: [] }));
+    await writeFile(path.join(f.base, 'events.jsonl'), '{"incomplete":', { flag: 'a' });
+    const recovered = await f.service.getState(state.projectId);
+    assert.equal(recovered.title, state.title);
+    assert.equal(recovered.revision, state.revision);
+    await f.service.getState(state.projectId);
+    const audit = (await readFile(path.join(f.base, 'events.jsonl'), 'utf8')).trim().split('\n').map(JSON.parse);
+    assert.equal(audit.length, 2);
+    assert.equal(audit[1].id, event.id);
+    assert.equal((await readdir(f.base)).includes('.transaction.json'), false);
+});
+
+test('first audit entry can recover a torn append and old transactions cannot roll state backwards', async (t) => {
+    const f = await fixture(t);
+    const firstEvent = JSON.parse((await readFile(path.join(f.base, 'events.jsonl'), 'utf8')).trim());
+    const transaction = { state: f.state, event: firstEvent, artifacts: [] };
+    await writeFile(path.join(f.base, '.transaction.json'), JSON.stringify(transaction));
+    await writeFile(path.join(f.base, 'events.jsonl'), '{"torn":');
+    assert.deepEqual(await f.service.getState(f.state.projectId), f.state);
+    assert.equal((await readFile(path.join(f.base, 'events.jsonl'), 'utf8')).trim(), JSON.stringify(firstEvent));
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision));
+    await writeFile(path.join(f.base, '.transaction.json'), JSON.stringify(transaction));
+    await assert.rejects(f.service.getState(f.state.projectId), { code: 'invalid_storage' });
+    assert.equal(JSON.parse(await readFile(path.join(f.base, 'project.json'))).revision, state.revision);
+});
+
+test('symlink/junction project paths cannot escape the repository', async (t) => {
+    const f = await fixture(t);
+    const outside = path.join(f.root, 'outside');
+    await mkdir(outside);
+    const link = path.join(f.root, '.design-workbench', 'projects', 'linked-design');
+    try { await symlink(outside, link, process.platform === 'win32' ? 'junction' : 'dir'); } catch (error) {
+        if (error.code === 'EPERM') { t.skip('Symlink creation is not permitted on this machine.'); return; }
+        throw error;
+    }
+    await assert.rejects(f.service.openProject({ projectId: 'linked-design', title: 'Unsafe', brief: 'Unsafe' }), { code: 'unsafe_path' });
+    await assert.rejects(f.service.getState('linked-design'), { code: 'unsafe_path' });
+    assert.deepEqual(await readdir(outside), []);
+});

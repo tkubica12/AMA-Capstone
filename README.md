@@ -7,16 +7,67 @@ Local knowledge base and capstone workspace.
 | Skill | Entry point |
 |---|---|
 | Azure Master Architect | `.github\skills\azure-master-architect\SKILL.md` |
+| Visual design workbench | `.agents\skills\visual-design\SKILL.md` |
+| UI framework loop | `.agents\skills\ui-framework-loop\SKILL.md` |
 
 Use: **"Use the Azure Master Architect skill to help with my capstone."**
-The short entry point loads detailed references only when needed. Repository
-skills use GitHub Copilot's `.github\skills` convention.
+The short entry point loads detailed references only when needed. The
+new visual-design skills use the standard `.agents\skills` layout. The existing
+Azure Master Architect skill retains its original location.
 
 The first skill covers program expectations, worldwide first-cohort experience,
 assignment interpretation, build priorities, evidence, architecture defense,
 CBAM regulatory caveats, and source/access limitations. Research snapshot:
 **2026-09-11**. This is preparation guidance, not a production compliance
 certification or a substitute for the current organizer's assessment contract.
+
+## Visual design workbench
+
+Use: **"Use /visual-design to explore a 3D city-map interface."**
+
+If the skills were added during your current session, run `/skills reload` or
+start a new session first. Skill discovery is separate from extension reloading.
+`copilot skill list --json` verifies that both repo skills are enabled at their
+`.agents\skills` paths. See [GitHub's skill-loading guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills).
+
+The project canvas extension is in `.github\extensions\design-workbench` because
+Copilot App discovers project extensions there. Reload extensions after opening
+the repository, then let the skill open the **Design workbench** canvas.
+
+Copy `.env.example` to `.env` if you want local overrides. Authenticate separately
+with `az login`; the workbench uses Entra via the existing Azure CLI session and
+does not store tokens. The configured default is Microsoft Foundry Sunburst at
+3840x2160 with maximum quality. These high resolutions are experimental; failure
+is reported rather than silently downgrading the output. Image generation is
+billed to the configured Foundry resource.
+
+Each exploration round has five deliberately different images. Score them,
+optionally write likes/dislikes, select reference images, and submit the next
+step in the canvas. Approve a direction to develop consistent views and states.
+Approve the material set before starting the separate framework loop.
+The agent then presents calibrated quality examples and required checks in the
+canvas. Review and approve that contract before implementation starts; a draft
+does not authorize execution and does not count as approval of the software.
+
+Project state lives in `.design-workbench\projects\<project-id>` as local plain
+files: prompts, images, feedback, approved style and scene specifications, and
+verification evidence. This folder is gitignored. The canvas can create a fresh
+project without replacing an earlier one. AI-driven test projects are explicitly
+labeled and cannot stand in for final human approval.
+
+The framework loop builds actual geometry and UI integration contracts, not
+business logic. It requires independent visual judging and real camera,
+selection, animation and interaction evidence. It pauses at 25 repair cycles,
+six hours, or three consecutive no-progress cycles; reaching a limit is not
+success. The finished application must still receive human hands-on approval.
+After the evidence checks pass, the canvas shows a build-bound hands-on
+checklist for human-directed projects. AI pilot projects cannot receive that
+final approval.
+
+Development checks and recovery are described in
+`.agents\skills\visual-design\references\state-and-tools.md`. The original
+city-builder-inspired fixture under `tools\ui-framework-pilot` is a reusable
+test surface, not a completed business application or a copy of game assets.
 
 ## Local assignment and private notes
 

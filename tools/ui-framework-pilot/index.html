@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Harborlight - miniature scene framework</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/harborlight.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/controls/OrbitControls.js":"/vendor/OrbitControls.js"}}</script>
+</head>
+<body>
+  <main class="workbench">
+    <section class="stage">
+      <header class="topbar">
+        <div class="wordmark"><img src="/assets/mark.svg" alt=""><strong id="wordmark">HARBORLIGHT</strong></div>
+        <div class="top-meta">ORIGINAL SCENE FRAMEWORK <span class="badge">SAMPLE DATA</span></div>
+      </header>
+      <div id="world" role="application" aria-label="Interactive 3D miniature city. Drag to orbit; right drag to pan; scroll to zoom; select a city or landmark."></div>
+      <div id="entity-labels" aria-hidden="true"></div>
+      <nav class="navigation" aria-label="Cities and landmarks">
+        <h2 class="eyebrow">PLACES</h2>
+        <div id="city-list"></div>
+        <fieldset class="layers">
+          <legend class="eyebrow">LAYERS</legend>
+          <label><input type="checkbox" data-layer="routes" checked> Routes</label>
+          <label><input type="checkbox" data-layer="markers" checked> Moving markers</label>
+          <label><input type="checkbox" data-layer="labels" checked> City labels</label>
+        </fieldset>
+      </nav>
+      <section id="selection" class="selection" aria-live="polite">
+        <div class="selection-top"><span class="eyebrow">INSPECTOR</span><span id="entity-kind" class="tiny">WORLD</span></div>
+        <div class="selection-title"><div id="entity-icon" class="entity-icon">◈</div><h2 id="entity-name">Harborlight</h2></div>
+        <p id="entity-description">Select a city or landmark</p>
+        <p id="entity-parent"></p>
+        <button id="reset-selection">Clear selection <span aria-hidden="true">×</span></button>
+      </section>
+      <div class="compass" aria-hidden="true"><span>N</span><div>✧</div></div>
+      <footer class="bottom-bar">
+        <div class="view-controls" aria-label="Camera presets">
+          <button data-preset="overview" class="chosen">Overview</button>
+          <button data-preset="angle">Reverse angle</button>
+          <button data-preset="detail">Beacon detail</button>
+        </div>
+        <div class="motion-control"><button id="toggle-motion" aria-label="Pause animation">Ⅱ</button><span id="motion-label">Routes in motion</span><span class="timeline"><i></i></span></div>
+        <div class="hints">DRAG <span>orbit</span> &nbsp; RIGHT DRAG <span>pan</span> &nbsp; SCROLL <span>zoom</span></div>
+      </footer>
+      <div class="scene-credit">PROCEDURAL GEOMETRY · DATA &amp; EVENTS ONLY · NO BUSINESS BACKEND</div>
+      <div id="scene-error" role="alert" hidden></div>
+    </section>
+  </main>
+  <script type="module" src="/src/city.mjs"></script>
+</body>
+</html>
