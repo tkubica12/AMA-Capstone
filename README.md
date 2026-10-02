@@ -6,14 +6,13 @@ Local knowledge base and capstone workspace.
 
 | Skill | Entry point |
 |---|---|
-| Azure Master Architect | `.github\skills\azure-master-architect\SKILL.md` |
+| Azure Master Architect | `.agents\skills\azure-master-architect\SKILL.md` |
 | Visual design workbench | `.agents\skills\visual-design\SKILL.md` |
 | UI framework loop | `.agents\skills\ui-framework-loop\SKILL.md` |
 
 Use: **"Use the Azure Master Architect skill to help with my capstone."**
 The short entry point loads detailed references only when needed. The
-new visual-design skills use the standard `.agents\skills` layout. The existing
-Azure Master Architect skill retains its original location.
+repository skills use the standard `.agents\skills` layout.
 
 The first skill covers program expectations, worldwide first-cohort experience,
 assignment interpretation, build priorities, evidence, architecture defense,
@@ -75,7 +74,7 @@ test surface, not a completed business application or a copy of game assets.
 - Structured transcription: `inputs\capstone-assignment.txt`.
 - Supplied Day 1 and Day 2 workshop PowerPoints in `inputs`.
 - WorkIQ-derived context and assignment playbook:
-  `.github\skills\azure-master-architect\references\internal`.
+  `.agents\skills\azure-master-architect\references\internal`.
 
 These paths are intentionally **git-ignored**. Some WorkIQ sources are labeled
 `Confidential\Internal Only`; internal notes and supplied assignment material
