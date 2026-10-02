@@ -18,9 +18,12 @@ Build. Prove. Defend. Reuse. Business first. Service catalog last.
 | CBAM dates, scope, legal traps | `references\cbam-regulatory-checks.md` |
 | Azure design and evaluation grounding | `references\azure-design-sources.md` |
 | Internal provenance, source freshness, access gaps | `references\internal\source-register.md` |
+| Independent rubric-based feedback on full or partial work | `..\ama-capstone-review\SKILL.md` |
 
 Personal advice? Read internal context and playbook first.
 Internal files missing? Say so. Public guidance only. Never invent assignment details.
+For scored feedback, use `ama-capstone-review` and its supplied participant rubric;
+do not use the archived samples or the older "rubric unknown" snapshot.
 
 ## Think
 

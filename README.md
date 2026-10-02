@@ -7,6 +7,7 @@ Local knowledge base and capstone workspace.
 | Skill | Entry point |
 |---|---|
 | Azure Master Architect | `.agents\skills\azure-master-architect\SKILL.md` |
+| AMA capstone review | `.agents\skills\ama-capstone-review\SKILL.md` |
 | Visual design workbench | `.agents\skills\visual-design\SKILL.md` |
 | UI framework loop | `.agents\skills\ui-framework-loop\SKILL.md` |
 
@@ -20,13 +21,35 @@ CBAM regulatory caveats, and source/access limitations. Research snapshot:
 **2026-09-11**. This is preparation guidance, not a production compliance
 certification or a substitute for the current organizer's assessment contract.
 
+## AMA capstone review
+
+Use: **"Use /ama-capstone-review to assess this presentation against the participant
+rubric."** A focused request also works: **"Review only this cost model"** or
+**"Review the first two minutes of this demo."** A coding agent can invoke the
+same skill to obtain independent feedback on a bounded implementation or design.
+
+The skill launches one independent `gpt-6-astra` reviewer with `high` reasoning
+effort and CEO, CFO and CTO perspectives. It supports whole-capstone and focused
+reviews, with evidence-linked scores, explicit unknowns, concrete repairs and
+checks toward full marks. It does not guarantee the panel's result. Recordings
+require available authorized media tools; a transcript is not treated as proof
+of visual delivery or a watched video.
+
+The complete participant rubric, including all table descriptors and non-table
+rules, is preserved locally in
+`.agents\skills\ama-capstone-review\references\internal\participant-rubric.md`.
+The original and this reference are gitignored. A fresh clone or cloud agent
+needs an authorized internal copy; without it the skill must not invent scores
+or fall back to historical samples. Reports remain local unless sharing is
+explicitly authorized.
+
 ## Visual design workbench
 
 Use: **"Use /visual-design to explore a 3D city-map interface."**
 
 If the skills were added during your current session, run `/skills reload` or
 start a new session first. Skill discovery is separate from extension reloading.
-`copilot skill list --json` verifies that both repo skills are enabled at their
+`copilot skill list --json` verifies that repo skills are enabled at their
 `.agents\skills` paths. See [GitHub's skill-loading guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills).
 
 The project canvas extension is in `.github\extensions\design-workbench` because
@@ -73,6 +96,8 @@ test surface, not a completed business application or a copy of game assets.
 - Original: `inputs\capstone assignment.jpeg`.
 - Structured transcription: `inputs\capstone-assignment.txt`.
 - Supplied Day 1 and Day 2 workshop PowerPoints in `inputs`.
+- Participant rubric: `inputs\AMA_Capstone_Rubric_Participants.docx`; its complete
+  local reference is in the review skill's `references\internal` directory.
 - WorkIQ-derived context and assignment playbook:
   `.agents\skills\azure-master-architect\references\internal`.
 
