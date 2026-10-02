@@ -26,7 +26,8 @@ Read `references\review-protocol.md`. The reviewer must also read
 `references\internal\participant-rubric.md` in full, including its tables,
 administrative rules and interpretation notes, before scoring.
 
-The rubric reference is deliberately local-only. Its source is
+The rubric reference and its source are versioned in this private repository with
+the participant's explicit authorization. Do not publish them publicly. The source is
 `inputs\AMA_Capstone_Rubric_Participants.docx` relative to the repository root.
 Check the source hash against the reference when the original is available. If
 they differ, stop rubric-based scoring until the reference is refreshed from the

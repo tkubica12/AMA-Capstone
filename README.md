@@ -36,12 +36,13 @@ require available authorized media tools; a transcript is not treated as proof
 of visual delivery or a watched video.
 
 The complete participant rubric, including all table descriptors and non-table
-rules, is preserved locally in
+rules, is preserved in
 `.agents\skills\ama-capstone-review\references\internal\participant-rubric.md`.
-The original and this reference are gitignored. A fresh clone or cloud agent
-needs an authorized internal copy; without it the skill must not invent scores
-or fall back to historical samples. Reports remain local unless sharing is
-explicitly authorized.
+The original and this reference are versioned in this private repository at the
+participant's explicit request, so authorized clones and cloud sessions receive
+both. If either is unavailable, follow the skill's source checks; never invent
+scores or fall back to historical samples. Generated reports remain local unless
+sharing is explicitly authorized.
 
 ## Visual design workbench
 
@@ -91,25 +92,27 @@ Development checks and recovery are described in
 city-builder-inspired fixture under `tools\ui-framework-pilot` is a reusable
 test surface, not a completed business application or a copy of game assets.
 
-## Local assignment and private notes
+## Internal sources and local assignment
 
 - Original: `inputs\capstone assignment.jpeg`.
 - Structured transcription: `inputs\capstone-assignment.txt`.
 - Supplied Day 1 and Day 2 workshop PowerPoints in `inputs`.
 - Participant rubric: `inputs\AMA_Capstone_Rubric_Participants.docx`; its complete
-  local reference is in the review skill's `references\internal` directory.
+  reference is in the review skill's `references\internal` directory.
 - WorkIQ-derived context and assignment playbook:
   `.agents\skills\azure-master-architect\references\internal`.
 
-These paths are intentionally **git-ignored**. Some WorkIQ sources are labeled
-`Confidential\Internal Only`; internal notes and supplied assignment material
-must not be published accidentally. A private GitHub repository does not, by
-itself, authorize exporting Microsoft internal content.
+The original assignment image, its transcription and the workshop decks remain
+**gitignored**. The participant explicitly authorized versioning the rubric DOCX
+and both skills' `references\internal` directories in this **private repository**
+on 2026-10-02. These internal references are included in authorized clones and
+cloud sessions.
 
-The skill and public references can be versioned separately. Internal notes
-remain on this machine and will not appear in a fresh clone or cloud session.
-Keep any backup in an approved internal location. Git-ignore is not access
-control; review all content and sharing permissions before any export.
+Some WorkIQ sources are labeled `Confidential\Internal Only`. This authorization
+is for this private repository, not public publication or unrestricted onward
+sharing. Preserve document protections and review access and sharing permissions
+before exporting elsewhere or changing repository visibility. Git-ignore is not
+access control. Credentials and local environment files remain excluded.
 
 Public format reference:
 [GitHub agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills).
