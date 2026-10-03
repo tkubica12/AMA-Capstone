@@ -99,13 +99,13 @@ ray/triangle hits, camera before/after, screenshot/video or pixel proof, and raw
 output. Reports missing a required check cannot pass. The adapter—not the judge—executes
 the tests. A recorded numeric failure cannot be excused by visual quality.
 
-For the included fixture, canonical `scene/scenarios.json` stays an array compatible
+For the shared scenario adapter, canonical `scene/scenarios.json` stays an array compatible
 with the parent backend. Retain conceptual view objects and add one explicit
 `{id,kind:"picking",entityIds:[...]}` entry (at least three distinct IDs), plus
 `{id,kind:"held-out",steps:[...]}` entries. Camera-only arrays cannot satisfy the
 executable interaction checks; no picking/path evidence is silently invented.
 The earlier native object `{schemaVersion:1,pickEntityIds,heldOut}` remains supported.
-See the fixture's `data/scenarios.json` and the Harborlight integration guide.
+See `tools/ui-framework-tools/src/scenarios.mjs` and its neutral unit tests.
 
 **Judge:**
 

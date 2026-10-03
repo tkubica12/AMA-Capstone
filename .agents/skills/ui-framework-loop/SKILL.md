@@ -41,7 +41,7 @@ the separately guarded `approve_ai_test_contract` action. Neither approves softw
 The underlying `proposeRunnerContract` / `approveRunnerContract` APIs support the
 same boundary. A legitimately approved, already runnable canonical contract remains
 supported, but never manufacture human approval metadata to use that direct path.
-See the integration guide for schemas and lineage.
+See `contracts.md` for schemas and lineage.
 
 ## Freeze before running
 
@@ -159,27 +159,19 @@ silently roll a changed contract into a new run; surface it to the coordinator.
 node $runner cancel --workspace . --project my-city
 ```
 
-## Executable original pilot
+## Shared verification tools
 
-`tools/ui-framework-pilot` contains an original procedural Three.js island-city fixture,
-DOM overlay, scene loading and events. It uses pinned `three` and `@playwright/test`
-from the approved Microsoft npm feed and installed Edge (no browser download).
+`tools/ui-framework-tools` retains neutral curve/scenario/label helpers, timing
+summaries, artifact-identity checks, lifecycle verification and an explicit-root
+loopback server. Its pinned `three` and `@playwright/test` dependencies use the
+approved Microsoft npm feed and installed Edge (no browser download).
 
 ```powershell
-Set-Location tools\ui-framework-pilot
-npm test
-npm run test:browser
-# After a chosen project has the compatible, actually approved contract and scene:
-npm run pilot -- --project my-city
+npm --prefix tools\ui-framework-tools test
 ```
 
-The last command starts/resumes the run, builds its artifact, begins a cycle, executes
-Edge tests/captures and prepares the blind packet. It does **not** judge, repair,
-approve or claim a match to absent references. The agent performs repair/judge steps
-above. See [fixture README](../../../tools/ui-framework-pilot/README.md) for the
-component API, proof measures, execution boundaries and known limitations.
-
-For the Harborlight canonical project and its first genuine bound evaluation, use
-[Harborlight integration](references/harborlight-integration.md): it spells out the
-parent-owned handoff boundaries, explicitly approved derived acceptance/test supplements,
-exact commands, cap records and final browser approval helper.
+No application, default scene, project-specific geometry or build/capture adapter
+is supplied. Implement those against the chosen project's reviewed contracts
+after visual handoff. Do not inherit a prior test project's approvals, scores or
+constraints. See [tools README](../../../tools/ui-framework-tools/README.md) for
+the retained utilities and execution boundaries.

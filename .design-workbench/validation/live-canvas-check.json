@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "at": "2026-10-03T08:12:25.183Z",
+  "provider": "live-foundry",
+  "projectId": "carbon-harbor",
+  "roundId": "round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a",
+  "requestedSize": "3840x2160",
+  "aiTestMode": false,
+  "projectTitle": "Carbon Harbor - CBAM spatial workspace",
+  "images": [
+    {
+      "title": "01 · Vyvážený atlas s lokálním detailem",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "title": "02 · Atlas se spodním detailovým zásobníkem",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "title": "03 · Prioritizační atlas s jemně světlým chrome",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "title": "04 · Příběh nad stejným pracovním atlasem",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "title": "05 · Důkazní práce s geografickým kontextem",
+      "width": 3840,
+      "height": 2160
+    }
+  ],
+  "calibration": [],
+  "checks": [
+    "five native images match the frozen requested dimensions",
+    "feedback provenance badge",
+    "enlarge interaction",
+    "present calibration images match reviewed content hashes",
+    "420px layout",
+    "no browser errors"
+  ],
+  "mutation": "none"
+}

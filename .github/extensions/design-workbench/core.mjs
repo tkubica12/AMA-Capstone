@@ -3,6 +3,7 @@ import { hostname } from 'node:os';
 import path from 'node:path';
 import { lstat, mkdir, open, realpath, rename, unlink } from 'node:fs/promises';
 import { FoundryError, FoundryProvider, inspectPng, resolveRoundSettings, validateSettings } from './foundry.mjs';
+import { createAgentReview, verifyAgentReviewPolicy, validateAgentReport, applyAgentReport, refreshAgentReview, latestAgentReview, agentReviewFinished } from './agent-review.mjs';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const HOST = hostname();
@@ -281,6 +282,7 @@ function checkState(state, projectId) {
         if (!['exploration', 'materials'].includes(round.kind) || !Array.isArray(round.variants) || round.variants.length !== 5) {
             fail('invalid_storage', 'Stored round must contain exactly five variants.', 409);
         }
+        if (round.agentReview) verifyAgentReviewPolicy(round.agentReview);
         for (const variant of round.variants) {
             slug(variant.id, 'Stored image ID');
             if (ids.has(variant.id) || !['pending', 'generating', 'succeeded', 'failed', 'unknown'].includes(variant.status)
@@ -352,6 +354,7 @@ function summarizeRound(round) {
             : statuses.includes('unknown') ? 'unknown'
                 : statuses.includes('succeeded') ? 'partial'
                     : statuses.includes('failed') ? 'failed' : 'planned';
+    refreshAgentReview(round);
 }
 
 function attemptPath(roundId, imageId, attemptId) {
@@ -502,6 +505,33 @@ async function imageFile(base, state, imageId) {
     return target;
 }
 
+async function attemptFile(base, round, variant, attemptId) {
+    slug(attemptId, 'Attempt ID');
+    const attempt = variant.attempts.find((item) => item.id === attemptId);
+    const hash = attempt?.sha256 ?? (variant.successfulAttemptId === attemptId ? variant.sha256 : null);
+    if (attempt?.status !== 'succeeded' || !hash
+        || attempt.imagePath !== attemptPath(round.id, variant.id, attemptId)) {
+        fail('image_not_ready', 'Only saved successful attempts are available.', 409);
+    }
+    const target = await safePath(base, attempt.imagePath);
+    const buffer = await readBounded(target, 40 * 1024 * 1024);
+    inspectPng(buffer, round.settings.size);
+    if (digest(buffer) !== hash) fail('image_changed', 'The saved attempt no longer matches its immutable lineage.', 409);
+    return target;
+}
+
+async function restoreSavedAttempt(base, round, variant) {
+    const last = variant.attempts.findLast((item) => item.status === 'succeeded');
+    if (!last) return false;
+    await attemptFile(base, round, variant, last.id);
+    Object.assign(variant, { status: 'succeeded', imagePath: last.imagePath, successfulAttemptId: last.id,
+        sha256: last.sha256, width: last.width, height: last.height, usage: last.usage, requestId: last.requestId,
+        prompt: last.prompt ?? variant.pendingRepair?.previousPrompt ?? variant.prompt });
+    delete variant.error;
+    delete variant.pendingRepair;
+    return true;
+}
+
 async function verifyCompleteRound(base, state, round) {
     if (round.status !== 'complete' || !round.variants.every((variant) => variant.status === 'succeeded')) {
         fail('round_incomplete', 'All five round images must be completed and saved first.', 409);
@@ -530,7 +560,8 @@ async function recoverInterrupted(base, state, globalLock) {
                         sha256: digest(buffer), ...dimensions, usage: null, requestId: null, recovered: true,
                     });
                     delete variant.error;
-                    Object.assign(attempt, { status: 'succeeded', completedAt: now(), recovered: true, imagePath: relative });
+                    Object.assign(attempt, { status: 'succeeded', completedAt: now(), recovered: true,
+                        imagePath: relative, sha256: variant.sha256, ...dimensions });
                     recovered = true;
                 } catch (error) {
                     if (!(error instanceof FoundryError)) throw error;
@@ -685,7 +716,9 @@ export async function createWorkbench({ root, provider } = {}) {
                 feedbackUsedId: feedback?.id ?? null, feedbackUsedRevision: feedback?.revision ?? null,
                 specificationRevision: state.specificationRevision,
                 specificationSnapshot: copy(state.specification), approvedDirectionIds: [...state.approvedDirectionIds],
+                ...(input.agentReview === undefined ? {} : { agentReview: createAgentReview(input.agentReview) }),
             };
+            refreshAgentReview(round);
             state.rounds.push(round);
             const artifacts = [
                 { path: path.join('rounds', round.id, 'plan.json'), content: json(round) },
@@ -713,15 +746,19 @@ export async function createWorkbench({ root, provider } = {}) {
             const jobs = await locked(projectId, async (_base, state) => {
                 const round = findRound(state, input.roundId);
                 if (round.status === 'complete') return [];
+                if (round.agentReview?.status === 'cancelled') fail('review_stopped', 'The agent review was stopped; no more paid calls are allowed in this round.', 409);
                 if (state.rounds.at(-1)?.id !== round.id || state.phase !== round.kind) {
                     fail('round_not_current', 'Only the current unreviewed round can be generated.', 409);
                 }
                 if (retryFailed && !acknowledgeUnknown && round.variants.some((variant) => variant.status === 'unknown')) {
                     fail('unknown_acknowledgement_required', 'A previous request may have incurred a charge. Explicitly acknowledge its unknown outcome before retrying.', 409);
                 }
-                return round.variants.filter((variant) => variant.status === 'pending'
+                const candidates = round.variants.filter((variant) => variant.status === 'pending'
                     || (retryFailed && variant.status === 'failed')
-                    || (retryFailed && acknowledgeUnknown && variant.status === 'unknown')).map((variant) => variant.id);
+                    || (retryFailed && acknowledgeUnknown && variant.status === 'unknown'));
+                const eligible = candidates.filter((variant) => !round.agentReview || variant.reviewStatus !== 'capped');
+                if (candidates.length && !eligible.length) fail('review_capped', 'Agent review attempt or no-progress limit reached. Resume does not reset the budget.', 409);
+                return eligible.map((variant) => variant.id);
             });
             let cursor = 0;
             async function worker() {
@@ -730,12 +767,20 @@ export async function createWorkbench({ root, provider } = {}) {
                     const reservation = await locked(projectId, async (base, state) => {
                         const round = findRound(state, input.roundId);
                         const variant = round.variants.find((item) => item.id === imageId);
+                        if (round.agentReview && (round.agentReview.status === 'cancelled'
+                            || variant.attempts.length >= round.agentReview.maxAttemptsPerVariant
+                            || variant.reviewStatus === 'capped')) {
+                            fail('review_capped', 'No paid requests remain for this variant.', 409);
+                        }
                         const references = [];
                         for (const referenceId of variant.referenceIds) references.push(await imageFile(base, state, referenceId));
                         const attempt = {
                             id: `attempt-${randomUUID()}`, number: variant.attempts.length + 1,
                             status: 'generating', runId: lease.id, startedAt: now(),
                             retry: variant.status !== 'pending', acknowledgedUnknown: variant.status === 'unknown' && acknowledgeUnknown,
+                            prompt: variant.prompt, referenceLineage: copy(variant.referenceLineage),
+                            kind: variant.pendingRepair ? 'repair' : variant.attempts.length ? 'transport-retry' : 'initial',
+                            ...(variant.pendingRepair ? { repair: copy(variant.pendingRepair) } : {}),
                         };
                         variant.status = 'generating';
                         delete variant.error;
@@ -784,6 +829,11 @@ export async function createWorkbench({ root, provider } = {}) {
                         await commit(base, state, error ? 'image-request-failed' : 'image-request-succeeded', {
                             roundId: round.id, imageId, attemptId: attempt.id, status: variant.status,
                         }, [{ path: path.join('rounds', round.id, 'attempts', `${attempt.id}.json`), content: json(attempt) }]);
+                        if (error && variant.reviewStatus === 'capped' && await restoreSavedAttempt(base, round, variant)) {
+                            summarizeRound(round);
+                            await commit(base, state, 'capped-image-restored', { roundId: round.id, imageId,
+                                restoredAttemptId: variant.successfulAttemptId, uncertainAttemptId: attempt.id });
+                        }
                     });
                 }
             }
@@ -794,6 +844,168 @@ export async function createWorkbench({ root, provider } = {}) {
             if (rejected) throw rejected.reason;
         } finally { await releaseLock(globalLock, lease); }
         return getState(projectId);
+    }
+
+    function reviewableRound(state, roundId) {
+        const round = findRound(state, roundId);
+        if (state.rounds.at(-1)?.id !== round.id || state.phase !== round.kind
+            || state.feedback.some((item) => item.roundId === round.id)) {
+            fail('round_not_current', 'Agent review can only change the current round before human feedback.', 409);
+        }
+        return round;
+    }
+
+    async function configureAgentReview(projectId, input = {}) {
+        plain(input, 'Agent review');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const round = reviewableRound(state, input.roundId);
+            if (round.agentReview) fail('review_already_configured', 'Review criteria and caps are frozen; they cannot be replaced or reset.', 409);
+            if (round.variants.some((variant) => variant.status === 'generating') || state.feedbackDrafts[round.id]) {
+                fail('review_busy', 'Configure review before generation or human feedback editing, not while either is in progress.', 409);
+            }
+            round.agentReview = createAgentReview(input.policy);
+            refreshAgentReview(round);
+            await commit(base, state, 'agent-review-configured', { roundId: round.id }, [
+                { path: path.join('rounds', round.id, 'agent-review-policy.json'), content: json(round.agentReview) },
+            ]);
+            return copy(state);
+        });
+    }
+
+    async function getAgentReviewPacket(projectId, input = {}) {
+        plain(input, 'Review packet');
+        return locked(projectId, async (base, state) => {
+            const round = findRound(state, input.roundId);
+            if (!round.agentReview) fail('review_not_configured', 'Opt in to agent review with concrete criteria first.', 409);
+            const ids = input.imageIds ?? round.variants.filter((item) => item.reviewStatus === 'awaiting-review').map((item) => item.id);
+            if (!Array.isArray(ids) || !ids.length || ids.length > 5 || new Set(ids).size !== ids.length) {
+                fail('invalid_input', 'Request 1-5 distinct current images for inspection.');
+            }
+            const images = [];
+            for (const id of ids) {
+                const variant = round.variants.find((item) => item.id === id);
+                if (!variant) fail('image_not_found', 'Review packet image does not belong to this round.', 404);
+                const file = await imageFile(base, state, id);
+                const references = [];
+                for (const referenceId of variant.referenceIds) {
+                    const source = findImage(state, referenceId);
+                    references.push({ imageId: referenceId, imageHash: source.variant.sha256,
+                        file: await imageFile(base, state, referenceId) });
+                }
+                images.push({ imageId: id, title: variant.title, attemptId: variant.successfulAttemptId,
+                    imageHash: variant.sha256, file, width: variant.width, height: variant.height, references });
+            }
+            return { projectId, roundId: round.id, revision: state.revision, brief: state.brief,
+                criteria: copy(round.agentReview.criteria), evidence: copy(round.agentReview.evidence),
+                policyHash: round.agentReview.policyHash,
+                specification: copy(round.specificationSnapshot), images,
+                instructions: 'Inspect actual saved images. Evidence locators are agent-supplied citations, not automatically fetched or verified. No prompts, prior scores, or builder arguments are included. Record pass/fail/blocked per criterion; never human ratings or approval.' };
+        });
+    }
+
+    async function recordAgentReview(projectId, input = {}) {
+        plain(input, 'Agent review results');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const round = reviewableRound(state, input.roundId);
+            if (!round.agentReview) fail('review_not_configured', 'Configure review before recording agent findings.', 409);
+            if (round.agentReview.status === 'cancelled') fail('review_stopped', 'The review has been stopped.', 409);
+            if (!Array.isArray(input.reviews) || !input.reviews.length || input.reviews.length > 5
+                || new Set(input.reviews.map((item) => item?.imageId)).size !== input.reviews.length) {
+                fail('invalid_input', 'Record 1-5 distinct image reviews.');
+            }
+            const reports = input.reviews.map((item) => validateAgentReport(item, round.agentReview));
+            for (const report of reports) {
+                const variant = round.variants.find((item) => item.id === report.imageId);
+                if (!variant || variant.status !== 'succeeded' || variant.successfulAttemptId !== report.attemptId
+                    || variant.sha256 !== report.imageHash) {
+                    fail('review_image_conflict', 'Review must match the current successful attempt and image hash.', 409);
+                }
+                if (latestAgentReview(variant)) fail('review_exists', 'This attempt already has immutable agent findings; do not rejudge it to reset progress.', 409);
+                await imageFile(base, state, variant.id);
+            }
+            const artifacts = [];
+            for (const report of reports) {
+                Object.assign(report, { id: `review-${randomUUID()}`, actor: 'agent-review', createdAt: now(), policyHash: round.agentReview.policyHash });
+                const variant = round.variants.find((item) => item.id === report.imageId);
+                applyAgentReport(variant, report);
+                delete variant.pendingRepair;
+                artifacts.push({ path: path.join('rounds', round.id, 'agent-reviews', `${report.id}.json`), content: json(report) });
+            }
+            refreshAgentReview(round);
+            await commit(base, state, 'agent-review-recorded', { roundId: round.id, reviewIds: reports.map((item) => item.id) }, artifacts);
+            return copy(state);
+        });
+    }
+
+    async function prepareImageRepairs(projectId, input = {}) {
+        plain(input, 'Image repairs');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const round = reviewableRound(state, input.roundId);
+            if (!round.agentReview) fail('review_not_configured', 'Repairs require a bounded agent review policy.', 409);
+            if (round.variants.some((variant) => variant.status === 'generating') || state.feedbackDrafts[round.id]) {
+                fail('review_busy', 'Do not replace images during generation or after human feedback editing has begun.', 409);
+            }
+            if (!Array.isArray(input.repairs) || !input.repairs.length || input.repairs.length > 5
+                || new Set(input.repairs.map((item) => item?.imageId)).size !== input.repairs.length) {
+                fail('invalid_input', 'Prepare 1-5 distinct repairs for failed variants.');
+            }
+            const artifacts = [];
+            for (const item of input.repairs) {
+                plain(item, 'Repair');
+                const variant = round.variants.find((image) => image.id === item.imageId);
+                const review = variant && latestAgentReview(variant);
+                if (round.agentReview.status === 'cancelled' || variant?.reviewStatus !== 'needs-repair'
+                    || !review || review.id !== item.reviewId) {
+                    fail('repair_not_allowed', 'Only current failed, uncapped agent findings permit a repair; passed or blocked images stay unchanged.', 409);
+                }
+                const failed = review.results.filter((result) => result.status === 'fail').map((result) => result.checkId);
+                if (!Array.isArray(item.addresses) || !item.addresses.length
+                    || new Set(item.addresses).size !== item.addresses.length || !item.addresses.every((id) => failed.includes(id))) {
+                    fail('invalid_input', 'A repair must address distinct failed criterion IDs from its review.');
+                }
+                const prompt = text(item.prompt, 'Revised prompt');
+                if (prompt === variant.prompt) fail('invalid_input', 'A repair must change the prompt based on observed defects.');
+                await imageFile(base, state, variant.id);
+                const repair = { id: `repair-${randomUUID()}`, imageId: variant.id, reviewId: review.id,
+                    fromAttemptId: variant.successfulAttemptId, fromImageHash: variant.sha256,
+                    previousPrompt: variant.prompt, prompt, rationale: text(item.rationale, 'Repair rationale', 8000),
+                    addresses: [...item.addresses], createdAt: now() };
+                Object.assign(variant, { prompt, status: 'pending', imagePath: null, successfulAttemptId: null,
+                    sha256: null, pendingRepair: repair });
+                delete variant.error;
+                artifacts.push({ path: path.join('rounds', round.id, 'repairs', `${repair.id}.json`), content: json(repair) });
+            }
+            summarizeRound(round);
+            await commit(base, state, 'image-repairs-prepared', { roundId: round.id }, artifacts);
+            return copy(state);
+        });
+    }
+
+    async function stopAgentReview(projectId, input = {}) {
+        plain(input, 'Stop agent review');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const round = reviewableRound(state, input.roundId);
+            if (!round.agentReview || agentReviewFinished(round)) fail('review_not_active', 'Only an active review can be stopped.', 409);
+            if (round.variants.some((variant) => variant.status === 'generating')) {
+                fail('review_busy', 'Wait for the in-flight paid requests to settle before stopping; do not discard uncertain outcomes.', 409);
+            }
+            for (const variant of round.variants) {
+                if (variant.status === 'succeeded') continue;
+                await restoreSavedAttempt(base, round, variant);
+                delete variant.pendingRepair;
+            }
+            for (const variant of round.variants) {
+                variant.reviewStatus = latestAgentReview(variant)?.verdict === 'passed' ? 'passed' : 'cancelled';
+            }
+            Object.assign(round.agentReview, { status: 'cancelled', stoppedAt: now(), reason: text(input.reason, 'Stop reason', 8000) });
+            summarizeRound(round);
+            await commit(base, state, 'agent-review-stopped', { roundId: round.id, reason: round.agentReview.reason });
+            return copy(state);
+        });
     }
 
     /**
@@ -814,6 +1026,7 @@ export async function createWorkbench({ root, provider } = {}) {
             if (state.rounds.at(-1)?.id !== round.id || state.phase !== round.kind) {
                 fail('round_not_current', 'Only the current unsubmitted round accepts feedback drafts.', 409);
             }
+            if (!agentReviewFinished(round)) fail('agent_review_pending', 'Finish or explicitly stop the optional agent review before editing human ratings.', 409);
             const ratings = validateRatings(round, input.ratings, { partial: true });
             const overall = input.overall === undefined ? '' : input.overall;
             if (typeof overall !== 'string' || overall.length > 32000) {
@@ -840,6 +1053,7 @@ export async function createWorkbench({ root, provider } = {}) {
             if (round.status !== 'complete' || state.rounds.at(-1)?.id !== round.id) {
                 fail('round_incomplete', 'Feedback requires the current round and all five completed images.', 409);
             }
+            if (!agentReviewFinished(round)) fail('agent_review_pending', 'Agent review is still pending. Its findings never substitute for human feedback.', 409);
             if (!['human', 'ai-test'].includes(input.actor) || (input.actor === 'ai-test' && !state.aiTestMode)) {
                 fail('invalid_actor', 'AI-authored feedback requires a project explicitly created in AI test mode.', 403);
             }
@@ -923,9 +1137,17 @@ export async function createWorkbench({ root, provider } = {}) {
         return locked(projectId, async (base, state) => imageFile(base, state, imageId));
     }
 
+    async function resolveAttempt(projectId, imageId, attemptId) {
+        return locked(projectId, async (base, state) => {
+            const { round, variant } = findImage(state, imageId);
+            return attemptFile(base, round, variant, attemptId);
+        });
+    }
+
     return Object.freeze({
         openProject, getState, planRound, generateRound, saveFeedbackDraft, recordFeedback,
         saveSpecification, resolveImage, preflight,
+        configureAgentReview, getAgentReviewPacket, recordAgentReview, prepareImageRepairs, stopAgentReview, resolveAttempt,
         get settings() { return currentSettings(); },
     });
 }

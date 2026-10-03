@@ -4,6 +4,7 @@ import { createWorkbench } from "./core.mjs";
 import { FoundryProvider } from "./foundry.mjs";
 import { createController, startCanvasServer } from "./server.mjs";
 import { openSchema, planSchema, generationSchema, feedbackSchema, specificationSchema, frameworkProposalSchema, contractApprovalSchema } from "./schemas.mjs";
+import { configureAgentReviewSchema, agentReviewPacketSchema, agentReportSchema, imageRepairsSchema, stopAgentReviewSchema } from "./schemas.mjs";
 import { summarizeProject, summarizeState } from "./summary.mjs";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
@@ -46,6 +47,11 @@ session = await joinSession({
             action("preflight", "Check configured Foundry deployment and existing Entra authentication without generating images.", undefined, () => provider.preflight()),
             action("plan_round", "Save exactly five deliberate variants with feedback rationale and optional reference-image IDs; no paid calls.", planSchema, async (projectId, input) => summarizeProject(await workbench.planRound(projectId, input))),
             action("generate_round", "Start the planned five-image batch using Foundry. Paid calls; requires user request or an authorized AI pilot. Returns immediately; read state for progress.", generationSchema, (projectId, input) => controller.generate(projectId, input)),
+            action("configure_agent_review", "Opt in the current unreviewed round to generic evidence-based agent review. Freezes criteria and limits; no paid calls or human ratings.", configureAgentReviewSchema, async (projectId, input) => summarizeProject(await workbench.configureAgentReview(projectId, input))),
+            action("get_agent_review_packet", "Get verified current image files, exact attempt/hash identities, criteria and optional evidence for independent inspection, without generation prompts or prior scores.", agentReviewPacketSchema, (projectId, input) => workbench.getAgentReviewPacket(projectId, input)),
+            action("record_agent_review", "Persist agent-only pass/fail/blocked findings for inspected attempts. Optional image, document and web citations; never human scores or approval.", agentReportSchema, async (projectId, input) => summarizeProject(await workbench.recordAgentReview(projectId, input))),
+            action("prepare_image_repairs", "Save revised prompts for failed, uncapped variants only. Preserves originals and references, invalidates old findings, makes no paid calls. Then generate_round executes pending repairs.", imageRepairsSchema, async (projectId, input) => summarizeProject(await workbench.prepareImageRepairs(projectId, input))),
+            action("stop_agent_review", "Stop an active review without reporting a pass or resetting limits; retain all evidence and restore previous saved images for queued repairs.", stopAgentReviewSchema, async (projectId, input) => summarizeProject(await workbench.stopAgentReview(projectId, input))),
             action("save_specification", "Save approved visual language, canonical scene, camera/interaction scenarios, and acceptance contract before generating consistent materials.", specificationSchema, async (projectId, input) => summarizeProject(await workbench.saveSpecification(projectId, input))),
             action("submit_ai_test_feedback", "Submit explicitly AI-authored test ratings. Only works in a project created with aiTestMode=true; cannot create human approval.", feedbackSchema, async (projectId, input) => summarizeProject((await controller.feedback(projectId, input, "ai-test")).project)),
             action("propose_framework_contract", "Present calibrated scoring, required checks and executable scenarios for explicit review in the canvas. A draft is not permission to run. Calibration IDs/hashes must match this project's saved images.", frameworkProposalSchema, (projectId, input) => controller.proposeFramework(projectId, input)),

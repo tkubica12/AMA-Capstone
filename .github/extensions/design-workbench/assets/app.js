@@ -57,7 +57,9 @@ function showImages(variants) {
     $("viewer-images").replaceChildren(...variants.map((variant) => {
         const figure = node("figure");
         const image = node("img");
-        image.src = `api/image/${encodeURIComponent(variant.id)}`;
+        image.src = variant.attemptId
+            ? `api/attempt/${encodeURIComponent(variant.id)}/${encodeURIComponent(variant.attemptId)}`
+            : `api/image/${encodeURIComponent(variant.id)}`;
         image.alt = variant.title;
         figure.append(node("figcaption", variant.title), image);
         return figure;
@@ -124,6 +126,32 @@ function makeCard(variant, index, rating, readOnly) {
     const details = node("details");
     details.append(node("summary", "Generation prompt & lineage"), node("p", variant.prompt), node("p", `Reference images: ${(variant.referenceIds ?? []).join(", ") || "none - independent exploration"}`));
     body.append(details);
+    if (variant.reviewStatus) {
+        body.append(node("p", `Agent check: ${variant.reviewStatus}${variant.reviewReason ? ` (${variant.reviewReason})` : ""}. Paid attempts: ${variant.attempts?.length ?? 0}.`, "agent-result"));
+        const review = variant.agentReviews?.at(-1);
+        if (review) {
+            const findings = node("details");
+            const current = Boolean(review.attemptId && review.imageHash
+                && review.attemptId === variant.successfulAttemptId && review.imageHash === variant.sha256);
+            findings.append(node("summary", current
+                ? "Current agent findings & evidence (not your ratings)"
+                : "Previous attempt findings - not a review of this image"), node("pre", JSON.stringify(review, null, 2)));
+            body.append(findings);
+        }
+        const history = node("details");
+        history.append(node("summary", "Saved image attempts"));
+        for (const attempt of variant.attempts ?? []) {
+            if (attempt.status !== "succeeded") {
+                history.append(node("p", `Attempt ${attempt.number}: ${attempt.status}${attempt.error?.message ? ` - ${attempt.error.message}` : ""}`));
+                continue;
+            }
+            const button = node("button", `Inspect attempt ${attempt.number}`, "secondary");
+            button.type = "button";
+            button.addEventListener("click", () => showImages([{ ...variant, attemptId: attempt.id }]));
+            history.append(button);
+        }
+        body.append(history);
+    }
     card.append(body);
     card.addEventListener("input", (event) => {
         card.classList.toggle("selected", pick.checked);
@@ -206,7 +234,8 @@ function render(data) {
     const round = rounds.find((entry) => entry.id === currentRoundId);
     const feedback = project.feedback.find((entry) => entry.roundId === round?.id);
     const draft = project.feedbackDrafts?.[round?.id];
-    const canReview = round && round.variants.every((variant) => variant.imagePath) && !feedback && round.id === rounds.at(-1).id;
+    const reviewFinished = !round?.agentReview || ["passed", "capped", "blocked", "cancelled"].includes(round.agentReview.status);
+    const canReview = round && round.variants.every((variant) => variant.imagePath) && reviewFinished && !feedback && round.id === rounds.at(-1).id;
     $("title").textContent = project.title;
     $("brief").textContent = project.brief;
     $("mode").textContent = project.aiTestMode ? "AI PILOT - NOT HUMAN APPROVAL" : "HUMAN-DIRECTED PROJECT";
@@ -224,8 +253,15 @@ function render(data) {
     const running = data.activity.some((job) => job.roundId === currentRoundId && job.status === "running") || round?.variants.some((variant) => variant.status === "generating");
     $("progress").textContent = round ? `${count} / 5 images saved${running ? " - generating" : ""}` : "Waiting for five directions from the agent";
     $("rationale").textContent = round?.rationale ?? "Your brief becomes five distinct visual directions. Scores and written feedback guide the next round.";
-    $("generate").hidden = !round || running || count === 5 || !round.variants.some((variant) => variant.status === "pending");
-    $("retry").hidden = !round || running || !round.variants.some((variant) => /failed|unknown|interrupted/.test(variant.status));
+    const stopped = round?.agentReview && reviewFinished;
+    $("generate").hidden = !round || running || stopped || count === 5 || !round.variants.some((variant) => variant.status === "pending" && variant.reviewStatus !== "capped");
+    $("retry").hidden = !round || running || stopped || !round.variants.some((variant) => /failed|unknown|interrupted/.test(variant.status) && variant.reviewStatus !== "capped");
+    $("agent-review-panel").hidden = !round?.agentReview;
+    $("agent-review-status").textContent = round?.agentReview
+        ? `${round.agentReview.status} | at most ${round.agentReview.maxAttemptsPerVariant} paid attempts per variant (including retries) | stop after ${round.agentReview.noProgressLimit} reviewed repairs without progress${round.agentReview.reason ? ` | ${round.agentReview.reason}` : ""}`
+        : "";
+    $("agent-review-policy").textContent = round?.agentReview ? JSON.stringify(round.agentReview, null, 2) : "";
+    $("stop-review").hidden = !round?.agentReview || reviewFinished || running || Boolean(feedback) || round.id !== rounds.at(-1).id;
     $("feedback-panel").hidden = !canReview;
     $("overall").value = feedback?.overall ?? draft?.overall ?? "";
     const ratings = feedback?.ratings ?? draft?.ratings ?? [];
@@ -313,6 +349,12 @@ $("retry").addEventListener("click", () => perform(async () => {
     if (!confirm("Retry only unsuccessful images? An interrupted request may have been billed without a saved response. This explicitly authorizes new paid requests for those images.")) return;
     await api("generate", { roundId: currentRoundId, retryFailed: true, acknowledgeUnknown: true });
     message("Explicit retry started. Previously saved images will not be regenerated.");
+}));
+$("stop-review").addEventListener("click", () => perform(async () => {
+    if (!confirm("Stop the optional agent review? Remaining defects will stay visible; this does not approve the images or reset the attempt budget.")) return;
+    const data = await api("stop-review", { expectedRevision: snapshot.project.revision, roundId: currentRoundId, reason: "User stopped agent review from the canvas." });
+    render(data);
+    message("Agent review stopped. Its remaining findings and saved attempts were preserved.");
 }));
 $("iterate").addEventListener("click", () => perform(() => submit("iterate")));
 $("approve").addEventListener("click", () => perform(() => submit(snapshot.project.rounds.find((round) => round.id === currentRoundId).kind === "materials" ? "approve-materials" : "approve-direction")));

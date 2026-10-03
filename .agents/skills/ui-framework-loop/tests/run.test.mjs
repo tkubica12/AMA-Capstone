@@ -11,7 +11,7 @@ import { scenarioCapturePlan } from '../scripts/capture-plan.mjs';
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', '..');
 const example = JSON.parse(fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'references', 'acceptance.example.json'), 'utf8'));
 function fixture(t, { aiTestMode = false, limits, testFixture = aiTestMode } = {}) {
-  const workspaceRoot = path.join(repository, 'tools', 'ui-framework-pilot', 'output', 'unit-tests', randomUUID());
+  const workspaceRoot = path.join(repository, 'tools', 'ui-framework-tools', 'output', 'unit-tests', randomUUID());
   const options = { workspaceRoot, projectId: 'test-city', testFixture };
   const root = projectPath(workspaceRoot, options.projectId);
   const write = (relative, content) => {
@@ -23,7 +23,7 @@ function fixture(t, { aiTestMode = false, limits, testFixture = aiTestMode } = {
   contract.visual.calibration = { status: 'approved', actor: contract.approval.actor, examples: [{ id: 'low', score: 55, imageHash: 'a'.repeat(64), reason: 'Insufficient contrast' }, { id: 'good', score: 90, imageHash: 'b'.repeat(64), reason: 'Approved coherent finish' }] };
   if (limits) contract.limits = { ...contract.limits, ...limits };
   write('project.json', { schemaVersion: 1, projectId: options.projectId, title: 'Synthetic harness test', revision: 7, phase: 'handoff', aiTestMode, approvedDirectionIds: ['direction'], approvedMaterialIds: ['material'], rounds: [{ variants: [{ id: 'direction', imagePath: 'images/direction.png' }, { id: 'material', imagePath: 'images/material.png' }] }], specification: { styleGuide: 'test', scene: 'test', scenarios: 'test', acceptance: 'test' } });
-  // Unit tests exercise binding/dimension validation, not image quality. Browser tests supply real rendered PNGs.
+  // These synthetic bytes exercise binding/dimension validation, not image quality.
   const png = Buffer.alloc(33);
   Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]).copy(png);
   png.writeUInt32BE(1920, 16); png.writeUInt32BE(1080, 20);

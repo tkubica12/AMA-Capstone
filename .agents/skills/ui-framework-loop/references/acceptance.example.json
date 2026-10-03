@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "intent": "Harborlight: original finite low U-shaped miniature coastal model, three slate city clusters, cylindrical beacon, single arched bridge and single glass dome. Navy/slate materials, warm windows, cyan routes, amber moving markers and modest readable DOM controls. Canonical scene relationships win over inconsistent generated views; coherent original 3D may surpass the concept art. No business KPIs, slogans, game assets or reference images as scene backgrounds.",
+  "intent": "Unapproved schema example only. Replace with the chosen project's reviewed visual intent, entity relationships, UI boundaries and required behavior. No previous test project's scene, scores or approval applies.",
   "approval": {"actor":null,"approvedAt":null},
   "visual": {
     "minimumScore": 85,
@@ -15,32 +15,30 @@
       ]
     },
     "dimensions":[
-      {"id":"composition","weight":3,"description":"Balanced original diorama, readable silhouettes, useful visual hierarchy without UI occlusion."},
+      {"id":"composition","weight":3,"description":"Balanced spatial context, readable silhouettes, useful visual hierarchy without UI occlusion."},
       {"id":"coherence","weight":3,"description":"Consistent materials, lighting and architectural scale; resolve inconsistent generated details in favor of approved intent."},
       {"id":"craft","weight":2,"description":"Crisp geometry, comfortable typography, purposeful details and no broken surfaces."},
       {"id":"usability","weight":2,"description":"Selection, landmarks, routes and camera affordances are visually legible across required views."}
     ],
     "invariants":[
-      {"id":"real-3d","description":"Real 3D city with view-dependent parallax; a reference image cannot substitute for the scene."},
+      {"id":"real-3d","description":"Real 3D geometry with view-dependent parallax; a reference image cannot substitute for the scene."},
       {"id":"approved-language","description":"Preserve approved material/color/scene identity; propose substantive design deviations for human approval."},
-      {"id":"readable-selection","description":"Selected city/landmark remains visible and is reflected in the DOM detail card."}
+      {"id":"readable-selection","description":"Selected entity remains visible and is reflected in the DOM detail panel."}
     ]
   },
   "checks":[
     {"id":"orbit","measure":"camera position displacement after a pointer drag in world units","operator":"gte","value":1},
     {"id":"pan","measure":"target displacement after a right-button drag in world units","operator":"gte","value":0.5},
     {"id":"zoom","measure":"absolute zoom change after wheel input","operator":"gte","value":0.05},
-    {"id":"picking","measure":"distinct city/landmark pointer-raycast selections with triangle evidence","operator":"gte","value":3},
+    {"id":"picking","measure":"distinct entity pointer-raycast selections with triangle evidence","operator":"gte","value":3},
     {"id":"event-contract","measure":"validated entity-select events with entityId, entityType, sceneId and pointer-raycast origin","operator":"gte","value":3},
     {"id":"camera-presets","measure":"distinct DOM preset controls matching approved camera state","operator":"gte","value":3},
     {"id":"animation","measure":"changed rendered marker-region pixels after a real-time animation interval","operator":"gte","value":10},
     {"id":"scene-loading","measure":"successful data import plus invalid-schema rejection checks","operator":"gte","value":2},
     {"id":"real-geometry","measure":"rendered triangles in the world overview","operator":"gte","value":10000},
     {"id":"motion-displacement","measure":"maximum visible marker displacement in screen pixels after real animation","operator":"gte","value":3},
-    {"id":"keyboard-selection","measure":"city and landmark selections exercised with focused DOM buttons and keyboard Enter","operator":"gte","value":2},
-    {"id":"layer-controls","measure":"route, marker and label visibility controls exercised and restored","operator":"gte","value":3},
-    {"id":"route-dome-clearance","measure":"minimum sampled world-space road-edge clearance from the fixed 2.05-radius dome plinth","operator":"gte","value":0.5},
-    {"id":"water-channel-clearance","measure":"minimum sampled marker-ring clearance inside conservative water corridor x[-3.2,3.2], z[-5.8,8.2]","operator":"gte","value":0.5}
+    {"id":"keyboard-selection","measure":"entity selections exercised with focused DOM buttons and keyboard Enter","operator":"gte","value":2},
+    {"id":"layer-controls","measure":"route, marker and label visibility controls exercised and restored","operator":"gte","value":3}
   ],
   "captures":{
     "width":1920,"height":1080,"seed":1729,
@@ -48,10 +46,8 @@
     "frames":[
       {"id":"world-overview","kind":"overview","time":0,"camera":{"position":[26,24,30],"target":[0,0,0],"zoom":1},"selectedId":null},
       {"id":"across-bay","kind":"angle","time":0,"camera":{"position":[-26,22,-28],"target":[0,0,0],"zoom":1},"selectedId":null},
-      {"id":"harbor-detail","kind":"detail","time":0,"camera":{"position":[-17,10,17],"target":[-9,1,5],"zoom":1.8},"selectedId":null},
-      {"id":"selected-beacon","kind":"selected","time":0,"camera":{"position":[-17,10,17],"target":[-9,1,5],"zoom":1.8},"selectedId":"harbor-beacon"},
-      {"id":"bridge-selected","kind":"selected","time":0,"camera":{"position":[12,14,18],"target":[0,1,-4],"zoom":1.5},"selectedId":"arched-bridge"},
-      {"id":"conservatory-detail","kind":"detail","time":0,"camera":{"position":[22,14,21],"target":[9,1,5],"zoom":1.8},"selectedId":"glass-conservatory"},
+      {"id":"entity-detail","kind":"detail","time":0,"camera":{"position":[-17,10,17],"target":[-9,1,5],"zoom":1.8},"selectedId":null},
+      {"id":"selected-entity","kind":"selected","time":0,"camera":{"position":[-17,10,17],"target":[-9,1,5],"zoom":1.8},"selectedId":"example-entity"},
       {"id":"route-at-three","kind":"animation","time":3,"camera":{"position":[26,24,30],"target":[0,0,0],"zoom":1},"selectedId":null},
       {"id":"route-at-six","kind":"animation","time":6,"camera":{"position":[26,24,30],"target":[0,0,0],"zoom":1},"selectedId":null},
       {"id":"held-out-south","kind":"held-out","time":4,"camera":{"position":[-22,18,-24],"target":[0,0,0],"zoom":1.1},"selectedId":null}
@@ -59,7 +55,7 @@
   },
   "humanScenarios":[
     {"id":"free-navigation","description":"Freely orbit, pan and zoom; try viewpoints absent from screenshots."},
-    {"id":"entity-selection","description":"Select cities and landmarks; verify detail text and selection state."},
+    {"id":"entity-selection","description":"Select entities; verify detail text and selection state."},
     {"id":"motion-review","description":"Watch live routes for continuity, occlusion, pacing and smoothness; test pause and resume."},
     {"id":"design-review","description":"Confirm overall quality, intended style and any deviations from concept material."}
   ],

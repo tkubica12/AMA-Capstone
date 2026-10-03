@@ -100,3 +100,35 @@ test("contract summary preserves draft and approval identities without duplicati
     assert.equal(state.frameworkProposal.contract, contract);
     assert.equal(state.frameworkContractApproval.scenarios, scenarios);
 });
+
+test("summary exposes review stopping state, exact current attempts and latest agent findings separately from human feedback", () => {
+    const review = { id: "review-1", actor: "agent-review", attemptId: "attempt-5", imageHash: "a".repeat(64), verdict: "needs-repair" };
+    const state = {
+        project: {
+            projectId: "studio", rounds: [{
+                id: "round-1", agentReview: { status: "capped", maxAttemptsPerVariant: 5, noProgressLimit: 3 },
+                variants: [{ id: "image-1", successfulAttemptId: "attempt-5", sha256: review.imageHash,
+                    attempts: [{}, {}, {}, {}, {}], reviewStatus: "capped", reviewReason: "attempt-limit", noProgress: 0,
+                    agentReviews: [review] }],
+            }], feedback: [], approvedDirectionIds: [], approvedMaterialIds: [],
+        }, framework: null,
+    };
+    const summary = summarizeState(state);
+    assert.equal(summary.project.rounds[0].agentReview.status, "capped");
+    assert.equal(summary.project.rounds[0].variants[0].attemptsUsed, 5);
+    assert.equal(summary.project.rounds[0].variants[0].successfulAttemptId, "attempt-5");
+    assert.deepEqual(summary.project.rounds[0].variants[0].latestAgentReview, review);
+    assert.equal(summary.project.rounds[0].variants[0].latestAgentReviewIsCurrent, true);
+    assert.equal(summary.project.latestFeedback, null);
+    assert.deepEqual(summary.project.approvedDirectionIds, []);
+    const variant = state.project.rounds[0].variants[0];
+    variant.successfulAttemptId = "attempt-6";
+    assert.equal(summarizeState(state).project.rounds[0].variants[0].latestAgentReviewIsCurrent, false);
+    variant.successfulAttemptId = review.attemptId;
+    variant.sha256 = "b".repeat(64);
+    assert.equal(summarizeState(state).project.rounds[0].variants[0].latestAgentReviewIsCurrent, false);
+    variant.agentReviews = [];
+    const unreviewed = summarizeState(state).project.rounds[0].variants[0];
+    assert.equal(unreviewed.latestAgentReviewIsCurrent, false);
+    assert.equal(unreviewed.latestAgentReview, null);
+});

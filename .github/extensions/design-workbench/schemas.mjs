@@ -5,6 +5,53 @@ const object = (properties, required = Object.keys(properties)) => ({
     type: "object", properties, required, additionalProperties: false,
 });
 
+const hash = { type: "string", pattern: "^[a-f0-9]{64}$" };
+const evidence = {
+    type: "array", maxItems: 32, items: object({
+        id, kind: { enum: ["image", "document", "web"] },
+        locator: { type: "string", minLength: 1, maxLength: 4000 },
+        description: { type: "string", minLength: 1, maxLength: 6000 },
+        sha256: hash,
+    }, ["id", "kind", "locator", "description"]),
+};
+export const agentReviewPolicySchema = object({
+    criteria: { type: "array", minItems: 1, maxItems: 32, items: object({
+        id, passCondition: { type: "string", minLength: 1, maxLength: 6000 },
+    }) },
+    evidence,
+    maxAttemptsPerVariant: { type: "integer", minimum: 1, maximum: 5, default: 5 },
+    noProgressLimit: { type: "integer", minimum: 1, maximum: 3, default: 3 },
+}, ["criteria"]);
+
+export const configureAgentReviewSchema = object({ expectedRevision: revision, roundId: id, policy: agentReviewPolicySchema });
+export const agentReviewPacketSchema = object({
+    roundId: id, imageIds: { type: "array", minItems: 1, maxItems: 5, uniqueItems: true, items: id },
+}, ["roundId"]);
+export const agentReportSchema = object({
+    expectedRevision: revision, roundId: id,
+    reviews: { type: "array", minItems: 1, maxItems: 5, items: object({
+        imageId: id, attemptId: id, imageHash: hash,
+        checker: { type: "string", minLength: 1, maxLength: 200 },
+        evidence,
+        results: { type: "array", minItems: 1, maxItems: 32, items: object({
+            checkId: id, status: { enum: ["pass", "fail", "blocked"] },
+            observation: { type: "string", minLength: 1, maxLength: 6000 },
+            evidenceIds: { type: "array", minItems: 1, maxItems: 32, uniqueItems: true, items: id },
+        }) },
+    }, ["imageId", "attemptId", "imageHash", "checker", "results"]) },
+});
+export const imageRepairsSchema = object({
+    expectedRevision: revision, roundId: id,
+    repairs: { type: "array", minItems: 1, maxItems: 5, items: object({
+        imageId: id, reviewId: id, prompt: text,
+        rationale: { type: "string", minLength: 1, maxLength: 8000 },
+        addresses: { type: "array", minItems: 1, maxItems: 32, uniqueItems: true, items: id },
+    }) },
+});
+export const stopAgentReviewSchema = object({
+    expectedRevision: revision, roundId: id, reason: { type: "string", minLength: 1, maxLength: 8000 },
+});
+
 export const openSchema = object({
     projectId: { type: "string", pattern: "^[a-z0-9][a-z0-9-]{0,63}$" },
     title: { type: "string", maxLength: 200 },
@@ -16,6 +63,7 @@ export const planSchema = object({
     expectedRevision: revision,
     kind: { enum: ["exploration", "materials"] },
     rationale: text,
+    agentReview: agentReviewPolicySchema,
     settings: object({
         model: { type: "string", minLength: 1, maxLength: 128 },
         size: { type: "string", pattern: "^[0-9]+x[0-9]+$" },

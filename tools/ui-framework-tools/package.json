@@ -1,0 +1,20 @@
+{
+  "name": "ui-framework-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared UI-framework verification utilities and design-workbench browser dependencies",
+  "scripts": {
+    "serve": "node scripts/server.mjs",
+    "test": "node --test tests/*.test.mjs ../../.agents/skills/ui-framework-loop/tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

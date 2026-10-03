@@ -1009,6 +1009,331 @@ test('first audit entry can recover a torn append and old transactions cannot ro
     assert.equal(JSON.parse(await readFile(path.join(f.base, 'project.json'))).revision, state.revision);
 });
 
+const reviewPolicy = (options = {}) => ({
+    criteria: [
+        { id: 'layout', passCondition: 'Required controls keep their intended relative positions.' },
+        { id: 'clarity', passCondition: 'The primary action is unobstructed and readable.' },
+    ], ...options,
+});
+
+async function reviewedGeneration(f, policy = reviewPolicy()) {
+    const state = await f.service.planRound(f.state.projectId, plan(f.state.revision, { agentReview: policy }));
+    return f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+}
+
+function agentReports(state, failCount = 0, imageIds) {
+    const round = state.rounds.at(-1);
+    const selected = imageIds ?? round.variants.filter((item) => item.reviewStatus === 'awaiting-review').map((item) => item.id);
+    return {
+        expectedRevision: state.revision, roundId: round.id,
+        reviews: selected.map((id) => {
+            const image = round.variants.find((item) => item.id === id);
+            return {
+                imageId: id, attemptId: image.successfulAttemptId, imageHash: image.sha256,
+                checker: 'mock-independent-reviewer',
+                results: round.agentReview.criteria.map((criterion, index) => ({
+                    checkId: criterion.id, status: index < failCount ? 'fail' : 'pass',
+                    observation: index < failCount ? 'Synthetic defect in a mock test image.' : 'Synthetic passing observation.',
+                    evidenceIds: ['generated-image'],
+                })),
+            };
+        }),
+    };
+}
+
+function imageRepairs(state, imageIds) {
+    const round = state.rounds.at(-1);
+    return {
+        expectedRevision: state.revision, roundId: round.id,
+        repairs: round.variants.filter((item) => imageIds ? imageIds.includes(item.id) : item.reviewStatus === 'needs-repair').map((image) => ({
+            imageId: image.id, reviewId: image.agentReviews.at(-1).id,
+            prompt: `${image.prompt}\nCorrect observed defect in attempt ${image.attempts.length}; preserve every passing criterion.`,
+            rationale: 'Address the reported defect, keeping the original composition.',
+            addresses: image.agentReviews.at(-1).results.filter((item) => item.status === 'fail').map((item) => item.checkId),
+        })),
+    };
+}
+
+test('optional generic review needs no map or external evidence and rejects invalid policies before generation', async (t) => {
+    const f = await fixture(t);
+    for (const policy of [
+        reviewPolicy({ criteria: [] }), reviewPolicy({ maxAttemptsPerVariant: 6 }),
+        reviewPolicy({ maxAttemptsPerVariant: 0 }), reviewPolicy({ noProgressLimit: 4 }),
+        reviewPolicy({ evidence: [{ id: 'source', kind: 'web', locator: 'file:///private', description: 'Invalid source' }] }),
+        reviewPolicy({ criteria: [reviewPolicy().criteria[0], reviewPolicy().criteria[0]] }),
+        reviewPolicy({ actor: 'human' }),
+    ]) {
+        await assert.rejects(f.service.planRound(f.state.projectId, plan(f.state.revision, { agentReview: policy })), { code: 'invalid_agent_review' });
+    }
+    assert.equal(f.calls.length, 0);
+    let state = await reviewedGeneration(f);
+    assert.equal(state.rounds[0].agentReview.status, 'awaiting-review');
+    assert.deepEqual(state.rounds[0].agentReview.evidence, []);
+    assert.equal(state.rounds[0].agentReview.maxAttemptsPerVariant, 5);
+    assert.equal(state.rounds[0].agentReview.noProgressLimit, 3);
+    const packet = await f.service.getAgentReviewPacket(state.projectId, { roundId: state.rounds[0].id });
+    assert.equal(packet.images.length, 5);
+    assert.equal(packet.images[0].imageHash, state.rounds[0].variants[0].sha256);
+    assert.equal('prompt' in packet.images[0], false);
+    assert.equal('agentReviews' in packet.images[0], false);
+    assert.equal('ratings' in packet, false);
+    await assert.rejects(f.service.recordFeedback(state.projectId, feedback(state)), { code: 'agent_review_pending' });
+    const pendingDraft = feedback(state);
+    delete pendingDraft.actor;
+    delete pendingDraft.decision;
+    await assert.rejects(f.service.saveFeedbackDraft(state.projectId, pendingDraft), { code: 'agent_review_pending' });
+    state = await f.service.recordAgentReview(state.projectId, agentReports(state));
+    assert.equal(state.rounds[0].agentReview.status, 'passed');
+    assert.equal(state.feedback.length, 0);
+    assert.deepEqual(state.approvedDirectionIds, []);
+    assert(state.rounds[0].variants.every((item) => item.agentReviews[0].actor === 'agent-review'));
+    state = await f.service.recordFeedback(state.projectId, feedback(state));
+    assert.equal(state.feedback[0].actor, 'human');
+});
+
+test('agent findings bind exact attempts and hashes, require full checks, and optionally cite other evidence', async (t) => {
+    const f = await fixture(t);
+    let state = await reviewedGeneration(f, reviewPolicy({
+        evidence: [{ id: 'manual', kind: 'document', locator: 'fixture-manual.txt', description: 'Mock local requirements.' }],
+    }));
+    const id = state.rounds[0].variants[0].id;
+    for (const patch of [
+        { attemptId: 'attempt-other' }, { imageHash: '0'.repeat(64) },
+        { actor: 'human' }, { score: 10 }, { results: [] },
+    ]) {
+        const input = agentReports(state, 0, [id]);
+        Object.assign(input.reviews[0], patch);
+        await assert.rejects(f.service.recordAgentReview(state.projectId, input));
+    }
+    const unknownEvidence = agentReports(state, 0, [id]);
+    unknownEvidence.reviews[0].results[0].evidenceIds = ['not-inspected'];
+    await assert.rejects(f.service.recordAgentReview(state.projectId, unknownEvidence), { code: 'invalid_agent_review' });
+    const valid = agentReports(state, 0, [id]);
+    valid.reviews[0].evidence = [{ id: 'public-doc', kind: 'web', locator: 'https://example.org/design', description: 'Synthetic citation; no live retrieval in this test.' }];
+    valid.reviews[0].results[0].evidenceIds = ['generated-image', 'manual', 'public-doc'];
+    state = await f.service.recordAgentReview(state.projectId, valid);
+    const record = state.rounds[0].variants[0].agentReviews[0];
+    assert.equal(record.evidence[0].kind, 'web');
+    await assert.rejects(f.service.recordAgentReview(state.projectId, { ...valid, expectedRevision: state.revision }), { code: 'review_exists' });
+    await assert.rejects(f.service.recordAgentReview(state.projectId, valid), { code: 'revision_conflict' });
+    assert.equal(f.calls.length, 5);
+});
+
+test('only failed variants regenerate; all originals, prompt provenance, settings and unchanged passes survive', async (t) => {
+    const f = await fixture(t);
+    let state = await reviewedGeneration(f);
+    const roundId = state.rounds[0].id;
+    const first = structuredClone(state.rounds[0].variants[0]);
+    const reports = agentReports(state);
+    reports.reviews[0].results[0].status = 'fail';
+    state = await f.service.recordAgentReview(state.projectId, reports);
+    const preserved = structuredClone(state.rounds[0].variants.slice(1));
+    const originalPlan = await readFile(path.join(f.base, 'rounds', roundId, 'plan.json'));
+    const passedRepair = imageRepairs(state, [preserved[0].id]);
+    await assert.rejects(f.service.prepareImageRepairs(state.projectId, passedRepair), { code: 'repair_not_allowed' });
+    state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+    assert.equal(f.calls.length, 5);
+    assert.equal(state.rounds[0].variants[0].reviewStatus, 'awaiting-generation');
+    assert.deepEqual(state.rounds[0].variants[0].referenceIds, first.referenceIds);
+    assert.equal(await f.service.resolveAttempt(state.projectId, first.id, first.successfulAttemptId), path.join(f.base, first.imagePath));
+    const resumed = await createWorkbench({ root: f.root, provider: f.provider });
+    state = await resumed.generateRound(state.projectId, { roundId });
+    assert.equal(f.calls.length, 6);
+    const replacement = state.rounds[0].variants[0];
+    assert.notEqual(replacement.successfulAttemptId, first.successfulAttemptId);
+    assert.equal(replacement.reviewStatus, 'awaiting-review');
+    assert.equal(replacement.attempts[1].prompt, f.calls[5].prompt);
+    assert.equal(replacement.attempts[1].repair.fromAttemptId, first.successfulAttemptId);
+    assert.deepEqual(f.calls[5].settings, state.rounds[0].settings);
+    assert.deepEqual(state.rounds[0].variants.slice(1), preserved);
+    assert.deepEqual(await readFile(path.join(f.base, 'rounds', roundId, 'plan.json')), originalPlan);
+    const packet = await resumed.getAgentReviewPacket(state.projectId, { roundId });
+    assert.equal(packet.images.length, 1);
+    const stale = agentReports(state, 0, [first.id]);
+    stale.reviews[0].attemptId = first.successfulAttemptId;
+    await assert.rejects(resumed.recordAgentReview(state.projectId, stale), { code: 'review_image_conflict' });
+    state = await resumed.recordAgentReview(state.projectId, agentReports(state));
+    assert.equal(state.rounds[0].agentReview.status, 'passed');
+    assert.equal(state.rounds[0].variants[0].agentReviews.length, 2);
+    assert.deepEqual(await readFile(path.join(f.base, first.imagePath)), buffer);
+});
+
+test('five-attempt ceiling includes the first batch and permits at most 25 paid calls, even across resume', async (t) => {
+    const f = await fixture(t);
+    let state = await reviewedGeneration(f, reviewPolicy({
+        criteria: Array.from({ length: 5 }, (_, index) => ({ id: `check-${index}`, passCondition: `Mock mandatory condition ${index}.` })),
+    }));
+    for (let attempt = 1; attempt <= 5; attempt++) {
+        state = await f.service.recordAgentReview(state.projectId, agentReports(state, 6 - attempt));
+        if (attempt < 5) {
+            state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+            state = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+        }
+    }
+    assert.equal(f.calls.length, 25);
+    assert.equal(state.rounds[0].agentReview.status, 'capped');
+    assert(state.rounds[0].variants.every((item) => item.attempts.length === 5 && item.reviewReason === 'attempt-limit'));
+    const resumed = await createWorkbench({ root: f.root, provider: f.provider });
+    await assert.rejects(resumed.prepareImageRepairs(state.projectId, imageRepairs(state, [state.rounds[0].variants[0].id])), { code: 'repair_not_allowed' });
+    await assert.rejects(resumed.configureAgentReview(state.projectId, {
+        expectedRevision: state.revision, roundId: state.rounds[0].id, policy: reviewPolicy(),
+    }), { code: 'review_already_configured' });
+    await resumed.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true, acknowledgeUnknown: true });
+    assert.equal(f.calls.length, 25);
+    assert.equal((await resumed.getState(state.projectId)).rounds[0].agentReview.status, 'capped');
+    assert.equal(state.feedback.length, 0);
+});
+
+test('repeated defects and swaps of passing checks do not count as progress', async (t) => {
+    const f = await fixture(t);
+    let state = await reviewedGeneration(f, reviewPolicy({ noProgressLimit: 2 }));
+    const id = state.rounds[0].variants[0].id;
+    const reports = agentReports(state);
+    reports.reviews[0].results[0].status = 'fail';
+    state = await f.service.recordAgentReview(state.projectId, reports);
+    for (let repair = 1; repair <= 2; repair++) {
+        state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+        state = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+        const input = agentReports(state, 0, [id]);
+        input.reviews[0].results[repair % 2].status = 'fail';
+        state = await f.service.recordAgentReview(state.projectId, input);
+    }
+    assert.equal(f.calls.length, 7);
+    assert.equal(state.rounds[0].agentReview.status, 'capped');
+    assert.equal(state.rounds[0].variants[0].reviewReason, 'no-progress-limit');
+    assert.equal(state.rounds[0].variants[0].noProgress, 2);
+});
+
+test('blocked checks and cancelled reviews are not passes or authorization for repairs', async (t) => {
+    const f = await fixture(t);
+    let state = await reviewedGeneration(f);
+    const reports = agentReports(state);
+    reports.reviews[0].results[0].status = 'blocked';
+    reports.reviews[0].results[0].observation = 'Required evidence could not be inspected.';
+    state = await f.service.recordAgentReview(state.projectId, reports);
+    assert.equal(state.rounds[0].agentReview.status, 'blocked');
+    await assert.rejects(f.service.prepareImageRepairs(state.projectId, imageRepairs(state, [state.rounds[0].variants[0].id])), { code: 'repair_not_allowed' });
+    const other = await fixture(t);
+    let active = await reviewedGeneration(other);
+    const initial = active.rounds[0].variants[0];
+    const failed = agentReports(active);
+    failed.reviews[0].results[0].status = 'fail';
+    active = await other.service.recordAgentReview(active.projectId, failed);
+    active = await other.service.prepareImageRepairs(active.projectId, imageRepairs(active));
+    active = await other.service.stopAgentReview(active.projectId, {
+        expectedRevision: active.revision, roundId: active.rounds[0].id, reason: 'User cancelled the mock loop.',
+    });
+    assert.equal(active.rounds[0].agentReview.status, 'cancelled');
+    assert.equal(active.rounds[0].status, 'complete');
+    assert.equal(active.rounds[0].variants[0].successfulAttemptId, initial.successfulAttemptId);
+    assert.equal(active.rounds[0].variants[0].prompt, initial.prompt);
+    assert.equal(other.calls.length, 5);
+    await other.service.generateRound(active.projectId, { roundId: active.rounds[0].id });
+    assert.equal(other.calls.length, 5);
+    assert.equal(active.feedback.length, 0);
+    assert.deepEqual(active.approvedDirectionIds, []);
+});
+
+test('failed and unknown transport reservations consume review budget and still need explicit retry acknowledgment', async (t) => {
+    const f = await fixture(t, async () => {
+        throw new FoundryError('unknown_outcome', 'Mock unknown outcome.', { unknownOutcome: true });
+    });
+    const planned = await f.service.planRound(f.state.projectId, plan(f.state.revision, { agentReview: reviewPolicy({ maxAttemptsPerVariant: 2 }) }));
+    let state = await f.service.generateRound(planned.projectId, { roundId: planned.rounds[0].id });
+    assert.equal(f.calls.length, 5);
+    await assert.rejects(f.service.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true }), { code: 'unknown_acknowledgement_required' });
+    state = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true, acknowledgeUnknown: true });
+    assert.equal(f.calls.length, 10);
+    assert.equal(state.rounds[0].agentReview.status, 'capped');
+    await assert.rejects(f.service.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true, acknowledgeUnknown: true }), { code: 'review_capped' });
+    assert.equal(f.calls.length, 10);
+    assert(state.rounds[0].variants.every((item) => item.attempts[1].acknowledgedUnknown));
+});
+
+test('capped unknown repair restores known artwork without losing its uncertain charge or failed review', async (t) => {
+    const f = await fixture(t, async (_request, number) => {
+        if (number > 5) throw new FoundryError('unknown_outcome', 'Synthetic uncertain repair.', { unknownOutcome: true });
+        return { buffer, extension: 'png' };
+    });
+    let state = await reviewedGeneration(f, reviewPolicy({ maxAttemptsPerVariant: 2 }));
+    const first = structuredClone(state.rounds[0].variants[0]);
+    const reports = agentReports(state);
+    reports.reviews[0].results[0].status = 'fail';
+    state = await f.service.recordAgentReview(state.projectId, reports);
+    state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+    state = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+    const restored = state.rounds[0].variants[0];
+    assert.equal(state.rounds[0].status, 'complete');
+    assert.equal(state.rounds[0].agentReview.status, 'capped');
+    assert.equal(restored.reviewStatus, 'capped');
+    assert.equal(restored.successfulAttemptId, first.successfulAttemptId);
+    assert.equal(restored.prompt, first.prompt);
+    assert.equal(restored.attempts.length, 2);
+    assert.equal(restored.attempts[1].status, 'unknown');
+    assert.equal(restored.attempts[1].error.unknownOutcome, true);
+    assert.equal(restored.agentReviews[0].verdict, 'needs-repair');
+    assert.equal(await f.service.resolveImage(state.projectId, first.id), path.join(f.base, first.imagePath));
+    await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id, retryFailed: true, acknowledgeUnknown: true });
+    assert.equal(f.calls.length, 6);
+});
+
+test('review policy drift is rejected and explicit pre-generation cancellation prevents paid work', async (t) => {
+    const f = await fixture(t);
+    let state = await f.service.planRound(f.state.projectId, plan(f.state.revision, { agentReview: reviewPolicy() }));
+    state = await f.service.stopAgentReview(state.projectId, {
+        expectedRevision: state.revision, roundId: state.rounds[0].id, reason: 'Stop before spending.',
+    });
+    await assert.rejects(f.service.generateRound(state.projectId, { roundId: state.rounds[0].id }), { code: 'review_stopped' });
+    assert.equal(f.calls.length, 0);
+    const saved = await readFile(path.join(f.base, 'project.json'));
+    state.rounds[0].agentReview.criteria[0].passCondition = 'Weakened requirement.';
+    await writeFile(path.join(f.base, 'project.json'), JSON.stringify(state));
+    await assert.rejects(f.service.getState(state.projectId), { code: 'invalid_storage' });
+    await writeFile(path.join(f.base, 'project.json'), saved);
+});
+
+test('material review packets bind selected original references and the generation specification', async (t) => {
+    const f = await fixture(t);
+    let state = await planMaterials(f);
+    const roundId = state.rounds.at(-1).id;
+    state = await f.service.configureAgentReview(state.projectId, {
+        expectedRevision: state.revision, roundId, policy: reviewPolicy(),
+    });
+    state = await f.service.generateRound(state.projectId, { roundId });
+    const packet = await f.service.getAgentReviewPacket(state.projectId, { roundId });
+    assert.deepEqual(packet.specification, state.rounds.at(-1).specificationSnapshot);
+    assert.equal(packet.images[0].references[0].imageId, state.approvedDirectionIds[0]);
+    state = await f.service.recordAgentReview(state.projectId, agentReports(state, 1));
+    const references = structuredClone(state.rounds.at(-1).variants[0].referenceLineage);
+    state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+    state = await f.service.generateRound(state.projectId, { roundId });
+    assert.deepEqual(state.rounds.at(-1).variants[0].referenceLineage, references);
+    assert.equal(f.calls.at(-1).references.length, 1);
+});
+
+test('review opt-in on existing output preserves prior paid counts and cannot mutate human feedback or drafts', async (t) => {
+    const f = await fixture(t);
+    let state = await completeExploration(f);
+    assert.equal(state.rounds[0].agentReview, undefined);
+    state = await f.service.configureAgentReview(state.projectId, {
+        expectedRevision: state.revision, roundId: state.rounds[0].id, policy: reviewPolicy({ maxAttemptsPerVariant: 1 }),
+    });
+    state = await f.service.recordAgentReview(state.projectId, agentReports(state, 1));
+    assert.equal(state.rounds[0].agentReview.status, 'capped');
+    assert.equal(f.calls.length, 5);
+    state = await f.service.recordFeedback(state.projectId, feedback(state));
+    await assert.rejects(f.service.prepareImageRepairs(state.projectId, imageRepairs(state, [state.rounds[0].variants[0].id])), { code: 'round_not_current' });
+    const other = await fixture(t);
+    let draft = await completeExploration(other);
+    const input = feedback(draft);
+    draft = await other.service.saveFeedbackDraft(draft.projectId, {
+        expectedRevision: draft.revision, roundId: input.roundId, ratings: input.ratings, overall: input.overall,
+    });
+    await assert.rejects(other.service.configureAgentReview(draft.projectId, {
+        expectedRevision: draft.revision, roundId: draft.rounds[0].id, policy: reviewPolicy(),
+    }), { code: 'review_busy' });
+});
+
 test('symlink/junction project paths cannot escape the repository', async (t) => {
     const f = await fixture(t);
     const outside = path.join(f.root, 'outside');

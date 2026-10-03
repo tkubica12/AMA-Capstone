@@ -9,7 +9,7 @@ import { FoundryProvider } from "./foundry.mjs";
 const { values } = parseArgs({ options: { project: { type: "string" }, round: { type: "string" } } });
 if (!values.project || !values.round) throw new Error("--project and --round are required.");
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const require = createRequire(new URL("../../../tools/ui-framework-pilot/package.json", import.meta.url));
+const require = createRequire(new URL("../../../tools/ui-framework-tools/package.json", import.meta.url));
 const { chromium } = require("@playwright/test");
 const workbench = await createWorkbench({ root, provider: new FoundryProvider({ root }) });
 const project = await workbench.getState(values.project);

@@ -60,6 +60,45 @@ authorized AI pilot. It returns immediately. Read state later to inspect each
 image's progress; do not issue a duplicate batch. Do other independent work
 while generation runs. The round is ready only when all five images are saved.
 
+## Optional agent feedback and repair
+
+When requested or useful for concrete requirements, propose an **opt-in**
+post-generation review within the same five-variant round. Do not make it a
+mandatory step for every brief. Read `references\agent-review.md` when using it.
+Configure `plan_round.agentReview`, or `configure_agent_review` on the current
+unsubmitted round, with observable criteria derived from the brief and the
+authorized repair budget. Do not infer permission for extra paid requests from
+permission for a single batch. No map, internet source, or external image is
+required: a reviewer may use the generated image alone, selected references,
+local documents, or appropriate public evidence when it helps verify a claim.
+
+Get the verified `get_agent_review_packet` and have one independent capable
+multimodal reviewer inspect the saved images needing review. Do not give it the
+builder's prompts, justifications, previous judgments, or human scores.
+Record findings with `record_agent_review`; these are `actor: "agent-review"`,
+not human ratings or AI-test approval. Use only actual inspected evidence.
+For actionable failures, use `prepare_image_repairs` to save targeted revised
+prompts, preserving the variant's purpose, liked layout, settings and reference
+IDs. Then `generate_round` generates only pending repairs, not a new round.
+Recheck every criterion on replaced images; unchanged passed images keep their
+hash-bound evidence. The skill's agent drives this flow through separate tools;
+the extension does not independently launch reviewers or browse the internet.
+
+The default authorized ceiling is five paid attempts **per variant, including
+the first generation and transport retries**; never more than 25 image calls
+for one five-variant round. Stop earlier after three reviewed repairs without
+real improvement. The backend preserves counters across resume and refuses
+repairs to passed, blocked, capped, or human-reviewed images. Criteria cannot
+be weakened to obtain a pass. Unknown paid outcomes still require explicit
+acknowledgment; an attempt budget is not permission to retry an uncertain call.
+Missing evidence is `blocked`, not a pass or a reason for repeated generation.
+
+Stop when checks pass, the user cancels, a required check is blocked, or limits
+are reached. Preserve partial results and state the remaining defects. Capped,
+blocked and cancelled are **not validated**. Agent feedback never approves a
+direction, materials, a framework contract or software. Return to the normal
+human feedback gate after the optional review finishes.
+
 Display the results in the canvas. Inspect the actual saved images before
 describing their contents. Wait for scores/comments and an explicit next-step
 decision. **Do not score for the user, infer approval from high scores, or

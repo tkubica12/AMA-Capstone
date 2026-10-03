@@ -1,0 +1,93 @@
+Case Study 8
+============
+
+Agentic CBAM Compliance for a Portuguese Cement and Fertiliser Importer
+---------------------------------------------------------------------
+
+Industry: Industrial Trading & Building Materials
+Headquarters: Portugal
+Operating Region: Portugal and Spain, importing from Morocco, Türkiye, Egypt,
+                  and Ukraine
+Regulatory Context: EU Carbon Border Adjustment Mechanism · EU ETS ·
+                    Union Customs Code · CSRD
+
+Business Challenge
+------------------
+A Lisbon-based importer of cement, clinker and nitrogen fertilisers must now
+file quarterly CBAM declarations with verified embedded-emissions data for
+every shipment, and from 2026 purchase CBAM certificates. Supplier data arrives
+as spreadsheets and PDFs of varying quality, default values inflate cost, and
+the customs, finance and sustainability teams reconcile everything manually.
+Errors risk penalties and overpayment on certificates.
+
+Transformation Objective
+------------------------
+Build an agent system that collects and verifies supplier emissions data,
+computes embedded emissions per shipment, optimises certificate purchasing,
+and files CBAM declarations, with finance approving purchases.
+
+Agentic Architecture Brief
+--------------------------
+
+| Agent                         | Owns end-to-end                                       | Autonomy level                          |
+|-------------------------------|-------------------------------------------------------|-----------------------------------------|
+| Supplier Data Agent           | Requests, validates and scores supplier installation data | L3 – acts, escalates low-quality data |
+| Emissions Calculation Agent   | Computes embedded emissions per CN code and shipment   | L4 – autonomous with audit trail        |
+| Customs Reconciliation Agent  | Matches declarations to import records in customs systems | L4 – autonomous                      |
+| Certificate Strategy Agent    | Forecasts certificate needs; proposes purchase timing  | L2 – recommend to CFO                   |
+| Declaration Filing Agent      | Prepares and submits quarterly CBAM reports            | L3 – submits after sign-off             |
+
+Orchestration: Quarterly pipeline with continuous data collection; deterministic
+calculation engine with LLM agents handling supplier communication and document
+extraction.
+
+Governance, safety and evaluation: Calculation methodology locked per CBAM
+Implementing Regulation version; verifier-ready evidence packs; supplier
+confidentiality; CSRD Scope 3 alignment.
+
+Expected Outcomes
+-----------------
+Declaration effort down 70%, certificate cost reduced 10–15% by replacing default
+values with verified data, zero filing penalties.
+
+Why Now (2026–2028)
+------------------
+CBAM's definitive regime began 1 January 2026: certificate sales open 1 February
+2027 and the first declaration and surrender for 2026 imports is due
+30 September 2027; cement and fertilisers are both in scope, with a 50-tonne
+de minimis.
+
+Business Case
+-------------
+Default emission values can double certificate cost; verified data is directly
+bankable savings.
+
+Value at stake: CBAM certificates will cost the importer an estimated
+EUR 40 million a year at default emission values; verified supplier data cuts
+that by 10–15%, or EUR 4–6 million annually, and eliminates penalty exposure.
+Cost of inaction: quarterly declarations built by hand have already produced
+errors, and from 2026 mistakes carry financial penalties and certificate
+surrender obligations.
+Executive sponsor: Chief Financial Officer.
+Success measures: certificate cost per tonne imported, share of shipments with
+verified data, declaration effort, and penalties.
+
+===========================================================================
+TRANSCRIPTION NOTE (not part of the assignment)
+===========================================================================
+Source: inputs\capstone assignment.jpeg
+Source SHA-256: 644C23D5CBDEF2C2BAF653AF68D7ED01A68A938E21E4F5462FEF47CEE37C2F4E
+Transcribed: 2026-09-11
+Method: visual transcription of the supplied one-page photograph.
+All source headings, table rows, ownership, autonomy levels, dates and business
+figures are retained. Line wrapping and table layout are normalized. Source
+emphasis on the Business Case opening sentence is represented by its placement
+as a separate paragraph. The printed sheet has no visible version/date.
+
+Source inconsistencies are deliberately NOT corrected above:
+- "quarterly" declarations/reports versus the definitive annual regime.
+- "from 2026 purchase" versus certificate sales opening on 1 February 2027.
+
+Financial outcomes and penalty claims above are assignment assumptions/targets,
+not independently verified savings, legal guarantees, or project measurements.
+For interpretation and regulatory checks, use the Azure Master Architect skill.

@@ -72,9 +72,21 @@ The agent then presents calibrated quality examples and required checks in the
 canvas. Review and approve that contract before implementation starts; a draft
 does not authorize execution and does not count as approval of the software.
 
+The visual-design skill also supports an **optional agent feedback/repair loop**
+inside a round. An independent reviewer checks actual saved images against
+brief-specific criteria, optionally using local images, documents or public web
+evidence. No map or internet picture is mandatory. The agent saves findings,
+revises prompts only for failed variants and rechecks replacements. Defaults:
+five paid attempts per variant including initial generation and transport
+retries, with an earlier stop after three reviewed repairs without progress.
+Criteria, counters, original images and findings survive resume. Capped,
+blocked or cancelled results are not passes; agent findings never create human
+ratings or approvals. Extra paid repairs require authorization.
+
 Project state lives in `.design-workbench\projects\<project-id>` as local plain
 files: prompts, images, feedback, approved style and scene specifications, and
-verification evidence. This folder is gitignored. The canvas can create a fresh
+verification evidence. These artifacts are versioned in this private repository
+at the participant's explicit request. The canvas can create a fresh
 project without replacing an earlier one. AI-driven test projects are explicitly
 labeled and cannot stand in for final human approval.
 
@@ -88,9 +100,10 @@ checklist for human-directed projects. AI pilot projects cannot receive that
 final approval.
 
 Development checks and recovery are described in
-`.agents\skills\visual-design\references\state-and-tools.md`. The original
-city-builder-inspired fixture under `tools\ui-framework-pilot` is a reusable
-test surface, not a completed business application or a copy of game assets.
+`.agents\skills\visual-design\references\state-and-tools.md`. Shared browser and
+verification utilities live under `tools\ui-framework-tools`; they contain no
+sample application or approved scene. Each real project starts from its own
+brief, human-selected direction and reviewed acceptance contract.
 
 ## Internal sources and local assignment
 
@@ -102,11 +115,11 @@ test surface, not a completed business application or a copy of game assets.
 - WorkIQ-derived context and assignment playbook:
   `.agents\skills\azure-master-architect\references\internal`.
 
-The original assignment image, its transcription and the workshop decks remain
-**gitignored**. The participant explicitly authorized versioning the rubric DOCX
-and both skills' `references\internal` directories in this **private repository**
-on 2026-10-02. These internal references are included in authorized clones and
-cloud sessions.
+The participant explicitly authorized versioning the original assignment image,
+its transcription, the workshop decks and the local design artifacts on
+2026-10-03. The rubric DOCX and both skills' `references\internal` directories
+were already authorized on 2026-10-02. These materials are included in authorized
+clones and cloud sessions of this **private repository**.
 
 Some WorkIQ sources are labeled `Confidential\Internal Only`. This authorization
 is for this private repository, not public publication or unrestricted onward

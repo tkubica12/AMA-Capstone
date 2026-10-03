@@ -24,6 +24,10 @@ async function fixture(t, notify = async () => "message-1") {
             if (imageId !== "known-image") throw new Error("Unknown image.");
             return image;
         },
+        resolveAttempt: async (_id, imageId, attemptId) => {
+            if (imageId !== "known-image" || attemptId !== "known-attempt") throw new Error("Unknown attempt.");
+            return image;
+        },
         openProject: async (input) => { calls.push(["create", input]); project = { ...project, ...input }; return project; },
         saveFeedbackDraft: async (_id, input) => { calls.push(["draft", input]); return project; },
         recordFeedback: async (_id, input) => {
@@ -58,7 +62,7 @@ async function fixture(t, notify = async () => "message-1") {
     const post = (path, value, headers = {}) => fetch(`${server.url}${path}`, {
         method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(value),
     });
-    return { ...server, controller, calls, panel, post, saveFramework, setProject: (changes) => Object.assign(project, changes) };
+    return { ...server, controller, workbench, calls, panel, post, saveFramework, setProject: (changes) => Object.assign(project, changes) };
 }
 
 test("loopback serves only token-scoped assets and registered image IDs", async (t) => {
@@ -68,6 +72,9 @@ test("loopback serves only token-scoped assets and registered image IDs", async 
     assert.equal((await fetch(`${app.url}.env`)).status, 404);
     assert.equal((await fetch(`${app.url}api/image/known-image`)).headers.get("content-type"), "image/png");
     assert.equal((await fetch(`${app.url}api/image/unknown`)).status, 400);
+    assert.equal((await fetch(`${app.url}api/attempt/known-image/known-attempt`)).status, 200);
+    assert.equal((await fetch(`${app.url}api/attempt/known-image/foreign-attempt`)).status, 400);
+    assert.equal((await fetch(`${app.url}api/attempt/known-image/known-attempt/extra`)).status, 404);
     const response = await fetch(`${app.url}api/state`);
     assert.equal(response.headers.get("cache-control"), "no-store");
     assert.match(response.headers.get("content-security-policy"), /script-src 'self'/);
@@ -121,6 +128,54 @@ test("generation returns a job and rejects duplicate local starts", async (t) =>
     const state = await app.controller.state("test-city");
     assert.equal(state.activity[0].status, "finished");
     assert.equal(JSON.stringify(state).includes('"promise"'), false);
+});
+
+test("opted-in generation settlement wakes the review agent once without generating extra images", async (t) => {
+    const deliveries = [];
+    const app = await fixture(t, async (event) => { deliveries.push(event); return "review-message"; });
+    app.workbench.generateRound = async (_id, input) => {
+        app.calls.push(["generate", input]);
+        app.setProject({ rounds: [{
+            id: "round-1", agentReview: { status: "awaiting-review" },
+            variants: Array.from({ length: 5 }, (_, index) => ({
+                id: `image-${index}`, status: "succeeded", imagePath: "image.png", attempts: [{ id: `attempt-${index}` }],
+            })),
+        }] });
+        return app.workbench.getState("test-city");
+    };
+    await app.controller.generate("test-city", { roundId: "round-1" });
+    await Promise.all([...app.controller.jobs.values()].map((job) => job.promise));
+    const state = await app.controller.state("test-city");
+    assert.equal(state.notification.status, "sent");
+    assert.equal(state.activity[0].status, "finished");
+    assert.match(deliveries[0].prompt, /optional agent review is awaiting-review/);
+    assert.match(deliveries[0].prompt, /unknown paid outcome still requires explicit acknowledgment/);
+    await app.controller.wakeAgent("test-city", "same settlement", state.notification.id);
+    assert.equal(deliveries.length, 1);
+    assert.equal(app.calls.length, 1);
+    await assert.rejects(app.controller.generate("test-city", { roundId: "round-1" }), /already has all five/);
+});
+
+test("review-agent delivery failure is visible without losing generated images or retrying notification", async (t) => {
+    let deliveries = 0;
+    const app = await fixture(t, async () => { deliveries++; throw new Error("Mock offline reviewer connection."); });
+    app.workbench.generateRound = async () => {
+        app.setProject({ rounds: [{
+            id: "round-1", agentReview: { status: "awaiting-review" },
+            variants: Array.from({ length: 5 }, (_, index) => ({
+                id: `image-${index}`, status: "succeeded", imagePath: "image.png", attempts: [{ id: `attempt-${index}` }],
+            })),
+        }] });
+        return app.workbench.getState("test-city");
+    };
+    await app.controller.generate("test-city", { roundId: "round-1" });
+    await Promise.all([...app.controller.jobs.values()].map((job) => job.promise));
+    const state = await app.controller.state("test-city");
+    assert.equal(state.project.rounds[0].variants.length, 5);
+    assert.equal(state.notification.status, "unknown");
+    assert.match(state.activity[0].notificationError, /could not be confirmed/);
+    await app.controller.wakeAgent("test-city", "same event", state.notification.id);
+    assert.equal(deliveries, 1);
 });
 
 test("new user project cannot enable AI-test mode and framework starts require handoff", async (t) => {

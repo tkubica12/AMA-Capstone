@@ -28,6 +28,12 @@ These are examples, not required styles. Derive the actual directions from the
 brief. Keep all five at the same output resolution and render quality for a fair
 comparison. Scores are preferences, not proof of usability or geometric validity.
 
+An optional within-round agent review can check concrete requirements before
+human ratings. Its checks and supporting evidence are brief-specific, not tied
+to maps or internet pictures. See `agent-review.md` for the bounded
+inspect/report/repair/recheck flow. A reviewer pass is neither a preference
+score nor human acceptance; generation caps and missing evidence remain visible.
+
 Use one distinct prompt per image (`n=1`), rather than asking a single image API
 call for five outputs of an identical prompt. Subsequent prompts carry the
 relevant written feedback and selected reference images. Keep at least one

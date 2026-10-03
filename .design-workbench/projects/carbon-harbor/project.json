@@ -1,0 +1,1397 @@
+{
+  "schemaVersion": 1,
+  "projectId": "carbon-harbor",
+  "title": "Carbon Harbor - CBAM spatial workspace",
+  "brief": "# Zadání: Carbon Harbor — interaktivní 3D prostředí pro CBAM, které je zároveň prezentací řešení\r\n\r\n> Stav: návrh k odsouhlasení, nikoli schválený realizační kontrakt.\r\n> Uloženo: 2026-10-02.\r\n> Lokální návrhový podklad. Uložení nespouští generování obrázků ani framework loop.\r\n\r\n## 1. Role a cíl\r\n\r\nNavrhni vizuálně výjimečné, ale skutečně použitelné prostředí pro **řízení CBAM compliance u dovozce cementu, slínku a dusíkatých hnojiv**, působícího v Portugalsku a Španělsku a nakupujícího od dodavatelů například v Maroku, Turecku, Egyptě a na Ukrajině.\r\n\r\nPracovní název je **Carbon Harbor**.\r\n\r\nSpoj roli produktového designéra, návrháře prostorových rozhraní a architekta opakovaně použitelného UI frameworku. Název, paleta a jednotlivé vizuální prostředky jsou návrhy k odsouhlasení, nikoli již schválená specifikace.\r\n\r\nCílem není:\r\n\r\n- Přenést běžný dashboard na stěny 3D místnosti.\r\n- Vytvořit hru, ve které uživatel hledá funkce mezi budovami.\r\n- Ukázat pět chatovacích oken reprezentujících agenty.\r\n- Vyrobit působivou animaci bez funkční aplikace.\r\n\r\n**Cílem je prostorově vysvětlit vztah mezi obchodní sítí, zásilkou, důkazy, regulatorním výpočtem a finančním rozhodnutím.**\r\n\r\nStejná aplikace musí sloužit každodenní práci i vedené prezentaci před CEO, CFO a CTO. Prezentace nesmí být oddělený deck ani série předrenderovaných obrazovek.\r\n\r\n## 2. Business problém a příběh hodnoty\r\n\r\nDodavatelská data přicházejí jako různorodé tabulky a PDF. Je nutné je propojit s výrobní instalací, produktem, dovozem a celními záznamy. Neúplné nebo nezpůsobilé podklady mohou ovlivnit použitou výpočetní metodu, finanční povinnost a náročnost zpracování.\r\n\r\nSystém má pomoci odpovědět:\r\n\r\n- Co dovážíme, od koho, kam a v jakém objemu?\r\n- Kterým údajům můžeme důvěřovat a o jaké důkazy se opírají?\r\n- Jaký závazek očekáváme a jaká část zůstává nejistá?\r\n- Která výjimka si zaslouží pozornost jako první?\r\n- Co brání schválení konkrétního výpočtu nebo deklarace?\r\n- Kdo může provést následující krok a co po něm zůstane za důkaz?\r\n\r\nFinanční prioritizace je důležitější než pouhý počet chyb. Chybějící podklad u významného dodavatele může být důležitější než mnoho drobných nedostatků.\r\n\r\nZadání pracuje se scénářem **40 mil. EUR roční expozice, potenciálem 10–15 % zlepšení a cílem snížení administrativní práce o 70 %**. Tyto hodnoty zobrazuj výhradně jako vstupní hypotézy nebo cíle, dokud nejsou doloženy měřením.\r\n\r\nNevytvářej dojem, že AI sama ověřuje emise, garantuje úspory nebo odstraňuje právní odpovědnost.\r\n\r\n## 3. Základní návrhový princip\r\n\r\n**3D používáme pro porozumění souvislostem. 2D používáme pro přesnou práci.**\r\n\r\nProstorové prostředí má dobře vysvětlovat geografii, vazby, koncentraci expozice, cestu zásilky a návaznost důkazů.\r\n\r\nTabulky, dokumenty, hodnoty, formuláře a schvalování mají zůstat v ostrých, stabilních HTML panelech. Nepokládej dlouhý text ani důležité ovládací prvky na perspektivně zkreslené plochy.\r\n\r\nKaždý podstatný prostorový výběr musí mít rovnocennou cestu přes seznam, tabulku nebo hledání. 3D není povinná překážka při práci.\r\n\r\n**Test smysluplnosti:** Pokud prostorový efekt nepomáhá pochopení vztahu, orientaci nebo rozhodnutí, zjednoduš ho nebo vynech.\r\n\r\n## 4. Vizuální směr a kompozice\r\n\r\nPreferovaným směrem je **prémiový interaktivní obchodní atlas s architektonickým dioramatem**.\r\n\r\nNavrhni plastickou, geograficky srozumitelnou mapu relevantních obchodních oblastí. Portugalsko a Španělsko představují hlavní odběratelskou oblast; dodavatelské uzly a trasy rozšiřují scénu podle vybraného portfolia.\r\n\r\nPreferovaný vizuální jazyk:\r\n\r\n- Matný světlý terén a kvalitní měkké stíny.\r\n- Hluboká modř moře.\r\n- Střídmé měděné nebo teplé akcenty.\r\n- Rozpoznatelné miniatury přístavu, cementárny, závodu na hnojiva a skladu.\r\n- Výrazná typografická hierarchie.\r\n- Jemná, účelová animace a minimum vizuálního šumu.\r\n\r\nVyhni se generickému neonovému sci-fi, přehnanému bloom efektu, dekorativním částicím a nepřetržitému blikání.\r\n\r\nGeografie má být srozumitelná. Stylizace nesmí vytvářet falešná tvrzení o poloze nebo trase. Schématické propojení musí být označené jako schématické.\r\n\r\nZákladní obrazovka má obsahovat:\r\n\r\n- **Nahoře:** portfolio, právního dovozce, období a několik klíčových ukazatelů.\r\n- **Vlevo:** navigaci, hledání, filtry a výběr informační vrstvy.\r\n- **Uprostřed:** hlavní 3D svět.\r\n- **Vpravo:** kontextový pracovní panel vybrané entity.\r\n- **Dole:** časovou osu, případně kapitoly prezentačního režimu.\r\n\r\nPři přesné práci může panel zabrat větší část obrazovky a svět ustoupit. Neudržuj 3D dominantní za každou cenu.\r\n\r\n## 5. Jeden svět, tři informační vrstvy\r\n\r\n### A. Obchodní tok — co a odkud dovážíme\r\n\r\nZobraz dodavatele, výrobní instalace, přístavy, cílová místa a zásilky.\r\n\r\nNa přehledu seskupuj velké množství zásilek do srozumitelných toků. Při přiblížení nebo filtrování je rozbal na jednotlivé zásilky. Zabraň překrytí popisků a nepřehledné změti tras.\r\n\r\nVýběr zásilky zobrazí:\r\n\r\n- Produkt, množství a jednotku.\r\n- Dodavatele a výrobní instalaci.\r\n- Místo odeslání, přepravní milníky a cíl.\r\n- Celní původ jako samostatný údaj.\r\n- Právního dovozce a relevantní celní vazby.\r\n- Poslední známý přepravní stav.\r\n- Finanční a compliance souvislosti.\r\n\r\n**Důvod:** Uživatel musí nejprve porozumět reálnému obchodu, nikoli internímu uspořádání agentů.\r\n\r\n### B. Důkazní tok — čemu věříme a proč\r\n\r\nPro vybranou zásilku zobraz propojení:\r\n\r\n**Dokument → extrahované údaje → validace a ověřovací důkazy → výpočet → celní reconciliace → schválení → deklarace a potvrzení.**\r\n\r\nTuto vrstvu může tvořit přehledný prostorový graf navázaný na vybranou entitu. Nevkládej všechny důkazy všech zásilek do celé mapy současně.\r\n\r\nKaždý uzel musí otevřít konkrétní obsah. U dokumentu zobraz originál a zvýrazněnou stránku nebo buňku. U výpočtu ukaž vstupy, použitou metodiku, jednotky, verzi a výsledek.\r\n\r\nOdlišuj:\r\n\r\n- Extrahováno.\r\n- Technicky validováno.\r\n- Doloženo způsobilým ověřením.\r\n- Schváleno.\r\n- Podáno.\r\n\r\n**Důvod:** Jedna zelená značka nesmí zaměnit kvalitu extrakce za právní způsobilost podkladů.\r\n\r\n### C. Finanční pohled — kde je expozice a co řešit\r\n\r\nZobraz rozdělení finanční expozice podle dodavatelů, produktů nebo vybraných dovozů. Používej srovnatelné a čitelné značky; přesné hodnoty musí být dostupné v panelu a tabulce.\r\n\r\nUmožni porovnání základního stavu a scénáře s lepšími podklady na stejném portfoliu.\r\n\r\nKaždé srovnání musí uvést:\r\n\r\n- Rozsah a období.\r\n- Zdrojové údaje.\r\n- Předpoklady a dostupnost ověřovacích důkazů.\r\n- Cenovou referenci.\r\n- Zohledněné úpravy.\r\n- Nejistoty a nepodporované položky.\r\n\r\nScénář není zaúčtovaný výsledek a nesmí přepsat provozní data.\r\n\r\n**Důvod:** Hodnota systému spočívá ve finančně podloženém rozhodování, nikoli v automatickém vykreslení slibované úspory.\r\n\r\n## 6. Dynamika, kamera a manipulace se světem\r\n\r\nProstor musí být skutečně interaktivní, ne obrázek s klikacími oblastmi.\r\n\r\nPožadované schopnosti:\r\n\r\n| Interakce | Požadované chování |\r\n|---|---|\r\n| **Natáčení** | Orbit kolem rozumného středu nebo vybrané entity; omezené úhly zabraňující ztrátě orientace a pohledu pod terén. |\r\n| **Posun** | Pan myší i alternativním ovládáním; pracovní panely nesmějí nechtěně ovládat kameru. |\r\n| **Zoom** | Přechod od celé sítě k regionu, instalaci a zásilce s postupným odhalováním detailu. |\r\n| **Výběr** | Jednoznačná odezva při hoveru a výběru; synchronizace mapy, tabulky, důkazní stopy a panelu. |\r\n| **Presety** | Celé portfolio, region, instalace, zásilka a důkazní pohled. |\r\n| **Sledování zásilky** | Volitelný režim zaměření na zásilku nebo její trasu; uživatel jej může ihned ukončit. |\r\n| **Návrat** | Vždy dostupný přehled a návrat k předchozímu smysluplnému pohledu. |\r\n\r\nPřechody mají být krátké, plynulé a přerušitelné. Uživatel nesmí čekat na filmový přelet, aby mohl pracovat.\r\n\r\nRespektuj nastavení omezeného pohybu. V tomto režimu nahraď přelety okamžitou změnou pohledu nebo jemným přechodem.\r\n\r\n### Zobrazení konkrétní zásilky\r\n\r\nPo výběru zvýrazni související instalaci, známé přepravní úseky a cílové místo. Odliš:\r\n\r\n- Dokončenou část cesty.\r\n- Aktuálně známý stav.\r\n- Plánovanou zbývající část.\r\n- Neznámou nebo nepotvrzenou informaci.\r\n\r\n**Pohyb nesmí tvrdit víc než zdrojová data.**\r\n\r\nPokud máme skutečnou trackingovou polohu, zobraz její zdroj a čas aktualizace. Pokud známe jen odjezd a očekávané připlutí, neumisťuj loď do zdánlivě přesného bodu uprostřed moře jako skutečnou polohu.\r\n\r\nInterpolovaný pohyb nebo přehrávání scénáře musí být označené jako odhad či simulace. Při zastaralých datech ukaž zastaralost, ne nekonečně pokračující animaci.\r\n\r\n### Časová osa\r\n\r\nOdděl:\r\n\r\n- Provozní aktuální pohled.\r\n- Historické přehrávání dostupných událostí.\r\n- Simulaci nebo prezentační scénář.\r\n\r\nPřesun času mění zobrazení, nikoli historické záznamy. Historický pohled musí uvést, zda zobrazuje tehdy známý stav, nebo dnešní rekonstruovaný pohled.\r\n\r\n**Fyzický stav zásilky, stav dokumentace a stav compliance jsou nezávislé.** Schválení dokumentu nesmí samo „rozjet loď“.\r\n\r\n## 7. Jak ukázat „kde co jede a kolik to stojí“\r\n\r\nDetail zásilky musí spojovat prostorový kontext s finančním rozkladem.\r\n\r\nPokud jsou data dostupná, zobraz samostatně:\r\n\r\n- Hodnotu zboží.\r\n- Náklady dopravy.\r\n- Odhad relevantního CBAM závazku.\r\n- Další podporované nákladové položky.\r\n- Náklad na jednotku dovezeného produktu.\r\n\r\nOdliš skutečné, odhadované a scénářové hodnoty. Vždy uváděj měnu, jednotku, období a čas platnosti. Nezobrazuj součet neúplných položek jako úplný „celkový náklad dovozu“.\r\n\r\nNezaměňuj hmotnost produktu v tunách a emise v tCO₂e.\r\n\r\n**Emise z dopravy nejsou automaticky součástí CBAM embedded emissions.** Pokud se objeví jako doplňková sustainability informace, musí být metodicky i vizuálně oddělené.\r\n\r\nVrstva nákladů má umožnit odpovědět například: „Která zásilka představuje největší očekávanou povinnost a jaká část odhadu závisí na nedoplněných podkladech?“\r\n\r\n## 8. Funkční pracovní plochy\r\n\r\nNavrhni následující plochy jako součást jednoho prostředí:\r\n\r\n| Plocha | Funkční obsah |\r\n|---|---|\r\n| **Dodavatel a instalace** | Dokumenty, období, úplnost, ověřovací důkazy, požadavky dodavateli, odpovědná osoba a historie komunikace. |\r\n| **Zásilka** | Produkt, CN/TARIC, původ, hmotnost, dovozce, přepravní stav, celní vazby a stav zpracování. |\r\n| **Dokument a extrakce** | Originál vedle údajů, zdrojová provenance, nejistoty, chybějící položky a auditovaná oprava. |\r\n| **Výpočet** | Actual/default cesta, vstupy, faktory, pravidla, verze, jednotky, výsledek a rozdíl mezi revizemi. |\r\n| **Celní reconciliace** | Záznamy vedle sebe, rozdíly, duplicity, chybějící vazby a explicitní řešení výjimek. |\r\n| **Finance** | Prognóza, scénáře, cenové reference, plán potřeb certifikátů a finanční schvalování. |\r\n| **Deklarace a audit** | Připravenost, blokující položky, revize ke schválení, evidence pack, podání a potvrzení. |\r\n| **Fronta výjimek** | Finanční význam, závažnost, důvod, vlastník, termín a doporučený další krok. |\r\n\r\nNavrhni také prázdné stavy, načítání, nedostupnost zdroje, zastaralá data, nedostatečné oprávnění a částečně dokončené operace.\r\n\r\nNepoužívej automatickou zelenou náhradu za neznámý výsledek. Chybějící ověřovací důkaz může blokovat actual-emissions cestu, ale nemusí nutně blokovat právně přípustnou defaultní cestu.\r\n\r\n## 9. Agenti jako viditelná práce, ne hlavní navigace\r\n\r\nZachovej pět odpovědností:\r\n\r\n- Supplier Data Agent.\r\n- Emissions Calculation Agent.\r\n- Customs Reconciliation Agent.\r\n- Certificate Strategy Agent.\r\n- Declaration Filing Agent.\r\n\r\nJejich aktivitu ukaž v kontextovém panelu činností:\r\n\r\n- Co právě řeší.\r\n- Jaký nástroj použili.\r\n- Jaké údaje nebo důkazy zpracovali.\r\n- Co změnili.\r\n- Na čem se zastavili.\r\n- Co potřebují od člověka.\r\n\r\nZobraz stručné odůvodnění výsledku a jeho podklady, nikoli údajné vnitřní myšlenky modelu.\r\n\r\nVýpočty a oprávnění zůstávají deterministické. Agent nemůže upravovat emisní faktory nebo překročit schvalovací hranici proto, že mu to řekne dodavatelský dokument.\r\n\r\n## 10. Prezentace jako režim stejné aplikace\r\n\r\nImplementační koncept musí rozlišovat **Práce** a **Příběh**.\r\n\r\nPříběh používá stejné komponenty, entity a datové kontrakty jako pracovní režim. Kapitola může nastavit kameru, filtr, vybranou entitu, informační vrstvu a otevřený panel.\r\n\r\nObsahuje krátkou hlavní myšlenku a případně oddělené poznámky pro prezentujícího. Nezahlcuj hlavní obrazovku textem slidu.\r\n\r\nNavrhni šest kapitol:\r\n\r\n1. **Expozice:** celá obchodní síť a koncentrace finančního dopadu.\r\n2. **Příčina:** vybraná zásilka a konkrétní neúplný podklad.\r\n3. **Náprava:** cílený požadavek, doplněný důkaz a kontrolovaná revize.\r\n4. **Hodnota:** srovnání finančních scénářů na stejném portfoliu.\r\n5. **Kontrola:** blokace neoprávněné akce a správný schvalovací postup.\r\n6. **Důvěra:** simulované podání, obnova po chybě a evidence pack.\r\n\r\nZ kterékoli kapitoly lze přejít do volného zkoumání aplikace. Návrat do příběhu obnoví prezentační kontext, ale nesmí vracet nebo přepisovat skutečné business operace.\r\n\r\n**Tlačítko „Další kapitola“ nikdy samo neschvaluje nákup ani nepodává deklaraci.**\r\n\r\nDemonstrační prostředí musí být viditelně oddělené od produkčního. Předpřipravený stav, simulované napojení a naměřený výsledek musí mít rozdílná označení.\r\n\r\n## 11. Tři podpisové demonstrační momenty\r\n\r\n### Z eura ke zdroji\r\n\r\nUživatel vybere část finanční expozice a projde přes zásilku a výpočet až ke konkrétní stránce nebo buňce dokumentu.\r\n\r\n**Smysl:** propojit finanční tvrzení s ověřitelným důkazem.\r\n\r\n### Dopad změny metodiky\r\n\r\nV demonstračním scénáři změna verze pravidla zvýrazní dotčené zásilky. Uživatel porovná výpočty, vidí historii a potřebu nového schválení.\r\n\r\n**Smysl:** ukázat řízené změny a reprodukovatelnost, ne jen jednorázový výpočet.\r\n\r\n### Technický pohled pro CTO\r\n\r\nVybraný proces má technický detail: skutečný trace, volání nástrojů, časy, oprávnění a chyby. Architektonický přehled je označený jako systémový pohled, nikoli součást fyzické geografie.\r\n\r\n**Smysl:** obhájit fungování právě předvedené operace. Ne pouze zobrazit seznam cloudových služeb.\r\n\r\n## 12. Správnost, schvalování a regulatorní hranice\r\n\r\nFinanční schválení je odlišné od oprávnění podat deklaraci. Schválení se váže na přesnou revizi; změna relevantních vstupů vyžaduje nové posouzení.\r\n\r\nPodání musí umět rozlišit připraveno, schváleno, odesíláno, potvrzeno, zamítnuto a výsledek neznámý. Timeout není automaticky důkaz, že podání neproběhlo.\r\n\r\nRozhraní musí oddělovat interní čtvrtletní uzávěrku, právní deklaraci, cenové období, nákup a odevzdání certifikátů. Aktuální pravidla se před skutečným nasazením odborně ověří; UI je nesmí odvozovat z marketingového textu nebo promptu.\r\n\r\nNeprodávej optimalizaci jako spekulativní časování nákupu certifikátů. Zobrazuj kvalitu podkladů, správné stanovení povinnosti, podporované úpravy a cash flow.\r\n\r\nCitlivé údaje podléhají oprávněním v celé aplikaci, včetně mapy, vyhledávání, grafů a agregací. Skrytý panel není bezpečnostní kontrola.\r\n\r\n## 13. Použitelnost, výkon a přístupnost\r\n\r\nVýsledek musí fungovat jako aplikace, ne pouze jako kvalitní screenshot.\r\n\r\nPožaduj:\r\n\r\n- Čitelnost na běžném desktopu i projektoru.\r\n- Dostupnost klávesnicí, viditelný focus a alternativu k prostorovým interakcím.\r\n- Stavy vyjádřené textem nebo symbolem, ne pouze barvou.\r\n- Stabilní panely a zachování kontextu při změně vrstev.\r\n- Omezený pohyb a možnost pozastavení přehrávání.\r\n- Seskupování velkých datových objemů.\r\n- Sníženou grafickou kvalitu nebo plnohodnotný 2D pohled při omezeném výkonu.\r\n\r\nKonkrétní viewports, meze odezvy, výkonové limity a funkční prahy se navrhnou a schválí před framework loopem. Neoznačuj je zpětně za schválené.\r\n\r\nPlynulost a komfort nelze prokázat statickými obrázky. Potřebujeme skutečné interakce, měření a lidské vyzkoušení.\r\n\r\n## 14. Hranice opakovaně použitelného frameworku\r\n\r\nFramework má dodat:\r\n\r\n- Skutečnou 3D scénu a geometrii.\r\n- Deklarativní načítání entit a tras.\r\n- Kameru, presety, výběr a synchronizaci pohledů.\r\n- Kontextové panely a informační vrstvy.\r\n- Časovou osu a přehrávání.\r\n- Prezentační kapitoly.\r\n- Typované události a rozhraní pro business data.\r\n\r\nDoménové entity mají stabilní identifikátory nezávislé na geometrii. Stav UI, stav prezentace a business stav jsou oddělené.\r\n\r\nVýběr entity vyvolává událost; není business transakcí. Požadavek na schválení předává UI backendu; úspěch zobrazuje až po potvrzeném výsledku. Scénářová data nesmějí obsahovat libovolné spustitelné příkazy.\r\n\r\nRegulatorní výpočty, autorizace, persistence a skutečné integrace nepatří do prostorového frameworku. Jejich demonstrační adaptéry musí být jasně označené.\r\n\r\n**Důvod:** stejný framework má jít použít pro jiné supply-chain nebo compliance řešení bez přepisování kamery a navigace.\r\n\r\n## 15. Rozsah první verze a postup\r\n\r\nPrvní verzi omez na:\r\n\r\n**Jeden svět, tři informační vrstvy, jednu kompletní cestu zásilky, související výjimky a šest prezentačních kapitol.**\r\n\r\nPoužij malé syntetické portfolio, které umožní zobrazit oba produktové okruhy, agregaci i konkrétní detail. Nezobrazuj jej jako zákaznická produkční data.\r\n\r\nPostupuj po odděleně schvalovaných fázích:\r\n\r\n1. **Vizuální návrh:** po autorizaci připrav pět smysluplně odlišných směrů se stejným funkčním zadáním. Rozdíly mají být v kompozici, abstrakci, materiálech a informační hustotě, ne jen v barvě.\r\n2. **Konzistentní materiály:** po výběru směru připrav pohledy na jeden kanonický svět, jeho pracovní stavy a prezentační průchod.\r\n3. **Zmrazený kontrakt:** definuj entity, události, kameru, scénáře, kalibrovanou vizuální kvalitu a měřitelné funkční kontroly.\r\n4. **Framework loop:** spusť pouze po explicitním schválení handoffu a kontraktu podle skillu `ui-framework-loop`.\r\n5. **Lidské vyzkoušení:** strojové kontroly ani nezávislé vizuální hodnocení nenahrazují schválení skutečné aplikace člověkem.\r\n\r\nNevymýšlej schválení, nesnižuj potichu požadavky a neoznačuj referenční obrázky za funkční software.\r\n\r\n**Výsledný pocit má být: „Rozumím svému obchodu, vidím finanční důsledky a mohu každé důležité rozhodnutí doložit.“ Nikoliv pouze: „To je hezká 3D mapa.“**",
+  "aiTestMode": false,
+  "revision": 59,
+  "phase": "exploration",
+  "rounds": [
+    {
+      "id": "round-9b09b9ea-8436-4186-a72d-f73348b71e48",
+      "kind": "exploration",
+      "rationale": "První lidsky řízené kolo pro nové zadání Carbon Harbor. Zachovat: prostorové vysvětlení obchodu, zásilky, důkazů a finančního rozhodnutí; 3D pro vztahy a stabilní HTML pro přesnou práci; Portugalsko/Španělsko jako odběratelská oblast, cement/slínek a dusíkatá hnojiva; jeden svět, tři vrstvy, šest kapitol stejné aplikace. Vyhnout se: hernímu městu, neonovému sci-fi, dekorativnímu pohybu, pěti chatovacím oknům, tvrzením o ověřené úspoře, reálné poloze interpolované lodi a schvalování přes prezentaci. Pět hypotéz: 1 editorialní porcelánový atlas a vyvážená kompozice; 2 analytický reliéf s vyšší hustotou a ortografickou orientací; 3 architektonický obchodní model se silně rozpoznatelnými instalacemi; 4 důkazní čočka pro cestu z eura až ke zdroji; 5 finanční srovnání totožného portfolia se střídmou prostorovou expozicí. Nejde o pět barevných variant. Všude stejné malé syntetické portfolio, stejná vybraná zásilka, dostupná 2D alternativa a čitelné pracovní panely. Neexistují předchozí hodnocení ani schválený vizuální směr. Obrázky jsou koncepty, nikoli důkaz fungujícího software; číselné prahy budou navrženy a schváleny až před framework loopem.",
+      "status": "complete",
+      "settings": {
+        "endpoint": "https://tomaskubica-foundry-resource.services.ai.azure.com/openai/v1",
+        "deployment": "gpt-image-2.5-sunburst",
+        "size": "3840x2160",
+        "quality": "max",
+        "outputFormat": "png",
+        "n": 1,
+        "auth": "azure-cli",
+        "tenantId": null,
+        "apiVersion": "preview"
+      },
+      "variants": [
+        {
+          "id": "image-0f4b0fc6-9e7b-43e0-8b52-cbdd0057f037",
+          "title": "01 · Porcelánový obchodní atlas",
+          "prompt": "Create one native 3840x2160, 16:9 premium desktop product-design concept for CARBON HARBOR, a spatial CBAM compliance workspace for an importer of cement, clinker and nitrogen fertilizers operating in Portugal and Spain. This is a human-review concept, not a working app. Direction: an editorial architectural atlas, matte warm-white ceramic terrain, deep Atlantic/Mediterranean blue, restrained copper details, soft daylight shadows, sophisticated large typography, generous negative space. The central 3D raised-relief geography must preserve recognizable relationships: Portugal west of Spain, Morocco south across the Strait, Turkey northeast of Egypt, Ukraine north of Turkey. Show understandable aggregated schematic trade connections to Iberian ports, three distinct original miniatures (cement works with kiln/silos, fertilizer plant with process towers, port with cranes and warehouse), not a fantasy island-city or a game. Clearly label route schematics; do not claim exact ship locations. Composition: top legal-importer/portfolio/period bar with a small Synthetic demo badge; left navigation, search, compact equivalent shipment list and three information-layer tabs Trade / Evidence / Finance; central atlas with selected Egypt-to-Spain clinker flow; right sharp, non-perspective HTML-like shipment inspector; bottom timeline and Work / Story switch with six concise chapters Exposure, Cause, Remedy, Value, Control, Trust. These are the same app's contexts, not a separate slide deck. Selected synthetic shipment SHP-026, clinker 18,000 t: distinguish physical milestones, document readiness and compliance readiness. Inspector shows estimated CBAM exposure versus unknowns, mass in t distinct from emissions in tCO2e, supplier/installation, origin and importer as separate fields, source timestamp, and a short drilldown Document > Extracted fields > Validation/verification > Calculation > Customs > Approval > Declaration/receipt. Unknown evidence uses text, not a green check. Use an annual EUR 40m exposure only with explicit Scenario hypothesis label; no realized savings claim. Agents are a compact activity log, never five chat windows. Include restrained camera preset, pause, reduced-motion and 2D-view affordances. No neon, bloom, decorative particles, cinematic flyover or perspective text panels. Visually exceptional but credible as daily working software for CEO/CFO/CTO; rich original geometry with a clear stable UI hierarchy.",
+          "referenceIds": [],
+          "referenceLineage": [],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-0f4b0fc6-9e7b-43e0-8b52-cbdd0057f037-attempt-69494054-a327-4bab-bd29-68e40f206862.png",
+          "attempts": [
+            {
+              "id": "attempt-69494054-a327-4bab-bd29-68e40f206862",
+              "number": 1,
+              "status": "succeeded",
+              "runId": "7dfcaf2a-423c-455a-8804-9e56f926bf22",
+              "startedAt": "2026-10-02T17:41:31.710Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T17:44:24.340Z",
+              "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-0f4b0fc6-9e7b-43e0-8b52-cbdd0057f037-attempt-69494054-a327-4bab-bd29-68e40f206862.png",
+              "sha256": "a25ee862508a131b2d099bc48fa0852753a6b520ab5b45f4c92d0e3feb8acb69",
+              "usage": {
+                "input_tokens": 481,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 481
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 13823
+              },
+              "requestId": "450eff28-7364-44bc-ae62-c4f2fa26fcf8",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 8648212
+            }
+          ],
+          "successfulAttemptId": "attempt-69494054-a327-4bab-bd29-68e40f206862",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 8648212,
+          "sha256": "a25ee862508a131b2d099bc48fa0852753a6b520ab5b45f4c92d0e3feb8acb69",
+          "usage": {
+            "input_tokens": 481,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 481
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 13823
+          },
+          "requestId": "450eff28-7364-44bc-ae62-c4f2fa26fcf8"
+        },
+        {
+          "id": "image-a82c23c0-fb93-4723-876e-29904a8fe64e",
+          "title": "02 · Analytický reliéfní atlas",
+          "prompt": "Render one 3840x2160 16:9 high-fidelity desktop concept of CARBON HARBOR for CBAM management of cement/clinker and nitrogen-fertilizer imports into Portugal and Spain. Distinct direction: near-orthographic cartographic relief with disciplined dense operational information, fine geographic boundaries, low-profile off-white terrain, deep-blue sea, graphite HTML panels, small warm-copper focus details, crisp projection and precise typographic alignment. Not merely a palette variation: prioritize map-reading, consistent magnitude marks, aggregate-to-detail hierarchy and a real equivalent table over a cinematic diorama. Correct recognizable relative geography: Portugal west of Spain, Morocco across Gibraltar south, Egypt southeast, Turkey northeast of Egypt, Ukraine north of Turkey. Schematically connected supplier installations, ports, warehouse and freight milestones; original recognizable kiln/silos, fertilizer process towers and container-crane miniatures. A selected Egypt-to-Spain clinker shipment SHP-026, 18,000 t, is linked across the map, a left searchable shipment list and a right stable inspector. Keep selected entity geometry visible. Show sparse clear labels and grouped flows with count badges, no route spaghetti. Top bar contains legal importer, portfolio and period, visibly Synthetic demo. Left navigation supports all working surfaces via compact labels: Suppliers, Shipments, Documents, Calculation, Customs, Finance, Declaration/Audit, Exceptions. Three tabs Trade / Evidence / Finance describe one world. Right panel separates transport milestones, documentation and compliance state; identifies origin, installation and importer separately. Estimates show EUR, product t separate from emissions tCO2e, timestamp and uncertainty. Missing eligible verification is not marked as approved; extraction, technical validation, verification, approval and filing use distinct textual badges. Inspector offers a trace to source document cell/page and versioned inputs, no AI legal guarantee. If EUR 40m is present, visibly label annual exposure hypothesis; 10-15% improvement and 70% admin reduction are scenario potential and target, not measured results. Bottom context: Current / History / Simulation, pause and six Story chapters Exposure, Cause, Remedy, Value, Control, Trust; Work / Story is a mode of this same interface. Include orbit/pan/zoom presets, visible keyboard focus and 2D alternative. Present agents as a compact contextual activity feed, not navigation. No fictional live ship position, decorative effects, sci-fi controls, dashboard walls or game branding.",
+          "referenceIds": [],
+          "referenceLineage": [],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-a82c23c0-fb93-4723-876e-29904a8fe64e-attempt-9a0374c6-790d-462e-a72a-cc7925935171.png",
+          "attempts": [
+            {
+              "id": "attempt-9a0374c6-790d-462e-a72a-cc7925935171",
+              "number": 1,
+              "status": "succeeded",
+              "runId": "7dfcaf2a-423c-455a-8804-9e56f926bf22",
+              "startedAt": "2026-10-02T17:41:26.894Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T17:44:32.253Z",
+              "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-a82c23c0-fb93-4723-876e-29904a8fe64e-attempt-9a0374c6-790d-462e-a72a-cc7925935171.png",
+              "sha256": "86cf1d27463fcb8328f09a07d7499c61b88743016f9bffd1c75f717950b9f64d",
+              "usage": {
+                "input_tokens": 496,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 496
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 13838
+              },
+              "requestId": "64540678-f1d6-4048-b295-acd4c7b080e2",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 8882131
+            }
+          ],
+          "successfulAttemptId": "attempt-9a0374c6-790d-462e-a72a-cc7925935171",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 8882131,
+          "sha256": "86cf1d27463fcb8328f09a07d7499c61b88743016f9bffd1c75f717950b9f64d",
+          "usage": {
+            "input_tokens": 496,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 496
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 13838
+          },
+          "requestId": "64540678-f1d6-4048-b295-acd4c7b080e2"
+        },
+        {
+          "id": "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6",
+          "title": "03 · Architektonický obchodní model",
+          "prompt": "Produce one native 3840x2160 16:9 polished product concept for CARBON HARBOR, a reusable spatial supply-chain/CBAM workspace and live executive presentation in the same app. Distinct direction: an architectural trade model photographed from a controlled oblique view, highly crafted original physical miniatures, carefully restrained warm concrete/ceramic, navy water and brushed copper. The geometry explains installed production, export port, Iberian receiving port and warehouse connections, never a decorative fantasy city. Use a recognizable continuous geographic relief, with Portugal west of Spain, Morocco south across the Strait, Egypt southeast, Turkey northeast of Egypt and Ukraine north of Turkey; apply geographic simplification honestly and label schematic connections. Focus the middle third of the atlas on an Egypt-to-Spain clinker chain: recognizably detailed kiln, clinker silos, harbor cranes and receiving storage; a second nitrogen-fertilizer installation with clearly different process geometry remains in context. No simulated vessel is represented as real tracking; show dated milestones and an explicit unknown-current-location status. Selected synthetic SHP-026 has 18,000 t product mass. Signature composition: large tactile 3D center, compact clean left searchable navigation/list, top importer/portfolio/period bar, right contextual HTML inspector with ample readable document/calculation rows and room to expand for precise work, bottom discreet timeline and six Story chapters Exposure, Cause, Remedy, Value, Control, Trust. Top visibly says Synthetic demo. Work / Story, Trade / Evidence / Finance, Overview / Region / Installation / Shipment presets, Pause and 2D-view controls remain easy to find. All long text and actionable controls are flat screen-space HTML, not signs on buildings. The inspector distinguishes transport, documentation and compliance state and provides page/cell provenance, rule version, actual/default method status, uncertainty and revision-bound approval. Estimated EUR values are labeled as estimates; t and tCO2e are distinct. Annual EUR 40m is a hypothesis, possible 10-15% improvement is scenario potential, 70% admin reduction is a target. Never claim AI verification or guaranteed savings. Contextual agent activity lists tool/result/human blocker, not private chain of thought or five chats. Craft functional hover/selection feedback, readable text/symbol status and a keyboard-equivalent entity list. Calm precision and depth, not neon, bloom, particles, a game, slideshow or camera spectacle.",
+          "referenceIds": [],
+          "referenceLineage": [],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-cda115ae-186a-44dd-a6fe-93a292c9e5a6-attempt-dca89094-eb82-4c7b-841a-584c5b2f1727.png",
+          "attempts": [
+            {
+              "id": "attempt-dca89094-eb82-4c7b-841a-584c5b2f1727",
+              "number": 1,
+              "status": "succeeded",
+              "runId": "7dfcaf2a-423c-455a-8804-9e56f926bf22",
+              "startedAt": "2026-10-02T17:44:24.403Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T17:48:21.494Z",
+              "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-cda115ae-186a-44dd-a6fe-93a292c9e5a6-attempt-dca89094-eb82-4c7b-841a-584c5b2f1727.png",
+              "sha256": "4be3d41bc2113d86aba8934b17523bdc99b2690e00fb7d5720e0518d19623f97",
+              "usage": {
+                "input_tokens": 493,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 493
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 13835
+              },
+              "requestId": "b01a9c02-e989-4206-a16f-a07e3c8f17ba",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 9086249
+            }
+          ],
+          "successfulAttemptId": "attempt-dca89094-eb82-4c7b-841a-584c5b2f1727",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 9086249,
+          "sha256": "4be3d41bc2113d86aba8934b17523bdc99b2690e00fb7d5720e0518d19623f97",
+          "usage": {
+            "input_tokens": 493,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 493
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 13835
+          },
+          "requestId": "b01a9c02-e989-4206-a16f-a07e3c8f17ba"
+        },
+        {
+          "id": "image-9edbf8ea-51b0-4377-be91-a380f45e9f69",
+          "title": "04 · Důkazní čočka",
+          "prompt": "Design one 3840x2160 16:9 exceptional but usable CARBON HARBOR desktop product concept for CBAM imports of clinker/cement and nitrogen fertilizers into Portugal and Spain. Distinct direction: an evidence-first spatial lens, not an all-network dashboard. A selected shipment's economic claim opens a local structured 3D relationship graph, while a compact geographic relief remains visible above/behind as its provenance context. The graph uses restrained sculptural nodes and connectors with short flat screen-space labels; original document/extraction/calculation/customs/approval/receipt representations, not floating chat bubbles, holographic walls or decorative particles. Layout must still be one application: top legal importer/portfolio/period and Synthetic demo; left navigation/search and equivalent selected-shipment list; central selected-entity evidence graph anchored to a recognizable original small map; right large sharp HTML-like split source-document and calculated-value panel; bottom Current / History / Simulation timeline, Pause, Work / Story mode and six chapters Exposure, Cause, Remedy, Value, Control, Trust. Keep Trade / Evidence / Finance visible as layers of the same world and accessible orbit/pan/zoom presets, overview return, 2D fallback and keyboard focus. Source context map preserves Portugal west of Spain, Morocco south across Gibraltar, Egypt southeast, Turkey northeast of Egypt, Ukraine north of Turkey; routes clearly schematic, never fake live tracking. Selected synthetic SHP-026, Egypt-to-Spain clinker 18,000 t, originates at an identifiable cement kiln/silo miniature; fertilizer plant and Iberian port/warehouse anchors have different recognizable shapes. Central path explicitly distinguishes Document > Extracted fields > Technical validation > Eligible verification > Calculation > Customs reconciliation > Approval > Declaration/receipt. A missing verification document is a text-and-symbol blocker for the displayed illustrative actual path, not a false green extraction success; an unknown submission result is not a success check. Right panel drills from an estimated EUR exposure to inputs, units, method/rule version and highlighted original source page/cell. Product tonnes and tCO2e are separate. Transport milestones, documentation and compliance states are independent. EUR 40m annual exposure only labeled Scenario hypothesis; no realized savings claims. Contextual agent/tool activity remains secondary. Materials: quiet chalk and deep-blue surfaces, restrained copper connective hierarchy, elegant editorial typography; consistent geometric scale and purposeful depth, designed for real daily use and CEO/CFO/CTO explanation.",
+          "referenceIds": [],
+          "referenceLineage": [],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-9edbf8ea-51b0-4377-be91-a380f45e9f69-attempt-57f8f592-6df5-4780-a6bc-d851452c696c.png",
+          "attempts": [
+            {
+              "id": "attempt-57f8f592-6df5-4780-a6bc-d851452c696c",
+              "number": 1,
+              "status": "succeeded",
+              "runId": "7dfcaf2a-423c-455a-8804-9e56f926bf22",
+              "startedAt": "2026-10-02T17:44:32.539Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T17:48:03.230Z",
+              "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-9edbf8ea-51b0-4377-be91-a380f45e9f69-attempt-57f8f592-6df5-4780-a6bc-d851452c696c.png",
+              "sha256": "33a3b0ce8fa44bb944b7c705fda30085378c9769e4c06459560fa9d16a15d55e",
+              "usage": {
+                "input_tokens": 498,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 498
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 13840
+              },
+              "requestId": "31a5aadb-cd05-4469-800e-da313672ea16",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 8876723
+            }
+          ],
+          "successfulAttemptId": "attempt-57f8f592-6df5-4780-a6bc-d851452c696c",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 8876723,
+          "sha256": "33a3b0ce8fa44bb944b7c705fda30085378c9769e4c06459560fa9d16a15d55e",
+          "usage": {
+            "input_tokens": 498,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 498
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 13840
+          },
+          "requestId": "31a5aadb-cd05-4469-800e-da313672ea16"
+        },
+        {
+          "id": "image-394fb46e-9da9-48f0-9568-528f914402cb",
+          "title": "05 · Finanční atlas srovnání",
+          "prompt": "Create one 3840x2160 16:9 premium CARBON HARBOR desktop UI concept for a cement/clinker and nitrogen-fertilizer importer in Portugal and Spain. Distinct direction: a financially literate comparative spatial atlas, where conservative 3D exposure columns and paired baseline/scenario bands are geographically anchored to the same portfolio, not arbitrary buildings or glowing financial graphs. Use a broad low-angle map with subtle height variation, matte pale material, deep-blue sea, restrained copper exposure marks, excellent numerical typography; embed a precise right-hand comparison table rather than covering geography with text. Show the same recognizable Portugal-west-of-Spain / Morocco-south / Egypt-southeast / Turkey-northeast-of-Egypt / Ukraine-north-of-Turkey geography and declared schematic supplier-to-Iberia connections. Preserve original differentiated cement kiln/silos, fertilizer plant, port cranes and warehouse miniatures at sparse nodes. Small left search/navigation and shipment list, top legal importer/portfolio/period and Synthetic demo badge, central map with selected Egypt-to-Spain SHP-026 clinker flow, right expanded contextual work panel, bottom Current / History / Simulation, Pause and Work / Story with Exposure, Cause, Remedy, Value, Control, Trust chapter strip. Trade / Evidence / Finance are switchable layers of one world; present Finance selected. The right panel compares Baseline / Better evidence scenario for identical scope and period; shows Estimated CBAM obligation separately from goods value and freight, currency/unit/time/source/method/reference price/adjustments, visibly unsupported items and an uncertainty band. Never label incomplete costs a total landed cost. Product 18,000 t distinct from emissions tCO2e. An annual EUR 40m number must say Scenario hypothesis; 10-15% potential improvement and 70% administrative reduction say scenario potential and target, not achieved gains. No speculative certificate timing, AI-verifies-emissions language or legal guarantee. A source drilldown shows selected estimate > shipment > versioned calculation > document page/cell. Documentation, physical transport and compliance states are separate; unknown source quality is textual and not green. Current location is unknown unless timestamped tracking exists, with no interpolated ship presented as fact. Story chapter advance never authorizes purchase or files a declaration. Keep a compact agent activity log and actual trace detail entry for CTO, not five chat windows or a cloud-service list. Include overview/region/installation/shipment presets, immediate exit from follow, reduced motion, focus feedback and equivalent 2D/table access. Professional decision clarity, real spatial depth, no game assets, neon, bloom or decorated dashboard walls.",
+          "referenceIds": [],
+          "referenceLineage": [],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-394fb46e-9da9-48f0-9568-528f914402cb-attempt-513e213d-86d1-4b3c-ae88-2e6f408202b2.png",
+          "attempts": [
+            {
+              "id": "attempt-09c5d1b9-6fa5-4ff8-9243-4535429cbf35",
+              "number": 1,
+              "status": "unknown",
+              "runId": "7dfcaf2a-423c-455a-8804-9e56f926bf22",
+              "startedAt": "2026-10-02T17:48:04.898Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T17:49:48.616Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-513e213d-86d1-4b3c-ae88-2e6f408202b2",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "faa27097-f7ce-4105-bb23-4cb6c8e3e0f1",
+              "startedAt": "2026-10-02T17:57:01.281Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-02T18:00:12.300Z",
+              "imagePath": "rounds\\round-9b09b9ea-8436-4186-a72d-f73348b71e48\\images\\image-394fb46e-9da9-48f0-9568-528f914402cb-attempt-513e213d-86d1-4b3c-ae88-2e6f408202b2.png",
+              "sha256": "0c519f6285f8caa0e9b097415c8ae7a5ff45be2db947a3860d569c8047bf314a",
+              "usage": {
+                "input_tokens": 539,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 539
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 13881
+              },
+              "requestId": "4c8febfa-618e-4bdc-a588-fd9db1b42725",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 9956497
+            }
+          ],
+          "successfulAttemptId": "attempt-513e213d-86d1-4b3c-ae88-2e6f408202b2",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 9956497,
+          "sha256": "0c519f6285f8caa0e9b097415c8ae7a5ff45be2db947a3860d569c8047bf314a",
+          "usage": {
+            "input_tokens": 539,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 539
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 13881
+          },
+          "requestId": "4c8febfa-618e-4bdc-a588-fd9db1b42725"
+        }
+      ],
+      "createdAt": "2026-10-02T17:40:13.555Z",
+      "plannedRevision": 2,
+      "feedbackUsedId": null,
+      "feedbackUsedRevision": null,
+      "specificationRevision": null,
+      "specificationSnapshot": null,
+      "approvedDirectionIds": []
+    },
+    {
+      "id": "round-b204f754-1e33-4730-84ad-dd89dbfa348e",
+      "kind": "exploration",
+      "rationale": "Druhé lidsky řízené průzkumné kolo, autorizované uloženým rozhodnutím iterate ve feedback-8ef84f93-24e2-49df-b8a0-0d161b1d7ac6 (revize 15). Zachovat vybranou variantu 03 (6/10): skutečně prostorové zobrazení, nejvěrnější budovy/lodě, jemnou hloubku ostrosti a použitelné rozložení. Všech pět nových návrhů je podmíněno jejím originálem. Z varianty 02 (4/10) převzít pouze výslovně pochválené plovoucí ovládání a fotografickou kvalitu náhledů v panelu; její schematické objekty se nevracejí. Z varianty 05 převzít zásadu dostatečného prostoru, nikoli kamenné ikony ani finanční sloupy. Změnit: zmenšit objekty v přehledu a odkrývat detail až při přiblížení, nahradit objektové piktogramy realistickými rendery, zredukovat současně viditelné informace, zvýšit materiálovou a světelnou věrnost na úroveň moderní high-end hry bez herní mechaniky či cizí značky. Geografii nepřebírat slepě z reference: vyžadovat rozpoznatelné pobřeží a vztahy; generovaný koncept není ověřená GIS mapa. Hloubka ostrosti patří jen do pozadí světa, ne do textu nebo vybraného důkazu. Hypotézy: 1 široký perspektivní realistický atlas s asymetrickými plovoucími panely; 2 přesnější téměř ortografický reliéfní atlas s vysokou prostorovou čitelností; 3 víceúrovňový atlas s realistickým detailním výřezem přístavu místo obřích miniatur; 4 cesta z eura ke zdroji v malé důkazní liště nad velkým světem; 5 finanční prioritizace bez 3D sloupcové džungle, pomocí střídmých tras a rozbalitelného srovnání. Všechny zachovají stejné malé syntetické CBAM portfolio, tři vrstvy, rovnocennou 2D cestu, pracovní/příběhový režim a šest kapitol. Hodnocení nejsou v rozporu s komentáři: nejlepší 6/10 je preference k dalšímu rozvoji, nikoli schválení; kritika varianty 01 byla napsána do likes, ale významově jde o změnu k provedení. Nepřenášet chyby původní reference: falešně přesnou polohu lodi, total landed cost z neúplných položek, neověřené názvy pravidel, automaticky zelené compliance ani marketingový Live. Jde o nové průzkumné alternativy, ne schválené materiály nebo běžící framework.",
+      "status": "complete",
+      "settings": {
+        "endpoint": "https://tomaskubica-foundry-resource.services.ai.azure.com/openai/v1",
+        "deployment": "gpt-image-2.5-sunburst",
+        "size": "3840x2160",
+        "quality": "max",
+        "outputFormat": "png",
+        "n": 1,
+        "auth": "azure-cli",
+        "tenantId": null,
+        "apiVersion": "preview"
+      },
+      "variants": [
+        {
+          "id": "image-084f3a90-1a52-4728-9664-96dbed39b378",
+          "title": "01 · Realistický atlas s plovoucími panely",
+          "prompt": "Generate one original native 3840x2160, 16:9 CARBON HARBOR desktop interface concept. This is the second exploration, not approved software. Use the supplied selected reference ONLY for its convincing three-dimensional terrain, faithful buildings and ships, restrained copper/deep-blue palette, subtle distant lens depth and professional layout. Human correction: much higher high-end real-time game rendering realism throughout, smaller objects at overview scale, photographic object thumbnails instead of ship/factory pictograms, less simultaneous interface clutter, progressively revealed detail. Do not copy reference errors, labels, invented geography, cost totals, green status or midsea vessel placement. HYPOTHESIS 1: an expansive physical Mediterranean/Black Sea atlas in broad moderate perspective, with airy asymmetrical floating UI islands rather than two full-height side walls. The continuous navigable world visibly occupies roughly three quarters of the screen; a slim floating search/layer/list card sits left, a compact selected shipment card right, a light toolbar at top and slim timeline/chapter strip below. PBR limestone/soil/vegetation relief with physically plausible small terrain elevation, dark-blue reflective water with subtle waves, precise original port cranes, cement kiln/silos, fertilizer process equipment and bulk-carrier geometry, restrained weathering and realistic soft daylight. No clay toy, cartoon, neon, bloom, stone-block icons or oversized buildings. Distant scenery may have subtle optical defocus, but selected objects, geographic labels and ALL screen-space UI remain sharp. Preserve recognizable geographic relationships and coastlines: Portugal west of Spain; Morocco south across Gibraltar; Italy's recognizable boot in central Mediterranean; Egypt southeast; Turkey north of Egypt and south of the Black Sea; Ukraine on the Black Sea's north coast. Barcelona on Spain's northeast Mediterranean coast, Sines on Portugal's Atlantic coast, Tangier on northern Morocco, Odesa on Ukraine's Black Sea coast; do not put Barcelona inland. Ain Sokhna is on the Gulf of Suez, so its route reaches Mediterranean via Suez, not through land. Routes are explicitly Schematic connections, not nautical navigation. Few realistic location-linked facilities at modest overview scale; small aggregated route badges, clear empty space for other shipments. Show selected synthetic SHP-026 clinker 18,000 t Egypt > Spain. If current position is unknown, do not show a vessel at any point along the route. Put a photorealistic ship portrait in its UI card labeled Vessel illustration, not tracking; ports may show stationary illustrative vessels. Right card: product mass 18,000 t; transport Departed / position unknown; documents Verification missing; compliance Review needed, three independent text-labeled rows; estimated CBAM obligation with EUR, scope/time and uncertainty; separate product t and emissions tCO2e. Use View source to open calculation > source page/cell, no giant graph. Top: portfolio, legal importer, period, Synthetic demo, Work / Story. One world has Trade / Evidence / Finance, equivalent shipment list and 2D view, overview/region/installation/shipment camera presets, pause and reduced-motion control. Bottom six chapters Exposure, Cause, Remedy, Value, Control, Trust. Detail of goods value, freight, assumptions, audit and compact agent activity is accessible by tabs/disclosure, not all printed at once. EUR 40m only as Annual exposure hypothesis, 10-15% only Scenario potential and 70% only Admin reduction target, preferably inside closed finance detail. No achieved savings, AI legal verification, speculative certificate timing, guessed regulatory citations or live tracking badge. Navigation/presentation does not approve or file. The result should look like premium credible interactive enterprise software with AAA visual craft, not a generic dashboard, game HUD or slide.",
+          "referenceIds": [
+            "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6",
+              "roundId": "round-9b09b9ea-8436-4186-a72d-f73348b71e48",
+              "sha256": "4be3d41bc2113d86aba8934b17523bdc99b2690e00fb7d5720e0518d19623f97"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-084f3a90-1a52-4728-9664-96dbed39b378-attempt-cde04924-815c-4d63-83e8-ed7b445dc4e9.png",
+          "attempts": [
+            {
+              "id": "attempt-2b3aeead-eb2f-4cb4-9241-cce4236dd720",
+              "number": 1,
+              "status": "unknown",
+              "runId": "0d9d7086-0e79-40e7-9798-87a5addb32e8",
+              "startedAt": "2026-10-02T18:22:01.974Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:24:29.846Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-cde04924-815c-4d63-83e8-ed7b445dc4e9",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "03517302-ef82-421e-a372-073eb46454e7",
+              "startedAt": "2026-10-02T18:29:51.207Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-02T18:33:54.259Z",
+              "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-084f3a90-1a52-4728-9664-96dbed39b378-attempt-cde04924-815c-4d63-83e8-ed7b445dc4e9.png",
+              "sha256": "59722bacc4dad731d31b279fd6f1ee841b2f4bbe4b53e69cd2b2a942ece70bd2",
+              "usage": {
+                "input_tokens": 2280,
+                "input_tokens_details": {
+                  "image_tokens": 1508,
+                  "text_tokens": 772
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 15622
+              },
+              "requestId": "f4d5663e-1ec8-4ba9-bd71-a4630202a30e",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 11508383
+            }
+          ],
+          "successfulAttemptId": "attempt-cde04924-815c-4d63-83e8-ed7b445dc4e9",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 11508383,
+          "sha256": "59722bacc4dad731d31b279fd6f1ee841b2f4bbe4b53e69cd2b2a942ece70bd2",
+          "usage": {
+            "input_tokens": 2280,
+            "input_tokens_details": {
+              "image_tokens": 1508,
+              "text_tokens": 772
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 15622
+          },
+          "requestId": "f4d5663e-1ec8-4ba9-bd71-a4630202a30e"
+        },
+        {
+          "id": "image-3d2d86b4-efd3-4a2e-bf61-f1b295558b6a",
+          "title": "02 · Přesný reliéfní atlas",
+          "prompt": "Create one native 3840x2160 16:9 original CARBON HARBOR product concept, human-directed second exploration. Keep the supplied selected image's best traits: real spatial relief, faithful detailed ports and industrial plants, deep blue and copper, calm professional typography. Replace its oversized miniatures, pictogram entities, geography mistakes, misleading ship position and busy full-height inspector. HYPOTHESIS 2 is deliberately distinct: a north-up near-orthographic shallow-oblique geographically legible atlas, not a low-angle cinematic diorama. Visible relief, shading and realistic microtexture establish 3D without distorting coastlines. Original high-end physically based rendering, realistic Mediterranean water and believable land, no drawn cutout map or porcelain toys. A mostly uninterrupted large map occupies at least about 75 percent of the composition; one narrow left text-navigation rail, floating searchable shipment list, short top importer/portfolio/period bar and compact right context drawer; collapsed detail does not obscure destinations. Precise north-up coastlines, Portugal west of Spain, Strait of Gibraltar and Morocco south, Italy and Sicily identifiable, Egypt southeast, Turkey south of Black Sea and Ukraine on its north shore. Context may extend to Black Sea without compressing countries into fake adjacency. Sines on Portugal's west coast, Barcelona on Spain's NE Mediterranean coast, Tangier in north Morocco, Odesa on north Black Sea. Ain Sokhna on Gulf of Suez with any schematic Egypt > Spain connection routed via Suez then Mediterranean; never across dry land. No assertion that generated geography is GIS-validated. Individual entities in overview are small realistic original 3D facilities or grouped counts, never giant factories consuming country footprints. Show only a few sparse nonoverlapping labels; exact address and map precision accessible through equivalent 2D details. Photographically faithful ship/factory/warehouse render thumbnails in list and context drawer, not block icons, vector ship silhouettes or blurry images. Focused synthetic SHP-026 clinker 18,000 t is selected as an orange route and a sharp right card with enlarged ship/installation portraits labeled Illustrations. When current vessel location is unknown, no ship glyph on the route; route label says Schematic / position unknown. Depth of field is extremely restrained to keep the whole region readable; selected entity and every HTML-like panel stay tack sharp. Show three independent textual states: transport Departed / position unknown, documents Verification missing, compliance Awaiting review. Add estimated CBAM obligation with currency/unit/period and uncertainty, source drilldown to versioned calculation/document page, not invented legal rules. Goods value, freight and CBAM are distinct cost categories in an expandable detail, no incomplete total landed cost. Trade / Evidence / Finance switches stay in one world; Work / Story, Synthetic demo, 2D view/list alternative, overview/region/installation/shipment presets, zoom/orbit/pan affordances, pause/reduced motion; a thin current/history/simulation timeline and six unobtrusive chapters Exposure, Cause, Remedy, Value, Control, Trust. Search and precise work remain stable screen-space UI. Agent activity and technical trace are small optional drawers, not five chats. If business targets appear, exactly label EUR 40m annual exposure Hypothesis; 10-15% improvement Scenario potential; 70% administrative reduction Target, not results. Unknown is never automatically green; navigation never performs approvals or filing. Luxury clarity and high-end faithful materials, with a measurable-looking enterprise hierarchy, not a cartoon or dense analyst dashboard.",
+          "referenceIds": [
+            "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6",
+              "roundId": "round-9b09b9ea-8436-4186-a72d-f73348b71e48",
+              "sha256": "4be3d41bc2113d86aba8934b17523bdc99b2690e00fb7d5720e0518d19623f97"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-3d2d86b4-efd3-4a2e-bf61-f1b295558b6a-attempt-798d2b54-8836-49e4-9298-a32edacab850.png",
+          "attempts": [
+            {
+              "id": "attempt-1e97c0dd-b261-4ea7-a2a6-24663dea3d03",
+              "number": 1,
+              "status": "unknown",
+              "runId": "0d9d7086-0e79-40e7-9798-87a5addb32e8",
+              "startedAt": "2026-10-02T18:22:02.540Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:24:29.871Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-798d2b54-8836-49e4-9298-a32edacab850",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "03517302-ef82-421e-a372-073eb46454e7",
+              "startedAt": "2026-10-02T18:29:51.277Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-02T18:34:00.578Z",
+              "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-3d2d86b4-efd3-4a2e-bf61-f1b295558b6a-attempt-798d2b54-8836-49e4-9298-a32edacab850.png",
+              "sha256": "f4dc7a640b0138a42fba6426faa7f9e1f6e9a39de2be51ed9452d45c4fd94d10",
+              "usage": {
+                "input_tokens": 2238,
+                "input_tokens_details": {
+                  "image_tokens": 1508,
+                  "text_tokens": 730
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 15580
+              },
+              "requestId": "063f8e16-ed3d-45fb-a39d-9057d3096c80",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 11308920
+            }
+          ],
+          "successfulAttemptId": "attempt-798d2b54-8836-49e4-9298-a32edacab850",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 11308920,
+          "sha256": "f4dc7a640b0138a42fba6426faa7f9e1f6e9a39de2be51ed9452d45c4fd94d10",
+          "usage": {
+            "input_tokens": 2238,
+            "input_tokens_details": {
+              "image_tokens": 1508,
+              "text_tokens": 730
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 15580
+          },
+          "requestId": "063f8e16-ed3d-45fb-a39d-9057d3096c80"
+        },
+        {
+          "id": "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19",
+          "title": "03 · Atlas s detailním přístavním výřezem",
+          "prompt": "One native 3840x2160 16:9 original CARBON HARBOR desktop concept. Reference conditioning: preserve the selected image's strong believable 3D depth, realistic buildings/ship geometry, understated copper/navy palette and subtle optical depth; reject its oversized overview facilities, pictogram UI, invented geography and untruthful midsea vessel. Human request: high-end modern game-quality realism across 3D map, objects and entity imagery, but usable enterprise workflow and progressive disclosure, not game mechanics. HYPOTHESIS 3: semantic-zoom workspace with a large coherent realistic regional atlas PLUS ONE clearly bounded magnified port detail inset occupying the lower-right part of the spatial area; it is the same selected installation at a different explicitly labeled scale, not a giant city sitting on a country. Show wide tilted Mediterranean/Black Sea overview in most of the world area, small physically detailed ports and grouped supplier routes at modest size, then a sharply rendered Selected installation detail / illustrative scale window for Ain Sokhna featuring original clinker silos, kiln, conveyors, loading jetty, detailed static bulk carrier, realistic sea and dock materials. A thin connector identifies which atlas node the inset magnifies; labels clearly distinguish regional map versus installation-scale representation. The port model is an original representative illustration, not an asserted surveyed site. No photocopied game asset, toy models, cartoon, flashy bloom or fake satellite geolocation. Preserve geographically recognizable coastlines: Iberia with Portugal west of Spain; Morocco across Gibraltar; Italy central Mediterranean; Egypt southeast; Turkey south of Black Sea, Ukraine north. Barcelona on NE Spanish Mediterranean coastline, Sines on Portugal's Atlantic coast, Tangier northern Morocco, Odesa north Black Sea. Ain Sokhna on Gulf of Suez; selected Egypt > Spain schematic connection must use Suez rather than traverse dry land. Do not imply generated coastlines have been verified against GIS. All vessels depicted in detail are illustrative, with no claim of current tracking. SHP-026 current position is unknown, so its regional route shows NO midsea vessel. Compact floating left search + shipment list and Trade / Evidence / Finance; stable right context card with high-resolution photographic object previews, not piktograms. Right selection card shows clinker 18,000 t product mass separately from emissions tCO2e, supplier/installation versus legal importer, three independent states Transport departed / position unknown, Documents verification missing, Compliance review needed, and source/updated time. Selected object and text stay sharp; far background may have mild lens blur, never selected-node blur. Finance and document details unfold by tabs; estimated CBAM obligation is labeled EUR / estimate / scope / period / uncertainty; goods value and freight separate, no unsupported complete cost total. Compact provenance breadcrumb to calculation revision > document page/cell. Upper bar: importer, portfolio, period, Synthetic demo, Work / Story. Bottom unobtrusive timeline Current / History / Simulation with pause, six chapters Exposure, Cause, Remedy, Value, Control, Trust. Same world, equivalent 2D/table selection, overview/region/installation/shipment presets, reduced motion and immediate exit from follow. Other workflows, agent activity and trace available via small disclosed panels. Financial hypotheses never claimed as achievements; no AI-verifies-emissions, live tracking or legal guarantees. Story advances selection only, never approves payment or files a declaration. Visually show why small overview objects can coexist with photoreal detail on demand.",
+          "referenceIds": [
+            "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6",
+              "roundId": "round-9b09b9ea-8436-4186-a72d-f73348b71e48",
+              "sha256": "4be3d41bc2113d86aba8934b17523bdc99b2690e00fb7d5720e0518d19623f97"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19-attempt-69cce310-00ba-4152-a19e-525992e97d90.png",
+          "attempts": [
+            {
+              "id": "attempt-d3e55301-8208-4f35-ac37-39234385608d",
+              "number": 1,
+              "status": "unknown",
+              "runId": "0d9d7086-0e79-40e7-9798-87a5addb32e8",
+              "startedAt": "2026-10-02T18:24:29.905Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:24:34.333Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-69cce310-00ba-4152-a19e-525992e97d90",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "03517302-ef82-421e-a372-073eb46454e7",
+              "startedAt": "2026-10-02T18:33:54.305Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-02T18:37:17.055Z",
+              "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19-attempt-69cce310-00ba-4152-a19e-525992e97d90.png",
+              "sha256": "3f0c2ad32eda4cf900f5aad3da8a3eb93c6c8ecaa6aca8d7f3cd1b909c8b5696",
+              "usage": {
+                "input_tokens": 2224,
+                "input_tokens_details": {
+                  "image_tokens": 1508,
+                  "text_tokens": 716
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 15566
+              },
+              "requestId": "8f315f97-d55e-4580-a20d-1c17e6b22003",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 10412887
+            }
+          ],
+          "successfulAttemptId": "attempt-69cce310-00ba-4152-a19e-525992e97d90",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 10412887,
+          "sha256": "3f0c2ad32eda4cf900f5aad3da8a3eb93c6c8ecaa6aca8d7f3cd1b909c8b5696",
+          "usage": {
+            "input_tokens": 2224,
+            "input_tokens_details": {
+              "image_tokens": 1508,
+              "text_tokens": 716
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 15566
+          },
+          "requestId": "8f315f97-d55e-4580-a20d-1c17e6b22003"
+        },
+        {
+          "id": "image-aeb6809d-0877-42ce-a20d-a4b9d2a9c05d",
+          "title": "04 · Realistický svět s kompaktní důkazní stopou",
+          "prompt": "Generate one original 3840x2160 native 16:9 CARBON HARBOR second-round UI concept. Use selected reference for materially faithful 3D terrain, detailed original industrial buildings and ships, spatial depth, navy/copper professional craft. Human feedback demands much greater high-end real-time rendering realism, photographic entity thumbnails in UI, smaller overview objects, generous world area and restrained progressive information. HYPOTHESIS 4: Source-linked spatial investigation without a dashboard-wall evidence graph. Large realistic oblique Mediterranean atlas fills approximately 70-75 percent of screen, maintaining deep water, textured relief and sparse real-looking port/factory objects; ONE compact horizontal evidence breadcrumb dock is overlaid along its lower edge, showing exposure > shipment > calculation revision > source page, with the selected document preview confined to a narrow stable right panel. Do not repeat an enormous evidence network, all workflow stages at once, full-height left list plus wide right document wall, or perspective text in 3D. The world remains the protagonist. Show a clearly selected original small Egyptian clinker facility and orange schematic route toward Barcelona; source is a small illustrative document page, not real customer evidence. Use photoreal original bulk-carrier and factory thumbnails for entities, precise document page thumbnail for source, never chunky blocks, flat ship/factory icons, toy architecture or cartoon atlas. Subtle depth of field only on distant unselected scenery; exact numbers, document preview, selected geometry and all screen-space HTML-like controls remain sharp. Geography retains Portugal west of Spain, Morocco across Gibraltar, Italy/Sicily in Mediterranean, Egypt southeast, Turkey south of Black Sea and Ukraine north; Sines Atlantic Portugal, Barcelona NE Mediterranean Spain, Tangier northern Morocco, Odesa north Black Sea. Ain Sokhna lies on Gulf of Suez, and schematic route reaches Mediterranean via Suez, never across land. A concept is not certified geographic survey. Transport is Departed / location unknown, with NO animated/midsea ship pretending to be a known position. Any ship portrait says Illustration. Three distinct states: transport, documentation Verification missing, compliance Awaiting review; extraction/technical validation is not legal verification and not one green success dot. Exact source panel: Synthetic evidence > sample page/cell > extracted field > calculation revision with methodology/units/source time accessible via tabs. Product mass 18,000 t distinct from tCO2e, estimated CBAM obligation distinct from goods/freight; amount marked scenario estimate with scope/period/uncertainty, never incomplete total cost. Show compact selected SHP-026 card and View source, while full document editing remains a disclosed precise-work surface. Slim top legal-importer/portfolio/period/Synthetic demo/Work-Story bar; floating left search and accessible list/2D-view, Trade/Evidence/Finance one-world layer switch with Evidence selected; compact camera presets; slim Current/History/Simulation timeline, pause/reduced motion, six chapters Exposure, Cause, Remedy, Value, Control, Trust. Optional agent activity and technical trace are drawers, not chats or cloud logos. EUR 40m if visible means Annual exposure hypothesis, 10-15% Scenario potential, 70% Admin reduction target. No achieved savings or AI legal guarantee. Story controls never authorize transactions or filing. Mood is a crisp, premium traceable investigative workspace with impressive real 3D and very little clutter.",
+          "referenceIds": [
+            "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6",
+              "roundId": "round-9b09b9ea-8436-4186-a72d-f73348b71e48",
+              "sha256": "4be3d41bc2113d86aba8934b17523bdc99b2690e00fb7d5720e0518d19623f97"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-aeb6809d-0877-42ce-a20d-a4b9d2a9c05d-attempt-cb000207-2c46-4144-9fe2-5adc160ad755.png",
+          "attempts": [
+            {
+              "id": "attempt-ffa68a07-15f1-4d45-ab8b-b0d1d7fb8f9a",
+              "number": 1,
+              "status": "unknown",
+              "runId": "0d9d7086-0e79-40e7-9798-87a5addb32e8",
+              "startedAt": "2026-10-02T18:24:30.581Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:24:34.354Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-cb000207-2c46-4144-9fe2-5adc160ad755",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "03517302-ef82-421e-a372-073eb46454e7",
+              "startedAt": "2026-10-02T18:34:00.621Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-02T18:36:59.875Z",
+              "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-aeb6809d-0877-42ce-a20d-a4b9d2a9c05d-attempt-cb000207-2c46-4144-9fe2-5adc160ad755.png",
+              "sha256": "7807e9163b69255cd70584d6db84989e239ea7898fecce72119c032588f559f8",
+              "usage": {
+                "input_tokens": 2211,
+                "input_tokens_details": {
+                  "image_tokens": 1508,
+                  "text_tokens": 703
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 15553
+              },
+              "requestId": "f3074560-3add-9d02-9b5b-9c18e92bbf2f",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 10574939
+            }
+          ],
+          "successfulAttemptId": "attempt-cb000207-2c46-4144-9fe2-5adc160ad755",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 10574939,
+          "sha256": "7807e9163b69255cd70584d6db84989e239ea7898fecce72119c032588f559f8",
+          "usage": {
+            "input_tokens": 2211,
+            "input_tokens_details": {
+              "image_tokens": 1508,
+              "text_tokens": 703
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 15553
+          },
+          "requestId": "f3074560-3add-9d02-9b5b-9c18e92bbf2f"
+        },
+        {
+          "id": "image-ab176434-bed0-4627-a85e-c719724e5364",
+          "title": "05 · Finanční priorita v realistickém atlasu",
+          "prompt": "Create one native 3840x2160 16:9 CARBON HARBOR original high-end desktop product concept. This is a human-review exploratory alternative, not approved implementation. Preserve reference's physically believable 3D depth and faithful original factories/ships; improve to photoreal game-quality PBR geometry, realistic water/terrain, high-quality photographic entity previews, smaller overview facilities and simpler controls. Do NOT inherit inaccurate reference geography, pictogram icons, supposed current ship position, unsupported landed cost or green legal status. HYPOTHESIS 5: financially prioritized spatial atlas with a clean lighter pearl-gray floating control system and a narrow dark navy contextual comparison drawer, not the usual full-height dark twin sidebars. Strong real 3D map remains roughly 75 percent of composition. Oblique but geographically legible relief and deep-blue water; selected copper schematic flow is subtly emphasized, other flows thin and grouped; no giant exposure columns, cylinders, graph towers or money symbols rising above countries. Small anchored exposure badges open precise 2D values on demand. Original realistic port cranes, kiln/silos, fertilizer plant and warehouse at sparse correctly situated nodes, not giant miniatures covering half Spain. Light physically plausible daylight and subtle distant atmospheric/optical depth, not dramatic night neon, clay models, bloom or a fake game HUD. Selected labels and every UI element remain crisp. Preserve recognizable Mediterranean/Black Sea geography: Portugal west of Spain, Morocco across Gibraltar, Italy and Sicily central, Egypt southeast, Turkey south of Black Sea, Ukraine north. Barcelona NE Spanish Mediterranean coast, Sines west-coast Portugal, Tangier northern Morocco, Odesa northern Black Sea; Ain Sokhna on Gulf of Suez, schematic route via Suez into Mediterranean, never over dry land. No claim that generative geography is GIS-verified. Selected synthetic SHP-026 Egyptian clinker to Spain, product 18,000 t; current vessel position unknown, so draw NO ship on the regional route. Use faithful ship/factory portrait thumbnails labeled Illustrative object, not vector/stone icons. Right drawer shows a small prioritized exception Verification evidence missing and a disciplined Baseline / Better evidence scenario comparison for the SAME portfolio and period. Small clear uncertainty bands and source/assumptions disclosure, not a seductive guaranteed savings chart. Label EUR 40m Annual exposure hypothesis, 10-15% Potential improvement scenario and 70% Administrative reduction target, not achieved. CBAM obligation is an estimated distinct line; goods value/freight separate, product t versus emissions tCO2e distinct; no incomplete Total landed cost or speculative certificate purchase timing. Show independent text states Transport departed / position unknown, Documents verification missing, Compliance review required. Source drilldown estimate > shipment > calculation revision > document page/cell remains available. Minimal top importer/portfolio/period/Synthetic demo bar, compact floating left search/list and Trade/Evidence/Finance (Finance selected), equivalent table/2D entry, overview/region/installation/shipment camera presets, Work / Story. Thin Current / History / Simulation timeline with Pause and reduced-motion affordance, six concise chapters Exposure, Cause, Remedy, Value, Control, Trust. Detailed approval, audit, trace and agent activity use disclosed drawers, never five chat panels. Presentation navigation changes context only, never executes financial approval or declaration filing. Combine extraordinary realistic spatial craft with CFO clarity and calm stable enterprise UI; differentiate this variant by lighting, control material, financial prioritization and progressive comparison rather than merely recoloring the same image.",
+          "referenceIds": [
+            "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6",
+              "roundId": "round-9b09b9ea-8436-4186-a72d-f73348b71e48",
+              "sha256": "4be3d41bc2113d86aba8934b17523bdc99b2690e00fb7d5720e0518d19623f97"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-ab176434-bed0-4627-a85e-c719724e5364-attempt-3059340a-9e64-4e8f-869a-c1d4828afa5c.png",
+          "attempts": [
+            {
+              "id": "attempt-a0d32dc8-c4ab-4d66-b507-bc859ff29c03",
+              "number": 1,
+              "status": "unknown",
+              "runId": "0d9d7086-0e79-40e7-9798-87a5addb32e8",
+              "startedAt": "2026-10-02T18:24:34.390Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:24:37.992Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-3059340a-9e64-4e8f-869a-c1d4828afa5c",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "03517302-ef82-421e-a372-073eb46454e7",
+              "startedAt": "2026-10-02T18:36:59.919Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-02T18:40:06.383Z",
+              "imagePath": "rounds\\round-b204f754-1e33-4730-84ad-dd89dbfa348e\\images\\image-ab176434-bed0-4627-a85e-c719724e5364-attempt-3059340a-9e64-4e8f-869a-c1d4828afa5c.png",
+              "sha256": "0a2d0842e7af4d5951595ee812dfaf33dc0ea5d1f1c77c7a7deab071729cae8b",
+              "usage": {
+                "input_tokens": 2238,
+                "input_tokens_details": {
+                  "image_tokens": 1508,
+                  "text_tokens": 730
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 15580
+              },
+              "requestId": "55bc31e2-01d5-4e31-b2c1-58cf4a3c08ee",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 10851588
+            }
+          ],
+          "successfulAttemptId": "attempt-3059340a-9e64-4e8f-869a-c1d4828afa5c",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 10851588,
+          "sha256": "0a2d0842e7af4d5951595ee812dfaf33dc0ea5d1f1c77c7a7deab071729cae8b",
+          "usage": {
+            "input_tokens": 2238,
+            "input_tokens_details": {
+              "image_tokens": 1508,
+              "text_tokens": 730
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 15580
+          },
+          "requestId": "55bc31e2-01d5-4e31-b2c1-58cf4a3c08ee"
+        }
+      ],
+      "createdAt": "2026-10-02T18:21:30.814Z",
+      "plannedRevision": 16,
+      "feedbackUsedId": "feedback-8ef84f93-24e2-49df-b8a0-0d161b1d7ac6",
+      "feedbackUsedRevision": 15,
+      "specificationRevision": null,
+      "specificationSnapshot": null,
+      "approvedDirectionIds": []
+    },
+    {
+      "id": "round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a",
+      "kind": "exploration",
+      "rationale": "Třetí průzkumné kolo na základě lidského feedback-ad62959e-21f7-445e-8e25-6bbbd7331bb4, revize 37, rozhodnutí iterate. Zachovat: realistický rendering a věrné náhledy, z vybrané varianty 03 (7/10) především detail přístavu po kliknutí; z pochválené varianty 02 (7/10, nevybraná) dobrý poměr pevného/plovoucího ovládání a velkou mapu. Všech pět podmínit vybraným originálem 03, pouze druhou alternativu navíc originálem 02 pro konkrétní pochválené rozložení. Opravit zásadně: severní Afrika je souvislý kontinent pokračující za spodní okraj výřezu, ne ostrov s mořem na jihu; Libye sousedí s Egyptem na západě, nikoli moře; zeměpisné tvary nepřebírat bezmyšlenkovitě z reference. Mapa má být výřez kontinuálního terénu, nikoli nad mořem vyříznutá deska s kompletním pobřežím okolo Afriky. Zúžit fixní panely, ponechat pevnou orientaci a důležité údaje, floating používat jen pro lokální filtry nebo vyžádaný detail. Upravit spodek: oddělit provozní milníky zásilky od šesti kapitol Příběhu, zobrazit jen aktuální režim místo dvou permanentních hustých pásů. Pět hypotéz: 1 úzká pevná navigace + adaptivní inspektor + lokální detail přístavu; 2 pevný master-detail seznam a vyžádaný spodní detailový zásobník; 3 finanční prioritizační panel a decentní světlé prvky pouze v pevném chrome; 4 prezentační režim Příčina nad stejným pracovním světem, ne oddělený slide; 5 přesná dokumentová práce s velkým geografickým kontextem a kompaktní provenance. Pátá záměrně zkoumá dokumentový kontext bez návratu k odmítnuté zahlcené variantě 04. Úplně plovoucí rozložení varianty 01 ani geografické chyby variant 01/04 se nevracejí. Světlé akcenty z varianty 05 jsou opatrná hypotéza, nikoli schválené přebarvení. Skóre a komentáře si neodporují: u varianty 04 je 1/10 explicitně kvůli fatální geografii; vysoké skóre 02/03 stále není schválení směru. Všude stejné syntetické portfolio, tři vrstvy, přesné HTML panely, fotografie jako ilustrace, rovnocenná 2D cesta a samostatný obchodní/transportní/dokumentační/compliance stav. Výsledné obrázky budou skutečně prohlédnuty; přání přesné mapy v promptu samo není důkaz zeměpisné správnosti. Žádné specifikace, schválení ani framework run se nevytvářejí.",
+      "status": "complete",
+      "settings": {
+        "endpoint": "https://tomaskubica-foundry-resource.services.ai.azure.com/openai/v1",
+        "deployment": "gpt-image-2.5-sunburst",
+        "size": "3840x2160",
+        "quality": "max",
+        "outputFormat": "png",
+        "n": 1,
+        "auth": "azure-cli",
+        "tenantId": null,
+        "apiVersion": "preview"
+      },
+      "variants": [
+        {
+          "id": "image-565f5ab5-ecdf-41a7-9607-f3d731c12915",
+          "title": "01 · Vyvážený atlas s lokálním detailem",
+          "prompt": "Create one native 3840x2160 16:9 original CARBON HARBOR desktop UI exploration. The provided reference is used for beautiful high-end realistic materials, faithful ship/factory portraits and the human-favorite clicked port-detail inset, NOT for every shape or label. MOST IMPORTANT correction is basic geographic truth. Render a CONTINUOUS regional Earth-surface crop, not isolated miniature islands or a floating cutout board: north-up approximate bounds longitude -12 to 43, latitude 27 to 52, slight high oblique perspective with real relief. North Africa is ONE contiguous mainland Morocco-Algeria-Tunisia-Libya-Egypt. Its Sahara continues all the way beyond the BOTTOM of the screen; the crop edge is NOT A COASTLINE. There is LAND inland south of Morocco; Libya is LAND immediately west of Egypt, not a gulf. Mediterranean only north of North Africa; Atlantic west of Morocco/Portugal, Red Sea east of Egypt. Maintain familiar Iberia, Italy boot/Sicily, Greece, Turkey south of Black Sea, Ukraine north of Black Sea. No fabricated island archipelago or ocean moat below Africa. Barcelona on NE Spain Mediterranean coast, Sines on Portugal Atlantic coast, Tangier northern Morocco; Ain Sokhna on Gulf of Suez, connected schematically via Suez to Mediterranean. Do not invent geolocation precision or copy reference's inaccurate port placement. VISUAL hypothesis 1: elegant balanced operations layout, fixed narrow 64px-like left navigation rail plus a small expandable entity list, fixed compact right inspector, stable slim top context bar. Large world with calm screen-space labels occupies about 70 percent of screen. Only local filter pills and the one user-opened installation closeup FLOAT. Clicked Ain Sokhna port detail is a modest lower-right map inset labeled Representative installation / illustrative scale, with small close/expand actions; it does not permanently hide the world. No huge full-height side walls or every control floating. Original AAA-quality PBR land/vegetation/industrial equipment/water, realistic soft daylight, navy UI with restrained copper, subtle optical depth only in distant world. No cartoon, stone-block icons, neon, toy models, bloom. Facilities tiny at overview scale; faithful port/ship photographs are synthetic illustrations and labeled such, not actual photos. Selected SHP-026 clinker 18,000 t Egypt > Barcelona, three independent rows Transport departed / position unknown, Documents verification missing, Compliance review required. Draw schematic selected route with no midsea ship when location unknown. Product t distinct from emissions tCO2e; CBAM estimate separate from goods/freight. Inspector initially only concise selection, state and next step Request evidence; document, calculation, finance, agent activity and trace available by tabs/disclosure. Top legal importer Demo Iberia Imports, portfolio Cement + nitrogen fertilizers, period Q2 2026, Synthetic demo, Work / Story. Trade / Evidence / Finance one-world layer switch; list/2D alternative, overview/region/installation/shipment presets, pause and reduced motion. SINGLE useful bottom dock: Work shows selected shipment milestones with completed/unknown/planned distinctions and Current / History / Simulation; Story replaces it with Exposure, Cause, Remedy, Value, Control, Trust chapters. Never two permanently dense bottom bars. Story navigation cannot approve finances or file. No Live badge, fake regulatory citations, AI verification guarantee or invented total landed cost. EUR 40m if included is Annual CBAM exposure hypothesis, 10-15% scenario potential, 70% administrative target. Aim for real daily business usability, not merely artwork.",
+          "referenceIds": [
+            "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19",
+              "roundId": "round-b204f754-1e33-4730-84ad-dd89dbfa348e",
+              "sha256": "3f0c2ad32eda4cf900f5aad3da8a3eb93c6c8ecaa6aca8d7f3cd1b909c8b5696"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-565f5ab5-ecdf-41a7-9607-f3d731c12915-attempt-5cf55cc1-2c2b-448a-8b12-1524fb16c10e.png",
+          "attempts": [
+            {
+              "id": "attempt-131787a8-084c-4660-9665-e7b408c660d3",
+              "number": 1,
+              "status": "unknown",
+              "runId": "b4bd979a-8489-40ad-b393-7681598b2904",
+              "startedAt": "2026-10-02T18:55:30.155Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:55:46.475Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-5cf55cc1-2c2b-448a-8b12-1524fb16c10e",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "39118624-2076-4116-a8f0-436c1a0b4a98",
+              "startedAt": "2026-10-03T06:52:40.113Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-03T06:55:30.290Z",
+              "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-565f5ab5-ecdf-41a7-9607-f3d731c12915-attempt-5cf55cc1-2c2b-448a-8b12-1524fb16c10e.png",
+              "sha256": "3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1",
+              "usage": {
+                "input_tokens": 2256,
+                "input_tokens_details": {
+                  "image_tokens": 1508,
+                  "text_tokens": 748
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 15598
+              },
+              "requestId": "4a06c5c0-ccd8-46ed-9e8c-cef1a5c7bc4f",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 11885917
+            }
+          ],
+          "successfulAttemptId": "attempt-5cf55cc1-2c2b-448a-8b12-1524fb16c10e",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 11885917,
+          "sha256": "3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1",
+          "usage": {
+            "input_tokens": 2256,
+            "input_tokens_details": {
+              "image_tokens": 1508,
+              "text_tokens": 748
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 15598
+          },
+          "requestId": "4a06c5c0-ccd8-46ed-9e8c-cef1a5c7bc4f"
+        },
+        {
+          "id": "image-5a371e7a-b789-4fdd-bfae-08b5cc270f7a",
+          "title": "02 · Atlas se spodním detailovým zásobníkem",
+          "prompt": "Generate one original native 3840x2160 16:9 CARBON HARBOR desktop concept. First reference supplies the selected port-detail idea and realism; second supplies explicitly liked balance of floating and fixed controls and realistic thumbnails. Neither is authoritative geography or domain data. Geographic correction overrides reference reconstruction: a continuous north-up regional terrain crop, shallow high-oblique/near-orthographic view, approximately -12 to 43 longitude and 27 to 52 latitude. Draw familiar correct Iberia, Gibraltar, Italy boot and Sicily, Greece, Mediterranean and Black Sea. North Africa is a solid connected mainland across the entire lower region, from Morocco through Algeria/Tunisia/Libya into Egypt, continuing past the bottom viewport with NO SOUTHERN SHORELINE. South of inland Morocco is Sahara LAND, west of Egypt is Libya LAND. Do not surround Africa with water or introduce bays/islands into Sahara. Atlantic only western edge, Mediterranean north of Africa, Red Sea east of Egypt. Ain Sokhna on Gulf of Suez, schematic route to Barcelona via Suez. Sines on Portugal's Atlantic coast, Barcelona NE Spain, Tangier northern Morocco, Odesa north Black Sea. No claim of survey accuracy. HYPOTHESIS 2: master-detail workplace without two bulky sidebars. A fixed slim left shipment list/navigation with photographic illustrated thumbnails and search; an extremely compact permanent top context/ribbon; right panel normally collapsed to a small selection summary. In this frame, clicked port opens a LOWER DETAIL TRAY about one fifth of screen height, containing a photorealistic closeup of original port cranes/silos/static representative bulk carrier next to a few precise installation fields and View documents, Close detail. Tray clearly labeled Representative installation / illustrative scale, not a surveyed site. Above it the broad map stays continuous and readable. Filters are one small floating cluster; do not make all controls float. Palette navy/ink with controlled copper, physically plausible textured terrain/industrial metal and blue sea, exceptionally faithful high-end rendered ship/factory images, no silhouettes, blocks, cartoon or game HUD. Foreground and screen-space text stay sharp; mild far-distance lens depth only. Overview facilities small; map has capacity for other shipments and aggregated counts. Same synthetic SHP-026 clinker 18,000 product t; position unknown means NO VESSEL along its schematic route. Independent transport/document/compliance text states; estimated CBAM obligation with EUR, scope/period/source uncertainty, product tonnes separate from tCO2e, supplier separate from legal importer. One world switches Trade / Evidence / Finance, full equivalent list/table/2D path, camera presets, pause, reduced-motion, accessible focus. Top importer Demo Iberia Imports / portfolio Cement + nitrogen fertilizers / Q2 2026 / Synthetic demo / Work / Story. Bottom detail tray is not a second narrative timeline: one narrow mode-aware dock beneath it shows Work shipment milestones OR Story's six chapters Exposure Cause Remedy Value Control Trust. Current/history/simulation are distinct views; navigation doesn't mutate business records, approve or file. Keep Finance, evidence source/page/cell, calculation revisions, exceptions and agent/trace details as disclosed tools, not all visible. If business hypotheses appear, EUR 40m annual CBAM exposure Hypothesis, 10-15% Scenario potential, 70% Admin reduction target. No Live badge, regulatory invention, unsupported total costs or AI-verifies-emissions. Test the bottom-tray composition and information hierarchy, not a recolored duplicate.",
+          "referenceIds": [
+            "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19",
+            "image-3d2d86b4-efd3-4a2e-bf61-f1b295558b6a"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19",
+              "roundId": "round-b204f754-1e33-4730-84ad-dd89dbfa348e",
+              "sha256": "3f0c2ad32eda4cf900f5aad3da8a3eb93c6c8ecaa6aca8d7f3cd1b909c8b5696"
+            },
+            {
+              "imageId": "image-3d2d86b4-efd3-4a2e-bf61-f1b295558b6a",
+              "roundId": "round-b204f754-1e33-4730-84ad-dd89dbfa348e",
+              "sha256": "f4dc7a640b0138a42fba6426faa7f9e1f6e9a39de2be51ed9452d45c4fd94d10"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-5a371e7a-b789-4fdd-bfae-08b5cc270f7a-attempt-bfd024c9-5b59-494a-985e-8824e2387fb3.png",
+          "attempts": [
+            {
+              "id": "attempt-15dd5dcd-e6d4-4efd-be6d-85b7cfb9fdea",
+              "number": 1,
+              "status": "unknown",
+              "runId": "b4bd979a-8489-40ad-b393-7681598b2904",
+              "startedAt": "2026-10-02T18:55:30.109Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:55:45.715Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-bfd024c9-5b59-494a-985e-8824e2387fb3",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "39118624-2076-4116-a8f0-436c1a0b4a98",
+              "startedAt": "2026-10-03T06:52:38.159Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-03T06:55:28.277Z",
+              "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-5a371e7a-b789-4fdd-bfae-08b5cc270f7a-attempt-bfd024c9-5b59-494a-985e-8824e2387fb3.png",
+              "sha256": "5e79870369b2fed994ecf12b581db041d305f82cf9f2fd814ac4ef9cc15437fd",
+              "usage": {
+                "input_tokens": 3754,
+                "input_tokens_details": {
+                  "image_tokens": 3016,
+                  "text_tokens": 738
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 17096
+              },
+              "requestId": "8a455f39-4a24-4781-acac-25370377fb9d",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 12684123
+            }
+          ],
+          "successfulAttemptId": "attempt-bfd024c9-5b59-494a-985e-8824e2387fb3",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 12684123,
+          "sha256": "5e79870369b2fed994ecf12b581db041d305f82cf9f2fd814ac4ef9cc15437fd",
+          "usage": {
+            "input_tokens": 3754,
+            "input_tokens_details": {
+              "image_tokens": 3016,
+              "text_tokens": 738
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 17096
+          },
+          "requestId": "8a455f39-4a24-4781-acac-25370377fb9d"
+        },
+        {
+          "id": "image-afe6493f-f06a-488b-8233-12e1a09c8dd1",
+          "title": "03 · Prioritizační atlas s jemně světlým chrome",
+          "prompt": "Create one original native 3840x2160 16:9 CARBON HARBOR exploration concept using the selected reference for faithful original ports/ships, material realism and contextual detail. IMPORTANT: replace its geography when necessary, do not reproduce coastal inventions. Depict a continuous geographically recognizable regional Earth-surface crop in shallow north-up oblique perspective, longitude about -12 to 43 and latitude 27 to 52. Iberia recognizable, Portugal west of Spain, Italy boot/Sicily and Greece, Turkey south of Black Sea, Ukraine north. North Africa is a CONTIGUOUS LAND band Morocco-Algeria-Tunisia-Libya-Egypt, continuing beyond the bottom viewport. There is no sea inland SOUTH OF MOROCCO and no sea WEST OF EGYPT; Libya and Sahara are LAND. Only real sea boundaries: Mediterranean north, Atlantic west, Red Sea east of Egypt. NO cutout Africa island, southern coastal rim, ocean moat, fantasy rock archipelago or separate terrain tiles. Barcelona NE Mediterranean Spanish coast, Sines Atlantic Portuguese coast, Tangier northern Morocco, Ain Sokhna Gulf of Suez with schematic Suez-to-Mediterranean shipping connection. HYPOTHESIS 3: financially prioritized workspace with coherent two-tone FIXED chrome, not random white floating boxes. Slim fixed pale pearl-gray navigation/context rail on left, dark slate fixed concise priority inspector right, large calm realistic 3D center; one small anchored overlay for selected-port portrait on demand. Only locally contextual controls float. Light chrome confined to structural top/left, inspector and map annotations use consistent navy/copper; no inconsistent patchwork theme. World occupies about 70 percent, high-end physically based metal/concrete/vegetation/water, believable soft daylight, subtle far depth; selected geometry and UI always sharp. Small authentic-looking facilities and faithful synthetic object photographs in list/card, no stone-block or ship/factory piktograms, no neon or toy city. Finance layer selected: sparse comparable exposure badges open exact values, no 3D financial bar towers. Inspector emphasizes highest-value missing verification exception, Owner / next step Request evidence, same portfolio/period Baseline vs Better evidence scenario. Show EUR 40m explicitly Annual CBAM exposure hypothesis, 10-15% Scenario improvement potential, 70% Admin reduction target; do not mix goods/freight into annual CBAM exposure. Use assumptions/source disclosure and uncertainty, not achieved results or speculative certificate timing. Synthetic selected shipment SHP-026 clinker 18,000 t product mass; emissions tCO2e distinct; goods, freight, CBAM distinct supported lines, never an incomplete total. Transport departed / position unknown, documents verification missing, compliance review required are independent text states; NO ship floating at an unknown route position. Any port closeup is labeled Representative illustration / not tracking. Top Demo Iberia Imports legal importer, Cement + nitrogen fertilizers portfolio, Q2 2026, Synthetic demo, Work/Story; Trade/Evidence/Finance, table/2D alternative, camera presets, reduced motion/pause. One meaningful slim bottom dock Work: known/planned shipment milestones, OR Story: Exposure Cause Remedy Value Control Trust; do not show all timelines/navigation simultaneously. Calculation-to-page source drilldown, agent activity and technical trace accessible via tabs. Navigation never approves payment or files. No Live, AI legal verification, bogus regulation citation or source-free financial facts. This alternative tests a restrained integrated light structural chrome and financial prioritization while preserving realistic coherent world.",
+          "referenceIds": [
+            "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19",
+              "roundId": "round-b204f754-1e33-4730-84ad-dd89dbfa348e",
+              "sha256": "3f0c2ad32eda4cf900f5aad3da8a3eb93c6c8ecaa6aca8d7f3cd1b909c8b5696"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-afe6493f-f06a-488b-8233-12e1a09c8dd1-attempt-b6e998d2-2a5b-4073-abe7-bc885dd7eecc.png",
+          "attempts": [
+            {
+              "id": "attempt-7e3410f1-32ce-4c51-aa19-34e9003d3644",
+              "number": 1,
+              "status": "unknown",
+              "runId": "b4bd979a-8489-40ad-b393-7681598b2904",
+              "startedAt": "2026-10-02T18:55:45.768Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:55:59.637Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-b6e998d2-2a5b-4073-abe7-bc885dd7eecc",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "39118624-2076-4116-a8f0-436c1a0b4a98",
+              "startedAt": "2026-10-03T06:55:28.365Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-03T06:58:21.803Z",
+              "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-afe6493f-f06a-488b-8233-12e1a09c8dd1-attempt-b6e998d2-2a5b-4073-abe7-bc885dd7eecc.png",
+              "sha256": "133d5dd1a0ec215e619c2ad5f47df47935b7ed7bccc62c6d77ce5f61d2d30827",
+              "usage": {
+                "input_tokens": 2240,
+                "input_tokens_details": {
+                  "image_tokens": 1508,
+                  "text_tokens": 732
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 15582
+              },
+              "requestId": "ee79a32f-edd0-46ac-ae7a-e270cdb8b9c9",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 11652385
+            }
+          ],
+          "successfulAttemptId": "attempt-b6e998d2-2a5b-4073-abe7-bc885dd7eecc",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 11652385,
+          "sha256": "133d5dd1a0ec215e619c2ad5f47df47935b7ed7bccc62c6d77ce5f61d2d30827",
+          "usage": {
+            "input_tokens": 2240,
+            "input_tokens_details": {
+              "image_tokens": 1508,
+              "text_tokens": 732
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 15582
+          },
+          "requestId": "ee79a32f-edd0-46ac-ae7a-e270cdb8b9c9"
+        },
+        {
+          "id": "image-5eed8968-64d7-424e-bde7-c5f906ee9880",
+          "title": "04 · Příběh nad stejným pracovním atlasem",
+          "prompt": "One native 3840x2160 16:9 original CARBON HARBOR desktop concept, third human-directed exploration. Selected reference establishes realism and clicked port detail, not an approved geometry or business contract. FIRST PRIORITY basic geography: continuous high-oblique regional Earth crop with actual familiar Mediterranean continental arrangement, approximate -12..43 longitude, 27..52 latitude, north-up. Morocco joins Algeria/Tunisia/Libya/Egypt as contiguous North Africa. Desert land extends off BOTTOM screen; southern crop is not coastline. No ocean south of inland Morocco, no ocean west of Egypt: Libya is land. No floating islands/cutout board or ocean below North Africa. Mediterranean north, Atlantic western edge, Red Sea east of Egypt; Italy boot and Sicily, Spain/Portugal correct, Turkey south and Ukraine north of Black Sea. Barcelona on NE Spanish Mediterranean shore, Sines Atlantic Portugal, Tangier northern Morocco; Ain Sokhna at Gulf of Suez and route reaches Mediterranean via Suez, never through land. HYPOTHESIS 4: Story mode uses the SAME actual enterprise application shell, NOT slides or a fake movie. Show chapter Cause selected for SHP-026, with large usable realistic map, permanent narrow left navigation rail and stable top importer/portfolio/period/mode controls, compact right contextual inspector. Selected supplier/installation glows only subtly in copper. Clicked port portrait/details appear as a compact anchored inspection card, not another large wall; original real-looking silos/cranes/bulk carrier at illustrative local scale, clearly labeled. One short screen-space story takeaway: Missing verification changes the decision; do not fill the world with slide prose. One refined bottom chapter dock: Exposure / Cause / Remedy / Value / Control / Trust with Previous/Next and Explore freely / Return to story. Operational shipment timeline is a closed drawer, NOT a second permanently visible timeline under the chapters. Floating filters/presets remain compact; no all-floating navigation. World retains at least roughly 70 percent area; PBR realistic land and navy water, faithful industrial details and photographic synthetic object thumbnails, subtle background lens depth, all selected objects/text sharp. No cartoon, neon, giant factories, perspective text surfaces, vector factory/ship piktograms. SHP-026 clinker 18,000 product t; current transport position unknown means NO ship on its schematic regional route. Inspector has three distinct rows Transport departed/position unknown, Documentation verification missing, Compliance review needed; a compact next-step Request evidence that is not a financial approval. Source drilldown through calculation revision to document page/cell, estimates use currency/unit/period/source and uncertainty; product t never conflated with tCO2e or freight emissions. Goods/freight/CBAM distinct, no complete unsupported totals. Top Demo Iberia Imports / Cement + nitrogen fertilizers / Q2 2026 / Synthetic demo, Trade/Evidence/Finance, Work/Story. Equivalent accessible list/2D selection, overview/region/installation/shipment presets, pause/reduced motion, expandable agent activity/technical trace. Navigating Next chapter only changes context; cannot approve purchases or file declarations. Returning to Story cannot undo business work. EUR 40m only Annual CBAM exposure hypothesis, 10-15% scenario potential, 70% admin target if shown; no Live or guaranteed savings/AI verification. This is an alternative composition for executive walkthrough integrated with precise day-to-day work.",
+          "referenceIds": [
+            "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19",
+              "roundId": "round-b204f754-1e33-4730-84ad-dd89dbfa348e",
+              "sha256": "3f0c2ad32eda4cf900f5aad3da8a3eb93c6c8ecaa6aca8d7f3cd1b909c8b5696"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-5eed8968-64d7-424e-bde7-c5f906ee9880-attempt-3e28249f-9ab8-47a7-8de7-959768338241.png",
+          "attempts": [
+            {
+              "id": "attempt-2373626d-19f0-42a4-aef2-484c4b9a1c9d",
+              "number": 1,
+              "status": "unknown",
+              "runId": "b4bd979a-8489-40ad-b393-7681598b2904",
+              "startedAt": "2026-10-02T18:55:46.523Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:56:00.698Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-3e28249f-9ab8-47a7-8de7-959768338241",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "39118624-2076-4116-a8f0-436c1a0b4a98",
+              "startedAt": "2026-10-03T06:55:30.441Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-03T06:58:15.533Z",
+              "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-5eed8968-64d7-424e-bde7-c5f906ee9880-attempt-3e28249f-9ab8-47a7-8de7-959768338241.png",
+              "sha256": "f55dcc17549c993f525acf97e18b8c4cf9583571d54a18d05e04d89a6f593ad5",
+              "usage": {
+                "input_tokens": 2223,
+                "input_tokens_details": {
+                  "image_tokens": 1508,
+                  "text_tokens": 715
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 15565
+              },
+              "requestId": "b5a0e175-d3d0-465e-b2f4-b86884848a13",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 10814642
+            }
+          ],
+          "successfulAttemptId": "attempt-3e28249f-9ab8-47a7-8de7-959768338241",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 10814642,
+          "sha256": "f55dcc17549c993f525acf97e18b8c4cf9583571d54a18d05e04d89a6f593ad5",
+          "usage": {
+            "input_tokens": 2223,
+            "input_tokens_details": {
+              "image_tokens": 1508,
+              "text_tokens": 715
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 15565
+          },
+          "requestId": "b5a0e175-d3d0-465e-b2f4-b86884848a13"
+        },
+        {
+          "id": "image-8cb70aab-9950-4c9d-b3d3-31e242c7774b",
+          "title": "05 · Důkazní práce s geografickým kontextem",
+          "prompt": "Create one native 3840x2160 16:9 original CARBON HARBOR desktop exploration. Preserve selected reference's realistic material/light, faithful port/ship portraits and detail-on-demand. Most important correction: geographically valid continuous regional crop, NOT island diorama. High near-orthographic oblique terrain with readable real coastlines, longitude roughly -12 to 43 latitude 27 to 52. Europe above, Mediterranean between, solid contiguous North Africa below: Morocco connected east through Algeria/Tunisia/Libya to Egypt, desert LAND continuing past BOTTOM frame with NO southern shore. No ocean south of inland Morocco, no ocean west of Egypt; western Egypt borders Libya. Atlantic only west, Red Sea east of Egypt. Preserve Iberia/Portugal west Spain, Italy boot/Sicily, Greece, Turkey south Black Sea, Ukraine north. Sines Portugal Atlantic, Barcelona Spain NE Mediterranean, Tangier northern Morocco; Ain Sokhna Gulf of Suez, schematic route via Suez into Mediterranean. Don't reconstruct every invented island/coastline from the supplied image. HYPOTHESIS 5: precise evidence work retains usable wide spatial context WITHOUT oversized evidence graph or three dense competing panes. Fixed very narrow left navigation + accessible compact list collapsed to selected row, large realistic world occupying around two thirds of screen, fixed right precise-work drawer about one quarter showing ONE sample document page with highlighted quantity cell and a few extracted fields; small anchored port-preview popover appears only for selected installation. No long graph across world, no second permanent document wall, no all-floating layout. Coherent deep navy structural chrome with one soft neutral document surface; copper links, realistic PBR terrain/metal/water, photographically faithful ORIGINAL synthetic object thumbnails, mild far-world lens depth; selected fields/panel/map labels tack sharp. No toy models, neon, stone icons or oversized plants. Document is marked SYNTHETIC SAMPLE, not genuine invoice or emissions evidence. Quantity 18,000 t product mass highlighted; separate calculated emissions tCO2e disclosed under calculation tab. Compact provenance breadcrumb shipment > sample page/cell > extracted field > calculation revision, not automatically verified. Independent states: Transport departed / position unknown, Documents verification missing, Compliance review required. No vessel drawn at unknown current position along regional route. Any thumbnail says Illustration; illustrative port detail can be closed to regain map. Exact-work actions Review fields / Request evidence are disclosed, not spontaneous approvals. Top fixed Demo Iberia Imports / Cement + nitrogen fertilizers / Q2 2026 / Synthetic demo / Work-Story, Trade/Evidence/Finance with Evidence active, search/table/2D path, camera presets, reduced motion/pause. Single bottom Work dock uses meaningful shipment/document milestones with known versus planned versus unknown and separate Current/History/Simulation controls; Story switches dock to Exposure Cause Remedy Value Control Trust, not two permanent crowded strips. Versioned calculation, goods/freight/CBAM estimates with EUR/scope/period/uncertainty, financial scenarios, compact agent activity and technical trace remain available through disclosed tabs. Hypotheses EUR 40m annual CBAM exposure, 10-15% potential and 70% target are not achieved figures; no fake regulatory citation, Live, AI-verifies-emissions or total landed cost. Navigation and presentation never authorize financial action or file declaration. Test functional-looking evidence usability plus geographic context, not the rejected all-at-once evidence dashboard.",
+          "referenceIds": [
+            "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19"
+          ],
+          "referenceLineage": [
+            {
+              "imageId": "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19",
+              "roundId": "round-b204f754-1e33-4730-84ad-dd89dbfa348e",
+              "sha256": "3f0c2ad32eda4cf900f5aad3da8a3eb93c6c8ecaa6aca8d7f3cd1b909c8b5696"
+            }
+          ],
+          "status": "succeeded",
+          "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-8cb70aab-9950-4c9d-b3d3-31e242c7774b-attempt-6bf6dbc1-a0bc-4d69-a027-132a93f46c13.png",
+          "attempts": [
+            {
+              "id": "attempt-6345dd14-ceb7-40d4-87d4-950d31a9664a",
+              "number": 1,
+              "status": "unknown",
+              "runId": "b4bd979a-8489-40ad-b393-7681598b2904",
+              "startedAt": "2026-10-02T18:55:59.700Z",
+              "retry": false,
+              "acknowledgedUnknown": false,
+              "completedAt": "2026-10-02T18:56:14.391Z",
+              "error": {
+                "type": "unknown_outcome",
+                "message": "The image request outcome is unknown. It may have incurred a charge; explicitly acknowledge before retrying.",
+                "status": 0,
+                "unknownOutcome": true,
+                "requestId": null
+              }
+            },
+            {
+              "id": "attempt-6bf6dbc1-a0bc-4d69-a027-132a93f46c13",
+              "number": 2,
+              "status": "succeeded",
+              "runId": "39118624-2076-4116-a8f0-436c1a0b4a98",
+              "startedAt": "2026-10-03T06:58:15.632Z",
+              "retry": true,
+              "acknowledgedUnknown": true,
+              "completedAt": "2026-10-03T07:00:56.296Z",
+              "imagePath": "rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-8cb70aab-9950-4c9d-b3d3-31e242c7774b-attempt-6bf6dbc1-a0bc-4d69-a027-132a93f46c13.png",
+              "sha256": "26bb377ee077aff05b9d82916ff0733716d4eb38433771df1bc899d7d13b454a",
+              "usage": {
+                "input_tokens": 2222,
+                "input_tokens_details": {
+                  "image_tokens": 1508,
+                  "text_tokens": 714
+                },
+                "output_tokens": 13342,
+                "output_tokens_details": {
+                  "image_tokens": 13342,
+                  "text_tokens": 0
+                },
+                "total_tokens": 15564
+              },
+              "requestId": "ae0aa293-fdbb-4478-a06e-d52f8a0ac13b",
+              "width": 3840,
+              "height": 2160,
+              "bytes": 12337964
+            }
+          ],
+          "successfulAttemptId": "attempt-6bf6dbc1-a0bc-4d69-a027-132a93f46c13",
+          "width": 3840,
+          "height": 2160,
+          "bytes": 12337964,
+          "sha256": "26bb377ee077aff05b9d82916ff0733716d4eb38433771df1bc899d7d13b454a",
+          "usage": {
+            "input_tokens": 2222,
+            "input_tokens_details": {
+              "image_tokens": 1508,
+              "text_tokens": 714
+            },
+            "output_tokens": 13342,
+            "output_tokens_details": {
+              "image_tokens": 13342,
+              "text_tokens": 0
+            },
+            "total_tokens": 15564
+          },
+          "requestId": "ae0aa293-fdbb-4478-a06e-d52f8a0ac13b"
+        }
+      ],
+      "createdAt": "2026-10-02T18:55:07.856Z",
+      "plannedRevision": 38,
+      "feedbackUsedId": "feedback-ad62959e-21f7-445e-8e25-6bbbd7331bb4",
+      "feedbackUsedRevision": 37,
+      "specificationRevision": null,
+      "specificationSnapshot": null,
+      "approvedDirectionIds": []
+    }
+  ],
+  "feedback": [
+    {
+      "id": "feedback-8ef84f93-24e2-49df-b8a0-0d161b1d7ac6",
+      "roundId": "round-9b09b9ea-8436-4186-a72d-f73348b71e48",
+      "actor": "human",
+      "ratings": [
+        {
+          "imageId": "image-0f4b0fc6-9e7b-43e0-8b52-cbdd0057f037",
+          "score": 3,
+          "selected": false,
+          "likes": "Ty objekty na mapě jsou nepřirozeně velké, nebude pak možné tam dostat skutečné informace a další lodě a tak, řekl bych.",
+          "dislikes": ""
+        },
+        {
+          "imageId": "image-a82c23c0-fb93-4723-876e-29904a8fe64e",
+          "score": 4,
+          "selected": false,
+          "likes": "Tady hodně oceňuji to \"floating\" prvky v mapě, dává to pocit, že grafická část má více prostoru a přesto se nám daří na ní dostat skutečné hodnotné informace. Dále oceňuji pixel věrné obrázky objektů v ovládacím ptvku napravo.",
+          "dislikes": "Obrázky v mapě jsou moc schematické, obrázkové, raději bych pixel věrnost, jak z perfektní high-end moderní počítačové věrné hry, ne pocit, jakoby to bylo kreslené."
+        },
+        {
+          "imageId": "image-cda115ae-186a-44dd-a6fe-93a292c9e5a6",
+          "score": 6,
+          "selected": true,
+          "likes": "Tady se mi z variant asi nejvíc líbí to 3D zobrazení, protože to opravdu vypadá 3D. Navíc je to nejblíž pixel-perfect, věrné zobrazení těch budov a lodí. To jak je to jako rozostřené v pozadí, jako by tam byla hloubka ostrosti objektivu, to vypadá opravdu hodně zajímavě. ROzložení ovládacích prvků není špatné.",
+          "dislikes": "Nejsem si jist zeměpisnou správností, jestli jsou tvary dostatečně přesné, to bude potřeba ověřit. V ovládacích prvků ty piktogramy nejsou hezké, rád bych u těch objektů jako jsou lodě, továrny apod. zachoval fotografickou kvalitu a věrnost, ne piktogram."
+        },
+        {
+          "imageId": "image-9edbf8ea-51b0-4377-be91-a380f45e9f69",
+          "score": 3,
+          "selected": false,
+          "likes": "Evidence graph jako element není špatný, byť u těch ikon si nejsem tolik jistý.",
+          "dislikes": "Příliš málo prostoru pro tu 3D část, interface působu trochu přehnaně co do množství informací najednou"
+        },
+        {
+          "imageId": "image-394fb46e-9da9-48f0-9568-528f914402cb",
+          "score": 4,
+          "selected": false,
+          "likes": "Dobré rozložení ovládacích prvků, dostatečný prostor pro 3D, poměrně slušná kvalita, ale málo realistická.",
+          "dislikes": "Ikony v ovládacích prvcích nalevo vypadají jak nějaké kamenné kvádry, nedávají mi moc smysl."
+        }
+      ],
+      "overall": "Celkově - chtěl bych vytvořit dojem high-end počítačové hry zaměřené na maximální realističnost všech grafických prvků jako je 3D mapa, objekty, ikony a všechno takové. Současně ale musíme dávat důraz na ovladatelnost - tak akorát ovládacích prvků, dobré rozložení, přehlednost, dynamické odkrývání detailů tak jak uživatel potřebuje.",
+      "decision": "iterate",
+      "revision": 15,
+      "createdAt": "2026-10-02T18:17:38.742Z",
+      "draftRevision": null
+    },
+    {
+      "id": "feedback-ad62959e-21f7-445e-8e25-6bbbd7331bb4",
+      "roundId": "round-b204f754-1e33-4730-84ad-dd89dbfa348e",
+      "actor": "human",
+      "ratings": [
+        {
+          "imageId": "image-084f3a90-1a52-4728-9664-96dbed39b378",
+          "score": 3,
+          "selected": false,
+          "likes": "Grafika je krásná.",
+          "dislikes": "Jižně od Maroka není moře! Takové totální geografické chyby jsou nepřípustné, tohle pozná každý. Dát všechny ovládací prvky jako floating je přehnané - není tam pak prostor pro fixní navigaci a informace, tohle je moc."
+        },
+        {
+          "imageId": "image-3d2d86b4-efd3-4a2e-bf61-f1b295558b6a",
+          "score": 7,
+          "selected": false,
+          "likes": "Líbí se mi dobrý mix floating a pevné navigace s hodně prostoru pro 3D mapu, mapa je moc hezká, ikony realistické.",
+          "dislikes": ""
+        },
+        {
+          "imageId": "image-f6f8dc74-60d7-4a0a-a9cf-e0ba663e6d19",
+          "score": 7,
+          "selected": true,
+          "likes": "Možnost kliknout na detail přístavu je naprosto skvělá. Rozložení ovládacích prvků není špatné.",
+          "dislikes": "Fixní menu vlevo a vpravo možná zabírají přecijen trochu moc místa v porovnání s ostatními návrhy."
+        },
+        {
+          "imageId": "image-aeb6809d-0877-42ce-a20d-a4b9d2a9c05d",
+          "score": 1,
+          "selected": false,
+          "likes": "",
+          "dislikes": "Mapa je naprosto špatně moře pod marokem, moře nalevo od egypta, nesmíme si dovolit dělat tak elementární chyby. Díky tomu velmi špatné hodnocení, jinak by to nebylo tak hrozné."
+        },
+        {
+          "imageId": "image-ab176434-bed0-4627-a85e-c719724e5364",
+          "score": 5,
+          "selected": false,
+          "likes": "No, tak tady je docela zajímavá ta kombinace světlých elementů k tmavému tématu. Přijde mi to docela osvěžující. Nejsem si tím jist, ale musím říct, že trochu rozbourat ten čistě tmavý design by nemuselo být špatné, ale nejsem si jist - zase ať to nepůsobí nekonzistentně a divně. Navíc moc hezké fotky lodí a přístavů apod.",
+          "dislikes": "Možná o trošičku víc fixní navigační/menu plochy?"
+        }
+      ],
+      "overall": "Celkově jsem s návrhy docela spokojen. Hlavní nedostatky jsou ve věrnosti mapy - nemusí to být naprosto přesné, ale chyby, které některé návrhy mají jsou naprosto fatální a nesmí se opakovat. Musíme také najít správný balanc fixních ovládacích prvků, adaptivních a floating prvků, prostor pro 3D mapu a případně po kliknutí nějaký detail lodi nebo přístavu, což vypadá taky výborně. Spodní navigace s cestou není špatná, ale není to ještě ono. Nesmíme samozřejmě zapomínat, že to není jen grafika - je to funkční systém a musí být přehledný a použitelný pro naše business zadání.",
+      "decision": "iterate",
+      "revision": 37,
+      "createdAt": "2026-10-02T18:49:54.635Z",
+      "draftRevision": null
+    },
+    {
+      "id": "feedback-27f00372-dee7-4307-9a80-8c6d547cbc36",
+      "roundId": "round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a",
+      "actor": "human",
+      "ratings": [
+        {
+          "imageId": "image-565f5ab5-ecdf-41a7-9607-f3d731c12915",
+          "score": 8,
+          "selected": true,
+          "likes": "Ovládací prvky jsou za mě teď ideální a líbí se mi to, optimální rozložení, dost prostoru pro 3D mapu, současně některé floating, vypadá to skvěle. Realistické obrázky a ikonky, s tím jsem hodně spokojen.",
+          "dislikes": "Oproti některým předchozím pokusům se ale trochu vytratila 3D věrnost té mapy, je to teď trochu ploché. Je možné že to později vyřešíme možností pohybu nebo necháme věci jako može třeba proudit v nekonečné smyčce, ale i takhle na statickém obrázku jsme v dřívějších verzích dokázali trochu víc - chybí mi to vyobrazené ty 3D přístavy nebo trochu větší naklonění celé plochy, možná rozostření pozdadí jako kdyby to bylo snímáno s velkou aperature (Nízké číslo clony). Zkrátka ten 3D efekt bych si představoval lepší.\n\nPořád si nejsem jist přesností mapy, například ty lesy vypadají že jsou na Sahaře, kde bych je nečekal. Dále dost velkou část mapy zabírá afrika, kde jsou přístavy spíše na severu - možná bych to trochu posunul. Na druhou stranu prostor vespod je potřeba pro floating prvky, takže fakt jen o kousek."
+        },
+        {
+          "imageId": "image-5a371e7a-b789-4fdd-bfae-08b5cc270f7a",
+          "score": 6,
+          "selected": false,
+          "likes": "",
+          "dislikes": "Moc fixního ovládání dole, na pravé straně mi to přijde lepší. Dole spíše jen obrázek \"zakliknuté\" zkoumané zásilky nebo přístavu (obrázek + nějaká infografika nebo status bar - dolary, časy, něco takového)"
+        },
+        {
+          "imageId": "image-afe6493f-f06a-488b-8233-12e1a09c8dd1",
+          "score": 6,
+          "selected": false,
+          "likes": "",
+          "dislikes": "ta kombinace se světlím se neosvědčila, nebudeme ji dělat"
+        },
+        {
+          "imageId": "image-5eed8968-64d7-424e-bde7-c5f906ee9880",
+          "score": 7,
+          "selected": false,
+          "likes": "Mapa při přijde zeměpisně asi věrnější než u jiných verzí, ale to si zjisti - se skutečnou mapou to umíš porovnat sám, najdi si nějaké",
+          "dislikes": ""
+        },
+        {
+          "imageId": "image-8cb70aab-9950-4c9d-b3d3-31e242c7774b",
+          "score": 7,
+          "selected": false,
+          "likes": "",
+          "dislikes": ""
+        }
+      ],
+      "overall": "Stáhni si z Internetu skutečné mapy a při vytváření podkladů iteruj nad jejich přesností - než nějaký výstup označíš za výsledný, ptej se subagentem - podívej se na skutečné mapy a na tohle, dej feedback pokud jsou tam zásadní nepřesnosti. Hlavně s ohledem na státy, tvary, geografické útvary.",
+      "decision": "iterate",
+      "revision": 59,
+      "createdAt": "2026-10-03T07:16:45.234Z",
+      "draftRevision": null
+    }
+  ],
+  "feedbackDrafts": {},
+  "approvedDirectionIds": [],
+  "approvedMaterialIds": [],
+  "specification": null,
+  "specificationRevision": null,
+  "createdAt": "2026-10-02T17:37:11.540Z",
+  "updatedAt": "2026-10-03T07:16:45.234Z"
+}

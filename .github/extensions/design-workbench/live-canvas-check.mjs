@@ -16,7 +16,7 @@ const round = values.round ? state.project.rounds.find((entry) => entry.id === v
 assert(round, "The requested live round must exist.");
 const [expectedWidth, expectedHeight] = round.settings.size.split("x").map(Number);
 assert(Number.isInteger(expectedWidth) && Number.isInteger(expectedHeight) && expectedWidth > 0 && expectedHeight > 0);
-const require = createRequire(new URL("../../../tools/ui-framework-pilot/package.json", import.meta.url));
+const require = createRequire(new URL("../../../tools/ui-framework-tools/package.json", import.meta.url));
 const { chromium } = require("@playwright/test");
 const directory = fileURLToPath(new URL("../../../.design-workbench/validation/", import.meta.url));
 await mkdir(directory, { recursive: true });

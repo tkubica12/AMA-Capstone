@@ -12,8 +12,16 @@ export function summarizeProject(project) {
             status: round.status,
             rationale: round.rationale,
             settings: round.settings,
-            variants: round.variants.map(({ id, title, status, referenceIds, imagePath, width, height, error }) => ({
-                id, title, status, referenceIds, imagePath, width, height, error,
+            agentReview: round.agentReview ?? null,
+            variants: round.variants.map(({ id, title, status, referenceIds, imagePath, successfulAttemptId, sha256, width, height, error, attempts, reviewStatus, reviewReason, noProgress, agentReviews, pendingRepair }) => ({
+                id, title, status, referenceIds, imagePath, successfulAttemptId, sha256, width, height, error,
+                attemptsUsed: attempts?.length ?? 0, reviewStatus, reviewReason, noProgress,
+                latestAgentReview: agentReviews?.at(-1) ?? null,
+                latestAgentReviewIsCurrent: Boolean(agentReviews?.length
+                    && agentReviews.at(-1).attemptId && agentReviews.at(-1).imageHash
+                    && agentReviews.at(-1).attemptId === successfulAttemptId
+                    && agentReviews.at(-1).imageHash === sha256),
+                pendingRepairId: pendingRepair?.id ?? null,
             })),
         })),
         latestFeedback: project.feedback.at(-1) ?? null,

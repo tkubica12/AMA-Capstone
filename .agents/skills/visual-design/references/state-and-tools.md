@@ -23,10 +23,13 @@
     events.jsonl
 ```
 
-The project folder is local and gitignored. Skills, extension source, example
-configuration and tests can be versioned. Export deliberately selected,
-non-sensitive material separately when needed. Git-ignore is not access control
-or a backup. Do not publish project images or prompts without user authorization.
+The project folder contains local plain files. This repository versions design
+artifacts and supplied assignment materials with the participant's explicit
+authorization; follow the current `.gitignore` and repository access boundaries.
+Skills, extension source, example configuration and tests can also be versioned.
+Git-ignore is not access control or a backup. Do not publish project images or
+prompts to another destination without user authorization. Credentials and
+local environment files remain excluded.
 
 `project.json` is the logical project snapshot. `revision` is used for optimistic
 concurrency. Rounds record five variant IDs, prompts, settings, reference lineage,
@@ -57,6 +60,11 @@ with `{projectId,title,brief,aiTestMode?}` and a distinct panel handle.
 | `preflight` | Entra and configured deployment check; no image generation |
 | `plan_round` | Exactly five named prompts with rationale, reference IDs and expected revision |
 | `generate_round` | Start the saved batch; returns immediately |
+| `configure_agent_review` | Opt in the current unsubmitted round; freeze generic criteria and repair caps |
+| `get_agent_review_packet` | Verified current image/attempt/hash identities, selected references and optional evidence; no prior scores or generation prompts |
+| `record_agent_review` | Agent-only pass/fail/blocked findings bound to saved attempts, never human ratings |
+| `prepare_image_repairs` | Revised prompts for failed, uncapped images only; preserves earlier originals and makes no paid calls |
+| `stop_agent_review` | Cancel an active review without passing it or resetting its budget |
 | `save_specification` | Style guide, canonical scene, scenarios, acceptance contract |
 | `submit_ai_test_feedback` | AI-authored test feedback only in an authorized AI-test project |
 | `propose_framework_contract` | Display reviewed calibration anchors, numeric checks and scenarios as a draft |
@@ -85,6 +93,14 @@ hashes. The runner rechecks evidence and rejects stale builds and AI-test projec
 `plan_round` accepts an optional `settings` object with model, size, and quality.
 It cannot redirect the configured endpoint. Store settings with the round so
 later environment changes cannot silently change a partially completed batch.
+
+Its optional `agentReview` policy enables the generic post-generation feedback
+loop described in `references\agent-review.md`. Review is not automatically
+enabled for existing projects. Additional images, documents and internet
+evidence are optional and used for checking, not silently sent to Foundry.
+Every attempt consumes the same durable cap; review findings are separate from
+`feedback`, `approvedDirectionIds`, and `approvedMaterialIds`. Current image
+hashes, attempt counts, review statuses and latest findings appear in summaries.
 
 ## Configuration
 
@@ -137,7 +153,7 @@ use `/skills reload` or start a new session. Reloading canvas extensions alone
 does not reload that catalog; a subagent inheriting it is not a fresh CLI discovery
 check.
 
-The browser smoke test uses the framework pilot's approved-feed Playwright
+The browser smoke test uses the shared framework tools' approved-feed Playwright
 dependency and installed Microsoft Edge. Mock tests do not spend Foundry calls.
 Live runs must separately record actual deployment, dimensions, usage when
 provided, and AI/human feedback provenance.
@@ -154,6 +170,12 @@ Supply JSON with `--input <file>` and bind existing work with `--project <id>`.
 `generate` additionally requires `--round <id>` and waits for the batch; unlike
 the canvas action, it does not return a background job. Do not start it in
 parallel with generation of the same project from the canvas.
+
+The CLI also supports `configure-review`, `review-packet`, `record-review`,
+`prepare-repairs`, and `stop-review`, using `--project <id> --input <file>`.
+These operate on the same guarded state as canvas actions. The CLI does not
+launch a reviewer by itself. The foreground skill agent drives inspection and
+repair with existing multimodal/research tools and authorized paid calls.
 
 For originals too large to inspect directly, `image-previews.mjs --project <id>
 --round <id>` creates explicitly derived previews/contact sheets with installed

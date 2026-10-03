@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { createWorkbench } from "./core.mjs";
 import { FoundryProvider } from "./foundry.mjs";
+import { summarizeProject } from "./summary.mjs";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const { values, positionals } = parseArgs({
@@ -25,7 +26,8 @@ function summarize(state) {
         aiTestMode: state.aiTestMode,
         rounds: state.rounds.map((round) => ({
             id: round.id, kind: round.kind, status: round.status, settings: round.settings,
-            variants: round.variants.map(({ id, title, status, imagePath, error }) => ({ id, title, status, imagePath, error })),
+            agentReview: round.agentReview ?? null,
+            variants: summarizeProject(state).rounds.find((entry) => entry.id === round.id).variants,
         })),
         feedback: state.feedback.map(({ id, actor, decision, roundId }) => ({ id, actor, decision, roundId })),
         approvedDirectionIds: state.approvedDirectionIds,
@@ -59,6 +61,11 @@ try {
             result = await workbench.recordFeedback(values.project, { ...input, actor: "ai-test" });
             break;
         case "specification": result = await workbench.saveSpecification(values.project, input); break;
+        case "configure-review": result = await workbench.configureAgentReview(values.project, input); break;
+        case "review-packet": result = await workbench.getAgentReviewPacket(values.project, input); break;
+        case "record-review": result = await workbench.recordAgentReview(values.project, input); break;
+        case "prepare-repairs": result = await workbench.prepareImageRepairs(values.project, input); break;
+        case "stop-review": result = await workbench.stopAgentReview(values.project, input); break;
         case "images": {
             const state = await workbench.getState(values.project);
             result = await Promise.all(state.rounds.flatMap((round) => round.variants).filter((image) => image.imagePath).map(async (image) => ({
@@ -66,7 +73,7 @@ try {
             })));
             break;
         }
-        default: throw new Error("Commands: preflight, create, state, plan, generate, ai-feedback, specification, images.");
+        default: throw new Error("Commands: preflight, create, state, plan, generate, configure-review, review-packet, record-review, prepare-repairs, stop-review, ai-feedback, specification, images.");
     }
     process.stdout.write(`${JSON.stringify(values.summary && result.rounds ? summarize(result) : result, null, 2)}\n`);
 } catch (error) {

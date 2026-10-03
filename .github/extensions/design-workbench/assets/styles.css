@@ -57,6 +57,9 @@ input[type=checkbox] { accent-color: var(--accent); width: 17px; height: 17px; }
 .feedback-panel > div:first-child p { color: var(--muted); margin-bottom: 18px; }
 .feedback-panel > label { display: block; margin: 12px 0 6px; font-weight: 600; }
 .feedback-actions { margin-top: 15px; }
+.agent-review-panel { border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+.agent-result { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.card details button { margin: 5px 5px 0 0; }
 .approval-check { display: flex; align-items: start; gap: 10px; margin: 12px 0; }
 .approval-check input { flex-shrink: 0; }
 #human-approval, #contract-review { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
