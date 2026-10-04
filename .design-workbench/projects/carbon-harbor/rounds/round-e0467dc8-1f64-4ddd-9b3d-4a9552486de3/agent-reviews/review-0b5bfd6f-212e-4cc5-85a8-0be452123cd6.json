@@ -1,0 +1,149 @@
+{
+  "imageId": "image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78",
+  "attemptId": "attempt-48f9e62e-83eb-4fb8-bf4a-5bfafd7f398b",
+  "imageHash": "00698cd46eb208bd1f980f68a67c6a43ea9c49760db1be6581b48452c64d22fb",
+  "checker": "carbon-harbor-blind-r5-a4",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "Iberia, the Italian peninsula and separate Sicily, Greece, Turkey and the Black Sea remain mutually recognizable in the continuous oblique map. Northern Africa stays joined below the Mediterranean. Local port enlargement does not erase a major land/sea relationship; right-panel occlusion is not treated as a missing-country defect.",
+      "evidenceIds": [
+        "a4-v2-overview",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "The five anchors are in the correct countries/coastal regions, including Ain Sokhna south of Port Said/Suez and west of Sinai on the Gulf of Suez. A Schematic route callout and Via Suez inspector qualify the sea route. However, the conspicuously enlarged on-map terminal models are not visibly identified as illustrative: the full map has no ports/landmarks illustrative legend or local port qualifier. The illustrative text belongs only to the sea vessel and lower Ain Sokhna photo card, which does not qualify the regional miniatures.",
+      "evidenceIds": [
+        "a4-v2-overview",
+        "a4-v2-ports",
+        "a4-v2-states",
+        "a4-v2-inspector",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "The connected northern-African foreground remains close to the selected composition. Ochre desert ridges dominate inland Algeria, Libya and Egypt; small green cliff/coastal patches are localized rather than an inland forest carpet. The supplied idealized relief supports this regional aridity comparison, not a contemporary survey.",
+      "evidenceIds": [
+        "a4-v2-overview",
+        "a4-v2-reference",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "All five on-map terminal scenes add vertical cranes, warehouse walls or silos, quay edges and berthed hulls to a coherent oblique terrain map. Shadowed contacts and volume are plainly visible in original-density crops, increasing modeled port depth over the selected mostly single-port scene. The photo card is not used as evidence of modeled geometry.",
+      "evidenceIds": [
+        "a4-v2-overview",
+        "a4-v2-ports",
+        "a4-v2-reference"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "Compact dark header and left selection flank the large map; the stable dark inspector and compact lower-right photo card preserve the functional hierarchy. Native UI reads SHP-026, 18,000 t, Departed, Position unknown, Missing, Pending and Request evidence. No broad dashboard or light/dark chrome mix appears, and critical selected geometry/UI is not defocused.",
+      "evidenceIds": [
+        "a4-v2-overview",
+        "a4-v2-states",
+        "a4-v2-inspector"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo is explicit. Departure/ETA/unknown position remain separate from documentation Missing and CBAM calculation Pending. The full sea-vessel label says Illustrative vessel - position unknown, matching the inspector, without a live coordinate claim. Product mass uses t; emissions is blank/dash. No selected-shipment EUR 40m, guaranteed saving, combined freight/CBAM emissions or complete landed-cost claim is shown.",
+      "evidenceIds": [
+        "a4-v2-states",
+        "a4-v2-inspector",
+        "a4-v2-overview"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "There are discernible industrial quay/crane/warehouse or silo/hull models at all five names, and the route vessel's complete unknown-position qualifier is readable. But the map miniatures lack illustrative-scale qualification; neither photo-card nor vessel wording applies to them. Also, excluding separate heritage, labels and photo, Sines' working envelope is about [751,653,1149,816], 398 x 163, versus reference 303 x 186, about 12 px edge uncertainty. The same map framing shows a substantially broader dock, not a modestly smaller model despite its lower height.",
+      "evidenceIds": [
+        "a4-v2-ports",
+        "a4-v2-states",
+        "a4-v2-overview",
+        "a4-v2-reference",
+        "a4-v2-ledger"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "fail",
+      "observation": "Barcelona has a low hill fortress, Tangier a white medina/square tower, and Odesa a white lighthouse, so the context is not merely generic cranes. Nevertheless the full native heritage crops show conspicuous tall twin keeps at Sines and a second, larger Odesa lighthouse above a broad invented background waterfront; this is not consistently small subordinate context. No map-wide/local illustrative regional qualification is visible; the lower photo-card qualifier cannot establish illustrative context for these regional models.",
+      "evidenceIds": [
+        "a4-v2-ports",
+        "a4-v2-full-heritage",
+        "a4-v2-overview",
+        "a4-v2-states",
+        "sines-castle",
+        "barcelona-montjuic",
+        "tangier-cape-spartel",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "a4-v2-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v2-overview.jpg",
+      "description": "Actually viewed full map/layout as an unchanged-dimension quality-97 JPEG, not a directly viewed original PNG.",
+      "sha256": "86a26cdebc21fd1f78159c93774355217f3936e2f7fa8e7d0b021a92b15140ca"
+    },
+    {
+      "id": "a4-v2-ports",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v2-ports-native-sheet.png",
+      "description": "Actually viewed native industrial scene crops at all five named anchors."
+    },
+    {
+      "id": "a4-v2-full-heritage",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v2-full-heritage-native-sheet.png",
+      "description": "Actually viewed expanded unclipped native Sines and Odesa heritage/context crops; both lighthouse instances and complete twin keeps."
+    },
+    {
+      "id": "a4-v2-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v2-states-native-sheet.png",
+      "description": "Actually viewed complete ship label and route callout, bottom map area, synthetic header, critical state strips and photo-card qualifier."
+    },
+    {
+      "id": "a4-v2-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v2-inspector-native-sheet.png",
+      "description": "Actually viewed complete native inspector and primary next action."
+    },
+    {
+      "id": "a4-v2-reference",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\selected-reference-sines-native-sheet.png",
+      "description": "Actually viewed selected reference's complete native Sines working envelope; full reference composition also inspected."
+    },
+    {
+      "id": "a4-v2-ledger",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\inspected-evidence.json",
+      "description": "Inspected hashes, crop rectangles, complete-working-envelope measurements and source retrieval limitations."
+    }
+  ],
+  "id": "review-0b5bfd6f-212e-4cc5-85a8-0be452123cd6",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T18:17:11.426Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 1,
+  "improved": false
+}

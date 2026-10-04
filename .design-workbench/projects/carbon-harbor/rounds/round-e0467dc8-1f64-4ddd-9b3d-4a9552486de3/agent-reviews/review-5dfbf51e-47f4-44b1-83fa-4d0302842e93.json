@@ -1,0 +1,87 @@
+{
+  "imageId": "image-c047c2b0-a5c7-4451-896d-fcd2456dd20c",
+  "attemptId": "attempt-e7e6a6a4-64a0-4535-9577-579f18e81ddf",
+  "imageHash": "01ff7e1a716498f7d1460f02de1876306a9f6cd9a0e83356101b7745f1c919a3",
+  "checker": "carbon-harbor-blind-r5-a1",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The continuous oblique map preserves Iberia, the Italian boot, Greece, Turkey and the Mediterranean/Black Sea relationships against the coastline reference. The tight native Italy crop confirms blue water between Calabria and Sicily; northern Africa remains connected, and panel-covered eastern territory is not treated as absent.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "Sines, Barcelona, Tangier and Odesa remain associated with their correct national coasts. The Sokhna anchor is south of Port Said/Suez on the Egyptian side of the Gulf/Sinai separation; the sea connection is labeled schematic, the inspector specifies Via Suez, and the enlarged port representation is explicitly illustrative.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "The connected foreground from Algeria through Libya to Egypt is sand-colored, rocky and arid rather than an inland green carpet. Green coastal/Atlas patches are limited, and northern Africa retains approximately the selected reference's prominence, consistent with the regional relief evidence.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The map has a consistent oblique view with modeled relief, rather than upright isolated country tiles. Sines' silos and cranes, Barcelona's quay and Sokhna's silo group visibly rise above their bases with contact shadows; the depth evidence is on-map geometry, not the lower photograph.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "A compact dark header and left shipment selector flank the large map, with a sharp dark inspector at right and a compact lower-right installation card. Native inspector and status crops clearly expose Request evidence, Position unknown, Documentation Missing and CBAM calculation Pending without perspective text or neon bloom.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The header visibly says Synthetic demo, and the inspector separates departure, unknown current position, missing documents and pending calculation. The goods quantity is 18,000 t, the emissions estimate is blank, and the sea vessel locally says Illustrative vessel - position unknown; no savings guarantee, approved calculation or complete landed-cost total is shown.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "All five named ports have discernible modeled quay/crane/silo geometry, and the sea-route ship has the required illustrative/unknown-position label. However, the Sines quay-and-ship assembly in the western native crop is noticeably wider than the supplied reference's Sines assembly, not modestly smaller; reduce that assembly while retaining its readable vertical structures.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "pass",
+      "observation": "Sines has a low walled cliff-top castle, Barcelona a broad low hill-fortress backdrop, Tangier a white medina, and Odesa a slim white/red-capped lighthouse. These are discernible subordinate regional motifs behind the port geometry, with at least the castle/fortress and lighthouse silhouettes recognizable; the illustrative-model labeling avoids a surveyed-terminal claim.",
+      "evidenceIds": [
+        "generated-image",
+        "sines-castle",
+        "barcelona-montjuic",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [],
+  "id": "review-5dfbf51e-47f4-44b1-83fa-4d0302842e93",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T17:00:39.579Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

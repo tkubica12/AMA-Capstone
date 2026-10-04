@@ -1,0 +1,96 @@
+{
+  "inspection": "one independent blind reference-quality inspection",
+  "criteriaResults": 40,
+  "totals": {
+    "pass": 31,
+    "fail": 9,
+    "blocked": 0
+  },
+  "byView": [
+    {
+      "view": 1,
+      "title": "01 - World: Tangier, regional zoom and camera angle",
+      "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+      "pass": 5,
+      "failIds": [
+        "consistent-application-shell",
+        "cross-view-fixture-consistency",
+        "truthful-state-and-authority"
+      ],
+      "blockedIds": []
+    },
+    {
+      "view": 2,
+      "title": "02 - Shipments: vessel tracking and declaration readiness",
+      "imageId": "image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2",
+      "pass": 6,
+      "failIds": [
+        "consistent-application-shell",
+        "spatial-relevance-and-integrity"
+      ],
+      "blockedIds": []
+    },
+    {
+      "view": 3,
+      "title": "03 - Finance: exposure, same-portfolio scenario and review",
+      "imageId": "image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78",
+      "pass": 5,
+      "failIds": [
+        "consistent-application-shell",
+        "named-task-and-composition",
+        "financial-and-evidence-semantics"
+      ],
+      "blockedIds": []
+    },
+    {
+      "view": 4,
+      "title": "04 - Alerts: financial prioritisation and evidence resolution",
+      "imageId": "image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503",
+      "pass": 7,
+      "failIds": [
+        "named-task-and-composition"
+      ],
+      "blockedIds": []
+    },
+    {
+      "view": 5,
+      "title": "05 - Insights: euro-to-source trace and methodology impact",
+      "imageId": "image-804f14cf-aa05-4264-8f25-fe9cd70cacba",
+      "pass": 8,
+      "failIds": [],
+      "blockedIds": []
+    }
+  ],
+  "successfulImagePayloads": 30,
+  "verifiedOriginals": 6,
+  "verifiedNativeLosslessQuadrants": 24,
+  "canonSha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab",
+  "reviewSha256": "868c1979a81abdf1e8e6c99cd4748ce1fa6c07b334a10968768e25560c562930",
+  "rawReportSha256": "868c1979a81abdf1e8e6c99cd4748ce1fa6c07b334a10968768e25560c562930",
+  "frozenCriteriaSha256": "172ccebaec489ed5e0d81f9147cc690fafc2d0f5451030874b1cf1ec73f7250c",
+  "inspectedEvidenceSha256": "0acf989a2d754c594c5d2d9e9a248e0e253b3d9bb7050597b86e5e9df45749ed",
+  "validation": {
+    "exactTopLevelShape": true,
+    "fiveExactImageBindings": true,
+    "fortyDistinctImageCriterionObservations": true,
+    "eightUnchangedFrozenCriteria": true,
+    "perReviewEvidenceNamespaces": true,
+    "allCitedAndSourceHashesVerified": true,
+    "allDeclaredImageEvidenceHasSuccessfulPayload": true,
+    "nativeQuadrantsPixelEqualToSources": true,
+    "originalPngsNotClaimedDirectlyViewed": true,
+    "rawReportPreserved": true
+  },
+  "limitations": [
+    "Original PNGs verified with SHA-256 and Pillow dimensions; not directly viewed with functions.view.",
+    "Overview derivatives are JPEG quality 97 at original dimensions (not resized); PNG quadrants retain exact source pixels.",
+    "Static materials cannot prove functioning interaction, runtime permission gates, real AIS, legal authority or approval.",
+    "Review uses only the score-free packet, additional score-free canon and actual selected-reference/output derivatives. Original specification 177 locator is provenance only and was not read.",
+    "Selected reference is visual-family evidence, not authoritative domain or geographic verification.",
+    "Exactly five candidates reviewed once; the selected reference was inspected for comparison, not separately judged or approved.",
+    "All 30 overview/quadrant paths listed in successfulImageCalls correspond to actual successful functions.view image payloads in this review session. This script checks local identities, not tool-event provenance; the parent can audit the tool events.",
+    "The view service may scale displayed overviews; text judgments use the lossless native-pixel quadrant files. No image was upscaled or repaired.",
+    "No external legal/geographic research, generation calls, judgment recording, implementation changes, rating/approval edits or commits were performed.",
+    "The canon is a design proposal and synthetic-fixture authority for this review, not an accredited verifier report or legal certification."
+  ]
+}

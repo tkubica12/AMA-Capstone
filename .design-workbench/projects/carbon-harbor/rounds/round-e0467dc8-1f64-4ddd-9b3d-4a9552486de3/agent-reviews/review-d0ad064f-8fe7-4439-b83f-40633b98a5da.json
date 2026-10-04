@@ -1,0 +1,141 @@
+{
+  "imageId": "image-c047c2b0-a5c7-4451-896d-fcd2456dd20c",
+  "attemptId": "attempt-a9b27e94-b45f-410e-939a-4285e11b24c5",
+  "imageHash": "9d4d1c8f4abff1a5b07438ce847a820e3287432f55ea6471f9935b61e104e7d9",
+  "checker": "carbon-harbor-blind-r5-a4",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The visible continuous map retains Iberia west of the Italian boot, separated Sicily, Greece east of Italy, Turkey south of the Black Sea, and a connected northern-African coast below the Mediterranean. Generalization and the shared oblique projection do not destroy those major relationships; geography under the inspector is not counted as missing.",
+      "evidenceIds": [
+        "a4-v1-overview",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "Sines is on Portugal's Atlantic side, Barcelona on northeastern Iberia, Tangier on northern Morocco, and Odesa on the northwestern Black Sea. Ain Sokhna's ring is south of Port Said and Suez, west of Sinai beside the Gulf of Suez, consistent with the supplied coordinate reference. The dashed sea route and narrow Suez connector are schematic; the inspector says Via Suez. The global legend explicitly qualifies on-map ports and landmarks as illustrative.",
+      "evidenceIds": [
+        "a4-v1-overview",
+        "a4-v1-ports",
+        "a4-v1-states",
+        "a4-v1-inspector",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "Connected Morocco-Algeria-Libya-Egypt remains a substantial foreground, broadly comparable to the selected framing rather than removed. The Saharan interior is ochre and bare with dry ridges; greener northern coastal/Atlas patches do not become an invented inland forest belt. The Mediterranean and ports are more articulated without replacing northern Africa.",
+      "evidenceIds": [
+        "a4-v1-overview",
+        "a4-v1-reference",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The oblique relief map has coherent slopes, shore/water relationships and shadows. Unlike the selected reference's mostly single-port treatment, five readable on-map industrial scenes add upright cranes, cylindrical silos or warehouse volumes, quay faces and hulls with dark contact shading. This is visible modeled-depth imagery, not an inference from the lower photograph or future motion.",
+      "evidenceIds": [
+        "a4-v1-overview",
+        "a4-v1-ports",
+        "a4-v1-reference"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The compact dark header, narrow left navigation/selection, large map, sharp dark inspector and bounded lower-right installation card retain the selected hierarchy. Native inspector and state crops clearly read SHP-026, 18,000 t, Position unknown, Documentation Missing, CBAM calculation Pending and Request evidence. No broad lower dashboard, pale chrome, bloom or perspective-laid critical UI appears.",
+      "evidenceIds": [
+        "a4-v1-overview",
+        "a4-v1-states",
+        "a4-v1-inspector",
+        "a4-v1-reference"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The header says Synthetic demo. Native crops distinguish departed/in-transit transport and planned ETA from missing documentation and pending CBAM calculation. The complete ship label says Illustrative vessel - position unknown, agreeing with the inspector, rather than claiming a live fix. Goods mass is 18,000 t; emissions is a dash, not a false verified value. No EUR 40m, savings/target claim, freight-emissions sum or complete landed-cost claim is visible.",
+      "evidenceIds": [
+        "a4-v1-states",
+        "a4-v1-inspector",
+        "a4-v1-overview"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "All five names and actual industrial mini-scenes are visible: Sines silos/warehouse/crane/quay/hull, Barcelona quay/cranes/hull, Tangier quay/cranes/warehouse/hull, Odesa quay/cranes/warehouse/hull and Sokhna silos/cranes/quay/hull. Global illustrative qualification and the complete unknown-position ship label are present. However, the complete Sines WORKING envelope is about [835,640,1206,819], 371 x 179 native pixels, versus reference [735,632,1038,818], 303 x 186, with about 12 px uncertainty per edge. In the substantially unchanged map framing its dock is visibly wider, not modestly smaller; its slightly lower height does not establish the required reduction. Heritage, annotations and photo card are excluded.",
+      "evidenceIds": [
+        "a4-v1-ports",
+        "a4-v1-states",
+        "a4-v1-reference",
+        "a4-v1-ledger"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "pass",
+      "observation": "Native scenes show a low crenellated cliff-top enclosure behind Sines, a low hill fortress behind Barcelona, white medina/square-tower context behind Tangier, and a slim white red-capped lighthouse at Odesa. These give at least three regional contexts and at least two supported named silhouettes; Sokhna contributes dry escarpment, not a named monument. The global illustrative legend qualifies regional context, and the motifs remain a background layer without replacing industrial scenes or introducing pyramids.",
+      "evidenceIds": [
+        "a4-v1-ports",
+        "a4-v1-states",
+        "sines-castle",
+        "barcelona-montjuic",
+        "tangier-cape-spartel",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "a4-v1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v1-overview.jpg",
+      "description": "Actually viewed same-dimension quality-97 JPEG derived from this exact original; entire visible map and layout.",
+      "sha256": "3b6c7db23d28a3f3d78f000c747304519c367a3bf0e5bbab7a63fc73b030219f"
+    },
+    {
+      "id": "a4-v1-ports",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v1-ports-native-sheet.png",
+      "description": "Actually viewed lossless original-density crops of all five on-map port scenes and regional context; 1:1 placement, identities outside crops."
+    },
+    {
+      "id": "a4-v1-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v1-states-native-sheet.png",
+      "description": "Actually viewed lossless native crops: complete ship and label, map legend, synthetic header, transport and compliance states, card qualifier."
+    },
+    {
+      "id": "a4-v1-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v1-inspector-native-sheet.png",
+      "description": "Actually viewed native inspector including shipment units, route, unknown position, pending calculation and request-evidence action."
+    },
+    {
+      "id": "a4-v1-reference",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\selected-reference-sines-native-sheet.png",
+      "description": "Actually viewed supplied selected reference's complete Sines working model at original density; reference overview was also viewed."
+    },
+    {
+      "id": "a4-v1-ledger",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\inspected-evidence.json",
+      "description": "Inspected hash/rectangle ledger, same-framing Sines comparison, successful image calls and bounded public-source lookup statuses."
+    }
+  ],
+  "id": "review-d0ad064f-8fe7-4439-b83f-40633b98a5da",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T18:17:11.425Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 3,
+  "improved": false
+}

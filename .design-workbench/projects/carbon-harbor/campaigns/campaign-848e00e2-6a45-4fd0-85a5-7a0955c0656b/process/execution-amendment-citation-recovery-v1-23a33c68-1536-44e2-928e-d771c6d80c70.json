@@ -1,0 +1,22 @@
+{
+  "workflowRunId": "23a33c68-1536-44e2-928e-d771c6d80c70",
+  "campaignId": "campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b",
+  "originalManifest": {
+    "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\process\\execution-23a33c68-1536-44e2-928e-d771c6d80c70.json",
+    "sha256": "1c2c8f2e7cdd1cb5d313533ac038f76d094678b244fa4feb76d32f83c0347035"
+  },
+  "sources": [
+    {
+      "name": "citation-recovery.mjs",
+      "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\process\\fb373307c0de4d98141e125f23da792737acaad9525b0a2c79f2be3ad06fd231-citation-recovery.mjs",
+      "sha256": "fb373307c0de4d98141e125f23da792737acaad9525b0a2c79f2be3ad06fd231"
+    },
+    {
+      "name": "workflow-citation-recovery.mjs",
+      "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\process\\f69633e113dabe46c7d76e20b3eb05f5b04d885adf6d806a5b909196fb0f93cc-workflow-citation-recovery.mjs",
+      "sha256": "f69633e113dabe46c7d76e20b3eb05f5b04d885adf6d806a5b909196fb0f93cc"
+    }
+  ],
+  "reason": "Recover the failed Story critic's malformed citation digest without repeating cached reviews. Skip the already completed initial reassessment on resume.",
+  "invariants": "Original sources, criteria, policy hashes, budgets, counters, report judgments and paid requests remain unchanged. Actual inspection audit stays mandatory. Same run ID, journal and cumulative accounting."
+}

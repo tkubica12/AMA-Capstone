@@ -1,0 +1,211 @@
+{
+  "checker": "carbon-harbor-blind-r5-a3",
+  "expectedRevision": 154,
+  "roundId": "round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3",
+  "inspectionType": "One independent multimodal image-evidence batch; not human aesthetic scoring or software approval.",
+  "scope": {
+    "allowedLocalReads": "Exact blind packet; its five original images; supplied selected reference; two supplied geographic images and sources.json; this inspection's newly created artifacts.",
+    "excludedLocalReads": "project.json; generation prompts/plans; previous evaluations/scores; parent checkpoints; other reviewers, including independent-r5-a1/a2.",
+    "publicSourceScope": "Only the four supplied public named-landmark identity URLs; text retrieval only. No private imagery, brief, filenames, prompts or source material was sent to a public provider.",
+    "internalSources": "excluded by user",
+    "communitySources": "excluded by user",
+    "agentsLaunched": 0,
+    "stateWrites": 0,
+    "approvalsSubmitted": 0,
+    "imagesGeneratedOrRepaired": 0,
+    "imageDerivativePurpose": "Local evidence inspection only; original images unchanged."
+  },
+  "publicCoveragePlan": [
+    {
+      "class": "Named public regional-landmark identity",
+      "route": "Supplied municipality/operator/state-hydrography locators via WebIQ-MCP-browse",
+      "status": "searched",
+      "toolCalls": 4,
+      "resultCount": 4
+    }
+  ],
+  "publicRetrievals": [
+    {
+      "policyId": "sines-castle",
+      "url": "https://www.sines.pt/frontoffice/pages/701",
+      "sourceClass": "primary municipality",
+      "tool": "functions.WebIQ-MCP-browse",
+      "status": "searched",
+      "resultCount": 1,
+      "title": "Município de Sines / Castelo de Sines",
+      "providerCrawledAt": "2026-07-04T13:07:00Z",
+      "publicationDate": null,
+      "traceId": "6ac13e1c070243829918123e47357558",
+      "supportsClaim": true,
+      "retrievedPassage": "O Castelo de Sines é uma fortaleza medieval construída sobre um ponto da falésia ... um dos melhores miradouros para a baía. The returned page also describes first-half-15th-century construction and a relatively small half-hectare area.",
+      "limitation": "Text confirms medieval cliff/bay identity, not exact commercial-terminal co-location, a licensed image or present-day measured port geometry."
+    },
+    {
+      "policyId": "barcelona-montjuic",
+      "url": "https://www.barcelona.cat/en/discoverbcn/pics/el-castell-de-montjuic-99077121755",
+      "sourceClass": "primary city council",
+      "tool": "functions.WebIQ-MCP-browse",
+      "status": "searched",
+      "resultCount": 1,
+      "title": "El Castell de Montjuïc | Barcelona.cat",
+      "providerCrawledAt": "2026-07-06T05:11:00Z",
+      "publicationDate": null,
+      "traceId": "6ac13e1c81804120bb1d96c79cdecb85",
+      "supportsClaim": true,
+      "retrievedPassage": "The Castell de Montjuïc ... is on the highest part of the hill, facing the sea ... a 17th-century fortress ... one of the most impressive views of Barcelona's port and harbour.",
+      "limitation": "Supports regional hill-fortress identity, not surveyed on-map terminal geometry. Tourist timetable details are irrelevant and unused."
+    },
+    {
+      "policyId": "tangier-cape-spartel",
+      "url": "https://www.lecapspartel.com/en/phare-du-cap-spartel",
+      "sourceClass": "primary lighthouse operator",
+      "tool": "functions.WebIQ-MCP-browse",
+      "status": "searched",
+      "resultCount": 1,
+      "title": "Le Phare | Phare Cap Spartel Tanger, Maroc",
+      "providerCrawledAt": "2026-08-28T16:40:00Z",
+      "publicationDate": null,
+      "traceId": "6ac13e1c073a4996b1e657ad9d91fd30",
+      "supportsClaim": true,
+      "retrievedPassage": "The building thus designed is in the form of a square minaret with a fairly wide base. Its height exceeds 30m, with a crenellated gallery ... the Tangier coast.",
+      "limitation": "Cylindrical towers in outputs are not counted as demonstrated square Cape Spartel silhouettes. Tangier white-medina context is separately allowed by the frozen criterion. No source photograph was requested, copied or used for generation."
+    },
+    {
+      "policyId": "odesa-vorontsov",
+      "url": "https://hydro.gov.ua/?p=2962",
+      "sourceClass": "primary state hydrography",
+      "tool": "functions.WebIQ-MCP-browse",
+      "status": "searched",
+      "resultCount": 1,
+      "title": "На Воронцовському маяку встановлено обладнання АІС ЗНО з метеостанцією - Держгідрографія",
+      "providerCrawledAt": "2026-07-06T02:13:00Z",
+      "publicationDate": null,
+      "traceId": "6ac13e1c23754be4a4f20c4cd1fbd6fc",
+      "supportsClaim": true,
+      "retrievedPassage": "The returned Ukrainian text identifies маяка Воронцовський, розташованого у Одеському морському торговому порту: Vorontsov lighthouse located in Odesa commercial seaport. It describes AIS AtoN equipment installation on the lighthouse tower.",
+      "limitation": "Historical/local identity only; AIS source text is not evidence of any live vessel position, current operation or verification of the separate tall background spires."
+    }
+  ],
+  "sinesComparison": {
+    "measurement": "Approximate manually inspected native XYXY envelopes of complete working quay/cranes/warehouse or silo blocks and full berthed hulls; not a segmentation, survey or new numeric acceptance threshold.",
+    "excluded": ["annotation rings and text", "selected-object photo card", "separate heritage castle/cliff/town backdrop", "water wake and cast shadow outside the working silhouette"],
+    "nativeCoordinateConvention": "left/top inclusive, right/bottom exclusive; all originals 3840 x 2160",
+    "uncertaintyPixels": "Approximately 15-25 px at soft/ambiguous model edges; enough to support the qualitative comparison, not precision engineering.",
+    "reference": {
+      "key": "reference",
+      "rectangleXYXY": [735,625,1025,815],
+      "width": 290,
+      "height": 190,
+      "workingObjects": "Raised quay, industrial blocks/silos, complete crane arms and central vertical industrial framework; no lower photo or annotation.",
+      "inspectedAsset": "reference-sines.png"
+    },
+    "variants": [
+      {
+        "key": "v1",
+        "rectangleXYXY": [737,600,1085,822],
+        "width": 348,
+        "height": 222,
+        "framing": "Iberian coastline and surrounding country labels remain essentially the selected-reference framing; no meaningful broad camera zoom explains the larger working envelope.",
+        "finding": "Working port visibly broader and taller, not modestly smaller."
+      },
+      {
+        "key": "v2",
+        "rectangleXYXY": [829,665,1258,819],
+        "width": 429,
+        "height": 154,
+        "framing": "Reference-like Iberian map framing; model quay is extended horizontally and has a different orientation.",
+        "finding": "Lower vertical envelope does not make a much broader quay/silo/crane/full-hull scene modestly smaller."
+      },
+      {
+        "key": "v3",
+        "rectangleXYXY": [731,655,1150,837],
+        "width": 419,
+        "height": 182,
+        "framing": "Near-matching Iberian geography. Conservative working envelope includes quay-side warehouse frontage but omits separate cliff castle and background masonry town/tower cluster.",
+        "finding": "Complete conservative working footprint is broader, not modestly smaller; regional architecture is not substituted for industrial port geometry."
+      },
+      {
+        "key": "v4",
+        "rectangleXYXY": [710,620,1125,825],
+        "width": 415,
+        "height": 205,
+        "framing": "Minor coastal/camera adjustment, but Iberia is not magnified enough to account for the larger working envelope; domed backdrop excluded.",
+        "finding": "Quay, warehouses, cranes and complete berthed hull remain broader and at least comparable in height, not modestly smaller."
+      },
+      {
+        "key": "v5",
+        "rectangleXYXY": [735,625,1115,818],
+        "width": 380,
+        "height": 193,
+        "framing": "Essentially selected-reference Iberian framing; separate large cliff castle is not included.",
+        "finding": "Working envelope is wider at comparable height, not modestly smaller."
+      }
+    ],
+    "qualitativeDecision": "All five five-port-miniatures results fail the Sines reduction subcondition, not missing ports, missing illustrative legends, missing sea-vessel captions or failures inferred from image titles."
+  },
+  "successfulImageToolCalls": {
+    "tool": "functions.view",
+    "successMessage": "Viewed image file successfully.",
+    "callIdAvailability": "The host supplies no explicit tool-call ID in the visible response; batches and paths below identify each actual successful call, not fabricated call IDs.",
+    "batches": [
+      {
+        "batch": 1,
+        "files": ["reference-overview.jpg","natural-earth-coastlines.png","natural-earth-relief.png","v1-overview.jpg","v2-overview.jpg","v3-overview.jpg","v4-overview.jpg","v5-overview.jpg"],
+        "successfulCalls": 8,
+        "pathResolution": "JPEG files are in this artifact directory; the two geographic PNGs are the exact packet evidence locators."
+      },
+      {
+        "batch": 2,
+        "files": ["reference-sines.png","v1-ports-sheet.png","v2-ports-sheet.png","v3-ports-sheet.png","v4-ports-sheet.png","v5-ports-sheet.png"],
+        "successfulCalls": 6
+      },
+      {
+        "batch": 3,
+        "files": ["v1-labels-sheet.png","v2-labels-sheet.png","v3-labels-sheet.png","v4-labels-sheet.png","v5-labels-sheet.png","v1-italy-greece.png","v2-italy-greece.png","v3-italy-greece.png","v4-italy-greece.png","v5-italy-greece.png"],
+        "successfulCalls": 10
+      },
+      {
+        "batch": 4,
+        "files": ["v1-inspector.png","v2-inspector.png","v3-inspector.png","v4-inspector.png","v5-inspector.png"],
+        "successfulCalls": 5
+      }
+    ],
+    "failedCalls": [],
+    "originalPNGSizeFailures": [],
+    "originalPNGSizeHandling": "All six full-size original design PNGs exceed 10 MB. Their sizes were checked before viewing, so no doomed direct original call was made. Same-dimension quality-97 JPEG overviews and lossless native crops were created from those originals and actually viewed."
+  },
+  "limitations": [
+    "Visual inspection is of six successfully viewed same-dimension JPEG overviews and lossless original-density PNG crops, not direct full-size original PNG image-tool calls.",
+    "The display tool may fit a full overview to the conversation viewport. All required small ports, landmarks, local vessel label, legend, inspector and critical domain text were separately inspected from original native-density crops, never upscaled.",
+    "Natural Earth 50m geography is generalized and Natural Earth II is idealized environment, not present-day landcover, surveyed facilities, legal border evidence or a nautical chart.",
+    "Public text establishes regional landmark identity, not exact licensed photo matching or precise terminal co-location. Cylindrical Tangier lighthouses were not accepted as proven square Cape Spartel silhouettes.",
+    "Sines rectangles are approximate manual bounds; the conclusion is qualitative under the actual near-matching map framing, not raw pixel equality or a newly invented numeric threshold.",
+    "Some port scenes include incidental parts of neighboring features at crop margins. Findings use each feature's complete dedicated crop and full overview, not clipped fragments as absence evidence.",
+    "No runtime, interaction, animation, live data accuracy, regulatory correctness, human aesthetic judgment or software approval was tested or inferred."
+  ],
+  "actualTotals": {
+    "outputImages": 5,
+    "selectedReferences": 1,
+    "geographicImagesDirectlyViewed": 2,
+    "sameDimensionJPEGOverviews": 6,
+    "nativeLosslessCrops": 61,
+    "unresizedInspectionSheets": 10,
+    "successfulImageToolCalls": 29,
+    "failedImageToolCalls": 0,
+    "nativeCropsInspectedDirectlyOrWithinSheets": 61,
+    "publicRetrievalCalls": 4,
+    "publicSuccessfulResults": 4,
+    "criteriaPerOutput": 8,
+    "criterionResults": 40,
+    "pass": 33,
+    "fail": 7,
+    "blocked": 0,
+    "perVariantFailures": {
+      "v1": ["five-port-miniatures"],
+      "v2": ["five-port-miniatures"],
+      "v3": ["five-port-miniatures","regional-landmark-context"],
+      "v4": ["five-port-miniatures","regional-landmark-context"],
+      "v5": ["five-port-miniatures"]
+    }
+  }
+}

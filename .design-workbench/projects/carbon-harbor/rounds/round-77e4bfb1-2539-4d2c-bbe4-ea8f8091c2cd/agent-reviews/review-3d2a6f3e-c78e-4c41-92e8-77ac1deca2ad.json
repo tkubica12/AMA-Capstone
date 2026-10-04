@@ -1,0 +1,180 @@
+{
+  "imageId": "image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a",
+  "attemptId": "attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb",
+  "imageHash": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+  "checker": "carbon-harbor-blind-r4-a4",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "fail",
+      "observation": "Iberia, Italy and Sicily, Greece/Crete, Turkey, Mediterranean and Black Sea remain broadly recognizable and northern Africa is continuous. But the focused native southwestern Black Sea detail shows a continuous land ridge from Thrace into northwestern Turkey across the expected Bosporus passage, cutting off the southwestern water inlet/Marmara from the Black Sea. Preserve a visible water separation/connection there. This is a basin/strait topology issue, not a request for perfect island outlines, surveying precision or visibility of panel-occluded regions.",
+      "evidenceIds": [
+        "v3-west",
+        "v3-islands",
+        "v3-east",
+        "v3-strait-basin",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "Sines/Barcelona/Tangier/Odesa are on the correct national coastal sides, and Sokhna is south of the Mediterranean Port Said entrance on the western Gulf of Suez side, west of Sinai. The native Egypt route, however, is a solid diagonal arrow across Egyptian land west of the Suez marker rather than a shown narrow Suez connection. The map labels Port Said and Suez but does not label that inland connector as a schematic canal; generic schematic-route wording in the separate lower installation card is insufficient to identify the land-crossing segment. Show/label the narrow canal connection explicitly or keep the represented route on water. The lower installation itself is identified as illustrative.",
+      "evidenceIds": [
+        "v3-west",
+        "v3-east",
+        "v3-egypt",
+        "v3-inspector",
+        "v3-card",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "fail",
+      "observation": "The tan connected North African interior is mostly arid and the Nile vegetation is localized, but a broad forest-like dark green belt dominates the low southern Algerian/Saharan foreground. Its large inland extent is not explained by allowed limited Mediterranean coastal vegetation, Atlas relief or the Nile corridor. Natural Earth II is used only for regional aridity context, not as a present-day vegetation survey. Replace the invented inland lush carpet with arid relief while preserving the continent's visible presence.",
+      "evidenceIds": [
+        "v3-sahara",
+        "v3-composition",
+        "v3-egypt",
+        "natural-earth-relief",
+        "reference-composition"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The main world has coherent oblique relief, coastal vertical faces and consistent shading. At Sines the native western crop contains a map-integrated quay and warehouse blocks with clearly visible front/side walls, roof planes and contact shadows. This is sufficient modeled vertical geometry even though it is smaller and less crane-heavy than some variants. The lower illustrative installation image is not counted as proof of 3D port geometry; no animation or optical defocus is inferred.",
+      "evidenceIds": [
+        "v3-west",
+        "v3-composition",
+        "reference-composition",
+        "reference-main-port"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "fail",
+      "observation": "Compact dark header/navigation, central map, sharp dark inspector and compact lower Ain Sokhna card preserve the reference hierarchy, and the selected list/inspector/card identify the same shipment/installation. Request evidence and the inspector are readable. The native timeline's critical Documentation status is 'Msding', an invalid garbled status rather than clear Missing/Pending. Correct this domain-state label; the permission for imperfect noncritical concept microtext does not cover this critical status. No broad lower dashboard, perspective UI text, light/dark chrome mix or neon bloom is the reason for failure.",
+      "evidenceIds": [
+        "v3-state-sheet",
+        "v3-inspector",
+        "v3-card",
+        "v3-composition",
+        "reference-composition"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The native header explicitly labels Synthetic demo. The selected clinker mass is 18,000 t; the inspector says Departed, Current position Unknown, ETA planned, Emissions Unavailable, CBAM calculation Pending, and document verification missing with Request evidence. These are distinct physical, documentation and calculation states, not a green approved result. A route and static vessel/installation photographs are shown without a precise live vessel point at sea. No numerical emissions unit error, guaranteed financial improvement, or unsupported complete landed-cost or freight-emissions aggregation is visible. Timeline text corruption is a separate readability failure.",
+      "evidenceIds": [
+        "v3-state-sheet",
+        "v3-inspector",
+        "v3-composition",
+        "v3-card"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "v3-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\previews\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a.png",
+      "description": "Existing refreshed composition preview; native details checked with original crops. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "aa0580edef2151139bd238a2f41e16bdaa3cfb507ba22d301c278f8f061b8fa3"
+    },
+    {
+      "id": "v3-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-west.png",
+      "description": "Variant 3: native west inspection. Native crop [700, 330, 1550, 970] (right/bottom exclusive), unscaled. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "795a1e142b5fe56cdf672653a047ecb2bacbf3fff6b67e48e29493b0553ebf6a"
+    },
+    {
+      "id": "v3-islands",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-islands.png",
+      "description": "Variant 3: native islands inspection. Native crop [1450, 360, 2530, 950] (right/bottom exclusive), unscaled. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "bc487ca8ce9d27517f122b136b427958beeb5fb027bbfd449c46c6ea5eaad3c0"
+    },
+    {
+      "id": "v3-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-east.png",
+      "description": "Variant 3: native east inspection. Native crop [2200, 170, 3060, 940] (right/bottom exclusive), unscaled. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "14e04fa12f3ac5c1e9d00ab55ab26bbe68fd0656e23395b891a80c4cc4be2a35"
+    },
+    {
+      "id": "v3-egypt",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-egypt.png",
+      "description": "Variant 3: native egypt inspection. Native crop [2340, 920, 3060, 1460] (right/bottom exclusive), unscaled. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "5ddc4f93e56d6b9f21c05e2d10f0d8762e7e5cd56cd2d260b69c3b0735472af3"
+    },
+    {
+      "id": "v3-sahara",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-sahara.png",
+      "description": "Variant 3: native sahara inspection. Native crop [740, 980, 1890, 1970] (right/bottom exclusive), unscaled. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "d02748c9bb8b9bac1a3c804e95d646461a2e2670c939f6daffdeef9282b861ce"
+    },
+    {
+      "id": "v3-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-inspector.png",
+      "description": "Variant 3: native inspector inspection. Native crop [3070, 120, 3840, 1830] (right/bottom exclusive), unscaled. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "338d939647117ee6e8186713d8b5c8cdf31d7eb35686d9703c5e3296dd4f5c46"
+    },
+    {
+      "id": "v3-card",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-card.png",
+      "description": "Variant 3: native card inspection. Native crop [1880, 1380, 3050, 1985] (right/bottom exclusive), unscaled. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "eddff1acc488e72c2ddb156957c231ed41cb6e62d6303c9ecc49123252497c31"
+    },
+    {
+      "id": "v3-state-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-state-sheet.png",
+      "description": "Variant 3 labelled native header, selection and timeline strips; no pixel rescaling. Native crop placements: [{\"nativeCrop\": [0, 0, 1200, 145], \"sheetOffset\": [0, 25], \"label\": \"header\"}, {\"nativeCrop\": [175, 375, 700, 640], \"sheetOffset\": [0, 195], \"label\": \"selection\"}, {\"nativeCrop\": [750, 1990, 1885, 2160], \"sheetOffset\": [0, 485], \"label\": \"timeline-left\"}, {\"nativeCrop\": [1885, 1990, 3020, 2160], \"sheetOffset\": [0, 680], \"label\": \"timeline-right\"}]. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "1dbc192c512e65cdb2dd62c11ba341a0c0bebe9e12d9b051ec52617f59923e96"
+    },
+    {
+      "id": "v3-strait-basin",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-strait-basin.png",
+      "description": "Variant 3: native strait-basin inspection. Native crop [2240, 420, 2700, 800] (right/bottom exclusive), unscaled. Derived from SHA-verified original 6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d.",
+      "sha256": "6652b37760223000af6ca8b9ad6de457e97564082c289b829449c8d399febbc3"
+    },
+    {
+      "id": "reference-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\reference-composition.png",
+      "description": "Selected reference composition, 1600x900 downsample; not native-detail evidence. Derived from SHA-verified original 3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1.",
+      "sha256": "e1b9060886cbb1728afb235fde4d3d8de8709996c6b2ca1e4830bbbf94d3821c"
+    },
+    {
+      "id": "reference-main-port",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\reference-main-port.png",
+      "description": "Selected reference native map-integrated western port geometry. Native crop [700, 440, 1800, 1200] (right/bottom exclusive), unscaled. Derived from SHA-verified original 3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1.",
+      "sha256": "cadc1576c7307867acf90bd08cc6a1ada187112735d530b12b62aade3c14fa2f"
+    },
+    {
+      "id": "reference-selected-card",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\reference-selected-card.png",
+      "description": "Selected reference native lower selected-object card. Native crop [1810, 1300, 3070, 1990] (right/bottom exclusive), unscaled. Derived from SHA-verified original 3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1.",
+      "sha256": "dd792a2b27d66ca1bcb7a1ef0f43770e3dd6e1effd49e7be88189db2137e4691"
+    }
+  ],
+  "id": "review-3d2a6f3e-c78e-4c41-92e8-77ac1deca2ad",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T10:44:18.386Z",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "verdict": "needs-repair",
+  "noProgress": 3,
+  "improved": false
+}

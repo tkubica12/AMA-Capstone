@@ -1,0 +1,87 @@
+{
+  "imageId": "image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41",
+  "attemptId": "attempt-3fb07cee-a8ef-4cce-bff3-a04ceb54a517",
+  "imageHash": "6c3998d92a0e99e4fd4f78a89c3ae140d20252daec249ac3232386e68ae0fd36",
+  "checker": "carbon-harbor-blind-r5-a1",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The visible countries and seas retain the coastline reference's recognizable Mediterranean/Black Sea arrangement under one oblique view. The tight native Italy crop confirms Sicily is separated by water, while northern Africa stays connected and no duplicate country or major invented island is visible.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "Sines, Barcelona, Tangier and Odesa remain attached to the correct regional coasts; Sokhna sits on the Egyptian side south of the Port Said/Suez entrance sequence and west of Sinai. The displayed sea route is labeled schematic, the inspector explicitly says Via Suez, and the model/card wording identifies the enlarged installations as illustrative rather than surveyed.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "The foreground across Algeria, Libya and Egypt is dry ochre terrain with sculpted escarpments, not lush inland vegetation. Small coastal green areas and northern mountain relief remain regionally plausible, with the connected African landmass retaining the reference's broad presence.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The oblique map and consistent relief establish depth across the scene. Barcelona's projecting quay, Tangier's cranes/warehouse blocks and Sokhna's tall silos have readable vertical geometry and shaded bases, so the evidence does not depend on a photograph or later animation.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The compact dark header and shipment list leave a large continuous central map beside the sharp dark inspector. Native crops make Request evidence, Position unknown, missing documentation and pending CBAM calculation readable, and the lower installation card stays localized rather than spanning the work area.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The header identifies Synthetic demo, and transport status remains distinct from missing documents and pending calculation in both inspector and timeline. The sea ship is locally labeled illustrative with position unknown, while goods mass is 18,000 t and the emissions estimate remains blank rather than verified.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "Each of the five ports has modeled on-map quay/crane/warehouse/silo detail, and the sea vessel carries the required unknown-position illustration disclaimer. Sines' quay and vessel assembly remains at least comparable to, and visibly somewhat wider than, the reference assembly instead of modestly smaller; reduce its footprint without losing its silhouettes.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "fail",
+      "observation": "The native crops show a Sines cliff-top enclosure, Tangier's white medina and Odesa's slender white lighthouse. Barcelona's background is a conspicuous tall central keep with turreted castle walls, rather than the required low Montjuic fortress; substitute a broad low hill-fortress silhouette and keep it subordinate to the port.",
+      "evidenceIds": [
+        "generated-image",
+        "barcelona-montjuic",
+        "sines-castle",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [],
+  "id": "review-18694249-a3c0-459c-bced-bf3ab3daf162",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T17:00:39.579Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

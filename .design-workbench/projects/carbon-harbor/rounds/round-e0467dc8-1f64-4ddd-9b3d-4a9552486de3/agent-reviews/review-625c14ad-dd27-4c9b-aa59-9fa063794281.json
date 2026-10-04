@@ -1,0 +1,139 @@
+{
+  "imageId": "image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d",
+  "attemptId": "attempt-7c9eb087-6520-49ba-ba51-2403e65b6c76",
+  "imageHash": "7c7252793ad0e5d213b01cd1dbf5787f565b1e88fb83c0ee42095c4ef8e2565a",
+  "checker": "carbon-harbor-blind-r5-a3",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The visible oblique geography keeps Iberia separate from Morocco, Italy and separated Sicily southwest of the toe, Greece/Aegean islands west of Turkey, and the Black Sea above Turkey. Northern Africa is one mainland from Morocco toward Egypt, with generalized local model bays rather than disconnected country tiles. The right inspector hides some eastern extent but does not imply a missing-country failure.",
+      "evidenceIds": [
+        "a3-v4-overview",
+        "a3-v4-italy-greece",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "The named Sines, Barcelona, Tangier and Odesa scenes remain associated with their appropriate national coasts. Sokhna's selected marker is south of Port Said and west of Sinai along the Suez Gulf; its large terminal is explicitly illustrative under the general map legend. The dashed sea route reaches Port Said and then a narrow schematic Suez connection, consistent with the Via Suez inspector rather than a direct cross-country navigable route.",
+      "evidenceIds": [
+        "a3-v4-ports-sheet",
+        "a3-v4-labels-sheet",
+        "a3-v4-inspector",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "Africa remains a connected arid tan foreground, with bare ridges in Algeria/Libya/Egypt and limited coastal/model greenery. There is no lush inland forest band. Its presence is retained close to the selected reference, not eliminated; the additional northern and port scenes modestly balance its relative prominence. The small camera/layout change does not radically diminish North Africa.",
+      "evidenceIds": [
+        "a3-v4-overview",
+        "a3-v4-selected-reference",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "Sines has articulated cranes, raised warehouses, slab quay and a berthed hull; Sokhna has a prominent cluster of tall silos/cranes and modeled quay corners. Odesa's raised cranes and dock structures are also visible. Their contact shading follows the continuous oblique map, improving depth through visible map geometry rather than relying on the separate selected-object photo or animation.",
+      "evidenceIds": [
+        "a3-v4-ports-sheet",
+        "a3-v4-overview",
+        "a3-v4-selected-reference"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The compact dark header and left shipment list frame the large central continuous map; the right dark inspector is sharp and the lower installation card remains compact. Native crops clearly show selected mass, Position unknown, Request evidence, Documentation Missing and CBAM calculation Pending. The complete ship label is legible. Extra orange map rings do not replace those explicit states. There is no light/dark chrome mix or broad lower working dashboard.",
+      "evidenceIds": [
+        "a3-v4-overview",
+        "a3-v4-labels-sheet",
+        "a3-v4-inspector"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo is visible in the header. The sea vessel, including its wake, is locally identified as Illustrative vessel - position unknown, not a precise live tracking fix; the inspector says the same. Physical departure/planned ETA remain distinct from documentation Missing and calculation Pending. 18,000 t labels goods, while emissions are an absent dash. No unsupported measured saving, legal approval, selected-cost hypothesis or freight/embedded-emissions sum is visible.",
+      "evidenceIds": [
+        "a3-v4-labels-sheet",
+        "a3-v4-inspector",
+        "a3-v4-overview"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "The five named anchors each show working modeled port geometry, and the map legend and complete sea-vessel caption provide illustrative/unknown-position qualification. Sines still fails the requested modest reduction: approximate working-only bounds [710,620,1125,825], 415 x 205 px, exceed reference [735,625,1025,815], 290 x 190 px. This excludes the domed regional backdrop, ring and photo while including full quay, cranes, warehouses and berthed hull. Slight camera/coastal changes do not enlarge all Iberia comparably and cannot explain this as a smaller relative working footprint.",
+      "evidenceIds": [
+        "a3-v4-ports-sheet",
+        "a3-v4-labels-sheet",
+        "a3-v4-selected-reference",
+        "a3-v4-overview"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "fail",
+      "observation": "Barcelona's low hill fortress, Tangier's white medina and the small white dock-side lighthouse at Odesa provide some valid regional context. But Sines' backdrop is a round orange-domed palace with slender flanking tower forms, not the supported low medieval cliff-top castle. Odesa also adds a tall capped square urban tower and spire skyline substantially larger than the small port-lighthouse motif. These conspicuous generic/fantasy architectural replacements break the supported, subordinate regional-background requirement even though a general illustrative legend is present.",
+      "evidenceIds": [
+        "a3-v4-ports-sheet",
+        "a3-v4-labels-sheet",
+        "sines-castle",
+        "barcelona-montjuic",
+        "odesa-vorontsov",
+        "tangier-cape-spartel"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "a3-v4-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v4-overview.jpg",
+      "description": "Successfully viewed same-dimension quality-97 JPEG derivative of the exact output PNG."
+    },
+    {
+      "id": "a3-v4-ports-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v4-ports-sheet.png",
+      "description": "Successfully viewed native lossless industrial and landmark crops for all five ports, with unresized pixels and source metadata retained."
+    },
+    {
+      "id": "a3-v4-labels-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v4-labels-sheet.png",
+      "description": "Successfully viewed full sea-vessel caption, complete illustrative legend, synthetic header and timeline states at native density."
+    },
+    {
+      "id": "a3-v4-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v4-inspector.png",
+      "description": "Successfully viewed native full right inspector, including missing evidence and Pending calculation."
+    },
+    {
+      "id": "a3-v4-italy-greece",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v4-italy-greece.png",
+      "description": "Successfully viewed native Italian/Greek/Turkish coastal relationships."
+    },
+    {
+      "id": "a3-v4-selected-reference",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\reference-sines.png",
+      "description": "Successfully viewed common selected-reference native working-port crop and its full overview."
+    }
+  ],
+  "id": "review-625c14ad-dd27-4c9b-aa59-9fa063794281",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T17:52:53.189Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 2,
+  "improved": false
+}

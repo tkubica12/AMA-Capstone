@@ -1,0 +1,286 @@
+{
+  "expectedRevision": 130,
+  "roundId": "round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3",
+  "reviews": [
+    {
+      "imageId": "image-c047c2b0-a5c7-4451-896d-fcd2456dd20c",
+      "attemptId": "attempt-e7e6a6a4-64a0-4535-9577-579f18e81ddf",
+      "imageHash": "01ff7e1a716498f7d1460f02de1876306a9f6cd9a0e83356101b7745f1c919a3",
+      "checker": "carbon-harbor-blind-r5-a1",
+      "results": [
+        {
+          "checkId": "geographic-topology",
+          "status": "pass",
+          "observation": "The continuous oblique map preserves Iberia, the Italian boot, Greece, Turkey and the Mediterranean/Black Sea relationships against the coastline reference. The tight native Italy crop confirms blue water between Calabria and Sicily; northern Africa remains connected, and panel-covered eastern territory is not treated as absent.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines"]
+        },
+        {
+          "checkId": "ports-and-route",
+          "status": "pass",
+          "observation": "Sines, Barcelona, Tangier and Odesa remain associated with their correct national coasts. The Sokhna anchor is south of Port Said/Suez on the Egyptian side of the Gulf/Sinai separation; the sea connection is labeled schematic, the inspector specifies Via Suez, and the enlarged port representation is explicitly illustrative.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines", "geography-provenance"]
+        },
+        {
+          "checkId": "terrain-and-landcover",
+          "status": "pass",
+          "observation": "The connected foreground from Algeria through Libya to Egypt is sand-colored, rocky and arid rather than an inland green carpet. Green coastal/Atlas patches are limited, and northern Africa retains approximately the selected reference's prominence, consistent with the regional relief evidence.",
+          "evidenceIds": ["generated-image", "natural-earth-relief"]
+        },
+        {
+          "checkId": "spatial-depth",
+          "status": "pass",
+          "observation": "The map has a consistent oblique view with modeled relief, rather than upright isolated country tiles. Sines' silos and cranes, Barcelona's quay and Sokhna's silo group visibly rise above their bases with contact shadows; the depth evidence is on-map geometry, not the lower photograph.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "layout-and-readability",
+          "status": "pass",
+          "observation": "A compact dark header and left shipment selector flank the large map, with a sharp dark inspector at right and a compact lower-right installation card. Native inspector and status crops clearly expose Request evidence, Position unknown, Documentation Missing and CBAM calculation Pending without perspective text or neon bloom.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "truthful-domain-state",
+          "status": "pass",
+          "observation": "The header visibly says Synthetic demo, and the inspector separates departure, unknown current position, missing documents and pending calculation. The goods quantity is 18,000 t, the emissions estimate is blank, and the sea vessel locally says Illustrative vessel - position unknown; no savings guarantee, approved calculation or complete landed-cost total is shown.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "five-port-miniatures",
+          "status": "fail",
+          "observation": "All five named ports have discernible modeled quay/crane/silo geometry, and the sea-route ship has the required illustrative/unknown-position label. However, the Sines quay-and-ship assembly in the western native crop is noticeably wider than the supplied reference's Sines assembly, not modestly smaller; reduce that assembly while retaining its readable vertical structures.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "regional-landmark-context",
+          "status": "pass",
+          "observation": "Sines has a low walled cliff-top castle, Barcelona a broad low hill-fortress backdrop, Tangier a white medina, and Odesa a slim white/red-capped lighthouse. These are discernible subordinate regional motifs behind the port geometry, with at least the castle/fortress and lighthouse silhouettes recognizable; the illustrative-model labeling avoids a surveyed-terminal claim.",
+          "evidenceIds": ["generated-image", "sines-castle", "barcelona-montjuic", "odesa-vorontsov"]
+        }
+      ]
+    },
+    {
+      "imageId": "image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78",
+      "attemptId": "attempt-d7761f36-9b6c-4a93-a947-c7a4971f8e45",
+      "imageHash": "bfe50dabe262ec7e8dda3ebc356a31d7cf16b4bdf73a8bf27ad83a32d0ceed30",
+      "checker": "carbon-harbor-blind-r5-a1",
+      "results": [
+        {
+          "checkId": "geographic-topology",
+          "status": "pass",
+          "observation": "Iberia, Italy, Greece, Turkey and the Black Sea maintain recognizable coastal relationships under the map's common oblique perspective. A native Sicily crop verifies the narrow sea separation from Calabria, and the Moroccan-to-Egyptian foreground remains one continent rather than separate diorama tiles.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines"]
+        },
+        {
+          "checkId": "ports-and-route",
+          "status": "pass",
+          "observation": "The western and Odesa anchors remain on their appropriate country/coast regions, and Sokhna is south of Port Said and Suez, west of the Sinai-side watercourse. The orange sea route is explicitly schematic, the inspector names Via Suez, and the illustrative-model/card labels do not claim surveyed geometry or a direct navigable land crossing.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines", "geography-provenance"]
+        },
+        {
+          "checkId": "terrain-and-landcover",
+          "status": "pass",
+          "observation": "Algeria, Libya and Egypt remain a broad continuous ochre desert foreground with dry relief. Coastal Morocco has limited green hills, but there is no invented inland forest belt, and the continent is not removed or drastically reduced relative to the selected layout.",
+          "evidenceIds": ["generated-image", "natural-earth-relief"]
+        },
+        {
+          "checkId": "spatial-depth",
+          "status": "pass",
+          "observation": "The map is coherently oblique and the port scenes add unmistakable vertical cranes, warehouse walls and silos. Native Sines and Tangier crops show quays with shaded base contact and vessels alongside; this is visible modeled geometry independently of the lower installation photo.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "layout-and-readability",
+          "status": "pass",
+          "observation": "The dark header, left navigation/list, central map and right inspector preserve the selected reference's working hierarchy. Request evidence and the transport/documentation/calculation states are legible in native crops; the lower installation card stays compact and does not become a fixed broad dashboard.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "truthful-domain-state",
+          "status": "pass",
+          "observation": "Synthetic demo is visible in the header, while the inspector and bottom strip independently show Departed/In transit, Position unknown, Documentation Missing and CBAM calculation Pending. The illustrative vessel has an adjacent unknown-position disclaimer; 18,000 t is explicitly goods quantity, with no numeric emissions or unsupported financial guarantee.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "five-port-miniatures",
+          "status": "fail",
+          "observation": "The five named anchors each have an on-map port assembly with vertical structures, and the route ship's local illustrative/unknown-position label is readable. Sines' quay-and-vessel footprint is wider than the reference's original port footprint and its cliff-town ensemble extends it further; shrink the port assembly instead of enlarging the Portuguese coastal scene.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "regional-landmark-context",
+          "status": "fail",
+          "observation": "Tangier's white medina and Odesa's slim white lighthouse are readable, and Sines has a cliff-top medieval motif. Barcelona's backdrop instead presents a tall crenellated tower-castle above the port, not the specified low Montjuic hill fortress; replace that generic medieval silhouette with a subordinate broad, low fortress.",
+          "evidenceIds": ["generated-image", "barcelona-montjuic", "sines-castle", "odesa-vorontsov"]
+        }
+      ]
+    },
+    {
+      "imageId": "image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41",
+      "attemptId": "attempt-3fb07cee-a8ef-4cce-bff3-a04ceb54a517",
+      "imageHash": "6c3998d92a0e99e4fd4f78a89c3ae140d20252daec249ac3232386e68ae0fd36",
+      "checker": "carbon-harbor-blind-r5-a1",
+      "results": [
+        {
+          "checkId": "geographic-topology",
+          "status": "pass",
+          "observation": "The visible countries and seas retain the coastline reference's recognizable Mediterranean/Black Sea arrangement under one oblique view. The tight native Italy crop confirms Sicily is separated by water, while northern Africa stays connected and no duplicate country or major invented island is visible.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines"]
+        },
+        {
+          "checkId": "ports-and-route",
+          "status": "pass",
+          "observation": "Sines, Barcelona, Tangier and Odesa remain attached to the correct regional coasts; Sokhna sits on the Egyptian side south of the Port Said/Suez entrance sequence and west of Sinai. The displayed sea route is labeled schematic, the inspector explicitly says Via Suez, and the model/card wording identifies the enlarged installations as illustrative rather than surveyed.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines", "geography-provenance"]
+        },
+        {
+          "checkId": "terrain-and-landcover",
+          "status": "pass",
+          "observation": "The foreground across Algeria, Libya and Egypt is dry ochre terrain with sculpted escarpments, not lush inland vegetation. Small coastal green areas and northern mountain relief remain regionally plausible, with the connected African landmass retaining the reference's broad presence.",
+          "evidenceIds": ["generated-image", "natural-earth-relief"]
+        },
+        {
+          "checkId": "spatial-depth",
+          "status": "pass",
+          "observation": "The oblique map and consistent relief establish depth across the scene. Barcelona's projecting quay, Tangier's cranes/warehouse blocks and Sokhna's tall silos have readable vertical geometry and shaded bases, so the evidence does not depend on a photograph or later animation.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "layout-and-readability",
+          "status": "pass",
+          "observation": "The compact dark header and shipment list leave a large continuous central map beside the sharp dark inspector. Native crops make Request evidence, Position unknown, missing documentation and pending CBAM calculation readable, and the lower installation card stays localized rather than spanning the work area.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "truthful-domain-state",
+          "status": "pass",
+          "observation": "The header identifies Synthetic demo, and transport status remains distinct from missing documents and pending calculation in both inspector and timeline. The sea ship is locally labeled illustrative with position unknown, while goods mass is 18,000 t and the emissions estimate remains blank rather than verified.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "five-port-miniatures",
+          "status": "fail",
+          "observation": "Each of the five ports has modeled on-map quay/crane/warehouse/silo detail, and the sea vessel carries the required unknown-position illustration disclaimer. Sines' quay and vessel assembly remains at least comparable to, and visibly somewhat wider than, the reference assembly instead of modestly smaller; reduce its footprint without losing its silhouettes.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "regional-landmark-context",
+          "status": "fail",
+          "observation": "The native crops show a Sines cliff-top enclosure, Tangier's white medina and Odesa's slender white lighthouse. Barcelona's background is a conspicuous tall central keep with turreted castle walls, rather than the required low Montjuic fortress; substitute a broad low hill-fortress silhouette and keep it subordinate to the port.",
+          "evidenceIds": ["generated-image", "barcelona-montjuic", "sines-castle", "odesa-vorontsov"]
+        }
+      ]
+    },
+    {
+      "imageId": "image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d",
+      "attemptId": "attempt-f4721372-3b06-4c81-b1a9-5e0c2bc86c64",
+      "imageHash": "3dadfe6e18906d0a740cf41036a96c9093700a25e3452ec6948e5f4b16157b4e",
+      "checker": "carbon-harbor-blind-r5-a1",
+      "results": [
+        {
+          "checkId": "geographic-topology",
+          "status": "pass",
+          "observation": "The common oblique map preserves the Iberian coastline, Italian boot, Greek/Aegean region, Turkey and the Black Sea with a connected northern African foreground. The native Sicily crop resolves an actual blue strait rather than a land bridge to Calabria, and the enlarged models do not erase those major relationships.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines"]
+        },
+        {
+          "checkId": "ports-and-route",
+          "status": "pass",
+          "observation": "The four western/northern named ports retain their correct national coastal contexts, and Sokhna is south of Port Said/Suez on the Egyptian, western side of the Gulf/Sinai relationship. The map explicitly marks a schematic route and illustrative models, while the inspector specifies Via Suez rather than a navigable shortcut across land.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines", "geography-provenance"]
+        },
+        {
+          "checkId": "terrain-and-landcover",
+          "status": "pass",
+          "observation": "The Algeria-Libya-Egypt foreground remains connected, rocky and desert-colored, with no broad invented forest cover. The limited green coastal/Atlas areas and dry Sokhna escarpments fit the regional relief reference, and Africa is not removed or markedly diminished.",
+          "evidenceIds": ["generated-image", "natural-earth-relief"]
+        },
+        {
+          "checkId": "spatial-depth",
+          "status": "pass",
+          "observation": "Oblique terrain and shaded relief remain coherent across the central map. Sines' silos, Barcelona's dock/warehouse assembly and Sokhna's tall crane group visibly stand above their quays with contact shadows, independently demonstrating static modeled depth.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "layout-and-readability",
+          "status": "pass",
+          "observation": "The compact dark chrome retains the large map, left list, sharp right inspector and localized lower installation card. The main Request evidence action and transport/documentation/calculation states remain legible in native crops, with no perspective UI text or broad lower dashboard.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "truthful-domain-state",
+          "status": "pass",
+          "observation": "Synthetic demo is explicit, and the inspector distinguishes departure, planned ETA, unknown position, missing documentation and pending CBAM calculation. The sea-route ship has an adjacent Illustrative vessel - position unknown label; 18,000 t is goods quantity and no numeric emissions, guaranteed savings or complete cost is fabricated.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "five-port-miniatures",
+          "status": "fail",
+          "observation": "All five required ports have on-map modeled structures and shaded bases, and the vessel's local illustrative/unknown-position disclaimer is visible. Sines' industrial quay-and-ship footprint is visibly wider than the original reference port, not modestly smaller; reduce it while preserving its compact readable cranes and silos.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "regional-landmark-context",
+          "status": "pass",
+          "observation": "The west crop shows a small Sines cliff-top walled castle, a broad low fortress behind Barcelona and Tangier's white medina, while the east crop shows slender white Odesa lighthouse motifs. At least three port scenes have local background context and at least two named silhouettes are recognizable, with the illustrative-model label avoiding surveyed terminal siting.",
+          "evidenceIds": ["generated-image", "sines-castle", "barcelona-montjuic", "odesa-vorontsov"]
+        }
+      ]
+    },
+    {
+      "imageId": "image-584fcd3d-d598-4612-9051-598c6b89e387",
+      "attemptId": "attempt-d1a35ad4-6f63-4f90-b0c1-32bd5a236769",
+      "imageHash": "8a7b14f7e2ac72801722e0903d54c169e6e4ff755b371a0120b02ad4522eefed",
+      "checker": "carbon-harbor-blind-r5-a1",
+      "results": [
+        {
+          "checkId": "geographic-topology",
+          "status": "pass",
+          "observation": "The oblique overview and eastern crop maintain recognizable Iberia, Italy/Sicily, Greece, Turkey and Mediterranean/Black Sea relationships. A tight native crop confirms Sicily's sea separation, and northern Africa remains a continuous landmass rather than independent country tiles.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines"]
+        },
+        {
+          "checkId": "ports-and-route",
+          "status": "pass",
+          "observation": "The required named anchors retain their correct national coastal associations, with Sokhna south of Port Said/Suez on the Egyptian side west of Sinai. The map labels the sea route schematic and models illustrative, and the inspector explicitly identifies Via Suez rather than a direct navigable land route.",
+          "evidenceIds": ["generated-image", "natural-earth-coastlines", "geography-provenance"]
+        },
+        {
+          "checkId": "terrain-and-landcover",
+          "status": "pass",
+          "observation": "The large connected Algeria-Libya-Egypt foreground is dry sand/rock relief with no lush inland carpet. Limited northern coastal greenery and the Sokhna desert background remain compatible with the idealized regional relief reference, without removing Africa.",
+          "evidenceIds": ["generated-image", "natural-earth-relief"]
+        },
+        {
+          "checkId": "spatial-depth",
+          "status": "pass",
+          "observation": "The oblique map has coherent terrain shading, and the native port crops show vertical cranes, silos, warehouse blocks and projecting quays. Sines and Sokhna have readable base shadows and vessels beside modeled dock geometry; the lower photo is not the sole depth evidence.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "layout-and-readability",
+          "status": "pass",
+          "observation": "The compact dark header/list, broad continuous map, dark inspector and small lower-right card preserve the reference hierarchy. The native inspector/status crops keep Request evidence and the independent shipment/documentation/calculation states sharp, with no critical geometry or UI obscured by optical blur.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "truthful-domain-state",
+          "status": "pass",
+          "observation": "Synthetic demo is visible and the inspector separates physical departure and planned ETA from unknown position, missing documents and pending calculation. The sea ship locally says Illustrative vessel - position unknown, goods mass uses 18,000 t and emissions are blank; no financial hypothesis is presented as measured savings or shipment cost.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "five-port-miniatures",
+          "status": "fail",
+          "observation": "All five named ports have discernible modeled on-map structures, and the route vessel has the required illustrative/unknown-position label. Sines' crane/quay-and-ship assembly remains visibly wider than the supplied reference's port assembly rather than modestly smaller; scale this port down while keeping its vertical detail readable.",
+          "evidenceIds": ["generated-image"]
+        },
+        {
+          "checkId": "regional-landmark-context",
+          "status": "fail",
+          "observation": "Tangier's white medina and Odesa's slim white lighthouse are discernible, but Sines has no readable castle background and Barcelona has a spired tower-castle instead of a low Montjuic fortress. The second recognizable named landmark silhouette is therefore not established; replace Barcelona's generic castle with the compact low regional fortress, rather than relying on cranes or an elaborate fantasy keep.",
+          "evidenceIds": ["generated-image", "barcelona-montjuic", "sines-castle", "odesa-vorontsov"]
+        }
+      ]
+    }
+  ]
+}

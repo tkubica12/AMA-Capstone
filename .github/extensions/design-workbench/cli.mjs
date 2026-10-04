@@ -62,8 +62,14 @@ try {
             break;
         case "specification": result = await workbench.saveSpecification(values.project, input); break;
         case "configure-review": result = await workbench.configureAgentReview(values.project, input); break;
+        case "amend-review-budget": result = await workbench.amendAgentReviewBudget(values.project, input); break;
+        case "authorize-material-campaign": result = await workbench.authorizeMaterialCampaign(values.project, input); break;
+        case "extend-material-campaign": result = await workbench.extendMaterialCampaign(values.project, input); break;
+        case "revise-material-round": result = await workbench.reviseMaterialRound(values.project, input); break;
+        case "reassess-material-campaign": result = await workbench.reassessMaterialCampaign(values.project, input); break;
         case "review-packet": result = await workbench.getAgentReviewPacket(values.project, input); break;
         case "record-review": result = await workbench.recordAgentReview(values.project, input); break;
+        case "select-best": result = await workbench.selectBestReviewedAttempts(values.project, input); break;
         case "prepare-repairs": result = await workbench.prepareImageRepairs(values.project, input); break;
         case "stop-review": result = await workbench.stopAgentReview(values.project, input); break;
         case "images": {
@@ -73,7 +79,7 @@ try {
             })));
             break;
         }
-        default: throw new Error("Commands: preflight, create, state, plan, generate, configure-review, review-packet, record-review, prepare-repairs, stop-review, ai-feedback, specification, images.");
+        default: throw new Error("Commands: preflight, create, state, plan, generate, configure-review, amend-review-budget, authorize-material-campaign, extend-material-campaign, revise-material-round, reassess-material-campaign, review-packet, record-review, select-best, prepare-repairs, stop-review, ai-feedback, specification, images.");
     }
     process.stdout.write(`${JSON.stringify(values.summary && result.rounds ? summarize(result) : result, null, 2)}\n`);
 } catch (error) {

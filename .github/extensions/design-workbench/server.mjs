@@ -3,6 +3,7 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { summarizeMaterialOverview } from "./summary.mjs";
 
 const assets = fileURLToPath(new URL("./assets/", import.meta.url));
 const staticFiles = new Map([
@@ -87,6 +88,7 @@ export function createController({
         }
         return {
             project,
+            materialOverview: summarizeMaterialOverview(project),
             activity: [...jobs.values()].filter((job) => job.projectId === projectId),
             notification: await readJsonIfPresent(join(projectPath(projectId), "notifications", "latest.json")),
             framework: await readJsonIfPresent(join(projectPath(projectId), "implementation", "run.json")),

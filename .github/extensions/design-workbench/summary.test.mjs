@@ -1,6 +1,33 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { summarizeFramework, summarizeState } from "./summary.mjs";
+import { summarizeFramework, summarizeMaterialOverview, summarizeState } from "./summary.mjs";
+
+test("campaign overview keeps the best reviewed image during pending repairs without changing history", () => {
+    const project = {
+        materialCampaign: { id: "campaign-1", scenarios: [{ number: 1, scenarioId: "screen-1" }, { number: 2, scenarioId: "screen-2" }] },
+        rounds: [{ campaignId: "campaign-1", variants: [{
+            id: "image-1", scenarioId: "screen-1", status: "pending", imagePath: null, reviewStatus: "awaiting-generation",
+            attempts: [
+                { id: "attempt-1", number: 1, status: "succeeded", sha256: "a".repeat(64) },
+                { id: "attempt-2", number: 2, status: "succeeded", sha256: "b".repeat(64) },
+            ],
+            agentReviews: [
+                { id: "review-1", attemptId: "attempt-1", imageHash: "a".repeat(64), results: [{ status: "pass" }, { status: "fail" }] },
+                { id: "review-2", attemptId: "attempt-2", imageHash: "b".repeat(64), results: [{ status: "fail" }, { status: "fail" }] },
+            ],
+        }] }],
+    };
+    const before = JSON.stringify(project);
+    const overview = summarizeMaterialOverview(project);
+    assert.equal(overview[0].bestReviewed.attemptId, "attempt-1");
+    assert.equal(overview[0].bestReviewed.passedChecks, 1);
+    assert.equal(overview[0].status, "awaiting-generation");
+    assert.equal(overview[0].attemptsUsed, 2);
+    assert.equal(overview[1].status, "not-generated");
+    assert.equal(overview[1].bestReviewed, null);
+    assert.equal(JSON.stringify(project), before);
+    assert.deepEqual(summarizeMaterialOverview({}), []);
+});
 
 test("absent and not-yet-started framework cycles have explicit empty summaries", () => {
     assert.equal(summarizeFramework(null), null);
@@ -127,8 +154,16 @@ test("summary exposes review stopping state, exact current attempts and latest a
     variant.successfulAttemptId = review.attemptId;
     variant.sha256 = "b".repeat(64);
     assert.equal(summarizeState(state).project.rounds[0].variants[0].latestAgentReviewIsCurrent, false);
+    variant.sha256 = review.imageHash;
+    variant.agentReviews.push({ ...review, id: "review-2", attemptId: "attempt-6" });
+    variant.presentation = { selection: "best-reviewed", attemptId: review.attemptId, reviewId: review.id };
+    const restored = summarizeState(state).project.rounds[0].variants[0];
+    assert.equal(restored.latestAgentReviewIsCurrent, false);
+    assert.equal(restored.currentAgentReview.id, review.id);
+    assert.equal(restored.presentation.attemptId, review.attemptId);
     variant.agentReviews = [];
     const unreviewed = summarizeState(state).project.rounds[0].variants[0];
     assert.equal(unreviewed.latestAgentReviewIsCurrent, false);
     assert.equal(unreviewed.latestAgentReview, null);
+    assert.equal(unreviewed.currentAgentReview, null);
 });

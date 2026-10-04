@@ -1,0 +1,120 @@
+{
+  "imageId": "image-dccc0cae-2266-4d81-994c-669c589cd4f3",
+  "attemptId": "attempt-4611acc3-e138-4840-b2f7-637fc6c98d05",
+  "imageHash": "b63e28a62018d014dd5fe682411e686a55b2f3352d03f3df8b71d2338faa64b5",
+  "checker": "carbon-harbor-review-r4-a1 / independent multimodal reviewer",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "fail",
+      "observation": "Several substantial rocky islands form an invented chain from the Gibraltar approach eastward along Morocco/Algeria, separate from the recognizable Balearic group nearer Barcelona. This materially changes the western Mediterranean's coastal relationships; a coherent oblique transform of Natural Earth cannot create that archipelago.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-west"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "Sokhna is on the Gulf-of-Suez side west of Sinai, and the other named anchors remain in their appropriate countries. However, the orange Mediterranean leg ends west of the blue Suez indication without a continuous canal connection to Sokhna, and neither its callout nor legend identifies the route as schematic.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-west",
+        "native-map-east"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "fail",
+      "observation": "Northern Africa remains continuous and its central Algeria/Libya/Egypt areas are mostly sandy, but a broad dense green, forest-like mountain belt occupies the foreground south of the Algerian interior. That is not limited coastal vegetation or the northern Atlas transition shown by the idealized relief reference.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief",
+        "geography-provenance",
+        "selected-layout-reference",
+        "native-terrain"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The main map has oblique relief with readable ridge faces and shadows. The Sines mini-scene has raised warehouse/quay blocks with distinct roofs, vertical walls and contact shading; the lower photorealistic installation card is not the basis for this pass.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-map-west"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The compact dark header and left selection rail, large central continuous map, sharp dark right inspector and floating lower installation card retain the selected hierarchy. Native crops show readable Request evidence, Unknown position, documentation and CBAM-calculation statuses; the bottom is a slim timeline rather than a broad dashboard.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-inspector",
+        "native-state"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo is visible; Departed/Position unknown, missing document verification and Pending CBAM calculation are separately readable, without a vessel plotted as the selected shipment's precise live position. Goods are 18,000 t and the emissions estimate uses tCO2e; no EUR 40m, saving guarantee, complete landed-cost claim or freight-emissions combination is shown.",
+      "evidenceIds": [
+        "generated-image",
+        "native-inspector",
+        "native-state",
+        "native-map-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "selected-layout-reference",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\selected-reference-preview.png",
+      "description": "1600x900 derivative of the packet's selected image-565f5ab5-ecdf-41a7-9607-f3d731c12915; layout reference only, not geographic authority."
+    },
+    {
+      "id": "native-map-west",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\1-map-west.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,120,1980,1150)."
+    },
+    {
+      "id": "native-map-east",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\1-map-east.png",
+      "description": "Unscaled original-pixel crop: rectangle (1900,130,3050,1400)."
+    },
+    {
+      "id": "native-terrain",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\1-terrain.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,1000,1900,1980)."
+    },
+    {
+      "id": "native-inspector",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\1-inspector.png",
+      "description": "Unscaled original-pixel crop: rectangle (3040,120,3840,1880)."
+    },
+    {
+      "id": "native-state",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\1-native-state-strips.png",
+      "description": "Unscaled inspection montage of original rectangles (500,0,1750,120), (750,2000,2000,2160), (2000,2000,3250,2160), stacked without resizing."
+    }
+  ],
+  "id": "review-35197867-85c6-4737-b0ba-d397dc5d323b",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T08:48:45.334Z",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

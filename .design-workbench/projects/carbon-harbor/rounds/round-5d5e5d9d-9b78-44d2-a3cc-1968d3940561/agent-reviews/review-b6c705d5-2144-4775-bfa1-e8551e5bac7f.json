@@ -1,0 +1,202 @@
+{
+  "imageId": "image-aa560429-d68a-445c-82bb-6faa3d3bb527",
+  "attemptId": "attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699",
+  "imageHash": "0e3fed3effd66e9e170aed10d81af25d53cf18681a682609d827e608c8463145",
+  "checker": "document-provenance-review iteration attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The candidate retains the reference's dark navy chrome, thin cyan borders, light flat text, cyan selection and copper consequential attention. Its shipment thumbnail preserves the maritime imagery without forcing terrain behind the document. The paper exhibit is a task-appropriate light surface inside the navy workspace, not an unrelated dashboard or poster.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "reference-1-overview",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "pass",
+      "observation": "Carbon Harbor, Synthetic demo / Work-Story, portfolio, Demo Iberia Imports, Q2 2026, search and account are visible across the header. Documents alone is highlighted in the canonical navigation sequence, with Settings and Help secondary. Source controls, extracted table and fixed review inspector share a consistent hierarchy. No unrelated brand or agent-chat dashboard appears.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "fail",
+      "observation": "The focused composition substantially supports the named task: retained synthetic original page 2 beside extraction, linked mass highlights, v1 provenance, named review owner, correction/reason inputs, Request review and a compact audit trail. However, the source-location mapping is not trustworthy across the displayed facts. Commercial terms occupies the eighth row of the source Shipment and Product Details table, but the extracted Invoice number cites p.2 r.8; Invoice date cites p.2 r.9 although it is the tenth source row. Verifier evidence cites p.2 r.10 although it is in the separate Supporting Information table. No visible alternate row-index convention explains these references. This prevents the full purpose of showing exactly where each extracted fact came from; the selected mass's correct row 3 does not cure the other erroneous mappings.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "fail",
+      "observation": "The related shipment correctly displays SHP-026, clinker, 18,000 t, Ain Sokhna to Barcelona, departure 02 Apr 2026 and planned ETA 12 Apr 2026. Importer and portfolio scope also agree. But both original and extracted facts put SHP-026 under Vessel (as stated), and the extracted vessel row is marked Confirmed. The canon distinguishes shipment SHP-026 from vessel-demo-026 / Demo Vessel 026. Preserving an erroneous supplier statement can be valid provenance, but confirming the shipment identifier as the vessel without flagging the identity discrepancy makes the named relationship inconsistent.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "pass",
+      "observation": "Synthetic demo, Synthetic supplier exhibit and Document AI (synthetic) are explicit. The extracted-facts panel says Not accredited verification, while missing verifier evidence and Human review required remain visible. The correction field contains an example placeholder rather than an executed change; the primary action is Request review, not approval or filing. Shipment position is Unknown with AIS not connected. No legal certification, official factor, filing receipt, executed purchase or realised saving is presented. These are visible proposed workflow states, not proof that retention or approval controls run.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "This document view contains no annual finance comparison, saving claim, component subtotal or certificate transaction, so those conditional requirements do not apply. The related-shipment strip keeps physical departure and planned ETA separate from Missing verifier evidence and Default route requires domain review. Request review does not visually claim to clear compliance or change transport state. The source-reference defects are separately failed under the named provenance task rather than excused here.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "pass",
+      "observation": "The candidate appropriately omits geography for the canonical map-free document desk. Its copper dashed connector visibly links a highlighted source mass cell to the extracted mass row; it is semantic provenance, not a route or physical location. The small vessel image is related-entity context, not a live-position assertion. No coast, port anchor or camera-dependent geography needs evaluation in this candidate.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-south-west",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native quadrants make the task heading, original v1/page 2, selected 18,000 t value, source labels, missing verifier evidence, owner, correction reason and Request review action genuinely readable. Original and extracted tables remain flat and aligned, and the overview shows complete critical panels without overlap or viewport clipping. The non-accreditation and original-retention qualifications are readable, not tiny excuses for a misleading dominant claim. Correcting the semantic source references does not require a cosmetic redesign.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\candidate-overview.jpg",
+      "description": "Inspected overview: map-free Documents desk with synthetic original, extracted facts, provenance inspector, correction form, shipment context and audit trail.",
+      "sha256": "5b671d9c3cf608a828c21c02d6529e183b369bf126e9da5bd7bbf67eb5daa5d4"
+    },
+    {
+      "id": "candidate-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\candidate-north-west.png",
+      "description": "Inspected native quadrant: identity, selected Documents navigation, retained synthetic page 2 and highlighted 18,000 t source row.",
+      "sha256": "0099ead579df9978e6816b7107cd4b617dd20b5e03aa9ea6dfd34610ec38ed0e"
+    },
+    {
+      "id": "candidate-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\candidate-north-east.png",
+      "description": "Inspected native quadrant: extraction confidence and review states, original v1/page 2/row 3 lineage, synthetic extractor and proposed-correction field.",
+      "sha256": "371dc12cf56f66c9331181cd08e1daf7ca121fb3d8506019fbf7b2cefbdd2589"
+    },
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\candidate-south-west.png",
+      "description": "Inspected native quadrant: original document's vessel, commercial terms, invoice and supporting-information rows; related shipment mass, route, departure, planned ETA and unknown position.",
+      "sha256": "2eb78514bcbf55effca6be893d2368346cca39fc7168c7db4787343ab30cb12f"
+    },
+    {
+      "id": "candidate-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\candidate-south-east.png",
+      "description": "Inspected native quadrant: lower source references, missing verifier evidence, review owner, Request review action, retention statement and three audit entries.",
+      "sha256": "dff6f1017e07fcbd68d01b588484e8dceac7a4e6676b3a4f9cc3730ff154ce02"
+    },
+    {
+      "id": "reference-1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\reference-1-overview.jpg",
+      "description": "Inspected family-reference overview: navy maritime shell, flat light-text panels, cyan navigation, copper route attention and working-port imagery.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "reference-1-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\reference-1-north-west.png",
+      "description": "Inspected native reference quadrant: Carbon Harbor identity, synthetic Work/Story label, outlined filters, selected entity card and navigation language.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\reference-1-north-east.png",
+      "description": "Inspected native reference quadrant: search/account controls, flat shipment inspector, textual unknown-position state and illustrative-vessel qualifier.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-1-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\reference-1-south-west.png",
+      "description": "Inspected native reference quadrant: navy secondary navigation, warm southern terrain and flat milestone controls with text-qualified position.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-1-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\reference-1-south-east.png",
+      "description": "Inspected native reference quadrant: copper-framed illustrative installation, missing-document/pending-calculation states and outlined next-action styling.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    },
+    {
+      "id": "score-free-canon",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\document-provenance-review-attempt-05345df6-f2cf-485f-b3e0-b075fa4d1699-iteration\\score-free-canon.json",
+      "description": "Read canonical style, shell, synthetic fixtures, distinct shipment/vessel identities, document scenario and concept-art evidence boundaries.",
+      "sha256": "aab38480c3a5890b11a10cb2c37d6941737e87cac56405a40142a1ba6a1b6da1"
+    },
+    {
+      "id": "business-purpose",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\business-context.json",
+      "description": "Read original importer case, CFO sponsorship, governed evidence journey, executive decisions and artwork-versus-implementation boundary.",
+      "sha256": "40988188ff66e1c8bdab6cddf1e24f1dd6adaa3fa7582daa797fa0af6ee0024f"
+    }
+  ],
+  "id": "review-b6c705d5-2144-4775-bfa1-e8551e5bac7f",
+  "actor": "agent-review",
+  "createdAt": "2026-10-04T08:22:12.517Z",
+  "policyHash": "a4349c805d8bd6a6297831ce44b658750f067885b4ee0540efb113a5e1b9d7d2",
+  "verdict": "needs-repair",
+  "noProgress": 2,
+  "improved": false
+}

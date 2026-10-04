@@ -19,14 +19,47 @@ export const agentReviewPolicySchema = object({
         id, passCondition: { type: "string", minLength: 1, maxLength: 6000 },
     }) },
     evidence,
-    maxAttemptsPerVariant: { type: "integer", minimum: 1, maximum: 5, default: 5 },
-    noProgressLimit: { type: "integer", minimum: 1, maximum: 3, default: 3 },
+    maxAttemptsPerVariant: { type: "integer", minimum: 1, maximum: 25, default: 5 },
+    noProgressLimit: { type: "integer", minimum: 1, maximum: 25, default: 3 },
 }, ["criteria"]);
 
 export const configureAgentReviewSchema = object({ expectedRevision: revision, roundId: id, policy: agentReviewPolicySchema });
+export const amendAgentReviewBudgetSchema = object({
+    expectedRevision: revision, roundId: id,
+    maxAttemptsPerVariant: { type: "integer", minimum: 1, maximum: 25 },
+    noProgressLimit: { type: "integer", minimum: 1, maximum: 25 },
+    authorization: { type: "string", minLength: 1, maxLength: 8000 },
+});
+export const materialCampaignSchema = object({
+    expectedRevision: revision, title: text, authorization: text,
+    maxAttemptsPerVariant: { type: "integer", minimum: 1, maximum: 25 },
+    noProgressLimit: { type: "integer", minimum: 1, maximum: 25 },
+    scenarios: { type: "array", minItems: 5, maxItems: 100, items: object({
+        scenarioId: id, title: text, purpose: text, composition: text, executiveDecisions: text,
+        imageId: id,
+    }, ["scenarioId", "title", "purpose", "composition", "executiveDecisions"]) },
+});
 export const agentReviewPacketSchema = object({
     roundId: id, imageIds: { type: "array", minItems: 1, maxItems: 5, uniqueItems: true, items: id },
 }, ["roundId"]);
+export const extendMaterialCampaignSchema = object({
+    expectedRevision: revision, campaignId: id, title: text, authorization: text,
+    maxAttemptsPerVariant: { type: "integer", minimum: 1, maximum: 25 },
+    noProgressLimit: { type: "integer", minimum: 1, maximum: 25 },
+    scenarios: { type: "array", minItems: 5, maxItems: 100, items: object({
+        scenarioId: id, title: text, purpose: text, composition: text, executiveDecisions: text,
+        canonicalScenario: { type: "object", properties: { id }, required: ["id"], additionalProperties: true },
+    }) },
+});
+export const reviseMaterialRoundSchema = object({
+    expectedRevision: revision, campaignId: id, roundId: id, authorization: text, rationale: text,
+    styleGuideAddendum: { type: "string", minLength: 1, maxLength: 12000 },
+    criteria: agentReviewPolicySchema.properties.criteria,
+    variants: { type: "array", minItems: 5, maxItems: 5, items: object({
+        imageId: id, prompt: text, composition: { type: "string", minLength: 1, maxLength: 8000 },
+        canonicalScenario: { type: "object", properties: { id }, required: ["id"], additionalProperties: true },
+    }) },
+});
 export const agentReportSchema = object({
     expectedRevision: revision, roundId: id,
     reviews: { type: "array", minItems: 1, maxItems: 5, items: object({
@@ -40,6 +73,7 @@ export const agentReportSchema = object({
         }) },
     }, ["imageId", "attemptId", "imageHash", "checker", "results"]) },
 });
+export const campaignReassessmentSchema = agentReportSchema;
 export const imageRepairsSchema = object({
     expectedRevision: revision, roundId: id,
     repairs: { type: "array", minItems: 1, maxItems: 5, items: object({
@@ -51,6 +85,7 @@ export const imageRepairsSchema = object({
 export const stopAgentReviewSchema = object({
     expectedRevision: revision, roundId: id, reason: { type: "string", minLength: 1, maxLength: 8000 },
 });
+export const selectBestReviewedAttemptsSchema = object({ expectedRevision: revision, roundId: id });
 
 export const openSchema = object({
     projectId: { type: "string", pattern: "^[a-z0-9][a-z0-9-]{0,63}$" },
@@ -62,6 +97,7 @@ export const openSchema = object({
 export const planSchema = object({
     expectedRevision: revision,
     kind: { enum: ["exploration", "materials"] },
+    campaignId: id,
     rationale: text,
     agentReview: agentReviewPolicySchema,
     settings: object({
@@ -75,7 +111,8 @@ export const planSchema = object({
             title: { type: "string", minLength: 1, maxLength: 200 },
             prompt: text,
             referenceIds: { type: "array", maxItems: 8, uniqueItems: true, items: id },
-        }),
+            scenarioId: id,
+        }, ["title", "prompt", "referenceIds"]),
     },
 }, ["expectedRevision", "kind", "rationale", "variants"]);
 

@@ -1,0 +1,140 @@
+{
+  "imageId": "image-584fcd3d-d598-4612-9051-598c6b89e387",
+  "attemptId": "attempt-020967f8-e58a-4505-9e83-cab6d77b1be2",
+  "imageHash": "9f72e72f9b07e759b65a02186cda992df28f3a1b46f578370c485620a96a8d78",
+  "checker": "carbon-harbor-blind-r5-a4",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The continuous generalized map keeps recognizable Iberia, Italy and separate Sicily, Greece, Turkey, Mediterranean and Black Sea in their proper mutual arrangement. Connected northern Africa forms the southern shore. The oblique projection and inspector occlusion do not by themselves constitute geographical failure, and no duplicated country or major detached continent tile is visible.",
+      "evidenceIds": [
+        "a4-v5-overview",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "Sines, Barcelona, Tangier and Odesa names remain associated with the proper coastal regions. Sokhna lies south of Port Said and Suez, west of Sinai beside the Gulf of Suez, consistent with the supplied primary coordinate provenance. Dashed routing is explicitly schematic and the inspector says Via Suez; the narrow connection does not imply a direct navigable land crossing. Global illustrative ports/landmarks wording qualifies the enlarged models that are actually present.",
+      "evidenceIds": [
+        "a4-v5-overview",
+        "a4-v5-ports",
+        "a4-v5-states",
+        "a4-v5-inspector",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "Northern Africa stays connected and substantial within the selected foreground layout. Inland Algeria, Libya and Egypt are visibly arid ochre terrain with dry relief, while limited green near northern coasts/Atlas does not form an invented broad Saharan forest. The regional appearance agrees with the supplied idealized environment evidence without claiming surveying accuracy.",
+      "evidenceIds": [
+        "a4-v5-overview",
+        "a4-v5-reference",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "Even though Tangier lacks a working port scene, Sines, Barcelona, Odesa and Sokhna have readable modeled cranes, quays, warehouses or silos and hulls with consistent contact shadows. Those distributed vertical scenes improve the mostly single-port reference's static depth, and the main map retains coherent oblique perspective. The lower photograph and hypothetical later movement are not the evidence.",
+      "evidenceIds": [
+        "a4-v5-overview",
+        "a4-v5-ports",
+        "a4-v5-reference"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The compact dark header, left selection, large continuous map, dark right inspector and compact lower card preserve the selected hierarchy. Original-density crops clearly read the full ship label, synthetic label, Request evidence and transport/documentation/calculation statuses. UI and selected industrial geometry remain readable without neon bloom, mixed light chrome or broad lower dashboard.",
+      "evidenceIds": [
+        "a4-v5-overview",
+        "a4-v5-states",
+        "a4-v5-inspector"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The view explicitly says Synthetic demo. Native inspector and timeline separate departed/unknown transport position and planned ETA from Documentation Missing and CBAM calculation Pending. The ship label fully reads Illustrative vessel - position unknown, consistent with the inspector and not a precise live point. Goods mass is 18,000 t; emissions is a dash. No unsupported monetary savings/target claim, freight-emissions inclusion or complete landed-cost total is visible.",
+      "evidenceIds": [
+        "a4-v5-states",
+        "a4-v5-inspector",
+        "a4-v5-overview"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "All five names are visible, but Tangier's native scene contains only white medina buildings and towers on the coast: no working industrial quay/crane/warehouse/silo/hull ensemble is discernible there. A heritage platform cannot substitute for the required port. Other four ports are modeled, global illustrative legend and qualified sea vessel are present. Separately Sines' complete working envelope is about [750,637,1080,813], 330 x 176, versus reference 303 x 186 with about 12 px edge uncertainty. It is not visibly modestly smaller in the shared map framing; its lower height does not establish a reduced dock span. Heritage and card are excluded.",
+      "evidenceIds": [
+        "a4-v5-ports",
+        "a4-v5-overview",
+        "a4-v5-states",
+        "a4-v5-reference",
+        "a4-v5-ledger"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "fail",
+      "observation": "Tangier's white medina/square lighthouse, Odesa's slim white red-capped lighthouse and Sokhna's desert relief provide recognizable regional context, and the global legend is illustrative. However Barcelona's background is a tall narrow castle/bell-tower-like building on a small isolated cliff platform rather than the supported low Montjuic hill-fortress silhouette. This invented tower landmark fails the supported-context qualification. Tangier's heritage also replaces, rather than forming a subordinate layer behind, its missing working port.",
+      "evidenceIds": [
+        "a4-v5-ports",
+        "a4-v5-states",
+        "barcelona-montjuic",
+        "tangier-cape-spartel",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "a4-v5-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v5-overview.jpg",
+      "description": "Actually viewed full visible map/layout through same-dimension quality-97 JPEG, not direct original-PNG viewing.",
+      "sha256": "7cde241f02775f1f2729121e75c6291befb332471638bd319e960d81ee7a31d9"
+    },
+    {
+      "id": "a4-v5-ports",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v5-ports-native-sheet.png",
+      "description": "Actually viewed native crops at all five named anchors; full Tangier coastal context distinguishes medina from working industrial geometry."
+    },
+    {
+      "id": "a4-v5-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v5-states-native-sheet.png",
+      "description": "Actually viewed complete ship label, full map legend, synthetic header, separate state strips and lower-card qualifier."
+    },
+    {
+      "id": "a4-v5-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v5-inspector-native-sheet.png",
+      "description": "Actually viewed original-density inspector including route, units, unknown position, pending calculation and Request evidence."
+    },
+    {
+      "id": "a4-v5-reference",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\selected-reference-sines-native-sheet.png",
+      "description": "Actually viewed supplied selected-reference working Sines geometry at native density and full reference overview."
+    },
+    {
+      "id": "a4-v5-ledger",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\inspected-evidence.json",
+      "description": "Inspected full source/derivative hash ledger, exact crop metadata, Sines measurements and uncertainty/framing limitations."
+    }
+  ],
+  "id": "review-aaf980ca-b838-41e8-8ad7-0148a58a6a5d",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T18:17:11.426Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 2,
+  "improved": false
+}

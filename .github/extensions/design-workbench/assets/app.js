@@ -128,7 +128,12 @@ function makeCard(variant, index, rating, readOnly) {
     body.append(details);
     if (variant.reviewStatus) {
         body.append(node("p", `Agent check: ${variant.reviewStatus}${variant.reviewReason ? ` (${variant.reviewReason})` : ""}. Paid attempts: ${variant.attempts?.length ?? 0}.`, "agent-result"));
-        const review = variant.agentReviews?.at(-1);
+        const attempt = variant.attempts?.find((item) => item.id === variant.successfulAttemptId);
+        if (variant.presentation?.selection === "best-reviewed") {
+            body.append(node("p", `Showing best reviewed attempt ${attempt?.number}: ${variant.presentation.passedChecks}/${variant.presentation.totalChecks} checks passed. Your rating applies to this image; remaining defects are not approval.`, "presentation-result"));
+        }
+        const review = variant.agentReviews?.findLast((item) => item.attemptId === variant.successfulAttemptId
+            && item.imageHash === variant.sha256) ?? variant.agentReviews?.at(-1);
         if (review) {
             const findings = node("details");
             const current = Boolean(review.attemptId && review.imageHash
@@ -226,10 +231,63 @@ function renderContract(project, proposal, approved) {
     }));
 }
 
+function renderMaterialOverview(project, overview) {
+    const campaign = project.materialCampaign;
+    $("material-overview").hidden = !campaign;
+    if (!campaign) return;
+    const variants = project.rounds.filter((round) => round.campaignId === campaign.id).flatMap((round) => round.variants);
+    const ready = overview.filter((entry) => entry.bestReviewed || variants.find((variant) => variant.id === entry.imageId)?.imagePath).length;
+    $("material-overview-title").textContent = campaign.title;
+    $("material-overview-status").textContent = `${ready} / ${campaign.scenarios.length} screens saved | ${campaign.maxAttemptsPerVariant} total paid attempts per scenario, including earlier attempts | ${campaign.noProgressLimit} consecutive no-progress repairs`;
+    $("material-overview-images").replaceChildren(...campaign.scenarios.map((scenario) => {
+        const variant = variants.find((entry) => entry.scenarioId === scenario.scenarioId);
+        const best = overview.find((entry) => entry.scenarioId === scenario.scenarioId)?.bestReviewed;
+        const card = node("article", undefined, "overview-card");
+        card.dataset.scenarioId = scenario.scenarioId;
+        card.append(node("h3", `${String(scenario.number).padStart(2, "0")} - ${scenario.title}`));
+        if (best || variant?.imagePath) {
+            const button = node("button", undefined, "image-button");
+            button.setAttribute("aria-label", `Inspect screen ${scenario.number}: ${scenario.title}`);
+            const image = node("img");
+            image.src = best
+                ? `api/attempt/${encodeURIComponent(variant.id)}/${encodeURIComponent(best.attemptId)}`
+                : `api/image/${encodeURIComponent(variant.id)}`;
+            image.alt = scenario.title;
+            image.loading = "lazy";
+            button.append(image);
+            button.addEventListener("click", () => showImages([{ ...variant, attemptId: best?.attemptId }]));
+            card.append(button);
+            card.append(node("p", `${variant.reviewStatus ?? variant.status} | attempts ${variant.attempts.length} / ${campaign.maxAttemptsPerVariant}${best ? ` | best reviewed ${best.passedChecks}/${best.totalChecks}` : ""}`));
+            const history = node("details");
+            history.append(node("summary", "Attempt and critique history"));
+            for (const attempt of variant.attempts) {
+                const reports = variant.agentReviews?.filter((entry) => entry.attemptId === attempt.id && entry.imageHash === attempt.sha256) ?? [];
+                const review = reports.findLast((entry) => !variant.reviewScopeId || entry.scopeId === variant.reviewScopeId);
+                history.append(node("p", `Attempt ${attempt.number}: ${attempt.status}${review ? ` | ${review.verdict} | progress: ${review.improved} | stagnation: ${review.noProgress}` : variant.reviewScopeId ? " | not reviewed in current scope" : " | not reviewed"}`));
+                if (attempt.status === "succeeded") {
+                    const inspect = node("button", `Inspect screen ${scenario.number}, attempt ${attempt.number}`, "secondary");
+                    inspect.addEventListener("click", () => showImages([{ ...variant, attemptId: attempt.id }]));
+                    history.append(inspect);
+                }
+                if (reports.length) history.append(node("pre", JSON.stringify(reports, null, 2)));
+            }
+            card.append(history);
+        } else {
+            card.append(node("p", variant?.status ?? "Not generated"));
+        }
+        const purpose = node("details");
+        purpose.append(node("summary", "Purpose, composition and executive decision"), node("p", scenario.purpose),
+            node("p", scenario.composition), node("p", scenario.executiveDecisions));
+        card.append(purpose);
+        return card;
+    }));
+}
+
 function render(data) {
     snapshot = data;
     const project = data.project;
     const rounds = project.rounds;
+    renderMaterialOverview(project, data.materialOverview ?? []);
     if (!rounds.some((round) => round.id === currentRoundId)) currentRoundId = rounds.at(-1)?.id;
     const round = rounds.find((entry) => entry.id === currentRoundId);
     const feedback = project.feedback.find((entry) => entry.roundId === round?.id);

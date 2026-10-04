@@ -1,3 +1,20 @@
+import { bestReviewedAttempt, latestAgentReview } from "./agent-review.mjs";
+
+export function summarizeMaterialOverview(project) {
+    const campaign = project.materialCampaign;
+    if (!campaign) return [];
+    const variants = project.rounds.filter((round) => round.campaignId === campaign.id).flatMap((round) => round.variants);
+    return campaign.scenarios.map((scenario) => {
+        const variant = variants.find((entry) => entry.scenarioId === scenario.scenarioId);
+        const best = variant && bestReviewedAttempt(variant);
+        return { ...scenario, imageId: variant?.id ?? null, status: variant?.reviewStatus ?? variant?.status ?? "not-generated",
+            attemptsUsed: variant?.attempts.length ?? 0, noProgress: variant?.noProgress ?? 0,
+            bestReviewed: best ? { attemptId: best.attempt.id, imageHash: best.attempt.sha256,
+                attemptNumber: best.attempt.number, reviewId: best.review.id,
+                passedChecks: best.review.results.length - best.unresolved, totalChecks: best.review.results.length } : null };
+    });
+}
+
 export function summarizeProject(project) {
     return {
         projectId: project.projectId,
@@ -6,6 +23,7 @@ export function summarizeProject(project) {
         revision: project.revision,
         phase: project.phase,
         aiTestMode: project.aiTestMode,
+        materialCampaign: project.materialCampaign ?? null,
         rounds: project.rounds.map((round) => ({
             id: round.id,
             kind: round.kind,
@@ -13,9 +31,16 @@ export function summarizeProject(project) {
             rationale: round.rationale,
             settings: round.settings,
             agentReview: round.agentReview ?? null,
-            variants: round.variants.map(({ id, title, status, referenceIds, imagePath, successfulAttemptId, sha256, width, height, error, attempts, reviewStatus, reviewReason, noProgress, agentReviews, pendingRepair }) => ({
-                id, title, status, referenceIds, imagePath, successfulAttemptId, sha256, width, height, error,
+            campaignId: round.campaignId ?? null,
+            activeSpecificationRevision: round.activeSpecificationRevision ?? round.specificationRevision ?? null,
+            userDesignRevisions: (round.designRevisions ?? []).map(({ id, specificationRevision, authorization, rationale }) =>
+                ({ id, specificationRevision, authorization, rationale })),
+            variants: round.variants.map(({ id, scenarioId, title, status, referenceIds, imagePath, successfulAttemptId, sha256, width, height, error, attempts, reviewStatus, reviewReason, noProgress, agentReviews, pendingRepair, presentation, reviewScopeId }) => ({
+                id, scenarioId, title, status, referenceIds, imagePath, successfulAttemptId, sha256, width, height, error,
                 attemptsUsed: attempts?.length ?? 0, reviewStatus, reviewReason, noProgress,
+                presentation: presentation ?? null,
+                reviewScopeId: reviewScopeId ?? null,
+                currentAgentReview: latestAgentReview({ successfulAttemptId, sha256, agentReviews, reviewScopeId }),
                 latestAgentReview: agentReviews?.at(-1) ?? null,
                 latestAgentReviewIsCurrent: Boolean(agentReviews?.length
                     && agentReviews.at(-1).attemptId && agentReviews.at(-1).imageHash

@@ -1,0 +1,183 @@
+{
+  "expectedRevision": 230,
+  "roundId": "round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2",
+  "checker": "materials-blind-a5",
+  "policyHash": "f171b84a438020ff7fa61c293fbf9b7f8efcc6f9857412c7848e3d5012c31e1a",
+  "frozenCriteriaExact": true,
+  "policyIdentityQualification": "Identity/criteria copied unchanged from packet; validateAgentReport uses exact criteria/evidence. No unprovided budget fields inferred or complete policyHash recomputation claimed.",
+  "canonicalHashVerified": true,
+  "counts24": true,
+  "judgmentCount": 24,
+  "totals": {
+    "pass": 19,
+    "fail": 5,
+    "blocked": 0
+  },
+  "perReport": [
+    {
+      "file": "review.raw.json",
+      "sha256": "3be9ffb6cff64457dd40caad7f5bc5d0b6d77fe2bbdf5e04044473d9223ff06c",
+      "valid": true,
+      "reviews": [
+        {
+          "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+          "attemptId": "attempt-7dc83e8e-4b20-4171-a92e-2845686270f6",
+          "imageHash": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+          "schemaValid": true,
+          "ownEvidenceNamespaceValid": true,
+          "evidenceHashesValid": true,
+          "boundImageValid": true,
+          "criteriaCount": 8,
+          "counts": {
+            "pass": 6,
+            "fail": 2,
+            "blocked": 0
+          }
+        },
+        {
+          "imageId": "image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2",
+          "attemptId": "attempt-4a982b85-38b5-489a-92ad-9a6355da81ac",
+          "imageHash": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+          "schemaValid": true,
+          "ownEvidenceNamespaceValid": true,
+          "evidenceHashesValid": true,
+          "boundImageValid": true,
+          "criteriaCount": 8,
+          "counts": {
+            "pass": 6,
+            "fail": 2,
+            "blocked": 0
+          }
+        },
+        {
+          "imageId": "image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503",
+          "attemptId": "attempt-dd3f06c4-88be-4c70-938c-64bd15167676",
+          "imageHash": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+          "schemaValid": true,
+          "ownEvidenceNamespaceValid": true,
+          "evidenceHashesValid": true,
+          "boundImageValid": true,
+          "criteriaCount": 8,
+          "counts": {
+            "pass": 7,
+            "fail": 1,
+            "blocked": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "review.json",
+      "sha256": "3be9ffb6cff64457dd40caad7f5bc5d0b6d77fe2bbdf5e04044473d9223ff06c",
+      "valid": true,
+      "reviews": [
+        {
+          "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+          "attemptId": "attempt-7dc83e8e-4b20-4171-a92e-2845686270f6",
+          "imageHash": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+          "schemaValid": true,
+          "ownEvidenceNamespaceValid": true,
+          "evidenceHashesValid": true,
+          "boundImageValid": true,
+          "criteriaCount": 8,
+          "counts": {
+            "pass": 6,
+            "fail": 2,
+            "blocked": 0
+          }
+        },
+        {
+          "imageId": "image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2",
+          "attemptId": "attempt-4a982b85-38b5-489a-92ad-9a6355da81ac",
+          "imageHash": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+          "schemaValid": true,
+          "ownEvidenceNamespaceValid": true,
+          "evidenceHashesValid": true,
+          "boundImageValid": true,
+          "criteriaCount": 8,
+          "counts": {
+            "pass": 6,
+            "fail": 2,
+            "blocked": 0
+          }
+        },
+        {
+          "imageId": "image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503",
+          "attemptId": "attempt-dd3f06c4-88be-4c70-938c-64bd15167676",
+          "imageHash": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+          "schemaValid": true,
+          "ownEvidenceNamespaceValid": true,
+          "evidenceHashesValid": true,
+          "boundImageValid": true,
+          "criteriaCount": 8,
+          "counts": {
+            "pass": 7,
+            "fail": 1,
+            "blocked": 0
+          }
+        }
+      ]
+    }
+  ],
+  "hashesAndDimensions": [
+    {
+      "file": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8-attempt-7dc83e8e-4b20-4171-a92e-2845686270f6.png",
+      "sha256": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+      "role": "candidate-original",
+      "view": "world",
+      "width": 3840,
+      "height": 2160,
+      "format": "PNG",
+      "inspection": "Hash and native dimensions verified with installed Pillow; original not directly viewed."
+    },
+    {
+      "file": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2-attempt-4a982b85-38b5-489a-92ad-9a6355da81ac.png",
+      "sha256": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+      "role": "candidate-original",
+      "view": "shipments",
+      "width": 3840,
+      "height": 2160,
+      "format": "PNG",
+      "inspection": "Hash and native dimensions verified with installed Pillow; original not directly viewed."
+    },
+    {
+      "file": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503-attempt-dd3f06c4-88be-4c70-938c-64bd15167676.png",
+      "sha256": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+      "role": "candidate-original",
+      "view": "alerts",
+      "width": 3840,
+      "height": 2160,
+      "format": "PNG",
+      "inspection": "Hash and native dimensions verified with installed Pillow; original not directly viewed."
+    },
+    {
+      "file": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "role": "selected-style-reference-original",
+      "view": "reference",
+      "width": 3840,
+      "height": 2160,
+      "format": "PNG",
+      "inspection": "Hash and native dimensions verified with installed Pillow; original not directly viewed."
+    }
+  ],
+  "allInventoriedHashesVerified": true,
+  "allReportEvidenceInventoriedAndHashBound": true,
+  "reportsByteIdentical": true,
+  "normalizationPerformed": false,
+  "imageCallSummary": {
+    "recordedSuccessful": 20,
+    "recordedFailed": 0,
+    "originalDirectViews": 0,
+    "jpegOverviews": 4,
+    "nativeLosslessQuadrants": 16
+  },
+  "toolProvenanceQualification": "Call records are the reviewer-authored record of observed actual view results, not independently validated by this script; parent must audit real multimodal tool-event payloads.",
+  "pixelDimensionQualification": "Native dimensions and crop pixel equality measured by installed Pillow during prepare_evidence.py, not inferred from image manifests.",
+  "inspectedEvidenceSha256": "68c8bdb5599987420f9e87c6d2bf8801de5b3853a8c2c16d33c48101e8ccfac9",
+  "schemaSource": {
+    "file": "..\\..\\..\\.github\\extensions\\design-workbench\\agent-review.mjs",
+    "sha256": "6fceb0405ff1ff2537dfecdd9f2010ff5a4cf0d2e884729324827c358d3fb992",
+    "role": "expressly-permitted-local-validator-schema"
+  }
+}

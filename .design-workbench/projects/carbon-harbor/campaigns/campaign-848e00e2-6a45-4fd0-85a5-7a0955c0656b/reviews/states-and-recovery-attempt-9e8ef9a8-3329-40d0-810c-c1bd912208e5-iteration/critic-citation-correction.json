@@ -1,0 +1,21 @@
+{
+  "actor": "coordinator-metadata-repair",
+  "workflowRunId": "23a33c68-1536-44e2-928e-d771c6d80c70",
+  "reviewerLabel": "states-and-recovery iteration attempt-9e8ef9a8-3329-40d0-810c-c1bd912208e5",
+  "originalFile": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-9e8ef9a8-3329-40d0-810c-c1bd912208e5-iteration\\critic-original-result.json",
+  "originalSha256": "342620ed2200d1d622e7fcebdcbeead51cc1c24740ccdfb80e0964b3c3eee007",
+  "packetFile": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-9e8ef9a8-3329-40d0-810c-c1bd912208e5-iteration\\blind-packet.json",
+  "packetSha256": "a8da56b2798c8bd4ac015bbab0c1b39c71c32cd76da597e8001254dd21e26c34",
+  "normalizedResultSha256": "4cb7cdb48699914566f6baea908fc585e9821b43abd981e2fe97a9c529a1ddb1",
+  "corrections": [
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-9e8ef9a8-3329-40d0-810c-c1bd912208e5-iteration\\reference-1-north-east.png",
+      "originalHash": "8a46d6f038fc40d0-810c-c1bd912208e5",
+      "correctedHash": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    }
+  ],
+  "scope": "Malformed citation digests only. IDs, locators, observations, verdicts and repair recommendations are unchanged.",
+  "inspectionProof": "The unchanged coordinator must still verify all ten actual multimodal tool events and save review-tool-audit.json. No inspection or pass is inferred by this correction."
+}

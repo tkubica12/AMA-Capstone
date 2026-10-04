@@ -1,0 +1,2075 @@
+{
+  "packet": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\review-packets\\r4-a4.json",
+  "packetHash": "d3a89f53948e4513d578947fb4ba45eb54f35a6723d9612865e3c25226d7b484",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "coordinateConvention": "Native pixel [left, top, right, bottom], right/bottom exclusive.",
+  "cropMethod": "Pillow Image.crop, no scaling or enhancement.",
+  "originals": [
+    {
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "hashMatched": true,
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "variant": 1,
+      "imageId": "image-dccc0cae-2266-4d81-994c-669c589cd4f3",
+      "attemptId": "attempt-f393b659-75b1-4251-86b2-b44764769b0a"
+    },
+    {
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "hashMatched": true,
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "variant": 2,
+      "imageId": "image-90cb8768-4217-44de-a889-bbe4ce7ad362",
+      "attemptId": "attempt-c53357f7-49ed-44a8-b722-2587607e28f2"
+    },
+    {
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "hashMatched": true,
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "variant": 3,
+      "imageId": "image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a",
+      "attemptId": "attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb"
+    },
+    {
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "hashMatched": true,
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "variant": 4,
+      "imageId": "image-ff89aad0-ae4b-4a85-978f-363ce22a3398",
+      "attemptId": "attempt-d4c4c374-3361-4148-8679-ac007b9a75f3"
+    },
+    {
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "hashMatched": true,
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "variant": 5,
+      "imageId": "image-fef60817-dec1-42d9-bc66-3ff066c765c9",
+      "attemptId": "attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f"
+    }
+  ],
+  "policyEvidence": [
+    {
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evidence\\geography\\natural-earth-coastlines.png",
+      "sha256": "5792e3a1e01b221a7ad37171106cae0036069a6c3b2d6cba7d771b5a6dafe437",
+      "hashMatched": true,
+      "dimensions": [
+        2070,
+        1485
+      ],
+      "id": "natural-earth-coastlines"
+    },
+    {
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evidence\\geography\\natural-earth-relief.png",
+      "sha256": "901bd6fdd5d2b923fd70b8b1e7174fae2b1b37e23b7e880212dc6418bb6ad61b",
+      "hashMatched": true,
+      "dimensions": [
+        2070,
+        1485
+      ],
+      "id": "natural-earth-relief"
+    },
+    {
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evidence\\geography\\sources.json",
+      "sha256": "986680ee63ade95c6e22311ab6c73f93b7e440f37410e06bfbc0bda674cb5b1c",
+      "hashMatched": true,
+      "id": "geography-provenance"
+    }
+  ],
+  "references": [
+    {
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-565f5ab5-ecdf-41a7-9607-f3d731c12915-attempt-5cf55cc1-2c2b-448a-8b12-1524fb16c10e.png",
+      "sha256": "3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1",
+      "hashMatched": true,
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "imageId": "image-565f5ab5-ecdf-41a7-9607-f3d731c12915"
+    }
+  ],
+  "derived": [
+    {
+      "id": "reference-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\reference-composition.png",
+      "description": "Selected reference composition, 1600x900 downsample; not native-detail evidence.",
+      "sha256": "e1b9060886cbb1728afb235fde4d3d8de8709996c6b2ca1e4830bbbf94d3821c",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-565f5ab5-ecdf-41a7-9607-f3d731c12915-attempt-5cf55cc1-2c2b-448a-8b12-1524fb16c10e.png",
+      "sourceSha256": "3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "rescaled": true
+    },
+    {
+      "id": "reference-main-port",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\reference-main-port.png",
+      "description": "Selected reference native map-integrated western port geometry.",
+      "sha256": "cadc1576c7307867acf90bd08cc6a1ada187112735d530b12b62aade3c14fa2f",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-565f5ab5-ecdf-41a7-9607-f3d731c12915-attempt-5cf55cc1-2c2b-448a-8b12-1524fb16c10e.png",
+      "sourceSha256": "3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1",
+      "nativeCrop": [
+        700,
+        440,
+        1800,
+        1200
+      ],
+      "dimensions": [
+        1100,
+        760
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "reference-selected-card",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\reference-selected-card.png",
+      "description": "Selected reference native lower selected-object card.",
+      "sha256": "dd792a2b27d66ca1bcb7a1ef0f43770e3dd6e1effd49e7be88189db2137e4691",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-565f5ab5-ecdf-41a7-9607-f3d731c12915-attempt-5cf55cc1-2c2b-448a-8b12-1524fb16c10e.png",
+      "sourceSha256": "3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1",
+      "nativeCrop": [
+        1810,
+        1300,
+        3070,
+        1990
+      ],
+      "dimensions": [
+        1260,
+        690
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\previews\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\image-dccc0cae-2266-4d81-994c-669c589cd4f3.png",
+      "description": "Existing refreshed composition preview; native details checked with original crops.",
+      "sha256": "f799383227484c5f07fbf7d3ba50a42ef7c4646bbd78ba7dd059832f12e92476",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "rescaled": true
+    },
+    {
+      "id": "v1-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-west.png",
+      "description": "Variant 1: native west inspection.",
+      "sha256": "e9dc321466ab1e72de66e0a9c4f72b49f78aa8b2e4c7f01328e06332d888af35",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        700,
+        330,
+        1550,
+        970
+      ],
+      "dimensions": [
+        850,
+        640
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-islands",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-islands.png",
+      "description": "Variant 1: native islands inspection.",
+      "sha256": "15d798e95b6d86822cfc00510b9e0106ee8ed8c640dd16461a4cc25a9bdea5f7",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        1450,
+        360,
+        2530,
+        950
+      ],
+      "dimensions": [
+        1080,
+        590
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-east.png",
+      "description": "Variant 1: native east inspection.",
+      "sha256": "bf1089ccd669fbaf845c36df5a779e1c18303bde61c99950295286696e4ff81c",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        2200,
+        170,
+        3060,
+        940
+      ],
+      "dimensions": [
+        860,
+        770
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-egypt",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-egypt.png",
+      "description": "Variant 1: native egypt inspection.",
+      "sha256": "f243f2cef8a86c71ffd41650c9e12fd1747f90d07d7cbdba35054ffbf536498b",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        2340,
+        920,
+        3060,
+        1460
+      ],
+      "dimensions": [
+        720,
+        540
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-sahara",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-sahara.png",
+      "description": "Variant 1: native sahara inspection.",
+      "sha256": "a5848c83b9f5c2518e0feadbfd46eb08d6526d608e7577a43f1eda485c41ead8",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        740,
+        980,
+        1890,
+        1970
+      ],
+      "dimensions": [
+        1150,
+        990
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-foreground",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-foreground.png",
+      "description": "Variant 1: native foreground inspection.",
+      "sha256": "9d0355d1b439562a6dd12c6589f6c353994deeccb04b8005fac2f8f66fc274cf",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        740,
+        1550,
+        1890,
+        1985
+      ],
+      "dimensions": [
+        1150,
+        435
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-inspector.png",
+      "description": "Variant 1: native inspector inspection.",
+      "sha256": "fb23aaf9829698dd6c28635eebdfbba5e1434cfe45536f0a2b3f7af1fb51dfb4",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        3070,
+        120,
+        3840,
+        1830
+      ],
+      "dimensions": [
+        770,
+        1710
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-card",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-card.png",
+      "description": "Variant 1: native card inspection.",
+      "sha256": "ee246d5eb3ffe1efd78655242f0c6c2d703c862242dfb39ca15763a99a6df330",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        1880,
+        1380,
+        3050,
+        1985
+      ],
+      "dimensions": [
+        1170,
+        605
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-selection",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-selection.png",
+      "description": "Variant 1: native selection inspection.",
+      "sha256": "1c4052c3940168a5380b01b2ea670f0e45ed0813c8de7500eb2a8719b7f12361",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        175,
+        375,
+        700,
+        640
+      ],
+      "dimensions": [
+        525,
+        265
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-header",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-header.png",
+      "description": "Variant 1: native header inspection.",
+      "sha256": "1cecad16ffbc6ebe7d1c2130883f462ba55a0edef7662123351ec96e2bbb4d99",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        0,
+        0,
+        1200,
+        145
+      ],
+      "dimensions": [
+        1200,
+        145
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-states.png",
+      "description": "Variant 1: native states inspection.",
+      "sha256": "792a7bd259a778187acc4ead9b56304c07ce34cc52cf55875b520d7a76d77077",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        750,
+        1990,
+        3020,
+        2160
+      ],
+      "dimensions": [
+        2270,
+        170
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-straits",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-straits.png",
+      "description": "Variant 1: native straits inspection.",
+      "sha256": "86c65e047b7b7d120fb27826d48a08750056cb81a16c9f72a8f61fdb3e3e5b52",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        2150,
+        560,
+        2630,
+        930
+      ],
+      "dimensions": [
+        480,
+        370
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-sicily-route",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-sicily-route.png",
+      "description": "Variant 1: native sicily-route inspection.",
+      "sha256": "e85045ba2bd0546a8d00b33814526a8f2b84aa4f135fe352e6b7019440e7e011",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        1670,
+        500,
+        2220,
+        1000
+      ],
+      "dimensions": [
+        550,
+        500
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-map-port",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-map-port.png",
+      "description": "Variant 1: native map-port inspection.",
+      "sha256": "a7c53d98bc702220b14b7694144efb902b0b7e7445a213c459e0f8919aecd098",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        770,
+        525,
+        1070,
+        830
+      ],
+      "dimensions": [
+        300,
+        305
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-strait-basin",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-strait-basin.png",
+      "description": "Variant 1: native strait-basin inspection.",
+      "sha256": "4c807160361dcdfdf1c98538f36fa4a339d484d61903d28473bed47c1880215a",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrop": [
+        2240,
+        420,
+        2700,
+        800
+      ],
+      "dimensions": [
+        460,
+        380
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v1-state-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v1-state-sheet.png",
+      "description": "Variant 1 labelled native header, selection and timeline strips; no pixel rescaling.",
+      "sha256": "c83f913ee4c823310afdb82abda1dff15c2dd3e4a868165b576ae8823af7b414",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-f393b659-75b1-4251-86b2-b44764769b0a.png",
+      "sourceSha256": "d567d16fed4e2a975bf270999c2b6bd7de91a90168ce422b9b7125463e67a5d4",
+      "nativeCrops": [
+        {
+          "nativeCrop": [
+            0,
+            0,
+            1200,
+            145
+          ],
+          "sheetOffset": [
+            0,
+            25
+          ],
+          "label": "header"
+        },
+        {
+          "nativeCrop": [
+            175,
+            375,
+            700,
+            640
+          ],
+          "sheetOffset": [
+            0,
+            195
+          ],
+          "label": "selection"
+        },
+        {
+          "nativeCrop": [
+            750,
+            1990,
+            1885,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            485
+          ],
+          "label": "timeline-left"
+        },
+        {
+          "nativeCrop": [
+            1885,
+            1990,
+            3020,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            680
+          ],
+          "label": "timeline-right"
+        }
+      ],
+      "dimensions": [
+        1200,
+        850
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\previews\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\image-90cb8768-4217-44de-a889-bbe4ce7ad362.png",
+      "description": "Existing refreshed composition preview; native details checked with original crops.",
+      "sha256": "5156da305dd34537b5fbebfb8dd5049e17d3f94d86e20e85c7372a6ed30d890c",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "rescaled": true
+    },
+    {
+      "id": "v2-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-west.png",
+      "description": "Variant 2: native west inspection.",
+      "sha256": "37bebbd0c02fe436d4a7bf87451a8ff9908f9ad6806c841db7e90f8648ca8f9a",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        700,
+        330,
+        1550,
+        970
+      ],
+      "dimensions": [
+        850,
+        640
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-islands",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-islands.png",
+      "description": "Variant 2: native islands inspection.",
+      "sha256": "dafec430c97aca14f28a90d1506787720a57a5a29558bc2435bbdf16541fc614",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        1450,
+        360,
+        2530,
+        950
+      ],
+      "dimensions": [
+        1080,
+        590
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-east.png",
+      "description": "Variant 2: native east inspection.",
+      "sha256": "a6b0f7181dfaee77448d4e852b17d3153d73fc04b31c54821e545bccc21bfd62",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        2200,
+        170,
+        3060,
+        940
+      ],
+      "dimensions": [
+        860,
+        770
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-egypt",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-egypt.png",
+      "description": "Variant 2: native egypt inspection.",
+      "sha256": "81355cde55d974113c5de5304d65fef2bc0f97bff00b0c6e7382724bffc12f06",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        2340,
+        920,
+        3060,
+        1460
+      ],
+      "dimensions": [
+        720,
+        540
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-sahara",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-sahara.png",
+      "description": "Variant 2: native sahara inspection.",
+      "sha256": "d0b0b66b0ad06d882a34794429ee33b5f59fbd50fc1921d407b10bbc7e1cdf27",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        740,
+        980,
+        1890,
+        1970
+      ],
+      "dimensions": [
+        1150,
+        990
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-foreground",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-foreground.png",
+      "description": "Variant 2: native foreground inspection.",
+      "sha256": "2eb521fcfca92e68b0e23f11b9535ba507e82df34eb0116f4b249dfe70f779c2",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        740,
+        1550,
+        1890,
+        1985
+      ],
+      "dimensions": [
+        1150,
+        435
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-inspector.png",
+      "description": "Variant 2: native inspector inspection.",
+      "sha256": "d9312e2ba916fe7dce9032561dcc42fbe58abd0cf84bb4a655b17c5039660808",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        3070,
+        120,
+        3840,
+        1830
+      ],
+      "dimensions": [
+        770,
+        1710
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-card",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-card.png",
+      "description": "Variant 2: native card inspection.",
+      "sha256": "92bb2aa86972779e5eec942138bb447e16c7667bfb74c04511c25720bc6d0d29",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        1880,
+        1380,
+        3050,
+        1985
+      ],
+      "dimensions": [
+        1170,
+        605
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-selection",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-selection.png",
+      "description": "Variant 2: native selection inspection.",
+      "sha256": "76836fb5a54f99dc80658a1daa9d5f47418c669f10557123ec44980310010253",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        175,
+        375,
+        700,
+        640
+      ],
+      "dimensions": [
+        525,
+        265
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-header",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-header.png",
+      "description": "Variant 2: native header inspection.",
+      "sha256": "bca569b12fc60351cbe03daeccc7359fa3628deeac2b6523be1eb8aeadc7c0d5",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        0,
+        0,
+        1200,
+        145
+      ],
+      "dimensions": [
+        1200,
+        145
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-states.png",
+      "description": "Variant 2: native states inspection.",
+      "sha256": "34f3ec2e8c39a1f60c30282007b8a440e32a01ab476081a826321716d815b5d7",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        750,
+        1990,
+        3020,
+        2160
+      ],
+      "dimensions": [
+        2270,
+        170
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-straits",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-straits.png",
+      "description": "Variant 2: native straits inspection.",
+      "sha256": "523659d0ef838e32603791002f5b25ee175a76f10f44ee783827b7fa3be7e3f6",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        2150,
+        560,
+        2630,
+        930
+      ],
+      "dimensions": [
+        480,
+        370
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-sicily-route",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-sicily-route.png",
+      "description": "Variant 2: native sicily-route inspection.",
+      "sha256": "2442140ff77097b43c34b1febbf4657d721d594863fc91291573652e846464e4",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        1670,
+        500,
+        2220,
+        1000
+      ],
+      "dimensions": [
+        550,
+        500
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-map-port",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-map-port.png",
+      "description": "Variant 2: native map-port inspection.",
+      "sha256": "215ae49fde6efabb039e5131f87ea87bd1ac5887990896dc07d4950a060946fb",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        770,
+        525,
+        1070,
+        830
+      ],
+      "dimensions": [
+        300,
+        305
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-strait-basin",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-strait-basin.png",
+      "description": "Variant 2: native strait-basin inspection.",
+      "sha256": "c96d9d4073f4629bc4178079137ad2600a4ec883ddd2aef664866ec504ed1f5f",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrop": [
+        2240,
+        420,
+        2700,
+        800
+      ],
+      "dimensions": [
+        460,
+        380
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v2-state-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v2-state-sheet.png",
+      "description": "Variant 2 labelled native header, selection and timeline strips; no pixel rescaling.",
+      "sha256": "03d75eaf2f8469c0f691bbcb85639d6c08c076d7ede7cef483b78b2aec6a039c",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-90cb8768-4217-44de-a889-bbe4ce7ad362-attempt-c53357f7-49ed-44a8-b722-2587607e28f2.png",
+      "sourceSha256": "56de9da769e0802cdfc7c37c0943337eda75051b26bc925a9f60826a2d544c8b",
+      "nativeCrops": [
+        {
+          "nativeCrop": [
+            0,
+            0,
+            1200,
+            145
+          ],
+          "sheetOffset": [
+            0,
+            25
+          ],
+          "label": "header"
+        },
+        {
+          "nativeCrop": [
+            175,
+            375,
+            700,
+            640
+          ],
+          "sheetOffset": [
+            0,
+            195
+          ],
+          "label": "selection"
+        },
+        {
+          "nativeCrop": [
+            750,
+            1990,
+            1885,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            485
+          ],
+          "label": "timeline-left"
+        },
+        {
+          "nativeCrop": [
+            1885,
+            1990,
+            3020,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            680
+          ],
+          "label": "timeline-right"
+        }
+      ],
+      "dimensions": [
+        1200,
+        850
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\previews\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a.png",
+      "description": "Existing refreshed composition preview; native details checked with original crops.",
+      "sha256": "aa0580edef2151139bd238a2f41e16bdaa3cfb507ba22d301c278f8f061b8fa3",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "rescaled": true
+    },
+    {
+      "id": "v3-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-west.png",
+      "description": "Variant 3: native west inspection.",
+      "sha256": "795a1e142b5fe56cdf672653a047ecb2bacbf3fff6b67e48e29493b0553ebf6a",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        700,
+        330,
+        1550,
+        970
+      ],
+      "dimensions": [
+        850,
+        640
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-islands",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-islands.png",
+      "description": "Variant 3: native islands inspection.",
+      "sha256": "bc487ca8ce9d27517f122b136b427958beeb5fb027bbfd449c46c6ea5eaad3c0",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        1450,
+        360,
+        2530,
+        950
+      ],
+      "dimensions": [
+        1080,
+        590
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-east.png",
+      "description": "Variant 3: native east inspection.",
+      "sha256": "14e04fa12f3ac5c1e9d00ab55ab26bbe68fd0656e23395b891a80c4cc4be2a35",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        2200,
+        170,
+        3060,
+        940
+      ],
+      "dimensions": [
+        860,
+        770
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-egypt",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-egypt.png",
+      "description": "Variant 3: native egypt inspection.",
+      "sha256": "5ddc4f93e56d6b9f21c05e2d10f0d8762e7e5cd56cd2d260b69c3b0735472af3",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        2340,
+        920,
+        3060,
+        1460
+      ],
+      "dimensions": [
+        720,
+        540
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-sahara",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-sahara.png",
+      "description": "Variant 3: native sahara inspection.",
+      "sha256": "d02748c9bb8b9bac1a3c804e95d646461a2e2670c939f6daffdeef9282b861ce",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        740,
+        980,
+        1890,
+        1970
+      ],
+      "dimensions": [
+        1150,
+        990
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-foreground",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-foreground.png",
+      "description": "Variant 3: native foreground inspection.",
+      "sha256": "2872a34a8e9091aa58734113b6e0c6a199aa4a9cf3bf5aca10fa8610baec1987",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        740,
+        1550,
+        1890,
+        1985
+      ],
+      "dimensions": [
+        1150,
+        435
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-inspector.png",
+      "description": "Variant 3: native inspector inspection.",
+      "sha256": "338d939647117ee6e8186713d8b5c8cdf31d7eb35686d9703c5e3296dd4f5c46",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        3070,
+        120,
+        3840,
+        1830
+      ],
+      "dimensions": [
+        770,
+        1710
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-card",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-card.png",
+      "description": "Variant 3: native card inspection.",
+      "sha256": "eddff1acc488e72c2ddb156957c231ed41cb6e62d6303c9ecc49123252497c31",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        1880,
+        1380,
+        3050,
+        1985
+      ],
+      "dimensions": [
+        1170,
+        605
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-selection",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-selection.png",
+      "description": "Variant 3: native selection inspection.",
+      "sha256": "5fb10f73c67a562aa8a8a48906ef9a12755afd884e99be8444b7eadb1a45fcee",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        175,
+        375,
+        700,
+        640
+      ],
+      "dimensions": [
+        525,
+        265
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-header",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-header.png",
+      "description": "Variant 3: native header inspection.",
+      "sha256": "173dc9dc85f07700c310ee484e438583bfea0973888854b7c512d25e2ebcc301",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        0,
+        0,
+        1200,
+        145
+      ],
+      "dimensions": [
+        1200,
+        145
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-states.png",
+      "description": "Variant 3: native states inspection.",
+      "sha256": "92b28a64f8772838f25c6dc745084a8e294dd9e0ea49468dec4a4fa44bbf28e2",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        750,
+        1990,
+        3020,
+        2160
+      ],
+      "dimensions": [
+        2270,
+        170
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-straits",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-straits.png",
+      "description": "Variant 3: native straits inspection.",
+      "sha256": "153618e789eceb85ed2f6164cd3299a2d730afb6f4199b4f51351c4228e42128",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        2150,
+        560,
+        2630,
+        930
+      ],
+      "dimensions": [
+        480,
+        370
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-sicily-route",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-sicily-route.png",
+      "description": "Variant 3: native sicily-route inspection.",
+      "sha256": "a62f8f5439ce2c8197181c49c71fb19bdd2ee925c87c4cd2c8aa9c03ec76fc85",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        1670,
+        500,
+        2220,
+        1000
+      ],
+      "dimensions": [
+        550,
+        500
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-map-port",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-map-port.png",
+      "description": "Variant 3: native map-port inspection.",
+      "sha256": "73d8658944ed65ad4714d15456ec439ce3159603e8dd008f24017afcfb68ff6f",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        770,
+        525,
+        1070,
+        830
+      ],
+      "dimensions": [
+        300,
+        305
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-strait-basin",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-strait-basin.png",
+      "description": "Variant 3: native strait-basin inspection.",
+      "sha256": "6652b37760223000af6ca8b9ad6de457e97564082c289b829449c8d399febbc3",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrop": [
+        2240,
+        420,
+        2700,
+        800
+      ],
+      "dimensions": [
+        460,
+        380
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v3-state-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v3-state-sheet.png",
+      "description": "Variant 3 labelled native header, selection and timeline strips; no pixel rescaling.",
+      "sha256": "1dbc192c512e65cdb2dd62c11ba341a0c0bebe9e12d9b051ec52617f59923e96",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a-attempt-f75a05ac-9b22-4b7e-acc4-72de31e7d4fb.png",
+      "sourceSha256": "6ecf8e6df722c385827de6a743db1d08df24e4e02ddd0029afdf856819c9705d",
+      "nativeCrops": [
+        {
+          "nativeCrop": [
+            0,
+            0,
+            1200,
+            145
+          ],
+          "sheetOffset": [
+            0,
+            25
+          ],
+          "label": "header"
+        },
+        {
+          "nativeCrop": [
+            175,
+            375,
+            700,
+            640
+          ],
+          "sheetOffset": [
+            0,
+            195
+          ],
+          "label": "selection"
+        },
+        {
+          "nativeCrop": [
+            750,
+            1990,
+            1885,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            485
+          ],
+          "label": "timeline-left"
+        },
+        {
+          "nativeCrop": [
+            1885,
+            1990,
+            3020,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            680
+          ],
+          "label": "timeline-right"
+        }
+      ],
+      "dimensions": [
+        1200,
+        850
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\previews\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398.png",
+      "description": "Existing refreshed composition preview; native details checked with original crops.",
+      "sha256": "11ba15199d48acc589491f18112690019dc60d0a57579ec53d34113c0411e3d5",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "rescaled": true
+    },
+    {
+      "id": "v4-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-west.png",
+      "description": "Variant 4: native west inspection.",
+      "sha256": "76f14668c245e3701f3879f42cb4c0ae1dc79b1a0b21804c2449b5d694517470",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        700,
+        330,
+        1550,
+        970
+      ],
+      "dimensions": [
+        850,
+        640
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-islands",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-islands.png",
+      "description": "Variant 4: native islands inspection.",
+      "sha256": "edfe4154655c101961bcea5b9dd94ed8a915cf2f9f75e8aefa70701bb4d8ae3b",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        1450,
+        360,
+        2530,
+        950
+      ],
+      "dimensions": [
+        1080,
+        590
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-east.png",
+      "description": "Variant 4: native east inspection.",
+      "sha256": "9c9cce81d87395e2ba7e87dd49cd2a531471b1544bd18b3d52e950d8029ca9f9",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        2200,
+        170,
+        3060,
+        940
+      ],
+      "dimensions": [
+        860,
+        770
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-egypt",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-egypt.png",
+      "description": "Variant 4: native egypt inspection.",
+      "sha256": "65a38f456e1ca47cad3c45087c380a143aeadf6801fe9b933571f04f69dc4644",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        2340,
+        920,
+        3060,
+        1460
+      ],
+      "dimensions": [
+        720,
+        540
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-sahara",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-sahara.png",
+      "description": "Variant 4: native sahara inspection.",
+      "sha256": "cf2d6942784dab3750749a0b9cbc426db633551e3843221c1fdeee6d7bab4ba7",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        740,
+        980,
+        1890,
+        1970
+      ],
+      "dimensions": [
+        1150,
+        990
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-foreground",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-foreground.png",
+      "description": "Variant 4: native foreground inspection.",
+      "sha256": "65f7cdf88e1f87de30b42d211aff075c6f5ef93a61876854635035a839cd9b84",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        740,
+        1550,
+        1890,
+        1985
+      ],
+      "dimensions": [
+        1150,
+        435
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-inspector.png",
+      "description": "Variant 4: native inspector inspection.",
+      "sha256": "dfe0d693aea153c9c32d9e331f84be5ec57c0ad064cef9443ea03c50bb8284ea",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        3070,
+        120,
+        3840,
+        1830
+      ],
+      "dimensions": [
+        770,
+        1710
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-card",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-card.png",
+      "description": "Variant 4: native card inspection.",
+      "sha256": "1d68c6e141c6b4e3ba4405fb67f6000a55c49483e7134bfd5c9418e1ecde2018",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        1880,
+        1380,
+        3050,
+        1985
+      ],
+      "dimensions": [
+        1170,
+        605
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-selection",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-selection.png",
+      "description": "Variant 4: native selection inspection.",
+      "sha256": "47c45cac60e1ffd513efe44213a5dfaafe6973f8c11e77c08b849f6a7af55b2a",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        175,
+        375,
+        700,
+        640
+      ],
+      "dimensions": [
+        525,
+        265
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-header",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-header.png",
+      "description": "Variant 4: native header inspection.",
+      "sha256": "dc07cfedfdf825027768db12e1583868cd41ac858447de374ea9058ac156aa96",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        0,
+        0,
+        1200,
+        145
+      ],
+      "dimensions": [
+        1200,
+        145
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-states.png",
+      "description": "Variant 4: native states inspection.",
+      "sha256": "373cfc599614c5295bd9c954be527a669228f4d0c1ab505ab74dd64fce31148f",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        750,
+        1990,
+        3020,
+        2160
+      ],
+      "dimensions": [
+        2270,
+        170
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-straits",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-straits.png",
+      "description": "Variant 4: native straits inspection.",
+      "sha256": "3bf2cbd9043d6343bb658de5ee104efb36429a8088232461cd1f2ba870301f14",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        2150,
+        560,
+        2630,
+        930
+      ],
+      "dimensions": [
+        480,
+        370
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-sicily-route",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-sicily-route.png",
+      "description": "Variant 4: native sicily-route inspection.",
+      "sha256": "9fee2b35ed534a8f8fdc41a53b2032796cd3db03f4f617d08240e417437bfdfe",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        1670,
+        500,
+        2220,
+        1000
+      ],
+      "dimensions": [
+        550,
+        500
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-map-port",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-map-port.png",
+      "description": "Variant 4: native map-port inspection.",
+      "sha256": "a7f162194070f5c9a6a6b6b41650d1582d45d150e31b3d6129e5011d364d5168",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        770,
+        525,
+        1070,
+        830
+      ],
+      "dimensions": [
+        300,
+        305
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-strait-basin",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-strait-basin.png",
+      "description": "Variant 4: native strait-basin inspection.",
+      "sha256": "740da46c2b9672a06edb7b081147518b930a36a996a107d2904e4e4b347f5a50",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrop": [
+        2240,
+        420,
+        2700,
+        800
+      ],
+      "dimensions": [
+        460,
+        380
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v4-state-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v4-state-sheet.png",
+      "description": "Variant 4 labelled native header, selection and timeline strips; no pixel rescaling.",
+      "sha256": "3c736ee4d2b6b18eae4ca44580f9b6a8fb53c7bacfac1ae8dc777c5839733e29",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-ff89aad0-ae4b-4a85-978f-363ce22a3398-attempt-d4c4c374-3361-4148-8679-ac007b9a75f3.png",
+      "sourceSha256": "03b33e73445b4ee1e47cd0a8b23df64c08e0f145fbb743a2cfef33c4c6b1f7f4",
+      "nativeCrops": [
+        {
+          "nativeCrop": [
+            0,
+            0,
+            1200,
+            145
+          ],
+          "sheetOffset": [
+            0,
+            25
+          ],
+          "label": "header"
+        },
+        {
+          "nativeCrop": [
+            175,
+            375,
+            700,
+            640
+          ],
+          "sheetOffset": [
+            0,
+            195
+          ],
+          "label": "selection"
+        },
+        {
+          "nativeCrop": [
+            750,
+            1990,
+            1885,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            485
+          ],
+          "label": "timeline-left"
+        },
+        {
+          "nativeCrop": [
+            1885,
+            1990,
+            3020,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            680
+          ],
+          "label": "timeline-right"
+        }
+      ],
+      "dimensions": [
+        1200,
+        850
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\previews\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\image-fef60817-dec1-42d9-bc66-3ff066c765c9.png",
+      "description": "Existing refreshed composition preview; native details checked with original crops.",
+      "sha256": "4e545e535c6eb600b240ad1fd8ac42bab1989ce5cd439b3a692bf9c95e64653d",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "rescaled": true
+    },
+    {
+      "id": "v5-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-west.png",
+      "description": "Variant 5: native west inspection.",
+      "sha256": "61a27e49da875c3dfe29088e86805f6ddd6cdb3c21f69256331bd1138c565ec5",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        700,
+        330,
+        1550,
+        970
+      ],
+      "dimensions": [
+        850,
+        640
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-islands",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-islands.png",
+      "description": "Variant 5: native islands inspection.",
+      "sha256": "38cb56ee4284769f2449f6f183fa87c89390ec859f214d06952274a06f92fc3c",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        1450,
+        360,
+        2530,
+        950
+      ],
+      "dimensions": [
+        1080,
+        590
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-east.png",
+      "description": "Variant 5: native east inspection.",
+      "sha256": "2ffc4870e4f40b9e5b8aeaf9be062395fab729564aa943b6dfa768b57d6a1fda",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        2200,
+        170,
+        3060,
+        940
+      ],
+      "dimensions": [
+        860,
+        770
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-egypt",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-egypt.png",
+      "description": "Variant 5: native egypt inspection.",
+      "sha256": "145ce14e9d7814490f4028a34909ca87cb6119420fe1a175e81c512ebb3eb6a5",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        2340,
+        920,
+        3060,
+        1460
+      ],
+      "dimensions": [
+        720,
+        540
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-sahara",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-sahara.png",
+      "description": "Variant 5: native sahara inspection.",
+      "sha256": "bdb09a9c3375dcdb60287f24b6a94d7def660215e1aff030a85fc593b1b32995",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        740,
+        980,
+        1890,
+        1970
+      ],
+      "dimensions": [
+        1150,
+        990
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-foreground",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-foreground.png",
+      "description": "Variant 5: native foreground inspection.",
+      "sha256": "22dde9e3ac8cdc5fdbf20d7f852cf771e1b597cdb4da8a9e0cb835bd06841df9",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        740,
+        1550,
+        1890,
+        1985
+      ],
+      "dimensions": [
+        1150,
+        435
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-inspector.png",
+      "description": "Variant 5: native inspector inspection.",
+      "sha256": "8adf55ba2b755b44fa12de8ef67c280ae877bb3c87f5fcf3258ed6718121160e",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        3070,
+        120,
+        3840,
+        1830
+      ],
+      "dimensions": [
+        770,
+        1710
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-card",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-card.png",
+      "description": "Variant 5: native card inspection.",
+      "sha256": "119eb6ab25937d6b7f324096cc95bf3a09c3af450883036a383caeb0e4477f5a",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        1880,
+        1380,
+        3050,
+        1985
+      ],
+      "dimensions": [
+        1170,
+        605
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-selection",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-selection.png",
+      "description": "Variant 5: native selection inspection.",
+      "sha256": "bfc06734f69f2d9dae4ca76ebadc74e43003cb020bfa93038e3564ac1abdc64c",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        175,
+        375,
+        700,
+        640
+      ],
+      "dimensions": [
+        525,
+        265
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-header",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-header.png",
+      "description": "Variant 5: native header inspection.",
+      "sha256": "de130576e94fc6e460a73c45ade58acf94632e4902f0a1c799ef467f791a65d9",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        0,
+        0,
+        1200,
+        145
+      ],
+      "dimensions": [
+        1200,
+        145
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-states.png",
+      "description": "Variant 5: native states inspection.",
+      "sha256": "0287c9e0bce66524968be25da11f8a1f6bb26560a42eb9d1551536a650587a11",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        750,
+        1990,
+        3020,
+        2160
+      ],
+      "dimensions": [
+        2270,
+        170
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-straits",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-straits.png",
+      "description": "Variant 5: native straits inspection.",
+      "sha256": "7a501b2b5285f78c9aedbaf82a4e1a5f060182378f1c0b0b8f57c4806b56ebb5",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        2150,
+        560,
+        2630,
+        930
+      ],
+      "dimensions": [
+        480,
+        370
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-sicily-route",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-sicily-route.png",
+      "description": "Variant 5: native sicily-route inspection.",
+      "sha256": "4fc7d66071d3284a064dac27f5a14778e2c6328de1695c31b5406a4ef9a225ed",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        1670,
+        500,
+        2220,
+        1000
+      ],
+      "dimensions": [
+        550,
+        500
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-map-port",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-map-port.png",
+      "description": "Variant 5: native map-port inspection.",
+      "sha256": "e0d5da291fb879b209a02c95cb2a5220b086ad4379f63a7d11252c14411c227f",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        770,
+        525,
+        1070,
+        830
+      ],
+      "dimensions": [
+        300,
+        305
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-strait-basin",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-strait-basin.png",
+      "description": "Variant 5: native strait-basin inspection.",
+      "sha256": "62f2a6991f822865ab38c38648630b91e19ecf6a266d2e48a8a7a3433dd58446",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrop": [
+        2240,
+        420,
+        2700,
+        800
+      ],
+      "dimensions": [
+        460,
+        380
+      ],
+      "rescaled": false
+    },
+    {
+      "id": "v5-state-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a4\\v5-state-sheet.png",
+      "description": "Variant 5 labelled native header, selection and timeline strips; no pixel rescaling.",
+      "sha256": "1360ce280e2d47f7fcb2d8d5b4f57776d9c5bc5023c00ec373e63c0ad1fd8ee1",
+      "sourceLocator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-attempt-ee5e33e7-39ef-4dbc-b078-6ff5ffb8d69f.png",
+      "sourceSha256": "42d945e514fbbfa4c8a93717da5cc290e1dc5f343a8df85eae441d01473c2f92",
+      "nativeCrops": [
+        {
+          "nativeCrop": [
+            0,
+            0,
+            1200,
+            145
+          ],
+          "sheetOffset": [
+            0,
+            25
+          ],
+          "label": "header"
+        },
+        {
+          "nativeCrop": [
+            175,
+            375,
+            700,
+            640
+          ],
+          "sheetOffset": [
+            0,
+            195
+          ],
+          "label": "selection"
+        },
+        {
+          "nativeCrop": [
+            750,
+            1990,
+            1885,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            485
+          ],
+          "label": "timeline-left"
+        },
+        {
+          "nativeCrop": [
+            1885,
+            1990,
+            3020,
+            2160
+          ],
+          "sheetOffset": [
+            0,
+            680
+          ],
+          "label": "timeline-right"
+        }
+      ],
+      "dimensions": [
+        1200,
+        850
+      ],
+      "rescaled": false
+    }
+  ]
+}

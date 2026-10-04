@@ -3,11 +3,11 @@ import { hostname } from 'node:os';
 import path from 'node:path';
 import { lstat, mkdir, open, realpath, rename, unlink } from 'node:fs/promises';
 import { FoundryError, FoundryProvider, inspectPng, resolveRoundSettings, validateSettings } from './foundry.mjs';
-import { createAgentReview, verifyAgentReviewPolicy, validateAgentReport, applyAgentReport, refreshAgentReview, latestAgentReview, agentReviewFinished } from './agent-review.mjs';
+import { createAgentReview, verifyAgentReviewPolicy, validateAgentReport, applyAgentReport, refreshAgentReview, latestAgentReview, bestReviewedAttempt, agentReviewFinished } from './agent-review.mjs';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const HOST = hostname();
-const MAX_STATE = 8 * 1024 * 1024;
+const MAX_STATE = 64 * 1024 * 1024;
 const localProjectLocks = new Map();
 const now = () => new Date().toISOString();
 const copy = (value) => structuredClone(value);
@@ -283,6 +283,15 @@ function checkState(state, projectId) {
             fail('invalid_storage', 'Stored round must contain exactly five variants.', 409);
         }
         if (round.agentReview) verifyAgentReviewPolicy(round.agentReview);
+        if (round.designRevisions?.length) {
+            const active = round.designRevisions.at(-1);
+            if (round.agentReview?.userRevision?.id !== active.id
+                || round.activeSpecificationRevision !== active.specificationRevision
+                || round.agentReview.userRevision.policyHash !== active.policyHash
+                || !round.activeSpecificationSnapshot) {
+                fail('invalid_storage', 'The active design revision has lost its frozen requirements or policy provenance.', 409);
+            }
+        }
         for (const variant of round.variants) {
             slug(variant.id, 'Stored image ID');
             if (ids.has(variant.id) || !['pending', 'generating', 'succeeded', 'failed', 'unknown'].includes(variant.status)
@@ -520,16 +529,41 @@ async function attemptFile(base, round, variant, attemptId) {
     return target;
 }
 
+async function useSavedAttempt(base, round, variant, attempt) {
+    await attemptFile(base, round, variant, attempt.id);
+    Object.assign(variant, { status: 'succeeded', imagePath: attempt.imagePath, successfulAttemptId: attempt.id,
+        sha256: attempt.sha256, width: attempt.width, height: attempt.height, usage: attempt.usage, requestId: attempt.requestId,
+        prompt: attempt.prompt ?? variant.pendingRepair?.previousPrompt ?? variant.prompt });
+    delete variant.error;
+    delete variant.pendingRepair;
+}
+
 async function restoreSavedAttempt(base, round, variant) {
     const last = variant.attempts.findLast((item) => item.status === 'succeeded');
     if (!last) return false;
-    await attemptFile(base, round, variant, last.id);
-    Object.assign(variant, { status: 'succeeded', imagePath: last.imagePath, successfulAttemptId: last.id,
-        sha256: last.sha256, width: last.width, height: last.height, usage: last.usage, requestId: last.requestId,
-        prompt: last.prompt ?? variant.pendingRepair?.previousPrompt ?? variant.prompt });
-    delete variant.error;
-    delete variant.pendingRepair;
+    await useSavedAttempt(base, round, variant, last);
     return true;
+}
+
+async function presentBestReviewedAttempts(base, state, round) {
+    if (!round.agentReview || !agentReviewFinished(round)
+        || state.feedbackDrafts[round.id] || state.feedback.some((item) => item.roundId === round.id)
+        || round.variants.some((variant) => ['pending', 'generating'].includes(variant.status))) return [];
+    const selections = [];
+    for (const variant of round.variants) {
+        const best = bestReviewedAttempt(variant);
+        if (!best) continue;
+        const { attempt, review, unresolved } = best;
+        if (variant.successfulAttemptId === attempt.id && variant.presentation?.reviewId === review.id) continue;
+        const previousAttemptId = variant.successfulAttemptId;
+        await useSavedAttempt(base, round, variant, attempt);
+        variant.presentation = { selection: 'best-reviewed', attemptId: attempt.id, imageHash: attempt.sha256,
+            reviewId: review.id, passedChecks: review.results.length - unresolved,
+            totalChecks: review.results.length, selectedAt: now() };
+        selections.push({ imageId: variant.id, previousAttemptId, ...variant.presentation });
+    }
+    // Selection changes presentation, never the loop's stopping status or progress counters.
+    return selections;
 }
 
 async function verifyCompleteRound(base, state, round) {
@@ -674,8 +708,15 @@ export async function createWorkbench({ root, provider } = {}) {
             }
             const latest = state.rounds.at(-1);
             const feedback = latest && state.feedback.find((item) => item.roundId === latest.id);
-            if (latest && (latest.status !== 'complete' || !feedback
-                || (latest.kind === input.kind && feedback.decision !== 'iterate'))) {
+            const campaign = input.campaignId ? state.materialCampaign : null;
+            if (input.campaignId && (!campaign || campaign.id !== input.campaignId || input.kind !== 'materials')) {
+                fail('campaign_conflict', 'Use the saved material campaign identity only for its authorized scenarios.', 409);
+            }
+            const campaignContinuation = campaign && latest?.kind === 'materials'
+                && latest.campaignId === campaign.id && agentReviewFinished(latest)
+                && !feedback && !state.feedbackDrafts[latest.id];
+            if (latest && (latest.status !== 'complete' || (!feedback && !campaignContinuation)
+                || (latest.kind === input.kind && feedback && feedback.decision !== 'iterate'))) {
                 fail('feedback_required', 'Complete and review the latest round before planning another.', 409);
             }
             if (input.kind === 'materials' && (!state.approvedDirectionIds.length || !state.specification)) {
@@ -686,6 +727,8 @@ export async function createWorkbench({ root, provider } = {}) {
             }
             const names = new Set();
             const prompts = new Set();
+            const scenarioIds = new Set();
+            const assignedScenarios = new Set(state.rounds.flatMap((round) => round.variants.map((variant) => variant.scenarioId)).filter(Boolean));
             const variants = input.variants.map((item) => {
                 plain(item, 'Variant');
                 const title = text(item.title, 'Variant title', 160);
@@ -695,6 +738,15 @@ export async function createWorkbench({ root, provider } = {}) {
                 }
                 names.add(title.toLowerCase());
                 prompts.add(prompt.toLowerCase());
+                if (campaign) {
+                    const scenario = campaign.scenarios.find((entry) => entry.scenarioId === item.scenarioId);
+                    if (!scenario || scenarioIds.has(item.scenarioId) || assignedScenarios.has(item.scenarioId)) {
+                        fail('scenario_conflict', 'Each campaign scenario gets one durable variant; do not reset its budget in another round.', 409);
+                    }
+                    scenarioIds.add(item.scenarioId);
+                } else if (item.scenarioId !== undefined) {
+                    fail('campaign_required', 'Scenario bindings require an explicitly authorized material campaign.', 409);
+                }
                 if (!Array.isArray(item.referenceIds) || item.referenceIds.length > 16
                     || new Set(item.referenceIds).size !== item.referenceIds.length) {
                     fail('invalid_references', 'Variant referenceIds must contain up to 16 distinct image IDs.');
@@ -707,8 +759,14 @@ export async function createWorkbench({ root, provider } = {}) {
                 return {
                     id: `image-${randomUUID()}`, title, prompt, referenceIds: [...item.referenceIds],
                     referenceLineage, status: 'pending', imagePath: null, attempts: [],
+                    ...(campaign ? { scenarioId: item.scenarioId } : {}),
                 };
             });
+            const agentReview = input.agentReview === undefined ? undefined : createAgentReview(input.agentReview);
+            if (campaign && (!agentReview || agentReview.maxAttemptsPerVariant !== campaign.maxAttemptsPerVariant
+                || agentReview.noProgressLimit !== campaign.noProgressLimit)) {
+                fail('campaign_budget_conflict', 'Campaign rounds must use the authorized per-scenario limits.', 409);
+            }
             const settings = resolveRoundSettings(currentSettings(), input.settings);
             const round = {
                 id: `round-${randomUUID()}`, kind: input.kind, rationale: text(input.rationale, 'Rationale', 8000),
@@ -716,7 +774,8 @@ export async function createWorkbench({ root, provider } = {}) {
                 feedbackUsedId: feedback?.id ?? null, feedbackUsedRevision: feedback?.revision ?? null,
                 specificationRevision: state.specificationRevision,
                 specificationSnapshot: copy(state.specification), approvedDirectionIds: [...state.approvedDirectionIds],
-                ...(input.agentReview === undefined ? {} : { agentReview: createAgentReview(input.agentReview) }),
+                ...(agentReview ? { agentReview } : {}),
+                ...(campaign ? { campaignId: campaign.id } : {}),
             };
             refreshAgentReview(round);
             state.rounds.push(round);
@@ -779,7 +838,9 @@ export async function createWorkbench({ root, provider } = {}) {
                             status: 'generating', runId: lease.id, startedAt: now(),
                             retry: variant.status !== 'pending', acknowledgedUnknown: variant.status === 'unknown' && acknowledgeUnknown,
                             prompt: variant.prompt, referenceLineage: copy(variant.referenceLineage),
-                            kind: variant.pendingRepair ? 'repair' : variant.attempts.length ? 'transport-retry' : 'initial',
+                            kind: variant.pendingUserRevision ? 'user-revision'
+                                : variant.pendingRepair ? 'repair' : variant.attempts.length ? 'transport-retry' : 'initial',
+                            ...(variant.pendingUserRevision ? { userRevisionId: variant.pendingUserRevision } : {}),
                             ...(variant.pendingRepair ? { repair: copy(variant.pendingRepair) } : {}),
                         };
                         variant.status = 'generating';
@@ -842,6 +903,11 @@ export async function createWorkbench({ root, provider } = {}) {
             const results = await Promise.allSettled([worker(), worker()]);
             const rejected = results.find((result) => result.status === 'rejected');
             if (rejected) throw rejected.reason;
+            await locked(projectId, async (base, state) => {
+                const round = findRound(state, input.roundId);
+                const selections = await presentBestReviewedAttempts(base, state, round);
+                if (selections.length) await commit(base, state, 'best-reviewed-attempts-selected', { roundId: round.id, selections });
+            });
         } finally { await releaseLock(globalLock, lease); }
         return getState(projectId);
     }
@@ -873,6 +939,330 @@ export async function createWorkbench({ root, provider } = {}) {
         });
     }
 
+    async function amendAgentReviewBudget(projectId, input = {}) {
+        plain(input, 'Review budget amendment');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const round = reviewableRound(state, input.roundId);
+            const policy = round.agentReview;
+            if (!policy || policy.status === 'cancelled') fail('review_not_active', 'A stopped or unconfigured review cannot be reopened by a budget amendment.', 409);
+            if (state.feedbackDrafts[round.id] || round.variants.some((variant) => ['pending', 'generating', 'failed', 'unknown'].includes(variant.status)
+                || variant.attempts.at(-1)?.status === 'unknown')) {
+                fail('review_busy', 'Amend only settled known images before human feedback editing; uncertain transport outcomes need separate recovery.', 409);
+            }
+            const previousPolicy = { criteria: copy(policy.criteria), evidence: copy(policy.evidence),
+                maxAttemptsPerVariant: policy.maxAttemptsPerVariant, noProgressLimit: policy.noProgressLimit };
+            const limits = { maxAttemptsPerVariant: input.maxAttemptsPerVariant, noProgressLimit: input.noProgressLimit };
+            const updated = createAgentReview({ ...previousPolicy, ...limits });
+            if (updated.maxAttemptsPerVariant < policy.maxAttemptsPerVariant || updated.noProgressLimit < policy.noProgressLimit
+                || updated.policyHash === policy.policyHash) {
+                fail('invalid_budget_amendment', 'An authorized amendment must increase at least one limit without lowering the other or changing criteria.', 409);
+            }
+            const amendment = { id: `budget-${randomUUID()}`, actor: 'user-directed', createdAt: now(),
+                authorization: text(input.authorization, 'User authorization', 8000),
+                previousPolicy, previousPolicyHash: policy.policyHash, limits, policyHash: updated.policyHash,
+                counters: round.variants.map((variant) => ({ imageId: variant.id, attemptsUsed: variant.attempts.length,
+                    noProgress: variant.noProgress ?? 0, reviewStatus: variant.reviewStatus, presentation: copy(variant.presentation ?? null) })) };
+            Object.assign(policy, limits, { policyHash: updated.policyHash });
+            (policy.budgetAmendments ??= []).push(amendment);
+            for (const variant of round.variants) {
+                if (variant.reviewStatus === 'capped' && latestAgentReview(variant)?.verdict === 'needs-repair'
+                    && variant.attempts.length < policy.maxAttemptsPerVariant && (variant.noProgress ?? 0) < policy.noProgressLimit) {
+                    delete variant.presentation;
+                }
+            }
+            refreshAgentReview(round);
+            await commit(base, state, 'agent-review-budget-amended', { roundId: round.id, amendmentId: amendment.id }, [
+                { path: path.join('rounds', round.id, 'budget-amendments', `${amendment.id}.json`), content: json(amendment) },
+            ]);
+            return copy(state);
+        });
+    }
+
+    async function authorizeMaterialCampaign(projectId, input = {}) {
+        plain(input, 'Material campaign');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            if (state.phase !== 'materials' || !state.specification || !state.approvedDirectionIds.length) {
+                fail('specification_required', 'Material campaigns require an approved direction and saved specification.', 409);
+            }
+            if (state.materialCampaign) fail('campaign_exists', 'A saved campaign cannot be replaced to reset scenario budgets.', 409);
+            const latest = state.rounds.at(-1);
+            if (latest?.kind === 'materials' && (latest.status !== 'complete' || state.feedbackDrafts[latest.id]
+                || state.feedback.some((entry) => entry.roundId === latest.id))) {
+                fail('review_busy', 'Bind existing materials only after generation settles and before human feedback editing.', 409);
+            }
+            const limits = createAgentReview({ criteria: [{ id: 'campaign-limits', passCondition: 'Validate authorized limits only.' }],
+                maxAttemptsPerVariant: input.maxAttemptsPerVariant, noProgressLimit: input.noProgressLimit });
+            if (!Array.isArray(input.scenarios) || !input.scenarios.length || input.scenarios.length > 100 || input.scenarios.length % 5) {
+                fail('invalid_scenarios', 'Authorize a whole number of five-screen batches, at most 100 scenarios.');
+            }
+            const seen = new Set();
+            const images = new Set();
+            const bindings = [];
+            const scenarios = input.scenarios.map((item, index) => {
+                plain(item, 'Campaign scenario');
+                const scenarioId = slug(item.scenarioId, 'Scenario ID');
+                if (seen.has(scenarioId) || !state.specification.scenarios.some((scenario) => scenario.id === scenarioId)) {
+                    fail('scenario_conflict', 'Authorize distinct scenario IDs present in the saved specification.', 409);
+                }
+                seen.add(scenarioId);
+                if (item.imageId !== undefined) {
+                    const { round, variant } = findImage(state, item.imageId);
+                    if (round.id !== latest?.id || round.kind !== 'materials' || images.has(item.imageId)
+                        || round.agentReview?.maxAttemptsPerVariant !== limits.maxAttemptsPerVariant
+                        || round.agentReview?.noProgressLimit !== limits.noProgressLimit) {
+                        fail('campaign_budget_conflict', 'Existing images must belong to the current material round with matching amended limits.', 409);
+                    }
+                    images.add(item.imageId);
+                    bindings.push({ round, variant, scenarioId });
+                }
+                return { number: index + 1, scenarioId, title: text(item.title, 'Scenario title', 200),
+                    purpose: text(item.purpose, 'Business purpose', 8000), composition: text(item.composition, 'Composition', 8000),
+                    executiveDecisions: text(item.executiveDecisions, 'Executive decisions', 8000) };
+            });
+            if (latest?.kind === 'materials' && images.size !== latest.variants.length) {
+                fail('scenario_conflict', 'Bind every existing material image exactly once; do not orphan its attempt history.', 409);
+            }
+            const campaign = { id: `campaign-${randomUUID()}`, actor: 'user-directed', createdAt: now(),
+                title: text(input.title, 'Campaign title', 200), authorization: text(input.authorization, 'User authorization', 24000),
+                maxAttemptsPerVariant: limits.maxAttemptsPerVariant, noProgressLimit: limits.noProgressLimit,
+                specificationRevision: state.specificationRevision, scenarios };
+            for (const { round, variant, scenarioId } of bindings) {
+                round.campaignId = campaign.id;
+                variant.scenarioId = scenarioId;
+            }
+            state.materialCampaign = campaign;
+            await commit(base, state, 'material-campaign-authorized', { campaignId: campaign.id, scenarioCount: scenarios.length }, [
+                { path: path.join('campaigns', campaign.id, 'authorization.json'), content: json({ ...campaign,
+                    existingBindings: bindings.map(({ round, variant, scenarioId }) => ({ roundId: round.id, imageId: variant.id, scenarioId,
+                        attemptsUsed: variant.attempts.length, noProgress: variant.noProgress ?? 0 })) }) },
+            ]);
+            return copy(state);
+        });
+    }
+
+    async function extendMaterialCampaign(projectId, input = {}) {
+        plain(input, 'Material campaign extension');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const campaign = state.materialCampaign;
+            if (state.phase !== 'materials' || !state.specification || !campaign || campaign.id !== input.campaignId) {
+                fail('campaign_conflict', 'Extend the existing material campaign before handoff; never replace its identity.', 409);
+            }
+            const latest = reviewableRound(state, state.rounds.at(-1)?.id);
+            const rounds = state.rounds.filter((round) => round.campaignId === campaign.id);
+            const variants = rounds.flatMap((round) => round.variants);
+            if (latest.campaignId !== campaign.id || rounds.some((round) => round.status !== 'complete'
+                || !round.agentReview || !agentReviewFinished(round) || round.agentReview.status === 'cancelled'
+                || state.feedbackDrafts[round.id])
+                || campaign.scenarios.some((scenario) => !variants.some((variant) => variant.scenarioId === scenario.scenarioId))) {
+                fail('campaign_incomplete', 'Finish all existing authorized screens and their bounded reviews before appending coverage.', 409);
+            }
+            if (input.maxAttemptsPerVariant !== campaign.maxAttemptsPerVariant || input.noProgressLimit !== campaign.noProgressLimit) {
+                fail('campaign_budget_conflict', 'A coverage extension must retain the existing authorized limits; amend budgets separately.', 409);
+            }
+            if (!Array.isArray(input.scenarios) || !input.scenarios.length || input.scenarios.length % 5
+                || campaign.scenarios.length + input.scenarios.length > 100) {
+                fail('invalid_scenarios', 'Append whole five-screen batches with at most 100 total scenarios.');
+            }
+            const seen = new Set(state.specification.scenarios.map((scenario) => scenario.id));
+            const canonicalScenarios = [];
+            const scenarios = input.scenarios.map((item, index) => {
+                plain(item, 'Additional campaign scenario');
+                const scenarioId = slug(item.scenarioId, 'Scenario ID');
+                plain(item.canonicalScenario, 'Canonical scenario');
+                if (seen.has(scenarioId) || campaign.scenarios.some((scenario) => scenario.scenarioId === scenarioId)
+                    || item.imageId !== undefined || item.canonicalScenario.id !== scenarioId) {
+                    fail('scenario_conflict', 'Append distinct new canonical IDs only; never rebind an existing image or scenario.', 409);
+                }
+                seen.add(scenarioId);
+                canonicalScenarios.push(copy(item.canonicalScenario));
+                return { number: campaign.scenarios.length + index + 1, scenarioId,
+                    title: text(item.title, 'Scenario title', 200), purpose: text(item.purpose, 'Business purpose', 8000),
+                    composition: text(item.composition, 'Composition', 8000),
+                    executiveDecisions: text(item.executiveDecisions, 'Executive decisions', 8000) };
+            });
+            const specification = jsonValue({ ...state.specification,
+                scenarios: [...state.specification.scenarios, ...canonicalScenarios] }, 'Specification', 1024 * 1024);
+            const amendment = { id: `scope-${randomUUID()}`, actor: 'user-directed', createdAt: now(),
+                campaignId: campaign.id, authorization: text(input.authorization, 'User authorization', 24000),
+                previousTitle: campaign.title, previousScenarioCount: campaign.scenarios.length,
+                previousSpecificationRevision: state.specificationRevision, specificationRevision: state.revision + 1,
+                maxAttemptsPerVariant: campaign.maxAttemptsPerVariant, noProgressLimit: campaign.noProgressLimit,
+                scenarios: copy(scenarios), canonicalScenarios,
+                preservedImages: variants.map((variant) => ({ imageId: variant.id, scenarioId: variant.scenarioId,
+                    attemptsUsed: variant.attempts.length, noProgress: variant.noProgress ?? 0,
+                    reviewStatus: variant.reviewStatus, attemptId: variant.successfulAttemptId, imageHash: variant.sha256,
+                    presentation: copy(variant.presentation ?? null) })) };
+            campaign.title = text(input.title, 'Campaign title', 200);
+            campaign.scenarios.push(...scenarios);
+            (campaign.scopeAmendments ??= []).push(amendment);
+            state.specification = specification;
+            state.specificationRevision = amendment.specificationRevision;
+            await commit(base, state, 'material-campaign-extended', { campaignId: campaign.id, amendmentId: amendment.id,
+                scenarioCount: campaign.scenarios.length, specificationRevision: state.specificationRevision }, [
+                { path: path.join('campaigns', campaign.id, 'scope-amendments', `${amendment.id}.json`), content: json(amendment) },
+                { path: path.join('scene', 'scenarios.json'), content: json(specification.scenarios), mutable: true },
+                { path: path.join('specifications', `revision-${state.specificationRevision}.json`), content: json(specification) },
+            ]);
+            return copy(state);
+        });
+    }
+
+    async function reassessMaterialCampaign(projectId, input = {}) {
+        plain(input, 'Campaign reassessment');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const round = reviewableRound(state, input.roundId);
+            const campaign = state.materialCampaign;
+            if (!campaign || round.campaignId !== campaign.id || campaign.reassessment
+                || state.rounds.find((entry) => entry.campaignId === campaign.id)?.id !== round.id) {
+                fail('reassessment_not_allowed', 'Reassess an explicitly authorized campaign once; never reset it through repeated rejudging.', 409);
+            }
+            if (!round.agentReview || round.agentReview.status === 'cancelled' || state.feedbackDrafts[round.id]) {
+                fail('review_busy', 'Do not reassess cancelled reviews or images under human feedback editing.', 409);
+            }
+            if (!Array.isArray(input.reviews) || input.reviews.length !== round.variants.length
+                || new Set(input.reviews.map((report) => report?.imageId)).size !== round.variants.length) {
+                fail('invalid_input', 'Provide fresh independent findings for every existing campaign image.');
+            }
+            const reports = input.reviews.map((report) => validateAgentReport(report, round.agentReview));
+            for (const report of reports) {
+                const variant = round.variants.find((item) => item.id === report.imageId);
+                if (!variant || variant.status !== 'succeeded' || variant.successfulAttemptId !== report.attemptId
+                    || variant.sha256 !== report.imageHash || !latestAgentReview(variant)
+                    || variant.attempts.at(-1)?.status !== 'succeeded') {
+                    fail('review_image_conflict', 'Reassessment requires settled, previously reviewed current attempts and exact hashes.', 409);
+                }
+                await imageFile(base, state, variant.id);
+            }
+            const reassessment = { id: `reassessment-${randomUUID()}`, actor: 'agent-review', createdAt: now(),
+                campaignId: campaign.id, authorization: campaign.authorization, policyHash: round.agentReview.policyHash,
+                previous: round.variants.map((variant) => ({ imageId: variant.id, attemptsUsed: variant.attempts.length,
+                    noProgress: variant.noProgress ?? 0, bestAgentReview: copy(variant.bestAgentReview),
+                    reviewStatus: variant.reviewStatus, presentation: copy(variant.presentation ?? null) })) };
+            const artifacts = [];
+            for (const report of reports) {
+                const variant = round.variants.find((item) => item.id === report.imageId);
+                Object.assign(report, { id: `review-${randomUUID()}`, actor: 'agent-review', createdAt: now(),
+                    policyHash: round.agentReview.policyHash, scopeId: reassessment.id, baselineReassessment: true,
+                    improved: null, noProgress: variant.noProgress ?? 0 });
+                const failures = report.results.filter((item) => item.status !== 'pass').map((item) => item.checkId);
+                report.verdict = report.results.some((item) => item.status === 'blocked') ? 'blocked'
+                    : failures.length ? 'needs-repair' : 'passed';
+                variant.reviewScopeId = reassessment.id;
+                variant.bestAgentReview = { failures, passed: report.results.filter((item) => item.status === 'pass').map((item) => item.checkId) };
+                variant.agentReviews.push(report);
+                delete variant.presentation;
+                artifacts.push({ path: path.join('rounds', round.id, 'agent-reviews', `${report.id}.json`), content: json(report) });
+            }
+            campaign.reassessment = reassessment;
+            refreshAgentReview(round);
+            const selections = await presentBestReviewedAttempts(base, state, round);
+            artifacts.push({ path: path.join('campaigns', campaign.id, 'reassessment.json'), content: json(reassessment) });
+            await commit(base, state, 'material-campaign-reassessed', { campaignId: campaign.id, reassessmentId: reassessment.id,
+                reviewIds: reports.map((report) => report.id), selections }, artifacts);
+            return copy(state);
+        });
+    }
+
+    async function reviseMaterialRound(projectId, input = {}) {
+        plain(input, 'User-directed material revision');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const round = reviewableRound(state, input.roundId);
+            const campaign = state.materialCampaign;
+            if (input.maxAttemptsPerVariant !== undefined || input.noProgressLimit !== undefined) {
+                fail('campaign_budget_conflict', 'A design revision cannot change either stopping limit.', 409);
+            }
+            if (state.phase !== 'materials' || !campaign || campaign.id !== input.campaignId
+                || round.campaignId !== campaign.id || !state.specification || state.approvedMaterialIds.length) {
+                fail('campaign_conflict', 'Revise the current material campaign before material approval or handoff.', 409);
+            }
+            if (!round.agentReview || !agentReviewFinished(round) || !['passed', 'capped'].includes(round.agentReview.status)
+                || state.feedbackDrafts[round.id] || round.status !== 'complete'
+                || round.variants.some((variant) => variant.status !== 'succeeded'
+                    || variant.attempts.at(-1)?.status !== 'succeeded' || variant.pendingRepair)) {
+                fail('review_busy', 'A user-directed revision requires a settled terminal batch with no human draft, cancellation or unknown transport.', 409);
+            }
+            if (round.variants.some((variant) => variant.attempts.length >= round.agentReview.maxAttemptsPerVariant)) {
+                fail('review_capped', 'A user-directed redesign cannot reset or exceed the lifetime paid-attempt allowance.', 409);
+            }
+            if (!Array.isArray(input.variants) || input.variants.length !== 5
+                || new Set(input.variants.map((item) => item?.imageId)).size !== 5) {
+                fail('invalid_variants', 'Revise exactly the five current image identities; do not create replacement budgets.');
+            }
+            const previousPolicy = copy(round.agentReview);
+            const policy = createAgentReview({ criteria: input.criteria, evidence: copy(previousPolicy.evidence),
+                maxAttemptsPerVariant: previousPolicy.maxAttemptsPerVariant, noProgressLimit: previousPolicy.noProgressLimit });
+            const seenPrompts = new Set();
+            const updates = input.variants.map((item) => {
+                plain(item, 'Revised material');
+                const variant = round.variants.find((entry) => entry.id === item.imageId);
+                const scenario = variant && campaign.scenarios.find((entry) => entry.scenarioId === variant.scenarioId);
+                const original = scenario && state.specification.scenarios.find((entry) => entry.id === scenario.scenarioId);
+                plain(item.canonicalScenario, 'Revised canonical scenario');
+                if (!scenario || !original || item.canonicalScenario.id !== scenario.scenarioId
+                    || JSON.stringify(item.canonicalScenario) === JSON.stringify(original)) {
+                    fail('scenario_conflict', 'A new user-directed scope needs changed canonical requirements for each unchanged scenario identity.', 409);
+                }
+                const prompt = text(item.prompt, 'Revised prompt');
+                if (seenPrompts.has(prompt)) fail('duplicate_variant', 'The five revised scenarios need distinct prompts.');
+                seenPrompts.add(prompt);
+                return { imageId: variant.id, scenarioId: scenario.scenarioId, prompt,
+                    composition: text(item.composition, 'Revised composition', 8000),
+                    canonicalScenario: copy(item.canonicalScenario) };
+            });
+            const addendum = text(input.styleGuideAddendum, 'Scoped style-guide addendum', 12000);
+            const specification = jsonValue({ ...state.specification,
+                styleGuide: `${state.specification.styleGuide}\n\n${addendum}`,
+                scenarios: state.specification.scenarios.map((scenario) =>
+                    updates.find((item) => item.scenarioId === scenario.id)?.canonicalScenario ?? scenario),
+            }, 'Specification', 1024 * 1024);
+            const amendment = { id: `design-${randomUUID()}`, actor: 'user-directed', createdAt: now(),
+                campaignId: campaign.id, roundId: round.id, authorization: text(input.authorization, 'User authorization', 24000),
+                rationale: text(input.rationale, 'Revision rationale', 8000),
+                previousSpecificationRevision: state.specificationRevision, specificationRevision: state.revision + 1,
+                previousPolicy, policy: { criteria: copy(policy.criteria), evidence: copy(policy.evidence),
+                    maxAttemptsPerVariant: policy.maxAttemptsPerVariant, noProgressLimit: policy.noProgressLimit },
+                policyHash: policy.policyHash, updates, styleGuideAddendum: addendum,
+                preserved: round.variants.map((variant) => ({ imageId: variant.id, scenarioId: variant.scenarioId,
+                    attemptsUsed: variant.attempts.length, noProgress: variant.noProgress ?? 0,
+                    attemptId: variant.successfulAttemptId, imageHash: variant.sha256,
+                    reviewStatus: variant.reviewStatus, presentation: copy(variant.presentation ?? null) })),
+            };
+            policy.userRevision = { id: amendment.id, actor: amendment.actor, authorization: amendment.authorization,
+                previousPolicy, policy: copy(amendment.policy), policyHash: policy.policyHash };
+            for (const update of updates) {
+                const variant = round.variants.find((entry) => entry.id === update.imageId);
+                Object.assign(variant, { prompt: update.prompt, userRevisionPrompt: update.prompt,
+                    status: 'pending', imagePath: null, reviewScopeId: amendment.id, userRevisionBaselinePending: true,
+                    pendingUserRevision: amendment.id });
+                delete variant.presentation;
+                delete variant.bestAgentReview;
+                const scenario = campaign.scenarios.find((entry) => entry.scenarioId === update.scenarioId);
+                scenario.composition = update.composition;
+            }
+            round.agentReview = policy;
+            (round.designRevisions ??= []).push(amendment);
+            round.activeSpecificationRevision = amendment.specificationRevision;
+            round.activeSpecificationSnapshot = copy(specification);
+            state.specification = specification;
+            state.specificationRevision = amendment.specificationRevision;
+            summarizeRound(round);
+            await commit(base, state, 'material-round-revised-by-user', { campaignId: campaign.id, roundId: round.id,
+                amendmentId: amendment.id, specificationRevision: state.specificationRevision }, [
+                { path: path.join('rounds', round.id, 'design-revisions', `${amendment.id}.json`), content: json(amendment) },
+                { path: path.join('campaigns', campaign.id, 'design-revisions', `${amendment.id}.json`), content: json(amendment) },
+                { path: path.join('specifications', `revision-${state.specificationRevision}.json`), content: json(specification) },
+                { path: path.join('scene', 'scenarios.json'), content: json(specification.scenarios), mutable: true },
+                { path: path.join('approved', 'style-guide.md'), content: `${specification.styleGuide}\n`, mutable: true },
+            ]);
+            return copy(state);
+        });
+    }
+
     async function getAgentReviewPacket(projectId, input = {}) {
         plain(input, 'Review packet');
         return locked(projectId, async (base, state) => {
@@ -899,7 +1289,7 @@ export async function createWorkbench({ root, provider } = {}) {
             return { projectId, roundId: round.id, revision: state.revision, brief: state.brief,
                 criteria: copy(round.agentReview.criteria), evidence: copy(round.agentReview.evidence),
                 policyHash: round.agentReview.policyHash,
-                specification: copy(round.specificationSnapshot), images,
+                specification: copy(round.activeSpecificationSnapshot ?? round.specificationSnapshot), images,
                 instructions: 'Inspect actual saved images. Evidence locators are agent-supplied citations, not automatically fetched or verified. No prompts, prior scores, or builder arguments are included. Record pass/fail/blocked per criterion; never human ratings or approval.' };
         });
     }
@@ -929,12 +1319,31 @@ export async function createWorkbench({ root, provider } = {}) {
             for (const report of reports) {
                 Object.assign(report, { id: `review-${randomUUID()}`, actor: 'agent-review', createdAt: now(), policyHash: round.agentReview.policyHash });
                 const variant = round.variants.find((item) => item.id === report.imageId);
+                if (variant.reviewScopeId) report.scopeId = variant.reviewScopeId;
                 applyAgentReport(variant, report);
                 delete variant.pendingRepair;
+                delete variant.pendingUserRevision;
                 artifacts.push({ path: path.join('rounds', round.id, 'agent-reviews', `${report.id}.json`), content: json(report) });
             }
             refreshAgentReview(round);
-            await commit(base, state, 'agent-review-recorded', { roundId: round.id, reviewIds: reports.map((item) => item.id) }, artifacts);
+            const selections = await presentBestReviewedAttempts(base, state, round);
+            await commit(base, state, 'agent-review-recorded', { roundId: round.id, reviewIds: reports.map((item) => item.id), selections }, artifacts);
+            return copy(state);
+        });
+    }
+
+    async function selectBestReviewedAttempts(projectId, input = {}) {
+        plain(input, 'Best reviewed attempts');
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const round = reviewableRound(state, input.roundId);
+            if (!round.agentReview || !agentReviewFinished(round)) {
+                fail('agent_review_pending', 'Select presentation attempts only after the bounded review has finished.', 409);
+            }
+            if (state.feedbackDrafts[round.id]) fail('review_busy', 'Do not replace images after human feedback editing has begun.', 409);
+            await verifyCompleteRound(base, state, round);
+            const selections = await presentBestReviewedAttempts(base, state, round);
+            if (selections.length) await commit(base, state, 'best-reviewed-attempts-selected', { roundId: round.id, selections });
             return copy(state);
         });
     }
@@ -1003,7 +1412,8 @@ export async function createWorkbench({ root, provider } = {}) {
             }
             Object.assign(round.agentReview, { status: 'cancelled', stoppedAt: now(), reason: text(input.reason, 'Stop reason', 8000) });
             summarizeRound(round);
-            await commit(base, state, 'agent-review-stopped', { roundId: round.id, reason: round.agentReview.reason });
+            const selections = await presentBestReviewedAttempts(base, state, round);
+            await commit(base, state, 'agent-review-stopped', { roundId: round.id, reason: round.agentReview.reason, selections });
             return copy(state);
         });
     }
@@ -1075,6 +1485,9 @@ export async function createWorkbench({ root, provider } = {}) {
                 ratings, overall: text(input.overall, 'Overall feedback'), decision: input.decision,
                 revision: state.revision + 1, createdAt: now(),
                 draftRevision: state.feedbackDrafts[round.id]?.revision ?? null,
+                reviewedImages: round.variants.map((variant) => ({
+                    imageId: variant.id, attemptId: variant.successfulAttemptId, imageHash: variant.sha256,
+                })),
             };
             state.feedback.push(feedback);
             delete state.feedbackDrafts[round.id];
@@ -1147,7 +1560,8 @@ export async function createWorkbench({ root, provider } = {}) {
     return Object.freeze({
         openProject, getState, planRound, generateRound, saveFeedbackDraft, recordFeedback,
         saveSpecification, resolveImage, preflight,
-        configureAgentReview, getAgentReviewPacket, recordAgentReview, prepareImageRepairs, stopAgentReview, resolveAttempt,
+        configureAgentReview, amendAgentReviewBudget, authorizeMaterialCampaign, extendMaterialCampaign, reviseMaterialRound, reassessMaterialCampaign,
+        getAgentReviewPacket, recordAgentReview, selectBestReviewedAttempts, prepareImageRepairs, stopAgentReview, resolveAttempt,
         get settings() { return currentSettings(); },
     });
 }

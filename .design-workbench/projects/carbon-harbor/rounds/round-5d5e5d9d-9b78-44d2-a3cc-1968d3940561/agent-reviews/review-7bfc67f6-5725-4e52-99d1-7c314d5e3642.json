@@ -1,0 +1,202 @@
+{
+  "imageId": "image-4da4cf26-979b-42eb-8ac5-c35596403530",
+  "attemptId": "attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1",
+  "imageHash": "8b92b612a589df77990bf6c801ef8eca34600c0f3ae535626dcffe4b887c4e8e",
+  "checker": "calculation-customs-comparison iteration attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The candidate retains the reference's navy maritime chrome, light flat typography, restrained cyan outlines/navigation, copper route and attention accents, blue water and warm relief. Its analytical cards and inspector are recognisably from the same application family rather than an unrelated dashboard. Geographic accuracy is assessed separately.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-south-west",
+        "reference-1-overview",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "reference-1-south-east"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "pass",
+      "observation": "Carbon Harbor, Synthetic demo/Work-Story, portfolio, Demo Iberia Imports, Q2 2026, search and Demo User appear coherently in the header. The rail preserves the canonical workspace order and highlights Evidence. Flat tabs, bordered tables, the contextual inspector and bottom task strip share a consistent hierarchy; there is no five-chat dashboard or competing brand.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "fail",
+      "observation": "The selected SHP-026, two floating calculation/customs panels, fixed inspector and bottom review stages clearly support the named task. Actual/default eligibility, methodology versions, units and Open mismatch case are visible. However, the claimed side-by-side customs comparison is primarily a shipment register with Customs link and Status columns: no corresponding customs record identifiers, revisions or paired field values are exposed. The SHP-034 example says the customs mass is conflicting but unspecified, without showing its source record. An inactive Customs detail tab is not visible comparison evidence. The header also says 2 shipments while the register displays three shipment rows. Thus the CIO cannot inspect the discrepancy's record basis from this screen, and the full canonical scenario is not satisfied.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-east",
+        "candidate-south-east",
+        "candidate-south-west",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "pass",
+      "observation": "Displayed shared shipment facts agree with the canon: SHP-026 is 18,000 t clinker from Ain Sokhna to Barcelona, departed 02 Apr 2026 with planned ETA 12 Apr; SHP-031 is planned 6,000 t nitrogen fertilisers from Tangier to Sines; SHP-034 is 5,200 t nitrogen fertilisers from Odesa to Sines. Demo Iberia Imports, Demo Sokhna Cement and installation-demo-sokhna remain consistent. The image explicitly distinguishes SHP-034's mismatch from SHP-026. The incorrect register count is addressed under the named comparison task, not treated as a contradictory mass or route fixture.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "fail",
+      "observation": "Most authority semantics are strong: Synthetic demo is prominent; position unknown/AIS not connected is repeated; actual calculation is blocked by missing verifier evidence; default methodology/factor remain pending; technical validation is explicitly NOT accredited verification; annual draft v3 is unsigned, sign-off not granted and connector simulated with no receipt. Nevertheless, the mid-route vessel is positioned on the geographic route and locally labelled only SHP-026/Ain Sokhna → Barcelona, without identifying that vessel placement as illustrative. The reference supplies that explicit local qualification. The full requirement to visibly distinguish the displayed vessel's illustrative placement from observed tracking is therefore not met, despite the correctly stated unknown position elsewhere.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "reference-1-north-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "The optional cost panel explicitly labels its components illustrative and shows EUR 1.35 m goods, EUR 90 k freight and EUR 420 k CBAM planning, with Other costs not provided and No full landed total. No annual comparison or realised saving is asserted, so the annual EUR 40m/34m comparison clauses do not apply here. Unconfirmed factors, conditional future accredited evidence, unapplied adjustments, CFO forecast review and separate declaration approval expose uncertainty and authority boundaries. Supplier document v1/page 2 and rule v2/proposed v3 simulation are visible without claiming an authoritative payable result or silently corrected records.",
+      "evidenceIds": [
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "fail",
+      "observation": "The geographic strip supports shipment context, but Ain Sokhna is anchored directly on the coast bordering the labelled Mediterranean Sea, where the orange connection terminates. The canon locates Ain Sokhna on the Gulf of Suez/Red Sea side, south of Suez, with the sea route proceeding through Suez and Port Said; the inspected reference preserves that relationship. The candidate neither exposes that corridor nor labels its altered geography/connection as schematic. Its visible endpoint treatment is also pin-only rather than preserving the reference's working-port model language. A focused crop may omit other ports, but it cannot relocate this visible selected anchor.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native quadrant inspection makes the selection, task headings, 18,000 t mass, tCO2e/t input unit, tCO2e result unit, source revision, pending/blocked qualifiers and primary Request review action readable. The calculation tables, customs register and inspector remain flat, aligned and unobstructed. Crucial accredited-verification and incomplete-cost qualifications are readable panel content, not tiny disclaimers. Text cut at quadrant boundaries continues in the neighbouring quadrant and is not clipping in the full composition. This establishes visual readability only, not tested interaction or accessibility.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "score-free-canon",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\score-free-canon.json",
+      "description": "Read canonical shell, geographic anchors, synthetic shipment fixtures, calculation/customs scenario, authority boundaries and artwork limitations.",
+      "sha256": "aab38480c3a5890b11a10cb2c37d6941737e87cac56405a40142a1ba6a1b6da1"
+    },
+    {
+      "id": "business-purpose",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\business-context.json",
+      "description": "Read original importer case, governed evidence-to-declaration journey, executive decisions, finance/filing separation and concept-art evidence boundary.",
+      "sha256": "40988188ff66e1c8bdab6cddf1e24f1dd6adaa3fa7582daa797fa0af6ee0024f"
+    },
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\candidate-overview.jpg",
+      "description": "Actually viewed full composition: selected-route background, two flat task panels, fixed Evidence inspector, highlighted Evidence navigation and bottom review stages.",
+      "sha256": "cfaf7cf1eef780b997cfc12fd72970f6a49409b78c80c70a9d7ddddb996951ba"
+    },
+    {
+      "id": "candidate-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\candidate-north-west.png",
+      "description": "Actually viewed native quadrant: Synthetic demo header, SHP-026 clinker 18,000 t selection, departure and position-unknown qualifier, Barcelona anchor, actual-route blocked and default-route pending cards.",
+      "sha256": "2a3e62b265aacee778e4c230379bc5a250857a2174400b1e23f1c0dfe086d9ba"
+    },
+    {
+      "id": "candidate-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\candidate-north-east.png",
+      "description": "Actually viewed native quadrant: period/search/account controls, mid-route shipment callout, Ain Sokhna coastal anchor, customs-panel count and inspector fixture/status fields.",
+      "sha256": "3e99a69f608e95d64b1f9379e0c4beb7cdd3bbd36bf376f1c317bf3fd55f0e82"
+    },
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\candidate-south-west.png",
+      "description": "Actually viewed native quadrant: Demo rule v2/proposed v3 simulation, unconfirmed factor, deterministic units, supplier document v1/page 2, pending result and explicit distinction from accredited verification.",
+      "sha256": "450a3f09bc2635f1641910a74256f2d18216372736895ee080a11c8b3a9467d2"
+    },
+    {
+      "id": "candidate-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\candidate-south-east.png",
+      "description": "Actually viewed native quadrant: SHP-031/034 rows, unspecified conflicting customs mass, Open mismatch case, controlled correction notice, illustrative cost components, unsigned annual draft v3 and separate CFO/declaration stages.",
+      "sha256": "9a01634866807dd03135df735099dbbdf58058a1ac252ee591d309c0954dae1d"
+    },
+    {
+      "id": "reference-1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\reference-1-overview.jpg",
+      "description": "Actually viewed approved-family overview: navy maritime shell, cyan controls, copper selected route, miniature working ports, regional relief and flat contextual panels.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "reference-1-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\reference-1-north-west.png",
+      "description": "Actually viewed native reference quadrant: product identity, synthetic label, navigation/list styling and Sines, Barcelona and Tangier working-port models.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\reference-1-north-east.png",
+      "description": "Actually viewed native reference quadrant: flat shipment inspector, eastern regional relief, working-port imagery and local Illustrative vessel—position unknown callout.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-1-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\reference-1-south-west.png",
+      "description": "Actually viewed native reference quadrant: warm southern relief, dark secondary navigation, aligned shipment-list rows and flat bottom milestone strip.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-1-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\calculation-customs-comparison-attempt-59399bd0-e7f6-4d2b-9037-40eeed7b3fe1-iteration\\reference-1-south-east.png",
+      "description": "Actually viewed native reference quadrant: Ain Sokhna south of Suez beside the Red Sea, representative industrial installation, evidence-request inspector and pending calculation state.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    }
+  ],
+  "id": "review-7bfc67f6-5725-4e52-99d1-7c314d5e3642",
+  "actor": "agent-review",
+  "createdAt": "2026-10-04T07:56:47.280Z",
+  "policyHash": "a4349c805d8bd6a6297831ce44b658750f067885b4ee0540efb113a5e1b9d7d2",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

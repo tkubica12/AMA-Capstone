@@ -1,0 +1,87 @@
+{
+  "imageId": "image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d",
+  "attemptId": "attempt-f4721372-3b06-4c81-b1a9-5e0c2bc86c64",
+  "imageHash": "3dadfe6e18906d0a740cf41036a96c9093700a25e3452ec6948e5f4b16157b4e",
+  "checker": "carbon-harbor-blind-r5-a1",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The common oblique map preserves the Iberian coastline, Italian boot, Greek/Aegean region, Turkey and the Black Sea with a connected northern African foreground. The native Sicily crop resolves an actual blue strait rather than a land bridge to Calabria, and the enlarged models do not erase those major relationships.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "The four western/northern named ports retain their correct national coastal contexts, and Sokhna is south of Port Said/Suez on the Egyptian, western side of the Gulf/Sinai relationship. The map explicitly marks a schematic route and illustrative models, while the inspector specifies Via Suez rather than a navigable shortcut across land.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "The Algeria-Libya-Egypt foreground remains connected, rocky and desert-colored, with no broad invented forest cover. The limited green coastal/Atlas areas and dry Sokhna escarpments fit the regional relief reference, and Africa is not removed or markedly diminished.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "Oblique terrain and shaded relief remain coherent across the central map. Sines' silos, Barcelona's dock/warehouse assembly and Sokhna's tall crane group visibly stand above their quays with contact shadows, independently demonstrating static modeled depth.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The compact dark chrome retains the large map, left list, sharp right inspector and localized lower installation card. The main Request evidence action and transport/documentation/calculation states remain legible in native crops, with no perspective UI text or broad lower dashboard.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo is explicit, and the inspector distinguishes departure, planned ETA, unknown position, missing documentation and pending CBAM calculation. The sea-route ship has an adjacent Illustrative vessel - position unknown label; 18,000 t is goods quantity and no numeric emissions, guaranteed savings or complete cost is fabricated.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "All five required ports have on-map modeled structures and shaded bases, and the vessel's local illustrative/unknown-position disclaimer is visible. Sines' industrial quay-and-ship footprint is visibly wider than the original reference port, not modestly smaller; reduce it while preserving its compact readable cranes and silos.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "pass",
+      "observation": "The west crop shows a small Sines cliff-top walled castle, a broad low fortress behind Barcelona and Tangier's white medina, while the east crop shows slender white Odesa lighthouse motifs. At least three port scenes have local background context and at least two named silhouettes are recognizable, with the illustrative-model label avoiding surveyed terminal siting.",
+      "evidenceIds": [
+        "generated-image",
+        "sines-castle",
+        "barcelona-montjuic",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [],
+  "id": "review-07a3936b-7e10-4410-ad3e-80d553fc3096",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T17:00:39.579Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

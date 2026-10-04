@@ -1,2 +1,6 @@
 # Preserve exact bytes of generated artifacts and hash-bound evidence.
 .design-workbench/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+.design-workbench/**/*.png filter=lfs diff=lfs merge=lfs -text
+.design-workbench/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+.design-workbench/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+.design-workbench/**/*.webp filter=lfs diff=lfs merge=lfs -text

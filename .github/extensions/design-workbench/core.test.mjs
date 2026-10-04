@@ -10,6 +10,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import { createWorkbench } from './core.mjs';
+import { bestReviewedAttempt, latestAgentReview } from './agent-review.mjs';
 import { DEFAULT_SETTINGS, FoundryError } from './foundry.mjs';
 
 function png() {
@@ -1045,20 +1046,23 @@ function imageRepairs(state, imageIds) {
     const round = state.rounds.at(-1);
     return {
         expectedRevision: state.revision, roundId: round.id,
-        repairs: round.variants.filter((item) => imageIds ? imageIds.includes(item.id) : item.reviewStatus === 'needs-repair').map((image) => ({
-            imageId: image.id, reviewId: image.agentReviews.at(-1).id,
-            prompt: `${image.prompt}\nCorrect observed defect in attempt ${image.attempts.length}; preserve every passing criterion.`,
-            rationale: 'Address the reported defect, keeping the original composition.',
-            addresses: image.agentReviews.at(-1).results.filter((item) => item.status === 'fail').map((item) => item.checkId),
-        })),
+        repairs: round.variants.filter((item) => imageIds ? imageIds.includes(item.id) : item.reviewStatus === 'needs-repair').map((image) => {
+            const review = latestAgentReview(image);
+            return {
+                imageId: image.id, reviewId: review.id,
+                prompt: `${image.prompt}\nCorrect observed defect in attempt ${image.attempts.length}; preserve every passing criterion.`,
+                rationale: 'Address the reported defect, keeping the original composition.',
+                addresses: review.results.filter((item) => item.status === 'fail').map((item) => item.checkId),
+            };
+        }),
     };
 }
 
 test('optional generic review needs no map or external evidence and rejects invalid policies before generation', async (t) => {
     const f = await fixture(t);
     for (const policy of [
-        reviewPolicy({ criteria: [] }), reviewPolicy({ maxAttemptsPerVariant: 6 }),
-        reviewPolicy({ maxAttemptsPerVariant: 0 }), reviewPolicy({ noProgressLimit: 4 }),
+        reviewPolicy({ criteria: [] }), reviewPolicy({ maxAttemptsPerVariant: 26 }),
+        reviewPolicy({ maxAttemptsPerVariant: 0 }), reviewPolicy({ noProgressLimit: 26 }),
         reviewPolicy({ evidence: [{ id: 'source', kind: 'web', locator: 'file:///private', description: 'Invalid source' }] }),
         reviewPolicy({ criteria: [reviewPolicy().criteria[0], reviewPolicy().criteria[0]] }),
         reviewPolicy({ actor: 'human' }),
@@ -1202,6 +1206,584 @@ test('repeated defects and swaps of passing checks do not count as progress', as
     assert.equal(state.rounds[0].agentReview.status, 'capped');
     assert.equal(state.rounds[0].variants[0].reviewReason, 'no-progress-limit');
     assert.equal(state.rounds[0].variants[0].noProgress, 2);
+});
+
+test('authorized budget amendments reopen best-reviewed caps without resetting history or weakening criteria', async (t) => {
+    const f = await fixture(t);
+    let state = await reviewedGeneration(f, reviewPolicy({ maxAttemptsPerVariant: 2 }));
+    const roundId = state.rounds[0].id;
+    const imageId = state.rounds[0].variants[0].id;
+    const initial = agentReports(state);
+    initial.reviews[0].results[0].status = 'fail';
+    state = await f.service.recordAgentReview(state.projectId, initial);
+    state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+    state = await f.service.generateRound(state.projectId, { roundId });
+    state = await f.service.recordAgentReview(state.projectId, agentReports(state, 2, [imageId]));
+    const original = structuredClone(state.rounds[0]);
+    const savedPlan = await readFile(path.join(f.base, 'rounds', roundId, 'plan.json'));
+    const amendment = { expectedRevision: state.revision, roundId, maxAttemptsPerVariant: 25,
+        noProgressLimit: 4, authorization: 'User explicitly raised total attempts to 25 and stagnation tolerance to four.' };
+    await assert.rejects(f.service.amendAgentReviewBudget(state.projectId, { ...amendment, authorization: '' }), { code: 'invalid_input' });
+    await assert.rejects(f.service.amendAgentReviewBudget(state.projectId, { ...amendment, maxAttemptsPerVariant: 1 }), { code: 'invalid_budget_amendment' });
+    state = await f.service.amendAgentReviewBudget(state.projectId, amendment);
+    const round = state.rounds[0];
+    assert.equal(round.agentReview.status, 'needs-repair');
+    assert.equal(round.variants[0].reviewStatus, 'needs-repair');
+    assert.equal(round.variants[0].presentation, undefined);
+    assert.equal(round.variants[0].noProgress, 1);
+    assert.equal(round.variants[0].attempts.length, 2);
+    assert.equal(round.variants[0].successfulAttemptId, original.variants[0].successfulAttemptId);
+    assert.deepEqual(round.variants[0].attempts, original.variants[0].attempts);
+    assert.deepEqual(round.variants[0].agentReviews, original.variants[0].agentReviews);
+    assert.deepEqual(round.variants.slice(1), original.variants.slice(1));
+    assert.deepEqual(round.agentReview.criteria, original.agentReview.criteria);
+    assert.notEqual(round.agentReview.policyHash, original.agentReview.policyHash);
+    assert.equal(round.agentReview.budgetAmendments[0].previousPolicyHash, original.agentReview.policyHash);
+    assert.equal(round.agentReview.budgetAmendments[0].counters[0].attemptsUsed, 2);
+    assert.deepEqual(await readFile(path.join(f.base, 'rounds', roundId, 'plan.json')), savedPlan);
+    const resumed = await createWorkbench({ root: f.root, provider: f.provider });
+    assert.deepEqual(await resumed.getState(state.projectId), state);
+    assert.equal(f.calls.length, 6);
+    assert.equal(state.feedback.length, 0);
+    await assert.rejects(resumed.amendAgentReviewBudget(state.projectId, amendment), { code: 'revision_conflict' });
+    for (let noProgress = 2; noProgress <= 4; noProgress++) {
+        state = await resumed.prepareImageRepairs(state.projectId, imageRepairs(state));
+        state = await resumed.generateRound(state.projectId, { roundId });
+        state = await resumed.recordAgentReview(state.projectId, agentReports(state, 2, [imageId]));
+        assert.equal(state.rounds[0].variants[0].noProgress, noProgress);
+    }
+    assert.equal(state.rounds[0].variants[0].attempts.length, 5);
+    assert.equal(state.rounds[0].variants[0].reviewReason, 'no-progress-limit');
+    assert.equal(state.rounds[0].variants[0].presentation.selection, 'best-reviewed');
+});
+
+test('25 total attempts are a per-scenario ceiling, not 25 additional attempts', async (t) => {
+    const f = await fixture(t);
+    const policy = reviewPolicy({ maxAttemptsPerVariant: 25, noProgressLimit: 4,
+        criteria: Array.from({ length: 25 }, (_, index) => ({ id: `check-${index}`, passCondition: `Mock requirement ${index}.` })) });
+    let state = await reviewedGeneration(f, policy);
+    const roundId = state.rounds[0].id;
+    const imageId = state.rounds[0].variants[0].id;
+    const initial = agentReports(state);
+    initial.reviews[0] = agentReports(state, 25, [imageId]).reviews[0];
+    state = await f.service.recordAgentReview(state.projectId, initial);
+    for (let attempt = 2; attempt <= 25; attempt++) {
+        state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+        state = await f.service.generateRound(state.projectId, { roundId });
+        state = await f.service.recordAgentReview(state.projectId, agentReports(state, 26 - attempt, [imageId]));
+    }
+    assert.equal(state.rounds[0].variants[0].attempts.length, 25);
+    assert.equal(state.rounds[0].variants[0].reviewReason, 'attempt-limit');
+    assert(state.rounds[0].variants.slice(1).every((variant) => variant.attempts.length === 1));
+    assert.equal(f.calls.length, 29);
+    await assert.rejects(f.service.prepareImageRepairs(state.projectId, imageRepairs(state, [imageId])), { code: 'repair_not_allowed' });
+});
+
+test('budget amendments reject human drafts, submitted feedback, cancelled reviews and unknown outcomes', async (t) => {
+    for (const gate of ['draft', 'feedback', 'cancelled', 'unknown']) {
+        const f = await fixture(t, gate === 'unknown' ? (_request, call) => {
+            if (call === 6) throw new FoundryError('transport', 'Unknown paid outcome.', { unknownOutcome: true });
+            return { buffer, extension: 'png' };
+        } : undefined);
+        let state = await reviewedGeneration(f, reviewPolicy({ maxAttemptsPerVariant: 2 }));
+        const roundId = state.rounds[0].id;
+        const initial = agentReports(state);
+        initial.reviews[0].results[0].status = 'fail';
+        state = await f.service.recordAgentReview(state.projectId, initial);
+        if (gate === 'cancelled') state = await f.service.stopAgentReview(state.projectId, { expectedRevision: state.revision, roundId, reason: 'User stopped.' });
+        else {
+            state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state, [state.rounds[0].variants[0].id]));
+            state = await f.service.generateRound(state.projectId, { roundId });
+            if (gate !== 'unknown') {
+                state = await f.service.recordAgentReview(state.projectId, agentReports(state));
+                if (gate === 'draft') state = await f.service.saveFeedbackDraft(state.projectId, {
+                    expectedRevision: state.revision, roundId, ratings: [], overall: 'Human editing.' });
+                else state = await f.service.recordFeedback(state.projectId, feedback(state));
+            }
+        }
+        await assert.rejects(f.service.amendAgentReviewBudget(state.projectId, {
+            expectedRevision: state.revision, roundId, maxAttemptsPerVariant: 25, noProgressLimit: 4,
+            authorization: 'User-directed extension.',
+        }), { code: gate === 'feedback' ? 'round_not_current' : gate === 'cancelled' ? 'review_not_active' : 'review_busy' });
+    }
+});
+
+test('a fifteen-screen campaign advances three batches without invented ratings or scenario budget resets', async (t) => {
+    const f = await fixture(t);
+    let state = await completeExploration(f);
+    state = await f.service.recordFeedback(state.projectId, feedback(state, { decision: 'approve-direction' }));
+    state = await f.service.saveSpecification(state.projectId, { ...specification(state.revision),
+        scenarios: Array.from({ length: 15 }, (_, index) => ({ id: `scenario-${index + 1}`, requiredContent: 'A distinct business decision.' })) });
+    const policy = reviewPolicy({ maxAttemptsPerVariant: 1, noProgressLimit: 4 });
+    state = await f.service.planRound(state.projectId, plan(state.revision, { kind: 'materials', agentReview: policy }));
+    state = await f.service.generateRound(state.projectId, { roundId: state.rounds.at(-1).id });
+    state = await f.service.recordAgentReview(state.projectId, agentReports(state, 1));
+    const existing = structuredClone(state.rounds.at(-1).variants);
+    const input = { expectedRevision: state.revision, title: 'Fifteen business screens',
+        authorization: 'User explicitly requested fifteen screens and per-screen critics without fifteen ratings.',
+        maxAttemptsPerVariant: 1, noProgressLimit: 4,
+        scenarios: Array.from({ length: 15 }, (_, index) => ({ scenarioId: `scenario-${index + 1}`, title: `Screen ${index + 1}`,
+            purpose: 'Support a named business decision.', composition: index === 6 ? 'Focused 2D workspace.' : 'Contextual controls.',
+            executiveDecisions: 'CFO cost; CIO governed workflow; CTO trustworthy calculation; CEO value.',
+            ...(index < 5 ? { imageId: existing[index].id } : {}) })) };
+    state = await f.service.authorizeMaterialCampaign(state.projectId, input);
+    const campaignId = state.materialCampaign.id;
+    assert.equal(state.materialCampaign.scenarios.length, 15);
+    assert.equal(state.feedback.length, 1);
+    assert.deepEqual(state.approvedMaterialIds, []);
+    assert.deepEqual(state.rounds.at(-1).variants[0].attempts, existing[0].attempts);
+    await assert.rejects(f.service.authorizeMaterialCampaign(state.projectId, { ...input, expectedRevision: state.revision }), { code: 'campaign_exists' });
+    for (let batch = 1; batch < 3; batch++) {
+        const next = plan(state.revision, { kind: 'materials', campaignId, agentReview: policy });
+        next.variants.forEach((variant, index) => { variant.scenarioId = `scenario-${batch * 5 + index + 1}`; });
+        await assert.rejects(f.service.planRound(state.projectId, { ...next, agentReview: reviewPolicy() }), { code: 'campaign_budget_conflict' });
+        await assert.rejects(f.service.planRound(state.projectId, { ...next,
+            variants: next.variants.map((variant) => ({ ...variant, scenarioId: 'scenario-1' })) }), { code: 'scenario_conflict' });
+        state = await f.service.planRound(state.projectId, next);
+        await assert.rejects(f.service.planRound(state.projectId, { ...next, expectedRevision: state.revision }), { code: 'feedback_required' });
+        state = await f.service.generateRound(state.projectId, { roundId: state.rounds.at(-1).id });
+        state = await f.service.recordAgentReview(state.projectId, agentReports(state, 1));
+    }
+    const materials = state.rounds.filter((round) => round.campaignId === campaignId).flatMap((round) => round.variants);
+    assert.equal(materials.length, 15);
+    assert.equal(new Set(materials.map((variant) => variant.scenarioId)).size, 15);
+    assert(materials.every((variant) => variant.attempts.length === 1 && variant.presentation.selection === 'best-reviewed'));
+    assert.equal(state.feedback.length, 1);
+    assert.deepEqual(state.approvedMaterialIds, []);
+    assert.equal(state.phase, 'materials');
+    const resumed = await createWorkbench({ root: f.root, provider: f.provider });
+    assert.deepEqual(await resumed.getState(state.projectId), state);
+});
+
+async function campaignForExtension(t, { reviewed = true, scenarioCount = 5, maxAttemptsPerVariant = 1 } = {}) {
+    const f = await fixture(t);
+    let state = await completeExploration(f);
+    state = await f.service.recordFeedback(state.projectId, feedback(state, { decision: 'approve-direction' }));
+    state = await f.service.saveSpecification(state.projectId, { ...specification(state.revision),
+        scenarios: Array.from({ length: scenarioCount }, (_, index) => ({ id: `scenario-${index + 1}`, steps: ['Inspect'] })) });
+    state = await f.service.planRound(state.projectId, plan(state.revision, {
+        kind: 'materials', agentReview: reviewPolicy({ maxAttemptsPerVariant, noProgressLimit: 4 }),
+    }));
+    state = await f.service.generateRound(state.projectId, { roundId: state.rounds.at(-1).id });
+    const ids = state.rounds.at(-1).variants.map((variant) => variant.id);
+    state = await f.service.authorizeMaterialCampaign(state.projectId, {
+        expectedRevision: state.revision, title: 'Original coverage', authorization: 'User requested initial coverage.',
+        maxAttemptsPerVariant, noProgressLimit: 4,
+        scenarios: Array.from({ length: scenarioCount }, (_, index) => ({ scenarioId: `scenario-${index + 1}`,
+            title: `Screen ${index + 1}`, purpose: 'Original decision.', composition: 'Contextual workspace.',
+            executiveDecisions: 'Governed outcome.', ...(index < 5 ? { imageId: ids[index] } : {}) })),
+    });
+    if (reviewed) {
+        const reports = agentReports(state);
+        reports.reviews[0].results[0].status = 'fail';
+        state = await f.service.recordAgentReview(state.projectId, reports);
+    }
+    return { ...f, state };
+}
+
+function campaignExtension(state) {
+    return { expectedRevision: state.revision, campaignId: state.materialCampaign.id,
+        title: 'Original coverage plus presentation', authorization: 'User explicitly requested five live presentation views.',
+        maxAttemptsPerVariant: 1, noProgressLimit: 4,
+        scenarios: Array.from({ length: 5 }, (_, index) => ({ scenarioId: `presentation-${index + 1}`,
+            title: `Presentation ${index + 1}`, purpose: 'Shared executive narrative.', composition: 'Large title and live UI.',
+            executiveDecisions: 'CEO decision, CFO economics and CTO trust.',
+            canonicalScenario: { id: `presentation-${index + 1}`, steps: ['Focus', 'Inspect', 'Exit'], mapRequired: false } })) };
+}
+
+function materialRevision(state) {
+    const round = state.rounds.at(-1);
+    return { expectedRevision: state.revision, roundId: round.id, campaignId: state.materialCampaign.id,
+        authorization: 'User requested focused presentation instead of operational chrome.',
+        rationale: 'Relevant illustrations remain, unrelated chrome is hidden.',
+        styleGuideAddendum: 'Presentation-only focus; ordinary workspaces stay unchanged.',
+        criteria: [...round.agentReview.criteria, { id: 'relevance', passCondition: 'Only claim-relevant illustrations are visible.' }],
+        variants: round.variants.map((variant) => ({ imageId: variant.id, prompt: `Focused illustration for ${variant.scenarioId}`,
+            composition: 'Dominant headline, relevant illustration and minimal presenter controls.',
+            canonicalScenario: { ...state.specification.scenarios.find((item) => item.id === variant.scenarioId),
+                presentationFocus: 'Hide unrelated operational chrome.' } })),
+    };
+}
+
+async function terminalRevisionFixture(t) {
+    const f = await campaignForExtension(t, { maxAttemptsPerVariant: 25 });
+    let state = f.state;
+    const firstId = state.rounds.at(-1).variants[0].id;
+    for (let index = 0; index < 4; index++) {
+        state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state, [firstId]));
+        state = await f.service.generateRound(state.projectId, { roundId: state.rounds.at(-1).id });
+        state = await f.service.recordAgentReview(state.projectId, agentReports(state, 1, [firstId]));
+    }
+    assert.equal(state.rounds.at(-1).variants[0].reviewStatus, 'capped');
+    return { ...f, state };
+}
+
+test('user-directed material revision preserves provenance and stagnation across a new baseline and reopen', async (t) => {
+    const f = await terminalRevisionFixture(t);
+    const before = structuredClone(f.state);
+    const original = before.rounds.at(-1);
+    let state = await f.service.reviseMaterialRound(before.projectId, materialRevision(before));
+    let round = state.rounds.at(-1);
+    assert.deepEqual(state.rounds.slice(0, -1), before.rounds.slice(0, -1));
+    assert.deepEqual(round.specificationSnapshot, original.specificationSnapshot);
+    assert.equal(round.specificationRevision, original.specificationRevision);
+    assert.equal(round.activeSpecificationRevision, state.specificationRevision);
+    assert.deepEqual(round.designRevisions[0].previousPolicy, original.agentReview);
+    for (let index = 0; index < 5; index++) {
+        assert.equal(round.variants[index].id, original.variants[index].id);
+        assert.deepEqual(round.variants[index].attempts, original.variants[index].attempts);
+        assert.deepEqual(round.variants[index].agentReviews, original.variants[index].agentReviews);
+        assert.equal(round.variants[index].noProgress, original.variants[index].noProgress);
+        assert.equal(bestReviewedAttempt(round.variants[index]), null);
+    }
+    assert.deepEqual(state.approvedMaterialIds, []);
+    const resumed = await createWorkbench({ root: f.root, provider: f.provider, settings: imageSettings });
+    assert.deepEqual(await resumed.getState(state.projectId), state);
+    state = await resumed.generateRound(state.projectId, { roundId: round.id });
+    const packet = await resumed.getAgentReviewPacket(state.projectId, { roundId: round.id });
+    assert.deepEqual(packet.specification, state.specification);
+    state = await resumed.recordAgentReview(state.projectId, agentReports(state, 1));
+    round = state.rounds.at(-1);
+    assert.equal(round.variants[0].reviewStatus, 'capped');
+    assert.equal(round.variants[0].noProgress, 4);
+    for (let index = 0; index < 5; index++) {
+        const variant = round.variants[index];
+        assert.equal(variant.attempts.length, original.variants[index].attempts.length + 1);
+        assert.equal(variant.attempts.at(-1).kind, 'user-revision');
+        assert.equal(variant.agentReviews.at(-1).improved, null);
+        assert.equal(variant.agentReviews.at(-1).baselineUserRevision, true);
+        assert.equal(bestReviewedAttempt(variant).attempt.id, variant.attempts.at(-1).id);
+    }
+    await assert.rejects(resumed.prepareImageRepairs(state.projectId, imageRepairs(state, [round.variants[0].id])),
+        { code: 'repair_not_allowed' });
+    assert.deepEqual(await resumed.getState(state.projectId), state);
+});
+
+test('user-directed material revision rejects stale, duplicate, unchanged and budget-changing requests without mutation', async (t) => {
+    const f = await terminalRevisionFixture(t);
+    const input = materialRevision(f.state);
+    for (const [mutate, code] of [
+        [(value) => value.expectedRevision--, 'revision_conflict'],
+        [(value) => value.variants.pop(), 'invalid_variants'],
+        [(value) => { value.variants[1].imageId = value.variants[0].imageId; }, 'invalid_variants'],
+        [(value) => { value.variants[0].imageId = 'image-unknown'; }, 'scenario_conflict'],
+        [(value) => { value.variants[0].canonicalScenario = f.state.specification.scenarios[0]; }, 'scenario_conflict'],
+        [(value) => { value.authorization = ''; }, 'invalid_input'],
+        [(value) => { value.maxAttemptsPerVariant = 25; }, 'campaign_budget_conflict'],
+        [(value) => { value.noProgressLimit = 5; }, 'campaign_budget_conflict'],
+    ]) {
+        const invalid = structuredClone(input);
+        mutate(invalid);
+        await assert.rejects(f.service.reviseMaterialRound(f.state.projectId, invalid), { code });
+        assert.deepEqual(await f.service.getState(f.state.projectId), f.state);
+    }
+    const exhausted = await campaignForExtension(t);
+    await assert.rejects(exhausted.service.reviseMaterialRound(exhausted.state.projectId, materialRevision(exhausted.state)),
+        { code: 'review_capped' });
+});
+
+test('coverage extension versions new scenarios without changing old images, criteria, caps or snapshots', async (t) => {
+    const f = await campaignForExtension(t);
+    const before = structuredClone(f.state);
+    const originalSpecification = await readFile(path.join(f.base, 'specifications', `revision-${before.specificationRevision}.json`));
+    const originalAuthorization = await readFile(path.join(f.base, 'campaigns', before.materialCampaign.id, 'authorization.json'));
+    let state = await f.service.extendMaterialCampaign(before.projectId, campaignExtension(before));
+    assert.equal(f.calls.length, 10);
+    assert.equal(state.materialCampaign.id, before.materialCampaign.id);
+    assert.equal(state.materialCampaign.specificationRevision, before.materialCampaign.specificationRevision);
+    assert.deepEqual(state.materialCampaign.scenarios.slice(0, 5), before.materialCampaign.scenarios);
+    assert.deepEqual(state.rounds, before.rounds);
+    assert.deepEqual(state.specification.scenarios.slice(0, 5), before.specification.scenarios);
+    for (const key of ['styleGuide', 'scene', 'acceptance']) assert.deepEqual(state.specification[key], before.specification[key]);
+    assert.equal(state.specification.scenarios.length, 10);
+    assert.equal(state.materialCampaign.scenarios.length, 10);
+    assert.deepEqual(state.materialCampaign.scenarios.slice(5).map((entry) => entry.number), [6, 7, 8, 9, 10]);
+    assert.equal(state.specificationRevision, before.revision + 1);
+    assert.deepEqual(state.feedback, before.feedback);
+    assert.deepEqual(state.approvedMaterialIds, []);
+    assert.deepEqual(await readFile(path.join(f.base, 'specifications', `revision-${before.specificationRevision}.json`)), originalSpecification);
+    assert.deepEqual(await readFile(path.join(f.base, 'campaigns', before.materialCampaign.id, 'authorization.json')), originalAuthorization);
+    const amendment = state.materialCampaign.scopeAmendments[0];
+    assert.equal(amendment.previousScenarioCount, 5);
+    assert.equal(amendment.preservedImages[0].reviewStatus, 'capped');
+    assert.deepEqual(JSON.parse(await readFile(path.join(f.base, 'campaigns', before.materialCampaign.id,
+        'scope-amendments', `${amendment.id}.json`))), amendment);
+    await assert.rejects(f.service.extendMaterialCampaign(state.projectId, campaignExtension(state)), { code: 'campaign_incomplete' });
+    const next = plan(state.revision, { kind: 'materials', campaignId: before.materialCampaign.id,
+        agentReview: reviewPolicy({ maxAttemptsPerVariant: 1, noProgressLimit: 4 }) });
+    next.variants.forEach((variant, index) => { variant.scenarioId = `presentation-${index + 1}`; });
+    state = await f.service.planRound(state.projectId, next);
+    assert.equal(state.rounds.at(-1).specificationRevision, before.revision + 1);
+    assert.equal(state.rounds.at(-1).specificationSnapshot.scenarios.length, 10);
+    assert.deepEqual(state.rounds.slice(0, -1), before.rounds);
+    const resumed = await createWorkbench({ root: f.root, provider: f.provider });
+    assert.deepEqual(await resumed.getState(state.projectId), state);
+});
+
+test('coverage extensions reject rebinding, invalid batches, changed limits and stale revisions without mutation', async (t) => {
+    const f = await campaignForExtension(t);
+    const input = campaignExtension(f.state);
+    const duplicate = structuredClone(input);
+    duplicate.scenarios[1] = duplicate.scenarios[0];
+    const oldId = structuredClone(input);
+    oldId.scenarios[0].scenarioId = 'scenario-1';
+    oldId.scenarios[0].canonicalScenario.id = 'scenario-1';
+    const mismatch = structuredClone(input);
+    mismatch.scenarios[0].canonicalScenario.id = 'different-id';
+    const rebound = structuredClone(input);
+    rebound.scenarios[0].imageId = f.state.rounds.at(-1).variants[0].id;
+    for (const [invalid, code] of [
+        [duplicate, 'scenario_conflict'], [oldId, 'scenario_conflict'], [mismatch, 'scenario_conflict'], [rebound, 'scenario_conflict'],
+        [{ ...input, scenarios: input.scenarios.slice(1) }, 'invalid_scenarios'],
+        [{ ...input, scenarios: Array.from({ length: 100 }, () => input.scenarios[0]) }, 'invalid_scenarios'],
+        [{ ...input, maxAttemptsPerVariant: 2 }, 'campaign_budget_conflict'],
+        [{ ...input, noProgressLimit: 5 }, 'campaign_budget_conflict'],
+        [{ ...input, expectedRevision: f.state.revision - 1 }, 'revision_conflict'],
+        [{ ...input, campaignId: 'different-campaign' }, 'campaign_conflict'],
+    ]) {
+        await assert.rejects(f.service.extendMaterialCampaign(f.state.projectId, invalid), { code });
+        assert.deepEqual(await f.service.getState(f.state.projectId), f.state);
+    }
+});
+
+test('coverage extensions respect incomplete reviews, missing coverage, human drafts, feedback and cancellation', async (t) => {
+    for (const gate of ['review', 'coverage', 'draft', 'feedback', 'cancelled']) {
+        const f = await campaignForExtension(t, { reviewed: !['review', 'cancelled'].includes(gate),
+            scenarioCount: gate === 'coverage' ? 10 : 5 });
+        let state = f.state;
+        const roundId = state.rounds.at(-1).id;
+        if (gate === 'draft') state = await f.service.saveFeedbackDraft(state.projectId, {
+            expectedRevision: state.revision, roundId, ratings: [], overall: 'Human editing.' });
+        if (gate === 'feedback') state = await f.service.recordFeedback(state.projectId, feedback(state));
+        if (gate === 'cancelled') state = await f.service.stopAgentReview(state.projectId, {
+            expectedRevision: state.revision, roundId, reason: 'User cancelled.' });
+        await assert.rejects(f.service.extendMaterialCampaign(state.projectId, campaignExtension(state)),
+            { code: gate === 'feedback' ? 'round_not_current' : 'campaign_incomplete' });
+        assert.equal(f.calls.length, 10);
+    }
+});
+
+test('one expanded campaign reassessment preserves history and counters, and stale passes cannot win presentation', async (t) => {
+    const f = await fixture(t);
+    let state = await completeExploration(f);
+    state = await f.service.recordFeedback(state.projectId, feedback(state, { decision: 'approve-direction' }));
+    state = await f.service.saveSpecification(state.projectId, { ...specification(state.revision),
+        scenarios: Array.from({ length: 5 }, (_, index) => ({ id: `scenario-${index + 1}` })) });
+    state = await f.service.planRound(state.projectId, plan(state.revision, {
+        kind: 'materials', agentReview: reviewPolicy({ maxAttemptsPerVariant: 2, noProgressLimit: 4 }),
+    }));
+    const roundId = state.rounds.at(-1).id;
+    state = await f.service.generateRound(state.projectId, { roundId });
+    const ids = state.rounds.at(-1).variants.map((variant) => variant.id);
+    const initial = agentReports(state);
+    initial.reviews[1].results[0].status = 'fail';
+    state = await f.service.recordAgentReview(state.projectId, initial);
+    state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+    state = await f.service.generateRound(state.projectId, { roundId });
+    state = await f.service.recordAgentReview(state.projectId, agentReports(state, 1, [ids[1]]));
+    state = await f.service.amendAgentReviewBudget(state.projectId, { expectedRevision: state.revision, roundId,
+        maxAttemptsPerVariant: 25, noProgressLimit: 4, authorization: 'User raised the total ceiling.' });
+    state = await f.service.authorizeMaterialCampaign(state.projectId, {
+        expectedRevision: state.revision, title: 'Expanded business review', authorization: 'User requested fresh business-purpose critics.',
+        maxAttemptsPerVariant: 25, noProgressLimit: 4,
+        scenarios: ids.map((imageId, index) => ({ imageId, scenarioId: `scenario-${index + 1}`, title: `Screen ${index + 1}`,
+            purpose: 'Task-specific decision.', composition: 'Focused workspace.', executiveDecisions: 'Finance reviewer authority.' })),
+    });
+    const before = structuredClone(state.rounds.at(-1));
+    const callsBefore = f.calls.length;
+    const fresh = agentReports(state, 0, ids);
+    fresh.reviews[0].results[0].status = 'fail';
+    fresh.reviews[1].results[0].status = 'fail';
+    await assert.rejects(f.service.reassessMaterialCampaign(state.projectId, { ...fresh, reviews: fresh.reviews.slice(1) }), { code: 'invalid_input' });
+    await assert.rejects(f.service.reassessMaterialCampaign(state.projectId, { ...fresh,
+        reviews: fresh.reviews.map((report, index) => index === 0 ? { ...report, imageHash: 'a'.repeat(64) } : report) }), { code: 'review_image_conflict' });
+    state = await f.service.reassessMaterialCampaign(state.projectId, fresh);
+    const round = state.rounds.at(-1);
+    assert.equal(round.variants[0].reviewStatus, 'needs-repair');
+    assert.equal(round.variants[1].noProgress, 1);
+    assert.equal(f.calls.length, callsBefore);
+    assert.equal(state.feedback.length, 1);
+    assert.deepEqual(state.approvedMaterialIds, []);
+    for (let index = 0; index < 5; index++) {
+        assert.deepEqual(round.variants[index].attempts, before.variants[index].attempts);
+        assert.deepEqual(round.variants[index].agentReviews.slice(0, -1), before.variants[index].agentReviews);
+        assert.equal(round.variants[index].agentReviews.at(-1).baselineReassessment, true);
+        assert.equal(round.variants[index].agentReviews.at(-1).improved, null);
+    }
+    assert.deepEqual(round.agentReview, { ...before.agentReview, status: 'needs-repair' });
+    await assert.rejects(f.service.reassessMaterialCampaign(state.projectId, { ...fresh, expectedRevision: state.revision }), { code: 'reassessment_not_allowed' });
+    for (let noProgress = 2; noProgress <= 4; noProgress++) {
+        state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+        state = await f.service.generateRound(state.projectId, { roundId });
+        const reviews = agentReports(state);
+        reviews.reviews.find((report) => report.imageId === ids[1]).results[0].status = 'fail';
+        state = await f.service.recordAgentReview(state.projectId, reviews);
+        assert.equal(state.rounds.at(-1).variants[1].noProgress, noProgress);
+    }
+    const selected = state.rounds.at(-1).variants[0];
+    assert.equal(selected.successfulAttemptId, selected.attempts[1].id);
+    assert.notEqual(selected.successfulAttemptId, before.variants[0].successfulAttemptId);
+    assert.equal(state.rounds.at(-1).variants[1].reviewReason, 'no-progress-limit');
+    const resumed = await createWorkbench({ root: f.root, provider: f.provider });
+    assert.deepEqual(await resumed.getState(state.projectId), state);
+});
+
+test('campaign reassessment respects human editing, submitted feedback and cancellation', async (t) => {
+    for (const gate of ['draft', 'feedback', 'cancelled']) {
+        const f = await fixture(t);
+        let state = await completeExploration(f);
+        state = await f.service.recordFeedback(state.projectId, feedback(state, { decision: 'approve-direction' }));
+        state = await f.service.saveSpecification(state.projectId, { ...specification(state.revision),
+            scenarios: Array.from({ length: 5 }, (_, index) => ({ id: `scenario-${index + 1}` })) });
+        state = await f.service.planRound(state.projectId, plan(state.revision, {
+            kind: 'materials', agentReview: reviewPolicy({ maxAttemptsPerVariant: 25, noProgressLimit: 4 }),
+        }));
+        const roundId = state.rounds.at(-1).id;
+        state = await f.service.generateRound(state.projectId, { roundId });
+        state = await f.service.recordAgentReview(state.projectId, agentReports(state, gate === 'cancelled' ? 1 : 0));
+        const ids = state.rounds.at(-1).variants.map((variant) => variant.id);
+        state = await f.service.authorizeMaterialCampaign(state.projectId, {
+            expectedRevision: state.revision, title: 'Expanded review', authorization: 'User requested business-purpose critics.',
+            maxAttemptsPerVariant: 25, noProgressLimit: 4,
+            scenarios: ids.map((imageId, index) => ({ imageId, scenarioId: `scenario-${index + 1}`, title: `Screen ${index + 1}`,
+                purpose: 'Business decision.', composition: 'Focused.', executiveDecisions: 'CFO review.' })),
+        });
+        if (gate === 'draft') state = await f.service.saveFeedbackDraft(state.projectId, {
+            expectedRevision: state.revision, roundId, ratings: [], overall: 'Human editing.' });
+        else if (gate === 'feedback') state = await f.service.recordFeedback(state.projectId, feedback(state));
+        else state = await f.service.stopAgentReview(state.projectId, { expectedRevision: state.revision, roundId, reason: 'User stopped.' });
+        await assert.rejects(f.service.reassessMaterialCampaign(state.projectId, agentReports(state, 0, ids)),
+            { code: gate === 'feedback' ? 'round_not_current' : 'review_busy' });
+        assert.equal(f.calls.length, 10);
+    }
+});
+
+test('terminal review presents the best inspected attempt, not a later regression, and binds human feedback to it', async (t) => {
+    const f = await fixture(t);
+    let state = await reviewedGeneration(f, reviewPolicy({ maxAttemptsPerVariant: 2 }));
+    const first = structuredClone(state.rounds[0].variants[0]);
+    const input = agentReports(state);
+    input.reviews[0].results[0].status = 'fail';
+    state = await f.service.recordAgentReview(state.projectId, input);
+    await assert.rejects(f.service.selectBestReviewedAttempts(state.projectId, {
+        expectedRevision: state.revision, roundId: state.rounds[0].id,
+    }), { code: 'agent_review_pending' });
+    const originalReport = structuredClone(state.rounds[0].variants[0].agentReviews[0]);
+    state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+    state = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+    const lastAttempt = state.rounds[0].variants[0].successfulAttemptId;
+    state = await f.service.recordAgentReview(state.projectId, agentReports(state, 2));
+    const variant = state.rounds[0].variants[0];
+    assert.equal(state.rounds[0].agentReview.status, 'capped');
+    assert.equal(variant.reviewStatus, 'capped');
+    assert.equal(variant.reviewReason, 'attempt-limit');
+    assert.equal(variant.successfulAttemptId, first.successfulAttemptId);
+    assert.equal(variant.prompt, first.prompt);
+    assert.equal(variant.noProgress, 1);
+    assert.equal(variant.attempts.length, 2);
+    assert.equal(variant.agentReviews.at(-1).attemptId, lastAttempt);
+    assert.deepEqual(variant.agentReviews[0], originalReport);
+    assert.equal(latestAgentReview(variant).id, originalReport.id);
+    assert.equal(variant.presentation.passedChecks, 1);
+    assert.equal(variant.presentation.totalChecks, 2);
+    assert.equal(await f.service.resolveImage(state.projectId, first.id), path.join(f.base, first.imagePath));
+    assert.equal(await f.service.resolveAttempt(state.projectId, first.id, lastAttempt), path.join(f.base, variant.attempts[1].imagePath));
+    const resumed = await createWorkbench({ root: f.root, provider: f.provider });
+    assert.deepEqual(await resumed.getState(state.projectId), state);
+    assert.deepEqual(await resumed.selectBestReviewedAttempts(state.projectId, {
+        expectedRevision: state.revision, roundId: state.rounds[0].id,
+    }), state);
+    const originalBindings = state.rounds[0].variants.map((item) => ({
+        imageId: item.id, attemptId: item.successfulAttemptId, imageHash: item.sha256,
+    }));
+    const draft = feedback(state);
+    delete draft.actor;
+    delete draft.decision;
+    state = await resumed.saveFeedbackDraft(state.projectId, draft);
+    await assert.rejects(resumed.selectBestReviewedAttempts(state.projectId, {
+        expectedRevision: state.revision, roundId: state.rounds[0].id,
+    }), { code: 'review_busy' });
+    state = await resumed.recordFeedback(state.projectId, feedback(state, { decision: 'approve-direction' }));
+    assert.deepEqual(state.feedback[0].reviewedImages, originalBindings);
+    await assert.rejects(resumed.selectBestReviewedAttempts(state.projectId, {
+        expectedRevision: state.revision, roundId: state.rounds[0].id,
+    }), { code: 'round_not_current' });
+    await resumed.generateRound(state.projectId, { roundId: state.rounds[0].id });
+    assert.deepEqual(await resumed.getState(state.projectId), state);
+    assert.equal(f.calls.length, 6);
+});
+
+test('best reviewed attempt ranking counts all unresolved checks and uses stable earlier ties', () => {
+    const attempts = Array.from({ length: 4 }, (_, index) => ({
+        id: `attempt-${index}`, status: 'succeeded', sha256: `${index}`.repeat(64),
+    }));
+    const reports = [
+        { attemptId: attempts[0].id, imageHash: attempts[0].sha256, results: [{ status: 'fail' }, { status: 'pass' }] },
+        { attemptId: attempts[1].id, imageHash: attempts[1].sha256, results: [{ status: 'pass' }, { status: 'fail' }] },
+        { attemptId: attempts[2].id, imageHash: attempts[2].sha256, results: [{ status: 'blocked' }, { status: 'pass' }] },
+        { attemptId: attempts[3].id, imageHash: 'x'.repeat(64), results: [{ status: 'pass' }, { status: 'pass' }] },
+    ];
+    const variant = { attempts, agentReviews: reports };
+    assert.equal(bestReviewedAttempt(variant).attempt.id, attempts[0].id);
+    reports[1].results[1].status = 'pass';
+    assert.equal(bestReviewedAttempt(variant).attempt.id, attempts[1].id);
+    attempts[1].status = 'unknown';
+    assert.equal(bestReviewedAttempt(variant).attempt.id, attempts[0].id);
+    assert.equal(bestReviewedAttempt({ attempts, agentReviews: [] }), null);
+});
+
+test('a blocked terminal review keeps its stop reason when presentation selects an earlier repairable attempt', async (t) => {
+    const f = await fixture(t);
+    let state = await reviewedGeneration(f);
+    const first = state.rounds[0].variants[0].successfulAttemptId;
+    const original = agentReports(state);
+    original.reviews[0].results[0].status = 'fail';
+    state = await f.service.recordAgentReview(state.projectId, original);
+    const baseline = structuredClone(state.rounds[0].variants[0].bestAgentReview);
+    state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+    state = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+    const blocked = agentReports(state);
+    blocked.reviews[0].results[0].status = 'blocked';
+    state = await f.service.recordAgentReview(state.projectId, blocked);
+    assert.equal(state.rounds[0].variants[0].successfulAttemptId, first);
+    assert.equal(latestAgentReview(state.rounds[0].variants[0]).verdict, 'needs-repair');
+    assert.equal(state.rounds[0].variants[0].reviewStatus, 'blocked');
+    assert.equal(state.rounds[0].agentReview.status, 'blocked');
+    assert.deepEqual(state.rounds[0].variants[0].bestAgentReview, baseline);
+    assert.deepEqual(await f.service.getState(state.projectId), state);
+    await assert.rejects(f.service.prepareImageRepairs(state.projectId,
+        imageRepairs(state, [state.rounds[0].variants[0].id])), { code: 'repair_not_allowed' });
+});
+
+test('best-attempt adoption for existing finished rounds is revision guarded and verifies stored bytes', async (t) => {
+    const f = await fixture(t);
+    let state = await reviewedGeneration(f, reviewPolicy({ maxAttemptsPerVariant: 2 }));
+    const reports = agentReports(state);
+    reports.reviews[0].results[0].status = 'fail';
+    state = await f.service.recordAgentReview(state.projectId, reports);
+    const first = structuredClone(state.rounds[0].variants[0]);
+    state = await f.service.prepareImageRepairs(state.projectId, imageRepairs(state));
+    state = await f.service.generateRound(state.projectId, { roundId: state.rounds[0].id });
+    const replacement = structuredClone(state.rounds[0].variants[0]);
+    state = await f.service.recordAgentReview(state.projectId, agentReports(state, 2));
+    // Emulate a pre-selection-policy snapshot without changing immutable attempts or reports.
+    Object.assign(state.rounds[0].variants[0], { successfulAttemptId: replacement.successfulAttemptId,
+        imagePath: replacement.imagePath, sha256: replacement.sha256, prompt: replacement.prompt });
+    for (const variant of state.rounds[0].variants) delete variant.presentation;
+    await writeFile(path.join(f.base, 'project.json'), JSON.stringify(state));
+    const selection = { expectedRevision: state.revision, roundId: state.rounds[0].id };
+    await assert.rejects(f.service.selectBestReviewedAttempts(state.projectId, {
+        ...selection, expectedRevision: state.revision - 1,
+    }), { code: 'revision_conflict' });
+    await writeFile(path.join(f.base, first.imagePath), Buffer.from('corrupt'));
+    await assert.rejects(f.service.selectBestReviewedAttempts(state.projectId, selection));
+    assert.equal((await f.service.getState(state.projectId)).revision, state.revision);
+    await writeFile(path.join(f.base, first.imagePath), buffer);
+    const selected = await f.service.selectBestReviewedAttempts(state.projectId, selection);
+    assert.equal(selected.revision, state.revision + 1);
+    assert.equal(selected.rounds[0].variants[0].successfulAttemptId, first.successfulAttemptId);
+    assert.equal(selected.rounds[0].agentReview.status, 'capped');
+    assert.equal(f.calls.length, 6);
 });
 
 test('blocked checks and cancelled reviews are not passes or authorization for repairs', async (t) => {

@@ -1,0 +1,161 @@
+{
+  "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+  "attemptId": "attempt-6730dc42-324d-460d-b64d-7e1c5455c28b",
+  "imageHash": "a712e3252fdefbc0cbb1bada41427780ea5ec4d5b7be76d7ea9953ebca27d9f3",
+  "checker": "materials-blind-a2",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "Full composition and native quadrants retain the selected reference's navy chrome, narrow light typography, cyan selection outlines, copper route/callout borders, blue water, softly lit relief and miniature working quays. The lower-right installation card uses the same flat caption and illustrative-model treatment. This is a visual-family finding, not approval or a craft score.",
+      "evidenceIds": [
+        "view-01-overview",
+        "view-01-tl",
+        "view-01-br",
+        "reference-overview",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "pass",
+      "observation": "The header reads Carbon Harbor, Synthetic demo, Work/Story, portfolio, Demo Iberia Imports, period, search and account in the canonical order. Across the left native quadrants the rail reads World, Shipments, Installations, Documents, Trade, Evidence, Finance, Alerts, Insights and Declarations, with World highlighted and Settings/Help secondary. The right port inspector preserves the reference's overview/documents/calculations/finance/activity/trace hierarchy.",
+      "evidenceIds": [
+        "view-01-tl",
+        "view-01-tr",
+        "view-01-bl",
+        "reference-overview",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "fail",
+      "observation": "Tangier is selected, SHP-031 has a list alternative and the enlarged representative installation is useful, but the central composition still stretches from Atlantic Iberia to Ukraine and Ain Sokhna, essentially the selected overview framing rather than the required modestly zoomed/rotated western port view. No camera-reset affordance is visible in the full composition or any quadrant. Retain the list, Tangier inspector and qualified installation card; reframe the scene around Tangier/Sines/Barcelona and add a readable Reset view control. Static art cannot establish actual camera operation.",
+      "evidenceIds": [
+        "view-01-overview",
+        "view-01-tl",
+        "view-01-tr",
+        "view-01-bl",
+        "view-01-br",
+        "reference-overview",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "pass",
+      "observation": "The left list shows SHP-026 as 18,000 t clinker, Ain Sokhna to Barcelona, departed 02 Apr 2026; SHP-031 as 6,000 t nitrogen fertilisers, Tangier to Sines, planned 08 Apr; and SHP-034 as 5,200 t nitrogen fertilisers, Odesa to Sines, planned. The Tangier inspector repeats SHP-031's planned departure 08 Apr and ETA 15 Apr, Morocco customs origin and Demo Tangier Fertilisers. Tangier's displayed 35.787 N, 5.799 W agrees with the canon. The 03 Apr demo snapshot, importer and product scope also agree.",
+      "evidenceIds": [
+        "view-01-tl",
+        "view-01-tr",
+        "view-01-br",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "fail",
+      "observation": "The right inspector correctly says Planned, Position unknown and Tracking source Not connected, and the installation is explicitly illustrative/not surveyed. However, the bottom-left timeline assigns the reference's green completed-departure check to Departure (planned) 08 Apr 2026 even though the visible demo snapshot is 03 Apr 2026; its bright active In transit ring also sits beside Not started. Replace those two milestone glyphs with clearly pending/planned outlines while preserving the readable planned dates and unknown-position wording. Do not imply a completed future departure or actual AIS.",
+      "evidenceIds": [
+        "view-01-tr",
+        "view-01-bl",
+        "view-01-br",
+        "reference-overview",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "This port view does not display an annual finance comparison or cost subtotal, so those clauses do not apply. Its relevant evidence state is Supplier documents requested, with CN classification Pending and emissions/calculation Not started rather than a verified result. Demo Tangier Fertilisers and Morocco customs origin are kept distinct from transport milestones; no saving, payable liability, accredited verification or filing outcome is displayed.",
+      "evidenceIds": [
+        "view-01-tr",
+        "view-01-br",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "pass",
+      "observation": "At the reference-art level, Sines sits on western Iberia, Barcelona on its Mediterranean side, Tangier south of Iberia and Odesa beside the Black Sea. Tangier retains cranes, warehouses, berth and separate white medina context; Cape Spartel is on a separate headland, not substituted for the quay. The orange Tangier/Sines connection is over water and explicitly Schematic planned route. These are credible labelled schematic relationships, not surveyed port geometry or a navigable sea chart.",
+      "evidenceIds": [
+        "view-01-overview",
+        "view-01-tl",
+        "view-01-tr",
+        "view-01-bl",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native crops make Tangier, the SHP-031 6,000 t selection, planned dates, Position unknown, Not connected, Supplier documents requested, View linked shipment and the not-surveyed qualification readable. Panels and rows remain flat and aligned with no critically clipped content in the full image. The tiny stray glyphs before SHP-026's left-list date do not prevent reading 02 Apr 2026; remove them in exact-copy production. The planned-milestone semantic defect is recorded separately, not excused by legibility.",
+      "evidenceIds": [
+        "view-01-tl",
+        "view-01-tr",
+        "view-01-bl",
+        "view-01-br",
+        "view-01-overview"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "view-01-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-overview.jpg",
+      "description": "Actually inspected 3840x2160 quality-97 JPEG derivative, no resizing. Bound original PNG was hash/dimension verified, not directly viewed.",
+      "sha256": "e7819105658dc268b696e31f9aebbb2ef27e24c3a758eef3b36cb02fd098b8ec"
+    },
+    {
+      "id": "view-01-tl",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-tl.png",
+      "description": "Actually inspected lossless native-pixel crop of bound original, box [0,0,1920,1080].",
+      "sha256": "29133540517640247e682690827bff6b28a3532232937e5ab8f1ab89b95e203c"
+    },
+    {
+      "id": "view-01-tr",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-tr.png",
+      "description": "Actually inspected lossless native-pixel crop of bound original, box [1920,0,3840,1080].",
+      "sha256": "7c1e791ca8970fb48f69729a7d57fb5f433551df49721f5148aa9f4fb3a4fbf4"
+    },
+    {
+      "id": "view-01-bl",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-bl.png",
+      "description": "Actually inspected lossless native-pixel crop of bound original, box [0,1080,1920,2160].",
+      "sha256": "d7fcb45ac5b614aa08a9481382b08f6ecf8523bea6a842e06619fb2be8976515"
+    },
+    {
+      "id": "view-01-br",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-br.png",
+      "description": "Actually inspected lossless native-pixel crop of bound original, box [1920,1080,3840,2160].",
+      "sha256": "cf1bc1b4979dfdfbbacd79526748a2ca9801637d81cc07cec362b4a331043c15"
+    },
+    {
+      "id": "reference-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\reference-overview.jpg",
+      "description": "Actually inspected native-dimension quality-97 JPEG overview of the selected reference; all four lossless quadrants also inspected. Reference original hash 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968 and 3840x2160 dimensions verified; no direct PNG view claimed.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "blind-canonical-specification-177",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\blind-packets\\materials-01-a2-canon-blind.json",
+      "description": "Actually read score-free canonical firstBatch scenarios, common shell order, applicable scene and synthetic fixture facts. Policy original-specification locator is provenance only and was not opened.",
+      "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab"
+    }
+  ],
+  "id": "review-885c096d-88f1-467e-9170-154b8a7bd8ce",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T20:57:11.550Z",
+  "policyHash": "f171b84a438020ff7fa61c293fbf9b7f8efcc6f9857412c7848e3d5012c31e1a",
+  "verdict": "needs-repair",
+  "noProgress": 1,
+  "improved": false
+}

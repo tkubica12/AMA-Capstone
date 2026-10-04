@@ -1,0 +1,198 @@
+{
+  "imageId": "image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2",
+  "attemptId": "attempt-158b2312-b3bb-49ee-bfd9-8dc31db6df6b",
+  "imageHash": "2c3be02b3e658d3f6c80a30c21ff5c8ae094b346fce003fff86326b37c3df77b",
+  "checker": "materials-blind-a3",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The overview directly continues the reference's maritime atlas, navy frame, warm southern/green northern relief, deep blue sea, miniature cranes/silos and restrained cyan/copper accents. TR and BR retain crisp flat status sections and the copper-bordered illustrative installation card. Preserve this family while correcting shell order and the map's dry-land quay; those defects do not require changing the material treatment.",
+      "evidenceIds": [
+        "generated-image",
+        "view-overview",
+        "view-tr",
+        "view-br",
+        "reference-overview",
+        "reference-tr",
+        "reference-br",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "fail",
+      "observation": "Shipments is properly highlighted, but the header places Period before Importer rather than the canon's portfolio/importer/period sequence, unlike views 01, 04 and 05. The left rail's BL continuation jumps from Evidence to a building-icon Alerts and then Insights/Declarations; Finance is missing. Restore Finance followed by Alerts and restore importer before period. Retain Synthetic demo, the account/search controls and the selected SHP-026 inspector. This is a visible shell defect, not a runtime finding.",
+      "evidenceIds": [
+        "generated-image",
+        "view-overview",
+        "view-tl",
+        "view-tr",
+        "view-bl",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "pass",
+      "observation": "The selected SHP-026 register, route context and inspector show clinker, 18,000 t, Ain Sokhna to Barcelona, departed 02 Apr and ETA planned 12 Apr. TR explicitly states Position unknown and AIS source Not connected; BR shows annual declaration 2026 Draft v3, simulated connector, separate authorised declarant sign-off on the exact revision and No receipt (not filed). The bottom strip separately presents transport, Documentation Missing and CBAM Pending. Preserve this linked shipment/declaration composition; no functioning Submit gate is inferred from its disabled artwork.",
+      "evidenceIds": [
+        "generated-image",
+        "view-overview",
+        "view-tl",
+        "view-tr",
+        "view-bl",
+        "view-br",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "pass",
+      "observation": "TL's three examples agree with the canon: SHP-026 18,000 t clinker Ain Sokhna-to-Barcelona departed 02 Apr, SHP-031 planned 6,000 t nitrogen fertilisers Tangier-to-Sines departing 08 Apr, and SHP-034 planned 5,200 t nitrogen fertilisers Odesa-to-Sines with date TBC. TR keeps 12 Apr as planned ETA, while BR uses Demo Sokhna Cement, Demo Iberia Imports and draft annual declaration v3. Preserve these identities and explicitly unknown dates rather than borrowing the selected reference's decorative grain fixture.",
+      "evidenceIds": [
+        "generated-image",
+        "view-tl",
+        "view-tr",
+        "view-br",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "pass",
+      "observation": "TR locally labels the mid-route vessel 'Illustrative vessel - position unknown' and independently reports AIS Not connected, with the 03 Apr demo snapshot. BR marks the installation illustrative/not surveyed, CBAM Pending, money estimated/illustrative, and annual declaration Draft v3, sign-off required, simulated connector and receipt absent. These visible qualifiers avoid real tracking, accredited-verification or filing-success claims. Retain the exact-revision declarant requirement and non-filed receipt label; a static disabled Submit button is not proof of runtime authorization.",
+      "evidenceIds": [
+        "generated-image",
+        "view-overview",
+        "view-tr",
+        "view-br",
+        "view-bl",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "BR correctly keeps EUR 1,350,000 goods, 90,000 freight and 420,000 illustrative CBAM exposure as separate component estimates; Total landed cost is a dash labelled Incomplete, with an explicit non-authoritative payable-liability disclaimer. No EUR 40m annual target or realised saving is attributed to this shipment. Documentation Missing and calculation Pending remain independent of physical departure; authorised filing sign-off is not financial approval. Preserve this incomplete-ledger wording and do not insert a summed full-landed total.",
+      "evidenceIds": [
+        "generated-image",
+        "view-br",
+        "view-bl",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "fail",
+      "observation": "The broad map retains credible Iberia/Tangier/Odesa context and explicitly schematic route language. However BR's main-map Ain Sokhna working-port platform is drawn on dry desert inland of the visible Gulf, with no water berth, whereas the separate installation inset correctly meets water. The Suez marker is also crowded at the Mediterranean-side Port Said end rather than clearly distinguished from the canon's northern-Gulf Suez waypoint. Re-anchor the Ain Sokhna port/quay to the western Gulf water edge and distinguish via-Suez from Port Said while retaining the desert foothills, port model, illustrative inset and schematic route. Do not treat the reference's approximate coastline as geographic authority.",
+      "evidenceIds": [
+        "generated-image",
+        "view-overview",
+        "view-tr",
+        "view-br",
+        "reference-overview",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "TR native pixels clearly resolve the selected mass, departed/planned dates and tracking qualifiers; BR resolves the EUR component amounts, Incomplete total, Draft v3 badge, simulated connector and separate sign-off text. The disabled Submit label and adjacent Authorised sign-off required remain visible without panel clipping. Keep the flat aligned inspector and current type sizes; the map-placement and shell-label corrections can be surgical. This pass concerns readable artwork, not keyboard focus, animation or interaction.",
+      "evidenceIds": [
+        "generated-image",
+        "view-tl",
+        "view-tr",
+        "view-bl",
+        "view-br",
+        "blind-canonical-specification-177"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "blind-canonical-specification-177",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\blind-packets\\materials-01-a3-canon-blind.json",
+      "description": "Actually read additional score-free canon: common shell, shipment-tracking-declaration firstBatch scenario, ports/waypoints, fixtures and declaration/finance boundaries. Original specification locator was not read.",
+      "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab"
+    },
+    {
+      "id": "view-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\view-02-overview.jpg",
+      "description": "Actually viewed unscaled 3840x2160 quality-97 JPEG overview of bound view-02; original PNG verified only, not directly viewed.",
+      "sha256": "ae70ea0f662def47e93df6d84d28cdc9dd3ed448c6227f29d9fd53b8226182b8"
+    },
+    {
+      "id": "view-tl",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\view-02-tl.png",
+      "description": "Actually viewed lossless native-pixel 1920x1080 TL quadrant of bound view-02, source box [0,0,1920,1080].",
+      "sha256": "e20d1d781312a3631b40a2b0e6151d95a5fe22da96292f456a99e4fa84cc1e1a"
+    },
+    {
+      "id": "view-tr",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\view-02-tr.png",
+      "description": "Actually viewed lossless native-pixel 1920x1080 TR quadrant of bound view-02, source box [1920,0,3840,1080].",
+      "sha256": "3e24fbe189586dcb2ce29a30590054fc374984f520f98bd4b9da7410d17a07e5"
+    },
+    {
+      "id": "view-bl",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\view-02-bl.png",
+      "description": "Actually viewed lossless native-pixel 1920x1080 BL quadrant of bound view-02, source box [0,1080,1920,2160].",
+      "sha256": "22d93504cc3f0fe1dcb26a0e43004eb521bfea273025b428fca70a6154907be7"
+    },
+    {
+      "id": "view-br",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\view-02-br.png",
+      "description": "Actually viewed lossless native-pixel 1920x1080 BR quadrant of bound view-02, source box [1920,1080,3840,2160].",
+      "sha256": "4200e2f9326fb60020ee964060eaaf8117b7a5a28a736edf274be9111067eb02"
+    },
+    {
+      "id": "reference-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\reference-overview.jpg",
+      "description": "Actually viewed unscaled 3840x2160 quality-97 JPEG of selected reference; original hash 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968 verified, PNG not directly viewed. Visual-family comparison, not geographic/domain certification.",
+      "sha256": "99d188738c479c7a16345c0a5fc296b6bec9e0686f03c402c655da8c54909f81"
+    },
+    {
+      "id": "reference-tl",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\reference-tl.png",
+      "description": "Actually viewed selected-reference lossless native-pixel TL [0,0,1920,1080]; shell/style comparison only.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-tr",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\reference-tr.png",
+      "description": "Actually viewed selected-reference lossless native-pixel TR [1920,0,3840,1080]; maritime models and inspector craft only.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-bl",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\reference-bl.png",
+      "description": "Actually viewed selected-reference lossless native-pixel BL [0,1080,1920,2160]; navigation/bottom visual language only.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-br",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a3\\reference-br.png",
+      "description": "Actually viewed selected-reference lossless native-pixel BR [1920,1080,3840,2160]; illustrative installation and contextual panels only.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    }
+  ],
+  "id": "review-89e7fdfa-5ad8-4f5b-b8ab-6981b1f33730",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T21:18:16.288Z",
+  "policyHash": "f171b84a438020ff7fa61c293fbf9b7f8efcc6f9857412c7848e3d5012c31e1a",
+  "verdict": "needs-repair",
+  "noProgress": 1,
+  "improved": false
+}

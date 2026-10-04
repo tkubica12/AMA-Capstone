@@ -1,0 +1,206 @@
+{
+  "imageId": "image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503",
+  "attemptId": "attempt-73ea6de6-858e-4685-9e15-bb370659f503",
+  "imageHash": "2e274daf5d25d22cd4b4636dd5c4d14302602fc22fe416b1a9aaf258a18797fb",
+  "checker": "alerts-financial-priority iteration attempt-73ea6de6-858e-4685-9e15-bb370659f503",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The candidate preserves the reference's dark navy chrome, flat light-text panels, fine cyan borders, cyan selection and restrained copper/orange attention. Maritime shipment thumbnails maintain the reference's industrial imagery without forcing a terrain background into the exception workspace. The table, inspector, evidence cards and bottom bar visibly belong to the same application family.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-south-east",
+        "reference-1-overview",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "fail",
+      "observation": "Carbon Harbor identity, Synthetic demo, Work/Story, portfolio, period, importer, search and account remain coherent; Alerts is visibly selected and the inspector hierarchy is recognisable. However, the complete candidate rail goes directly from Evidence to Alerts and omits Finance. The canon requires stable navigation with Finance between Evidence and Alerts, and Finance is visibly present in the reference rail. Inspector Finance tabs and an approval card do not replace that missing workspace navigation entry.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "reference-1-overview",
+        "reference-1-south-west",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "pass",
+      "observation": "This is the canonical focused Alerts task rather than a repeated World view. Four exception rows are ranked by descending illustrative EUR impact and include severity, shipment, reason, owner, due date and status. The selected SHP-026 missing-verifier row synchronises with its exception inspector, related evidence and activity. Separate SHP-034 customs-mismatch and SHP-026 position-unknown rows are visible. The inspector distinguishes the blocked actual-emissions route from default-route domain review and gives Request evidence primary prominence.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "pass",
+      "observation": "Displayed SHP-026 facts match the canon: clinker, 18,000 t, Demo Sokhna Cement, Ain Sokhna to Barcelona, departed 02 Apr 2026 and planned ETA 12 Apr 2026. SHP-031 is nitrogen fertilisers, 6,000 t, Tangier to Sines, not yet departed with departure planned. SHP-034 is nitrogen fertilisers, 5,200 t, Odesa to Sines with a customs mass mismatch under review. Demo Iberia Imports, the cement/nitrogen-fertiliser portfolio and Annual declaration 2026 draft v3 are consistent. No contradictory displayed mass, route or transport state was observed.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "pass",
+      "observation": "The header visibly identifies a Synthetic demo; each impact is labelled Illustrative estimate and the supplier document is a Synthetic exhibit. Extracted facts are explicitly Not verified, and completed technical validation is explicitly Not accredited verification. Verifier evidence remains Missing, the calculation remains a pending draft, customs reconciliation Needs review, finance approval is Not started and Separate from sign-off, and the annual declaration remains Draft with Sign-off not granted. Current position is Unknown and AIS not connected. No live vessel fix, accredited AI certification, filing receipt, executed purchase or realised savings is presented.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "business-purpose",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "For the applicable Alerts clauses, the queue prioritises financial significance: EUR 420,000, 120,000, 90,000 and 50,000 in descending order, each explicitly illustrative. The selected EUR 420,000 estimate is linked to missing verifier evidence, not presented as a payable liability or complete landed cost. Calculation status explicitly states Actual-emissions route: Blocked by missing verifier evidence and Default route: Requires domain review. The customs exception remains separately unresolved. No annual EUR 40m/EUR 34m comparison appears, so its finance-comparison clauses are not applicable to this screen.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "pass",
+      "observation": "The candidate deliberately omits a geographic scene, which is appropriate for the canonical exception workspace. Shipment thumbnails are identity illustrations, not positioned vessels or geographic measurements. The horizontal related-evidence path connects labelled document, extraction, validation, verification, calculation, customs, finance and declaration cards; its arrows are recognisably workflow relationships, not physical transport routes. The bottom bar also shows exception-resolution context rather than pretending that compliance actions move a vessel.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native quadrant inspection makes the Alerts heading, selected row, EUR values, mass units, owners, due dates, missing-verifier reason, actual/default gate distinctions and Request evidence action genuinely readable. Selection uses a clear cyan outline; the table stays flat and aligned. Critical qualifications sit beside the corresponding values and completed stages rather than in a tiny remote disclaimer. The complete overview shows the inspector and primary action within the frame; quadrant-edge cuts are derivative boundaries, not clipped application panels.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\candidate-overview.jpg",
+      "description": "Actually inspected native-dimension candidate overview: map-free Alerts queue, selected shipment inspector, related evidence, activity and bottom action context.",
+      "sha256": "bb74a7c20a7019c13230779e6096debef874e191d5345d7bf6119142bd1d8bed"
+    },
+    {
+      "id": "candidate-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\candidate-north-west.png",
+      "description": "Actually inspected lossless native quadrant: identity, synthetic label, portfolio and period, queue heading, impact ranking, reasons and shipment fixtures.",
+      "sha256": "0cdf323acfd9ffde18d8ad3c6378c7f2f0e7a92882b2043ed93b5f8c09cf4be0"
+    },
+    {
+      "id": "candidate-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\candidate-north-east.png",
+      "description": "Actually inspected lossless native quadrant: importer, search and account, EUR-impact sort, owners, dates, statuses and selected exception summary.",
+      "sha256": "03c07d41069bba03688de6d03250d1cab650aa811f32a89441205d055a1f8860"
+    },
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\candidate-south-west.png",
+      "description": "Actually inspected lossless native quadrant: active Alerts navigation, document v1/page 2, extraction and technical-validation qualifications, missing verifier evidence, pending calculation and activity.",
+      "sha256": "6fdaf22fce18fc8b11f19f1fc0f57400e6655047bea367f66df5b28ea43a9c9d"
+    },
+    {
+      "id": "candidate-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\candidate-south-east.png",
+      "description": "Actually inspected lossless native quadrant: shipment dates and unknown position, actual/default calculation gates, customs review, separate finance approval and declaration draft, primary actions and unresolved next steps.",
+      "sha256": "22a2c16f48cc6a94a1c2ecc3843801523f576ab932f02e3e6510f760a621a69f"
+    },
+    {
+      "id": "reference-1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\reference-1-overview.jpg",
+      "description": "Actually inspected native-dimension reference overview: premium maritime atlas, navy shell, flat inspector and list, cyan selection and restrained copper attention.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "reference-1-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\reference-1-north-west.png",
+      "description": "Actually inspected lossless native reference quadrant: product identity, synthetic Work/Story header, navigation, shipment-list hierarchy and western maritime models.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\reference-1-north-east.png",
+      "description": "Actually inspected lossless native reference quadrant: importer/search/account controls, selected SHP-026 inspector, flat tabs and rows, unknown-position qualification and eastern maritime scene.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-1-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\reference-1-south-west.png",
+      "description": "Actually inspected lossless native reference quadrant: visible Finance navigation entry, secondary Settings/Help, warm terrain and navy bottom context bar.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-1-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\reference-1-south-east.png",
+      "description": "Actually inspected lossless native reference quadrant: illustrative industrial installation, copper selection frame, pending compliance state, request-evidence affordance and Current/History/Simulation controls.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    },
+    {
+      "id": "score-free-canon",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\alerts-financial-priority-attempt-73ea6de6-858e-4685-9e15-bb370659f503-iteration\\score-free-canon.json",
+      "description": "Read supplied score-free document containing canonical shell, synthetic fixtures, authority boundaries and the precise Alerts scenario.",
+      "sha256": "aab38480c3a5890b11a10cb2c37d6941737e87cac56405a40142a1ba6a1b6da1"
+    },
+    {
+      "id": "business-purpose",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\business-context.json",
+      "description": "Read supplied business-purpose document covering the importer case, governed evidence-to-declaration journey, executive decisions and artwork limitations.",
+      "sha256": "40988188ff66e1c8bdab6cddf1e24f1dd6adaa3fa7582daa797fa0af6ee0024f"
+    }
+  ],
+  "id": "review-868a6ed1-0a79-42c3-85d1-cfc687961914",
+  "actor": "agent-review",
+  "createdAt": "2026-10-04T07:38:33.850Z",
+  "policyHash": "8faacf78a5eb40cda18f6f9dcf6661d943fba70a8c02621ccc97d29e915fb179",
+  "scopeId": "reassessment-a6510d87-582a-428a-a9ed-4ce9eff5da5d",
+  "verdict": "needs-repair",
+  "noProgress": 3,
+  "improved": false
+}

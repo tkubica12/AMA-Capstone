@@ -1,0 +1,199 @@
+{
+  "imageId": "image-954dcbef-0128-4774-b6f1-779c5901277b",
+  "attemptId": "attempt-94d67b56-d429-48ef-9356-d9325d633086",
+  "imageHash": "3d667ddc8ae47df1e5b23606d026a46c4d75d1a1b90e37c65f069da4930f1236",
+  "checker": "states-and-recovery iteration attempt-94d67b56-d429-48ef-9356-d9325d633086",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The candidate preserves the reference's dark navy chrome and panels, light flat typography, thin cyan borders, restrained copper attention accents, deep blue water, green northern and warm southern relief, and miniature industrial ports. The six state cards and fixed inspector remain application components rather than a new brand or decorative poster. Inspection of all five reference derivatives supports the family comparison.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "reference-1-overview",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "pass",
+      "observation": "Carbon Harbor identity, Synthetic demo, Work-Story, portfolio, Demo Iberia Imports, Q2 2026, search and Demo User are visible. Navigation retains the canonical sequence and highlights Declarations; Settings and Help are secondary. The recovery inspector and bottom declaration/snapshot context use the same hierarchy as the flat state cards. The Work-Story wording does not demonstrate separate functioning modes, but the visible shell is coherent.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "pass",
+      "observation": "The named recovery scenario is visibly fulfilled: six examples cover empty evidence, loading, stale source, denied permission, partial completion and unknown submission outcome. Each has a readable next action, including Add evidence, Cancel and wait, Refresh and review, Request authorised reviewer, Resume workflow and Reconcile acknowledgement. A fixed guidance inspector explains dependencies and prohibits automatic retry; the bottom bar identifies declaration revision and shipment scope. The heading explicitly says these are component examples that do not all occur simultaneously. These elements support operational recovery rather than repeating a happy-path dashboard.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-south-west",
+        "candidate-south-east",
+        "candidate-north-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "pass",
+      "observation": "SHP-026 is shown as 18,000 t clinker, Ain Sokhna to Barcelona, departed 02 Apr 2026 with planned ETA 12 Apr. SHP-031 is 6,000 t nitrogen fertilisers, Tangier to Sines, with planned departure 08 Apr and ETA 15 Apr. SHP-034 is 5,200 t nitrogen fertilisers, Odesa to Sines, classification pending and customs mass mismatch under review. Portfolio and importer match the canon. No displayed shipment fact contradicts those fixtures.",
+      "evidenceIds": [
+        "candidate-south-west",
+        "candidate-north-west",
+        "candidate-north-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "fail",
+      "observation": "Most qualifications are strong: prominent Synthetic demo labels, position unknown/AIS not connected, no receipt, simulated connector, and explicit separation of technical validation, accredited verification, finance approval and declarant sign-off. However, the unknown-outcome card shows Annual declaration 2026 Draft v3 with 'Submission: Sent' and 'Sign-off status: Not granted'. The adjacent rule says submission is only allowed after separate exact-revision sign-off. The card does not identify its sent-without-sign-off condition as an injected policy-breach example; it reads as an ordinary submission outcome. A general sentence saying an unsigned submitted draft is invalid does not resolve that specific gate contradiction.",
+      "evidenceIds": [
+        "candidate-south-east",
+        "candidate-north-east",
+        "candidate-overview",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "No financial comparison, landed-cost total, savings claim, alert-priority queue or rule-impact analysis is displayed, so those conditional clauses do not apply to this recovery board. The relevant stale-evidence example names Demo supplier document v1, page 2, extraction date 28 Mar 2026, possible source update and Refresh and review. Missing accredited evidence and pending classification/customs review remain explicit. The recovery guidance separates finance approval from declarant sign-off; no action claims to rewrite records or change shipment transport state.",
+      "evidenceIds": [
+        "candidate-south-east",
+        "candidate-south-west",
+        "candidate-overview",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "fail",
+      "observation": "The western geography retains recognizable Sines, Tangier and Barcelona relationships and working-port models, and the visible Mediterranean route predominantly follows water. The eastern anchors do not preserve the canonical relationship: Ain Sokhna is drawn west of Suez at approximately the same vertical level on the Mediterranean-facing Egyptian coast. It should be south of Suez on the Gulf of Suez/Red Sea side, as specified by the canonical coordinates and also visibly differentiated in the reference south-east quadrant. This is an anchor/coast relationship error, not a demand for every port to appear.",
+      "evidenceIds": [
+        "candidate-north-east",
+        "candidate-overview",
+        "candidate-north-west",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native quadrant inspection makes the task heading, shipment masses and dates, document version/page, denied permission, draft revision, missing sign-off, simulated connector and recovery controls readable. The six cards are flat and aligned, with text-plus-icon statuses and no critical overlap or actual viewport clipping. The important legal/authority qualifications are substantive inspector text rather than tiny disclaimers. Quadrant boundaries split some panels only in the derivatives; the overview shows the panels complete. This establishes visible craft, not functioning interaction or tested accessibility.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "score-free-canon",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\score-free-canon.json",
+      "description": "Read canonical shell, fixed port relationships, synthetic fixtures, declaration authority boundaries and states-and-recovery scenario.",
+      "sha256": "aab38480c3a5890b11a10cb2c37d6941737e87cac56405a40142a1ba6a1b6da1"
+    },
+    {
+      "id": "business-purpose",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\business-context.json",
+      "description": "Read original business journey, executive decision needs, finance and filing responsibilities, scope and artwork limitations.",
+      "sha256": "40988188ff66e1c8bdab6cddf1e24f1dd6adaa3fa7582daa797fa0af6ee0024f"
+    },
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\candidate-overview.jpg",
+      "description": "Actually inspected overview: six component-state cards, maritime background, Declarations navigation, recovery inspector and bottom scope context.",
+      "sha256": "46e2f68fda899cacdb5215102b5e07bc0d9084bb5d4a56dfa5264ca48f1fa1e8"
+    },
+    {
+      "id": "candidate-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\candidate-north-west.png",
+      "description": "Actually inspected native quadrant: identity, synthetic component-examples heading, portfolio controls and western working-port geography.",
+      "sha256": "adccfcca9e9b1ebca717ec6b74b8de53a26bfdca090bd5834ad9cbede2b9817b"
+    },
+    {
+      "id": "candidate-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\candidate-north-east.png",
+      "description": "Actually inspected native quadrant: period/search/account, unknown-position vessel label, Ain Sokhna/Suez anchors and exact-revision sign-off rule.",
+      "sha256": "c12e56ec266767fd7ec337b380e9f943f812b1f1963cda3925984376dfd16b52"
+    },
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\candidate-south-west.png",
+      "description": "Actually inspected native quadrant: SHP-034 missing evidence, SHP-031 loading, denied declaration permission and SHP-026 partial completion with readable recovery actions.",
+      "sha256": "e60cb6fcb8f5826e95f875bf49f75aaa4f76be018b0004410012a04c5b91af77"
+    },
+    {
+      "id": "candidate-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\candidate-south-east.png",
+      "description": "Actually inspected native quadrant: stale document v1/page 2, authority qualifications and unknown-outcome draft v3 showing Sent, sign-off not granted, simulated connector and no receipt.",
+      "sha256": "cb270085c51fb89c01b14020ffa6189debf84720ce2308508bf61d9c1219e14c"
+    },
+    {
+      "id": "reference-1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\reference-1-overview.jpg",
+      "description": "Actually inspected approved-family overview: navy shell, maritime relief, working ports, restrained route accents and flat contextual panels.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "reference-1-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\reference-1-north-west.png",
+      "description": "Actually inspected native reference quadrant: shell, shipment-list hierarchy, selected SHP-026 and Sines/Barcelona/Tangier working-port treatment.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\reference-1-north-east.png",
+      "description": "Actually inspected native reference quadrant: flat shipment inspector, unknown-position qualification, maritime models and eastern regional relief.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-1-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\reference-1-south-west.png",
+      "description": "Actually inspected native reference quadrant: warm southern relief, secondary rail controls and bottom operational-context styling.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-1-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\states-and-recovery-attempt-94d67b56-d429-48ef-9356-d9325d633086-iteration\\reference-1-south-east.png",
+      "description": "Actually inspected native reference quadrant: Ain Sokhna south of Suez beside the Red Sea inlet, industrial installation card, request-evidence action and pending bottom statuses.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    }
+  ],
+  "id": "review-061c2f40-b729-4734-b6fe-c82b32881eb5",
+  "actor": "agent-review",
+  "createdAt": "2026-10-04T09:41:13.986Z",
+  "policyHash": "a4349c805d8bd6a6297831ce44b658750f067885b4ee0540efb113a5e1b9d7d2",
+  "verdict": "needs-repair",
+  "noProgress": 1,
+  "improved": false
+}

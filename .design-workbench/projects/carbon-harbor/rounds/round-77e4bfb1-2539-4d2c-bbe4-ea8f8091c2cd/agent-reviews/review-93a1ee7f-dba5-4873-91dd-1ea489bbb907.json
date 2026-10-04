@@ -1,0 +1,119 @@
+{
+  "imageId": "image-90cb8768-4217-44de-a889-bbe4ce7ad362",
+  "attemptId": "attempt-973ec19e-2fec-427d-acc6-63de26bdc404",
+  "imageHash": "c35ef050527da9e7cc0844463d25b7573340d31cd3140e7d7bf8aca92dd4349d",
+  "checker": "carbon-harbor-review-r4-a1 / independent multimodal reviewer",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "fail",
+      "observation": "A conspicuous chain of large rocky islands runs just offshore from Tangier across the northern Moroccan/Algerian coast toward the central basin, beyond the separate Balearics and Sardinia/Corsica. Natural Earth's western Mediterranean contains no corresponding major archipelago; perspective and cartographic generalization do not account for these added landmasses.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-west"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "Sokhna is south of the Mediterranean entrance on the west side of the Gulf of Suez, but the orange route cuts diagonally inland from the Port Said vicinity to the Sokhna anchor instead of following the depicted Suez connection. Via Suez appears in text, without a schematic qualifier that would distinguish this shortcut from a navigable path.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-east"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "fail",
+      "observation": "The connected North African landmass retains arid central plains, but dense forest-like cover spreads across a broad foreground mountain belt well south of the Algeria label and the Mediterranean coastal strip. The relief reference instead shows Sahara-dominated aridity there, not a second lush inland belt.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief",
+        "geography-provenance",
+        "selected-layout-reference",
+        "native-terrain"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "Raised coastal terrain and oblique relief are accompanied by clearly modeled Sines and Barcelona quays, warehouse blocks and tall cranes, with consistent base/contact shadows. These actual mini-scenes establish spatial depth independently of the illustrative installation card.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-map-west"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "Dark chrome is consistent across the compact header, left shipment selector and sharp right inspector; the central map stays dominant and the lower port card remains localized. Native text clearly separates Transport, Position, Documentation and Calculation, with a legible Request evidence action and compact timeline.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-inspector",
+        "native-state"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "fail",
+      "observation": "Synthetic demo and the separate Unknown position, Missing documentation and Pending calculation labels are visible, but a large vessel is placed directly on the selected orange Mediterranean route at a precise mid-voyage location. Nothing on that vessel identifies it as illustrative or simulated, leaving the map's apparent tracking position in conflict with the explicit unknown-position state.",
+      "evidenceIds": [
+        "generated-image",
+        "native-inspector",
+        "native-state",
+        "native-map-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "selected-layout-reference",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\selected-reference-preview.png",
+      "description": "Inspected selected-reference derivative; authoritative for layout only."
+    },
+    {
+      "id": "native-map-west",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\2-map-west.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,120,1980,1150)."
+    },
+    {
+      "id": "native-map-east",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\2-map-east.png",
+      "description": "Unscaled original-pixel crop: rectangle (1900,130,3050,1400)."
+    },
+    {
+      "id": "native-terrain",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\2-terrain.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,1000,1900,1980)."
+    },
+    {
+      "id": "native-inspector",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\2-inspector.png",
+      "description": "Unscaled original-pixel crop: rectangle (3040,120,3840,1880)."
+    },
+    {
+      "id": "native-state",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\2-native-state-strips.png",
+      "description": "Unscaled montage of the same header and two timeline rectangles specified in review 01."
+    }
+  ],
+  "id": "review-93a1ee7f-dba5-4873-91dd-1ea489bbb907",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T08:48:45.335Z",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

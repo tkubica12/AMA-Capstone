@@ -1,0 +1,432 @@
+{
+  "pillowVersion": "10.4.0",
+  "artifacts": [
+    {
+      "file": "evaluations\\blind-packets\\materials-01-a5-blind.json",
+      "sha256": "59c4d1248daac6e347fb42eb775d0276346401880b40bfed70766a27256a4b59",
+      "role": "score-free-blind-packet"
+    },
+    {
+      "file": "evaluations\\blind-packets\\materials-01-a5-canon-blind.json",
+      "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab",
+      "role": "score-free-canonical-specification"
+    },
+    {
+      "file": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8-attempt-7dc83e8e-4b20-4171-a92e-2845686270f6.png",
+      "sha256": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+      "role": "candidate-original",
+      "view": "world",
+      "width": 3840,
+      "height": 2160,
+      "format": "PNG",
+      "inspection": "Hash and native dimensions verified with installed Pillow; original not directly viewed."
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\world-overview-q97.jpg",
+      "sha256": "c69132883d127fad2bde6bc65f8722d9b9e956d8b09584f0f0636793f96fdac8",
+      "role": "native-size-jpeg-overview",
+      "view": "world",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8-attempt-7dc83e8e-4b20-4171-a92e-2845686270f6.png",
+      "sourceSha256": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+      "width": 3840,
+      "height": 2160,
+      "jpegQuality": 97,
+      "subsampling": 0,
+      "resized": false,
+      "lossless": false
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\world-tl.png",
+      "sha256": "bc3493c3edb8e215dc1fca87e23cb03a5120e18582f63ef143515788c22381b2",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "world",
+      "quadrant": "tl",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8-attempt-7dc83e8e-4b20-4171-a92e-2845686270f6.png",
+      "sourceSha256": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\world-tr.png",
+      "sha256": "33a1c90277f419bea1de7373719e3167efacf42b8428f012626ff2eef081151d",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "world",
+      "quadrant": "tr",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8-attempt-7dc83e8e-4b20-4171-a92e-2845686270f6.png",
+      "sourceSha256": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        1920,
+        0,
+        3840,
+        1080
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\world-bl.png",
+      "sha256": "b172bb5bea8d6f921d12689aa75d3a285d89950be3fe38496d4af8e067828280",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "world",
+      "quadrant": "bl",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8-attempt-7dc83e8e-4b20-4171-a92e-2845686270f6.png",
+      "sourceSha256": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        0,
+        1080,
+        1920,
+        2160
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\world-br.png",
+      "sha256": "24d8d6235c6a6458d03654bf8be9d6b4bc54bfce52474066e1d51ee824d87a1c",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "world",
+      "quadrant": "br",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8-attempt-7dc83e8e-4b20-4171-a92e-2845686270f6.png",
+      "sourceSha256": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        1920,
+        1080,
+        3840,
+        2160
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2-attempt-4a982b85-38b5-489a-92ad-9a6355da81ac.png",
+      "sha256": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+      "role": "candidate-original",
+      "view": "shipments",
+      "width": 3840,
+      "height": 2160,
+      "format": "PNG",
+      "inspection": "Hash and native dimensions verified with installed Pillow; original not directly viewed."
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\shipments-overview-q97.jpg",
+      "sha256": "1e3239b9ec53759532ab52b965058185bc3f95b78bdfad4b248b9c6718395274",
+      "role": "native-size-jpeg-overview",
+      "view": "shipments",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2-attempt-4a982b85-38b5-489a-92ad-9a6355da81ac.png",
+      "sourceSha256": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+      "width": 3840,
+      "height": 2160,
+      "jpegQuality": 97,
+      "subsampling": 0,
+      "resized": false,
+      "lossless": false
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\shipments-tl.png",
+      "sha256": "3412d2612570c36cab003b8f679fe98088fe0a0461154dfbf85a4d26fc6ac878",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "shipments",
+      "quadrant": "tl",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2-attempt-4a982b85-38b5-489a-92ad-9a6355da81ac.png",
+      "sourceSha256": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\shipments-tr.png",
+      "sha256": "999caa9aa84676c859b967fcdfd56b915437d34427e7051138519816505a2435",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "shipments",
+      "quadrant": "tr",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2-attempt-4a982b85-38b5-489a-92ad-9a6355da81ac.png",
+      "sourceSha256": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        1920,
+        0,
+        3840,
+        1080
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\shipments-bl.png",
+      "sha256": "1ab0ad38702cc32e6bc4cc4a21c8cdcd8dab675dd306806344e346e87d938686",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "shipments",
+      "quadrant": "bl",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2-attempt-4a982b85-38b5-489a-92ad-9a6355da81ac.png",
+      "sourceSha256": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        0,
+        1080,
+        1920,
+        2160
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\shipments-br.png",
+      "sha256": "da0674305c7349598a2f2772dd8fd127b6bc028f2a678313d526abb5675f191c",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "shipments",
+      "quadrant": "br",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2-attempt-4a982b85-38b5-489a-92ad-9a6355da81ac.png",
+      "sourceSha256": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        1920,
+        1080,
+        3840,
+        2160
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503-attempt-dd3f06c4-88be-4c70-938c-64bd15167676.png",
+      "sha256": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+      "role": "candidate-original",
+      "view": "alerts",
+      "width": 3840,
+      "height": 2160,
+      "format": "PNG",
+      "inspection": "Hash and native dimensions verified with installed Pillow; original not directly viewed."
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\alerts-overview-q97.jpg",
+      "sha256": "a296e57c194f79b0d35801599a0f6cabc152ae1e9c2023ac7696b9041696657e",
+      "role": "native-size-jpeg-overview",
+      "view": "alerts",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503-attempt-dd3f06c4-88be-4c70-938c-64bd15167676.png",
+      "sourceSha256": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+      "width": 3840,
+      "height": 2160,
+      "jpegQuality": 97,
+      "subsampling": 0,
+      "resized": false,
+      "lossless": false
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\alerts-tl.png",
+      "sha256": "6f0967ffd8e1deef56bdf201c176968ada298ef183aa2d8204a6ce0dc433e5c4",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "alerts",
+      "quadrant": "tl",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503-attempt-dd3f06c4-88be-4c70-938c-64bd15167676.png",
+      "sourceSha256": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\alerts-tr.png",
+      "sha256": "7fea052f23350b281f449099fa1767a821c4a948d01871c8a2ffcabebad82cf4",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "alerts",
+      "quadrant": "tr",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503-attempt-dd3f06c4-88be-4c70-938c-64bd15167676.png",
+      "sourceSha256": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        1920,
+        0,
+        3840,
+        1080
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\alerts-bl.png",
+      "sha256": "478b37c35d9997e019cac5ec4a3f675d1be97712fa04554dd2998c902a87d2fa",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "alerts",
+      "quadrant": "bl",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503-attempt-dd3f06c4-88be-4c70-938c-64bd15167676.png",
+      "sourceSha256": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        0,
+        1080,
+        1920,
+        2160
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\alerts-br.png",
+      "sha256": "83596bd9f11412c4c4f9b4260f5f4fe60b48ea2367e29b0d7f00695e72d0173a",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "alerts",
+      "quadrant": "br",
+      "sourceFile": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503-attempt-dd3f06c4-88be-4c70-938c-64bd15167676.png",
+      "sourceSha256": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        1920,
+        1080,
+        3840,
+        2160
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "role": "selected-style-reference-original",
+      "view": "reference",
+      "width": 3840,
+      "height": 2160,
+      "format": "PNG",
+      "inspection": "Hash and native dimensions verified with installed Pillow; original not directly viewed."
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\reference-overview-q97.jpg",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+      "role": "native-size-jpeg-overview",
+      "view": "reference",
+      "sourceFile": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "width": 3840,
+      "height": 2160,
+      "jpegQuality": 97,
+      "subsampling": 0,
+      "resized": false,
+      "lossless": false
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\reference-tl.png",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "reference",
+      "quadrant": "tl",
+      "sourceFile": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\reference-tr.png",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "reference",
+      "quadrant": "tr",
+      "sourceFile": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        1920,
+        0,
+        3840,
+        1080
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\reference-bl.png",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "reference",
+      "quadrant": "bl",
+      "sourceFile": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        0,
+        1080,
+        1920,
+        2160
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\evidence\\reference-br.png",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72",
+      "role": "lossless-native-pixel-quadrant",
+      "view": "reference",
+      "quadrant": "br",
+      "sourceFile": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "width": 1920,
+      "height": 1080,
+      "cropBox": [
+        1920,
+        1080,
+        3840,
+        2160
+      ],
+      "resized": false,
+      "lossless": true,
+      "pixelEqualityVerified": true
+    }
+  ],
+  "qualification": "Only byte hashes, dimensions and crop pixel equality are script-verified; no tool-event provenance claim."
+}

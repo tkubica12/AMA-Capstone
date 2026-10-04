@@ -1,0 +1,118 @@
+{
+  "imageId": "image-ac4ce6ae-5ddc-43a9-8522-a0ca4d4d046a",
+  "attemptId": "attempt-ba21aac5-4d38-46bf-830e-b8f850c1a6e3",
+  "imageHash": "a627849301368e14d2e1544eaa06952b236f3a1645cca22bb6c6ececfbdda2f5",
+  "checker": "carbon-harbor-review-r4-a1 / independent multimodal reviewer",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "fail",
+      "observation": "Substantial invented islands occupy the sea immediately north of Morocco/Algeria, separately from the Balearics offshore Spain. The visible Iberia-to-North-Africa corridor therefore becomes a rocky archipelago rather than the coastline reference's open-water relationship.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-west"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "The Gulf-side Sokhna, Mediterranean Port Said and intermediate Suez markers are distinguishable, but the orange Mediterranean leg reaches the Egyptian coast west of those canal markers instead of passing through their blue connector. The route says via Suez but is not visibly identified as schematic, leaving the depicted land shortcut unresolved.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-east"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "fail",
+      "observation": "Algeria, Libya and Egypt remain connected and largely tan, yet a broad lush ridge belt fills the inland foreground below the Algerian desert and extends eastward. Its forest-like cover is inconsistent with the Sahara-dominated regional reference, even allowing Atlas relief and modest coastal vegetation.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief",
+        "geography-provenance",
+        "selected-layout-reference",
+        "native-terrain"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The relief has readable oblique ridge faces and coastal thickness rather than merely a flat colored map. At Sines, a modeled quay/warehouse scene shows raised walls, roof planes and shadows against the coast; the separate lower installation image is not treated as proof of geometry.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-map-west"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The selected-reference hierarchy is retained with uniform dark header/navigation/inspector chrome, a large continuous central map and localized lower installation card. Native inspector and timeline text make Request evidence, unknown position, documentation and calculation states readable without perspective distortion.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-inspector",
+        "native-state"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "fail",
+      "observation": "The selected SHP-026 inspector presents CBAM exposure (estimate) €40m / year alongside (10–15% scenario), without labeling the EUR 40m as a portfolio hypothesis. Its placement inside the selected shipment's Product & emissions section creates the prohibited shipment-level financial implication, despite the correctly visible synthetic-demo, unknown-position and pending-state labels.",
+      "evidenceIds": [
+        "generated-image",
+        "native-inspector",
+        "native-state"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "selected-layout-reference",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\selected-reference-preview.png",
+      "description": "Inspected selected-reference derivative; authoritative for layout only."
+    },
+    {
+      "id": "native-map-west",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\3-map-west.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,120,1980,1150)."
+    },
+    {
+      "id": "native-map-east",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\3-map-east.png",
+      "description": "Unscaled original-pixel crop: rectangle (1900,130,3050,1400)."
+    },
+    {
+      "id": "native-terrain",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\3-terrain.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,1000,1900,1980)."
+    },
+    {
+      "id": "native-inspector",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\3-inspector.png",
+      "description": "Unscaled original-pixel crop: rectangle (3040,120,3840,1880)."
+    },
+    {
+      "id": "native-state",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\3-native-state-strips.png",
+      "description": "Unscaled montage of the same header and two timeline rectangles specified in review 01."
+    }
+  ],
+  "id": "review-ab83991b-e809-4e1a-8e31-fab721cbb766",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T08:48:45.335Z",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

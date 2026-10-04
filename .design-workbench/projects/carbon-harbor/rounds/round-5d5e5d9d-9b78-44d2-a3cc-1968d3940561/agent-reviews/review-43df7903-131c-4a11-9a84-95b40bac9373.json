@@ -1,0 +1,203 @@
+{
+  "imageId": "image-510c5015-f8fb-423a-9273-e72d83d9f843",
+  "attemptId": "attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca",
+  "imageHash": "ecc6d32380ba25acdc90d54893f39d53af6b508a110cb0301f2a99835863200b",
+  "checker": "declaration-audit-gate iteration attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The candidate retains the reference's dark navy chrome and panels, flat light-text interface, cyan borders/selections and copper consequential annotations. Deep blue water, greener northern relief, warm southern terrain and miniature crane/quay/warehouse models preserve the maritime atlas language. Its declaration panels are a task-specific extension of the same family, not a substituted generic dashboard. Geographic correctness is assessed separately.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-south-east",
+        "reference-1-overview",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "pass",
+      "observation": "The header visibly contains Carbon Harbor, Synthetic demo, Work-Story, portfolio, importer, period, search and Demo User account controls. The navigation follows the canonical ordering, with Declarations highlighted and Settings/Help secondary. Fixed panels, tabs and primary actions share the reference's hierarchy. The bottom strip correctly concerns declaration submission rather than shipment milestones. This is visual coherence, not proof that these controls operate.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "fail",
+      "observation": "The core declaration scenario is visibly present: Annual declaration 2026 Draft v3, readiness and evidence-pack panels, three unresolved shipment lines, separate sign-off/finance sections, simulated connector, current receipt None and distinct example denied/unknown/acknowledged outcomes. However, the sign-off gate merely requires 'authorised reviewer approval'; it does not visibly bind authorised declarant sign-off to this exact v3 revision. The unknown example says 'Reconcile before retry' and assigns Operations Team, but shows no attempt/correlation or retained idempotency identity. Consequently, the named CTO decision about revision-bound permission and idempotent outcome handling is not supported by the displayed construction reference. A draft badge elsewhere does not establish the scope of a grant.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-east",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "fail",
+      "observation": "The shipment register correctly shows SHP-026 as 18,000 t clinker, Ain Sokhna to Barcelona, departed 02 Apr with ETA 12 Apr and position unknown; SHP-031 as planned 6,000 t nitrogen fertilisers Tangier to Sines; and SHP-034 as planned 5,200 t nitrogen fertilisers Odesa to Sines. Importer, annual draft v3 and absent EORI are coherent. Nevertheless, the aggregate evidence panel claims 'Technical validation (not accredited) 3/3 complete', whereas the supplied canonical SHP-034 state explicitly has validation incomplete. The all-three-complete claim contradicts a shared fixture status even though the transport facts agree.",
+      "evidenceIds": [
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "fail",
+      "observation": "The image clearly labels the environment synthetic, distinguishes technical validation from accredited verification, shows verifier evidence 0/3, pending calculations, sign-off not granted, finance not reviewed, a simulated connector and no current receipt. Example acknowledgements are explicitly not current. Two observable problems prevent a full pass: the readiness summary says '3 of 6 complete' although only Shipment data and Installation data are marked complete in its six rows; and the SHP-031 mid-route hull is accompanied only by 'Planned route Tangier → Sines', without an illustrative-model and position-unknown qualification. SHP-034 says illustrative only but likewise lacks a current-position-unknown qualifier. SHP-026's local unknown/AIS-not-connected text does not explicitly cover these other hulls.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "This declaration view does not display an annual finance comparison, component-cost total, savings claim, financial-priority queue or methodology-impact analysis; those conditional clauses are not applicable here. It does show Finance approval as a separate, not-reviewed state rather than conflating it with filing authority. Its evidence panel retains missing accredited evidence, pending calculation and domain-review qualifications, and the footer identifies Demo supplier document v1/page 2. No fabricated liability, realised saving, executed purchase or official factor is displayed.",
+      "evidenceIds": [
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "fail",
+      "observation": "Working-port models and regional context remain recognisable, but the visible white dashed path associated with 'SHP-034 Planned route Odesa → Sines' curves south through the eastern map and ends at the Ain Sokhna node rather than leading west toward Sines. Its visible course also traverses drawn land around Türkiye. 'Illustrative only' qualifies the model but does not identify a nongeographic graph or explicitly schematic connection with these endpoint semantics. This conflicts with the canonical Odesa-to-Sines route and the requirement to preserve credible sea corridors or omit an invalid line.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-east",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native quadrant inspection makes the annual draft heading, revision, masses, dates, unresolved-line count, missing-verifier state, sign-off requirement, Open evidence pack action and disabled Submit declaration explanation readable. Tables and evidence rows remain flat and aligned; the full overview shows no critical-panel overlap or clipping. Receipt None and example-outcome qualifiers are explicit rather than buried in the footer. Quadrant-edge cuts are inspection boundaries, not application clipping. Incorrect counts and missing authority semantics are assessed separately, not treated as typography defects.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\candidate-overview.jpg",
+      "description": "Inspected using the actual image viewer: complete declaration workspace, fixed readiness/evidence panel, floating sign-off gate, right revision inspector, atlas and simulated submission strip.",
+      "sha256": "1bfca4dbe38abb16a8363f5d266ae92a2de4f81d5bb9987c1cfe9a35b26de675"
+    },
+    {
+      "id": "candidate-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\candidate-north-west.png",
+      "description": "Inspected native quadrant: identity and portfolio controls, annual draft heading, six readiness rows, source-document completeness and planned Tangier–Sines hull placement.",
+      "sha256": "d7f07bc9e298561afe35e6cd2462d08e2280eaaea59b530506b8a461951b2a79"
+    },
+    {
+      "id": "candidate-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\candidate-north-east.png",
+      "description": "Inspected native quadrant: importer/period/search/account controls, annual declaration v3 metadata, SHP-026 facts and the Odesa planned-route annotation and white dashed path.",
+      "sha256": "7bfb5fc29c4e02a240b884c35ee50b988ac341bb11950be25e58c9911dd30c59"
+    },
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\candidate-south-west.png",
+      "description": "Inspected native quadrant: technical validation 3/3, accredited verifier evidence 0/3, unresolved evidence-pack categories, active Declarations navigation, current receipt None and no-real-filing disclaimer.",
+      "sha256": "7182dc81566f68dfe9b9bf66f9d8e880e8adde0fbe88f27c756ce6be572ae046"
+    },
+    {
+      "id": "candidate-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\candidate-south-east.png",
+      "description": "Inspected native quadrant: SHP-031/SHP-034 statuses, unresolved-line count, separate finance review, unknown-outcome recovery owner, example acknowledgement, disabled submission and source/version/page footer.",
+      "sha256": "5e992d9641d75e97e29a2e0b500aa0d4e2f36342799b16f43115224f0959447a"
+    },
+    {
+      "id": "reference-1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\reference-1-overview.jpg",
+      "description": "Inspected using the actual image viewer: reference maritime atlas family, navy shell, flat inspector, working-port models, cyan selection and copper route.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "reference-1-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\reference-1-north-west.png",
+      "description": "Inspected native reference quadrant: brand, Synthetic demo/Work/Story language, rail hierarchy, shipment-list styling and western working ports.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\reference-1-north-east.png",
+      "description": "Inspected native reference quadrant: importer/search/account controls, selected-shipment inspector, flat tabs and explicit illustrative-vessel/position-unknown annotation.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-1-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\reference-1-south-west.png",
+      "description": "Inspected native reference quadrant: warm southern relief, secondary Settings/Help navigation and bottom contextual milestone bar.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-1-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\reference-1-south-east.png",
+      "description": "Inspected native reference quadrant: industrial installation model language, copper contextual frame, illustrative-site qualification and evidence-request action.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    },
+    {
+      "id": "score-free-canon",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\declaration-audit-gate-attempt-8c92967d-3ec9-4afd-905c-4eb1869100ca-iteration\\score-free-canon.json",
+      "description": "Read supplied canonical style, shell, fixed port/route identities, synthetic shipment/document states and declaration scenario, including exact-revision authorised declarant sign-off.",
+      "sha256": "aab38480c3a5890b11a10cb2c37d6941737e87cac56405a40142a1ba6a1b6da1"
+    },
+    {
+      "id": "business-purpose",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\business-context.json",
+      "description": "Read supplied original CBAM business journey, executive decisions, separate finance/filing authority, synthetic economics and concept-art evidence boundaries.",
+      "sha256": "40988188ff66e1c8bdab6cddf1e24f1dd6adaa3fa7582daa797fa0af6ee0024f"
+    }
+  ],
+  "id": "review-43df7903-131c-4a11-9a84-95b40bac9373",
+  "actor": "agent-review",
+  "createdAt": "2026-10-04T08:09:36.380Z",
+  "policyHash": "a4349c805d8bd6a6297831ce44b658750f067885b4ee0540efb113a5e1b9d7d2",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

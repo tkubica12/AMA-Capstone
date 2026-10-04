@@ -1,0 +1,204 @@
+{
+  "imageId": "image-54cbd22d-2344-43a4-af3d-4ebb1f2e82c7",
+  "attemptId": "attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc",
+  "imageHash": "51e620309f871f38036856921c27ee7b191a274ea4e92198e968e79d590e27cf",
+  "checker": "technical-process-trace iteration attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The candidate preserves the reference's dark navy chrome, flat light-text panels, cyan selection borders, copper/orange route and attention accents, deep blue water, green northern relief and warm southern terrain. Raised miniature quays, cranes and industrial buildings retain the maritime model language. The trace table and tool inspector extend that family rather than replacing it with an unrelated dashboard.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "reference-1-overview",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "pass",
+      "observation": "Carbon Harbor, Synthetic demo / Work-Story, Cement & nitrogen fertilisers, Demo Iberia Imports, Q2 2026, search and Demo User appear in the header. The navigation follows the canonical sequence and highlights Evidence, while the selected shipment's inspector highlights Trace. The entity list, tab hierarchy, selected table row, status badges and bottom context controls remain coherent. There are no agent chat windows or unrelated branding.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "fail",
+      "observation": "The selected SHP-026 route remains visible behind a floating trace, with a fixed tool/permission inspector and bottom source-to-receipt stages. DEMO-TRACE-026, UTC times, blocked output and Request verifier evidence support observability and recovery. However, the heading promises five responsibilities while the Responsibility column explicitly numbers six: Supplier data, Validation, Emissions calculation, Customs reconciliation, Certificate strategy and Declaration filing. Validation is not visibly grouped under the canonical Supplier Data responsibility. Also, Input (schema) and Output (schema) contain example JSON values, not declared field types or an identified schema contract; calculate_emissions has no visible deterministic/versioned qualification. Consequently the complete named purpose of five bounded responsibilities and inspectable typed deterministic tool use is not satisfied.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "pass",
+      "observation": "The selected list card and inspector agree on SHP-026, 18,000 t clinker, Ain Sokhna (EGY) to Barcelona (ESP), departed 02 Apr 2026 and planned ETA 12 Apr 2026. The tool input repeats SHP-026, clinker and quantity_t: 18000. SHP-031 is 6,000 t nitrogen fertilisers from Tangier to Sines, not departed, with a planned departure; SHP-034 is 5,200 t nitrogen fertilisers from Odesa to Sines and Planned. Demo Sokhna Cement, Demo Iberia Imports and the cement/nitrogen-fertiliser portfolio agree with the canon. No displayed fixture identity, mass, route or transport status contradicts those shared facts.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "pass",
+      "observation": "Synthetic demo appears in the header; the trace is labelled Synthetic trace – not accredited and its details/times are explicitly synthetic. The vessel has a local Illustrative vessel – position unknown callout. Technical validation is Recorded (not accredited), while emissions output is null and blocked for missing verifier evidence. Certificate strategy says Hypothesis only – finance review required; filing is Denied with Sign-off missing (no filing). The footer separately states Annual declaration 2026 draft v3 – sign-off not granted, No executed transactions and Simulated connector – no receipt. These visible qualifiers distinguish technical validation, missing verification, finance review and filing sign-off without asserting legal certification, measured savings or observed AIS.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "business-purpose",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "The relevant finance content is a propose_forecast trace row marked Review required and Hypothesis only – finance review required; it is not an executed purchase or realised benefit. The selected calculation retains a null emissions result, blocked status and missing-verifier-evidence reason, with recovery requesting evidence rather than silently substituting a result. No annual money comparison, component subtotal, financial-priority alert queue or rule-impact analysis is displayed, so those other view-specific clauses do not apply. The artwork does not invent a liability or completed evidence outcome.",
+      "evidenceIds": [
+        "candidate-south-west",
+        "candidate-south-east",
+        "business-purpose",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "pass",
+      "observation": "The visible scene retains western Iberian Sines, Mediterranean Barcelona, Moroccan Tangier, Black Sea Odesa and Egyptian Ain Sokhna/Suez/Port Said relationships. Working-port models remain present rather than being replaced by isolated decorative landmarks. The selected dashed route crosses the Mediterranean water context and is locally labelled Schematic route – illustrative models; actual routing requires domain review. A separate note places Ain Sokhna on the Gulf of Suez with routing via Suez/Port Said. The mid-route ship is explicitly illustrative with position unknown. This is credible contextual schematic geography, not asserted navigation geometry.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-east",
+        "reference-1-overview",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native quadrant inspection makes SHP-026, its mass/route/dates, the trace heading, selected blocked row, correlation ID, UTC times, JSON values, non-accreditation qualifiers and Request verifier evidence action readable. The trace columns are flat and aligned, and status text accompanies icons rather than relying on colour alone. The complete overview shows the floating trace, fixed inspector and bottom stages fitting without critical overlap or clipping. Important synthetic/unknown qualifiers appear beside the affected content, not solely in the footer. This establishes visual readability only, not working interactions or tested accessibility.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\candidate-overview.jpg",
+      "description": "Actually inspected overview: selected SHP-026, maritime context, floating six-row trace, fixed tool inspector and bottom source-to-receipt stages.",
+      "sha256": "9610d5c8e5331bf23064ca277010464a270b8c80a9f4675cf93e7acd42c2fd8f"
+    },
+    {
+      "id": "candidate-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\candidate-north-west.png",
+      "description": "Actually inspected native quadrant: Carbon Harbor identity, synthetic label, portfolio, Evidence selection, SHP-026 and SHP-031 facts, western ports and schematic-route qualification.",
+      "sha256": "08b7da0f2a654e202ca41533c0803c6ec168b194dbebcd8d08db4afab67795cd"
+    },
+    {
+      "id": "candidate-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\candidate-north-east.png",
+      "description": "Actually inspected native quadrant: period/search/account controls, SHP-026 inspector, Trace tab, blocked calculate_emissions, correlation ID and input example.",
+      "sha256": "6e5b62e8053f28e7d2f26145cf6b0a84b9e31a0378a57c1d8475e140109aa84a"
+    },
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\candidate-south-west.png",
+      "description": "Actually inspected native quadrant: SHP-034 facts, six separately numbered Responsibility rows, named tools and statuses, synthetic stage controls and non-accreditation footer.",
+      "sha256": "a740355c2c23e2c82f78439bf959a4395199167c5bda857a39d81f654bcb1fa8"
+    },
+    {
+      "id": "candidate-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\candidate-south-east.png",
+      "description": "Actually inspected native quadrant: trace timestamps and details, null emissions output, missing verifier evidence, permission not granted, recovery action, denied filing and unavailable receipt.",
+      "sha256": "f3ec55d3c6830ca29f2a5a6cb1906e8defa801507d4145822d67960ba6e80e55"
+    },
+    {
+      "id": "reference-1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\reference-1-overview.jpg",
+      "description": "Actually inspected reference overview: navy application shell, maritime relief, miniature working ports, orange schematic route and flat contextual panels.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "reference-1-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\reference-1-north-west.png",
+      "description": "Actually inspected reference native quadrant: identity, synthetic Work/Story wording, portfolio/period controls, cyan list selection and western maritime models.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\reference-1-north-east.png",
+      "description": "Actually inspected reference native quadrant: flat shipment inspector, explicit position unknown, Mediterranean/Black Sea context and industrial port models.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-1-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\reference-1-south-west.png",
+      "description": "Actually inspected reference native quadrant: warm southern terrain, secondary Settings/Help controls and flat bottom milestone language.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-1-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\reference-1-south-east.png",
+      "description": "Actually inspected reference native quadrant: Ain Sokhna industrial context, illustrative installation qualification, pending calculation and request-evidence inspector.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    },
+    {
+      "id": "score-free-canon",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\technical-process-trace-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc-iteration\\score-free-canon.json",
+      "description": "Inspected canonical style, application shell, synthetic fixtures, fixed geographic relationships, trace scenario and artwork-versus-software boundaries.",
+      "sha256": "aab38480c3a5890b11a10cb2c37d6941737e87cac56405a40142a1ba6a1b6da1"
+    },
+    {
+      "id": "business-purpose",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\business-context.json",
+      "description": "Inspected original CBAM business journey, five agent responsibilities, executive decision needs, finance/filing authority boundaries and concept-art limitations.",
+      "sha256": "40988188ff66e1c8bdab6cddf1e24f1dd6adaa3fa7582daa797fa0af6ee0024f"
+    }
+  ],
+  "id": "review-22a829da-5039-41ef-a936-29d07f1e14f8",
+  "actor": "agent-review",
+  "createdAt": "2026-10-04T09:41:13.116Z",
+  "policyHash": "a4349c805d8bd6a6297831ce44b658750f067885b4ee0540efb113a5e1b9d7d2",
+  "verdict": "needs-repair",
+  "noProgress": 1,
+  "improved": false
+}

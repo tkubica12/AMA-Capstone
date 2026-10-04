@@ -1,0 +1,236 @@
+{
+  "workflowRunId": "674035cb-f010-47b1-a4b0-573a25a14ed1",
+  "reviewerLabel": "focus-critic-presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993",
+  "result": {
+    "review": {
+      "imageId": "image-113c303f-97ff-44b4-996f-9c4c78f234de",
+      "attemptId": "attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993",
+      "imageHash": "05ca99c7e707ca588d9606c36c41fcaf86291cc7563a21de18d64c285a75432d",
+      "checker": "focus-critic-presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993",
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "Navy panels, thin cyan borders, light flat typography, copper attention and the stacked Carbon Harbor mark visibly match the selected reference family. The industrial rendering retains its warm metal, mountain and deep-water language. Both overviews and all eight native-pixel quadrants were successfully inspected; all twelve declared evidence hashes match.",
+          "evidenceIds": [
+            "score-free-canon",
+            "candidate-overview",
+            "candidate-north-west",
+            "candidate-north-east",
+            "candidate-south-west",
+            "candidate-south-east",
+            "reference-1-overview",
+            "reference-1-north-west",
+            "reference-1-north-east",
+            "reference-1-south-west",
+            "reference-1-south-east"
+          ]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "pass",
+          "observation": "Carbon Harbor and 'Synthetic demo. Story.' remain visible. Operational rail, shipment register, selectors, search/account and routine inspector are genuinely absent, not blurred or reduced. Inspect assumptions and the footer retain same-app affordances. The presentation override correctly takes precedence over the reference's operational chrome.",
+          "evidenceIds": [
+            "score-free-canon",
+            "business-purpose",
+            "candidate-overview",
+            "candidate-north-west",
+            "candidate-north-east",
+            "candidate-south-east",
+            "reference-1-overview"
+          ]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "fail",
+          "observation": "The dominant conditional EUR6m headline, map-free two-bar chart and adjacent assumptions address the Value chapter. However, 'Import period: Q2 2026' conflicts with the annual framing without identifying Q2 as the internal close, and 'Rule version: CBAM (HS 2523)' supplies a commodity heading rather than a version. The CFO cannot resolve the comparison's scope and the CTO cannot identify its version-controlled basis. Canonical metadata retains Finance/scenario-finance-hypothesis; runtime preservation is not proven by artwork.",
+          "evidenceIds": [
+            "score-free-canon",
+            "business-purpose",
+            "candidate-overview",
+            "candidate-north-east",
+            "candidate-south-east"
+          ]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "pass",
+          "observation": "No shipment ID, mass, named route, departure, ETA or transport status is displayed in this focused financial frame, so none contradicts SHP-026/031/034. The explicit separation from sample shipments preserves the annual scenario's identity. Hidden shipment details are not required here; the reference's decorative rows are not imported into the candidate.",
+          "evidenceIds": [
+            "score-free-canon",
+            "business-purpose",
+            "candidate-overview",
+            "candidate-north-west",
+            "reference-1-north-west",
+            "reference-1-south-west"
+          ]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "fail",
+          "observation": "'Synthetic demo', 'Not realised savings', accredited evidence still required, unvalidated hypothesis totals and 'Forecast review pending / no purchase executed' are readable safeguards. Nevertheless, the separate unqualified 'REAL EVIDENCE / REAL IMPACT' slogan introduces an opposing factual signal beside explicitly synthetic, unvalidated economics. Remove it or clearly label it as aspiration; this frame provides no proof of real evidence or measured impact. No filing receipt, executed purchase or autonomous approval is otherwise depicted.",
+          "evidenceIds": [
+            "business-purpose",
+            "candidate-north-west",
+            "candidate-south-east",
+            "candidate-overview"
+          ]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "fail",
+          "observation": "The linear chart starts at zero and correctly shows 40m versus 34m, with 6m/15% labelled an annual exposure hypothesis rather than sample totals or realised savings. Price reference, evidence eligibility, adjustment review, missing unit price and unvalidated totals are legible. But the assumption block labels the internal Q2 close as 'Import period' despite the annual 2026 claim, and labels HS 2523 as a rule version. These are substantive scope/version defects. 'Not a purchase price' also stops short of explicitly stating no purchase-day repricing.",
+          "evidenceIds": [
+            "score-free-canon",
+            "business-purpose",
+            "candidate-overview",
+            "candidate-north-east",
+            "candidate-south-west",
+            "candidate-south-east"
+          ]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "There is no geographic map, port anchor, route or claimed vessel fix. The industrial waterfront is unlabelled context, not presented as a surveyed location or tracked shipment. The chart is plainly monetary and semantic. Therefore no named coast/port identity is contradicted, and no map is required for this financial chapter.",
+          "evidenceIds": [
+            "score-free-canon",
+            "candidate-overview",
+            "candidate-north-east",
+            "candidate-south-east"
+          ]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native-pixel inspection resolves the headline, EUR-m axis, 40m/34m labels, 6m/15% bracket, category labels, assumption rows, eligibility qualifications, pending gate and Inspect assumptions action. Panels are flat and aligned with no critical overlap or full-frame clipping. Text crossing quadrant boundaries is complete in the overview and adjoining quadrant, not a source-image defect.",
+          "evidenceIds": [
+            "candidate-overview",
+            "candidate-north-west",
+            "candidate-north-east",
+            "candidate-south-west",
+            "candidate-south-east"
+          ]
+        },
+        {
+          "checkId": "presentation-focus-and-hierarchy",
+          "status": "fail",
+          "observation": "The headline is genuinely dominant and operational dashboard clutter is hidden. However, a brightly lit full-height plant and ship occupy much of the right side, adding three competing marketing statements: 'CLEANER TRADE / BRIGHTER TOMORROW', 'LOWER EMISSIONS / STRONGER TRADE' and 'REAL EVIDENCE / REAL IMPACT'. They do not explain the same-portfolio financial comparison and the physical-emissions slogan suggests a different mechanism from evidence-conditioned exposure. Quiet this illustration substantially and remove its slogans while retaining the sharp chart and meaningful assumptions.",
+          "evidenceIds": [
+            "business-purpose",
+            "score-free-canon",
+            "candidate-overview",
+            "candidate-north-east",
+            "candidate-south-east"
+          ]
+        },
+        {
+          "checkId": "presentation-controls-and-reentry",
+          "status": "pass",
+          "observation": "The footer presents Stakes, Evidence, Value, Control, Decision in the canonical order; Value alone is highlighted with 3/5. Back, Pause, Next and the story-context Exit affordance are visible, along with contextual Inspect assumptions. 'View navigation only' is readable plain text beside a list icon, not an off-looking toggle. None implies purchase, approval, filing or rollback. Functional navigation, pause and view-state restoration remain unproven by this static frame.",
+          "evidenceIds": [
+            "score-free-canon",
+            "business-purpose",
+            "candidate-north-east",
+            "candidate-south-west",
+            "candidate-south-east"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "score-free-canon",
+          "kind": "document",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\score-free-canon.json",
+          "sha256": "475d3744381881fd572a394c34880cc95702e662a5833c0ec447d8b3d3da9c04",
+          "description": "Read completely; inspected style, fixtures, annual financial scenario and revised five-chapter presentation contract. SHA-256 verified."
+        },
+        {
+          "id": "business-purpose",
+          "kind": "document",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\design-revisions\\design-3689a668-59f1-4e4f-98a3-ae59a1fb1a04\\focus-business-context.json",
+          "sha256": "e05f722ea45e1ee2692151ac54a76b26a0d4bdfa72bf233d9990209950f0ecf9",
+          "description": "Read completely; inspected CFO-sponsored purpose, conditional economics, internal-close distinction, authority boundaries and audience-focus scope. SHA-256 verified."
+        },
+        {
+          "id": "candidate-overview",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\candidate-overview.jpg",
+          "sha256": "34abbbe32c63fd5dfd2ead3f3475c2ae9e9b937ee27b28b491ce32995f6aa19b",
+          "description": "Successfully viewed native-size 3840x2160 JPEG overview, no resize; inspected full composition, chart, assumptions, factory and footer. SHA-256 verified."
+        },
+        {
+          "id": "candidate-north-west",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\candidate-north-west.png",
+          "sha256": "644dd501abe00b1eca6ebc998d28b246c2f2afe47cd1af2a9cb40b2b14332237",
+          "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant; inspected identity, synthetic Story context, dominant conditional claim and annual/sample distinction. SHA-256 verified."
+        },
+        {
+          "id": "candidate-north-east",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\candidate-north-east.png",
+          "sha256": "d898e64038683ab5309f84ae71fba7a6741ef8bdcf4ff580c54cc3a8f72ab09e",
+          "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant; inspected prominent plant, upper slogans, Inspect assumptions and upper assumption values. SHA-256 verified."
+        },
+        {
+          "id": "candidate-south-west",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\candidate-south-west.png",
+          "sha256": "cc5834c5e0052e4cc4721098d19a4d79168eefbd89bd78afe1b5bb4b8ee97416",
+          "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant; inspected zero baseline, chart categories, adjacent qualifications and highlighted Value 3/5. SHA-256 verified."
+        },
+        {
+          "id": "candidate-south-east",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\candidate-south-east.png",
+          "sha256": "e46dbd41f43ad2125d68db3bd7990f3ddc62bef23c4f13c34ca646d9f1604fdd",
+          "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant; inspected price/eligibility caveats, pending/no-purchase gate, real-impact slogan and presenter controls. SHA-256 verified."
+        },
+        {
+          "id": "reference-1-overview",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\reference-1-overview.jpg",
+          "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+          "description": "Successfully viewed native-size 3840x2160 JPEG overview, no resize; selected visual-family source hash 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968. SHA-256 verified."
+        },
+        {
+          "id": "reference-1-north-west",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\reference-1-north-west.png",
+          "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c",
+          "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant; inspected product mark, navy/cyan shell, shipment list and western maritime terrain/model language. SHA-256 verified."
+        },
+        {
+          "id": "reference-1-north-east",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\reference-1-north-east.png",
+          "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561",
+          "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant; inspected light-text inspector, cyan selection, pending/unknown status language and eastern maritime context. SHA-256 verified."
+        },
+        {
+          "id": "reference-1-south-west",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\reference-1-south-west.png",
+          "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e",
+          "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant; inspected warm southern relief, secondary navigation, decorative list rows and bottom-context styling. SHA-256 verified."
+        },
+        {
+          "id": "reference-1-south-east",
+          "kind": "image",
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-cfo-value-attempt-3d8a886d-b857-4a60-a8dd-b02c18d0b993-iteration\\reference-1-south-east.png",
+          "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72",
+          "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant; inspected industrial installation rendering, illustrative-site qualification, copper attention and missing-evidence panel. SHA-256 verified."
+        }
+      ]
+    },
+    "businessAssessment": "The CEO-facing conditional value claim is strong, and the CFO receives a readable, correctly scaled comparison with meaningful safeguards. The annual/import-period ambiguity and false rule-version field prevent a defensible reproducible comparison. The prominent plant and unsupported real-impact slogan dilute the shared evidence-to-value story. This is concept-art evidence, not proof of savings, accreditation, controls or integrations.",
+    "repairRecommendations": [
+      "Separate annual 2026 portfolio/import scope from 'Internal close: Q2 2026'; make clear that both bars use identical import-period assumptions.",
+      "Replace 'Rule version: CBAM (HS 2523)' with an identified shared illustrative rule revision, or explicitly state that the revision is not supplied. Do not use a product heading as a version or silently narrow the portfolio.",
+      "State explicitly that both scenarios use the same illustrative 2026 import-quarter certificate-price reference, with no purchase-day repricing; retain the missing-unit-price and unvalidated-total qualifications.",
+      "Remove the three marketing slogans, especially 'REAL EVIDENCE / REAL IMPACT'. Subdue the large plant/ship illustration so it provides quiet maritime context rather than a competing physical-emissions narrative.",
+      "Preserve the readable hypothesis headline, zero-based chart, adjacent authority/evidence caveats, Inspect assumptions action and correct Value 3/5 view-only navigation."
+    ]
+  }
+}

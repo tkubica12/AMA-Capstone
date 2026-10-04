@@ -1,0 +1,146 @@
+{
+  "imageId": "image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78",
+  "attemptId": "attempt-09c98c4f-6fb8-45c9-a5fb-34a24d251952",
+  "imageHash": "4651c62eb7498b640682f3ac173921efc81764b9305c14a03032abc79bc00fb0",
+  "checker": "carbon-harbor-blind-r5-a5",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The continuous oblique map retains recognizable Iberia, Italy's boot and separate Sicily, Greece and its islands, Turkey below the Black Sea, and a connected northern African shore. The Adriatic, Mediterranean and Black Sea remain distinct in the visible portion. Eastern regions hidden by the inspector are not counted as missing countries. Generalized relief and perspective are not exact coastline geometry.",
+      "evidenceIds": [
+        "r5-a5-726-overview",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "Sines, Barcelona, Tangier and Odesa anchors are on their appropriate coasts; Ain Sokhna is west of the Gulf of Suez, south of Port Said, with the route proceeding through the Suez connector and the inspector saying Via Suez (Mediterranean). However, the enlarged on-map industrial models are not visibly identified as illustrative. The full view and native caption areas show only Illustrative vessel - position unknown at the ship, and illustrative scale / Not a surveyed site confined to the lower installation card. Neither qualifies the other on-map port models.",
+      "evidenceIds": [
+        "r5-a5-726-overview",
+        "r5-a5-726-ports",
+        "r5-a5-726-ui",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "Algeria, Libya and Egypt inland are predominantly ochre, sandy and rocky, without a broad invented forest belt. Green relief is concentrated in Europe and limited coastal or western Moroccan areas. Northern Africa remains connected and occupies a substantial but slightly less foreground area than the selected layout; it is not removed. This is an idealized regional comparison, not current vegetation verification.",
+      "evidenceIds": [
+        "r5-a5-726-overview",
+        "r5-a5-reference-overview",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The map has coherent oblique terrain relief. All five native port crops show raised quay edges, cranes, silo or warehouse volumes and berthed hulls, with contact darkening and consistent water/ground shadows. Multiple industrial mini-scenes make depth readable beyond the selected reference's lone on-map Sines model; the lower photograph is not used as proof of modeled map geometry.",
+      "evidenceIds": [
+        "r5-a5-726-overview",
+        "r5-a5-726-ports",
+        "r5-a5-reference-overview"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "A compact dark header and left shipment selector frame the large continuous map. The right dark inspector remains sharp and readable, including SHP-026, 18,000 t, Position unknown, planned ETA, CBAM calculation Pending and Request evidence. The lower card is a compact selected-installation photo, not a full-width dashboard; the timeline is narrow. No neon bloom, mixed light/dark chrome or large perspective-laid working text is introduced.",
+      "evidenceIds": [
+        "r5-a5-726-overview",
+        "r5-a5-726-ui",
+        "r5-a5-reference-overview"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo. Work / Story. is visible in the header. Departure and planned arrival are distinct from Documentation Missing and CBAM calculation Pending. The inspector explicitly states Position unknown and the sea ship's complete local label reads Illustrative vessel - position unknown. Goods quantity is 18,000 t; emissions is a dash, not a fabricated verified value. No EUR 40m, saving percentage, target percentage, complete landed-cost claim or freight/embedded-emissions sum is shown.",
+      "evidenceIds": [
+        "r5-a5-726-ui",
+        "r5-a5-726-ports",
+        "r5-a5-726-overview"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "All five named anchors have discernible working industrial mini-scenes, and the sea vessel has a complete illustrative/unknown-position label. But Sines is not visibly modestly smaller overall: its approximate complete industrial envelope is [737,613,1027,805], about 290 x 192 native px, versus the selected reference [734,624,1027,817], about 293 x 193 px. Separate heritage, labels and rings are excluded; edge uncertainty is approximately 8 px. The quay span and industrial height are effectively reference-sized under comparable map framing. Also, no whole-map illustrative-scale qualification is visible.",
+      "evidenceIds": [
+        "r5-a5-726-ports",
+        "r5-a5-726-ui",
+        "r5-a5-726-overview",
+        "r5-a5-sines-comparison",
+        "r5-a5-reference-sines"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "fail",
+      "observation": "Tangier has a white medina behind the working cranes and Odesa has a slim white/red port lighthouse. Barcelona instead has a large fortified hillside town with several tall square towers and a conspicuous narrow spire, not a small low Montjuic fortress; Sines shows a dome-topped tower and a white hillside settlement rather than the required low medieval cliff-top castle silhouette. These architectural layers are not all appropriately recognizable or subordinate. There is also no applicable whole-map illustrative regional-context caption; the vessel and photo qualifications are local only.",
+      "evidenceIds": [
+        "r5-a5-726-ports",
+        "r5-a5-726-ui",
+        "r5-a5-726-overview",
+        "sines-castle",
+        "barcelona-montjuic",
+        "tangier-cape-spartel",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r5-a5-726-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\output-image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78.jpg",
+      "description": "Successfully viewed unchanged-dimension 3840x2160 quality-97 JPEG overview derived from this review's hash-verified original PNG. The original oversized PNG was not directly viewed.",
+      "sha256": "6616bcb2743d1def0510c412485f1e3a8406a19071c927bdf6c790a378df6792"
+    },
+    {
+      "id": "r5-a5-726-ports",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-ports-sheet.png",
+      "description": "Successfully viewed identity-labeled sheet of six lossless original-density crops: five complete working ports with regional context and Suez anchor relationships, plus sea vessel and complete local label. Pixels pasted 1:1 with labels outside the image regions.",
+      "sha256": "bae08b454deec2661fb6a64e0cb83b9fb0829c37083d27189d7eba542676195f"
+    },
+    {
+      "id": "r5-a5-726-ui",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-ui-sheet.png",
+      "description": "Successfully viewed lossless native sheet showing all working inspector content and main action, synthetic/demo header, independent transport/documentation/calculation states, lower-left and central map caption areas, and complete selected-card qualification text. Inspector sheet truncates only its last 30 source pixels of lower border; planned ETA is complete in the inspector rather than the split timeline crop.",
+      "sha256": "2cfc41b07e6012b3a99c280cc87860c07de9c0a0822fce7b1bd5cdc1d91de8ab"
+    },
+    {
+      "id": "r5-a5-reference-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\selected-reference.jpg",
+      "description": "Successfully viewed selected reference image-dccc0cae-2266-4d81-994c-669c589cd4f3 as an unchanged-dimension quality-97 JPEG overview; original hash 53bc4d124d873d72f7772476ed584516d4229e2736911eca80ba688393d324d9 verified.",
+      "sha256": "c3414c0caa71afeeaf22891edce826314d2ed6858a4dd76bc233928937627820"
+    },
+    {
+      "id": "r5-a5-reference-sines",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\selected-reference-sines-sheet.png",
+      "description": "Successfully viewed selected-reference lossless native Sines crop [710,560,1380,880] with complete industrial geometry. Separate annotation text is excluded from object measurements. The long margin hash runs beyond the narrow sheet; full verified identity is preserved in the manifest and comparison sheet.",
+      "sha256": "62694dfcc3db668b55e83d12908edfdceb60ca1c346ba6f3ab6604da3a58864b"
+    },
+    {
+      "id": "r5-a5-sines-comparison",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\sines-native-comparison.png",
+      "description": "Successfully viewed 1:1 side-by-side native Sines crops for the selected reference and exactly the three packet outputs, with full image/hash identity in external margins. Approximate complete industrial bounds, uncertainty and camera assessment are recorded in inspected-evidence.json.",
+      "sha256": "c7131f7eb6672cffb82e1d354bcbf8cf4ca093c19c99410496821343e9ddfbe6"
+    }
+  ],
+  "id": "review-aa638a26-4fee-437e-99bf-07c605861a29",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T18:42:20.112Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 2,
+  "improved": false
+}

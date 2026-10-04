@@ -1,0 +1,87 @@
+{
+  "imageId": "image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78",
+  "attemptId": "attempt-d7761f36-9b6c-4a93-a947-c7a4971f8e45",
+  "imageHash": "bfe50dabe262ec7e8dda3ebc356a31d7cf16b4bdf73a8bf27ad83a32d0ceed30",
+  "checker": "carbon-harbor-blind-r5-a1",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "Iberia, Italy, Greece, Turkey and the Black Sea maintain recognizable coastal relationships under the map's common oblique perspective. A native Sicily crop verifies the narrow sea separation from Calabria, and the Moroccan-to-Egyptian foreground remains one continent rather than separate diorama tiles.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "The western and Odesa anchors remain on their appropriate country/coast regions, and Sokhna is south of Port Said and Suez, west of the Sinai-side watercourse. The orange sea route is explicitly schematic, the inspector names Via Suez, and the illustrative-model/card labels do not claim surveyed geometry or a direct navigable land crossing.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "Algeria, Libya and Egypt remain a broad continuous ochre desert foreground with dry relief. Coastal Morocco has limited green hills, but there is no invented inland forest belt, and the continent is not removed or drastically reduced relative to the selected layout.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The map is coherently oblique and the port scenes add unmistakable vertical cranes, warehouse walls and silos. Native Sines and Tangier crops show quays with shaded base contact and vessels alongside; this is visible modeled geometry independently of the lower installation photo.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The dark header, left navigation/list, central map and right inspector preserve the selected reference's working hierarchy. Request evidence and the transport/documentation/calculation states are legible in native crops; the lower installation card stays compact and does not become a fixed broad dashboard.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo is visible in the header, while the inspector and bottom strip independently show Departed/In transit, Position unknown, Documentation Missing and CBAM calculation Pending. The illustrative vessel has an adjacent unknown-position disclaimer; 18,000 t is explicitly goods quantity, with no numeric emissions or unsupported financial guarantee.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "The five named anchors each have an on-map port assembly with vertical structures, and the route ship's local illustrative/unknown-position label is readable. Sines' quay-and-vessel footprint is wider than the reference's original port footprint and its cliff-town ensemble extends it further; shrink the port assembly instead of enlarging the Portuguese coastal scene.",
+      "evidenceIds": [
+        "generated-image"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "fail",
+      "observation": "Tangier's white medina and Odesa's slim white lighthouse are readable, and Sines has a cliff-top medieval motif. Barcelona's backdrop instead presents a tall crenellated tower-castle above the port, not the specified low Montjuic hill fortress; replace that generic medieval silhouette with a subordinate broad, low fortress.",
+      "evidenceIds": [
+        "generated-image",
+        "barcelona-montjuic",
+        "sines-castle",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [],
+  "id": "review-67c57f9b-87ac-4204-b4ed-cb64bf478e04",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T17:00:39.579Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

@@ -1,0 +1,331 @@
+{
+  "expectedRevision": 200,
+  "roundId": "round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2",
+  "reviews": [
+    {
+      "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+      "attemptId": "attempt-6730dc42-324d-460d-b64d-7e1c5455c28b",
+      "imageHash": "a712e3252fdefbc0cbb1bada41427780ea5ec4d5b7be76d7ea9953ebca27d9f3",
+      "checker": "materials-blind-a2",
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "Full composition and native quadrants retain the selected reference's navy chrome, narrow light typography, cyan selection outlines, copper route/callout borders, blue water, softly lit relief and miniature working quays. The lower-right installation card uses the same flat caption and illustrative-model treatment. This is a visual-family finding, not approval or a craft score.",
+          "evidenceIds": ["view-01-overview", "view-01-tl", "view-01-br", "reference-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "pass",
+          "observation": "The header reads Carbon Harbor, Synthetic demo, Work/Story, portfolio, Demo Iberia Imports, period, search and account in the canonical order. Across the left native quadrants the rail reads World, Shipments, Installations, Documents, Trade, Evidence, Finance, Alerts, Insights and Declarations, with World highlighted and Settings/Help secondary. The right port inspector preserves the reference's overview/documents/calculations/finance/activity/trace hierarchy.",
+          "evidenceIds": ["view-01-tl", "view-01-tr", "view-01-bl", "reference-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "fail",
+          "observation": "Tangier is selected, SHP-031 has a list alternative and the enlarged representative installation is useful, but the central composition still stretches from Atlantic Iberia to Ukraine and Ain Sokhna, essentially the selected overview framing rather than the required modestly zoomed/rotated western port view. No camera-reset affordance is visible in the full composition or any quadrant. Retain the list, Tangier inspector and qualified installation card; reframe the scene around Tangier/Sines/Barcelona and add a readable Reset view control. Static art cannot establish actual camera operation.",
+          "evidenceIds": ["view-01-overview", "view-01-tl", "view-01-tr", "view-01-bl", "view-01-br", "reference-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "pass",
+          "observation": "The left list shows SHP-026 as 18,000 t clinker, Ain Sokhna to Barcelona, departed 02 Apr 2026; SHP-031 as 6,000 t nitrogen fertilisers, Tangier to Sines, planned 08 Apr; and SHP-034 as 5,200 t nitrogen fertilisers, Odesa to Sines, planned. The Tangier inspector repeats SHP-031's planned departure 08 Apr and ETA 15 Apr, Morocco customs origin and Demo Tangier Fertilisers. Tangier's displayed 35.787 N, 5.799 W agrees with the canon. The 03 Apr demo snapshot, importer and product scope also agree.",
+          "evidenceIds": ["view-01-tl", "view-01-tr", "view-01-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "fail",
+          "observation": "The right inspector correctly says Planned, Position unknown and Tracking source Not connected, and the installation is explicitly illustrative/not surveyed. However, the bottom-left timeline assigns the reference's green completed-departure check to Departure (planned) 08 Apr 2026 even though the visible demo snapshot is 03 Apr 2026; its bright active In transit ring also sits beside Not started. Replace those two milestone glyphs with clearly pending/planned outlines while preserving the readable planned dates and unknown-position wording. Do not imply a completed future departure or actual AIS.",
+          "evidenceIds": ["view-01-tr", "view-01-bl", "view-01-br", "reference-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "This port view does not display an annual finance comparison or cost subtotal, so those clauses do not apply. Its relevant evidence state is Supplier documents requested, with CN classification Pending and emissions/calculation Not started rather than a verified result. Demo Tangier Fertilisers and Morocco customs origin are kept distinct from transport milestones; no saving, payable liability, accredited verification or filing outcome is displayed.",
+          "evidenceIds": ["view-01-tr", "view-01-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "At the reference-art level, Sines sits on western Iberia, Barcelona on its Mediterranean side, Tangier south of Iberia and Odesa beside the Black Sea. Tangier retains cranes, warehouses, berth and separate white medina context; Cape Spartel is on a separate headland, not substituted for the quay. The orange Tangier/Sines connection is over water and explicitly Schematic planned route. These are credible labelled schematic relationships, not surveyed port geometry or a navigable sea chart.",
+          "evidenceIds": ["view-01-overview", "view-01-tl", "view-01-tr", "view-01-bl", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native crops make Tangier, the SHP-031 6,000 t selection, planned dates, Position unknown, Not connected, Supplier documents requested, View linked shipment and the not-surveyed qualification readable. Panels and rows remain flat and aligned with no critically clipped content in the full image. The tiny stray glyphs before SHP-026's left-list date do not prevent reading 02 Apr 2026; remove them in exact-copy production. The planned-milestone semantic defect is recorded separately, not excused by legibility.",
+          "evidenceIds": ["view-01-tl", "view-01-tr", "view-01-bl", "view-01-br", "view-01-overview"]
+        }
+      ],
+      "evidence": [
+        {"id":"view-01-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-overview.jpg","description":"Actually inspected 3840x2160 quality-97 JPEG derivative, no resizing. Bound original PNG was hash/dimension verified, not directly viewed.","sha256":"e7819105658dc268b696e31f9aebbb2ef27e24c3a758eef3b36cb02fd098b8ec"},
+        {"id":"view-01-tl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-tl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,0,1920,1080].","sha256":"29133540517640247e682690827bff6b28a3532232937e5ab8f1ab89b95e203c"},
+        {"id":"view-01-tr","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-tr.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,0,3840,1080].","sha256":"7c1e791ca8970fb48f69729a7d57fb5f433551df49721f5148aa9f4fb3a4fbf4"},
+        {"id":"view-01-bl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-bl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,1080,1920,2160].","sha256":"d7fcb45ac5b614aa08a9481382b08f6ecf8523bea6a842e06619fb2be8976515"},
+        {"id":"view-01-br","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-01-br.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,1080,3840,2160].","sha256":"cf1bc1b4979dfdfbbacd79526748a2ca9801637d81cc07cec362b4a331043c15"},
+        {"id":"reference-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\reference-overview.jpg","description":"Actually inspected native-dimension quality-97 JPEG overview of the selected reference; all four lossless quadrants also inspected. Reference original hash 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968 and 3840x2160 dimensions verified; no direct PNG view claimed.","sha256":"fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"},
+        {"id":"blind-canonical-specification-177","kind":"document","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\blind-packets\\materials-01-a2-canon-blind.json","description":"Actually read score-free canonical firstBatch scenarios, common shell order, applicable scene and synthetic fixture facts. Policy original-specification locator is provenance only and was not opened.","sha256":"de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab"}
+      ]
+    },
+    {
+      "imageId": "image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2",
+      "attemptId": "attempt-6eb0c138-8f5c-4f37-9794-cd5fadc78f57",
+      "imageHash": "f45b0277e2a7d86299a5ec27e59d2d28fec166ca4200198d4265744471719111",
+      "checker": "materials-blind-a2",
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The full view and native crops preserve the reference's dark maritime shell, blue water, warm relief, softly shaded raised quays, light flat UI and restrained cyan/copper selection language. The bottom-left industrial detail card matches the reference's material and caption hierarchy. This does not establish functioning 3D or acceptance.",
+          "evidenceIds": ["view-02-overview", "view-02-tl", "view-02-bl", "reference-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "fail",
+          "observation": "Header controls are in canonical order and Shipments is correctly highlighted, but the rail jumps from Evidence directly to Alerts, then Insights and Declarations: Finance is missing, and the familiar Finance landmark icon is relabelled Alerts in the bottom-left quadrant. Restore the distinct Finance item between Evidence and Alerts and the alert bell, keeping the selected shipment, header, inspector and otherwise correct ordering unchanged.",
+          "evidenceIds": ["view-02-tl", "view-02-tr", "view-02-bl", "view-02-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "This view is specifically SHP-026 tracking plus declaration readiness, not an unmodified World page: Shipments is active, the three-row register selects Demo Vessel 026, the route context accompanies an inspector, and the bottom bar distinguishes physical departure/current position/ETA from missing documentation, pending calculation and declaration draft v3. The inspector links Annual declaration 2026, simulated connector, absent filing and exact-revision declarant sign-off.",
+          "evidenceIds": ["view-02-overview", "view-02-tl", "view-02-tr", "view-02-bl", "view-02-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "pass",
+          "observation": "SHP-026 is Demo Vessel 026, 18,000 t clinker, Ain Sokhna to Barcelona, departed 02 Apr with planned ETA 12 Apr; CN-like displayed code 2523 10 00 and snapshot 03 Apr agree with the fixture. SHP-031 remains planned 6,000 t nitrogen fertilisers Tangier to Sines, 08 Apr/15 Apr; SHP-034 remains planned 5,200 t nitrogen fertilisers Odesa to Sines. Demo Sokhna Cement appears on the installation card. The additional SHP-034 planned dates are not treated as a contradiction with unspecified canonical dates.",
+          "evidenceIds": ["view-02-tl", "view-02-tr", "view-02-bl", "view-02-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "The mid-route hull is directly labelled Illustrative vessel - position unknown; inspector and timeline say AIS not connected. Annual declaration 2026 is Draft v3, Sign-off required, Simulated connector and Not filed, with a subdued Submit for filing affordance and separate authorised declarant sign-off on the exact revision. Missing verifier evidence and Pending calculation are not promoted to legal verification. These displayed boundaries do not prove runtime enforcement or a real connector.",
+          "evidenceIds": ["view-02-tr", "view-02-bl", "view-02-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "The lower-right component table explicitly uses EUR: goods 1,350,000 and freight 90,000 are Synthetic demo estimate; CBAM 420,000 is Illustrative planning estimate. Landed total is a dash with Incomplete (not authoritative), not the 1,860,000 component sum asserted as full cost. Emissions remain Pending with tCO2e separate from 18,000 t goods, and filing readiness remains separate from physical departure. No annual savings comparison appears here.",
+          "evidenceIds": ["view-02-tr", "view-02-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "The labelled atlas retains western Sines, Mediterranean Barcelona, Moroccan Tangier, Black Sea Odesa and Egyptian Ain Sokhna context rather than relocating the selected shipment to an unrelated port. Its sea connection and hull carry explicit schematic/illustrative qualifications; the main Mediterranean dashed section lies over water. Quays/cranes/silos remain working-port miniatures. This pass is for schematic reference integrity, not exact surveyed coastlines, port model coordinates or actual vessel navigation.",
+          "evidenceIds": ["view-02-overview", "view-02-tl", "view-02-tr", "view-02-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "All four native quadrants make the 18,000 t selection, 02 Apr departure, planned 12 Apr ETA, unknown-position/AIS qualifiers, monetary components, incomplete-total caveat, Draft v3 and exact-revision sign-off note legible. Flat tables and inspector sections do not overlap; the installation callout does not obscure critical route or readiness labels. The inactive filing control remains readable rather than implying a completed action. The missing Finance rail entry is a shell defect, not hidden by a legibility pass.",
+          "evidenceIds": ["view-02-tl", "view-02-tr", "view-02-bl", "view-02-br", "view-02-overview"]
+        }
+      ],
+      "evidence": [
+        {"id":"view-02-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-02-overview.jpg","description":"Actually inspected 3840x2160 quality-97 JPEG derivative, no resizing. Bound original PNG was hash/dimension verified, not directly viewed.","sha256":"bf40853659b33c67557a46d64a038403ced3acdcf880409dddb2275b4c6da10c"},
+        {"id":"view-02-tl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-02-tl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,0,1920,1080].","sha256":"11ef0c4843a33bbfa5c900bce2302f6c4664a17fd2106797b272a576d4be3630"},
+        {"id":"view-02-tr","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-02-tr.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,0,3840,1080].","sha256":"2343927a754e615ae5fc2d555697431abbafc1bd472813f1bec5017d8b73fe32"},
+        {"id":"view-02-bl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-02-bl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,1080,1920,2160].","sha256":"24afa37b9b0599519eec249f22605c6140f61e3d1afc6135316411f605fdb833"},
+        {"id":"view-02-br","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-02-br.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,1080,3840,2160].","sha256":"9a917e13d36e02f02e4aaa1cb72c99422f4756baa9cf505a9f2e977050b94a3d"},
+        {"id":"reference-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\reference-overview.jpg","description":"Actually inspected native-dimension quality-97 JPEG overview of the selected reference; all four lossless quadrants also inspected. Reference original hash 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968 and 3840x2160 dimensions verified; no direct PNG view claimed.","sha256":"fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"},
+        {"id":"blind-canonical-specification-177","kind":"document","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\blind-packets\\materials-01-a2-canon-blind.json","description":"Actually read score-free canonical firstBatch scenarios, common shell order, applicable scene and synthetic fixture facts. Policy original-specification locator is provenance only and was not opened.","sha256":"de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab"}
+      ]
+    },
+    {
+      "imageId": "image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78",
+      "attemptId": "attempt-10339cbc-e1c3-4143-8c3b-44ae65a271da",
+      "imageHash": "9faa037b911b61f8c79ac5989a5d71a2213af896f71b833ca8ea91e3419f93e8",
+      "checker": "materials-blind-a2",
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The precise nonmap page retains the reference's navy panels, restrained cyan selection, copper warning frames, flat light typography and aligned component rows. Hiding the atlas is appropriate for this financial task; the miniature vessel thumbnails and inspector preserve the application family without forcing geographic scenery behind the ledger.",
+          "evidenceIds": ["view-03-overview", "view-03-tl", "view-03-br", "reference-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "fail",
+          "observation": "The top identity/demo/Work-Story/portfolio/importer/period/search/account order is coherent, but the rail highlights Evidence on a Finance / Scenario comparison page. Finance is absent entirely between Evidence and Alerts. Add the canonical Finance entry and highlight only it, retaining the existing comparison, scope controls, shipment list, account and finance-review inspector.",
+          "evidenceIds": ["view-03-tl", "view-03-tr", "view-03-bl", "view-03-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "The central Annual CBAM cost scenario for same portfolio (2026) combines a two-bar comparison, annual/importer/internal-close controls, eligibility/price/uncertainty assumptions and a separately labelled SHP-026 component ledger. A right-side Finance status Review required, Request finance review and locked Approve plan support the named finance-review task. No geographic map is required; the bottom context is annual scenario rather than shipment milestones.",
+          "evidenceIds": ["view-03-overview", "view-03-tl", "view-03-tr", "view-03-bl", "view-03-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "fail",
+          "observation": "Masses/products/routes and SHP-026's 02 Apr departure/12 Apr planned ETA agree, as do the 1,350,000/90,000/420,000 EUR component values and annual hypotheses. However, the bottom-right Counterparties row identifies the SHP-026 Supplier / Installation as Ain Sokhna Cement Co., not canonical Demo Sokhna Cement as used in the tracking and alert materials. Replace only that supplier name with Demo Sokhna Cement; preserve Ain Sokhna as the loading port, the importer and all correct quantities.",
+          "evidenceIds": ["view-03-tl", "view-03-tr", "view-03-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "The chart labels Baseline hypothesis and Improved-evidence hypothesis, with an adjacent prominent Illustrative annual scenario - not realised savings caveat. Assumptions explicitly state verifier evidence missing, technical validation insufficient and not AI-certified. The financial inspector requests review and locks approval behind Permission required; no executed purchase, filed receipt or official obligation is claimed. The right shipment's unknown position/AIS not connected remain separate from finance.",
+          "evidenceIds": ["view-03-tl", "view-03-tr", "view-03-bl", "view-03-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "fail",
+          "observation": "The textual semantics are largely correct: EUR 40m/34m and 6m/15% are hypothetical same-annual-portfolio targets, not the sample-shipment sum; import-quarter pricing, missing eligible evidence, uncertainty and an incomplete non-landed subtotal are readable. But the chart encodes a different quantity: in the native top-left crop the 40m bar top is y806, the 30m grid approximately y875, while the bar labelled EUR 34m starts at y857, approximately 32.6m on that same scale. The orange difference guide also lands there. Move the scenario bar/guide upward about ten native pixels to the actual 34m level, preserving labels and caveats so the visual difference is 6m/15%, not about 7.4m.",
+          "evidenceIds": ["view-03-tl", "view-03-bl", "view-03-tr", "view-03-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "This is visibly a nongeographic finance workspace: a EUR comparison chart, assumptions and component ledger, not an atlas or physical installation graph. Geography and camera controls are not required, and none of its analytical relationships are claimed as physical routes. The quantitative bar-height inconsistency is explicitly failed under financial semantics; this applicability pass does not validate that numerical encoding.",
+          "evidenceIds": ["view-03-overview", "view-03-tl", "view-03-bl", "view-03-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native crops clearly expose the 40m/34m/6m/15% labels, annual scope, Q2 internal close, non-realised-savings caveat, accredited-evidence condition, import-quarter price reference, uncertainty and review action. The ledger's Total (incomplete) dash and not-a-landed-cost qualification are not tiny illegible excuses. Chart, document-like assumptions and inspector stay flat and aligned without critical clipping. Numerical encoding and supplier/shell defects are recorded separately.",
+          "evidenceIds": ["view-03-tl", "view-03-tr", "view-03-bl", "view-03-br", "view-03-overview"]
+        }
+      ],
+      "evidence": [
+        {"id":"view-03-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-03-overview.jpg","description":"Actually inspected 3840x2160 quality-97 JPEG derivative, no resizing. Bound original PNG was hash/dimension verified, not directly viewed.","sha256":"253282484220a5e4751815f8656e624cac5d1f4406f997ea7b1a68708a937bf9"},
+        {"id":"view-03-tl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-03-tl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,0,1920,1080]; chart bar endpoints additionally checked using existing Pillow pixel values.","sha256":"98c4d83be2eb56783624fdda86962c0fab43459e9e3153e2798280af5a306acc"},
+        {"id":"view-03-tr","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-03-tr.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,0,3840,1080].","sha256":"d804e675a1e0c1243b7f508c51d14e233c5e1f54edeb2e466377258e86863640"},
+        {"id":"view-03-bl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-03-bl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,1080,1920,2160]; chart baseline continuation additionally checked using existing Pillow pixel values.","sha256":"1c29a830f5debad4759852c7308857a79d0c33ce0feef1a4633690cdb0e72546"},
+        {"id":"view-03-br","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-03-br.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,1080,3840,2160].","sha256":"6023fab1ad70ce2c85feee927a460f014fba566bc6300b9fd85b77825be4a54b"},
+        {"id":"reference-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\reference-overview.jpg","description":"Actually inspected native-dimension quality-97 JPEG overview of the selected reference; all four lossless quadrants also inspected. Reference original hash 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968 and 3840x2160 dimensions verified; no direct PNG view claimed.","sha256":"fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"},
+        {"id":"blind-canonical-specification-177","kind":"document","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\blind-packets\\materials-01-a2-canon-blind.json","description":"Actually read score-free canonical firstBatch scenarios, common shell order, applicable scene and synthetic fixture facts. Policy original-specification locator is provenance only and was not opened.","sha256":"de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab"}
+      ]
+    },
+    {
+      "imageId": "image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503",
+      "attemptId": "attempt-8adddfa3-0bec-4804-b19f-6242889f06f5",
+      "imageHash": "d943276e6c7ad1219c5a0697a575d7447e446e6a66506b182fe2337bc3a49645",
+      "checker": "materials-blind-a2",
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The exception workspace retains the reference's navy chrome, flat readable light text, cyan selection and restrained copper/red severity language. Its tabular central layout and consistent right inspector extend the maritime application family without forcing a map. It is not a poster or an agent-chat dashboard.",
+          "evidenceIds": ["view-04-overview", "view-04-tl", "view-04-br", "reference-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "pass",
+          "observation": "The header has the canonical identity/demo/Work-Story/portfolio/importer/period/search/account sequence. Native left quadrants show all ten workspace names in canonical order, including Finance before Alerts and Insights before Declarations; Alerts alone is highlighted, with Settings/Help secondary. A selected exception inspector and exception-specific bottom context preserve the shared hierarchy. The changed Insights icon is not treated as a missing workspace.",
+          "evidenceIds": ["view-04-tl", "view-04-tr", "view-04-bl", "view-04-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "The two-dimensional queue is explicitly Sorted by financial impact (high to low), with impact, severity, shipment, reason, owner, due and status columns. SHP-026 missing verifier evidence is selected; SHP-034 customs mass mismatch and a separate SHP-026 Position unknown/AIS-not-connected row are visible. The inspector differentiates actual-route blockage from default-route review and offers Request evidence, Open source and Assign owner, matching the named exception-resolution task.",
+          "evidenceIds": ["view-04-overview", "view-04-tl", "view-04-tr", "view-04-bl", "view-04-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "pass",
+          "observation": "Selected SHP-026 remains 18,000 t clinker, Ain Sokhna to Barcelona, departed 02 Apr with planned ETA 12 Apr, unknown position and AIS not connected; 420k EUR matches its illustrative exposure. SHP-034 remains 5,200 t nitrogen fertilisers, Odesa to Sines, with a customs mass mismatch. The installation is Demo Sokhna Cement; Demo Iberia Imports and the cement/nitrogen-fertilisers portfolio are coherent. Added owners/due dates and 120k/80k illustrative exception estimates are not mistaken for contradictory canon fields.",
+          "evidenceIds": ["view-04-tl", "view-04-tr", "view-04-bl", "view-04-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "fail",
+          "observation": "The selected calculation is truthfully blocked/review-required, and monetary exposure is a planning estimate rather than a calculated liability. However, the top KPI/filter pair says Waiting (2), Awaiting input, while the three-row queue shows one Needs review and two Open status badges, with no Waiting row or substate. These are conflicting displayed status summaries, not evidence of clearance. Either label those two rows explicitly Waiting/awaiting input or change the KPI/filter to the two displayed Open rows; preserve the missing-verification/default-review boundary and Request evidence action.",
+          "evidenceIds": ["view-04-tl", "view-04-tr", "view-04-bl", "view-04-br", "view-04-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "The table orders illustrative financial impact EUR 420k, 120k, 80k rather than error counts or due dates; the selected 420k is explicitly not a calculated liability. Actual-emissions route blocked is tied to missing supplier verification evidence, while Default route requires review remains a distinct possible path pending domain review. Request evidence asks for accredited evidence and does not automatically clear either path. No annual savings comparison or complete landed subtotal is shown.",
+          "evidenceIds": ["view-04-tl", "view-04-tr", "view-04-bl", "view-04-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "No geographic scene is used or required: the workspace represents semantic exception rows with a selected shipment and supplier card. Vessel and installation thumbnails provide context but are not claimed as live coordinates or physical geography. The impact ordering and separate reason/owner/due columns are appropriate nonspatial relationships.",
+          "evidenceIds": ["view-04-overview", "view-04-tl", "view-04-tr", "view-04-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native quadrants make the 420k/120k/80k impacts, units, row reasons, owners and due dates legible; the selected row and right exception title are unambiguous. The planning-estimate caveat, Actual-emissions route blocked, Default route requires review and primary Request evidence button remain readable without overlap. All three rows fit and the full composition says Showing 3 of 3 exceptions. The KPI/status inconsistency is semantic, not a lack of inspectable pixels.",
+          "evidenceIds": ["view-04-tl", "view-04-tr", "view-04-bl", "view-04-br", "view-04-overview"]
+        }
+      ],
+      "evidence": [
+        {"id":"view-04-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-04-overview.jpg","description":"Actually inspected 3840x2160 quality-97 JPEG derivative, no resizing. Bound original PNG was hash/dimension verified, not directly viewed.","sha256":"d8042315b07add2430ca24584337aee51e479d110792e7e9468662de82cc8428"},
+        {"id":"view-04-tl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-04-tl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,0,1920,1080].","sha256":"ed2ff8d55e6678d90bc00aad84e4014086d697ffa5c294fbdb8b85966ef3c084"},
+        {"id":"view-04-tr","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-04-tr.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,0,3840,1080].","sha256":"857ae7a2276673b2811b3adf7c0c0c0f43a8f1337275c35bca15411d3db5dfea"},
+        {"id":"view-04-bl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-04-bl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,1080,1920,2160].","sha256":"2b64b415f172baa80f11af8cad3bb1c3b5ea38d85868d6051158387e04f7425a"},
+        {"id":"view-04-br","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-04-br.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,1080,3840,2160].","sha256":"19ed01759aaa20821258a1985639a4e44d9e1e4abf8a99be5a51b304b409da8c"},
+        {"id":"reference-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\reference-overview.jpg","description":"Actually inspected native-dimension quality-97 JPEG overview of the selected reference; all four lossless quadrants also inspected. Reference original hash 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968 and 3840x2160 dimensions verified; no direct PNG view claimed.","sha256":"fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"},
+        {"id":"blind-canonical-specification-177","kind":"document","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\blind-packets\\materials-01-a2-canon-blind.json","description":"Actually read score-free canonical firstBatch scenarios, common shell order, applicable scene and synthetic fixture facts. Policy original-specification locator is provenance only and was not opened.","sha256":"de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab"}
+      ]
+    },
+    {
+      "imageId": "image-804f14cf-aa05-4264-8f25-fe9cd70cacba",
+      "attemptId": "attempt-6cef7b3b-7396-4a14-8b43-1fd42bddd346",
+      "imageHash": "d5070b6627d8062397db12d48c19b08e1aa27069f20a8ab140d1f7357b2b48ab",
+      "checker": "materials-blind-a2",
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The analysis page extends the reference's navy/cyan/copper system into a flat evidence path, light paper source exhibit and revision panels. The selected shipment, restrained warning accents and contextual inspector remain in the same premium maritime application family. The absence of an atlas is appropriate, not a style failure.",
+          "evidenceIds": ["view-05-overview", "view-05-tl", "view-05-bl", "view-05-br", "reference-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "fail",
+          "observation": "Header order and the Insights highlight are correct, but the left rail goes Evidence, Alerts, Insights, Declarations: canonical Finance is absent and the Finance landmark icon is attached to Alerts. Restore Finance before a distinct Alerts bell without changing the selected Insights workspace, document/source arrangement or revision context. The bottom Current/Simulation/History grouping also differs from the other views' Current/History/Simulation ordering; normalize that shared control.",
+          "evidenceIds": ["view-05-tl", "view-05-tr", "view-05-bl", "view-05-br", "view-05-overview", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "fail",
+          "observation": "The source page 2, eight-stage evidence path, Demo rule v2/v3 simulation and three affected shipments substantially support the deep-analysis scenario. However, the Methodology comparison only labels Current calculation basis versus Simulated methodology change, and Version history only lists document/current calculation/simulation snapshots; it does not expose any actual input/source/version difference. 'Review input differences' is an instruction, not a displayed comparison. Add a compact exact side-by-side difference table tied to synthetic source v1/page 2 and current v2/candidate v3, explicitly marking unchanged 18,000 t and pending/unknown rule inputs rather than inventing an official factor. Preserve the existing source highlight, audit-retention wording and review gate.",
+          "evidenceIds": ["view-05-overview", "view-05-tl", "view-05-tr", "view-05-bl", "view-05-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "pass",
+          "observation": "The three top cards show SHP-026 18,000 t clinker Ain Sokhna to Barcelona, departed 02 Apr/planned ETA 12 Apr; SHP-031 6,000 t nitrogen fertilisers Tangier to Sines, 08 Apr/15 Apr; SHP-034 planned 5,200 t nitrogen fertilisers Odesa to Sines with ETA n/a. The source v1/page 2 repeats 18,000 t and 2523 10 00; the inspector repeats importer, unknown tracking and 1,350,000/90,000/420,000 EUR estimates. The impact set is exactly SHP-026/031/034 and the annual declaration is draft v3. Unspecified source invoice dates are not treated as canon contradictions.",
+          "evidenceIds": ["view-05-tl", "view-05-tr", "view-05-bl", "view-05-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "The evidence path explicitly differentiates Extracted/Not verified, Technically validated/Not accredited verification, Verifier evidence missing, pending calculation/reconciliation and Sign-off not granted before Annual declaration draft v3. The document says Synthetic exhibit/not a real supplier document; v3 is Simulation, not a newly enacted rule or validated factor. Position unknown/AIS Not connected remain in the physical inspector. Request review is not approval or a filing receipt, and a screenshot cannot prove record immutability.",
+          "evidenceIds": ["view-05-tl", "view-05-tr", "view-05-bl", "view-05-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "The 420,000 EUR illustrative exposure context sits with SHP-026 and its pending-calculation path to the selected synthetic document v1/page 2; document quantity 18,000 t is highlighted and version history retains v1 source, v2 current method and v3 draft simulation. The readable notice says rule comparison does not move the vessel or rewrite original evidence, with previous snapshots retained and approvals required. Components are explicitly incomplete/not an authoritative payable liability, with no full landed total or annual saving asserted. The missing detailed differences are failed under named-task composition, not silently inferred here.",
+          "evidenceIds": ["view-05-tl", "view-05-tr", "view-05-bl", "view-05-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "The horizontal graph is recognisably a semantic document-to-extraction-to-validation-to-verification-to-calculation-to-reconciliation-to-sign-off-to-declaration path, not physical geography. Shipment cards and the source table provide exact nonspatial selection context; no map, geographic camera or physical port reconstruction is required for Insights. The v2-to-v3 arrow is an explicitly simulated methodological relationship.",
+          "evidenceIds": ["view-05-overview", "view-05-tl", "view-05-tr", "view-05-bl", "view-05-br", "blind-canonical-specification-177"]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "All native quadrants make the Insights heading, shipment masses/dates, eight stage qualifiers, page/version locator, highlighted 18,000 t source cell, Simulation/not-enacted-rule disclaimer, three affected IDs, retained-snapshot history and Open source/Compare revisions/Request review actions readable. The source is flat and the financial incomplete-cost caveat is legible. No critical panel is clipped or overlaps another; absence of detailed difference rows is a task-content omission, not unreadable evidence.",
+          "evidenceIds": ["view-05-tl", "view-05-tr", "view-05-bl", "view-05-br", "view-05-overview"]
+        }
+      ],
+      "evidence": [
+        {"id":"view-05-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-05-overview.jpg","description":"Actually inspected 3840x2160 quality-97 JPEG derivative, no resizing. Bound original PNG was hash/dimension verified, not directly viewed.","sha256":"7c4239095111034a9b19c57ba3d75f05a0a35f8498feb7c4c8cff66b044dc888"},
+        {"id":"view-05-tl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-05-tl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,0,1920,1080].","sha256":"5c5286c712c00222d158558152ccc35e2b431b1492d2a1fe2ac3cdb9ae023e7c"},
+        {"id":"view-05-tr","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-05-tr.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,0,3840,1080].","sha256":"9e897eb6b8131eec2e3bc79a33766c56c0c63d16c631e2e3195b1d5446817a67"},
+        {"id":"view-05-bl","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-05-bl.png","description":"Actually inspected lossless native-pixel crop of bound original, box [0,1080,1920,2160].","sha256":"eee2f0c9f51ad912d62a416e3c2ad191674d9e81460f9211b2bb9d6ff6cb9f41"},
+        {"id":"view-05-br","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\view-05-br.png","description":"Actually inspected lossless native-pixel crop of bound original, box [1920,1080,3840,2160].","sha256":"ba0a9f800d40dc8216d0d3e623d4a7073fb6a00663b7b58515626e5f5702d7a0"},
+        {"id":"reference-overview","kind":"image","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a2\\reference-overview.jpg","description":"Actually inspected native-dimension quality-97 JPEG overview of the selected reference; all four lossless quadrants also inspected. Reference original hash 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968 and 3840x2160 dimensions verified; no direct PNG view claimed.","sha256":"fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"},
+        {"id":"blind-canonical-specification-177","kind":"document","locator":"D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\blind-packets\\materials-01-a2-canon-blind.json","description":"Actually read score-free canonical firstBatch scenarios, common shell order, applicable scene and synthetic fixture facts. Policy original-specification locator is provenance only and was not opened.","sha256":"de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab"}
+      ]
+    }
+  ]
+}

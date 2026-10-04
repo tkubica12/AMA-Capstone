@@ -1,0 +1,99 @@
+{
+  "purpose": "Source-backed geographic comparison, not approved UI or current land-cover survey.",
+  "scope": {
+    "publicSources": true,
+    "internalSources": "not applicable",
+    "community": "not applicable"
+  },
+  "projection": "Mercator",
+  "bounds": {
+    "west": -14,
+    "south": 26,
+    "east": 44,
+    "north": 55
+  },
+  "sources": [
+    {
+      "url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/",
+      "class": "primary map data",
+      "version": "5.1.1",
+      "tool": "WebIQ browse",
+      "resultCount": 1,
+      "status": "searched",
+      "supports": "generalized country and coastal shapes"
+    },
+    {
+      "url": "https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-2/",
+      "class": "primary map data",
+      "version": "3.2.0",
+      "tool": "WebIQ browse",
+      "resultCount": 1,
+      "status": "searched",
+      "supports": "generalized idealized environment; not current satellite land cover"
+    },
+    {
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "class": "primary license",
+      "tool": "WebIQ browse",
+      "resultCount": 1,
+      "status": "searched",
+      "supports": "public-domain use and modification"
+    },
+    {
+      "url": "https://sczone.eg/services/ain-sokhna-port/",
+      "class": "primary port operator",
+      "tool": "WebIQ web search passage",
+      "resultCount": 1,
+      "status": "searched",
+      "supports": "Sokhna 29 degrees 39 minutes N, 32 degrees 21 minutes E; Gulf of Suez, not Mediterranean"
+    },
+    {
+      "url": "https://ports.marinelink.com/ports/port/ain-sukhna",
+      "class": "secondary directory",
+      "tool": "WebIQ web search",
+      "resultCount": 1,
+      "status": "searched",
+      "supports": false,
+      "reasonNotUsed": "Conflicting coordinates and placeholder contact details; primary SCZONE preferred."
+    },
+    {
+      "url": "https://ports.marinelink.com/ports/port/sokhna",
+      "class": "secondary directory",
+      "tool": "WebIQ web search",
+      "resultCount": 1,
+      "status": "searched",
+      "supports": false,
+      "reasonNotUsed": "Primary SCZONE preferred."
+    }
+  ],
+  "downloads": [
+    {
+      "file": "ne_50m_admin_0_countries.zip",
+      "url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_0_countries.zip",
+      "bytes": 799734,
+      "sha256": "5fed433373581fa648920435f937d95f2d3c0200e067409c6478dcdf1b853139"
+    },
+    {
+      "file": "NE2_50M_SR_W.zip",
+      "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+      "bytes": 88903451,
+      "sha256": "7e0e07089b699a3cccad98dd1b2446390d8e3f8c5006359d477a329cebcafaa9"
+    }
+  ],
+  "derivedImages": [
+    {
+      "file": "natural-earth-coastlines.png",
+      "sha256": "5792e3a1e01b221a7ad37171106cae0036069a6c3b2d6cba7d771b5a6dafe437"
+    },
+    {
+      "file": "natural-earth-relief.png",
+      "sha256": "901bd6fdd5d2b923fd70b8b1e7174fae2b1b37e23b7e880212dc6418bb6ad61b"
+    }
+  ],
+  "limitations": [
+    "50m generalized geographic reference",
+    "Natural Earth II is idealized, not contemporary vegetation evidence",
+    "Disputed borders are not legal determinations",
+    "Other port label coordinates are approximate inspection anchors"
+  ]
+}

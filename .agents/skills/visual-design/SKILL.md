@@ -84,13 +84,16 @@ Recheck every criterion on replaced images; unchanged passed images keep their
 hash-bound evidence. The skill's agent drives this flow through separate tools;
 the extension does not independently launch reviewers or browse the internet.
 
-The default authorized ceiling is five paid attempts **per variant, including
-the first generation and transport retries**; never more than 25 image calls
-for one five-variant round. Stop earlier after three reviewed repairs without
-real improvement. The backend preserves counters across resume and refuses
-repairs to passed, blocked, capped, or human-reviewed images. Criteria cannot
-be weakened to obtain a pass. Unknown paid outcomes still require explicit
-acknowledgment; an attempt budget is not permission to retry an uncertain call.
+The default ceiling is five paid attempts **per variant, including the first
+generation and transport retries**, with three consecutive reviewed repairs
+without real improvement. Explicit user authorization can set higher limits,
+up to 25 attempts per variant. On an existing round use
+`amend_agent_review_budget`: it records the old/new policy hashes and authorization,
+preserves counters and criteria, and reopens only eligible capped variants.
+Never infer an increased budget, reset history, or treat the limit as additional
+attempts. Passed, blocked, cancelled and human-reviewed images stay protected.
+Criteria cannot be weakened to obtain a pass. Unknown paid outcomes still require
+explicit acknowledgment; a budget amendment is not permission to retry them.
 Missing evidence is `blocked`, not a pass or a reason for repeated generation.
 
 Stop when checks pass, the user cancels, a required check is blocked, or limits
@@ -98,6 +101,11 @@ are reached. Preserve partial results and state the remaining defects. Capped,
 blocked and cancelled are **not validated**. Agent feedback never approves a
 direction, materials, a framework contract or software. Return to the normal
 human feedback gate after the optional review finishes.
+The five main cards must show each variant's best reviewed saved attempt, not
+its latest regression. The workbench selects by recorded passing checks, with
+stable ties, and labels residual defects honestly. For an older terminal round,
+use `select_best_reviewed_attempts` before human editing; never replace images
+after a human draft or submitted feedback exists.
 
 Display the results in the canvas. Inspect the actual saved images before
 describing their contents. Wait for scores/comments and an explicit next-step
@@ -156,6 +164,49 @@ Inspect the new materials for contradictions. Record and resolve them in the
 canonical scene rather than pretending generative views are calibrated
 multi-view reconstruction data. Have the user approve material selections.
 Artwork is a reference, not a mesh, working component, or proof of interaction.
+
+For an explicitly requested larger reference set, use `authorize_material_campaign`
+to freeze numbered scenario coverage, business purposes, composition and executive
+decisions. Bind existing images and their used attempts rather than starting them
+over. Subsequent five-screen plans supply `campaignId` and distinct `scenarioId`
+bindings. Terminal agent review permits the next authorized material batch without
+invented human scores. The numbered overview can show all screens without requiring
+ratings on each. Preserve varied contextual, floating, fixed and focused workspaces
+when the brief calls for them; no map is universally required. A requested per-screen
+critic must receive its own independent context and image evidence. Campaign
+authorization is paid-design scope, never direction/material/framework approval.
+
+When the user later requests additional screens, use `extend_material_campaign`
+after existing coverage reaches its bounded terminal state. Append new canonical
+scenario definitions in five-screen batches; the action versions the specification
+and scope while retaining the old snapshots, images, reviews, limits and counters.
+Do not overwrite the original authorization or restart old scenarios. Presentation
+chapters may use large typography and live-view focus without requiring a map;
+their navigation must not imply execution or rollback of business transactions.
+
+An explicit user-requested redesign of the current terminal five-screen batch uses
+`revise_material_round`, not a new campaign or a budget reset. Change the canonical
+requirements and version the review scope; preserve old plans, images, findings,
+attempt counts and stagnation counters. The requested first replacement consumes
+the remaining lifetime allowance. Its new-scope baseline cannot claim improvement
+over incomparable old checks or reset stagnation; previously stalled failures stop
+again if the replacement still fails. Do not infer permission to redesign from an
+agent score or use this action to reopen an unchanged automatic repair loop.
+
+Presentation focus may intentionally hide ordinary application chrome. Judge
+consistent identity, visual language and view reentry, not mandatory full menus.
+Keep only a few illustrations/controls relevant to the current claim; no map-only
+rule or arbitrary one-object ban. Suppress unrelated lists, inspectors, labels and
+motion rather than blurring whole dashboards. Important financial assumptions,
+synthetic-state and authority qualifiers remain readable beside their claims.
+
+When the user expands the business-purpose review of existing references, inspect
+all five existing best attempts independently before calling
+`reassess_material_campaign` once. It appends a new scoped baseline under the
+unchanged criteria, preserves every old report, paid count and stagnation counter,
+and can expose a defect missed by an earlier passing review. Best selection then
+uses the current scope, not stale passes. This is not an ordinary rejudge to reset
+progress, a budget amendment, or permission to change a human-reviewed image.
 
 ## Framework handoff
 

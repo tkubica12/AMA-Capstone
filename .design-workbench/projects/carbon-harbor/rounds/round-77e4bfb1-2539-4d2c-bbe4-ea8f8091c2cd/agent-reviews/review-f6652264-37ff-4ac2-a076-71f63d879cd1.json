@@ -1,0 +1,140 @@
+{
+  "imageId": "image-fef60817-dec1-42d9-bc66-3ff066c765c9",
+  "attemptId": "attempt-4a358f09-df47-4332-addb-5e6b2a4a3948",
+  "imageHash": "774b591cb6554908f814dd7e9dc0c8f985fb23c3fff862daf4d8993c12280b84",
+  "checker": "carbon-harbor-native-review-a2 / independent multimodal reviewer",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The actual land/sea shapes retain recognizable Iberia, Italy/Sicily, Greece, Turkey, Mediterranean and Black Sea relationships and a continuous northern African landmass. The visible geometry does not create a major island or disconnected continental tile; the duplicated port label is assessed separately under ports-and-route.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "native-west",
+        "native-east"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "Two blue anchors are labeled Suez: one at the canal/Gulf head and another offshore in the Mediterranean west of the connector. Sokhna itself is south of Port Said and west of Sinai, but the extra named Suez anchor falsely relocates a port despite the schematic-route qualification.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-east",
+        "native-suez-detail",
+        "native-inspector"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "fail",
+      "observation": "The lower inland Algerian/Saharan foreground contains extensive green tree-canopy clusters beyond the coastal/Atlas vegetation zone. Sandy central terrain and a plausible Nile corridor coexist with that unsupported broad inland woodland, so the regional aridity condition is not met.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief",
+        "geography-provenance",
+        "selected-layout",
+        "native-west",
+        "native-east"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "fail",
+      "observation": "The map retains the selected reference's near-overhead atlas impression, and the small Sines block provides substantially the same depth cue as before. The lower card is explicitly an illustrative image, not evidence that the main world gained a clearer oblique map or readable modeled port mini-scene.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout",
+        "native-west",
+        "native-east",
+        "native-port-detail"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The all-dark compact header and left selection, large uninterrupted map, sharp right inspector and compact floating lower card retain the selected hierarchy. Critical state labels, units and Request evidence remain readable, with no important UI blur, light/dark chrome mixture or perspective-distorted working text.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout",
+        "native-header",
+        "native-inspector",
+        "native-timeline",
+        "native-east"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo and Position unknown are explicit, while documentation and CBAM calculation remain pending and no precise live vessel position is plotted. Product mass is 18,000 t, approximately 12,600 tCO2e is labeled an emissions estimate, and missing documents are not presented as verified/approved or as a guaranteed financial result.",
+      "evidenceIds": [
+        "generated-image",
+        "native-header",
+        "native-inspector",
+        "native-timeline",
+        "native-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "selected-layout",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-ffe72399-1a3a-4d6d-bad9-421ca7d91d4a\\images\\image-565f5ab5-ecdf-41a7-9607-f3d731c12915-attempt-5cf55cc1-2c2b-448a-8b12-1524fb16c10e.png",
+      "description": "Hash-verified selected layout, inspected through selected-layout-composition.png and unscaled selected-layout-west.png, selected-layout-east.png and selected-layout-inspector.png in this report's directory; derivations are recorded in crop-manifest.json.",
+      "sha256": "3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1"
+    },
+    {
+      "id": "native-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a2\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-west.png",
+      "description": "Inspected unscaled original crop [700,120,1860,1995]: western map, Sines model and green inland Saharan foreground."
+    },
+    {
+      "id": "native-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a2\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-east.png",
+      "description": "Inspected unscaled original crop [1860,120,3055,1995]: eastern geography, duplicate Suez port labels, selected route and illustrative installation card."
+    },
+    {
+      "id": "native-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a2\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-inspector.png",
+      "description": "Inspected unscaled original crop [3055,120,3840,1830]: unknown tracking, product/emissions units, pending calculation and missing documentation."
+    },
+    {
+      "id": "native-header",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a2\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-header.png",
+      "description": "Inspected unscaled original crop [0,0,1600,120], including the synthetic-demo label."
+    },
+    {
+      "id": "native-timeline",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a2\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-timeline.png",
+      "description": "Inspected unscaled original crop [700,1995,3100,2160]: transport with unknown position, pending documentation and pending CBAM calculation."
+    },
+    {
+      "id": "native-suez-detail",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a2\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-suez-detail.png",
+      "description": "Inspected unscaled original crop [2360,930,2980,1410]: one Suez marker offshore in the Mediterranean and another at the Gulf/canal head."
+    },
+    {
+      "id": "native-port-detail",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a2\\image-fef60817-dec1-42d9-bc66-3ff066c765c9-port-detail.png",
+      "description": "Inspected unscaled original crop [750,475,1220,850]: Sines block silhouette, similar to the selected reference."
+    }
+  ],
+  "id": "review-f6652264-37ff-4ac2-a076-71f63d879cd1",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T09:16:10.077Z",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "verdict": "needs-repair",
+  "noProgress": 1,
+  "improved": false
+}

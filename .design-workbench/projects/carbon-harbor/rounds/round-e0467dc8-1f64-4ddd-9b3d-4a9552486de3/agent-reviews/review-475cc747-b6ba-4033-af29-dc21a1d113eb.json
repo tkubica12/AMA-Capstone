@@ -1,0 +1,139 @@
+{
+  "imageId": "image-584fcd3d-d598-4612-9051-598c6b89e387",
+  "attemptId": "attempt-1fab72e4-9bd3-4735-ba41-4897bf98cdb5",
+  "imageHash": "241319ffeab85ff86f020d51b655658fcad446036ad2752b12f7afb1a7dffe68",
+  "checker": "carbon-harbor-blind-r5-a3",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The continuous oblique atlas preserves recognizable Iberia/Gibraltar, Italian peninsula and separate Sicily, Greece and the Aegean islands, Turkey, and the Black Sea north of Turkey. North Africa remains connected along the lower Mediterranean, not a set of detached country models. The enlarged harbor motifs do not create a major duplicated country or reverse sea/coast relationships, and inspector-occluded eastern areas are not scored as missing.",
+      "evidenceIds": [
+        "a3-v5-overview",
+        "a3-v5-italy-greece",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "Sines is on Portuguese Atlantic context, Barcelona on northeastern Iberia's Mediterranean coast, Tangier in Morocco and Odesa on the northwest Black Sea. Sokhna is anchored south of Port Said, west of Sinai beside the Gulf of Suez. The dashed Mediterranean connection reaches Port Said/Suez rather than directly crossing land as a nautical route; Via Suez is explicit in the inspector. The complete general map legend qualifies all port and landmark models as illustrative, not only the separate photo.",
+      "evidenceIds": [
+        "a3-v5-ports-sheet",
+        "a3-v5-labels-sheet",
+        "a3-v5-inspector",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "The foreground Algeria/Libya/Egypt terrain is arid tan rock and sand with no broad inland green belt. Local greenery is confined to northern coastal hills and background motifs. Northern Africa remains connected and close to the reference's extent, with new northern/port detail modestly reducing relative prominence rather than eliminating the landmass. Natural Earth II is used for regional environment, not present-day vegetation proof.",
+      "evidenceIds": [
+        "a3-v5-overview",
+        "a3-v5-selected-reference",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The five on-map scenes visibly add vertical docks, cranes, raised blocks and silos. Sines shows the raised working quay/cranes and full berthed hull; Sokhna has particularly clear cylindrical silos and conveyor/crane structures. Their contact shadows sit consistently on the oblique continuous terrain/water surface. This depth is visible independently of the selected installation's lower photo card.",
+      "evidenceIds": [
+        "a3-v5-ports-sheet",
+        "a3-v5-overview",
+        "a3-v5-selected-reference"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The dark compact header/left selection and sharp dark inspector retain the selected functional hierarchy around a large continuous map. The lower selected-object card and thin milestone bar do not become a broad dashboard. Critical native text resolves Position unknown, mass 18,000 t, Request evidence, Documentation Missing and CBAM calculation Pending. The complete vessel caption and map legend are readable, with no important UI blur, mixed chrome or perspective-laid working text.",
+      "evidenceIds": [
+        "a3-v5-overview",
+        "a3-v5-labels-sheet",
+        "a3-v5-inspector"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The header visibly identifies Synthetic demo. The sea-ship's entire local caption reads Illustrative vessel - position unknown, matching the right inspector and transport timeline. Departure/planned ETA remain separate from missing documentation and Pending CBAM calculation. Product quantity uses t, while emissions remain a dash without a fabricated number or wrong unit. No measured-savings, selected-shipment EUR 40m, verified result, complete landed cost or freight/embedded-emissions combination is visible.",
+      "evidenceIds": [
+        "a3-v5-labels-sheet",
+        "a3-v5-inspector",
+        "a3-v5-overview"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "All five anchors have discernible on-map industrial port scenes with quay/crane/building or silo/hull geometry and contact shadows, and the ship and general legend are correctly qualified. Sines is not modestly smaller: working-only native bounds [735,625,1115,818] are about 380 x 193 px versus reference [735,625,1025,815], 290 x 190 px. The complete working hull/quay/crane envelope is broader even excluding the separate cliff castle, backdrop, ring and photo card. The essentially matching Iberian map framing provides no meaningful camera enlargement to explain it as a relative reduction.",
+      "evidenceIds": [
+        "a3-v5-ports-sheet",
+        "a3-v5-labels-sheet",
+        "a3-v5-selected-reference",
+        "a3-v5-overview"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "pass",
+      "observation": "Barcelona has a low hilltop fortress behind its dock; Tangier has a compact white medina background; Odesa has a slim white red-capped lighthouse at the coast. Barcelona and Odesa provide two recognizable named silhouette types across at least three regional scenes. Sines adds medieval walls/towers on a cliff, and Sokhna retains a desert escarpment rather than pyramids. Tangier's slender tower alone is not counted as the square Cape Spartel landmark. The map legend makes these region-associated background motifs illustrative, not surveyed terminal structures.",
+      "evidenceIds": [
+        "a3-v5-ports-sheet",
+        "a3-v5-labels-sheet",
+        "sines-castle",
+        "barcelona-montjuic",
+        "tangier-cape-spartel",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "a3-v5-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v5-overview.jpg",
+      "description": "Successfully viewed same-dimension quality-97 JPEG derivative of the saved PNG; the oversized original was not directly viewed."
+    },
+    {
+      "id": "a3-v5-ports-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v5-ports-sheet.png",
+      "description": "Successfully viewed native lossless unresized crops for all five industrial ports and associated regional background motifs."
+    },
+    {
+      "id": "a3-v5-labels-sheet",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v5-labels-sheet.png",
+      "description": "Successfully viewed complete vessel and map-legend qualifications, synthetic header and independent transport/documentation/calculation states."
+    },
+    {
+      "id": "a3-v5-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v5-inspector.png",
+      "description": "Successfully viewed native full selected-shipment inspector including unknown position and missing-evidence action."
+    },
+    {
+      "id": "a3-v5-italy-greece",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\v5-italy-greece.png",
+      "description": "Successfully viewed native geographic relationships resolving Italy/Sicily and the Greek/Turkish coasts."
+    },
+    {
+      "id": "a3-v5-selected-reference",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a3\\reference-sines.png",
+      "description": "Successfully viewed shared selected-reference Sines native crop and same-dimension full overview."
+    }
+  ],
+  "id": "review-475cc747-b6ba-4033-af29-dc21a1d113eb",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T17:52:53.189Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 1,
+  "improved": false
+}

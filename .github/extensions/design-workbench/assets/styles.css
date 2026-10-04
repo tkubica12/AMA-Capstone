@@ -37,6 +37,11 @@ input[type=checkbox] { accent-color: var(--accent); width: 17px; height: 17px; }
 .rationale { max-width: 1200px; white-space: pre-wrap; }
 .settings { font-size: 11px; color: var(--muted); margin: 8px 0 22px; }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.overview-card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.overview-card > h3, .overview-card > p, .overview-card > details { margin: 12px; }
+.overview-card details { font-size: 12px; color: var(--muted); }
+.overview-card details button { margin: 5px 5px 0 0; }
+#material-overview { margin-bottom: 24px; }
 .card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .image-button { padding: 0; border: 0; border-radius: 0; width: 100%; display: block; background: transparent; }

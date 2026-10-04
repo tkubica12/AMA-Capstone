@@ -1,0 +1,611 @@
+{
+  "expectedRevision": 230,
+  "roundId": "round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2",
+  "reviews": [
+    {
+      "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+      "attemptId": "attempt-7dc83e8e-4b20-4171-a92e-2845686270f6",
+      "imageHash": "3a1ab49c5dfc80b45b53825f000ecc821601130f6df5f3a44ecde86741ca62d1",
+      "checker": "materials-blind-a5",
+      "evidence": [
+        {
+          "id": "blind-canonical-specification-177",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a5-canon-blind.json",
+          "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab",
+          "description": "Actual score-free canonical specification: named firstBatch tasks, proposed scene anchors, synthetic fixtures and visible state semantics. Not the nonblind revision-177 file."
+        },
+        {
+          "id": "selected-style-reference",
+          "kind": "image",
+          "locator": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+          "sha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+          "description": "Selected reference original; hash/dimensions verified, inspected through the declared overview and all four native quadrants. Style family only, not geography, identity, state or legal authority."
+        },
+        {
+          "id": "world-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\world-overview-q97.jpg",
+          "sha256": "c69132883d127fad2bde6bc65f8722d9b9e956d8b09584f0f0636793f96fdac8",
+          "description": "world: same-dimension 3840x2160 quality97 JPEG overview, no resize; actual successful functions.view call. Lossy aid for composition/style, not sole evidence for detail."
+        },
+        {
+          "id": "world-tl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\world-tl.png",
+          "sha256": "bc3493c3edb8e215dc1fca87e23cb03a5120e18582f63ef143515788c22381b2",
+          "description": "world: TL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 0, 1920, 1080]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "world-tr",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\world-tr.png",
+          "sha256": "33a1c90277f419bea1de7373719e3167efacf42b8428f012626ff2eef081151d",
+          "description": "world: TR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 0, 3840, 1080]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "world-bl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\world-bl.png",
+          "sha256": "b172bb5bea8d6f921d12689aa75d3a285d89950be3fe38496d4af8e067828280",
+          "description": "world: BL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 1080, 1920, 2160]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "world-br",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\world-br.png",
+          "sha256": "24d8d6235c6a6458d03654bf8be9d6b4bc54bfce52474066e1d51ee824d87a1c",
+          "description": "world: BR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 1080, 3840, 2160]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "reference-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-overview-q97.jpg",
+          "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+          "description": "reference: same-dimension 3840x2160 quality97 JPEG overview, no resize; actual successful functions.view call. Lossy aid for composition/style, not sole evidence for detail. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-tl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-tl.png",
+          "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c",
+          "description": "reference: TL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 0, 1920, 1080]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-tr",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-tr.png",
+          "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561",
+          "description": "reference: TR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 0, 3840, 1080]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-bl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-bl.png",
+          "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e",
+          "description": "reference: BL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 1080, 1920, 2160]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-br",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-br.png",
+          "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72",
+          "description": "reference: BR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 1080, 3840, 2160]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        }
+      ],
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The World overview and native quadrants visibly retain the selected reference's navy maritime family: flat light/cyan type and navy inspectors, warm textured southern relief, greener Iberian relief, deep blue water, restrained copper route/installation borders and industrial miniatures. The selected reference is used for visual family only, not geography, fixture facts or authority.",
+          "evidenceIds": [
+            "world-overview",
+            "world-tl",
+            "world-tr",
+            "world-bl",
+            "world-br",
+            "selected-style-reference",
+            "reference-overview",
+            "reference-tl",
+            "reference-tr",
+            "reference-bl",
+            "reference-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "fail",
+          "observation": "Native left-rail inspection shows World, Shipments, Installations, Documents, Trade and Evidence, then Alerts, Insights and Declarations: the canonical Finance navigation item is absent. World is correctly active and the header has Synthetic demo, Work/Story, the portfolio, importer, period, search and account, but the Period and Importer controls also reverse the canonical header order. Local correction: restore Finance between Evidence and Alerts and place Importer before Period, preserving the existing World layout and inspector.",
+          "evidenceIds": [
+            "generated-image",
+            "world-tl",
+            "world-tr",
+            "world-bl",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "This implements firstBatch world-port-angle rather than just a general World overview: enlarged western context, selected Tangier working quay/cranes/warehouse and subordinate medina/lighthouse, Sines and Barcelona context, selected planned SHP-031, a Tangier linked-shipment inspector and illustrative installation card. Reset view, orbit/zoom affordances and the nonspatial shipment list are visible. Their runtime operation and exact camera pose are not established by artwork.",
+          "evidenceIds": [
+            "generated-image",
+            "world-overview",
+            "world-tl",
+            "world-tr",
+            "world-bl",
+            "world-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "pass",
+          "observation": "Native list/inspector copy agrees with the shared fixtures: SHP-031 is planned 6,000 t nitrogen fertilisers Tangier-to-Sines, planned departure 08 Apr and ETA 15 Apr; supplier Demo Tangier Fertilisers and customs origin Morocco. SHP-026 is 18,000 t clinker Ain Sokhna-to-Barcelona departed 02 Apr; SHP-034 is planned 5,200 t nitrogen fertilisers Odesa-to-Sines. Header scope is Cement & nitrogen fertilisers / Demo Iberia Imports / Q2 2026. The SHP-034 date is an additional demo field, not a contradictory supplied date.",
+          "evidenceIds": [
+            "generated-image",
+            "world-tl",
+            "world-tr",
+            "world-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "Synthetic demo and the 03 Apr demo snapshot are explicit. SHP-031 remains Planned, current position Unknown, tracking No AIS connected; the bottom bar says departure not started, journey not departed, supplier documents requested and calculation not started. The route is labelled Schematic planned route, and the installation says illustrative scale/model, not a surveyed site. Berthed ship models do not assert a live mid-route fix. No displayed verification, expenditure, receipt or legal-certification success is claimed; static labels do not demonstrate actual enforcement.",
+          "evidenceIds": [
+            "generated-image",
+            "world-tl",
+            "world-tr",
+            "world-bl",
+            "world-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "Only the world-port-angle clauses apply: the view exposes a planned shipment, requested supplier documents, calculation not started and customs destination not yet linked. It displays no annual finance comparison, component subtotal, alert-priority calculation or source/rule revision analysis, so no unrelated financial comparison or analysis task is required here. The Finance/Calculations/Trace tab labels are not evidence of hidden content.",
+          "evidenceIds": [
+            "generated-image",
+            "world-tr",
+            "world-bl",
+            "world-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "fail",
+          "observation": "The visible west-region anchors place Sines on Portugal's Atlantic side, Barcelona on Spain's Mediterranean side and Tangier across the strait on Morocco; working quays remain visible and the Tangier-Sines connection is explicitly schematic. However, the native top-left quadrant gives Sines a conspicuous tall square crenellated keep behind its quay, whereas the canonical Sines landmark is low castle walls on a separate subordinate terrace, expressly not a generic tall keep. Local correction: lower that Sines landmark to the canonical wall silhouette and separate terrace without moving the port, changing the route qualification or replacing Tangier's working-port composition.",
+          "evidenceIds": [
+            "generated-image",
+            "world-tl",
+            "world-tr",
+            "world-bl",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "At native quadrant inspection, Tangier, SHP-031, the 6,000 t unit, planned dates, unknown/no-AIS qualifiers, supplier request state and View linked shipment action are readable. The flat inspector, list, installation qualification and bottom timeline remain aligned without critical panel overlap or clipping in the full image. Crop-edge truncation is a viewing-aid boundary, not a screenshot defect. The World list count of 12 is not explained by the three visible rows; it does not make their selected facts unreadable. No functioning keyboard or camera claim follows.",
+          "evidenceIds": [
+            "generated-image",
+            "world-tl",
+            "world-tr",
+            "world-bl",
+            "world-br",
+            "blind-canonical-specification-177"
+          ]
+        }
+      ]
+    },
+    {
+      "imageId": "image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2",
+      "attemptId": "attempt-4a982b85-38b5-489a-92ad-9a6355da81ac",
+      "imageHash": "b000d60c31c753f39a785f4715cbb9e61598db24abe0dade507575c39639d636",
+      "checker": "materials-blind-a5",
+      "evidence": [
+        {
+          "id": "blind-canonical-specification-177",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a5-canon-blind.json",
+          "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab",
+          "description": "Actual score-free canonical specification: named firstBatch tasks, proposed scene anchors, synthetic fixtures and visible state semantics. Not the nonblind revision-177 file."
+        },
+        {
+          "id": "selected-style-reference",
+          "kind": "image",
+          "locator": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+          "sha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+          "description": "Selected reference original; hash/dimensions verified, inspected through the declared overview and all four native quadrants. Style family only, not geography, identity, state or legal authority."
+        },
+        {
+          "id": "shipments-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\shipments-overview-q97.jpg",
+          "sha256": "1e3239b9ec53759532ab52b965058185bc3f95b78bdfad4b248b9c6718395274",
+          "description": "shipments: same-dimension 3840x2160 quality97 JPEG overview, no resize; actual successful functions.view call. Lossy aid for composition/style, not sole evidence for detail."
+        },
+        {
+          "id": "shipments-tl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\shipments-tl.png",
+          "sha256": "3412d2612570c36cab003b8f679fe98088fe0a0461154dfbf85a4d26fc6ac878",
+          "description": "shipments: TL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 0, 1920, 1080]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "shipments-tr",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\shipments-tr.png",
+          "sha256": "999caa9aa84676c859b967fcdfd56b915437d34427e7051138519816505a2435",
+          "description": "shipments: TR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 0, 3840, 1080]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "shipments-bl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\shipments-bl.png",
+          "sha256": "1ab0ad38702cc32e6bc4cc4a21c8cdcd8dab675dd306806344e346e87d938686",
+          "description": "shipments: BL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 1080, 1920, 2160]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "shipments-br",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\shipments-br.png",
+          "sha256": "da0674305c7349598a2f2772dd8fd127b6bc028f2a678313d526abb5675f191c",
+          "description": "shipments: BR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 1080, 3840, 2160]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "reference-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-overview-q97.jpg",
+          "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+          "description": "reference: same-dimension 3840x2160 quality97 JPEG overview, no resize; actual successful functions.view call. Lossy aid for composition/style, not sole evidence for detail. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-tl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-tl.png",
+          "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c",
+          "description": "reference: TL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 0, 1920, 1080]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-tr",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-tr.png",
+          "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561",
+          "description": "reference: TR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 0, 3840, 1080]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-bl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-bl.png",
+          "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e",
+          "description": "reference: BL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 1080, 1920, 2160]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-br",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-br.png",
+          "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72",
+          "description": "reference: BR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 1080, 3840, 2160]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        }
+      ],
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The overview and native quadrants match the selected reference's maritime craft: navy shell, flat light/cyan UI, blue water, matte warm/green relief, miniature working ports, restrained copper route and installation outline, and stable right-hand panel hierarchy. The reference supplies style only; the canonical fixtures, not the reference's old copy, control business facts.",
+          "evidenceIds": [
+            "shipments-overview",
+            "shipments-tl",
+            "shipments-tr",
+            "shipments-bl",
+            "shipments-br",
+            "selected-style-reference",
+            "reference-overview",
+            "reference-tl",
+            "reference-tr",
+            "reference-bl",
+            "reference-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "fail",
+          "observation": "The native top-left header reads Importer Q2 2026 while the adjacent control is also Period Q2 2026; the legal importer is missing from its header control. Native left-rail inspection also goes from Evidence directly to Alerts, omitting Finance. Shipments is correctly highlighted and the remaining brand/demo/search/account hierarchy is coherent. Local correction: set the Importer control to Demo Iberia Imports and restore Finance between Evidence and Alerts without changing the shipment task.",
+          "evidenceIds": [
+            "generated-image",
+            "shipments-tl",
+            "shipments-tr",
+            "shipments-bl",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "The firstBatch shipment-tracking-declaration task is visibly instantiated: SHP-026 is selected in the register and inspector, its schematic Ain Sokhna-to-Barcelona route has an illustrative vessel/position-unknown label, the transport timeline remains separate from missing documentation and pending calculation, and the inspector links Annual declaration 2026 Draft v3 with simulated connector and no receipt. This is a selected shipment workspace, not an unselected World poster. Artwork cannot prove tracking, filing or timeline interactions.",
+          "evidenceIds": [
+            "generated-image",
+            "shipments-overview",
+            "shipments-tl",
+            "shipments-tr",
+            "shipments-bl",
+            "shipments-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "fail",
+          "observation": "SHP-026's mass/product/route/departure/ETA, Demo Sokhna Cement installation identity, component estimates and annual draft v3 agree with the canon; SHP-031 6,000 t and SHP-034 5,200 t also agree. One plainly displayed shared fact contradicts the canonical importer: the header's Importer control contains Q2 2026, while the same image's inspector correctly names Demo Iberia Imports. Local correction: replace only the header importer value with Demo Iberia Imports, retaining Q2 2026 exclusively in Period and retaining the correct inspector facts.",
+          "evidenceIds": [
+            "generated-image",
+            "shipments-tl",
+            "shipments-tr",
+            "shipments-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "The header/snapshot visibly identify a synthetic demo. The mid-route ship is locally labelled Illustrative vessel - position unknown, AIS is Not connected and ETA is planned. Calculation is Pending and documentation is Missing, distinct from the departed physical state. Annual declaration is Draft v3, Sign-off required, Simulated connector, No receipt - not filed, with an Authorised sign-off required lock affordance. This establishes truthful displayed states, not working gates. A green check beside the Current position row is a potentially confusing decoration, but its explicit orange Position unknown text and local vessel qualifier do not claim an observed fix.",
+          "evidenceIds": [
+            "generated-image",
+            "shipments-tl",
+            "shipments-tr",
+            "shipments-bl",
+            "shipments-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "The relevant component-estimate clause is satisfied: the EUR ledger lists goods 1,350,000, freight 90,000 and CBAM exposure 420,000 as illustrative, leaves Total landed cost as a dash and states incomplete cost breakdown, not an authoritative payable liability. No incomplete sum is called a complete cost. There is no EUR40m/EUR34m comparison or realised-saving/purchase claim to assess; the annual comparison clause does not require adding a Finance task to this shipment view. Hidden tabs do not establish technical validation or financial approval.",
+          "evidenceIds": [
+            "generated-image",
+            "shipments-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "Visible port labels and broad coast relationships are credible for the regional illustrative atlas: Sines on western Iberia, Barcelona on its Mediterranean coast, Tangier on Morocco, Odesa on the northwestern Black Sea, Ain Sokhna south of Suez on the western Red Sea side. Industrial quay/crane/warehouse models remain working ports; Barcelona's low hillside fortress and Odesa's lighthouse are subordinate. The route explicitly says schematic/illustrative and connects via Suez/Port Said into the Mediterranean. This is not proof of exact coordinates, a surveyed mesh, navigable route geometry or a runtime camera transform.",
+          "evidenceIds": [
+            "generated-image",
+            "shipments-overview",
+            "shipments-tl",
+            "shipments-tr",
+            "shipments-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native quadrants make the selected ID, 18,000 t, route, 02 Apr departure, 12 Apr planned ETA, unknown/no-AIS labels, financial values and draft/no-receipt/sign-off qualifiers legible. The ledger and inspector remain flat, aligned and contained; the key declaration card and locked next-step affordance are not clipped. The importer text is readable but wrong, already failed under shell/fixtures rather than confused with a legibility defect. The image does not establish projector contrast, accessibility, permission enforcement or actual action execution.",
+          "evidenceIds": [
+            "generated-image",
+            "shipments-tl",
+            "shipments-tr",
+            "shipments-bl",
+            "shipments-br",
+            "blind-canonical-specification-177"
+          ]
+        }
+      ]
+    },
+    {
+      "imageId": "image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503",
+      "attemptId": "attempt-dd3f06c4-88be-4c70-938c-64bd15167676",
+      "imageHash": "39894bcfbea6c1c0e6238b0dca35473590434b566dccc42ad25f04c8bbfad222",
+      "checker": "materials-blind-a5",
+      "evidence": [
+        {
+          "id": "blind-canonical-specification-177",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a5-canon-blind.json",
+          "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab",
+          "description": "Actual score-free canonical specification: named firstBatch tasks, proposed scene anchors, synthetic fixtures and visible state semantics. Not the nonblind revision-177 file."
+        },
+        {
+          "id": "selected-style-reference",
+          "kind": "image",
+          "locator": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+          "sha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+          "description": "Selected reference original; hash/dimensions verified, inspected through the declared overview and all four native quadrants. Style family only, not geography, identity, state or legal authority."
+        },
+        {
+          "id": "alerts-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\alerts-overview-q97.jpg",
+          "sha256": "a296e57c194f79b0d35801599a0f6cabc152ae1e9c2023ac7696b9041696657e",
+          "description": "alerts: same-dimension 3840x2160 quality97 JPEG overview, no resize; actual successful functions.view call. Lossy aid for composition/style, not sole evidence for detail."
+        },
+        {
+          "id": "alerts-tl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\alerts-tl.png",
+          "sha256": "6f0967ffd8e1deef56bdf201c176968ada298ef183aa2d8204a6ce0dc433e5c4",
+          "description": "alerts: TL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 0, 1920, 1080]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "alerts-tr",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\alerts-tr.png",
+          "sha256": "7fea052f23350b281f449099fa1767a821c4a948d01871c8a2ffcabebad82cf4",
+          "description": "alerts: TR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 0, 3840, 1080]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "alerts-bl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\alerts-bl.png",
+          "sha256": "478b37c35d9997e019cac5ec4a3f675d1be97712fa04554dd2998c902a87d2fa",
+          "description": "alerts: BL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 1080, 1920, 2160]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "alerts-br",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\alerts-br.png",
+          "sha256": "83596bd9f11412c4c4f9b4260f5f4fe60b48ea2367e29b0d7f00695e72d0173a",
+          "description": "alerts: BR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 1080, 3840, 2160]; actual successful functions.view call. No resize; pixels equal original crop."
+        },
+        {
+          "id": "reference-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-overview-q97.jpg",
+          "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+          "description": "reference: same-dimension 3840x2160 quality97 JPEG overview, no resize; actual successful functions.view call. Lossy aid for composition/style, not sole evidence for detail. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-tl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-tl.png",
+          "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c",
+          "description": "reference: TL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 0, 1920, 1080]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-tr",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-tr.png",
+          "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561",
+          "description": "reference: TR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 0, 3840, 1080]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-bl",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-bl.png",
+          "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e",
+          "description": "reference: BL lossless native-pixel PNG quadrant, 1920x1080, crop [0, 1080, 1920, 2160]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        },
+        {
+          "id": "reference-br",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a5\\evidence\\reference-br.png",
+          "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72",
+          "description": "reference: BR lossless native-pixel PNG quadrant, 1920x1080, crop [1920, 1080, 3840, 2160]; actual successful functions.view call. No resize; pixels equal original crop. Reference derivative is used for style comparison only."
+        }
+      ],
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The full-width precise 2D queue visibly preserves the reference's navy/light-text/cyan/copper family through panel surfaces, borders, selected-row outline, typographic hierarchy and restrained status accents. No geographic backdrop is necessary for Alerts. The reference comparison is stylistic only, not a source of correct fixture values, verification status or authority.",
+          "evidenceIds": [
+            "alerts-overview",
+            "alerts-tl",
+            "alerts-tr",
+            "alerts-bl",
+            "alerts-br",
+            "selected-style-reference",
+            "reference-overview",
+            "reference-tl",
+            "reference-tr",
+            "reference-bl",
+            "reference-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "pass",
+          "observation": "The header shows Carbon Harbor, Synthetic demo / Work / Story, Cement & nitrogen fertilisers, Importer Demo Iberia Imports, Period Q2 2026, search and account in the canonical order. The left rail preserves World, Shipments, Installations, Documents, Trade, Evidence, Finance, Alerts, Insights and Declarations with Alerts active and secondary Settings/Help. Filters, flat inspector, related-evidence panel, contextual activity and selected-exception bottom bar use a coherent hierarchy, not a five-chat agent dashboard.",
+          "evidenceIds": [
+            "generated-image",
+            "alerts-tl",
+            "alerts-tr",
+            "alerts-bl",
+            "alerts-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "This implements firstBatch alerts-financial-priority: a 2D queue sorted Financial impact (high to low), with impact, severity, owner, due date and status. The selected SHP-026 missing-verifier exception is followed by distinct SHP-034 customs mass mismatch and SHP-026 position-unknown/no-AIS examples. Related evidence and contextual activity are visible, and the inspector's explicit next step is Request evidence rather than automatic clearance. No unrelated map or annual finance comparison is required.",
+          "evidenceIds": [
+            "generated-image",
+            "alerts-overview",
+            "alerts-tl",
+            "alerts-tr",
+            "alerts-bl",
+            "alerts-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "fail",
+          "observation": "SHP-026's 18,000 t clinker/Ain Sokhna-to-Barcelona/02 Apr departure/12 Apr planned ETA and SHP-034's 5,200 t nitrogen fertilisers/Odesa-to-Sines agree with the canon. However, the second queue row plainly assigns SHP-034 CN 3102 30 00 without a pending qualifier; the canonical synthetic fixture explicitly says classification pending. Local correction: replace that row's definite CN code with Classification pending (or explicitly qualified pending classification) while preserving its mass, route, priority and customs-mismatch state. Synthetic labelling does not resolve a contradiction in the frozen demo fixture.",
+          "evidenceIds": [
+            "generated-image",
+            "alerts-tl",
+            "alerts-tr",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "Synthetic demo, demo snapshot and synthetic exhibit are visible. The source metadata and activity distinguish extraction/technical checks recorded (not accredited verification) from Verifier evidence Missing and waiting for independent verifier evidence. Calculation remains Pending, annual declaration Draft v3, sign-off Not granted, and the action requests evidence. Position unknown/AIS Not connected are explicit; the berth thumbnail is not a live mid-route fix. No official factor, executed purchase, realised saving, filed receipt or autonomous certification is claimed. This does not prove real extraction, checks or role enforcement.",
+          "evidenceIds": [
+            "generated-image",
+            "alerts-tl",
+            "alerts-tr",
+            "alerts-bl",
+            "alerts-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "The Alerts-relevant clauses are visible: EUR420,000 / EUR120,000 / EUR80,000 are ranked descending with individual Illustrative estimate qualifiers; selected SHP-026 exposure is explicitly a planning estimate, not a rule-based calculation. Actual route blocked and Default route requires review appear distinctly in inspector and activity. The next step requests supplier evidence, not clearance. No annual portfolio comparison or full landed subtotal is shown. The bottom activity banner's generic progress-calculation wording is less precise than its explicit actual/default distinction; it should not be interpreted as evidence that default review is blocked.",
+          "evidenceIds": [
+            "generated-image",
+            "alerts-tl",
+            "alerts-tr",
+            "alerts-bl",
+            "alerts-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "Alerts is a flat semantic exception queue and evidence/activity workspace, not a claim of physical geography. The source thumbnail, berth thumbnail and linear activity nodes are supporting UI illustrations; no geographic route or alternate camera is asserted. Thus the conditional coast/port geometry clauses do not require injecting a map into this 2D named task.",
+          "evidenceIds": [
+            "generated-image",
+            "alerts-overview",
+            "alerts-tl",
+            "alerts-tr",
+            "alerts-bl",
+            "alerts-br",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native quadrants make the Alerts heading, selected SHP-026, impacts/EUR units, severity, owner/due/status columns, unknown transport state, missing verifier, actual/default qualifiers and Request evidence primary action readable. Rows/metadata/inspector remain flat and aligned with no critical panel overlap. The page preview body is intentionally unresolved small placeholder text; page 2/version 1/synthetic-exhibit metadata and extracted mass are readable, but the preview cannot establish the document's real contents or source extraction accuracy. Status remains textual/iconic rather than color-only.",
+          "evidenceIds": [
+            "generated-image",
+            "alerts-tl",
+            "alerts-tr",
+            "alerts-bl",
+            "alerts-br",
+            "blind-canonical-specification-177"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { test } from 'node:test';
 import { deflateSync } from 'node:zlib';
-import { DEFAULT_SETTINGS, FoundryError, FoundryProvider, inspectPng, validateSettings } from './foundry.mjs';
+import { cliToken, DEFAULT_SETTINGS, FoundryError, FoundryProvider, inspectPng, validateSettings } from './foundry.mjs';
 
 const CONFIG_KEYS = [
     'FOUNDRY_ENDPOINT', 'FOUNDRY_IMAGE_DEPLOYMENT', 'FOUNDRY_IMAGE_SIZE', 'FOUNDRY_IMAGE_QUALITY',
@@ -47,6 +47,36 @@ function png(width = 1024, height = 1024) {
 const image = png();
 const settings = { size: '1024x1024' };
 const token = 'test-token-that-must-not-be-stored';
+
+test('CLI token acquisition allows bounded slow startup without changing its audience or tenant', async () => {
+    const tenant = '11111111-1111-1111-1111-111111111111';
+    const acquired = await cliToken({ tenantId: tenant }, async (_file, args, options) => {
+        assert.equal(options.timeout, 180000);
+        assert.equal(options.maxBuffer, 256 * 1024);
+        assert.match(args.join(' '), /--resource https:\/\/ai\.azure\.com/);
+        assert.equal(args.join(' ').includes(tenant), false);
+        return { stdout: JSON.stringify({ tenant, accessToken: token }) };
+    });
+    assert.equal(acquired, token);
+    await assert.rejects(cliToken({ tenantId: tenant }, async () => ({
+        stdout: JSON.stringify({ tenant: '22222222-2222-2222-2222-222222222222', accessToken: token }),
+    })), { type: 'tenant_mismatch' });
+});
+
+test('CLI timeout and authentication failures are distinct and never expose CLI output', async () => {
+    for (const failure of [
+        { killed: true, code: 'ETIMEDOUT', type: 'authentication_timeout' },
+        { killed: true, code: null, type: 'authentication_timeout' },
+        { killed: true, code: 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER', type: 'authentication_failed' },
+        { killed: false, code: 1, type: 'authentication_failed' },
+    ]) {
+        await assert.rejects(cliToken({ tenantId: null }, async () => {
+            throw Object.assign(new Error(token), failure, { stdout: token, stderr: token });
+        }), error => error.type === failure.type && !error.message.includes(token));
+    }
+    await assert.rejects(cliToken({ tenantId: null }, async () => ({ stdout: token })),
+        error => error.type === 'authentication_failed' && !error.message.includes(token));
+});
 
 async function rootFixture(t, env = '') {
     const root = path.resolve('.github', 'extensions', 'design-workbench', '.test-artifacts', `foundry-${randomUUID()}`);

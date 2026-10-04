@@ -1,0 +1,114 @@
+{
+  "checker": "carbon-harbor-blind-r5-a2",
+  "reviewType": "Independent optional agent multimodal image feedback only; no human aesthetic score, approval or software validation.",
+  "boundary": "Read only the frozen r5-a2 packet, its named originals/reference/geography/provenance, the four named public landmark URLs, and newly created inspection artifacts. No project.json, builder prompts, prior evaluations, checkpoints or independent-r5-a1 accessed.",
+  "originalViewOutcomes": {
+    "v1": {"tool": "functions.view", "status": "size-error", "message": "File is too large to view (10.0MB). Maximum file size is 10MB."},
+    "v2": {"tool": "functions.view", "status": "size-error", "message": "File is too large to view (10.2MB). Maximum file size is 10MB."},
+    "v3": {"tool": "functions.view", "status": "success", "message": "Viewed image file successfully."},
+    "v4": {"tool": "functions.view", "status": "success", "message": "Viewed image file successfully."},
+    "v5": {"tool": "functions.view", "status": "size-error", "message": "File is too large to view (10.2MB). Maximum file size is 10MB."},
+    "reference": {"tool": "functions.view", "status": "size-error", "message": "File is too large to view (11.0MB). Maximum file size is 10MB."}
+  },
+  "imageCallEvidence": {
+    "tool": "functions.view",
+    "successMessage": "Viewed image file successfully.",
+    "directlyViewedOriginalGeography": ["natural-earth-coastlines", "natural-earth-relief"],
+    "directlyViewedDerivatives": ["v1-overview.jpg", "v2-overview.jpg", "v3-overview.jpg", "v4-overview.jpg", "v5-overview.jpg", "reference-overview.jpg"],
+    "directlyViewedStandaloneCrops": ["reference-sines.png", "v1-sines.png", "v1-barcelona.png", "v1-tangier.png", "v1-odesa.png", "v1-sokhna.png", "v1-vessel.png"],
+    "directlyViewedLabeledSheets": [
+      "v1-native-ports-sheet.png", "v2-native-ports-sheet.png", "v3-native-ports-sheet.png", "v4-native-ports-sheet.png", "v5-native-ports-sheet.png",
+      "v1-native-inspector-sheet.png", "v2-native-inspector-sheet.png", "v3-native-inspector-sheet.png", "v4-native-inspector-sheet.png", "v5-native-inspector-sheet.png",
+      "v1-native-state-sheet.png", "v2-native-state-sheet.png", "v3-native-state-sheet.png", "v4-native-state-sheet.png", "v5-native-state-sheet.png",
+      "native-vessel-complete-sheet.png", "native-sines-comparison.png", "native-map-qualifier-sheet.png"
+    ],
+    "repeatedViews": {"reference-sines.png": 1, "v2-overview.jpg": 1},
+    "identityHandling": "Parallel tool results arrived out of order without filename captions. Labeled inspection sheets identify the source by packet-order v1-v5 and crop filename in a new margin, without altering source pixels. Conclusions use those identified native panels, not arrival order or the packet titles.",
+    "nativeInspection": "Each saved crop retains source pixel density and is pasted 1:1 into its labeled inspection sheet; no resampling or upscaling. Browser/tool display may fit the sheet to the conversation viewport. The important small text and local silhouettes were genuinely visible in successful image calls.",
+    "cropLimitations": [
+      "The initial v2 vessel crop clips the lower line of the local label; a new larger vessel-complete crop was generated and actually viewed, with both lines retained.",
+      "The v2 map-qualifier crop falls on the vessel label rather than a route caption because this output has no corresponding global caption. The entire v2 overview was re-viewed individually; the absence finding does not rely on that incomplete local crop.",
+      "Header crop right edge includes part of the next top control; demo, portfolio, period and importer text are complete.",
+      "The initial transport strip clips part of the arrival label; the separate domain strip and native inspector show the planned ETA."
+    ]
+  },
+  "sinesBoundsComparison": {
+    "coordinateConvention": "Approximate native original-image [left, top, right, bottom] rectangles; origin at top left. Manually estimated from actually viewed lossless crops and the equal-density comparison sheet, not automated segmentation.",
+    "scope": "Complete visible working quay/crane/silo/warehouse/berthed-hull assembly. Include all connected working quay arms, not just the most conspicuous crane. Exclude labels/rings, lower photographic installation card, water reflections and separate cliff-top heritage/background structures.",
+    "reference": {"rectangleXYXY": [733, 617, 1009, 812], "width": 276, "height": 195, "observation": "Entire spread-out connected quay and its working vertical/hull-like geometry; not just the rear crane or foreground block."},
+    "outputs": [
+      {"variant": "v1", "rectangleXYXY": [804, 624, 966, 755], "width": 162, "height": 131, "observation": "Complete quay, cranes, silos and berth/hull remain readable, but working assembly width is substantially reduced to roughly half the selected reference, not a modest reduction."},
+      {"variant": "v2", "rectangleXYXY": [770, 645, 988, 763], "width": 218, "height": 118, "observation": "Connected quay/warehouse arms, all cranes and berth/hull included. Width is modestly reduced; lower working roofline explains some height reduction. This subcondition is acceptable, while the on-map illustrative-model qualifier is missing."},
+      {"variant": "v3", "rectangleXYXY": [805, 640, 957, 755], "width": 152, "height": 115, "observation": "Generous bounds of surviving berth, hull and slender harbor tower, excluding cliff-top castle; no complete industrial crane/silo/warehouse assembly is discernible. Bounds cannot supply that missing geometry and show substantial reduction."},
+      {"variant": "v4", "rectangleXYXY": [774, 636, 918, 760], "width": 144, "height": 124, "observation": "All working quay, cranes and berth/hull included; separate low castle walls are excluded. Working width is near half of reference, substantially smaller rather than modestly smaller."},
+      {"variant": "v5", "rectangleXYXY": [776, 646, 930, 756], "width": 154, "height": 110, "observation": "Complete crane/silo/quay/berthed-hull bounds, excluding small cliff-top heritage motif. Near-half width and significantly reduced total footprint exceed modest shrinkage while retaining readability."}
+    ],
+    "framingAssessment": "All six files are 3840x2160 and keep essentially the same perspective, Iberian coastal extents, nearby labels and UI boundaries. Small local anchor displacements and changed assembly shapes are visible; no substantial camera zoom or regional reframe justifies treating the large width reductions as comparable scale. Height comparisons are more shape-sensitive than width because crane/silo/warehouse rooflines differ.",
+    "thresholdPolicy": "No numeric acceptance threshold added. Approximate widths/heights support the frozen qualitative 'modestly smaller while readable' judgment; pixel bounds are not survey measurements."
+  },
+  "webSourceScope": {
+    "decision": "Narrow public identity/silhouette verification only, explicitly authorized in the packet. No internal M365 research, community search, private brief/image/prompt upload or generation reference acquisition.",
+    "coveragePlan": ["Sines municipal castle identity/context", "Barcelona municipal Montjuic identity/context", "Cape Spartel operator square tower profile", "Ukrainian State Hydrography Vorontsov/Odesa identity"],
+    "sources": [
+      {
+        "policyEvidenceId": "sines-castle",
+        "url": "https://www.sines.pt/frontoffice/pages/701",
+        "sourceClass": "primary municipality",
+        "tool": "WebIQ-MCP-browse",
+        "status": "searched",
+        "resultCount": 1,
+        "crawlDate": "2026-07-04T13:07:00Z",
+        "publicationDate": null,
+        "supports": "Municipality describes a medieval fortress on a cliff overlooking the bay, with relatively small half-hectare extent and defensive enclosure.",
+        "limits": "Retrieved text establishes local identity and cliff context, not a terminal co-location survey. No original source photograph was inspected or copied."
+      },
+      {
+        "policyEvidenceId": "barcelona-montjuic",
+        "url": "https://www.barcelona.cat/en/discoverbcn/pics/el-castell-de-montjuic-99077121755",
+        "sourceClass": "primary municipality",
+        "tool": "WebIQ-MCP-browse",
+        "status": "searched",
+        "resultCount": 1,
+        "crawlDate": "2026-07-06T05:11:00Z",
+        "publicationDate": null,
+        "supports": "City identifies a hilltop fortress facing the sea and overlooking Barcelona's port. The frozen criterion supplies the low hill-fortress silhouette requirement, checked on actual native crops.",
+        "limits": "Text and frozen criterion are not measurements of exact geometry; no page photograph was inspected or copied."
+      },
+      {
+        "policyEvidenceId": "tangier-cape-spartel",
+        "url": "https://www.lecapspartel.com/en/phare-du-cap-spartel",
+        "sourceClass": "primary lighthouse operator",
+        "tool": "WebIQ-MCP-browse",
+        "status": "searched",
+        "resultCount": 1,
+        "crawlDate": "2026-08-28T16:40:00Z",
+        "publicationDate": null,
+        "supports": "Operator describes a Moorish square minaret with a fairly wide base and crenellated gallery, associated with the Tangier coast.",
+        "limits": "Cape Spartel is regional context, not a commercial-port terminal structure. Tangier's white medina also independently satisfies the packet's permitted motif. No original source photo was copied."
+      },
+      {
+        "policyEvidenceId": "odesa-vorontsov",
+        "url": "https://hydro.gov.ua/?p=2962",
+        "sourceClass": "primary state hydrography",
+        "tool": "WebIQ-MCP-browse",
+        "status": "searched",
+        "resultCount": 1,
+        "crawlDate": "2026-07-06T02:13:00Z",
+        "publicationDate": null,
+        "supports": "State Hydrography identifies Vorontsov lighthouse as situated in Odesa commercial seaport. Slim predominantly white silhouettes were checked in native output crops against the frozen criterion.",
+        "limits": "Historical/local identity only; no present operational status, vessel location or terminal survey is inferred. No original source photograph was inspected or copied."
+      }
+    ],
+    "lookupFailures": [],
+    "photosCopiedIntoGeneration": false,
+    "reservedPolicyEvidence": "The four policy evidence IDs are cited directly; none is redeclared as newly created report evidence."
+  },
+  "limitations": [
+    "Four of six large original concept PNGs exceeded the image-tool size limit. Only v3 and v4 are claimed as directly viewed original output PNGs; all five outputs and the selected reference were actually inspected through same-dimension JPEG overviews and original-derived lossless native crops.",
+    "Selected-reference Sines bounds are approximate, include the whole working assembly and are not survey geometry. No numeric acceptance threshold was introduced.",
+    "Public retrieval returned relevant primary-source text, not independently viewed landmark photographs; silhouette findings come from the frozen visible requirements and actual native output crops.",
+    "This is one bounded agent image review, not evidence of working UI, performance, interaction, regulatory correctness, human aesthetic judgment or approval."
+  ],
+  "totals": {"images": 5, "criteriaPerImage": 8, "results": 40, "pass": 31, "fail": 9, "blocked": 0},
+  "stop": "Finished this batch only. No agent spawned, image generation/repair, project mutation or approval submitted. Findings are left for the separate guarded builder unchanged."
+}

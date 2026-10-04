@@ -1,0 +1,206 @@
+{
+  "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+  "attemptId": "attempt-8de0149e-ee03-4d54-a01d-8a732925378b",
+  "imageHash": "a195abe484feb4772386fc383037ec1b8f5d7abd1091c99aa21606131ea93f7a",
+  "checker": "materials-blind-a4",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "Navy flat chrome, fine light lettering, cyan selection and copper route/installation outline match the selected reference. Deep textured blue water, warm Moroccan relief, greener Iberia, softly lit mountains and miniature crane/quay models retain the maritime family; the enlarged Tangier model is still subordinate to usable panels.",
+      "evidenceIds": [
+        "generated-image",
+        "candidate-overview",
+        "candidate-top-left",
+        "candidate-top-right",
+        "candidate-bottom-right",
+        "selected-reference-overview",
+        "selected-reference-top-left",
+        "selected-reference-top-right",
+        "selected-reference-bottom-left",
+        "selected-reference-bottom-right"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "fail",
+      "observation": "Carbon Harbor, Synthetic demo, Work/Story, portfolio/importer/period, search/account and the World highlight are visible and coherent. However the native bottom-left rail labels the Finance position 'Alence' and the Alerts position with a malformed 'Alcerts'-like label, and omits Insights between Alerts and Declarations. This is not the stable named canonical navigation shown in Shipments and Finance. Repair only the rail labels/order to World, Shipments, Installations, Documents, Trade, Evidence, Finance, Alerts, Insights, Declarations; preserve the correct header, active World state and panel hierarchy.",
+      "evidenceIds": [
+        "generated-image",
+        "candidate-overview",
+        "candidate-top-left",
+        "candidate-bottom-left",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "pass",
+      "observation": "The world-port-angle scenario is visibly a western regional Tangier selection rather than a repeated SHP-026 overview: the foreground working quay, cranes and medina/lighthouse context accompany a Tangier inspector, highlighted planned SHP-031 row, representative fertiliser installation and planned transport bar. Sines and Barcelona supply regional context; Reset view and a flat linked-shipment list/action are visible. Their runtime operation is not established.",
+      "evidenceIds": [
+        "generated-image",
+        "candidate-overview",
+        "candidate-top-left",
+        "candidate-top-right",
+        "candidate-bottom-left",
+        "candidate-bottom-right",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "pass",
+      "observation": "SHP-031 is consistently nitrogen fertilisers, 6,000 t, Tangier to Sines, Planned, departing 08 Apr and planned ETA 15 Apr; inspector and bottom bar agree. The other rows show SHP-026 clinker 18,000 t, Ain Sokhna to Barcelona, departed 02 Apr, and SHP-034 nitrogen fertilisers 5,200 t planned. Demo Tangier Fertilisers and Demo Iberia Imports remain in the cement/nitrogen portfolio. TBC on SHP-034's departure does not invent a date.",
+      "evidenceIds": [
+        "generated-image",
+        "candidate-top-left",
+        "candidate-top-right",
+        "candidate-bottom-left",
+        "candidate-bottom-right",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "pass",
+      "observation": "Synthetic demo and the 03 Apr demo snapshot are visible. SHP-031 is not departed, with position unknown and tracking source Not connected; its route is explicitly schematic/planned. The installation says illustrative scale and Not a surveyed site. Supplier documents are Requested, calculation Not started, customs Not yet linked and annual declaration Draft. No received verifier approval, AIS fix, filing receipt or purchase is depicted; hidden tabs are not evidence of their contents.",
+      "evidenceIds": [
+        "generated-image",
+        "candidate-top-left",
+        "candidate-top-right",
+        "candidate-bottom-left",
+        "candidate-bottom-right",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "This Tangier task contains no annual finance comparison, cost subtotal, impact queue or methodology-revision analysis; those conditional clauses do not require adding unrelated finance/insights content. The visible relevant evidence fields stay supplier documents Requested, calculation Not started and annual declaration Draft rather than a completed liability or verification. The Documents/Finance/Trace tab labels alone supply no further evidence.",
+      "evidenceIds": [
+        "generated-image",
+        "candidate-overview",
+        "candidate-bottom-right",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "pass",
+      "observation": "The displayed regional relationships are coherent at illustrative atlas scale: Sines is on western Portugal northwest of Tangier, Barcelona is on the Iberian Mediterranean coast northeast of Tangier, and Tangier is on the Moroccan shore south of Iberia. The inspector's 35.787 N, 5.799 W matches its fixed canonical identity. The dashed, explicitly schematic planned corridor is over water. Tangier has a working quay/cranes with a separate raised lighthouse/medina context, not a substituted generic landmark. This does not certify surveyed coastlines or mesh coordinates.",
+      "evidenceIds": [
+        "generated-image",
+        "candidate-overview",
+        "candidate-top-left",
+        "candidate-top-right",
+        "candidate-bottom-left",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native quadrants make Tangier, SHP-031, 6,000 t, planned dates, unknown position, requested documents and View linked shipment readable. Inspector rows are flat/aligned; the installation qualification and schematic-route label are sufficiently prominent to read without relying on overview scaling. No critical task panel is clipped or overlaps another. The malformed inactive rail labels are a concrete shell failure above, not a claim that the main selection/action text is unreadable.",
+      "evidenceIds": [
+        "generated-image",
+        "candidate-top-left",
+        "candidate-top-right",
+        "candidate-bottom-left",
+        "candidate-bottom-right"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-overview-q97.jpg",
+      "description": "overview viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; quality-97 native-size JPEG, no resize; overview may be scaled by the image viewer.",
+      "sha256": "aa7d81cf7f2996ff98ff33e319c9a64416ebcedcec36ca968cf0edefdcbea588"
+    },
+    {
+      "id": "candidate-top-left",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-top-left.png",
+      "description": "top-left viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; lossless 1920x1080 native-pixel quadrant, no resize.",
+      "sha256": "250ce9092f5eddbfd9f3a4c3cbf43ff8ee4d60cf5d40be5e76146295b219bda1"
+    },
+    {
+      "id": "candidate-top-right",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-top-right.png",
+      "description": "top-right viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; lossless 1920x1080 native-pixel quadrant, no resize.",
+      "sha256": "758ec5e72e9dcf6a8a3793315c322d7f5e92dbaf8559627e3f338771193152ae"
+    },
+    {
+      "id": "candidate-bottom-left",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-bottom-left.png",
+      "description": "bottom-left viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; lossless 1920x1080 native-pixel quadrant, no resize.",
+      "sha256": "fbc153d9f5d1f17881ef46d1118499e11882df69dc43d568a7c43e13a8b26390"
+    },
+    {
+      "id": "candidate-bottom-right",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-bottom-right.png",
+      "description": "bottom-right viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; lossless 1920x1080 native-pixel quadrant, no resize.",
+      "sha256": "db64d3fa50038ba85c7832e2213d4220765b140dd730c7ff88203a8c8f310694"
+    },
+    {
+      "id": "selected-reference-overview",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-overview-q97.jpg",
+      "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed overview aid; aesthetic family only, not canonical geography/state/regulatory authority.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "selected-reference-top-left",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-left.png",
+      "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-left aid; aesthetic family only, not canonical geography/state/regulatory authority.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "selected-reference-top-right",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-right.png",
+      "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-right aid; aesthetic family only, not canonical geography/state/regulatory authority.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "selected-reference-bottom-left",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-left.png",
+      "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-left aid; aesthetic family only, not canonical geography/state/regulatory authority.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "selected-reference-bottom-right",
+      "kind": "image",
+      "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-right.png",
+      "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-right aid; aesthetic family only, not canonical geography/state/regulatory authority.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    },
+    {
+      "id": "blind-canonical-specification-177",
+      "kind": "document",
+      "locator": "evaluations\\blind-packets\\materials-01-a4-canon-blind.json",
+      "description": "Inspected score-free style, shared synthetic fixtures, fixed ports/routes and the four named first-batch scenarios. Historical nonblind specification-177 was not read.",
+      "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab"
+    },
+    {
+      "id": "blind-packet-222",
+      "kind": "document",
+      "locator": "evaluations\\blind-packets\\materials-01-a4-blind.json",
+      "description": "Inspected frozen eight criteria, revision/round/policy identity, exact four candidate bindings and shared selected-reference identity; no prior judgments.",
+      "sha256": "ffc34a1065566c2ddfaf398fd3c6f4d3386530c151d399e06a1c61c362f70677"
+    }
+  ],
+  "id": "review-361e9081-2281-435d-b549-950020bb9b8a",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T21:36:01.634Z",
+  "policyHash": "f171b84a438020ff7fa61c293fbf9b7f8efcc6f9857412c7848e3d5012c31e1a",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

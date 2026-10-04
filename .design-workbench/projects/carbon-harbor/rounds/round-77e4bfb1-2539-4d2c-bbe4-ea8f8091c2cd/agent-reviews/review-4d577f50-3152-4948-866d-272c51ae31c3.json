@@ -1,0 +1,120 @@
+{
+  "imageId": "image-ff89aad0-ae4b-4a85-978f-363ce22a3398",
+  "attemptId": "attempt-ae6f3272-1ab3-4216-a1eb-db903866188a",
+  "imageHash": "6321f8968b7f0cfbb6a78437104f8b9d7cd725d906ff39dab55abe2af4c8ec30",
+  "checker": "carbon-harbor-review-r4-a1 / independent multimodal reviewer",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "fail",
+      "observation": "The map inserts a long chain of sizeable islands north of Morocco and Algeria, including an additional large landmass west of Sicily and north of Tunisia. Sicily is labeled and Italy remains recognizable, but these extra islands materially alter the central/western Mediterranean topology relative to Natural Earth.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-west",
+        "native-map-east"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "The orange route runs northwest from the Gulf-side Sokhna marker across Egyptian land directly to the Mediterranean, west of the separately drawn blue Suez connector. The text says via Suez but does not identify that land-spanning leg as schematic; the illustrated lower installation card does not resolve the route geometry.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-east"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "fail",
+      "observation": "Connected North Africa remains prominent with dry central plains, but a dense green mountain/forest belt occupies the foreground south of the Algerian interior. The idealized relief evidence supports arid Sahara there rather than this broad lush inland belt.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief",
+        "geography-provenance",
+        "selected-layout-reference",
+        "native-terrain"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "Oblique relief, coastal side faces and consistent terrain shadows create visible depth. The Sines quay has modeled multi-level warehouse blocks with roof/wall separation and contact shading, independently of the lower photorealistic installation card.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-map-west"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "Compact dark header/left selector and sharp dark right inspector surround a large continuous map, with a localized lower installation card and slim timeline. Native text makes Transport departed, Position unknown, Request evidence, Documentation pending and CBAM calculation pending legible; no large perspective text or light/dark chrome mix appears.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-inspector",
+        "native-state"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo is explicit, and transport departure/unknown position, missing documentation and pending calculation are visibly distinct across inspector and timeline. No precise selected vessel point is shown at sea; goods use t and the separate emissions estimate uses tCO2e, without hypothetical savings or complete-cost claims.",
+      "evidenceIds": [
+        "generated-image",
+        "native-inspector",
+        "native-state",
+        "native-map-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "selected-layout-reference",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\selected-reference-preview.png",
+      "description": "Inspected selected-reference derivative; authoritative for layout only."
+    },
+    {
+      "id": "native-map-west",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\4-map-west.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,120,1980,1150)."
+    },
+    {
+      "id": "native-map-east",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\4-map-east.png",
+      "description": "Unscaled original-pixel crop: rectangle (1900,130,3050,1400)."
+    },
+    {
+      "id": "native-terrain",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\4-terrain.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,1000,1900,1980)."
+    },
+    {
+      "id": "native-inspector",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\4-inspector.png",
+      "description": "Unscaled original-pixel crop: rectangle (3040,120,3840,1880)."
+    },
+    {
+      "id": "native-state",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\4-native-state-strips.png",
+      "description": "Unscaled montage of the same header and two timeline rectangles specified in review 01."
+    }
+  ],
+  "id": "review-4d577f50-3152-4948-866d-272c51ae31c3",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T08:48:45.335Z",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

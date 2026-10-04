@@ -1,0 +1,219 @@
+{
+  "imageId": "image-fef60817-dec1-42d9-bc66-3ff066c765c9",
+  "attemptId": "attempt-e57b7a7c-f86a-4efa-a885-75ad80182eb8",
+  "imageHash": "5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0",
+  "checker": "carbon-harbor-blind-r4-a3",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "fail",
+      "observation": "In native Egypt/Suez crop [2470,950,3090,1500), a broad blue sea opening labeled Suez Canal reaches the Mediterranean around Port Said and widens south toward Ain Sokhna, separating Sinai with bay-width water instead of the reference's land neck crossed only by a narrow canal. This is a false major sea strait, not an allowed hairline schematic connector. The native western Mediterranean crop also contains sizeable unsupported southern island groups near the Algerian/Tunisian shore. Restore the Egypt-Sinai land connection and use only a narrow diagrammatic canal connector; remove the extra southern islands. Other major mainland/Black Sea relationships remain broadly recognizable.",
+      "evidenceIds": [
+        "generated-image",
+        "v5-egypt-suez",
+        "v5-route-egypt",
+        "v5-western-mediterranean",
+        "v5-map-west",
+        "v5-map-center",
+        "v5-map-east",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "The western/Black Sea port anchors are in the correct countries, and Ain Sokhna is south of Port Said on the west side of Sinai. But the selected route in native crop [2230,850,3030,1460) travels through a rendered broad blue 'Suez Canal' sea bay and loops through it to the enlarged Sokhna port. This implies a navigable open-water strait, explicitly outside the schematic-canal allowance. Rebuild the Egypt/Sinai neck, retain the source-backed Sokhna Gulf-of-Suez placement, and replace the broad blue passage with a labeled hairline schematic connection via Suez/Port Said. The lower card's 'Illustrative port model / Not a surveyed site' appropriately qualifies the enlarged installation, but does not qualify the false canal geography.",
+      "evidenceIds": [
+        "generated-image",
+        "v5-route-egypt",
+        "v5-egypt-suez",
+        "v5-photo-card",
+        "v5-map-west",
+        "v5-map-east",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "The native Africa-west/east crops show connected, substantial and predominantly tan arid terrain across Algeria, Libya and Egypt. The green northern Egyptian area is around the delta/coast, with a narrow southward corridor rather than an invented broad inland forest carpet. Dry ridges dominate the Saharan foreground, consistent with Natural Earth II at regional idealized scale. The false water opening is separately failed as geographic topology, not misclassified as a vegetation issue.",
+      "evidenceIds": [
+        "generated-image",
+        "v5-africa-west",
+        "v5-africa-east",
+        "v5-composition",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "Compared with the actual selected reference, the integrated Sokhna mini-scene in native east/Africa-east crops adds upright tall silos, yellow cranes, warehouse/quay volumes and coherent cast/contact shadows within the oblique map. This is actual visible map structure, not reliance on the lower installation picture. The added vertical scene satisfies the frozen static-depth check even though its surrounding canal geography fails another criterion.",
+      "evidenceIds": [
+        "generated-image",
+        "v5-map-east",
+        "v5-africa-east",
+        "v5-composition",
+        "v5-selected-reference-composition",
+        "v5-selected-reference-native-west"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The compact dark header/left selection, large continuous map, dark sharp right inspector and bounded lower Ain Sokhna installation card retain the reference hierarchy. Native header, inspector, photo-card and state crops make the main action, selected shipment, Departed, Position unknown, Documentation missing and calculation Pending readable. The object picture is explicitly illustrative and not a broad fixed dashboard. Terrain defocus/cloud texture does not blur the important inspector or selected port structures.",
+      "evidenceIds": [
+        "generated-image",
+        "v5-composition",
+        "v5-header",
+        "v5-inspector-top",
+        "v5-inspector-bottom",
+        "v5-domain-states",
+        "v5-photo-card",
+        "v5-selected-reference-composition"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo is explicit in the header. Physical Departed / Position unknown / planned ETA remains separate from Documentation missing / Request evidence, while the native bottom status strip [1930,1980,3140,2160) explicitly supplies CBAM calculation Pending even though that row is not repeated in the inspector. Goods are 18,000 t; approximately 12,600 tCO2e is labeled emissions estimate. No precise live vessel point is claimed at sea, and no approved missing-evidence result, guaranteed saving, complete landed cost or freight-inclusive embedded-emissions claim is visible.",
+      "evidenceIds": [
+        "generated-image",
+        "v5-header",
+        "v5-inspector-top",
+        "v5-inspector-bottom",
+        "v5-domain-states",
+        "v5-western-mediterranean"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "v5-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\previews\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\image-fef60817-dec1-42d9-bc66-3ff066c765c9.png",
+      "description": "Actually inspected composition preview; reduced for composition only. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "e867e95dedc52963aec41432c02e9c8d1ad0c22c9aa33792ea255db452124e19"
+    },
+    {
+      "id": "v5-header",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-header.png",
+      "description": "Actually inspected native, unresampled crop [0, 0, 3840, 230] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "970c592daaeecc0e213ba09650b00e39ff7a1c1750c1beeeecf34826b8513e18"
+    },
+    {
+      "id": "v5-map-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-map-west.png",
+      "description": "Actually inspected native, unresampled crop [430, 230, 1770, 1300] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "f9812d3e479a126861c833dcfccf65313fb981c73465e4d18cf4ba15bbaf6073"
+    },
+    {
+      "id": "v5-map-center",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-map-center.png",
+      "description": "Actually inspected native, unresampled crop [1550, 230, 2780, 1350] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "ea06eb1ace67eeaa8b99ba1e9f3d66ad23e9fecba2f0aa44191a8c2679dc0a0e"
+    },
+    {
+      "id": "v5-map-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-map-east.png",
+      "description": "Actually inspected native, unresampled crop [2380, 230, 3200, 1510] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "73a65a7be211ccc4658b454db158022311a73435c6ae49c48ca562970a963ffb"
+    },
+    {
+      "id": "v5-africa-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-africa-west.png",
+      "description": "Actually inspected native, unresampled crop [430, 1130, 1850, 1830] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "766e0f28e3385d3999b345a067ec6625a3b9d1783faf518c24609d6c5af590cb"
+    },
+    {
+      "id": "v5-africa-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-africa-east.png",
+      "description": "Actually inspected native, unresampled crop [1720, 1110, 3200, 1830] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "4eafd6c877c39e80ee171e4331cd362a53749c4a20a992641a8fc9c64ece9294"
+    },
+    {
+      "id": "v5-inspector-top",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-inspector-top.png",
+      "description": "Actually inspected native, unresampled crop [3090, 210, 3840, 1190] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "d2b80353bdc184db4f087ce06e1dc28df6ec2aeac5f9c6196d948ccce6af4dc7"
+    },
+    {
+      "id": "v5-inspector-bottom",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-inspector-bottom.png",
+      "description": "Actually inspected native, unresampled crop [3090, 1120, 3840, 2160] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "08662970368b3496bad33e9575e18f7b481c30678729a50d8640a2c87ad71d13"
+    },
+    {
+      "id": "v5-egypt-suez",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-egypt-suez.png",
+      "description": "Actually inspected native, unresampled crop [2470, 950, 3090, 1500] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "61a14a06a6356f3de05b5ed96f57a045f1e4801e5cdadbccd4866036ce8ee6b6"
+    },
+    {
+      "id": "v5-domain-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-domain-states.png",
+      "description": "Actually inspected native, unresampled crop [1930, 1980, 3140, 2160] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "9a7ce5457d285bac2330197d43726788522cd4f657d3001ce0e922177a16b417"
+    },
+    {
+      "id": "v5-sines-port",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-sines-port.png",
+      "description": "Actually inspected native, unresampled crop [720, 440, 1250, 970] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "cebbbe03bdb4f7b8b5f7f3cec20642e62c29218f24500645d529ed033ce35e34"
+    },
+    {
+      "id": "v5-western-mediterranean",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-western-mediterranean.png",
+      "description": "Actually inspected native, unresampled crop [1050, 630, 1820, 1120] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "086ad0da4969ac58839481790fba47d58b3fdbd2dc7822f0238eeae34fb3b7a3"
+    },
+    {
+      "id": "v5-route-egypt",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-route-egypt.png",
+      "description": "Actually inspected native, unresampled crop [2230, 850, 3030, 1460] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "20500071a4d29cbb09e84a30d6152f728611f4c89790673d5e879f6a689cb025"
+    },
+    {
+      "id": "v5-photo-card",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\v5-photo-card.png",
+      "description": "Actually inspected native, unresampled crop [1450, 1380, 3070, 1980] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 5163ee16a2a1f32e143de7ebe1e2074905cb29697ba70556fc922beb0dc5cdd0.",
+      "sha256": "4697c756e03d43a7bbf7925b1af654a90c58fd476c54760950842aeba6372ede"
+    },
+    {
+      "id": "v5-selected-reference-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\selected-reference-composition.png",
+      "description": "Actually inspected reduced composition of the SHA-256-verified selected reference. Source SHA-256: 3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1.",
+      "sha256": "e1b9060886cbb1728afb235fde4d3d8de8709996c6b2ca1e4830bbbf94d3821c"
+    },
+    {
+      "id": "v5-selected-reference-native-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a3\\selected-reference-native-west.png",
+      "description": "Actually inspected native, unresampled crop [710, 380, 1530, 1050] (left, top, right, bottom; right/bottom exclusive) of a SHA-256-verified original; coordinates are original pixels. Source SHA-256: 3a9ec8b091487a486fc5b09f6a6e42437eb4079884f1269fe08af7144de7baf1.",
+      "sha256": "be1a23e52c1802e11193730c7c31fea9adeec2726eec2730cb1140a817b58957"
+    }
+  ],
+  "id": "review-63d91911-95d4-4b75-9e71-3f15a4be7ea7",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T09:57:44.914Z",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "verdict": "needs-repair",
+  "noProgress": 2,
+  "improved": false
+}

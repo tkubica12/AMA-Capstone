@@ -16,6 +16,7 @@ const TOKEN_RESOURCE = 'https://ai.azure.com';
 // Sunburst max quality and experimental 4K sizing:
 // https://learn.microsoft.com/azure/foundry/openai/how-to/dall-e
 const TOKEN_COMMAND = 'az account get-access-token --resource https://ai.azure.com --output json --only-show-errors';
+const CLI_TOKEN_TIMEOUT_MS = 180000;
 const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ENV_KEYS = [
     'FOUNDRY_ENDPOINT', 'FOUNDRY_IMAGE_DEPLOYMENT', 'FOUNDRY_IMAGE_SIZE',
@@ -123,20 +124,23 @@ function readSettings(root) {
     });
 }
 
-async function cliToken({ tenantId }) {
+export async function cliToken({ tenantId }, execute = execFileAsync) {
     let result;
     try {
         // No user configuration is interpolated into a shell command. A tenant
         // setting pins the already signed-in CLI tenant; it never changes login.
         const { stdout } = process.platform === 'win32'
-            ? await execFileAsync(process.env.ComSpec || 'C:\\Windows\\System32\\cmd.exe', ['/d', '/s', '/c', TOKEN_COMMAND], {
-                windowsHide: true, timeout: 30000, maxBuffer: 256 * 1024,
+            ? await execute(process.env.ComSpec || 'C:\\Windows\\System32\\cmd.exe', ['/d', '/s', '/c', TOKEN_COMMAND], {
+                windowsHide: true, timeout: CLI_TOKEN_TIMEOUT_MS, maxBuffer: 256 * 1024,
             })
-            : await execFileAsync('az', ['account', 'get-access-token', '--resource', TOKEN_RESOURCE, '--output', 'json', '--only-show-errors'], {
-                timeout: 30000, maxBuffer: 256 * 1024,
+            : await execute('az', ['account', 'get-access-token', '--resource', TOKEN_RESOURCE, '--output', 'json', '--only-show-errors'], {
+                timeout: CLI_TOKEN_TIMEOUT_MS, maxBuffer: 256 * 1024,
             });
         result = JSON.parse(stdout);
-    } catch {
+    } catch (error) {
+        if (error?.code === 'ETIMEDOUT' || (error?.killed && error.code == null)) {
+            throw new FoundryError('authentication_timeout', 'Azure CLI token acquisition exceeded 180 seconds. Check CLI responsiveness before retrying.');
+        }
         throw new FoundryError('authentication_failed', 'Azure CLI could not acquire an Entra token. Check your existing az login.');
     }
     if (tenantId && String(result.tenant).toLowerCase() !== tenantId.toLowerCase()) {

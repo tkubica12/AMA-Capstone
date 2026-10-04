@@ -1,0 +1,150 @@
+{
+  "imageId": "image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41",
+  "attemptId": "attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c",
+  "imageHash": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+  "checker": "carbon-harbor-blind-r5-a2",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "Visible Iberia, Italy, separate Sicily, Greece, Turkey and the Black Sea maintain their recognizable relative positions under the shared oblique view. The Mediterranean separates Europe from contiguous northern Africa, including Libya and Egypt. No exposed duplicate country or detached continental tile is present; eastern land behind the inspector is treated as occluded.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "r5-a2-v3-overview"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "All five anchor rings remain in their expected coastal/country contexts. Sokhna is south of Port Said and the Suez entrance, west of Sinai beside the Gulf of Suez. The orange dashed sea connection uses the narrow schematic canal connector; the map caption explicitly says 'Schematic route - illustrative models', and the inspector says Via Suez. The miniature offsets read as enlarged illustrative models, not a surveyed inland navigation route.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "r5-a2-v3-ports",
+        "r5-a2-v3-qualifiers",
+        "r5-a2-v3-inspector"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "Connected northern Africa remains a visible, largely tan arid foreground. Algeria, Libya and Egypt do not acquire broad inland forests; greener terrain is concentrated in the European background and limited northern Moroccan relief. The prominence is close to the reference rather than removing Africa, and the relief reference is not treated as contemporary land-cover measurement.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief",
+        "r5-a2-v3-overview",
+        "r5-a2-v3-sines-comparison"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The continuous map shows oblique relief, terrain side faces and coherent shadows. Barcelona, Odesa and Sokhna have vertical cranes, warehouse/silo volumes and thick quays with contact shadows and berthed hulls. These additional modeled scenes provide readable distributed depth beyond the reference; missing industrial detail at two other anchors does not erase this criterion's required at-least-one scene.",
+      "evidenceIds": [
+        "generated-image",
+        "r5-a2-v3-ports",
+        "r5-a2-v3-sines-comparison"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The dark header/list/inspector and dominant continuous map retain the reference layout, with only a localized selected-object installation card and compact timeline below. Native crops read Request evidence, Position unknown, 18,000 t, Documentation Missing and CBAM calculation Pending. UI remains sharp, upright and separate from the modeled world; no mixed chrome or large perspective work text is introduced.",
+      "evidenceIds": [
+        "generated-image",
+        "r5-a2-v3-overview",
+        "r5-a2-v3-inspector",
+        "r5-a2-v3-states"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The header labels a Synthetic demo. Transport is Departed/In transit with unknown current position and planned ETA, separately from missing documentation and pending CBAM calculation. The route ship is locally labeled 'Illustrative vessel - position unknown'; its pictured location is not presented as live tracking. Goods use 18,000 t and emissions are unavailable, with no fabricated approval, emission total, measured saving or landed-cost result.",
+      "evidenceIds": [
+        "generated-image",
+        "r5-a2-v3-inspector",
+        "r5-a2-v3-states",
+        "r5-a2-v3-vessels"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "Barcelona, Odesa and Sokhna have clear industrial mini-scenes. Tangier is a white medina/tower on a coastal platform without discernible crane, silo or industrial warehouse assembly, and Sines is chiefly a small berth/ship, slender tower and cliff-top heritage walls rather than a complete industrial port. Giving Sines the generous visible berth-and-tower bounds yields about 152 x 115 native pixels versus the reference assembly's 276 x 195 with unchanged framing, a substantial rather than modest reduction. The globally illustrative model caption and correctly labeled sea ship are present but do not supply the missing working-port geometry.",
+      "evidenceIds": [
+        "generated-image",
+        "r5-a2-v3-ports",
+        "r5-a2-v3-sines-comparison",
+        "r5-a2-v3-vessels",
+        "r5-a2-v3-qualifiers"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "pass",
+      "observation": "Barcelona's native crop shows a low angular Montjuic-like hill fortress, not a tall fantasy tower castle. Odesa has a slim white lighthouse beside the port; those provide two recognizable named silhouettes. Sokhna supplies the third local port-background motif through desert/escarpment relief, not a named building. Additional white Tangier medina and low Sines cliff-top walls reinforce local context. The 'illustrative models' map caption makes the enlarged regional motifs non-surveyed; no pyramids or displaced landmark skyline appears.",
+      "evidenceIds": [
+        "generated-image",
+        "sines-castle",
+        "barcelona-montjuic",
+        "odesa-vorontsov",
+        "r5-a2-v3-ports",
+        "r5-a2-v3-qualifiers"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r5-a2-v3-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-overview.jpg",
+      "description": "Actually viewed full-dimension JPEG overview; this output's original PNG was also successfully viewed."
+    },
+    {
+      "id": "r5-a2-v3-ports",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-ports-sheet.png",
+      "description": "Actually viewed native-density port/landmark crops identifying missing industrial Sines/Tangier geometry as well as modeled Barcelona/Odesa/Sokhna."
+    },
+    {
+      "id": "r5-a2-v3-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-inspector-sheet.png",
+      "description": "Actually viewed complete native inspector including route, quantity, unavailable emissions, pending calculation and evidence request."
+    },
+    {
+      "id": "r5-a2-v3-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-state-sheet.png",
+      "description": "Actually viewed native demo header and independent physical/documentation/calculation states."
+    },
+    {
+      "id": "r5-a2-v3-sines-comparison",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-sines-comparison.png",
+      "description": "Actually viewed native-density complete reference and output Sines structures; heritage context is not substituted for industrial quay geometry."
+    },
+    {
+      "id": "r5-a2-v3-vessels",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-vessel-complete-sheet.png",
+      "description": "Actually viewed complete v3 sea-vessel local label at native density."
+    },
+    {
+      "id": "r5-a2-v3-qualifiers",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-map-qualifier-sheet.png",
+      "description": "Actually viewed the complete v3 'Schematic route - illustrative models' caption."
+    }
+  ],
+  "id": "review-62d92f10-d687-4b99-ac29-e925094dd960",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T17:30:00.469Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

@@ -1,0 +1,807 @@
+{
+  "expectedRevision": 222,
+  "roundId": "round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2",
+  "reviews": [
+    {
+      "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+      "attemptId": "attempt-8de0149e-ee03-4d54-a01d-8a732925378b",
+      "imageHash": "a195abe484feb4772386fc383037ec1b8f5d7abd1091c99aa21606131ea93f7a",
+      "checker": "materials-blind-a4",
+      "evidence": [
+        {
+          "id": "candidate-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-overview-q97.jpg",
+          "sha256": "aa7d81cf7f2996ff98ff33e319c9a64416ebcedcec36ca968cf0edefdcbea588",
+          "description": "overview viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; quality-97 native-size JPEG, no resize; overview may be scaled by the image viewer."
+        },
+        {
+          "id": "candidate-top-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-top-left.png",
+          "sha256": "250ce9092f5eddbfd9f3a4c3cbf43ff8ee4d60cf5d40be5e76146295b219bda1",
+          "description": "top-left viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-top-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-top-right.png",
+          "sha256": "758ec5e72e9dcf6a8a3793315c322d7f5e92dbaf8559627e3f338771193152ae",
+          "description": "top-right viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-bottom-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-bottom-left.png",
+          "sha256": "fbc153d9f5d1f17881ef46d1118499e11882df69dc43d568a7c43e13a8b26390",
+          "description": "bottom-left viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-bottom-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\world-tangier-native-bottom-right.png",
+          "sha256": "db64d3fa50038ba85c7832e2213d4220765b140dd730c7ff88203a8c8f310694",
+          "description": "bottom-right viewing aid for the bound candidate image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8 / attempt-8de0149e-ee03-4d54-a01d-8a732925378b; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "selected-reference-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-overview-q97.jpg",
+          "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed overview aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-top-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-left.png",
+          "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-left aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-top-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-right.png",
+          "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-right aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-bottom-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-left.png",
+          "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-left aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-bottom-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-right.png",
+          "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-right aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "blind-canonical-specification-177",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a4-canon-blind.json",
+          "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab",
+          "description": "Inspected score-free style, shared synthetic fixtures, fixed ports/routes and the four named first-batch scenarios. Historical nonblind specification-177 was not read."
+        },
+        {
+          "id": "blind-packet-222",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a4-blind.json",
+          "sha256": "ffc34a1065566c2ddfaf398fd3c6f4d3386530c151d399e06a1c61c362f70677",
+          "description": "Inspected frozen eight criteria, revision/round/policy identity, exact four candidate bindings and shared selected-reference identity; no prior judgments."
+        }
+      ],
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "Navy flat chrome, fine light lettering, cyan selection and copper route/installation outline match the selected reference. Deep textured blue water, warm Moroccan relief, greener Iberia, softly lit mountains and miniature crane/quay models retain the maritime family; the enlarged Tangier model is still subordinate to usable panels.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-right",
+            "selected-reference-overview",
+            "selected-reference-top-left",
+            "selected-reference-top-right",
+            "selected-reference-bottom-left",
+            "selected-reference-bottom-right"
+          ]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "fail",
+          "observation": "Carbon Harbor, Synthetic demo, Work/Story, portfolio/importer/period, search/account and the World highlight are visible and coherent. However the native bottom-left rail labels the Finance position 'Alence' and the Alerts position with a malformed 'Alcerts'-like label, and omits Insights between Alerts and Declarations. This is not the stable named canonical navigation shown in Shipments and Finance. Repair only the rail labels/order to World, Shipments, Installations, Documents, Trade, Evidence, Finance, Alerts, Insights, Declarations; preserve the correct header, active World state and panel hierarchy.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-bottom-left",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "The world-port-angle scenario is visibly a western regional Tangier selection rather than a repeated SHP-026 overview: the foreground working quay, cranes and medina/lighthouse context accompany a Tangier inspector, highlighted planned SHP-031 row, representative fertiliser installation and planned transport bar. Sines and Barcelona supply regional context; Reset view and a flat linked-shipment list/action are visible. Their runtime operation is not established.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "pass",
+          "observation": "SHP-031 is consistently nitrogen fertilisers, 6,000 t, Tangier to Sines, Planned, departing 08 Apr and planned ETA 15 Apr; inspector and bottom bar agree. The other rows show SHP-026 clinker 18,000 t, Ain Sokhna to Barcelona, departed 02 Apr, and SHP-034 nitrogen fertilisers 5,200 t planned. Demo Tangier Fertilisers and Demo Iberia Imports remain in the cement/nitrogen portfolio. TBC on SHP-034's departure does not invent a date.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "Synthetic demo and the 03 Apr demo snapshot are visible. SHP-031 is not departed, with position unknown and tracking source Not connected; its route is explicitly schematic/planned. The installation says illustrative scale and Not a surveyed site. Supplier documents are Requested, calculation Not started, customs Not yet linked and annual declaration Draft. No received verifier approval, AIS fix, filing receipt or purchase is depicted; hidden tabs are not evidence of their contents.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "This Tangier task contains no annual finance comparison, cost subtotal, impact queue or methodology-revision analysis; those conditional clauses do not require adding unrelated finance/insights content. The visible relevant evidence fields stay supplier documents Requested, calculation Not started and annual declaration Draft rather than a completed liability or verification. The Documents/Finance/Trace tab labels alone supply no further evidence.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "The displayed regional relationships are coherent at illustrative atlas scale: Sines is on western Portugal northwest of Tangier, Barcelona is on the Iberian Mediterranean coast northeast of Tangier, and Tangier is on the Moroccan shore south of Iberia. The inspector's 35.787 N, 5.799 W matches its fixed canonical identity. The dashed, explicitly schematic planned corridor is over water. Tangier has a working quay/cranes with a separate raised lighthouse/medina context, not a substituted generic landmark. This does not certify surveyed coastlines or mesh coordinates.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native quadrants make Tangier, SHP-031, 6,000 t, planned dates, unknown position, requested documents and View linked shipment readable. Inspector rows are flat/aligned; the installation qualification and schematic-route label are sufficiently prominent to read without relying on overview scaling. No critical task panel is clipped or overlaps another. The malformed inactive rail labels are a concrete shell failure above, not a claim that the main selection/action text is unreadable.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right"
+          ]
+        }
+      ]
+    },
+    {
+      "imageId": "image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2",
+      "attemptId": "attempt-9772a3dd-9cd6-48ee-a584-3f59723b8e8b",
+      "imageHash": "a4b53258e94b002c83efab60dd5f43485d432dcaeba2c0580ca2ea60f6794125",
+      "checker": "materials-blind-a4",
+      "evidence": [
+        {
+          "id": "candidate-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\shipments-026-native-overview-q97.jpg",
+          "sha256": "d5199c8f60d311073db25616959a216e9a8ce086e69094e9ffa706634a78a86f",
+          "description": "overview viewing aid for the bound candidate image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2 / attempt-9772a3dd-9cd6-48ee-a584-3f59723b8e8b; quality-97 native-size JPEG, no resize; overview may be scaled by the image viewer."
+        },
+        {
+          "id": "candidate-top-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\shipments-026-native-top-left.png",
+          "sha256": "962aa40e120cf8caaf3f11eb9af1fd400bd5e78c5935f90509fc5e02c748e66a",
+          "description": "top-left viewing aid for the bound candidate image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2 / attempt-9772a3dd-9cd6-48ee-a584-3f59723b8e8b; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-top-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\shipments-026-native-top-right.png",
+          "sha256": "59bd842e2fc97c9e2363da5b108177ec421866915ca2fa2604d35e14dd3685f0",
+          "description": "top-right viewing aid for the bound candidate image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2 / attempt-9772a3dd-9cd6-48ee-a584-3f59723b8e8b; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-bottom-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\shipments-026-native-bottom-left.png",
+          "sha256": "9082531016d1d62696b64cafceb1fc85e0b65142153991cb6c3e1dd2b6d9f26c",
+          "description": "bottom-left viewing aid for the bound candidate image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2 / attempt-9772a3dd-9cd6-48ee-a584-3f59723b8e8b; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-bottom-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\shipments-026-native-bottom-right.png",
+          "sha256": "d97a8c98135ec18be0b6c17ef7110dba6ca668bf5637c38c4189c0a1063b8674",
+          "description": "bottom-right viewing aid for the bound candidate image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2 / attempt-9772a3dd-9cd6-48ee-a584-3f59723b8e8b; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "selected-reference-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-overview-q97.jpg",
+          "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed overview aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-top-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-left.png",
+          "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-left aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-top-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-right.png",
+          "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-right aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-bottom-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-left.png",
+          "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-left aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-bottom-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-right.png",
+          "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-right aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "blind-canonical-specification-177",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a4-canon-blind.json",
+          "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab",
+          "description": "Inspected score-free style, shared synthetic fixtures, fixed ports/routes and the four named first-batch scenarios. Historical nonblind specification-177 was not read."
+        },
+        {
+          "id": "blind-packet-222",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a4-blind.json",
+          "sha256": "ffc34a1065566c2ddfaf398fd3c6f4d3386530c151d399e06a1c61c362f70677",
+          "description": "Inspected frozen eight criteria, revision/round/policy identity, exact four candidate bindings and shared selected-reference identity; no prior judgments."
+        }
+      ],
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The navy/cyan shell, copper route and framed installation, fine light text, deep maritime water, warm southern relief and greener northern relief closely retain the selected reference's visual family. Miniature working ports with cranes and a flat contextual inspector remain craft-consistent; the material is not a poster or neon dashboard.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-right",
+            "selected-reference-overview",
+            "selected-reference-top-left",
+            "selected-reference-top-right",
+            "selected-reference-bottom-left",
+            "selected-reference-bottom-right"
+          ]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "pass",
+          "observation": "The header follows portfolio, Demo Iberia importer, Q2 period, search and account after Carbon Harbor/Synthetic demo/Work-Story. The complete visible canonical rail has Shipments selected and Finance, Alerts, Insights, Declarations in order. The left register, inspector tab hierarchy and selected-shipment milestone bar retain the common application shell; no five-chat agent dashboard appears.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "shipment-tracking-declaration is visibly selected on SHP-026/Demo Vessel 026, clinker 18,000 t, Ain Sokhna to Barcelona, departed 02 Apr, ETA planned 12 Apr. A selected register, schematic route with illustrative vessel, separate physical status and open compliance items, bottom milestones, and linked Annual declaration 2026 Draft v3 support this task. The declaration explicitly says simulated connector, no receipt and not filed; it is not merely a hidden declaration tab.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "fail",
+          "observation": "The shipment rows and selected inspector correctly preserve SHP-026 mass/product/route/dates, SHP-031 planned 6,000 t fertilisers Tangier-to-Sines and SHP-034 planned 5,200 t fertilisers. However the visible installation caption names 'Ain Sokhna Cement Co.' while the score-free canon binds SHP-026 to supplier 'Demo Sokhna Cement'; the Alerts supplier/document explicitly use that canonical name. No visible alias establishes these as the same named party. Repair the installation caption to Demo Sokhna Cement (and its canonical installation binding), preserving Ain Sokhna as the port/location, the correct shipment values and the illustrative-site qualification. The selected style reference is not authority for retaining its old supplier caption.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "Synthetic demo and the 03 Apr snapshot qualify the scene. The mid-route hull is explicitly Illustrative vessel - position unknown; the inspector independently says position unknown and AIS source Not connected. Commercial estimates are illustrative/incomplete and not an authoritative payable liability. Verifier evidence missing, calculation pending and customs needs review remain distinct from departed transport. Draft v3, sign-off required, simulated connector, no receipt and Not filed prevent a fabricated filing/authority claim; this is only a visible gate, not tested authorization.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "The visible EUR components are goods 1,350,000, freight 90,000 and CBAM exposure 420,000, qualified as synthetic/illustrative planning estimates. Total landed cost is a dash with '(incomplete)', not their subtotal labeled a full landed total; the disclaimer denies authoritative payable liability. No EUR 40m/34m comparison appears here, so its annual-target clause is not imposed. The linked annual filing remains Draft v3/sign-off required without treating finance estimates as a filing approval.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "fail",
+          "observation": "Sines, Barcelona, Tangier and Odesa retain plausible coastal relationships, and the sea corridor is explicitly schematic with a qualified illustrative vessel. The lower-right scene nevertheless places the Ain Sokhna crane/quay/berthed-hull miniature on an isolated patch amid tan Egyptian terrain west of the visible Red Sea/Gulf water, rather than joined to that working coast. Its coastal port identity is not preserved by a small blue patch beneath the model. Repair the local Ain Sokhna placement to the canon's western Gulf of Suez shore and connect the quay/berth to visible water; preserve the desert industrial silhouette, neighboring Suez/Port Said context, other port identities, camera family and truthful route labels. The selected reference's similarly approximate art is not geographic authority.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native quadrants make SHP-026, vessel name, clinker/18,000 t, departed/ETA dates, position unknown/AIS not connected, incomplete money components, annual Draft v3/no receipt and Authorised sign-off required readable. Flat rows and the bounded installation inset do not cover critical fields; the disabled-looking sign-off gate is legible. No functioning interaction or permission enforcement is inferred, and native crops avoid relying on the smaller rendered overview for text.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right"
+          ]
+        }
+      ]
+    },
+    {
+      "imageId": "image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78",
+      "attemptId": "attempt-7602fae8-523b-4518-b115-708f16bee524",
+      "imageHash": "72335a48e7f0d782e4afd407b3ce48dfac117474aeb71c83ded0d94fe7cbeb1e",
+      "checker": "materials-blind-a4",
+      "evidence": [
+        {
+          "id": "candidate-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\finance-annual-native-overview-q97.jpg",
+          "sha256": "1582f8b9e8701728add6bf294fe82ee59ca713e95bfb3218d5dc75fcda83e2e2",
+          "description": "overview viewing aid for the bound candidate image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78 / attempt-7602fae8-523b-4518-b115-708f16bee524; quality-97 native-size JPEG, no resize; overview may be scaled by the image viewer."
+        },
+        {
+          "id": "candidate-top-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\finance-annual-native-top-left.png",
+          "sha256": "cd1ef57454544fd0ea5b3804739ec7a967fd5ddf7a086efff3f746e3a77373d6",
+          "description": "top-left viewing aid for the bound candidate image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78 / attempt-7602fae8-523b-4518-b115-708f16bee524; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-top-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\finance-annual-native-top-right.png",
+          "sha256": "63809874f3a9b984442ea156299618e4e2d08c478177273df276687a12c919f3",
+          "description": "top-right viewing aid for the bound candidate image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78 / attempt-7602fae8-523b-4518-b115-708f16bee524; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-bottom-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\finance-annual-native-bottom-left.png",
+          "sha256": "11cd4dd23cf3c474ee2b686970aa104c817b444c937ff783e64c1b9f2496d948",
+          "description": "bottom-left viewing aid for the bound candidate image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78 / attempt-7602fae8-523b-4518-b115-708f16bee524; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-bottom-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\finance-annual-native-bottom-right.png",
+          "sha256": "285834a28ba2e21e337c2fb9c77949f7c926b35beced36548328612f2a7aede7",
+          "description": "bottom-right viewing aid for the bound candidate image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78 / attempt-7602fae8-523b-4518-b115-708f16bee524; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "selected-reference-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-overview-q97.jpg",
+          "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed overview aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-top-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-left.png",
+          "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-left aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-top-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-right.png",
+          "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-right aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-bottom-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-left.png",
+          "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-left aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-bottom-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-right.png",
+          "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-right aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "blind-canonical-specification-177",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a4-canon-blind.json",
+          "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab",
+          "description": "Inspected score-free style, shared synthetic fixtures, fixed ports/routes and the four named first-batch scenarios. Historical nonblind specification-177 was not read."
+        },
+        {
+          "id": "blind-packet-222",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a4-blind.json",
+          "sha256": "ffc34a1065566c2ddfaf398fd3c6f4d3386530c151d399e06a1c61c362f70677",
+          "description": "Inspected frozen eight criteria, revision/round/policy identity, exact four candidate bindings and shared selected-reference identity; no prior judgments."
+        }
+      ],
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The full precise 2D page retains the reference's navy panels, cyan selection, light fine lettering, restrained copper qualification boxes, thin borders and consistent ship thumbnail/inspector family. The semantic comparison bars do not force a map or depart into a decorative agent dashboard.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "selected-reference-overview",
+            "selected-reference-top-left",
+            "selected-reference-top-right",
+            "selected-reference-bottom-left",
+            "selected-reference-bottom-right"
+          ]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "pass",
+          "observation": "Carbon Harbor/Synthetic demo/Work-Story, portfolio, importer, period, search and Demo User remain in canonical order. The full stable rail highlights Finance with Alerts/Insights/Declarations following it. Filter controls, flat ledger, common inspector and bottom annual-scenario context share the shell hierarchy; the bottom is financial scope rather than a shipment journey. The global 2D/map icon is not an asserted functioning camera control.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "finance-same-portfolio is implemented as an annual comparison chart and explicit assumptions alongside a separate selected-shipment component ledger. It presents EUR 40m baseline, EUR 34m improved-evidence hypothesis and EUR 6m/15% target, annual 2026 scope, Q2 internal close, price reference, conditional eligible evidence, supported adjustments and high uncertainty. The right inspector's Request finance review and locked approval affordance support review instead of repeating the World map.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "pass",
+          "observation": "The inspector and ledger agree on SHP-026 clinker 18,000 t, Ain Sokhna-to-Barcelona, departed 02 Apr; inspector ETA is planned 12 Apr. Demo Iberia Imports and cement/nitrogen portfolio are repeated consistently. The supplier wording 'Demo Sokhna Cement Co.' retains the canonical Demo Sokhna Cement identity with a company suffix, unlike an unbound renamed party. EUR 1,350,000/90,000/420,000 components and the separate annual 40m/34m hypotheses match the synthetic fixtures; no undisplayed SHP-031/034 fields are assumed.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "Synthetic demo, annual hypothesis and the prominent 'not realised savings' banner visibly distinguish planning from measured performance. The page says current verifier evidence missing, technical validation is insufficient/not accredited verification, and no legal deduction/entitlement is established. Adjustments are not applied, eligibility/domain review is pending and uncertainty is High. Request finance review and Approve plan - Permission required do not depict a purchase or filing; no receipt, autonomous certification or passed permission test is claimed.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "The comparison is explicitly the same annual 2026 hypothetical portfolio, not the sum of three shipments: EUR 40m versus EUR 34m and EUR 6m (15%) illustrative target, not realised savings. The import-quarter 2026 price reference/no purchase-day repricing, conditional future accredited evidence, adjustments not applied/pending review and high uncertainty are readable. The separate SHP-026 ledger leaves Other costs and Total (incomplete) blank and denies a completed CBAM calculation/full landed cost/payable liability. Current technical validation grants no deduction or legal entitlement. No hidden tab is used to prove an approval or filing gate.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "There is no claimed physical geography to assess on this allowed nonmap finance workspace. The two zero-baseline bars, EUR-million axis and labeled 40m/34m tops encode an annual monetary comparison; the orange 6m/15% difference is semantic and numerically consistent. The ledger/assumptions are flat tables, not geographic placements or spurious port anchors.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-bottom-left",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native crops make the annual heading, EUR amounts/units, 6m/15%, not-realised-savings scope banner, same-portfolio caveat, assumptions, uncertainty, incomplete-total qualification and Request finance review readable. Tables/chart labels stay flat and aligned and the permission-required control is legible. Qualifications are substantial visible boxes rather than tiny excuses for dominant misleading figures. No critical panel is clipped; crop-edge splits are viewing-aid boundaries, not artwork clipping.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right"
+          ]
+        }
+      ]
+    },
+    {
+      "imageId": "image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503",
+      "attemptId": "attempt-a00eb87b-3726-428e-bb1b-7d47f104455e",
+      "imageHash": "a1a54d818c78b6587e248d766991434b3bbb4f8deb2fb613d2f88d09398d51c0",
+      "checker": "materials-blind-a4",
+      "evidence": [
+        {
+          "id": "candidate-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\alerts-priority-native-overview-q97.jpg",
+          "sha256": "c4b79d24f7f59d31352e0f04e9f03fc0c4b13d5b22da65a838b32e15c5d49fdc",
+          "description": "overview viewing aid for the bound candidate image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503 / attempt-a00eb87b-3726-428e-bb1b-7d47f104455e; quality-97 native-size JPEG, no resize; overview may be scaled by the image viewer."
+        },
+        {
+          "id": "candidate-top-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\alerts-priority-native-top-left.png",
+          "sha256": "dec63329783cf9963f7e29a148a253fcd002516975f148ac6a9f439cb21ae8d1",
+          "description": "top-left viewing aid for the bound candidate image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503 / attempt-a00eb87b-3726-428e-bb1b-7d47f104455e; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-top-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\alerts-priority-native-top-right.png",
+          "sha256": "762cf4271c6ca3c3a3b4faa6b43263fa89631790e774e89d20e79dcb5c98819c",
+          "description": "top-right viewing aid for the bound candidate image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503 / attempt-a00eb87b-3726-428e-bb1b-7d47f104455e; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-bottom-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\alerts-priority-native-bottom-left.png",
+          "sha256": "8dde78980ae27f46ad3e2000fd115db93e2260aa4049bdf90c94d0b655dfed6b",
+          "description": "bottom-left viewing aid for the bound candidate image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503 / attempt-a00eb87b-3726-428e-bb1b-7d47f104455e; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "candidate-bottom-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\alerts-priority-native-bottom-right.png",
+          "sha256": "872c9f0a6fe2bc80ee768ba3973d1e5338fe7f2e8b0622f33f68fdf16b6e250a",
+          "description": "bottom-right viewing aid for the bound candidate image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503 / attempt-a00eb87b-3726-428e-bb1b-7d47f104455e; lossless 1920x1080 native-pixel quadrant, no resize."
+        },
+        {
+          "id": "selected-reference-overview",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-overview-q97.jpg",
+          "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed overview aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-top-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-left.png",
+          "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-left aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-top-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-top-right.png",
+          "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed top-right aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-bottom-left",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-left.png",
+          "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-left aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "selected-reference-bottom-right",
+          "kind": "image",
+          "locator": "evaluations\\independent-materials-01-a4\\evidence\\selected-reference-native-bottom-right.png",
+          "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72",
+          "description": "Selected reference image-584fcd3d-d598-4612-9051-598c6b89e387, attempt-33de47c8-df8f-4af2-a882-b241ddf5a121, original SHA-256 56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968; successfully viewed bottom-right aid; aesthetic family only, not canonical geography/state/regulatory authority."
+        },
+        {
+          "id": "blind-canonical-specification-177",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a4-canon-blind.json",
+          "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab",
+          "description": "Inspected score-free style, shared synthetic fixtures, fixed ports/routes and the four named first-batch scenarios. Historical nonblind specification-177 was not read."
+        },
+        {
+          "id": "blind-packet-222",
+          "kind": "document",
+          "locator": "evaluations\\blind-packets\\materials-01-a4-blind.json",
+          "sha256": "ffc34a1065566c2ddfaf398fd3c6f4d3386530c151d399e06a1c61c362f70677",
+          "description": "Inspected frozen eight criteria, revision/round/policy identity, exact four candidate bindings and shared selected-reference identity; no prior judgments."
+        }
+      ],
+      "results": [
+        {
+          "checkId": "approved-style-family",
+          "status": "pass",
+          "observation": "The dense 2D alert queue preserves navy application chrome, fine light text, cyan selected row, copper attention, restrained severity colors, thin flat panel borders and the reference-family shipment inspector. Its flat evidence document and contextual activity are task-based, not a decorative poster or five agent chats.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "selected-reference-overview",
+            "selected-reference-top-left",
+            "selected-reference-top-right",
+            "selected-reference-bottom-left",
+            "selected-reference-bottom-right"
+          ]
+        },
+        {
+          "checkId": "consistent-application-shell",
+          "status": "fail",
+          "observation": "The Alerts highlight, product identity, Synthetic demo, Work/Story, common queue/inspector hierarchy, search and account are coherent. However the rail jumps directly from Evidence to Alerts, omitting Finance; this differs from the canonical stable navigation and the inspected Shipments/Finance rails. The header also puts Period before Importer, unlike the canonical portfolio/importer/period sequence retained by the other candidates. Repair the shared rail by restoring Finance before Alerts and keep Insights/Declarations after it; put Importer before Period. Preserve the correct Alerts selection and the working queue/evidence layout. The differing World/Alerts pictograms further indicate shell drift but are not a separate preference score.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "named-task-and-composition",
+          "status": "pass",
+          "observation": "alerts-financial-priority is visibly an impact-sorted exception queue, not a map: 420,000/120,000/80,000 EUR estimates descend, with severity, owner, due date and status columns. Selected SHP-026 verifier evidence missing has actual-route blocked/default-review wording, a flat related supplier document v1/page 2, extracted/technical/missing-verifier stages, activity and explicit Request evidence. Separate SHP-034 customs mismatch and SHP-026 unknown-position alerts are visible.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "cross-view-fixture-consistency",
+          "status": "pass",
+          "observation": "Selected SHP-026 and its source exhibit agree on clinker 18,000 t, Ain Sokhna-to-Barcelona; the inspector preserves departed 02 Apr and planned ETA 12 Apr. The customs mismatch row is SHP-034 nitrogen fertilisers 5,200 t from Odesa to Sines. Demo Sokhna Cement, Demo Iberia Imports and the cement/nitrogen portfolio match the canon; source version 1/page 2 agrees with the synthetic evidence path. The absence of SHP-031 here is not contradictory.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "pass",
+          "observation": "Synthetic demo/03 Apr snapshot and 'Illustrative estimate' on each amount are visible. Unknown position/AIS not connected stays separate from departed physical status; the issue does not invent a vessel fix. Extracted facts are explicitly not verified, technical checks explicitly not accredited verification, and verifier evidence remains Missing/Waiting. Actual-emissions route is blocked and the alternative requires domain review; Request evidence is not yet completed. No automatic clearance, official factor, purchase or filing success appears.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "financial-and-evidence-semantics",
+          "status": "pass",
+          "observation": "Financial-impact high-to-low sorting is supported by the actual descending EUR estimates, with owners/due/severity. The selected 420,000 exposure is illustrative, not an annual 40m comparison or landed total. Both queue reason and detailed Calculation status distinguish actual-emissions blocked from default route requiring domain review. Source document v1/page 2 and technical-validation-not-accredited text substantiate the request-evidence next step, not legal verification. Neither a successful request nor hidden tab behavior is inferred.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "spatial-relevance-and-integrity",
+          "status": "pass",
+          "observation": "This full precise 2D alerts workspace makes no geographic placement claim. The priority table spatially orders monetary impacts from high to low; the vertical contextual activity is a semantic time sequence, and the source page is document evidence, not a physical map. Therefore port-coordinate/camera constraints are not imposed on this nongeographic layout.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right",
+            "blind-canonical-specification-177"
+          ]
+        },
+        {
+          "checkId": "readable-workspace-craft",
+          "status": "pass",
+          "observation": "Native crops make selected SHP-026, 18,000 t, 420,000 EUR, the owner/due/status, actual-blocked/default-review qualifiers and Request evidence genuinely readable. Columns and source-page key fields are flat/aligned; the activity and inspector do not overlap/clamp critical content. Some source-exhibit stamp/footer microtext is pseudo-text, but it is not relied on for page/version, mass, route, authority or next action: those fields are readable in the exhibit and adjacent evidence UI. This bounded artifact-only pass does not verify the source's legal authenticity.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-top-left",
+            "candidate-top-right",
+            "candidate-bottom-left",
+            "candidate-bottom-right"
+          ]
+        }
+      ]
+    }
+  ]
+}

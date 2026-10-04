@@ -1,0 +1,146 @@
+{
+  "imageId": "image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41",
+  "attemptId": "attempt-5a3a1551-7e9a-489f-a818-233421011f1f",
+  "imageHash": "d71509b0a1857f9c72ccd5f993f37c3275680c193a068d219949b294759cc34c",
+  "checker": "carbon-harbor-blind-r5-a5",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The visible Iberian peninsula, Italy and separate Sicily, Greece, Turkey, Black Sea and continuous northern Africa retain their mutual geographic relationships under a coherent oblique view. No duplicate mainland country, continental tile gap or major invented island is visible. The inspector occludes eastern map extent; those hidden regions are not assessed as absent.",
+      "evidenceIds": [
+        "r5-a5-64-overview",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "Sines is on Portugal's Atlantic side, Barcelona on northeast Spain's Mediterranean side, Tangier on Morocco's northern coast and Odesa on Ukraine's northwest Black Sea coast. Ain Sokhna's anchor is on the western Gulf of Suez, below Port Said and west of Sinai, not on Libya or the Mediterranean shore. The narrow Suez connector, dashed route, inspector Via Suez (Mediterranean), and complete map legend Schematic route / Ports and landmarks are illustrative establish the schematic connection and illustrative models.",
+      "evidenceIds": [
+        "r5-a5-64-overview",
+        "r5-a5-64-ports",
+        "r5-a5-64-ui",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "Connected Algeria, Libya and Egypt remain dry ochre relief with sandy inland areas, not a lush forest carpet. More vegetation is in Europe, western Moroccan/coastal relief and small port backgrounds. Northern Africa is retained at close to the selected layout's foreground prominence, with only a modest reduction rather than removal. Natural Earth II is used for regional plausibility only.",
+      "evidenceIds": [
+        "r5-a5-64-overview",
+        "r5-a5-reference-overview",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The oblique map has consistent terrain relief and all five working mini-scenes have raised quay faces, crane towers, silos or block warehouses, and shadow/contact relationships. Barcelona's separated quay arms and Odesa's industrial blocks are visibly modeled; this is not evidence inferred from the lower photo or promised animation.",
+      "evidenceIds": [
+        "r5-a5-64-overview",
+        "r5-a5-64-ports",
+        "r5-a5-reference-overview"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The selected layout's compact dark header, left navigation/shipment list, large map, sharp dark right inspector, compact lower photo and narrow timeline are preserved. The main action, product mass, planned ETA, unknown position, missing documentation and pending calculation are readable at native density. The complete lower-left map legend is readable and does not cover working geometry. No broad lower dashboard or neon/light-chrome regression is visible.",
+      "evidenceIds": [
+        "r5-a5-64-overview",
+        "r5-a5-64-ui",
+        "r5-a5-reference-overview"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The header explicitly identifies Synthetic demo. Physical departure/in-transit/planned arrival are separated from Documentation Missing and CBAM calculation Pending. Position unknown is explicit both in the inspector and in the ship's complete local Illustrative vessel - position unknown label. The product mass is 18,000 t and emissions is an unfilled dash. No verified/approved result, financial saving claim or combined freight/CBAM emissions total is shown.",
+      "evidenceIds": [
+        "r5-a5-64-ui",
+        "r5-a5-64-ports",
+        "r5-a5-64-overview"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "All five named anchors have modeled working ports with vertical industrial geometry, and both whole-map illustration qualification and a locally qualified unknown-position sea ship are present. The remaining defect is Sines' overall reduction: the complete quay/crane/silo/warehouse/berthed-hull envelope is approximately [746,635,1030,809], 284 x 174 native px, against the reference's [734,624,1027,817], 293 x 193 px, with about 8 px edge uncertainty. It is lower, but the broad industrial quay/hull span remains visually near-reference width; this is not a clear modest shrink of the whole industrial envelope. Separate low heritage is excluded and the main camera/framing is comparable.",
+      "evidenceIds": [
+        "r5-a5-64-ports",
+        "r5-a5-64-ui",
+        "r5-a5-64-overview",
+        "r5-a5-sines-comparison",
+        "r5-a5-reference-sines"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "pass",
+      "observation": "Sines has a compact low medieval walled structure on the cliff behind its industrial quay; Barcelona has a low hilltop fortress recognizable as Montjuic context. Tangier has a discernible white medina and small background lighthouse, and Odesa a slim white/red port lighthouse consistent with Vorontsov. Thus at least three scenes and at least two named recognizable silhouettes are present. The motifs remain smaller background layers rather than invented city skylines, with the complete global Ports and landmarks are illustrative legend. Sokhna's dry escarpment is regional terrain, not a claimed architectural landmark.",
+      "evidenceIds": [
+        "r5-a5-64-ports",
+        "r5-a5-64-ui",
+        "r5-a5-64-overview",
+        "sines-castle",
+        "barcelona-montjuic",
+        "tangier-cape-spartel",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r5-a5-64-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\output-image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41.jpg",
+      "description": "Successfully viewed unchanged-dimension 3840x2160 quality-97 JPEG overview derived from this review's hash-verified original PNG. The original oversized PNG was not directly viewed.",
+      "sha256": "f316fce9fc7ffd318685e6f75ab4b5ab3cbd746aa6d2ce369b9fa5add5d8aead"
+    },
+    {
+      "id": "r5-a5-64-ports",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-ports-sheet.png",
+      "description": "Successfully viewed identity-labeled native lossless sheet of all five complete working port scenes and backgrounds plus the sea vessel's complete local illustrative/unknown-position label.",
+      "sha256": "8c003677dffd2ff0d2b26505b47a07f1b1a3c90b99c0f3b9a526b42c1f8a1529"
+    },
+    {
+      "id": "r5-a5-64-ui",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-ui-sheet.png",
+      "description": "Successfully viewed native lossless working inspector, critical independent domain states, complete global schematic/illustrative legend and lower photo qualification. Only the inspector's final 30 source pixels of nonsemantic lower border are clipped in the assembled sheet; source crop retains them.",
+      "sha256": "369b2fedc0310e516d92f93fb9d33bd6a4de2c5d36e1f5a2a4ac149e9abb81d5"
+    },
+    {
+      "id": "r5-a5-reference-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\selected-reference.jpg",
+      "description": "Successfully viewed selected reference image-dccc0cae-2266-4d81-994c-669c589cd4f3 as an unchanged-dimension quality-97 JPEG overview; original hash 53bc4d124d873d72f7772476ed584516d4229e2736911eca80ba688393d324d9 verified.",
+      "sha256": "c3414c0caa71afeeaf22891edce826314d2ed6858a4dd76bc233928937627820"
+    },
+    {
+      "id": "r5-a5-sines-comparison",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\sines-native-comparison.png",
+      "description": "Successfully viewed 1:1 side-by-side native Sines crops for the selected reference and exactly the three packet outputs, with full image/hash identity in external margins. Approximate complete industrial bounds, uncertainty and camera assessment are recorded in inspected-evidence.json.",
+      "sha256": "c7131f7eb6672cffb82e1d354bcbf8cf4ca093c19c99410496821343e9ddfbe6"
+    },
+    {
+      "id": "r5-a5-reference-sines",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a5\\selected-reference-sines-sheet.png",
+      "description": "Successfully viewed selected-reference lossless native Sines crop [710,560,1380,880] with complete industrial geometry. Separate annotation text is excluded from object measurements. The long margin hash runs beyond the narrow sheet; full verified identity is preserved in the manifest and comparison sheet.",
+      "sha256": "62694dfcc3db668b55e83d12908edfdceb60ca1c346ba6f3ab6604da3a58864b"
+    }
+  ],
+  "id": "review-48abe17e-d855-42eb-bae2-dcc946125939",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T18:42:20.112Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 3,
+  "improved": false
+}

@@ -54,8 +54,8 @@ export function createAgentReview(input) {
     object(input, ['criteria', 'evidence', 'maxAttemptsPerVariant', 'noProgressLimit'], 'Agent review policy');
     const maxAttemptsPerVariant = input.maxAttemptsPerVariant ?? 5;
     const noProgressLimit = input.noProgressLimit ?? 3;
-    requireValue(Number.isInteger(maxAttemptsPerVariant) && maxAttemptsPerVariant >= 1 && maxAttemptsPerVariant <= 5, 'Agent review allows 1-5 paid attempts per variant, including initial generation and retries.');
-    requireValue(Number.isInteger(noProgressLimit) && noProgressLimit >= 1 && noProgressLimit <= 3, 'No-progress limit must be 1-3 consecutive reviewed repairs.');
+    requireValue(Number.isInteger(maxAttemptsPerVariant) && maxAttemptsPerVariant >= 1 && maxAttemptsPerVariant <= 25, 'Agent review allows 1-25 authorized paid attempts per variant, including initial generation and retries.');
+    requireValue(Number.isInteger(noProgressLimit) && noProgressLimit >= 1 && noProgressLimit <= 25, 'No-progress limit must be 1-25 consecutive reviewed repairs.');
     requireValue(Array.isArray(input.criteria) && input.criteria.length >= 1 && input.criteria.length <= 32, 'Provide 1-32 concrete review criteria.');
     const seen = new Set();
     const criteria = Array.from(input.criteria, (item) => {
@@ -79,11 +79,61 @@ export function verifyAgentReviewPolicy(policy) {
         || !['awaiting-generation', 'awaiting-review', 'needs-repair', 'passed', 'blocked', 'capped', 'cancelled'].includes(policy.status)) {
         throw new AgentReviewError('Stored agent review policy is invalid or changed after configuration.', 'invalid_storage', 409);
     }
+    let previous;
+    for (const amendment of policy.budgetAmendments ?? []) {
+        const from = createAgentReview(amendment.previousPolicy);
+        const to = createAgentReview({ ...amendment.previousPolicy, ...amendment.limits });
+        if (from.policyHash !== amendment.previousPolicyHash || to.policyHash !== amendment.policyHash
+            || (previous && previous !== from.policyHash)
+            || JSON.stringify(from.criteria) !== JSON.stringify(normalized.criteria)
+            || JSON.stringify(from.evidence) !== JSON.stringify(normalized.evidence)
+            || to.maxAttemptsPerVariant < from.maxAttemptsPerVariant
+            || to.noProgressLimit < from.noProgressLimit
+            || !amendment.authorization?.trim() || amendment.actor !== 'user-directed') {
+            throw new AgentReviewError('Stored review budget amendment history is invalid.', 'invalid_storage', 409);
+        }
+        previous = to.policyHash;
+    }
+    if (previous && previous !== policy.policyHash) {
+        throw new AgentReviewError('Review policy does not match its budget amendment history.', 'invalid_storage', 409);
+    }
+    if (policy.userRevision) {
+        const revision = policy.userRevision;
+        verifyAgentReviewPolicy(revision.previousPolicy);
+        const initial = createAgentReview(revision.policy);
+        const source = revision.previousPolicy;
+        if (revision.actor !== 'user-directed' || !revision.authorization?.trim()
+            || initial.policyHash !== revision.policyHash
+            || source.maxAttemptsPerVariant !== initial.maxAttemptsPerVariant
+            || source.noProgressLimit !== initial.noProgressLimit
+            || JSON.stringify(source.evidence) !== JSON.stringify(initial.evidence)
+            || JSON.stringify(initial.criteria) !== JSON.stringify(normalized.criteria)
+            || (!policy.budgetAmendments?.length && initial.policyHash !== policy.policyHash)) {
+            throw new AgentReviewError('User-directed design revision changed limits or lost its policy provenance.', 'invalid_storage', 409);
+        }
+    }
 }
 
 export function latestAgentReview(variant) {
-    const review = variant.agentReviews?.at(-1);
-    return review && review.attemptId === variant.successfulAttemptId && review.imageHash === variant.sha256 ? review : null;
+    if (!variant.successfulAttemptId || !variant.sha256) return null;
+    return variant.agentReviews?.findLast((review) => review.attemptId === variant.successfulAttemptId
+        && review.imageHash === variant.sha256 && (!variant.reviewScopeId || review.scopeId === variant.reviewScopeId)) ?? null;
+}
+
+export function bestReviewedAttempt(variant) {
+    let best = null;
+    for (const attempt of variant.attempts ?? []) {
+        if (attempt.status !== 'succeeded' || !attempt.sha256) continue;
+        const review = variant.agentReviews?.findLast((item) => item.attemptId === attempt.id && item.imageHash === attempt.sha256
+            && (!variant.reviewScopeId || item.scopeId === variant.reviewScopeId));
+        if (!review) continue;
+        const unresolved = review.results.filter((item) => item.status !== 'pass').length;
+        const blocked = review.results.filter((item) => item.status === 'blocked').length;
+        if (!best || unresolved < best.unresolved || (unresolved === best.unresolved && blocked < best.blocked)) {
+            best = { attempt, review, unresolved, blocked };
+        }
+    }
+    return best;
 }
 
 export function agentReviewFinished(round) {
@@ -95,6 +145,7 @@ export function refreshAgentReview(round) {
     if (!policy) return;
     if (policy.status === 'cancelled') return;
     for (const variant of round.variants) {
+        if (variant.presentation?.selection === 'best-reviewed') continue;
         const latest = latestAgentReview(variant);
         variant.reviewStatus = variant.status === 'succeeded'
             ? latest?.verdict ?? 'awaiting-review' : 'awaiting-generation';
@@ -148,9 +199,14 @@ export function applyAgentReport(variant, report) {
     const failures = report.results.filter((item) => item.status !== 'pass').map((item) => item.checkId);
     const passed = report.results.filter((item) => item.status === 'pass').map((item) => item.checkId);
     const best = variant.bestAgentReview;
-    const improved = !best || (failures.length < best.failures.length && best.passed.every((id) => passed.includes(id)));
-    variant.noProgress = improved ? 0 : (variant.noProgress ?? 0) + 1;
-    if (improved) variant.bestAgentReview = { failures, passed };
+    const baseline = Boolean(variant.userRevisionBaselinePending);
+    const improved = baseline ? null : !best || (failures.length < best.failures.length && best.passed.every((id) => passed.includes(id)));
+    if (!baseline) variant.noProgress = improved ? 0 : (variant.noProgress ?? 0) + 1;
+    if (baseline || improved) variant.bestAgentReview = { failures, passed };
+    if (baseline) {
+        report.baselineUserRevision = true;
+        delete variant.userRevisionBaselinePending;
+    }
     report.verdict = report.results.some((item) => item.status === 'blocked') ? 'blocked'
         : failures.length ? 'needs-repair' : 'passed';
     report.noProgress = variant.noProgress;

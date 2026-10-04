@@ -1,0 +1,205 @@
+{
+  "imageId": "image-bb41b6c9-88f2-49a3-8d0c-c64e07eb9f89",
+  "attemptId": "attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f",
+  "imageHash": "ec3abb305165849ecc74aa18a25c50d49426ab333ee7ad87aef664f8783b88e9",
+  "checker": "world-reverse-installation iteration attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The candidate retains the reference's navy shell and panels, sharp flat light text, cyan navigation/selection and restrained copper attention. Deep blue water, dry warm foothills, light industrial silos, conveyors, cranes and working berths extend the reference installation inset into a close contextual view. The increased industrial detail does not replace the maritime family with a generic dashboard or neon environment.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "reference-1-overview",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "pass",
+      "observation": "Carbon Harbor and Synthetic demo remain prominent. Work/Story is recognisable, although compressed into the wording Work-Story. Portfolio, importer, period, search and account are present in canonical order. The stable rail includes World, Shipments, Installations, Documents, Trade, Evidence, Finance, Alerts, Insights and Declarations, with Installations highlighted and Settings/Help secondary. Selection list, floating relationship card and fixed inspector use consistent panel hierarchy. This establishes visual shell coherence, not functioning controls.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "pass",
+      "observation": "Demo Sokhna Cement is selected with installation-demo-sokhna visible. The enlarged industrial waterfront provides the close installation view, while a floating card separates supplier, installation and loading port. The fixed completeness inspector identifies missing accredited verifier evidence and explicitly explains the blocked actual route. Alex Moreno is named as the supplier evidence reviewer; Request evidence specifies accredited verifier evidence for document v1/page 2, with request status Not sent. These elements support the named ownership and bottleneck decisions rather than merely decorating the port scene.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "reference-1-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "fail",
+      "observation": "The shipment facts agree: SHP-026 is 18,000 t clinker, Ain Sokhna to Barcelona, departed 02 Apr with planned ETA 12 Apr; SHP-031 is 6,000 t nitrogen fertilisers, Tangier to Sines, not departed with planned dates; SHP-034 is 5,200 t nitrogen fertilisers, planned with customs mismatch under review. However, the Tangier installation row visibly displays installation-tangier and the Odesa row displays installation-odesa. The canon binds these shared installations to installation-demo-tangier and installation-demo-odesa. These are contradictory displayed entity identities, even though the selected Sokhna ID and main shipment values are correct.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "pass",
+      "observation": "The header explicitly labels the screen Synthetic demo. The checklist separately shows document presence, extraction complete and technical validation complete, while accredited verifier evidence remains Missing and installation compliance and CBAM calculation remain Pending. The visible notice explicitly says extracted and technically validated data are not accredited verification and eligible evidence requires domain review. The supplier request is Not sent. SHP-026 is Position unknown with AIS not connected; the large ship is berthed rather than presented as a measured mid-route fix. No finance approval, filing receipt, official factor, purchase or realised saving is asserted.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "The relevant evidence semantics are explicit: supplier document v1/page 2 is present, accredited verifier evidence is missing, the actual route is blocked by that missing evidence, and the default route requires domain review. The request targets the missing accredited evidence rather than treating technical validation as clearance. No finance comparison, component cost total, financial-priority queue or methodology-change analysis is displayed, so the clauses governing those other named workspaces do not apply here.",
+      "evidenceIds": [
+        "candidate-north-east",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "pass",
+      "observation": "The locator puts Ain Sokhna on the Egyptian west side of the Gulf of Suez, with Sinai across the water. The loading-port card shows 29.60 degrees N, 32.34 degrees E, close to the canonical 29.61 degrees N, 32.35 degrees E. The close scene connects an industrial quay and berth to open Gulf water and desert foothills; silos, conveyors and cranes preserve the reference's working-port identity. No route line crosses land, no other country's anchor is relocated, and a focused installation view does not need all five ports.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-east",
+        "candidate-south-east",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native quadrants make the selected installation, SHP-026 mass and dates, Missing/Pending/Blocked qualifiers, named owner, Request evidence button and Not sent status readable. Completeness rows and supplier/installation/port columns are flat and aligned. The overview confirms the floating card and inspector remain inside the full frame; quadrant-edge cuts are inspection boundaries, not clipped application panels. The accreditation warning is a readable panel rather than a tiny disclaimer attempting to negate a misleading success state.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\candidate-overview.jpg",
+      "description": "Actually inspected native-dimension overview: Installations workspace, selected Sokhna plant, working waterfront, floating relationship card, evidence inspector and related-shipment tray.",
+      "sha256": "465308906a3b2e2466d65fe9f690b12f9262c229e852ed3db70a14bf64f91679"
+    },
+    {
+      "id": "candidate-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\candidate-north-west.png",
+      "description": "Actually inspected lossless native quadrant: identity, synthetic label, portfolio control, selected Installations navigation, selected installation ID, Tangier row and industrial geometry.",
+      "sha256": "f235d6d655baf3abc4319ca3a9483078cea3af15315fb1a0698130eca97a7f0a"
+    },
+    {
+      "id": "candidate-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\candidate-north-east.png",
+      "description": "Actually inspected lossless native quadrant: importer, period, search, account, Gulf of Suez locator, SHP-026 facts and evidence-completeness states.",
+      "sha256": "c564d6af147b595747128aa0ddd3b3ac2223f3934638133e1e2b4eab09f2efd5"
+    },
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\candidate-south-west.png",
+      "description": "Actually inspected lossless native quadrant: remaining navigation, Odesa installation row, supplier relationship card and SHP-026 position-unknown and planned-ETA qualifiers.",
+      "sha256": "94f01d6600976fd0fe5f68b9522af2ac28267048987dc9a92cfdbe17bf60f899"
+    },
+    {
+      "id": "candidate-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\candidate-south-east.png",
+      "description": "Actually inspected lossless native quadrant: loading-port coordinates, named owner, supplier request and Not sent state, accreditation warning, and SHP-031/SHP-034 qualifiers.",
+      "sha256": "c28233cb5821a97a93d840523567e43285f6ce6346d2de846eb2f895f4d789ed"
+    },
+    {
+      "id": "reference-1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\reference-1-overview.jpg",
+      "description": "Actually inspected native-dimension family reference: navy atlas shell, cyan selection, copper schematic route, maritime relief, miniature working ports and representative installation inset.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "reference-1-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\reference-1-north-west.png",
+      "description": "Actually inspected lossless native reference quadrant: product identity, Work / Story wording, portfolio and period controls, navigation, shipment list and western working-port models.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\reference-1-north-east.png",
+      "description": "Actually inspected lossless native reference quadrant: importer, search and account controls, flat shipment inspector, position-unknown state and illustrative-vessel annotation.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-1-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\reference-1-south-west.png",
+      "description": "Actually inspected lossless native reference quadrant: warm southern relief, lower navigation, flat list continuation and bottom operational-context styling.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-1-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\reference-1-south-east.png",
+      "description": "Actually inspected lossless native reference quadrant: Ain Sokhna anchor, industrial inset with silos, conveyors, cranes and berth, local illustrative/not-surveyed qualification and request-evidence affordance.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    },
+    {
+      "id": "score-free-canon",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-reverse-installation-attempt-a8890a9b-2115-448a-9e9c-6083ea09f91f-iteration\\score-free-canon.json",
+      "description": "Read supplied score-free canonical style, shell, geographic anchors, installation and shipment identities, state semantics, named scenario and artwork acceptance boundaries.",
+      "sha256": "aab38480c3a5890b11a10cb2c37d6941737e87cac56405a40142a1ba6a1b6da1"
+    },
+    {
+      "id": "business-purpose",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\business-context.json",
+      "description": "Read supplied business journey, executive decision needs, role and authority boundaries, hypothetical economics and per-screen scope.",
+      "sha256": "40988188ff66e1c8bdab6cddf1e24f1dd6adaa3fa7582daa797fa0af6ee0024f"
+    }
+  ],
+  "id": "review-01c99900-6e1d-4dbc-918b-3dfe1565e5b9",
+  "actor": "agent-review",
+  "createdAt": "2026-10-04T08:44:53.138Z",
+  "policyHash": "a4349c805d8bd6a6297831ce44b658750f067885b4ee0540efb113a5e1b9d7d2",
+  "verdict": "needs-repair",
+  "noProgress": 4,
+  "improved": false
+}

@@ -1,0 +1,207 @@
+{
+  "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+  "attemptId": "attempt-8de0149e-ee03-4d54-a01d-8a732925378b",
+  "imageHash": "a195abe484feb4772386fc383037ec1b8f5d7abd1091c99aa21606131ea93f7a",
+  "checker": "world-port-angle coverage attempt-8de0149e-ee03-4d54-a01d-8a732925378b",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The candidate preserves the reference's dark navy chrome, flat light-text panels, cyan navigation, copper attention/route accents, deep blue water, greener northern relief and warm dry Moroccan/Algerian terrain. Tangier, Sines and Barcelona retain miniature industrial quay/crane/warehouse language rather than becoming decorative landmarks. The floating installation card closely matches the reference's bordered industrial-card treatment. This is visibly the same maritime atlas family, not a generic dashboard or poster.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "reference-1-overview",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "fail",
+      "observation": "Identity, Synthetic demo, portfolio/importer/period, search/account, active World, inspector tabs and Work/Story treatment are coherent. However, the rail entry in the Finance position visibly reads 'Alence', not Finance, and Insights is absent between Alerts and Declarations. These are identifiable departures from the canonical stable workspace names and ordering, not merely a preference about typography. The otherwise coherent shell does not satisfy the full stable-navigation condition.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "reference-1-south-west",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "fail",
+      "observation": "The candidate substantially implements the correct scenario: a closer western regional view, selected Tangier working port, Sines/Barcelona context, fixed shipment list with planned SHP-031, Tangier inspector, qualified representative installation card and planned transport timeline. Search/list/2D affordances provide a visible nonspatial direction, and Reset view and +/- zoom are present. The supplied scenario also requires visible reset/orbit/zoom, but the camera cluster contains a north compass, +, -, and Reset view without an identifiable orbit affordance. A changed camera pose is not itself a visible orbit control. The full supplied composition is therefore not satisfied.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "pass",
+      "observation": "Displayed fixture fields agree with the canon: SHP-026 is 18,000 t clinker, Ain Sokhna-to-Barcelona, departed 02 Apr 2026; SHP-031 is 6,000 t nitrogen fertilisers, Tangier-to-Sines, planned departure 08 Apr and planned ETA 15 Apr; SHP-034 is 5,200 t nitrogen fertilisers, Odesa-to-Sines, planned with departure TBC. The inspector and bottom context consistently identify SHP-031, Demo Tangier Fertilisers and Demo Iberia Imports. The header uses the supported cement/nitrogen-fertiliser portfolio. No contradictory identity, mass, textual route or transport status is displayed.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "pass",
+      "observation": "Synthetic demo is prominent, and the bottom context specifies a demo snapshot of 03 Apr 2026. SHP-031 is Planned, its journey is Not departed, current position is Position unknown and tracking is Not connected. Supplier documents are Requested, calculation is Not started, customs declaration is Not yet linked and annual declaration is Draft. The installation explicitly says illustrative scale, Illustrative installation and Not a surveyed site. No mid-route AIS fix, accredited-verification claim, approved filing, receipt, certificate purchase or realised saving appears. No finance approval or filing action is offered here, so this limited port overview does not imply either authority.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "This named World/port view contains no annual finance comparison, component-cost subtotal, impact-ranked alert queue or source/revision analysis. Those conditional clauses are not applicable and are not imposed on this screen. Its relevant evidence summary consistently shows requested supplier documents, an unstarted calculation, unlinked customs and an annual draft; it does not turn the three-shipment list into an annual financial total or claim evidence eligibility, savings or a payable liability.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-south-east",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "pass",
+      "observation": "The regional relationships are credible at this illustrative scale: Sines lies on Portugal's Atlantic coast, Barcelona on Spain's Mediterranean coast, and selected Tangier on Morocco's northern coast across from Iberia, with Algeria farther east. Tangier visibly has working quays, cranes, warehouses and berth geometry; the medina/lighthouse context remains secondary. The SHP-031 connection is explicitly labelled Schematic planned route and lies over water. Out-of-view eastern ports are appropriately omitted. This supports qualitative anchor integrity, not exact mesh coordinates or surveyed geography.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native quadrants make the selected Tangier heading, SHP-031 identifier, 6,000 t quantity, product, route, planned dates, unknown-position qualifier, supplier/importer, requested-document status and View linked shipment action readable. Inspector rows remain flat and aligned, and the installation qualification is legible rather than a tiny disclaimer. Critical panels do not overlap or clip in the complete overview; quadrant-edge cuts are derivative boundaries, not application clipping. The malformed secondary navigation name is a shell failure already recorded, not evidence that the main task panel is illegible.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\candidate-overview.jpg",
+      "description": "Actually inspected candidate overview: western regional scene, selected Tangier port, SHP-031 list selection, installation card, port inspector and bottom timeline.",
+      "sha256": "aa7d81cf7f2996ff98ff33e319c9a64416ebcedcec36ca968cf0edefdcbea588"
+    },
+    {
+      "id": "candidate-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\candidate-north-west.png",
+      "description": "Actually inspected native quadrant: product identity, Synthetic demo label, portfolio, active World navigation, three canonical shipment rows and Sines route endpoint.",
+      "sha256": "250ce9092f5eddbfd9f3a4c3cbf43ff8ee4d60cf5d40be5e76146295b219bda1"
+    },
+    {
+      "id": "candidate-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\candidate-north-east.png",
+      "description": "Actually inspected native quadrant: period, search, account, compass, zoom and reset controls; Barcelona context; Tangier coordinates and linked SHP-031 details.",
+      "sha256": "758ec5e72e9dcf6a8a3793315c322d7f5e92dbaf8559627e3f338771193152ae"
+    },
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\candidate-south-west.png",
+      "description": "Actually inspected native quadrant: Tangier working quay and medina, Morocco context, malformed Finance navigation label, missing Insights entry, Work/Story controls and planned transport milestones.",
+      "sha256": "fbc153d9f5d1f17881ef46d1118499e11882df69dc43d568a7c43e13a8b26390"
+    },
+    {
+      "id": "candidate-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\candidate-south-east.png",
+      "description": "Actually inspected native quadrant: illustrative installation qualification, named supplier/importer, tracking not connected, requested documents, calculation not started, customs not linked, annual draft and View linked shipment action.",
+      "sha256": "db64d3fa50038ba85c7832e2213d4220765b140dd730c7ff88203a8c8f310694"
+    },
+    {
+      "id": "reference-1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\reference-1-overview.jpg",
+      "description": "Actually inspected approved-family overview: navy maritime atlas, blue water, warm southern relief, greener northern terrain, miniature working ports and flat application panels.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "reference-1-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\reference-1-north-west.png",
+      "description": "Actually inspected reference native quadrant: identity and header styling, cyan World selection, shipment cards, Sines, Barcelona and northern terrain/model treatment.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\reference-1-north-east.png",
+      "description": "Actually inspected reference native quadrant: account/search controls, flat tabbed inspector, unknown vessel-position qualification and eastern maritime terrain.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-1-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\reference-1-south-west.png",
+      "description": "Actually inspected reference native quadrant: Finance label, secondary navigation, warm southern relief and flat bottom milestone styling.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-1-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\reference-1-south-east.png",
+      "description": "Actually inspected reference native quadrant: copper-bordered representative installation card, not-surveyed qualification, evidence-request inspector and timeline mode controls.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    },
+    {
+      "id": "score-free-canon",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\world-port-angle-attempt-8de0149e-ee03-4d54-a01d-8a732925378b-coverage\\score-free-canon.json",
+      "description": "Read supplied score-free canonical style, shell, fixed ports, synthetic shipment fixtures, state boundaries and world-port-angle scenario.",
+      "sha256": "aab38480c3a5890b11a10cb2c37d6941737e87cac56405a40142a1ba6a1b6da1"
+    },
+    {
+      "id": "business-purpose",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\business-context.json",
+      "description": "Read supplied importer/CFO business context, governed evidence-to-declaration journey, executive decision lenses and artwork limitations.",
+      "sha256": "40988188ff66e1c8bdab6cddf1e24f1dd6adaa3fa7582daa797fa0af6ee0024f"
+    }
+  ],
+  "id": "review-33d08bfc-8b32-4338-bff9-f63482c86729",
+  "actor": "agent-review",
+  "createdAt": "2026-10-04T07:07:46.592Z",
+  "policyHash": "8faacf78a5eb40cda18f6f9dcf6661d943fba70a8c02621ccc97d29e915fb179",
+  "scopeId": "reassessment-a6510d87-582a-428a-a9ed-4ce9eff5da5d",
+  "baselineReassessment": true,
+  "improved": null,
+  "noProgress": 1,
+  "verdict": "needs-repair"
+}

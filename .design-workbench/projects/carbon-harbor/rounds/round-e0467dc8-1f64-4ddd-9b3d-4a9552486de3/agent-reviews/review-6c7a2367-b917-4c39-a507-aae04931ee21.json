@@ -1,0 +1,140 @@
+{
+  "imageId": "image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d",
+  "attemptId": "attempt-62c3e81a-8658-476d-b958-f5e9acc5f59f",
+  "imageHash": "40d67021e535a1d145ce6499cea1a4bc4d67aa00be11df1f38aa1134b47d062b",
+  "checker": "carbon-harbor-blind-r5-a4",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "The continuous visible map keeps Iberia west of Italy and its separate Sicily, Greece between Italy and Turkey, the Black Sea above Turkey, and connected northern Africa below the Mediterranean. A coherent oblique transform explains the foreshortening without duplicated countries, major invented islands or disconnected continental tiles. Panel-covered geography is excluded from absence claims.",
+      "evidenceIds": [
+        "a4-v4-overview",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "The named western/Black Sea ports retain their appropriate coasts. Ain Sokhna is south of Port Said/Suez on the Gulf of Suez's Egyptian side, west of Sinai. The dashed sea route, global Schematic route legend, visible narrow connector and Via Suez inspector do not claim a direct navigable overland path. The global legend visibly qualifies on-map ports and landmarks as illustrative.",
+      "evidenceIds": [
+        "a4-v4-overview",
+        "a4-v4-ports",
+        "a4-v4-states",
+        "a4-v4-inspector",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "The Sahara-dominated interior is dry ochre/brown with sculpted ridges, not lush forest. Small coastal/Atlas green is localized. Connected northern Africa remains substantial in the foreground, close to the supplied selected composition rather than removed or made radically less prominent.",
+      "evidenceIds": [
+        "a4-v4-overview",
+        "a4-v4-reference",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The oblique map and five main industrial mini-scenes display upright crane structures, warehouse walls/silos, thick quays and hulls with coherent dark contacts. Distributed modeled ports visibly improve the mostly single-port reference's spatial storytelling. This pass is about the actual static depth cues, not the lower photograph or promised camera movement.",
+      "evidenceIds": [
+        "a4-v4-overview",
+        "a4-v4-ports",
+        "a4-v4-reference"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "Dark compact header/left navigation, central continuous map, sharp dark right inspector and bounded lower selected-object card match the selected functional structure. Native crops preserve clear Request evidence, transport Position unknown, documentation Missing and calculation Pending. The map legend and complete vessel label are readable; there is no broad lower dashboard or critical UI defocus.",
+      "evidenceIds": [
+        "a4-v4-overview",
+        "a4-v4-states",
+        "a4-v4-inspector"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo appears in the header. Physical departure/planned ETA/unknown location are distinct from missing documentation and pending CBAM calculation. The complete local vessel label says Illustrative vessel - position unknown, matching the inspector rather than implying precise live tracking. Product mass is 18,000 t and emissions remains a dash; no unsupported savings, guaranteed portfolio result, freight/CBAM sum or complete landed cost appears.",
+      "evidenceIds": [
+        "a4-v4-states",
+        "a4-v4-inspector",
+        "a4-v4-overview"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "All five main anchors visibly have real modeled industrial port geometry, not only rings or heritage: quay/cranes/warehouse/hull at Sines, Barcelona, Tangier and Odesa, and silo/crane/quay/hull at Sokhna. Global illustrative legend and unknown-position ship label are present. But the complete Sines working envelope is about [834,655,1177,819], 343 x 164, versus reference 303 x 186, about 12 px edge uncertainty. The same geographic framing shows a wider sprawling quay/hull arrangement, not a modestly smaller working scene. Separate cliff heritage, UI and lower card are excluded.",
+      "evidenceIds": [
+        "a4-v4-ports",
+        "a4-v4-states",
+        "a4-v4-reference",
+        "a4-v4-ledger"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "pass",
+      "observation": "Sines has a low cliff-top walled castle with one modest square keep; Barcelona has a low elongated hill fortress; Tangier has a white medina and square lighthouse; Odesa has a slim white red-capped lighthouse. The native crops show more than three local backgrounds and at least two recognizable supported landmark silhouettes. They are separate subordinate context rather than replacements for the docks, globally illustrative, with no pyramids, fantasy spires or blocking skyline. Sokhna's dry escarpment is counted only as regional background.",
+      "evidenceIds": [
+        "a4-v4-ports",
+        "a4-v4-states",
+        "sines-castle",
+        "barcelona-montjuic",
+        "tangier-cape-spartel",
+        "odesa-vorontsov"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "a4-v4-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v4-overview.jpg",
+      "description": "Actually viewed same-dimension quality-97 JPEG of the exact original, showing full visible map and framing.",
+      "sha256": "07382aa18fff489ccf6170f6d7aa9fb13316672db69b8ea03d00cc1470899ce3"
+    },
+    {
+      "id": "a4-v4-ports",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v4-ports-native-sheet.png",
+      "description": "Actually viewed unchanged-density industrial scenes at all five named anchors and their local landmark contexts."
+    },
+    {
+      "id": "a4-v4-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v4-states-native-sheet.png",
+      "description": "Actually viewed full ship label, map-wide illustrative/schematic legend, synthetic header and critical state strips."
+    },
+    {
+      "id": "a4-v4-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\v4-inspector-native-sheet.png",
+      "description": "Actually viewed complete original-density working inspector, main action and domain-state text."
+    },
+    {
+      "id": "a4-v4-reference",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\selected-reference-sines-native-sheet.png",
+      "description": "Actually viewed native reference Sines working geometry; selected-reference overview also inspected."
+    },
+    {
+      "id": "a4-v4-ledger",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a4\\inspected-evidence.json",
+      "description": "Inspected hashes, crop rectangles, working-Sines measurements, same-framing comparison and source limitations."
+    }
+  ],
+  "id": "review-6c7a2367-b917-4c39-a507-aae04931ee21",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T18:17:11.426Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 3,
+  "improved": false
+}

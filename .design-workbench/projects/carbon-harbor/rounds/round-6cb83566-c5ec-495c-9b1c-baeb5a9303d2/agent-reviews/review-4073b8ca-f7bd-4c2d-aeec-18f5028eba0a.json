@@ -1,0 +1,169 @@
+{
+  "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+  "attemptId": "attempt-1928c5f1-8e33-47e8-8e1b-39f854f6d4dd",
+  "imageHash": "484bfcc024fa8cbe02a97805a02ab6b5ad0797ad2232ab80d87f913fb3803051",
+  "checker": "materials-blind-a1",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The Tangier view retains the inspected selected reference's navy chrome, cyan rail/selection, restrained copper route, deep blue sea, warm Moroccan terrain, greener northern relief and miniature cranes/quay/warehouses. Flat light-text panels remain sharp; this is the same application family, not a competing style.",
+      "evidenceIds": [
+        "generated-image",
+        "native-overview",
+        "selected-reference-image",
+        "selected-reference-native-overview",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "fail",
+      "observation": "Header, both upper quadrants: the controls run Portfolio > Period > Importer, whereas the score-free canonical shared shell explicitly orders Portfolio > legal importer > period. Carbon Harbor, Synthetic demo, Work/Story, search/account and the ten-item rail are retained, with World active. Surgical correction: swap only Importer and Period into the canonical order across the common header; preserve the working rail and inspector hierarchy.",
+      "evidenceIds": [
+        "generated-image",
+        "native-top-left",
+        "native-top-right",
+        "native-bottom-left",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "pass",
+      "observation": "Central composition is a closer western regional Tangier working-port view, with Sines and Barcelona context rather than an unchanged full-world overview. Tangier's port inspector links planned SHP-031; the representative installation card is qualified illustrative/not surveyed. A flat shipment-list selection alternative and spatial recenter/zoom controls are visible. This verifies pictured affordances, not functioning camera reset or selection.",
+      "evidenceIds": [
+        "generated-image",
+        "native-overview",
+        "native-top-left",
+        "native-top-right",
+        "native-bottom-left",
+        "native-bottom-right",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "fail",
+      "observation": "Shipment list, lower third of the upper-left crop: SHP-034 correctly shows nitrogen fertilisers and 5,200 t but displays Odesa (UKR) > Barcelona (ESP). Its canonical route-034 ends at Sines, not Barcelona. SHP-026 and the selected planned SHP-031 otherwise retain their displayed masses/routes/states. Surgical correction: change SHP-034's destination to Sines (PRT), preserving its ID, 5,200 t and planned state.",
+      "evidenceIds": [
+        "generated-image",
+        "native-top-left",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "pass",
+      "observation": "Synthetic demo and snapshot labels are readable; the selected route is explicitly schematic/planned/illustrative. SHP-031 remains Planned, Position unknown, Not connected (no AIS), with supplier documents requested, calculation not started, customs not yet linked and annual declaration draft/pending. The installation is explicitly not a surveyed site. No current AIS fix, legal verification, filing receipt or financial success is pictured.",
+      "evidenceIds": [
+        "generated-image",
+        "native-top-left",
+        "native-top-right",
+        "native-bottom-right",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "There is no finance comparison or component subtotal in this World workspace, so annual EUR 40m/34m semantics do not apply. Relevant evidence/compliance content retains requested documents, not-started calculation, unlinked customs and draft declaration, with a View evidence affordance rather than automatic clearance; no payable total or realised savings is introduced.",
+      "evidenceIds": [
+        "generated-image",
+        "native-bottom-right",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "pass",
+      "observation": "Tangier is on the Moroccan coast south of Iberia, Sines on Portugal's Atlantic edge, and Barcelona on Spain's Mediterranean side. The selected sea connection is visibly schematic and remains over water. Tangier remains a working quay/crane/warehouse/berth scene; the separate Cape Spartel lighthouse is qualified regional context, not on the quay. The focused crop need not contain eastern ports.",
+      "evidenceIds": [
+        "generated-image",
+        "native-overview",
+        "native-top-left",
+        "native-top-right",
+        "native-bottom-left",
+        "blind-canonical-specification-177"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native-pixel crops make Tangier, SHP-031, 6,000 t, planned departure/ETA, unknown position/no AIS and the local illustrative/not-surveyed qualification readable. Port tables, installation card, View linked shipment/View evidence actions and bottom milestones are flat, aligned and unclipped in the complete image. Quadrant boundaries are derivative cuts, not source-panel clipping.",
+      "evidenceIds": [
+        "generated-image",
+        "native-top-left",
+        "native-top-right",
+        "native-bottom-left",
+        "native-bottom-right",
+        "blind-canonical-specification-177"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "blind-canonical-specification-177",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\blind-packets\\materials-01-a1-canon-blind.json",
+      "description": "Score-free canonical style, scene, fixtures and named scenarios for inspecting these material references.",
+      "sha256": "de5f40b5f814b885eb765081ac63380fe33a11bf78b6edcd89c2fca7b6aa8aab"
+    },
+    {
+      "id": "selected-reference-image",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "description": "Selected reference source PNG: SHA-256/native dimensions independently verified; visual inspection used the declared native JPEG overview and lossless quadrants, not a direct original-PNG image-tool call.",
+      "sha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968"
+    },
+    {
+      "id": "selected-reference-native-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a1\\reference-native-overview.jpg",
+      "description": "Successfully viewed native-dimension quality-97 JPEG derivative of the selected reference; same pixels/composition, no resizing. Reference quadrants were also successfully viewed and are logged in the manifest.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "native-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a1\\1-native-overview.jpg",
+      "description": "Successfully viewed native-dimension quality-97 JPEG overview derivative of this generated image; not the original PNG.",
+      "sha256": "9b0d6aa9966ac5184767ec6b0fe9b0bddc68b6cf06925f3855dc55b5d457dbb0"
+    },
+    {
+      "id": "native-top-left",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a1\\1-top-left.png",
+      "description": "Successfully viewed lossless native-pixel top-left PNG quadrant of this generated source, without resizing; derivative crop, not original PNG.",
+      "sha256": "1b5d1c9feee46d0c2797d6ec81f8f6258bb9999cf54f56ec4585bf2674d0a4cb"
+    },
+    {
+      "id": "native-top-right",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a1\\1-top-right.png",
+      "description": "Successfully viewed lossless native-pixel top-right PNG quadrant of this generated source, without resizing; derivative crop, not original PNG.",
+      "sha256": "fa4afbc2367d0a9b43427dfdbbc2445dadb5344e894af5fba13b41a575701ea1"
+    },
+    {
+      "id": "native-bottom-left",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a1\\1-bottom-left.png",
+      "description": "Successfully viewed lossless native-pixel bottom-left PNG quadrant of this generated source, without resizing; derivative crop, not original PNG.",
+      "sha256": "e78e55bf507252b28301bf11f8e962e5ab9a824e9af98fe5839708fb16ca9a77"
+    },
+    {
+      "id": "native-bottom-right",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-materials-01-a1\\1-bottom-right.png",
+      "description": "Successfully viewed lossless native-pixel bottom-right PNG quadrant of this generated source, without resizing; derivative crop, not original PNG.",
+      "sha256": "b8e0d390a7d4aa624664bcbecb5050b726929699f32b659a8bb934d7ae2f9aa4"
+    }
+  ],
+  "id": "review-4073b8ca-f7bd-4c2d-aeec-18f5028eba0a",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T20:33:28.603Z",
+  "policyHash": "f171b84a438020ff7fa61c293fbf9b7f8efcc6f9857412c7848e3d5012c31e1a",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

@@ -1,0 +1,150 @@
+{
+  "imageId": "image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d",
+  "attemptId": "attempt-344ac6ec-8e7f-466c-a143-800f5549241b",
+  "imageHash": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+  "checker": "carbon-harbor-blind-r5-a2",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "pass",
+      "observation": "Iberia, the Italian peninsula and separate Sicily, Greece, Turkey and the Black Sea remain mutually recognizable under a coherent oblique transform. The sea divides Europe from connected Morocco-Algeria-Libya-Egypt; miniature supports do not split the continental terrain or invent a duplicated country. Areas hidden behind the dark inspector are treated as occluded rather than omitted.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "r5-a2-v4-overview"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "The five named anchor rings occupy the intended coast/country contexts, with Sokhna south of the Port Said and Suez rings, west of Sinai at the Gulf of Suez side. The route is dashed across the Mediterranean toward a narrow canal connector, not a proposed direct land-crossing navigation path. 'Schematic route - illustrative models' on the map and Via Suez in the inspector make both the connection and oversized local models appropriately qualified.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "r5-a2-v4-ports",
+        "r5-a2-v4-qualifiers",
+        "r5-a2-v4-inspector"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "Northern Africa is continuous, prominent but close to the selected framing, and largely arid tan terrain. Inland Algeria, Libya and Egypt are not covered by a broad invented green belt. Local greener northern Moroccan/European terrain and rocky relief are compatible with the regional Natural Earth II context without pretending to measure present land cover.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief",
+        "r5-a2-v4-overview",
+        "r5-a2-v4-sines-comparison"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "Oblique terrain surfaces, cliff faces and consistent relief shadows frame genuinely modeled cranes, silos, quays and ship hulls. The native Tangier, Odesa and Sokhna scenes in particular show vertical structures with coherent supporting/contact shadows. This distributed geometry adds depth beyond the single industrial reference model; the photograph card is not the evidence for 3D geometry.",
+      "evidenceIds": [
+        "generated-image",
+        "r5-a2-v4-ports",
+        "r5-a2-v4-sines-comparison"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "Compact dark header/left navigation, broad continuous map, sharp right working inspector and localized lower installation card preserve the selected hierarchy. Native crops clearly read Position unknown, Request evidence, 18,000 t, Documentation Missing and CBAM calculation Pending. A thin timeline remains below; neither a broad fixed dashboard nor important blurred/perspective UI is introduced.",
+      "evidenceIds": [
+        "generated-image",
+        "r5-a2-v4-overview",
+        "r5-a2-v4-inspector",
+        "r5-a2-v4-states"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The view is explicitly a Synthetic demo. Departed/In transit and planned ETA are separate from missing documentation and pending calculation; the inspector's Position unknown agrees with the complete local 'Illustrative vessel - position unknown' label. The vessel is not presented as a known live location. Goods use t and emissions have no numeric value; no verified/approved calculation, promised saving, freight-emission merge or complete-cost claim is visible.",
+      "evidenceIds": [
+        "generated-image",
+        "r5-a2-v4-inspector",
+        "r5-a2-v4-states",
+        "r5-a2-v4-vessels"
+      ]
+    },
+    {
+      "checkId": "five-port-miniatures",
+      "status": "fail",
+      "observation": "All five anchors have actual on-map working port volumes: crane/quay and berth at Sines/Barcelona/Tangier/Odesa, and silo/crane/quay structures at Sokhna. They are globally labeled illustrative models, and the sea-route ship carries the correct local unknown-position label. Sines nevertheless contracts to about 144 x 124 native pixels for its complete quay/crane/berthed-ship assembly, versus approximately 276 x 195 in the reference with essentially unchanged coastal framing. Its near-half width is a substantial shrink, not the frozen 'modestly smaller' condition; castle background and lower-card photography are excluded from this comparison.",
+      "evidenceIds": [
+        "generated-image",
+        "r5-a2-v4-ports",
+        "r5-a2-v4-sines-comparison",
+        "r5-a2-v4-vessels",
+        "r5-a2-v4-qualifiers"
+      ]
+    },
+    {
+      "checkId": "regional-landmark-context",
+      "status": "pass",
+      "observation": "Sines has low cliff-top defensive walls behind its quay; Barcelona has a low hill fortress with a horizontal wall/bastion profile rather than generic tall medieval towers. Tangier has a white medina backdrop, Odesa a slender white port lighthouse, and Sokhna desert relief. At least three local scenes carry context and at least two permitted named silhouettes are discernible. The map's illustrative-model qualifier prevents a surveyed-terminal interpretation; no Cairo pyramids or country-spanning skyline is shown.",
+      "evidenceIds": [
+        "generated-image",
+        "sines-castle",
+        "barcelona-montjuic",
+        "odesa-vorontsov",
+        "r5-a2-v4-ports",
+        "r5-a2-v4-qualifiers"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r5-a2-v4-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-overview.jpg",
+      "description": "Actually viewed same-dimension JPEG overview; the original output PNG also succeeded in a direct image view."
+    },
+    {
+      "id": "r5-a2-v4-ports",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-ports-sheet.png",
+      "description": "Actually viewed labeled native port/landmark crops from the original; source pixels unaltered."
+    },
+    {
+      "id": "r5-a2-v4-inspector",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-inspector-sheet.png",
+      "description": "Actually viewed complete native right inspector, including pending/missing/unknown states and action."
+    },
+    {
+      "id": "r5-a2-v4-states",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-state-sheet.png",
+      "description": "Actually viewed native demo, transport and domain-state strips."
+    },
+    {
+      "id": "r5-a2-v4-sines-comparison",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-sines-comparison.png",
+      "description": "Actually viewed native-density full Sines working assemblies; independent castle context is excluded from measured working-port bounds."
+    },
+    {
+      "id": "r5-a2-v4-vessels",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-vessel-complete-sheet.png",
+      "description": "Actually viewed the v4 complete local ship label at native density."
+    },
+    {
+      "id": "r5-a2-v4-qualifiers",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-map-qualifier-sheet.png",
+      "description": "Actually viewed the complete v4 schematic-route/illustrative-model caption."
+    }
+  ],
+  "id": "review-8957e554-395e-4189-8188-457a98d89a8c",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T17:30:00.469Z",
+  "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+  "verdict": "needs-repair",
+  "noProgress": 1,
+  "improved": false
+}

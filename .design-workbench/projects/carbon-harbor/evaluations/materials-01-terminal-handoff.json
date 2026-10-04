@@ -1,0 +1,222 @@
+{
+  "kind": "terminal-material-reference-inventory",
+  "projectId": "carbon-harbor",
+  "projectRevision": 231,
+  "roundId": "round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2",
+  "specificationRevision": 177,
+  "status": "capped; awaiting human material feedback, not fully validated",
+  "displayed": [
+    {
+      "imageId": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+      "title": "01 - World: Tangier, regional zoom and camera angle",
+      "attemptNumber": 4,
+      "attemptId": "attempt-8de0149e-ee03-4d54-a01d-8a732925378b",
+      "imageHash": "a195abe484feb4772386fc383037ec1b8f5d7abd1091c99aa21606131ea93f7a",
+      "reviewId": "review-361e9081-2281-435d-b549-950020bb9b8a",
+      "checker": "materials-blind-a4",
+      "paidAttempts": 5,
+      "status": "capped",
+      "passedChecks": 7,
+      "totalChecks": 8,
+      "remainingFindings": [
+        {
+          "checkId": "consistent-application-shell",
+          "status": "fail",
+          "observation": "Carbon Harbor, Synthetic demo, Work/Story, portfolio/importer/period, search/account and the World highlight are visible and coherent. However the native bottom-left rail labels the Finance position 'Alence' and the Alerts position with a malformed 'Alcerts'-like label, and omits Insights between Alerts and Declarations. This is not the stable named canonical navigation shown in Shipments and Finance. Repair only the rail labels/order to World, Shipments, Installations, Documents, Trade, Evidence, Finance, Alerts, Insights, Declarations; preserve the correct header, active World state and panel hierarchy.",
+          "evidenceIds": [
+            "generated-image",
+            "candidate-overview",
+            "candidate-top-left",
+            "candidate-bottom-left",
+            "blind-canonical-specification-177"
+          ]
+        }
+      ]
+    },
+    {
+      "imageId": "image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2",
+      "title": "02 - Shipments: vessel tracking and declaration readiness",
+      "attemptNumber": 2,
+      "attemptId": "attempt-6eb0c138-8f5c-4f37-9794-cd5fadc78f57",
+      "imageHash": "f45b0277e2a7d86299a5ec27e59d2d28fec166ca4200198d4265744471719111",
+      "reviewId": "review-b59631da-d5a6-42ea-87cc-8005a46831f3",
+      "checker": "materials-blind-a2",
+      "paidAttempts": 5,
+      "status": "capped",
+      "passedChecks": 7,
+      "totalChecks": 8,
+      "remainingFindings": [
+        {
+          "checkId": "consistent-application-shell",
+          "status": "fail",
+          "observation": "Header controls are in canonical order and Shipments is correctly highlighted, but the rail jumps from Evidence directly to Alerts, then Insights and Declarations: Finance is missing, and the familiar Finance landmark icon is relabelled Alerts in the bottom-left quadrant. Restore the distinct Finance item between Evidence and Alerts and the alert bell, keeping the selected shipment, header, inspector and otherwise correct ordering unchanged.",
+          "evidenceIds": [
+            "view-02-tl",
+            "view-02-tr",
+            "view-02-bl",
+            "view-02-overview",
+            "blind-canonical-specification-177"
+          ]
+        }
+      ]
+    },
+    {
+      "imageId": "image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78",
+      "title": "03 - Finance: exposure, same-portfolio scenario and review",
+      "attemptNumber": 4,
+      "attemptId": "attempt-7602fae8-523b-4518-b115-708f16bee524",
+      "imageHash": "72335a48e7f0d782e4afd407b3ce48dfac117474aeb71c83ded0d94fe7cbeb1e",
+      "reviewId": "review-1442a4fb-a45f-4214-bdec-ab837c821cb6",
+      "checker": "materials-blind-a4",
+      "paidAttempts": 4,
+      "status": "passed",
+      "passedChecks": 8,
+      "totalChecks": 8,
+      "remainingFindings": []
+    },
+    {
+      "imageId": "image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503",
+      "title": "04 - Alerts: financial prioritisation and evidence resolution",
+      "attemptNumber": 2,
+      "attemptId": "attempt-8adddfa3-0bec-4804-b19f-6242889f06f5",
+      "imageHash": "d943276e6c7ad1219c5a0697a575d7447e446e6a66506b182fe2337bc3a49645",
+      "reviewId": "review-43e60969-c89a-436a-841f-0b7f787cf28a",
+      "checker": "materials-blind-a2",
+      "paidAttempts": 5,
+      "status": "capped",
+      "passedChecks": 7,
+      "totalChecks": 8,
+      "remainingFindings": [
+        {
+          "checkId": "truthful-state-and-authority",
+          "status": "fail",
+          "observation": "The selected calculation is truthfully blocked/review-required, and monetary exposure is a planning estimate rather than a calculated liability. However, the top KPI/filter pair says Waiting (2), Awaiting input, while the three-row queue shows one Needs review and two Open status badges, with no Waiting row or substate. These are conflicting displayed status summaries, not evidence of clearance. Either label those two rows explicitly Waiting/awaiting input or change the KPI/filter to the two displayed Open rows; preserve the missing-verification/default-review boundary and Request evidence action.",
+          "evidenceIds": [
+            "view-04-tl",
+            "view-04-tr",
+            "view-04-bl",
+            "view-04-br",
+            "view-04-overview",
+            "blind-canonical-specification-177"
+          ]
+        }
+      ]
+    },
+    {
+      "imageId": "image-804f14cf-aa05-4264-8f25-fe9cd70cacba",
+      "title": "05 - Insights: euro-to-source trace and methodology impact",
+      "attemptNumber": 3,
+      "attemptId": "attempt-86b1043c-72b1-4d0f-93bc-f37495668a1b",
+      "imageHash": "81a59468b2a4d33ef5216c01e09f393d02761cd6790f411a6307ba27402744b1",
+      "reviewId": "review-7b870cb2-88fa-439e-a09a-ba19f1928dd4",
+      "checker": "materials-blind-a3",
+      "paidAttempts": 3,
+      "status": "passed",
+      "passedChecks": 8,
+      "totalChecks": 8,
+      "remainingFindings": []
+    }
+  ],
+  "controls": {
+    "at": "2026-10-03T21:55:11.058Z",
+    "fiveEditableScores": true,
+    "feedbackAndMaterialApprovalVisible": true,
+    "noActiveGeneration": true,
+    "generationAndRetryHidden": true,
+    "frameworkHandoffStillHidden": true,
+    "mutation": "none; no feedback, rating, approval or draft submitted"
+  },
+  "nativeDeliveryEvidence": {
+    "file": "..\\..\\validation\\live-canvas-check.json",
+    "sha256": "d95861aab9c22d289c882d64c3dbd39639467cbbd0da5142da08fb8970a86e6d",
+    "at": "2026-10-03T21:53:32.888Z"
+  },
+  "artifacts": [
+    {
+      "file": "specifications\\revision-177.json",
+      "sha256": "5f2acc4dbf4d704040376ed65f502afe25847bb4da7e3fc81ae05c3cfda7f61a"
+    },
+    {
+      "file": "approved\\style-guide.md",
+      "sha256": "51d9474b2e10bb77fb2b49070f64f241bed6cb208d79d8edc4e584333665b5d3"
+    },
+    {
+      "file": "scene\\scene.json",
+      "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+    },
+    {
+      "file": "scene\\scenarios.json",
+      "sha256": "a134d8aeb00a338a695c69c26aa6354638ebb865ad0a526f8f61aef1bf77241b"
+    },
+    {
+      "file": "approved\\acceptance.json",
+      "sha256": "4e387a99603f2cedfff994ffafaf07164c1a9558bf3f4817ed1fcbc614a659de"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a1\\review.json",
+      "sha256": "92bbd9d800004b8bbaf71180d2eff24ccd52751e55e9ef651018fea5b4f9235e"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a1\\review-tool-audit.json",
+      "sha256": "06be00e9a0245d1ccd1569c5db01af1e201764fb0cd95e63606ce38012c7479f"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a2\\review.json",
+      "sha256": "efcebf251d77bc86b8b31bfff7c9d56fa94a7d37999f39b4461ae6f4fc4c88e8"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a2\\review-tool-audit.json",
+      "sha256": "52e49c0e1d2052bd31e2cfb86aa5813b8c0098b82eb8255e16f350c588a2b97e"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a3\\review.json",
+      "sha256": "868c1979a81abdf1e8e6c99cd4748ce1fa6c07b334a10968768e25560c562930"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a3\\review-tool-audit.json",
+      "sha256": "7eae3f66708100640f9cd8081a1770677d3458c06df5324c2e5b8ad87ba300a7"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a4\\review.json",
+      "sha256": "5b3f24e5530f967fa916b9633d01b97343baa87e46918bffd752004f6ecc8617"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a4\\review-tool-audit.json",
+      "sha256": "a918e964ecc3e0492be058e29e2dd6be510d164846b74c015cd47d1b96034d3d"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\review.json",
+      "sha256": "3be9ffb6cff64457dd40caad7f5bc5d0b6d77fe2bbdf5e04044473d9223ff06c"
+    },
+    {
+      "file": "evaluations\\independent-materials-01-a5\\review-tool-audit.json",
+      "sha256": "e28a9e282634e3a09ac41f3ca3374b13ae2665f1877a38f250173e6de3f74133"
+    }
+  ],
+  "canonicalScenarioIds": [
+    "world-port-angle",
+    "shipment-tracking-declaration",
+    "finance-same-portfolio",
+    "alerts-financial-priority",
+    "insights-source-and-rule-impact",
+    "world-approved-overview",
+    "world-reverse-installation",
+    "document-provenance-review",
+    "calculation-customs-comparison",
+    "declaration-audit-gate",
+    "story-exposure-to-control",
+    "technical-process-trace",
+    "states-and-recovery",
+    "accessible-table-reduced-motion",
+    "route-simulation-keyframes"
+  ],
+  "boundaries": [
+    "Only direction 05 is human-approved. No material, framework contract or software approval is inferred.",
+    "The displayed selection ranks recorded checks; it is not a human aesthetic score. Historical later regressions remain preserved.",
+    "Canonical scene and fixture definitions take precedence over inconsistent artwork; unresolved deviations need explicit human review, not specification weakening.",
+    "Five principal reference views exist. Ten follow-on scenario proposals remain ungenerated; no new batch is authorized by this inventory.",
+    "No more paid repairs in this round. All attempts, fixed criteria, stopping counters and raw reports remain unchanged.",
+    "Static references are not working components, calibrated geometry, live AIS, legal verification or interaction/permission evidence.",
+    "After human material approval, a separate calibrated numeric contract, exact reproducible frames/scenarios and explicit framework authorization are required."
+  ]
+}

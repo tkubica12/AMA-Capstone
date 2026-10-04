@@ -1,0 +1,121 @@
+{
+  "imageId": "image-fef60817-dec1-42d9-bc66-3ff066c765c9",
+  "attemptId": "attempt-920ca4a2-0e86-4db3-8dc7-4b4c5904c52a",
+  "imageHash": "9b64f9b46a9344ffc3835d279b2fa15809aae1a75bf27c3255c281861b1275a6",
+  "checker": "carbon-harbor-review-r4-a1 / independent multimodal reviewer",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "fail",
+      "observation": "An invented chain of large rocky islands extends eastward from the Gibraltar region over the waters immediately north of Morocco/Algeria, separate from the Balearics and Sardinia/Corsica. The recognizable Italy/Sicily and eastern basin do not compensate for this material addition to the western Mediterranean geography.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-west"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "pass",
+      "observation": "Sokhna is on Egypt's Gulf-of-Suez side west of Sinai and south of Mediterranean Port Said; Sines, Barcelona, Tangier and Odesa are on the appropriate national coasts. The route is explicitly labeled Schematic route (via Suez), with Suez Canal → Port Said in the inspector, so its short generalized connector is not presented as surveyed navigation; the selected installation card is labeled illustrative and not a surveyed site.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-coastlines",
+        "geography-provenance",
+        "native-map-west",
+        "native-map-east",
+        "native-inspector"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "fail",
+      "observation": "North Africa stays connected and central desert areas remain sandy, but a broad lush, densely forest-like ridge dominates the foreground south of the Algerian interior. This is beyond the allowed limited coastal vegetation/Atlas relief and contradicts the Sahara-dominated idealized environment reference.",
+      "evidenceIds": [
+        "generated-image",
+        "natural-earth-relief",
+        "geography-provenance",
+        "selected-layout-reference",
+        "native-terrain"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The main map has coherent oblique ridge/coast relief, while Sines and Barcelona show modeled quays, warehouse blocks and upright cranes with base/contact shading. Depth is established by those mini-scenes, not merely by the lower photorealistic installation card.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-map-west"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "The dark compact header, left selector, large central map and sharp right inspector preserve the selected hierarchy, with a compact floating lower card rather than a fixed lower dashboard. Native inspector text clearly separates position, documentation and calculation, and Request evidence remains legible; foreground optical softness does not blur those controls.",
+      "evidenceIds": [
+        "generated-image",
+        "selected-layout-reference",
+        "native-inspector",
+        "native-state"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "Synthetic demo, Departed, Position unknown, Documentation missing and CBAM calculation pending are explicitly separate, with no precise selected live vessel location at sea. Goods use 18,000 t and estimated emissions use tCO2e; the 10–15% figure is explicitly a scenario beside pending exposure, not a measured saving or guaranteed shipment cost.",
+      "evidenceIds": [
+        "generated-image",
+        "native-inspector",
+        "native-state",
+        "native-map-east"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "selected-layout-reference",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\selected-reference-preview.png",
+      "description": "Inspected selected-reference derivative; authoritative for layout only."
+    },
+    {
+      "id": "native-map-west",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\5-map-west.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,120,1980,1150)."
+    },
+    {
+      "id": "native-map-east",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\5-map-east.png",
+      "description": "Unscaled original-pixel crop: rectangle (1900,130,3050,1400)."
+    },
+    {
+      "id": "native-terrain",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\5-terrain.png",
+      "description": "Unscaled original-pixel crop: rectangle (690,1000,1900,1980)."
+    },
+    {
+      "id": "native-inspector",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\5-inspector.png",
+      "description": "Unscaled original-pixel crop: rectangle (3040,120,3840,1880)."
+    },
+    {
+      "id": "native-state",
+      "kind": "image",
+      "locator": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\carbon-harbor-review-r4-a1-inspection\\5-native-state-strips.png",
+      "description": "Unscaled montage of the same header and two timeline rectangles specified in review 01."
+    }
+  ],
+  "id": "review-20753342-ad2d-426e-a71b-4708659f7b23",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T08:48:45.335Z",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "verdict": "needs-repair",
+  "noProgress": 0,
+  "improved": true
+}

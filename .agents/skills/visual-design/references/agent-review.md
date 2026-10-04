@@ -54,7 +54,8 @@ conditioning is performed by these fields.
    saved images, attempt IDs, hashes, dimensions, selected reference files,
    frozen criteria, the brief, canonical specification when applicable, and
    optional evidence. It omits generation prompts and previous judgments.
-3. Use one fresh independent multimodal reviewer for this batch of images.
+3. Use a fresh independent multimodal reviewer, per screen when the user requests
+   that granularity, otherwise for this batch of images.
    Give the packet and actual accessible image files; request execution of
    every check, with specific observations and cited evidence IDs. The
    reviewer can obtain additional permitted evidence if a check needs it,
@@ -67,6 +68,8 @@ conditioning is performed by these fields.
    per criterion: `checkId`, `status` (`pass`, `fail`, `blocked`),
    `observation`, and `evidenceIds`. `generated-image` is the reserved ID for
    the bound output. Additional IDs must exist in policy or report evidence.
+   Each review has its own evidence namespace: declare a shared inspected
+   reference in every review that cites it, not only in a sibling review.
    Locators are citations supplied by the agent, not backend verification of
    external facts; the reviewer must genuinely inspect them.
 5. For `needs-repair` variants only, call `prepare_image_repairs` with latest
@@ -86,12 +89,46 @@ conditioning is performed by these fields.
 ## Progress, recovery and stopping
 
 The default ceiling is five attempts per variant, including initial generation
-and transport retries. Lower ceilings from 1 to 5 are supported. Three
-consecutive reviewed repairs without improvement stop that variant; lower
-limits from 1 to 3 are supported. Improvement means fewer failed/blocked
+and transport retries. Explicitly authorized ceilings from 1 to 25 are supported.
+The default stagnation limit is three consecutive reviewed repairs; a different
+user-authorized limit can be set from 1 to 25. Improvement means fewer failed/blocked
 criteria than the best prior review while preserving all of its passing
 criteria. Rewording observations, changing judges or toggling failures is not
 progress. The criteria and counters cannot be reset on resume.
+
+An explicit user change to the design requirements, rather than an automatic
+repair, uses `revise_material_round` on the current settled campaign batch.
+Supply all five unchanged image IDs, revised canonical scenarios, complete prompts,
+composition, scoped style addendum, criteria, authorization and rationale.
+The action retains the original plan/specification/policy and all artifacts while
+versioning the active specification and review scope. Limits are not editable.
+Every requested replacement uses the next lifetime paid slot. Old-scope passes
+cannot win against a new-scope image. Its first judgment is an incomparable baseline
+(`improved: null`), not a reset: existing stagnation stays unchanged. If already at
+the stagnation limit and the new baseline fails, no automatic repair is allowed.
+Human drafts, feedback, approvals, cancellation, blocked reviews and unsettled
+transport must be resolved separately; this is never a way around those gates.
+
+An explicit budget increase on the current settled round uses
+`amend_agent_review_budget({expectedRevision,roundId,maxAttemptsPerVariant,noProgressLimit,authorization})`.
+Neither limit may decrease, and at least one must increase. This creates an immutable
+amendment containing the original policy, both policy hashes and existing counters.
+Earlier reviews retain their original policy hashes. Criteria/evidence cannot change.
+Only capped failed images below both new limits reopen; passed/blocked/cancelled
+images, unknown transport outcomes, human drafts and submitted feedback are protected.
+The displayed best attempt may be the repair starting point, but no-progress history
+still includes later regressions. A second campaign/round is not a budget reset.
+
+An explicitly expanded campaign's fresh business-purpose review can use
+`reassess_material_campaign({expectedRevision,roundId,reviews})` once for its
+initial existing five-image batch, before any human draft or submission. All five
+reports must match inspected current attempts/hashes and the same frozen criteria.
+This preserves old reports and counters, records the former baseline in an immutable
+campaign artifact, and appends a scoped baseline without consuming a new paid attempt
+or resetting stagnation. Future repairs and best-attempt ranking use that scope;
+an obsolete passing judgment cannot outrank a newly found defect. A blocked
+reassessment remains blocked, and reached limits remain reached. Repeated rejudging
+or changing the campaign to obtain more repairs is rejected.
 
 Round review statuses are `awaiting-generation`, `awaiting-review`,
 `needs-repair`, `passed`, `capped`, `blocked`, and `cancelled`. A transport
@@ -112,6 +149,20 @@ When a repair's last permitted transport attempt fails or has an unknown
 outcome, the previous known saved image is restored when available, still
 marked capped with its unresolved findings. The failed/uncertain request and
 charge acknowledgment history remain recorded. This is not a successful repair.
+After the review reaches a terminal state, each main card presents the saved,
+hash-bound reviewed attempt with the most passing criteria, not necessarily
+the latest attempt. Ties prefer fewer blocked checks, then the earlier attempt.
+This is an objective-check ranking, not a human aesthetic score. If no saved
+attempt has been reviewed, no best-reviewed label is claimed. Selection preserves
+all attempts, review reports, terminal statuses and stopping counters; it never
+reopens a capped loop or makes residual defects pass.
+The main image, enlargement, comparison, generation lineage, current findings
+and later reference conditioning use that same selected attempt. Human feedback
+records its attempt/hash identities. Earlier and later attempts stay available
+for inspection. Do not replace presentation images after a human draft or
+submitted feedback exists. For an older terminal round that still displays the
+last attempt, use `select_best_reviewed_attempts` with its latest revision before
+human editing begins.
 Generation settlement wakes the attached skill agent for opted-in rounds; if
 delivery cannot be confirmed, the canvas shows that separately from saved state.
 
@@ -121,6 +172,8 @@ agent-only findings separately from human scores, and defers human editing
 until this optional review is terminal. Previous-attempt findings are labeled
 as historical; state summaries expose `latestAgentReviewIsCurrent` to identify
 whether the last report matches the current attempt and image hash.
+`currentAgentReview` instead identifies the report associated with the displayed
+attempt, including an earlier best-reviewed selection.
 Human feedback, including explicit
 approval with known residual defects, remains the user's own decision.
 No implementation acceptance or geographic certification follows from an

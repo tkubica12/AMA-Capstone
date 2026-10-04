@@ -86,7 +86,13 @@ ratings or approvals. Extra paid repairs require authorization.
 Project state lives in `.design-workbench\projects\<project-id>` as local plain
 files: prompts, images, feedback, approved style and scene specifications, and
 verification evidence. These artifacts are versioned in this private repository
-at the participant's explicit request. The canvas can create a fresh
+at the participant's explicit request. Design PNG/JPEG/WebP files use Git LFS
+to retain the complete image history without oversized Git pushes. Install Git
+LFS and run `git lfs install` before cloning, then `git lfs pull` if a checkout
+contains pointer files instead of images. LFS storage and transfers consume the
+repository owner's quota; JSON audit records and source code remain ordinary
+Git files. Existing commits are not rewritten by this tracking policy.
+The canvas can create a fresh
 project without replacing an earlier one. AI-driven test projects are explicitly
 labeled and cannot stand in for final human approval.
 

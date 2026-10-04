@@ -248,7 +248,7 @@ try {
     variants[0].reviewStatus = "awaiting-review";
     variants[0].successfulAttemptId = "attempt-original";
     variants[0].sha256 = "a".repeat(64);
-    variants[0].attempts = [{ id: "attempt-original", number: 1, status: "succeeded" }];
+    variants[0].attempts = [{ id: "attempt-original", number: 1, status: "succeeded", sha256: variants[0].sha256 }];
     project.revision++;
     await page.getByRole("button", { name: "Reload saved state" }).click();
     await page.getByRole("heading", { name: "Agent image review - not human approval" }).waitFor();
@@ -287,6 +287,19 @@ try {
     await page.getByText("Previous attempt findings - not a review of this image", { exact: true }).waitFor();
     assert.equal(await page.getByText("Previous attempt findings - not a review of this image", { exact: true }).count(), 1);
     assert.equal(await page.getByText("Current agent findings & evidence (not your ratings)", { exact: true }).count(), 0);
+    variants[0].sha256 = "a".repeat(64);
+    variants[0].agentReviews.push({
+        id: "review-regression", actor: "agent-review", verdict: "needs-repair",
+        attemptId: "attempt-replacement", imageHash: "b".repeat(64), results: [],
+    });
+    variants[0].presentation = { selection: "best-reviewed", attemptId: "attempt-original",
+        reviewId: "review-mock", passedChecks: 0, totalChecks: 1 };
+    project.revision++;
+    await page.getByRole("button", { name: "Reload saved state" }).click();
+    await page.getByText("Showing best reviewed attempt 1:", { exact: false }).waitFor();
+    await page.getByText("Current agent findings & evidence (not your ratings)", { exact: true }).click();
+    assert.match(await page.locator(".card").first().locator("details").filter({ hasText: "Current agent findings" }).textContent(), /review-mock/);
+    assert.equal(await page.getByRole("spinbutton", { name: "Direction 1 score" }).inputValue(), "");
     project.rounds[0].agentReview.status = "awaiting-review";
     project.revision++;
     await page.getByRole("button", { name: "Reload saved state" }).click();
@@ -296,8 +309,35 @@ try {
     assert.equal(project.rounds[0].agentReview.status, "cancelled");
     assert.equal(await page.locator("#feedback-panel").isVisible(), true);
     assert.equal(deliveries.length, 3);
+    project.materialCampaign = {
+        id: "campaign-mock", title: "Fifteen numbered screens", maxAttemptsPerVariant: 25, noProgressLimit: 4,
+        scenarios: Array.from({ length: 15 }, (_, index) => ({
+            number: index + 1, scenarioId: `scenario-${index + 1}`, title: `Scenario ${index + 1}`,
+            purpose: "Mock business purpose.", composition: "Mock contextual controls.", executiveDecisions: "Mock CFO decision.",
+        })),
+    };
+    project.rounds[0].campaignId = project.materialCampaign.id;
+    variants.forEach((variant, index) => {
+        variant.scenarioId = `scenario-${index + 1}`;
+        variant.attempts ??= [];
+    });
+    variants[0].agentReviews = [variants[0].agentReviews[0]];
+    variants[0].imagePath = null;
+    variants[0].status = "pending";
+    variants[0].reviewStatus = "awaiting-generation";
+    project.revision++;
+    await page.getByRole("button", { name: "Reload saved state" }).click();
+    await page.getByRole("heading", { name: "Fifteen numbered screens", exact: true }).waitFor();
+    assert.equal(await page.locator(".overview-card").count(), 15);
+    assert.equal(await page.locator(".overview-card input").count(), 0);
+    assert.equal(await page.locator(".overview-card img").count(), 5);
+    assert.match(await page.locator("#material-overview-status").textContent(), /5 \/ 15.*25 total paid.*4 consecutive/);
+    await page.getByRole("button", { name: "Inspect screen 1: Scenario 1", exact: true }).click();
+    assert.match(await page.locator("#viewer-images img").getAttribute("src"), /api\/attempt\/image-1\/attempt-original/);
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    assert.equal(project.feedback.length, 0);
     assert.deepEqual(errors, []);
-    const report = { status: "PASS", at: new Date().toISOString(), checks: ["five cards", "safe text rendering", "score validation", "comparison", "persisted draft reload", "desktop/side-panel layout", "human feedback notification", "fresh project", "visible calibration and contract-review confirmations", "AI/human contract provenance separation", "AI pilot final-approval rejection", "human checklist and build-bound approval", "optional agent-review visibility and human-rating gate", "original-attempt inspection", "capped failure is not a pass or human score", "explicit review cancellation"], provider: "mock", liveFoundry: "NOT_RUN", humanApproval: "synthetic test only; no real project was approved" };
+    const report = { status: "PASS", at: new Date().toISOString(), checks: ["five cards", "safe text rendering", "score validation", "comparison", "persisted draft reload", "desktop/side-panel layout", "human feedback notification", "fresh project", "visible calibration and contract-review confirmations", "AI/human contract provenance separation", "AI pilot final-approval rejection", "human checklist and build-bound approval", "optional agent-review visibility and human-rating gate", "original-attempt inspection", "capped failure is not a pass or human score", "explicit review cancellation", "fifteen numbered scenario cards without required ratings", "campaign enlargement binds the saved image"], provider: "mock", liveFoundry: "NOT_RUN", humanApproval: "synthetic test only; no real project was approved" };
     await writeFile(join(evidence, "canvas-smoke.json"), JSON.stringify(report, null, 2));
     process.stdout.write(`${JSON.stringify(report)}\n`);
 } finally {

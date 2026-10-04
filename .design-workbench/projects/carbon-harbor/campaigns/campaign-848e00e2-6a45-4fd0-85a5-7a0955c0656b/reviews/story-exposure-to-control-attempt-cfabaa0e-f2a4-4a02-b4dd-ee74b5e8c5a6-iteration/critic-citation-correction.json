@@ -1,0 +1,21 @@
+{
+  "actor": "coordinator-metadata-repair",
+  "workflowRunId": "23a33c68-1536-44e2-928e-d771c6d80c70",
+  "reviewerLabel": "story-exposure-to-control iteration attempt-cfabaa0e-f2a4-4a02-b4dd-ee74b5e8c5a6",
+  "originalFile": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\story-exposure-to-control-attempt-cfabaa0e-f2a4-4a02-b4dd-ee74b5e8c5a6-iteration\\critic-original-result.json",
+  "originalSha256": "ceff637175c20fafcc6fea8c81b5dade8efd6d89be9ebf364116bc9e7bacaac1",
+  "packetFile": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\story-exposure-to-control-attempt-cfabaa0e-f2a4-4a02-b4dd-ee74b5e8c5a6-iteration\\blind-packet.json",
+  "packetSha256": "41a7ce5a1d00b4e99d0e54f0dc9b09b203781feb9522d74200452d0f305b6de1",
+  "normalizedResultSha256": "db304b9aa049058ec6202c3d76fde80081df3c894cd9497f2e6e0130d95eb3a1",
+  "corrections": [
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\story-exposure-to-control-attempt-cfabaa0e-f2a4-4a02-b4dd-ee74b5e8c5a6-iteration\\candidate-south-west.png",
+      "originalHash": "648ec52c8ea1ed963bfb026b114eea47d94f18a68292f02a4426e6968",
+      "correctedHash": "648ec52c8ea1ed963bfb026b114eea47d4f32a06b305308aca58a0f6b7912a31"
+    }
+  ],
+  "scope": "Malformed citation digests only. IDs, locators, observations, verdicts and repair recommendations are unchanged.",
+  "inspectionProof": "The unchanged coordinator must still verify all ten actual multimodal tool events and save review-tool-audit.json. No inspection or pass is inferred by this correction."
+}

@@ -1,0 +1,640 @@
+{
+  "scope": "Agent-authored evidence brief derived from the original assigned case; not human acceptance or measured outcomes.",
+  "case": "Agentic CBAM compliance for a Lisbon-based cement/clinker and nitrogen-fertiliser importer across Portugal/Spain, CFO executive sponsor.",
+  "journey": "Supplier installation evidence -> deterministic versioned calculation -> customs reconciliation -> certificate forecast and finance review -> annual declaration draft -> separate authorised sign-off -> explicitly simulated submission/receipt.",
+  "responsibilities": [
+    "Supplier Data: request/validate/score/escalate, no accreditation by AI",
+    "Emissions Calculation: deterministic typed versioned tool, no LLM arithmetic",
+    "Customs Reconciliation: inspect matches/conflicts, no silent correction",
+    "Certificate Strategy: forecast/propose; finance approves",
+    "Declaration Filing: prepare and submit only after exact-revision authorised sign-off"
+  ],
+  "hypothesesNotResults": [
+    "70% declaration-effort reduction, measurement pending",
+    "10-15% certificate-cost target, same portfolio/price/rule assumptions",
+    "EUR40m annual exposure and EUR4-6m improvement are supplied scenario economics",
+    "Zero penalties is an operational target, not a legal guarantee"
+  ],
+  "executiveCoverage": "CEO: problem, value, next decision. CFO: exposure/assumptions/cash and finance authority. CIO: ownership, adoption, governed workflow, recovery. CTO: trusted provenance, deterministic tools, versioning, permissions and observable failure.",
+  "scopeBoundary": "Judge each image for its named task and the whole inventory for complete coverage. Do not demand every agent, metric or executive card on every screen. Do not replace business-purpose critique with cosmetic taste; exact visible facts, readable primary controls and trustworthy status still matter.",
+  "userAuthorization": "User identified distracting objects/text in presentation views and requested hiding or locally quieting irrelevant elements. Clarification: \"samozřejmě když tam bude zrovne relevantní ovládací prvek pro ilustraci (třeba smlouva nebo trasa nebo takové věci), tak to jako ilustrace použít určitě jde, jen ať tam není moc věcí a ne ty co nejsou pro silde relevantní\". Explicit execution request: \"udělej to, zapracuj tyhle myšlenky\". Redesign only views 16-20; retain original fifteen, all historical attempts/findings, lifetime 25-attempt allowance and four-no-progress stopping rule. No material/framework approval or automatic budget reset.",
+  "artworkBoundary": "Concept references do not prove running controls, accessible behaviour, legal eligibility, savings, mesh geometry, performance or software acceptance.",
+  "priorInventory": {
+    "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\terminal-reference-inventory.json",
+    "sha256": "b80ab289199030afb35e60495f04d12ac57481aa3de6a75f44c90c48a5ba5785"
+  },
+  "presentationGoal": "Audience-facing relevance-driven focus: dominant claim, quiet context, a few genuinely useful live illustrations, readable qualifiers. Hide unrelated operational chrome; map optional.",
+  "reviewBoundary": "Only current chapter's business decision and revised canonical requirements. Do not reimpose full workspace chrome or every deck capability. Do not remove meaning-changing financial/authority qualifiers for aesthetics.",
+  "pricing": {
+    "id": "scenario-finance-hypothesis",
+    "scope": "separate supplied annual hypothetical portfolio; not the sum of the three displayed example shipments",
+    "currency": "EUR",
+    "importYear": 2026,
+    "internalClose": "Q2 2026",
+    "baselineHypothesis": 40000000,
+    "improvedEvidenceHypothesis": 34000000,
+    "difference": 6000000,
+    "differencePercent": 15,
+    "interpretation": "illustrative target, not realised savings or an official obligation calculation",
+    "comparisonControls": "same annual portfolio, import period and price reference; explicit evidence eligibility and adjustment assumptions",
+    "priceReference": "import-quarter reference for 2026 obligations; no purchase-day repricing",
+    "certificateAction": "forecast and request finance review only; no executed 2026 purchase"
+  },
+  "sharedFixtures": {
+    "label": "Synthetic demo",
+    "snapshot": "2026-04-03T12:00:00Z",
+    "portfolio": "Cement & nitrogen fertilisers",
+    "importer": {
+      "id": "importer-demo-iberia",
+      "name": "Demo Iberia Imports",
+      "scope": "one synthetic legal importer across Portugal and Spain",
+      "eori": "not supplied"
+    },
+    "shipments": [
+      {
+        "id": "shipment-026",
+        "displayId": "SHP-026",
+        "vesselId": "vessel-demo-026",
+        "vesselName": "Demo Vessel 026",
+        "product": "Clinker",
+        "cn": "2523 10 00",
+        "classificationQualification": "synthetic example; TARIC/white-grey route pending domain confirmation",
+        "massTonnes": 18000,
+        "installationId": "installation-demo-sokhna",
+        "supplier": "Demo Sokhna Cement",
+        "customsOrigin": "Egypt",
+        "routeId": "route-026",
+        "departure": "2026-04-02",
+        "etaPlanned": "2026-04-12",
+        "transportStatus": "departed",
+        "currentPosition": null,
+        "trackingSource": "not connected",
+        "documentState": "facts extracted; technical validation recorded; verifier evidence missing",
+        "calculationState": "pending; actual route blocked by missing verification; default route needs domain review",
+        "customsState": "demo line linked; reconciliation needs review",
+        "declarationId": "declaration-demo-2026",
+        "declarationRevision": 3,
+        "financialComponents": {
+          "currency": "EUR",
+          "goodsValue": {
+            "value": 1350000,
+            "kind": "synthetic-demo-estimate"
+          },
+          "freight": {
+            "value": 90000,
+            "kind": "synthetic-demo-estimate"
+          },
+          "cbamExposure": {
+            "value": 420000,
+            "kind": "illustrative-planning-estimate-not-rule-calculation"
+          },
+          "completeLandedTotal": null,
+          "qualification": "Illustrative component estimates; incomplete cost breakdown, not an authoritative payable liability."
+        }
+      },
+      {
+        "id": "shipment-031",
+        "displayId": "SHP-031",
+        "vesselId": "vessel-demo-031",
+        "vesselName": "Demo Vessel 031",
+        "product": "Nitrogen fertilisers",
+        "cn": "classification pending",
+        "massTonnes": 6000,
+        "installationId": "installation-demo-tangier",
+        "supplier": "Demo Tangier Fertilisers",
+        "customsOrigin": "Morocco",
+        "routeId": "route-031",
+        "departurePlanned": "2026-04-08",
+        "etaPlanned": "2026-04-15",
+        "transportStatus": "planned",
+        "currentPosition": null,
+        "trackingSource": "not connected",
+        "documentState": "supplier documents requested",
+        "calculationState": "not started",
+        "customsState": "not yet linked",
+        "declarationId": "declaration-demo-2026"
+      },
+      {
+        "id": "shipment-034",
+        "displayId": "SHP-034",
+        "vesselId": "vessel-demo-034",
+        "vesselName": "Demo Vessel 034",
+        "product": "Nitrogen fertilisers",
+        "cn": "classification pending",
+        "massTonnes": 5200,
+        "installationId": "installation-demo-odesa",
+        "supplier": "Demo Odesa Fertilisers",
+        "customsOrigin": "Ukraine",
+        "routeId": "route-034",
+        "transportStatus": "planned",
+        "currentPosition": null,
+        "trackingSource": "not connected",
+        "documentState": "facts extracted; validation incomplete",
+        "calculationState": "pending",
+        "customsState": "demo mass mismatch under review",
+        "declarationId": "declaration-demo-2026"
+      }
+    ],
+    "annualScenario": {
+      "id": "scenario-finance-hypothesis",
+      "scope": "separate supplied annual hypothetical portfolio; not the sum of the three displayed example shipments",
+      "currency": "EUR",
+      "importYear": 2026,
+      "internalClose": "Q2 2026",
+      "baselineHypothesis": 40000000,
+      "improvedEvidenceHypothesis": 34000000,
+      "difference": 6000000,
+      "differencePercent": 15,
+      "interpretation": "illustrative target, not realised savings or an official obligation calculation",
+      "comparisonControls": "same annual portfolio, import period and price reference; explicit evidence eligibility and adjustment assumptions",
+      "priceReference": "import-quarter reference for 2026 obligations; no purchase-day repricing",
+      "certificateAction": "forecast and request finance review only; no executed 2026 purchase"
+    },
+    "declaration": {
+      "id": "declaration-demo-2026",
+      "label": "Annual declaration 2026",
+      "revision": 3,
+      "status": "draft",
+      "approval": "not granted",
+      "connector": "simulated",
+      "receipt": null,
+      "filingAction": "requires separate authorised declarant sign-off on exact revision",
+      "quarterlyScope": "Q2 is an internal close, not a definitive quarterly CBAM declaration"
+    },
+    "evidencePath": {
+      "shipmentId": "shipment-026",
+      "nodes": [
+        {
+          "id": "document-demo-026",
+          "type": "document",
+          "label": "Demo supplier document",
+          "source": "synthetic exhibit",
+          "version": 1,
+          "page": 2
+        },
+        {
+          "id": "extraction-demo-026",
+          "type": "extracted-facts",
+          "label": "Extracted",
+          "qualification": "not verified"
+        },
+        {
+          "id": "validation-demo-026",
+          "type": "technical-validation",
+          "label": "Technically validated",
+          "qualification": "not accredited verification"
+        },
+        {
+          "id": "verification-demo-026",
+          "type": "verification",
+          "label": "Verifier evidence missing",
+          "status": "missing"
+        },
+        {
+          "id": "calculation-demo-026",
+          "type": "calculation",
+          "label": "Draft calculation pending review",
+          "status": "pending"
+        },
+        {
+          "id": "customs-demo-026",
+          "type": "customs-reconciliation",
+          "label": "Reconciliation needs review",
+          "status": "review"
+        },
+        {
+          "id": "approval-demo-026",
+          "type": "approval",
+          "label": "Sign-off not granted",
+          "status": "pending"
+        },
+        {
+          "id": "declaration-demo-2026",
+          "type": "declaration",
+          "label": "Annual declaration draft v3",
+          "status": "draft"
+        }
+      ],
+      "edges": [
+        [
+          "document-demo-026",
+          "extraction-demo-026"
+        ],
+        [
+          "extraction-demo-026",
+          "validation-demo-026"
+        ],
+        [
+          "validation-demo-026",
+          "verification-demo-026"
+        ],
+        [
+          "verification-demo-026",
+          "calculation-demo-026"
+        ],
+        [
+          "calculation-demo-026",
+          "customs-demo-026"
+        ],
+        [
+          "customs-demo-026",
+          "approval-demo-026"
+        ],
+        [
+          "approval-demo-026",
+          "declaration-demo-2026"
+        ]
+      ],
+      "methodologyComparison": {
+        "from": "Demo rule v2",
+        "to": "Demo rule v3",
+        "qualification": "simulated methodology change, not a claim about a newly enacted rule or validated factor",
+        "affectedShipmentIds": [
+          "shipment-026",
+          "shipment-031",
+          "shipment-034"
+        ],
+        "nextStep": "review input differences, draft recalculation and required approvals; preserve previous snapshots",
+        "transportEffect": "none"
+      }
+    }
+  },
+  "chapters": [
+    {
+      "number": 16,
+      "scenarioId": "presentation-business-stakes",
+      "title": "Presentation: compliance is a capital decision",
+      "purpose": "Open one shared executive narrative with customer pain, annual exposure hypothesis and the decision made possible by trusted evidence.",
+      "composition": "Quiet canonical atlas, dominant capital-decision headline and one annual exposure illustration; no operational sidebars or unrelated route/status overlays.",
+      "executiveDecisions": "CEO understands the strategic problem; CFO recognises the supplied economic baseline; CTO sees evidence quality as the decision dependency."
+    },
+    {
+      "number": 17,
+      "scenarioId": "presentation-evidence-journey",
+      "title": "Presentation: one missing proof, one blocked forecast",
+      "purpose": "Drill from a selected shipment into its original source and verifier gap; show the proposed repair path without fabricating a completed request or approval.",
+      "composition": "Quiet continuous-water Sokhna port detail, a selected sharp original source excerpt and its missing-verifier state; no full document desk, dense table or unrelated inspector.",
+      "executiveDecisions": "CEO sees one tangible business story; CFO sees why exposure cannot be trusted yet; CTO inspects version/page provenance and the stop condition."
+    },
+    {
+      "number": 18,
+      "scenarioId": "presentation-cfo-value",
+      "title": "Presentation: conditional EUR6m value",
+      "purpose": "Explain EUR40m versus EUR34m on identical annual portfolio, import-period and price-reference assumptions, separating hypothesis from realised benefit.",
+      "composition": "Map-free financial focus: huge conditional value headline, one simple zero-based two-bar chart and one readable compact assumptions block; no finance ledger or dashboard chrome.",
+      "executiveDecisions": "CFO can challenge the economics; CEO sees conditional value; CTO sees a reproducible comparison rather than invented legal arithmetic."
+    },
+    {
+      "number": 19,
+      "scenarioId": "presentation-cto-control",
+      "title": "Presentation: every decision has proof and a gate",
+      "purpose": "Defend five bounded responsibilities, typed deterministic tools, provenance, exact-revision authority and a denied filing in one explicitly synthetic trace.",
+      "composition": "Map-free trust focus: dominant proof-and-gate headline, exactly five concise responsibility nodes and a short explicit permission boundary; technical detail on demand, no trace-table wall.",
+      "executiveDecisions": "CTO inspects contracts, versions and controls; CFO sees finance authority stay separate; CEO sees explainable and governed automation."
+    },
+    {
+      "number": 20,
+      "scenarioId": "presentation-executive-decision",
+      "title": "Presentation: from one shipment to a governed platform",
+      "purpose": "Close with a controlled pilot proposal, measurement plan, production limitations and reusable configuration, leading to one joint customer decision.",
+      "composition": "Quiet canonical atlas, dominant closing claim and one concise proposed pilot illustration with CEO/CFO/CTO decision responsibilities; no unrelated metrics, registers or repeated financial targets.",
+      "executiveDecisions": "CEO sponsors the proposed pilot; CFO agrees baseline and success measures; CTO agrees control/connector validation before production."
+    }
+  ],
+  "presenterContract": [
+    {
+      "id": "presentation-business-stakes",
+      "kind": "presentation",
+      "materialBatch": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "generationSize": "3840x2160",
+      "workspace": "World",
+      "selectedId": "shipment-026",
+      "layer": "finance",
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "fixture": "syntheticFixtures",
+      "requiredContent": "Headline 'Compliance is a capital decision'. Quiet atlas from the canonical opening camera, subdued unlabelled port models; no decorative ship positions, route spaghetti, shipment lists or inspector. One prominent 'EUR 40m / Annual 2026 hypothesis' illustration and a short supporting claim 'Evidence quality gates the forecast'. Do not imply payable liability, realised results or verified coverage. Essential synthetic label remains readable. Contextual action 'Inspect portfolio'. Footer Stakes selected / 1/5. A relevant local route may illustrate the network, but omit it if it adds no explanatory value. Keep the main headline much larger than interface labels.",
+      "presentation": {
+        "mode": "story-focus",
+        "sequenceId": "executive-shared-narrative",
+        "chapterId": "stakes",
+        "chapterNumber": 1,
+        "chapters": [
+          "stakes",
+          "evidence",
+          "value",
+          "control",
+          "decision"
+        ],
+        "audience": [
+          "CEO",
+          "CFO",
+          "CTO"
+        ],
+        "optionalSpatialContext": true,
+        "presenterControls": [
+          "Back",
+          "Next",
+          "Pause",
+          "Exit story",
+          "Inspect context"
+        ],
+        "navigationIntent": "story.chapter",
+        "transactionSideEffects": "none",
+        "pauseAndReducedMotion": "required later; concept art is not functional proof",
+        "reentry": "Restore workspace, selected entity, optional camera and contextual panels; never business data.",
+        "chapterGroups": [
+          "exposure"
+        ],
+        "focus": "claim-relevant illustrations only",
+        "hiddenOperationalChrome": true,
+        "detailedWork": "On contextual drill-down, not a permanent presentation inspector.",
+        "visibleChapterLabels": [
+          "Stakes",
+          "Evidence",
+          "Value",
+          "Control",
+          "Decision"
+        ]
+      }
+    },
+    {
+      "id": "presentation-evidence-journey",
+      "kind": "presentation",
+      "materialBatch": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "generationSize": "3840x2160",
+      "workspace": "Documents",
+      "selectedId": "shipment-026",
+      "layer": "evidence",
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "fixture": "syntheticFixtures",
+      "requiredContent": "Headline 'One missing proof. One blocked forecast.' Quiet Demo Sokhna installation/working port touching continuous Gulf water. Keep a sharp selected source excerpt, NOT a whole document desk: 'Synthetic supplier exhibit / v1 / p.2', 'Demo Sokhna Cement', '18,000 t clinker'. Source highlight is relevant. Beside it a short evidence-state illustration: 'Source retained', 'Technical checks recorded - not accredited verification', 'Verifier evidence missing / calculation blocked'. Compact next step 'Preview evidence request / Not sent' and owner 'Importer supplier-evidence team' may form the same relevant illustration. Contextual action 'Open source p.2'. No ledger, navigation rail, unrelated source fields or oversized inspector. Missing evidence stays missing; no sent request or approval. Footer Evidence selected / 2/5, not a separate local chapter sequence.",
+      "presentation": {
+        "mode": "story-focus",
+        "sequenceId": "executive-shared-narrative",
+        "chapterId": "evidence",
+        "chapterNumber": 2,
+        "chapters": [
+          "stakes",
+          "evidence",
+          "value",
+          "control",
+          "decision"
+        ],
+        "audience": [
+          "CEO",
+          "CFO",
+          "CTO"
+        ],
+        "optionalSpatialContext": true,
+        "presenterControls": [
+          "Back",
+          "Next",
+          "Pause",
+          "Exit story",
+          "Inspect context"
+        ],
+        "navigationIntent": "story.chapter",
+        "transactionSideEffects": "none",
+        "pauseAndReducedMotion": "required later; concept art is not functional proof",
+        "reentry": "Restore workspace, selected entity, optional camera and contextual panels; never business data.",
+        "chapterGroups": [
+          "cause",
+          "repair"
+        ],
+        "focus": "claim-relevant illustrations only",
+        "hiddenOperationalChrome": true,
+        "detailedWork": "On contextual drill-down, not a permanent presentation inspector.",
+        "visibleChapterLabels": [
+          "Stakes",
+          "Evidence",
+          "Value",
+          "Control",
+          "Decision"
+        ]
+      }
+    },
+    {
+      "id": "presentation-cfo-value",
+      "kind": "presentation",
+      "materialBatch": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "generationSize": "3840x2160",
+      "workspace": "Finance",
+      "selectedId": "scenario-finance-hypothesis",
+      "layer": "finance",
+      "camera": null,
+      "fixture": "syntheticFixtures",
+      "requiredContent": "Headline 'EUR 6m potential. Not realised savings.' Map-free quiet financial focus. One flat linear zero-based chart: EUR40m baseline versus EUR34m conditional evidence scenario, EUR6m / 15% annual exposure hypothesis. Label 'Annual 2026 portfolio hypothesis - separate from sample shipments'. Readable compact assumption block adjacent to the chart: same portfolio, import period, rule version and illustrative 2026 import-quarter certificate-price reference; no purchase-day repricing. Conditional eligible accredited evidence still required; adjustment eligibility needs review; unit certificate price not supplied. Supplied hypothesis totals, not validated deterministic results. Short gate 'Forecast review pending / no purchase executed'. Contextual 'Inspect assumptions'. Hide ledger, search, selectors and dense side panels. Footer Value selected / 3/5. Do not invent a unit price or factor.",
+      "presentation": {
+        "mode": "story-focus",
+        "sequenceId": "executive-shared-narrative",
+        "chapterId": "value",
+        "chapterNumber": 3,
+        "chapters": [
+          "stakes",
+          "evidence",
+          "value",
+          "control",
+          "decision"
+        ],
+        "audience": [
+          "CEO",
+          "CFO",
+          "CTO"
+        ],
+        "optionalSpatialContext": true,
+        "presenterControls": [
+          "Back",
+          "Next",
+          "Pause",
+          "Exit story",
+          "Inspect context"
+        ],
+        "navigationIntent": "story.chapter",
+        "transactionSideEffects": "none",
+        "pauseAndReducedMotion": "required later; concept art is not functional proof",
+        "reentry": "Restore workspace, selected entity, optional camera and contextual panels; never business data.",
+        "chapterGroups": [
+          "value"
+        ],
+        "focus": "claim-relevant illustrations only",
+        "hiddenOperationalChrome": true,
+        "detailedWork": "On contextual drill-down, not a permanent presentation inspector.",
+        "visibleChapterLabels": [
+          "Stakes",
+          "Evidence",
+          "Value",
+          "Control",
+          "Decision"
+        ]
+      }
+    },
+    {
+      "id": "presentation-cto-control",
+      "kind": "presentation",
+      "materialBatch": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "generationSize": "3840x2160",
+      "workspace": "Evidence",
+      "selectedId": "shipment-026",
+      "layer": "evidence",
+      "camera": null,
+      "fixture": "syntheticFixtures",
+      "requiredContent": "Headline 'Every decision has proof and a gate.' Map-free quiet trust focus. Exactly five succinct connected responsibility nodes: Supplier Data, Emissions Calculation, Customs Reconciliation, Certificate Strategy, Declaration Filing. Technical validation remains a substep of Supplier Data, not a sixth role. One selected node may carry a brief relevant illustration 'Deterministic / typed / versioned calculation - blocked: verifier evidence missing'. A concise evidence thread 'Source v1 / p.2 -> rule version -> calculation -> approval -> receipt' is acceptable if readable and not visually competing. One short boundary 'Finance review is not declarant sign-off'. A synthetic denied-filing example 'Draft v3 / sign-off missing / no receipt' stays small but readable, not a full inspector. 'Synthetic trace / DEMO-TRACE-026'. Contextual 'Inspect tool contract' opens typed schema detail on demand; do NOT display the full trace table or JSON schema in this presentation frame. No all-green stages or executed filing. Footer Control selected / 4/5. View navigation only is plain text, never an off-looking toggle.",
+      "presentation": {
+        "mode": "story-focus",
+        "sequenceId": "executive-shared-narrative",
+        "chapterId": "control",
+        "chapterNumber": 4,
+        "chapters": [
+          "stakes",
+          "evidence",
+          "value",
+          "control",
+          "decision"
+        ],
+        "audience": [
+          "CEO",
+          "CFO",
+          "CTO"
+        ],
+        "optionalSpatialContext": true,
+        "presenterControls": [
+          "Back",
+          "Next",
+          "Pause",
+          "Exit story",
+          "Inspect context"
+        ],
+        "navigationIntent": "story.chapter",
+        "transactionSideEffects": "none",
+        "pauseAndReducedMotion": "required later; concept art is not functional proof",
+        "reentry": "Restore workspace, selected entity, optional camera and contextual panels; never business data.",
+        "chapterGroups": [
+          "control",
+          "trust"
+        ],
+        "focus": "claim-relevant illustrations only",
+        "hiddenOperationalChrome": true,
+        "detailedWork": "On contextual drill-down, not a permanent presentation inspector.",
+        "visibleChapterLabels": [
+          "Stakes",
+          "Evidence",
+          "Value",
+          "Control",
+          "Decision"
+        ]
+      }
+    },
+    {
+      "id": "presentation-executive-decision",
+      "kind": "presentation",
+      "materialBatch": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "generationSize": "3840x2160",
+      "workspace": "World",
+      "selectedId": "shipment-026",
+      "layer": "finance",
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "fixture": "syntheticFixtures",
+      "requiredContent": "Headline 'From one shipment to a governed platform.' Quiet canonical atlas matching the opening, no route clutter or operational panels. One concise illustration clearly labelled 'Proposed controlled pilot': 'CEO - sponsor pilot', 'CFO - agree baseline and success measures', 'CTO - validate controls and connector path'. Measurement, not results: evidence completeness / reviewer effort / forecast delta / unit cost. If a short Pilot -> connector validation -> controlled rollout path appears, label it Proposed. Readable boundary 'Synthetic data / simulated filing connector / production integration pending'. Primary 'View pilot proposal', secondary 'Return to live work'. These are view-only next decisions, not accepted approvals. Do NOT repeat certificate-cost percentages or financial target numbers here; they belong in the Value chapter with its assumptions. No success guarantee, customer endorsement or fabricated measured outcome. Footer Decision selected / 5/5.",
+      "presentation": {
+        "mode": "story-focus",
+        "sequenceId": "executive-shared-narrative",
+        "chapterId": "decision",
+        "chapterNumber": 5,
+        "chapters": [
+          "stakes",
+          "evidence",
+          "value",
+          "control",
+          "decision"
+        ],
+        "audience": [
+          "CEO",
+          "CFO",
+          "CTO"
+        ],
+        "optionalSpatialContext": true,
+        "presenterControls": [
+          "Back",
+          "Next",
+          "Pause",
+          "Exit story",
+          "Inspect context"
+        ],
+        "navigationIntent": "story.chapter",
+        "transactionSideEffects": "none",
+        "pauseAndReducedMotion": "required later; concept art is not functional proof",
+        "reentry": "Restore workspace, selected entity, optional camera and contextual panels; never business data.",
+        "chapterGroups": [
+          "decision"
+        ],
+        "focus": "claim-relevant illustrations only",
+        "hiddenOperationalChrome": true,
+        "detailedWork": "On contextual drill-down, not a permanent presentation inspector.",
+        "visibleChapterLabels": [
+          "Stakes",
+          "Evidence",
+          "Value",
+          "Control",
+          "Decision"
+        ]
+      }
+    }
+  ],
+  "userFeedback": "User identified distracting objects/text in presentation views and requested hiding or locally quieting irrelevant elements. Clarification: \"samozřejmě když tam bude zrovne relevantní ovládací prvek pro ilustraci (třeba smlouva nebo trasa nebo takové věci), tak to jako ilustrace použít určitě jde, jen ať tam není moc věcí a ne ty co nejsou pro silde relevantní\". Explicit execution request: \"udělej to, zapracuj tyhle myšlenky\". Redesign only views 16-20; retain original fifteen, all historical attempts/findings, lifetime 25-attempt allowance and four-no-progress stopping rule. No material/framework approval or automatic budget reset."
+}

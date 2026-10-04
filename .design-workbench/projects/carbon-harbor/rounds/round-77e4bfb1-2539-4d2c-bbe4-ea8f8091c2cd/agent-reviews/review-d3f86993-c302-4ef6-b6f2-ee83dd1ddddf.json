@@ -1,0 +1,186 @@
+{
+  "imageId": "image-90cb8768-4217-44de-a889-bbe4ce7ad362",
+  "attemptId": "attempt-ee5be24b-a527-4ffc-98a6-f21a13b5710c",
+  "imageHash": "940307dd9aec38436778d1796a2a6ae95035e736aa41d1db1751aa4adaf1e34f",
+  "checker": "carbon-harbor-blind-r4-a5",
+  "results": [
+    {
+      "checkId": "geographic-topology",
+      "status": "fail",
+      "observation": "The recognizable Iberia/Italy/Sicily/Greece and contiguous North Africa survive, with readable Corsica/Sardinia/Crete. However, the labeled Marmara and Bosphorus/Dardanelles connector are at Turkey's eastern/right edge next to the Levant, not its western edge next to Greece; the blue connection reinforces the incorrect continental relationship. A second sizable island chain is also invented immediately north of Morocco/Algeria, separate from the Balearics off Spain. Move/rebuild the Turkish straits and adjoining coasts together, and remove the extra southern western-Mediterranean islands. This is a topology/coastal relationship failure, not a width or survey-precision demand.",
+      "evidenceIds": [
+        "2-map-northeast",
+        "2-map-west",
+        "2-map-central",
+        "2-route-west",
+        "natural-earth-coastlines"
+      ]
+    },
+    {
+      "checkId": "ports-and-route",
+      "status": "fail",
+      "observation": "Named Sines, Barcelona, Tangier and Odesa miniatures remain attached to the appropriate coasts. Sokhna is on the Gulf's western side, south of Mediterranean Port Said and west of Sinai. But the selected orange Port Said-to-Sokhna segment cuts diagonally over the delta/inland terrain, beside rather than following the separately blue-marked Suez Canal; its selected callout says via Suez/Position unknown but does not identify that off-canal overland segment as a schematic canal connection. Use one connected, explicitly schematic narrow Sokhna-Gulf-Suez-Port Said connector and attach the orange selected route to it. Keep the valid illustrative/not-surveyed photo label; enlarged representative port scale itself is not a defect.",
+      "evidenceIds": [
+        "2-egypt",
+        "2-route-east",
+        "2-route-west",
+        "2-map-west",
+        "2-map-northeast",
+        "2-card-native",
+        "natural-earth-coastlines",
+        "geography-provenance"
+      ]
+    },
+    {
+      "checkId": "terrain-and-landcover",
+      "status": "pass",
+      "observation": "The extensive inland Algerian/Libyan/Egyptian foreground is exposed tan desert and rocky arid relief, not a lush carpet or inland forest belt. Green is limited to the Mediterranean/Atlas-side fringes and narrow Nile-side corridor. North Africa remains one connected substantial landmass. Relief is deliberately exaggerated, but the frozen criterion permits stylized regional relief and does not require surveying or present-day vegetation fidelity.",
+      "evidenceIds": [
+        "2-arid-foreground",
+        "2-egypt",
+        "2-map-west",
+        "2-verified-composition",
+        "natural-earth-relief"
+      ]
+    },
+    {
+      "checkId": "spatial-depth",
+      "status": "pass",
+      "observation": "The high-oblique continuous atlas has raised rocky relief; the map-integrated Sines, Barcelona, Tangier, Odesa and Sokhna miniatures clearly show quay thickness, vertical cranes and warehouse/building blocks with coherent contact/base shadows. These modeled mini-scenes provide actual visible architectural depth beyond the selected reference's flatter port treatment. The separate photo card is not used as 3D proof; neither animation nor optional defocus is required.",
+      "evidenceIds": [
+        "2-map-west",
+        "2-route-west",
+        "2-map-northeast",
+        "2-egypt",
+        "2-arid-foreground",
+        "selected-reference-composition"
+      ]
+    },
+    {
+      "checkId": "layout-and-readability",
+      "status": "pass",
+      "observation": "Compact all-dark header and left navigation/selection, a large continuous atlas, sharp right inspector, and a compact lower-right selected photo retain the reference hierarchy. There is no broad fixed lower dashboard. Native text makes transport departed, current position unknown, planned ETA, 18,000 t, emissions unavailable, CBAM pending, Documentation Missing and Request evidence readable. The card's illustration disclaimer is readable; no material neon/bloom or perspective-distorted working text appears.",
+      "evidenceIds": [
+        "2-verified-composition",
+        "2-inspector-top",
+        "2-inspector-bottom",
+        "2-card-native",
+        "2-demo-header",
+        "selected-reference-composition"
+      ]
+    },
+    {
+      "checkId": "truthful-domain-state",
+      "status": "pass",
+      "observation": "The header visibly says Synthetic demo. Transport departed/current position unknown/planned ETA are distinct from Documentation Missing and CBAM calculation Pending. No precise live ship point appears on the selected dashed route. Goods use 18,000 t; emissions are Unavailable rather than fabricated or verified, with no numerical emissions value requiring a unit. There is no 40m/10-15%/70% guarantee, approved missing evidence, freight-emissions merge or unsupported complete-landed-cost total in the current view. Illustrative installation/Not a surveyed site correctly qualifies the selected photo.",
+      "evidenceIds": [
+        "2-demo-header",
+        "2-inspector-top",
+        "2-inspector-bottom",
+        "2-route-west",
+        "2-card-native",
+        "2-verified-composition"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "selected-reference-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\selected-reference-composition.png",
+      "description": "Actually viewed 1600x900 composition derived from verified selected reference; additional native reference crops registered in inspection.sharedEvidence.",
+      "sha256": "e1b9060886cbb1728afb235fde4d3d8de8709996c6b2ca1e4830bbbf94d3821c"
+    },
+    {
+      "id": "2-verified-composition",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-verified-composition.png",
+      "description": "Actually viewed original-bound 1600x900 composition, also individually viewed to confirm crop/image association.",
+      "sha256": "8468b583997aa8636723066d46a406aa7517091f5b5ddcb96c229a2c7be299cd"
+    },
+    {
+      "id": "2-map-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-map-west.png",
+      "description": "Actually viewed unscaled original crop [690,160,1760,1130), including a separate individual viewing: Iberia and map-integrated Sines/Barcelona/Tangier miniatures.",
+      "sha256": "2e60460e4b9516b50d2e577b34bf2b09cc10c810683e62c10918d37a3c012575"
+    },
+    {
+      "id": "2-map-central",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-map-central.png",
+      "description": "Actually viewed unscaled original crop [1510,170,2540,1120): Italy/Sicily separation, Corsica/Sardinia, Greece/Crete and route.",
+      "sha256": "c0b407f491f97674b6713ae25bb757b41c10d663785ffec3b8a102f0a7392b56"
+    },
+    {
+      "id": "2-map-northeast",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-map-northeast.png",
+      "description": "Actually viewed unscaled original crop [2220,130,3060,960): Odesa port, Black Sea, Turkey and the misplaced Marmara/straits chain.",
+      "sha256": "c428b0e748df12d065542e1862ae5759f2e2e7521c83843616e2d03102622e1e"
+    },
+    {
+      "id": "2-egypt",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-egypt.png",
+      "description": "Actually viewed unscaled original crop [2240,890,3060,1600): Port Said/Suez/Sokhna, blue canal, orange route, Sinai and Gulf, selected miniature.",
+      "sha256": "332c8053648bd2f12ccbc77c308d384df9781f73ac13c42192b0f419de7b9be4"
+    },
+    {
+      "id": "2-route-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-route-west.png",
+      "description": "Actually viewed unscaled original crop [1240,500,2200,1080): Barcelona modeled port and complete western route section/callout.",
+      "sha256": "93cbf07657579cf55a1cb6dc15f01b4ffe080226985b03cef7388e3f22a33a4a"
+    },
+    {
+      "id": "2-route-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-route-east.png",
+      "description": "Actually viewed unscaled original crop [2030,810,2980,1310): Mediterranean approach to Port Said and selected orange connection toward Sokhna.",
+      "sha256": "611d618832064e3572174b91e4aa696dd60549614c5d1fe10dccaf3d3944ee77"
+    },
+    {
+      "id": "2-arid-foreground",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-arid-foreground.png",
+      "description": "Actually viewed unscaled original crop [730,1100,1900,2100): continuous arid Algerian/Tunisian foreground with exposed rocky relief.",
+      "sha256": "c2661fae81a54a9f02da69160c10834506b28f7cc1c37fdcc7d9a3b153b666c9"
+    },
+    {
+      "id": "2-demo-header",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-demo-header.png",
+      "description": "Actually viewed unscaled original crop [500,0,1100,145): Synthetic demo and Work/Story labels.",
+      "sha256": "cf255f7b5413c50d598a030a455fd346d64ecf5955f0238b28a585ac1cfdf635"
+    },
+    {
+      "id": "2-inspector-top",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-inspector-top.png",
+      "description": "Actually viewed unscaled original crop [3060,130,3840,1020): selected shipment and legible transport/position/ETA/route/product-mass fields.",
+      "sha256": "cd076d7ae830dbca597d70eba26bc0705594769c0c63a00e1019ff79aaf987aa"
+    },
+    {
+      "id": "2-inspector-bottom",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-inspector-bottom.png",
+      "description": "Actually viewed unscaled original crop [3060,1020,3840,1770): emissions unavailable, CBAM pending, documentation missing and main action.",
+      "sha256": "98552060482f8af692357e1d19f0c8756c5baa7b1fe645233147bfa42a48e67f"
+    },
+    {
+      "id": "2-card-native",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r4-a5\\2-card-native.png",
+      "description": "Actually viewed unscaled original crop [2630,1650,3840,2160): complete lower-right compact selected photo and illustrative/not-surveyed labels.",
+      "sha256": "4975565de48a26de09c329eedfa55ebe63b5e8e1d802d0d3c5581e26c2416c33"
+    }
+  ],
+  "id": "review-d3f86993-c302-4ef6-b6f2-ee83dd1ddddf",
+  "actor": "agent-review",
+  "createdAt": "2026-10-03T11:07:56.121Z",
+  "policyHash": "d129a85fc55b283810eda37998a7bd6e2449a6b58af1dc8f6f6229ca5901221d",
+  "verdict": "needs-repair",
+  "noProgress": 2,
+  "improved": false
+}

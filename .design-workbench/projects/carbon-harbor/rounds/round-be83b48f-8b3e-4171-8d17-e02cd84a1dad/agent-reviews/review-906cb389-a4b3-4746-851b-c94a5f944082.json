@@ -1,0 +1,218 @@
+{
+  "imageId": "image-5d8c6201-c2b2-46e1-b7cd-0839d63ddab6",
+  "attemptId": "attempt-ec97601c-b7ad-4532-ac21-82b67fa77512",
+  "imageHash": "4bbaaea3c67ee8233374f0c334927dffcb93d2b8a449528349c917c3b80fe346",
+  "checker": "presentation-critic-presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512",
+  "results": [
+    {
+      "checkId": "approved-style-family",
+      "status": "pass",
+      "observation": "The candidate preserves the reference's navy flat panels, light lettering, restrained cyan/copper accents, deep-blue water and warm-south/green-north relief; its presentation overlay remains visibly in the same maritime application family.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "reference-1-overview",
+        "reference-1-north-west",
+        "reference-1-north-east",
+        "reference-1-south-west",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "consistent-application-shell",
+      "status": "fail",
+      "observation": "The visible rail ends its workspace navigation at Finance and proceeds to Settings/Help; Alerts, Insights and Declarations are absent, contrary to the canonical stable navigation. Branding, synthetic label, filters, search/account and World selection otherwise remain coherent.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-west",
+        "candidate-south-west",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "named-task-and-composition",
+      "status": "fail",
+      "observation": "The closing chapter shows proposed executive decisions, measurements and rollout limitations, but its only contextual action is 'View shipment details'. The required primary 'View pilot proposal' is absent, leaving the joint pilot decision without a visible route to its proposal.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-south-west",
+        "candidate-south-east",
+        "business-purpose",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "cross-view-fixture-consistency",
+      "status": "fail",
+      "observation": "The shipment list visibly includes 'UA-ODS-01 / Grain / 30,000 t / Odesa (UKR) → Global' under the Cement & nitrogen fertilisers portfolio. This contradicts the supported product scope and the canon's explicit exclusion of the decorative grain row; selected SHP-026's 18,000 t clinker, route and dates do agree.",
+      "evidenceIds": [
+        "candidate-north-west",
+        "candidate-north-east",
+        "candidate-south-west",
+        "score-free-canon",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "truthful-state-and-authority",
+      "status": "pass",
+      "observation": "The chapter labels decisions and roadmap Proposed, all four measurements 'Not measured yet', percentage outcomes as targets, and zero penalties 'not a guarantee'; it also states simulated filing/no receipt and production integration pending. The shipment retains Position unknown/AIS not connected rather than a fabricated live fix.",
+      "evidenceIds": [
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "financial-and-evidence-semantics",
+      "status": "pass",
+      "observation": "The relevant financial statement is '10–15% certificate-cost improvement (target)' within 'Target outcomes (illustrative, same-portfolio basis)', alongside unmeasured forecast delta and unit cost. It is not presented as realised savings, a payable total or a calculation from the displayed shipment sample; no EUR40m/EUR34m comparison appears in this chapter.",
+      "evidenceIds": [
+        "candidate-south-east",
+        "business-purpose",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "spatial-relevance-and-integrity",
+      "status": "fail",
+      "observation": "The Ain Sokhna port model sits on a small isolated blue basin west of the visible Gulf/Red Sea coastline, with terrain separating its berth from continuous coastal water. This makes the named working port's sea access visibly implausible; preserving the reference's appearance does not resolve that canonical coastal relationship.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-south-east",
+        "reference-1-south-east",
+        "score-free-canon"
+      ]
+    },
+    {
+      "checkId": "readable-workspace-craft",
+      "status": "pass",
+      "observation": "Native-pixel inspection makes the closing headline, selected shipment values, executive decision cards, target qualifications, limitations and visible shipment-detail action readable in flat aligned panels. The full overview shows no clipping or overlap of these critical elements; quadrant-boundary cuts are derivative crops, not layout defects.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-north-east",
+        "candidate-south-west",
+        "candidate-south-east"
+      ]
+    },
+    {
+      "checkId": "presentation-focus-and-hierarchy",
+      "status": "pass",
+      "observation": "'From one shipment to a governed platform' is substantially larger than ordinary interface headings and clearly dominates the chapter. The three compact proposed decisions connect CEO sponsorship, CFO measurement and CTO validation, while the atlas and retained shipment inspector provide live-work context rather than an isolated static slide.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-south-west",
+        "business-purpose"
+      ]
+    },
+    {
+      "checkId": "presentation-controls-and-reentry",
+      "status": "pass",
+      "observation": "The bottom bar visibly identifies Story Presentation, 5 of 5, numbered five-chapter progress, Back, disabled Next, Pause, Exit story and 'View navigation only'. 'View shipment details' supplies a named contextual work drill-down without purchase, approval, filing or rollback wording; these visible affordances do not establish tested behavior.",
+      "evidenceIds": [
+        "candidate-overview",
+        "candidate-south-west",
+        "candidate-south-east",
+        "business-purpose"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "score-free-canon",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\score-free-canon.json",
+      "description": "Inspected complete document: canonical visual family, navigation, fixtures, port relationships and closing-chapter requirements.",
+      "sha256": "2681a8472a7036d6bd893950ed250a504f0a3a6b8e242b1f65e49bece191949b"
+    },
+    {
+      "id": "business-purpose",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\scope-amendments\\scope-3285e8dc-c7b4-458f-b44f-47888e9a5f52\\executive-presentation-business-context.json",
+      "description": "Inspected complete document: shared executive narrative, controlled-pilot decision, measurement hypotheses, production limitations and artwork boundaries.",
+      "sha256": "670d3bd5933d25f87d786050d6d50631c6bc83068eec1bda7e22e9de89d8317c"
+    },
+    {
+      "id": "candidate-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\candidate-overview.jpg",
+      "description": "Successfully viewed native-size 3840x2160 JPEG, without resizing in derivation: closing headline, atlas, executive decisions, measurement plan, roadmap, application context and presenter bar.",
+      "sha256": "c2178f792e99a5ede8beba9de05a93e500a6cddf812c8284d2b5d5bc6a591707"
+    },
+    {
+      "id": "candidate-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\candidate-north-west.png",
+      "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant: branding, synthetic label, portfolio/period controls, upper navigation, shipment list and western ports.",
+      "sha256": "3f38ee41e7bb27983833faf317847147dc8d4a9464fecfbcf7287d47fc91d91e"
+    },
+    {
+      "id": "candidate-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\candidate-north-east.png",
+      "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant: importer/search/account controls, eastern atlas and selected shipment identity, dates, unknown position and disconnected AIS.",
+      "sha256": "e5597c22be37a64297e0d9415c2e12c38302874fce3c3870abcb60b9b3469739"
+    },
+    {
+      "id": "candidate-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\candidate-south-west.png",
+      "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant: lower shipment rows/navigation, headline, proposed CEO/CFO/CTO decisions, proposed roadmap and beginning of chapter progress.",
+      "sha256": "043fb728dc86f746daa2a3cbbd791cb2577fcf6da6b8c37232d14ab8ecd5bb32"
+    },
+    {
+      "id": "candidate-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\candidate-south-east.png",
+      "description": "Successfully viewed lossless 1920x1080 native-pixel quadrant: Ain Sokhna model, measurement and target qualifiers, production limitations, shipment-detail action and presenter controls.",
+      "sha256": "552dc8b404b3b177f272746652544302a764a3ee2c3581ad73ec2bcdcccc1d9d"
+    },
+    {
+      "id": "reference-1-overview",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\reference-1-overview.jpg",
+      "description": "Successfully viewed native-size 3840x2160 JPEG of selected visual-family reference: navy shell, maritime relief, working-port miniatures, cyan/copper selection and flat inspector.",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc"
+    },
+    {
+      "id": "reference-1-north-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\reference-1-north-west.png",
+      "description": "Successfully viewed lossless 1920x1080 native-pixel reference quadrant: product identity, header, navigation, selected shipment styling and western terrain/port models.",
+      "sha256": "d185404360521418ea69569f55aadd517be3b410b2eaf8820226434b28c15f3c"
+    },
+    {
+      "id": "reference-1-north-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\reference-1-north-east.png",
+      "description": "Successfully viewed lossless 1920x1080 native-pixel reference quadrant: eastern terrain, illustrative-vessel qualifier, header controls and flat shipment/status inspector.",
+      "sha256": "8a46d6f038fc40e3341bde08a1626699dfd2622f4cdcd3843e3ac1b9a4f6b561"
+    },
+    {
+      "id": "reference-1-south-west",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\reference-1-south-west.png",
+      "description": "Successfully viewed lossless 1920x1080 native-pixel reference quadrant: warm southern relief, lower shipment list/navigation and Work milestone styling.",
+      "sha256": "bf49db8f2fa5ec718f103a43f5cf617aeb7bd31a70f87b43b5c177e9b2d7171e"
+    },
+    {
+      "id": "reference-1-south-east",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\campaigns\\campaign-848e00e2-6a45-4fd0-85a5-7a0955c0656b\\reviews\\presentation-executive-decision-attempt-ec97601c-b7ad-4532-ac21-82b67fa77512-iteration\\reference-1-south-east.png",
+      "description": "Successfully viewed lossless 1920x1080 native-pixel reference quadrant: industrial installation exhibit, illustrative qualification, evidence-request panel and bottom context controls.",
+      "sha256": "0047c6dbd2c8f1b659eaa1ca131effef7e43c3c482007c996fd7c7db063b4c72"
+    }
+  ],
+  "id": "review-906cb389-a4b3-4746-851b-c94a5f944082",
+  "actor": "agent-review",
+  "createdAt": "2026-10-04T12:25:37.846Z",
+  "policyHash": "dd0b6c42f80cd6acea58598c11ed9e509f05a08bb78c62aeb886114240b50279",
+  "verdict": "needs-repair",
+  "noProgress": 1,
+  "improved": false
+}

@@ -1,0 +1,3367 @@
+{
+  "checker": "carbon-harbor-blind-r5-a2",
+  "reviewType": "Independent optional agent multimodal image feedback only; no human aesthetic score, approval or software validation.",
+  "boundary": "Read only the frozen r5-a2 packet, its named originals/reference/geography/provenance, the four named public landmark URLs, and newly created inspection artifacts. No project.json, builder prompts, prior evaluations, checkpoints or independent-r5-a1 accessed.",
+  "packet": {
+    "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\blind-packets\\r5-a2.json",
+    "sha256": "216039f04c93103de8dcd713ddd68c2c1cb0a9ae87b6017fb3cae6376291a869",
+    "policyHash": "d0e70813cfb3b3a72d1aa27a055a88d6b52681565a262129f507863d9abab5c3",
+    "expectedRevision": 142,
+    "roundId": "round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3",
+    "inspection": {
+      "tool": "functions.view",
+      "status": "success"
+    }
+  },
+  "originals": [
+    {
+      "variant": "v1",
+      "imageId": "image-c047c2b0-a5c7-4451-896d-fcd2456dd20c",
+      "attemptId": "attempt-35140e7b-7872-41d1-a411-77d71e9227af",
+      "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 10495669,
+      "directImageView": {
+        "tool": "functions.view",
+        "status": "size-error",
+        "message": "File is too large to view (10.0MB). Maximum file size is 10MB."
+      }
+    },
+    {
+      "variant": "v2",
+      "imageId": "image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78",
+      "attemptId": "attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead",
+      "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 10644390,
+      "directImageView": {
+        "tool": "functions.view",
+        "status": "size-error",
+        "message": "File is too large to view (10.2MB). Maximum file size is 10MB."
+      }
+    },
+    {
+      "variant": "v3",
+      "imageId": "image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41",
+      "attemptId": "attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c",
+      "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 10472113,
+      "directImageView": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "variant": "v4",
+      "imageId": "image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d",
+      "attemptId": "attempt-344ac6ec-8e7f-466c-a143-800f5549241b",
+      "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 10365122,
+      "directImageView": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "variant": "v5",
+      "imageId": "image-584fcd3d-d598-4612-9051-598c6b89e387",
+      "attemptId": "attempt-33de47c8-df8f-4af2-a882-b241ddf5a121",
+      "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 10667962,
+      "directImageView": {
+        "tool": "functions.view",
+        "status": "size-error",
+        "message": "File is too large to view (10.2MB). Maximum file size is 10MB."
+      }
+    },
+    {
+      "variant": "reference",
+      "imageId": "image-dccc0cae-2266-4d81-994c-669c589cd4f3",
+      "file": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-4580837d-7a81-4c68-9eb8-0ba0faeb02ff.png",
+      "sha256": "53bc4d124d873d72f7772476ed584516d4229e2736911eca80ba688393d324d9",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 11483349,
+      "directImageView": {
+        "tool": "functions.view",
+        "status": "size-error",
+        "message": "File is too large to view (11.0MB). Maximum file size is 10MB."
+      }
+    }
+  ],
+  "localPolicyEvidence": [
+    {
+      "id": "natural-earth-coastlines",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evidence\\geography\\natural-earth-coastlines.png",
+      "description": "Actual Natural Earth 50m country/coastline reference, Mercator crop 14W-44E and 26N-55N. Generalized geometry, public domain; border portrayal is not a legal claim. Sokhna is marked from the primary SCZONE coordinates; other port anchors are approximate. Compare map shapes under coherent perspective, not raw pixels.",
+      "sha256": "5792e3a1e01b221a7ad37171106cae0036069a6c3b2d6cba7d771b5a6dafe437",
+      "bytes": 206048,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "directOriginal": true
+      },
+      "dimensions": [
+        2070,
+        1485
+      ]
+    },
+    {
+      "id": "natural-earth-relief",
+      "kind": "image",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evidence\\geography\\natural-earth-relief.png",
+      "description": "Actual Natural Earth II 50m relief/idealized environment reference for regional aridity and relief. Not a current satellite image, current vegetation survey or a nautical chart.",
+      "sha256": "901bd6fdd5d2b923fd70b8b1e7174fae2b1b37e23b7e880212dc6418bb6ad61b",
+      "bytes": 3355193,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "directOriginal": true
+      },
+      "dimensions": [
+        2070,
+        1485
+      ]
+    },
+    {
+      "id": "geography-provenance",
+      "kind": "document",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evidence\\geography\\sources.json",
+      "description": "Original source URLs, public-domain terms, version and download/derived hashes, limitations and primary-source Sokhna coordinates. Explicitly identifies rejected contradictory secondary sources.",
+      "sha256": "986680ee63ade95c6e22311ab6c73f93b7e440f37410e06bfbc0bda674cb5b1c",
+      "bytes": 3385,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "directOriginal": true
+      }
+    }
+  ],
+  "overviews": [
+    {
+      "id": "r5-a2-v1-overview",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-overview.jpg",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "sha256": "a89c7ffad67fa8e9719740aae26e3db15ce3d724b087aaaf830f339dbb49a048",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 4678759,
+      "encoding": {
+        "format": "JPEG",
+        "quality": 97,
+        "subsampling": 0
+      },
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v2-overview",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-overview.jpg",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "sha256": "22c82a6c2c7a80786e2e6a8026d97dac59a92e902c444190bedcd66c58ff04e7",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 4791764,
+      "encoding": {
+        "format": "JPEG",
+        "quality": 97,
+        "subsampling": 0
+      },
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v3-overview",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-overview.jpg",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "sha256": "9849525f64549c5d101d1a2568f943c3ed7b88ab82910738358a7b29d48fdfb0",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 4724072,
+      "encoding": {
+        "format": "JPEG",
+        "quality": 97,
+        "subsampling": 0
+      },
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v4-overview",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-overview.jpg",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "sha256": "c10973515d39424954b6126de9b8fa2592086976a14023899ee83c7cc2916743",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 4578679,
+      "encoding": {
+        "format": "JPEG",
+        "quality": 97,
+        "subsampling": 0
+      },
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v5-overview",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-overview.jpg",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "sha256": "fab12bd26588e42da9717010e185ddb30048a7fe66d5d2776a9a1519537116cc",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 4832722,
+      "encoding": {
+        "format": "JPEG",
+        "quality": 97,
+        "subsampling": 0
+      },
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-reference-overview",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\reference-overview.jpg",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-4580837d-7a81-4c68-9eb8-0ba0faeb02ff.png",
+      "sourceSha256": "53bc4d124d873d72f7772476ed584516d4229e2736911eca80ba688393d324d9",
+      "sha256": "c3414c0caa71afeeaf22891edce826314d2ed6858a4dd76bc233928937627820",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "bytes": 5170387,
+      "encoding": {
+        "format": "JPEG",
+        "quality": 97,
+        "subsampling": 0
+      },
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    }
+  ],
+  "nativeCrops": [
+    {
+      "id": "r5-a2-v1-sines",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-sines.png",
+      "rectangleXYXY": [
+        715,
+        525,
+        1140,
+        865
+      ],
+      "dimensions": [
+        425,
+        340
+      ],
+      "sha256": "96cd1e7e03b021a58770417700612587397d504e10003c6117f5f77cd5ab2079",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sines",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": true,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-ports-sheet.png",
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-sines-comparison.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-barcelona",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-barcelona.png",
+      "rectangleXYXY": [
+        1320,
+        375,
+        1850,
+        745
+      ],
+      "dimensions": [
+        530,
+        370
+      ],
+      "sha256": "f92ce9f5efa4f3c321e957f14ebb27aa96435d392f2690fd3e0e3bb6f3e74f19",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "barcelona",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": true,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-tangier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-tangier.png",
+      "rectangleXYXY": [
+        790,
+        790,
+        1390,
+        1080
+      ],
+      "dimensions": [
+        600,
+        290
+      ],
+      "sha256": "e69d2c96175705cbb869a399c93314fdc256c3c1bf6aed62aea0b87c01f177bf",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "tangier",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": true,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-odesa",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-odesa.png",
+      "rectangleXYXY": [
+        2370,
+        295,
+        3020,
+        590
+      ],
+      "dimensions": [
+        650,
+        295
+      ],
+      "sha256": "662e8032a3c13d3ef5a989c5e5e4454265469be8cb73faee696331729c519e54",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "odesa",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": true,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-sokhna",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-sokhna.png",
+      "rectangleXYXY": [
+        2400,
+        975,
+        3050,
+        1380
+      ],
+      "dimensions": [
+        650,
+        405
+      ],
+      "sha256": "91add9eba67a99a40b5d783028eedb07e3a3f78dba3f4f5097419260fdfbb16e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sokhna",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": true,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-vessel",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-vessel.png",
+      "rectangleXYXY": [
+        1830,
+        665,
+        2520,
+        900
+      ],
+      "dimensions": [
+        690,
+        235
+      ],
+      "sha256": "5676fd953213314b1aa9c3c77903d6d2b9ff851bb760e986aed1f4a5054a7736",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "vessel",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": true,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-inspector",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-inspector.png",
+      "rectangleXYXY": [
+        3050,
+        120,
+        3840,
+        1770
+      ],
+      "dimensions": [
+        790,
+        1650
+      ],
+      "sha256": "0a348682040d8bb74556ec9f7d3ea6710ab73f328079cccb2b9f506ca457e198",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "inspector",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-inspector-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-header",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-header.png",
+      "rectangleXYXY": [
+        535,
+        0,
+        2440,
+        125
+      ],
+      "dimensions": [
+        1905,
+        125
+      ],
+      "sha256": "01d3e6c9b7f4f4cf9e7da9c99d64b8774a0b859869e3dc6397c9ded44e0ddea9",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "header",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-transport",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-transport.png",
+      "rectangleXYXY": [
+        640,
+        1975,
+        1810,
+        2160
+      ],
+      "dimensions": [
+        1170,
+        185
+      ],
+      "sha256": "e5a4a2df824c3054e711277b66079b8cae80afa8258b74e11663ae16037b6e7e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "transport",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-domain",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-domain.png",
+      "rectangleXYXY": [
+        1770,
+        1975,
+        2990,
+        2160
+      ],
+      "dimensions": [
+        1220,
+        185
+      ],
+      "sha256": "9f7d0565724a1c257703adf7cf04bd81de9378245ad2477dfd8d30af5e8a1e0e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "domain",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-sines",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-sines.png",
+      "rectangleXYXY": [
+        715,
+        525,
+        1140,
+        865
+      ],
+      "dimensions": [
+        425,
+        340
+      ],
+      "sha256": "16dd48f8f1e947e9c1ff19becb34c95c14b9f3d59ec97a77113ef0efbacdbc66",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sines",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-ports-sheet.png",
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-sines-comparison.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-barcelona",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-barcelona.png",
+      "rectangleXYXY": [
+        1320,
+        375,
+        1850,
+        745
+      ],
+      "dimensions": [
+        530,
+        370
+      ],
+      "sha256": "5bd6e04e9fcbf08d7dbfff8e2892ee4089d0197add3a57df965eb0e9d7b5f66e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "barcelona",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-tangier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-tangier.png",
+      "rectangleXYXY": [
+        790,
+        790,
+        1390,
+        1080
+      ],
+      "dimensions": [
+        600,
+        290
+      ],
+      "sha256": "a6166d836d9d5293ee81289135063b7de458392d8c0f2238f94e99597116f2da",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "tangier",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-odesa",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-odesa.png",
+      "rectangleXYXY": [
+        2370,
+        295,
+        3020,
+        590
+      ],
+      "dimensions": [
+        650,
+        295
+      ],
+      "sha256": "0ef5b4a1eb140e9ceac4ea1bb178ad8b0e94ea4ebd43e54d1741dbf624204b9c",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "odesa",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-sokhna",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-sokhna.png",
+      "rectangleXYXY": [
+        2400,
+        975,
+        3050,
+        1380
+      ],
+      "dimensions": [
+        650,
+        405
+      ],
+      "sha256": "953043def3554da61ff4ea3079a3fdbd06963a8bff6eb60233a17a1f1ce8ff5a",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sokhna",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-vessel",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-vessel.png",
+      "rectangleXYXY": [
+        1830,
+        665,
+        2520,
+        900
+      ],
+      "dimensions": [
+        690,
+        235
+      ],
+      "sha256": "0486cd50596644edea695d694bd147c13b02c8de63c53b318e10de23c3785756",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "vessel",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-inspector",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-inspector.png",
+      "rectangleXYXY": [
+        3050,
+        120,
+        3840,
+        1770
+      ],
+      "dimensions": [
+        790,
+        1650
+      ],
+      "sha256": "d7cfc121c0c3a902ae696fb8192fe663071b94b64290e926e5ffc20198605be3",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "inspector",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-inspector-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-header",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-header.png",
+      "rectangleXYXY": [
+        535,
+        0,
+        2440,
+        125
+      ],
+      "dimensions": [
+        1905,
+        125
+      ],
+      "sha256": "b42823bdc2b9d28011faaae26e7c1a7b4f7fffbad006f09802bc43a68727c54e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "header",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-transport",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-transport.png",
+      "rectangleXYXY": [
+        640,
+        1975,
+        1810,
+        2160
+      ],
+      "dimensions": [
+        1170,
+        185
+      ],
+      "sha256": "46df80f2a6df65b65f890f84197179c08aa897ad6690b1c60fe981cf330d0b1f",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "transport",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-domain",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-domain.png",
+      "rectangleXYXY": [
+        1770,
+        1975,
+        2990,
+        2160
+      ],
+      "dimensions": [
+        1220,
+        185
+      ],
+      "sha256": "97cef71d16781a8aba0412a62bb904438bda81625188cf215f6ef5ea6ae0da95",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "domain",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-sines",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-sines.png",
+      "rectangleXYXY": [
+        715,
+        525,
+        1140,
+        865
+      ],
+      "dimensions": [
+        425,
+        340
+      ],
+      "sha256": "9c7f6a6c04e3aa6643990dd2d2582d95745f1ee57bc25f73400a741492deaee3",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sines",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-ports-sheet.png",
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-sines-comparison.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-barcelona",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-barcelona.png",
+      "rectangleXYXY": [
+        1320,
+        375,
+        1850,
+        745
+      ],
+      "dimensions": [
+        530,
+        370
+      ],
+      "sha256": "c8a3816a02179b26d2356c775f06ceb20a1a2d0594e61908554284fccf77a39a",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "barcelona",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-tangier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-tangier.png",
+      "rectangleXYXY": [
+        790,
+        790,
+        1390,
+        1080
+      ],
+      "dimensions": [
+        600,
+        290
+      ],
+      "sha256": "bb296afe8398cb783d9a9bcb1b41208a66edf83e89d0da92cbae949e9d300ed1",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "tangier",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-odesa",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-odesa.png",
+      "rectangleXYXY": [
+        2370,
+        295,
+        3020,
+        590
+      ],
+      "dimensions": [
+        650,
+        295
+      ],
+      "sha256": "510bc0362d30640ed28a762577093d1796890883f0600ddbbbebb13939b024d8",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "odesa",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-sokhna",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-sokhna.png",
+      "rectangleXYXY": [
+        2400,
+        975,
+        3050,
+        1380
+      ],
+      "dimensions": [
+        650,
+        405
+      ],
+      "sha256": "788169bc1258a0b312d5482f8002458063eaf17f3ddfb5efa73bd57892028aa9",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sokhna",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-vessel",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-vessel.png",
+      "rectangleXYXY": [
+        1830,
+        665,
+        2520,
+        900
+      ],
+      "dimensions": [
+        690,
+        235
+      ],
+      "sha256": "0bd8b66244bd69823007ae67598473da396b0674cefed019a2c997816e7ef1cf",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "vessel",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-inspector",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-inspector.png",
+      "rectangleXYXY": [
+        3050,
+        120,
+        3840,
+        1770
+      ],
+      "dimensions": [
+        790,
+        1650
+      ],
+      "sha256": "fc56f4e4c6cb4004242a3059e9f9cddc6e1f593597327aaef4664feaf43c76b7",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "inspector",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-inspector-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-header",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-header.png",
+      "rectangleXYXY": [
+        535,
+        0,
+        2440,
+        125
+      ],
+      "dimensions": [
+        1905,
+        125
+      ],
+      "sha256": "d6cc1fc585acb4576c0814404a07b087247a3ce6fe212863abcc480e8ccc28e6",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "header",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-transport",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-transport.png",
+      "rectangleXYXY": [
+        640,
+        1975,
+        1810,
+        2160
+      ],
+      "dimensions": [
+        1170,
+        185
+      ],
+      "sha256": "f73fb42c254c67662116178a75e15e790d73c0fe05093bde1e5ffef41255e16d",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "transport",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-domain",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-domain.png",
+      "rectangleXYXY": [
+        1770,
+        1975,
+        2990,
+        2160
+      ],
+      "dimensions": [
+        1220,
+        185
+      ],
+      "sha256": "56dca162f6e530422684a744915dc823bf6ec4bf1a5a144753ab1bca2d708564",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "domain",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-sines",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-sines.png",
+      "rectangleXYXY": [
+        715,
+        525,
+        1140,
+        865
+      ],
+      "dimensions": [
+        425,
+        340
+      ],
+      "sha256": "4db12a1ae37ac3122491791abc7b2f2672dcb88a5f4fa8fb78d26958b7082a42",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sines",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-ports-sheet.png",
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-sines-comparison.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-barcelona",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-barcelona.png",
+      "rectangleXYXY": [
+        1320,
+        375,
+        1850,
+        745
+      ],
+      "dimensions": [
+        530,
+        370
+      ],
+      "sha256": "0a8930793592cf177e4d3aaba4428bd9a28a19e0bb243140477efd2446109b0b",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "barcelona",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-tangier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-tangier.png",
+      "rectangleXYXY": [
+        790,
+        790,
+        1390,
+        1080
+      ],
+      "dimensions": [
+        600,
+        290
+      ],
+      "sha256": "ab1871f76e23db1b27c58aab5faef1a5dae0781cf5a1da54d427a127ffeae9e5",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "tangier",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-odesa",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-odesa.png",
+      "rectangleXYXY": [
+        2370,
+        295,
+        3020,
+        590
+      ],
+      "dimensions": [
+        650,
+        295
+      ],
+      "sha256": "8c6410e6288d54ed047fd2207095a164a2cc3303c4c73e08a687bbde4a969efa",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "odesa",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-sokhna",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-sokhna.png",
+      "rectangleXYXY": [
+        2400,
+        975,
+        3050,
+        1380
+      ],
+      "dimensions": [
+        650,
+        405
+      ],
+      "sha256": "4a2778bdaa4176e51e2c2953180b500e49854df13a2bd4738e235fd4644b647e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sokhna",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-vessel",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-vessel.png",
+      "rectangleXYXY": [
+        1830,
+        665,
+        2520,
+        900
+      ],
+      "dimensions": [
+        690,
+        235
+      ],
+      "sha256": "75344be94f3f642781c31bc2c6ee49e5c8e15bb8da1e23d28c3ebde8e3385c5e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "vessel",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-inspector",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-inspector.png",
+      "rectangleXYXY": [
+        3050,
+        120,
+        3840,
+        1770
+      ],
+      "dimensions": [
+        790,
+        1650
+      ],
+      "sha256": "bd1f88ece47fad19039c3745a031317d89e9bd83be17cd87666a4dc54c07e88b",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "inspector",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-inspector-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-header",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-header.png",
+      "rectangleXYXY": [
+        535,
+        0,
+        2440,
+        125
+      ],
+      "dimensions": [
+        1905,
+        125
+      ],
+      "sha256": "c55755d02aaac6713cb0356e3160858dd92b35e377d0e996ee8777c8095fe6d3",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "header",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-transport",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-transport.png",
+      "rectangleXYXY": [
+        640,
+        1975,
+        1810,
+        2160
+      ],
+      "dimensions": [
+        1170,
+        185
+      ],
+      "sha256": "9d27f2f528f94a74ae42cd9f6f563b0061f9c44285687a7100ea75942b66304d",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "transport",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-domain",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-domain.png",
+      "rectangleXYXY": [
+        1770,
+        1975,
+        2990,
+        2160
+      ],
+      "dimensions": [
+        1220,
+        185
+      ],
+      "sha256": "bc403d368de554acadcb4a71275398fd81dd1ad442fd2770b39c687ab16ce8cd",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "domain",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-sines",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-sines.png",
+      "rectangleXYXY": [
+        715,
+        525,
+        1140,
+        865
+      ],
+      "dimensions": [
+        425,
+        340
+      ],
+      "sha256": "bc38dc10f56c7de23f46543bfcf288bb7123d958347fb54aeab0d52296b94167",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sines",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-ports-sheet.png",
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-sines-comparison.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-barcelona",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-barcelona.png",
+      "rectangleXYXY": [
+        1320,
+        375,
+        1850,
+        745
+      ],
+      "dimensions": [
+        530,
+        370
+      ],
+      "sha256": "013565c1d99f413db1996c461745a139d2dc5578ca78b47ecbf3a548952facd5",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "barcelona",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-tangier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-tangier.png",
+      "rectangleXYXY": [
+        790,
+        790,
+        1390,
+        1080
+      ],
+      "dimensions": [
+        600,
+        290
+      ],
+      "sha256": "83a3ee0f34d06e0af9f1b6c5677a9e2f09dbf37171279fbec153fe0030a64dec",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "tangier",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-odesa",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-odesa.png",
+      "rectangleXYXY": [
+        2370,
+        295,
+        3020,
+        590
+      ],
+      "dimensions": [
+        650,
+        295
+      ],
+      "sha256": "a7b978333b0452f915bb6ce9efb46db6259db9a88a2cdcb3f14e42461ebb399c",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "odesa",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-sokhna",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-sokhna.png",
+      "rectangleXYXY": [
+        2400,
+        975,
+        3050,
+        1380
+      ],
+      "dimensions": [
+        650,
+        405
+      ],
+      "sha256": "5e089ef4c6ef27fd33d0a6e82b98121c7eff6f18dd56be9fc1c1443187542aa4",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "sokhna",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-vessel",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-vessel.png",
+      "rectangleXYXY": [
+        1830,
+        665,
+        2520,
+        900
+      ],
+      "dimensions": [
+        690,
+        235
+      ],
+      "sha256": "f3fe4d0402a22a2cf22beef864e8fcdff20c6adea3f6965cf6ee1bb3a81dfc3b",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "vessel",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-ports-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-inspector",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-inspector.png",
+      "rectangleXYXY": [
+        3050,
+        120,
+        3840,
+        1770
+      ],
+      "dimensions": [
+        790,
+        1650
+      ],
+      "sha256": "e2b002ff4d02a8fb6a3f0f21d897799a0605acfdd9677217e693c4a5ebcf136a",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "inspector",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-inspector-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-header",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-header.png",
+      "rectangleXYXY": [
+        535,
+        0,
+        2440,
+        125
+      ],
+      "dimensions": [
+        1905,
+        125
+      ],
+      "sha256": "177a3f54c446f8f34eecf7d4627b5428f7ce8450f8b432190eda8bf46d4469ec",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "header",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-transport",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-transport.png",
+      "rectangleXYXY": [
+        640,
+        1975,
+        1810,
+        2160
+      ],
+      "dimensions": [
+        1170,
+        185
+      ],
+      "sha256": "992710d569ae2ee593527eb4a3bbb08319bfbdf8ef533db89567aa24701237b5",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "transport",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-domain",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-domain.png",
+      "rectangleXYXY": [
+        1770,
+        1975,
+        2990,
+        2160
+      ],
+      "dimensions": [
+        1220,
+        185
+      ],
+      "sha256": "dc30123fcda5d1835c5506df7b7e76893a0fb429128e5ba451afe71667c23399",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "domain",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-state-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-reference-sines",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-77e4bfb1-2539-4d2c-bbe4-ea8f8091c2cd\\images\\image-dccc0cae-2266-4d81-994c-669c589cd4f3-attempt-4580837d-7a81-4c68-9eb8-0ba0faeb02ff.png",
+      "sourceSha256": "53bc4d124d873d72f7772476ed584516d4229e2736911eca80ba688393d324d9",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\reference-sines.png",
+      "rectangleXYXY": [
+        705,
+        535,
+        1140,
+        890
+      ],
+      "dimensions": [
+        435,
+        355
+      ],
+      "sha256": "8006628a8c42f14edcda8c02c9badba4f3331d0290a0a45f24a8f3934c57c42e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "complete reference Sines working assembly and geographic context",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": true,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-sines-comparison.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-vessel-complete",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-vessel-complete.png",
+      "rectangleXYXY": [
+        1810,
+        650,
+        2550,
+        990
+      ],
+      "dimensions": [
+        740,
+        340
+      ],
+      "sha256": "c69d4be8244bd6ee0949184e04f69e5c0a937b8bf7d3139259a88e3d6938a78f",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "complete local sea-vessel label including lower line",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-vessel-complete-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-vessel-complete",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-vessel-complete.png",
+      "rectangleXYXY": [
+        1810,
+        650,
+        2550,
+        990
+      ],
+      "dimensions": [
+        740,
+        340
+      ],
+      "sha256": "2fd7c967661b637e4b735482c67bea3f546b0a5f9e7dc8540007b99373265e23",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "complete local sea-vessel label including lower line",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-vessel-complete-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-vessel-complete",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-vessel-complete.png",
+      "rectangleXYXY": [
+        1810,
+        650,
+        2550,
+        990
+      ],
+      "dimensions": [
+        740,
+        340
+      ],
+      "sha256": "c9aae9332bb3cc64fa85987cee3c4fa5e65894fe277104b462bcb38e10268c58",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "complete local sea-vessel label including lower line",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-vessel-complete-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-vessel-complete",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-vessel-complete.png",
+      "rectangleXYXY": [
+        1810,
+        650,
+        2550,
+        990
+      ],
+      "dimensions": [
+        740,
+        340
+      ],
+      "sha256": "03b3b9631b0010f624a2b30ce36ce514fb27b51ed6667ed96efa1f28273d4a2d",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "complete local sea-vessel label including lower line",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-vessel-complete-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-vessel-complete",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-vessel-complete.png",
+      "rectangleXYXY": [
+        1810,
+        650,
+        2550,
+        990
+      ],
+      "dimensions": [
+        740,
+        340
+      ],
+      "sha256": "316b8a8e14fddd33725bb8fc2fa74a03840298685b2a32d4eb03d23a210633a4",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "complete local sea-vessel label including lower line",
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-vessel-complete-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v1-map-qualifier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-c047c2b0-a5c7-4451-896d-fcd2456dd20c-attempt-35140e7b-7872-41d1-a411-77d71e9227af.png",
+      "sourceSha256": "aa313485983c2e2a97bbf6f2805da36e314bbc4f34c45fb52b15def7e10b9368",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-map-qualifier.png",
+      "rectangleXYXY": [
+        1600,
+        785,
+        2100,
+        970
+      ],
+      "dimensions": [
+        500,
+        185
+      ],
+      "sha256": "d226aa18e153e0af61171abd0fb60ab6a4fc2fe3c51500d6355991b2e12f5f7e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "on-map schematic / illustrative-model qualifier",
+      "placementXY": [
+        10,
+        40
+      ],
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-map-qualifier-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v2-map-qualifier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-726a8bd1-a92f-4888-8f59-bb65d1d6ae78-attempt-ffccd9e0-0c17-4756-8b03-d87c740ffead.png",
+      "sourceSha256": "704ed95f4e1c50878f6eb287ee5448c2b43d1e8d25f4fb3c0ed2ad3af6f712c7",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-map-qualifier.png",
+      "rectangleXYXY": [
+        1600,
+        785,
+        2100,
+        970
+      ],
+      "dimensions": [
+        500,
+        185
+      ],
+      "sha256": "c099e0ae63cd0431bdad10d48a8d140a237b379594b19ad89fe0447733f9279e",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "on-map schematic / illustrative-model qualifier",
+      "placementXY": [
+        560,
+        40
+      ],
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-map-qualifier-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v3-map-qualifier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-64f4824d-0e27-4d59-9bd2-2eb5021b7e41-attempt-f8f84d01-31e7-4c0e-8fae-a3fca2d78a7c.png",
+      "sourceSha256": "bc5bf6fb02bdacc5152876c50039adf343931b34a0a259eb8180dc7f63e0db25",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-map-qualifier.png",
+      "rectangleXYXY": [
+        1600,
+        785,
+        2100,
+        970
+      ],
+      "dimensions": [
+        500,
+        185
+      ],
+      "sha256": "fb93d31663a77362e96346b0f65114ae05c4aaaf83283dc4421fe3677bec6582",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "on-map schematic / illustrative-model qualifier",
+      "placementXY": [
+        10,
+        270
+      ],
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-map-qualifier-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v4-map-qualifier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-69d645bb-fde3-4061-9ea1-f7227d6b9a0d-attempt-344ac6ec-8e7f-466c-a143-800f5549241b.png",
+      "sourceSha256": "6476aaf94d60d140b7f5baea650eb0b95eb3bfb032b0df149f80dbf06e362724",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-map-qualifier.png",
+      "rectangleXYXY": [
+        1600,
+        785,
+        2100,
+        970
+      ],
+      "dimensions": [
+        500,
+        185
+      ],
+      "sha256": "a0ed9ba3e8770591b88ed111fd8ca3cddc7a6b51d2ce407e48fd78d51a40b5e7",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "on-map schematic / illustrative-model qualifier",
+      "placementXY": [
+        560,
+        270
+      ],
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-map-qualifier-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "r5-a2-v5-map-qualifier",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sourceSha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-map-qualifier.png",
+      "rectangleXYXY": [
+        1600,
+        785,
+        2100,
+        970
+      ],
+      "dimensions": [
+        500,
+        185
+      ],
+      "sha256": "cad6ac2e878cc8c5975fe8c80893cd9feb075977757ae72a1f0063909b1e60c2",
+      "resizing": false,
+      "pixelDensity": "native 1:1",
+      "purpose": "on-map schematic / illustrative-model qualifier",
+      "placementXY": [
+        10,
+        500
+      ],
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "viewedDirectlyAsStandalone": false,
+        "viewedInSheets": [
+          "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-map-qualifier-sheet.png"
+        ]
+      }
+    }
+  ],
+  "nativeInspectionSheets": [
+    {
+      "id": "r5-a2-v1-native-ports-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-ports-sheet.png",
+      "dimensions": [
+        1400,
+        1330
+      ],
+      "sha256": "12aff518db67a1a7b0325380c40c48d37596223b4af712af57e460d2e434d459",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-sines.png",
+          "placementXY": [
+            10,
+            40
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-barcelona.png",
+          "placementXY": [
+            710,
+            40
+          ],
+          "dimensions": [
+            530,
+            370
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-tangier.png",
+          "placementXY": [
+            10,
+            480
+          ],
+          "dimensions": [
+            600,
+            290
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-odesa.png",
+          "placementXY": [
+            710,
+            480
+          ],
+          "dimensions": [
+            650,
+            295
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-sokhna.png",
+          "placementXY": [
+            10,
+            920
+          ],
+          "dimensions": [
+            650,
+            405
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-vessel.png",
+          "placementXY": [
+            710,
+            920
+          ],
+          "dimensions": [
+            690,
+            235
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v1-native-inspector-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-inspector-sheet.png",
+      "dimensions": [
+        790,
+        1685
+      ],
+      "sha256": "ab26f10f3c9725215acbddcce18d54ecd24bf59d4371b2a0e7c31b575cb0c162",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-inspector.png",
+          "placementXY": [
+            0,
+            35
+          ],
+          "dimensions": [
+            790,
+            1650
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v1-native-state-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-native-state-sheet.png",
+      "dimensions": [
+        1950,
+        620
+      ],
+      "sha256": "fc9f438fbe46e49e62f500c2b443e823e7b3a389df2e61d6b0c3c4325fbb27a7",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-header.png",
+          "placementXY": [
+            10,
+            30
+          ],
+          "dimensions": [
+            1905,
+            125
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-transport.png",
+          "placementXY": [
+            10,
+            190
+          ],
+          "dimensions": [
+            1170,
+            185
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-domain.png",
+          "placementXY": [
+            10,
+            420
+          ],
+          "dimensions": [
+            1220,
+            185
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v2-native-ports-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-ports-sheet.png",
+      "dimensions": [
+        1400,
+        1330
+      ],
+      "sha256": "f5c18e564492f1eda182a56a09eee8bf5484adf30786a249b3ca38ac42c41a5f",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-sines.png",
+          "placementXY": [
+            10,
+            40
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-barcelona.png",
+          "placementXY": [
+            710,
+            40
+          ],
+          "dimensions": [
+            530,
+            370
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-tangier.png",
+          "placementXY": [
+            10,
+            480
+          ],
+          "dimensions": [
+            600,
+            290
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-odesa.png",
+          "placementXY": [
+            710,
+            480
+          ],
+          "dimensions": [
+            650,
+            295
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-sokhna.png",
+          "placementXY": [
+            10,
+            920
+          ],
+          "dimensions": [
+            650,
+            405
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-vessel.png",
+          "placementXY": [
+            710,
+            920
+          ],
+          "dimensions": [
+            690,
+            235
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v2-native-inspector-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-inspector-sheet.png",
+      "dimensions": [
+        790,
+        1685
+      ],
+      "sha256": "b1d6846fe630e257a98448d3f16002749e791fbed62433126eff04f4c5e945b0",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-inspector.png",
+          "placementXY": [
+            0,
+            35
+          ],
+          "dimensions": [
+            790,
+            1650
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v2-native-state-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-native-state-sheet.png",
+      "dimensions": [
+        1950,
+        620
+      ],
+      "sha256": "5b623972d450033120ea5b4f60d3bd69c3f09e34b3d6ea0902939d65d9343cb0",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-header.png",
+          "placementXY": [
+            10,
+            30
+          ],
+          "dimensions": [
+            1905,
+            125
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-transport.png",
+          "placementXY": [
+            10,
+            190
+          ],
+          "dimensions": [
+            1170,
+            185
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-domain.png",
+          "placementXY": [
+            10,
+            420
+          ],
+          "dimensions": [
+            1220,
+            185
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v3-native-ports-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-ports-sheet.png",
+      "dimensions": [
+        1400,
+        1330
+      ],
+      "sha256": "fe1179f1bcad8f93b93f92629d39eec18f273c3d71be53d29518d9986efff59c",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-sines.png",
+          "placementXY": [
+            10,
+            40
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-barcelona.png",
+          "placementXY": [
+            710,
+            40
+          ],
+          "dimensions": [
+            530,
+            370
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-tangier.png",
+          "placementXY": [
+            10,
+            480
+          ],
+          "dimensions": [
+            600,
+            290
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-odesa.png",
+          "placementXY": [
+            710,
+            480
+          ],
+          "dimensions": [
+            650,
+            295
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-sokhna.png",
+          "placementXY": [
+            10,
+            920
+          ],
+          "dimensions": [
+            650,
+            405
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-vessel.png",
+          "placementXY": [
+            710,
+            920
+          ],
+          "dimensions": [
+            690,
+            235
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v3-native-inspector-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-inspector-sheet.png",
+      "dimensions": [
+        790,
+        1685
+      ],
+      "sha256": "d149d5dc0362084c9e3a18dcccec3655f41e0bdf11f803a35e821bb437a07d8b",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-inspector.png",
+          "placementXY": [
+            0,
+            35
+          ],
+          "dimensions": [
+            790,
+            1650
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v3-native-state-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-native-state-sheet.png",
+      "dimensions": [
+        1950,
+        620
+      ],
+      "sha256": "49546a5e188ba4f0652c0f4a93262930ebb4cbc7e76ea901f97042728ff6935f",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-header.png",
+          "placementXY": [
+            10,
+            30
+          ],
+          "dimensions": [
+            1905,
+            125
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-transport.png",
+          "placementXY": [
+            10,
+            190
+          ],
+          "dimensions": [
+            1170,
+            185
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-domain.png",
+          "placementXY": [
+            10,
+            420
+          ],
+          "dimensions": [
+            1220,
+            185
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v4-native-ports-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-ports-sheet.png",
+      "dimensions": [
+        1400,
+        1330
+      ],
+      "sha256": "6766214fef137aeb845bdb2cd0e171279389fc656e7ca3d3b4ed18065763bd04",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-sines.png",
+          "placementXY": [
+            10,
+            40
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-barcelona.png",
+          "placementXY": [
+            710,
+            40
+          ],
+          "dimensions": [
+            530,
+            370
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-tangier.png",
+          "placementXY": [
+            10,
+            480
+          ],
+          "dimensions": [
+            600,
+            290
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-odesa.png",
+          "placementXY": [
+            710,
+            480
+          ],
+          "dimensions": [
+            650,
+            295
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-sokhna.png",
+          "placementXY": [
+            10,
+            920
+          ],
+          "dimensions": [
+            650,
+            405
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-vessel.png",
+          "placementXY": [
+            710,
+            920
+          ],
+          "dimensions": [
+            690,
+            235
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v4-native-inspector-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-inspector-sheet.png",
+      "dimensions": [
+        790,
+        1685
+      ],
+      "sha256": "aeb4a6d2a777e21ea553b7b00d85b774375ee611178d92774bd4d9682efef4eb",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-inspector.png",
+          "placementXY": [
+            0,
+            35
+          ],
+          "dimensions": [
+            790,
+            1650
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v4-native-state-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-native-state-sheet.png",
+      "dimensions": [
+        1950,
+        620
+      ],
+      "sha256": "dff4b831ac59aeb5421ecf319fb45dbf6629ad3a104ee7e4017f9d658ccb7f07",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-header.png",
+          "placementXY": [
+            10,
+            30
+          ],
+          "dimensions": [
+            1905,
+            125
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-transport.png",
+          "placementXY": [
+            10,
+            190
+          ],
+          "dimensions": [
+            1170,
+            185
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-domain.png",
+          "placementXY": [
+            10,
+            420
+          ],
+          "dimensions": [
+            1220,
+            185
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v5-native-ports-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-ports-sheet.png",
+      "dimensions": [
+        1400,
+        1330
+      ],
+      "sha256": "a996618677c0525315271400a8ea647aad1c2f5c822d0fb5b6000fa849dc2a0b",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-sines.png",
+          "placementXY": [
+            10,
+            40
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-barcelona.png",
+          "placementXY": [
+            710,
+            40
+          ],
+          "dimensions": [
+            530,
+            370
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-tangier.png",
+          "placementXY": [
+            10,
+            480
+          ],
+          "dimensions": [
+            600,
+            290
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-odesa.png",
+          "placementXY": [
+            710,
+            480
+          ],
+          "dimensions": [
+            650,
+            295
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-sokhna.png",
+          "placementXY": [
+            10,
+            920
+          ],
+          "dimensions": [
+            650,
+            405
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-vessel.png",
+          "placementXY": [
+            710,
+            920
+          ],
+          "dimensions": [
+            690,
+            235
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v5-native-inspector-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-inspector-sheet.png",
+      "dimensions": [
+        790,
+        1685
+      ],
+      "sha256": "13fa294348138b95879d5253c4b551b1f791e725d5d28218f18114c34ed72824",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-inspector.png",
+          "placementXY": [
+            0,
+            35
+          ],
+          "dimensions": [
+            790,
+            1650
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-v5-native-state-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-native-state-sheet.png",
+      "dimensions": [
+        1950,
+        620
+      ],
+      "sha256": "5ae177bd8d67e6213a94fb8911b9ff4d2ef53d6c59155176a6dc3fc3c8191210",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-header.png",
+          "placementXY": [
+            10,
+            30
+          ],
+          "dimensions": [
+            1905,
+            125
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-transport.png",
+          "placementXY": [
+            10,
+            190
+          ],
+          "dimensions": [
+            1170,
+            185
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-domain.png",
+          "placementXY": [
+            10,
+            420
+          ],
+          "dimensions": [
+            1220,
+            185
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-native-vessel-complete-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-vessel-complete-sheet.png",
+      "dimensions": [
+        1500,
+        1200
+      ],
+      "sha256": "501ce645e2d514fa9bf6c256efb949b6ecc15597653739a6ec5fa4b72a9c1023",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-vessel-complete.png",
+          "placementXY": [
+            10,
+            40
+          ],
+          "dimensions": [
+            740,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-vessel-complete.png",
+          "placementXY": [
+            760,
+            40
+          ],
+          "dimensions": [
+            740,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-vessel-complete.png",
+          "placementXY": [
+            10,
+            440
+          ],
+          "dimensions": [
+            740,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-vessel-complete.png",
+          "placementXY": [
+            760,
+            440
+          ],
+          "dimensions": [
+            740,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-vessel-complete.png",
+          "placementXY": [
+            10,
+            840
+          ],
+          "dimensions": [
+            740,
+            340
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-native-sines-comparison",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-sines-comparison.png",
+      "dimensions": [
+        1350,
+        820
+      ],
+      "sha256": "f06e508ada39151f727d45c6e8d7b07f36f2d7161f427b9d4d89514ad3fcedbc",
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\reference-sines.png",
+          "placementXY": [
+            10,
+            40
+          ],
+          "dimensions": [
+            435,
+            355
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-sines.png",
+          "placementXY": [
+            460,
+            40
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-sines.png",
+          "placementXY": [
+            910,
+            40
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-sines.png",
+          "placementXY": [
+            10,
+            450
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-sines.png",
+          "placementXY": [
+            460,
+            450
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-sines.png",
+          "placementXY": [
+            910,
+            450
+          ],
+          "dimensions": [
+            425,
+            340
+          ],
+          "resizing": false
+        }
+      ],
+      "resizing": false,
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    },
+    {
+      "id": "r5-a2-native-map-qualifier-sheet",
+      "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\native-map-qualifier-sheet.png",
+      "dimensions": [
+        1100,
+        690
+      ],
+      "sha256": "b18f8f7b2e0b7558886a8884251982e622954a3743e5cf752461e8172c68e2c7",
+      "resizing": false,
+      "placements": [
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v1-map-qualifier.png",
+          "placementXY": [
+            10,
+            40
+          ],
+          "dimensions": [
+            500,
+            185
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v2-map-qualifier.png",
+          "placementXY": [
+            560,
+            40
+          ],
+          "dimensions": [
+            500,
+            185
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v3-map-qualifier.png",
+          "placementXY": [
+            10,
+            270
+          ],
+          "dimensions": [
+            500,
+            185
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v4-map-qualifier.png",
+          "placementXY": [
+            560,
+            270
+          ],
+          "dimensions": [
+            500,
+            185
+          ],
+          "resizing": false
+        },
+        {
+          "locator": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\evaluations\\independent-r5-a2\\images\\v5-map-qualifier.png",
+          "placementXY": [
+            10,
+            500
+          ],
+          "dimensions": [
+            500,
+            185
+          ],
+          "resizing": false
+        }
+      ],
+      "inspection": {
+        "tool": "functions.view",
+        "status": "success",
+        "message": "Viewed image file successfully."
+      }
+    }
+  ],
+  "imageCallEvidence": {
+    "tool": "functions.view",
+    "successMessage": "Viewed image file successfully.",
+    "directlyViewedOriginalGeography": [
+      "natural-earth-coastlines",
+      "natural-earth-relief"
+    ],
+    "directlyViewedDerivatives": [
+      "v1-overview.jpg",
+      "v2-overview.jpg",
+      "v3-overview.jpg",
+      "v4-overview.jpg",
+      "v5-overview.jpg",
+      "reference-overview.jpg"
+    ],
+    "directlyViewedStandaloneCrops": [
+      "reference-sines.png",
+      "v1-sines.png",
+      "v1-barcelona.png",
+      "v1-tangier.png",
+      "v1-odesa.png",
+      "v1-sokhna.png",
+      "v1-vessel.png"
+    ],
+    "directlyViewedLabeledSheets": [
+      "v1-native-ports-sheet.png",
+      "v2-native-ports-sheet.png",
+      "v3-native-ports-sheet.png",
+      "v4-native-ports-sheet.png",
+      "v5-native-ports-sheet.png",
+      "v1-native-inspector-sheet.png",
+      "v2-native-inspector-sheet.png",
+      "v3-native-inspector-sheet.png",
+      "v4-native-inspector-sheet.png",
+      "v5-native-inspector-sheet.png",
+      "v1-native-state-sheet.png",
+      "v2-native-state-sheet.png",
+      "v3-native-state-sheet.png",
+      "v4-native-state-sheet.png",
+      "v5-native-state-sheet.png",
+      "native-vessel-complete-sheet.png",
+      "native-sines-comparison.png",
+      "native-map-qualifier-sheet.png"
+    ],
+    "repeatedViews": {
+      "reference-sines.png": 1,
+      "v2-overview.jpg": 1
+    },
+    "identityHandling": "Parallel tool results arrived out of order without filename captions. Labeled inspection sheets identify the source by packet-order v1-v5 and crop filename in a new margin, without altering source pixels. Conclusions use those identified native panels, not arrival order or the packet titles.",
+    "nativeInspection": "Each saved crop retains source pixel density and is pasted 1:1 into its labeled inspection sheet; no resampling or upscaling. Browser/tool display may fit the sheet to the conversation viewport. The important small text and local silhouettes were genuinely visible in successful image calls.",
+    "cropLimitations": [
+      "The initial v2 vessel crop clips the lower line of the local label; a new larger vessel-complete crop was generated and actually viewed, with both lines retained.",
+      "The v2 map-qualifier crop falls on the vessel label rather than a route caption because this output has no corresponding global caption. The entire v2 overview was re-viewed individually; the absence finding does not rely on that incomplete local crop.",
+      "Header crop right edge includes part of the next top control; demo, portfolio, period and importer text are complete.",
+      "The initial transport strip clips part of the arrival label; the separate domain strip and native inspector show the planned ETA."
+    ]
+  },
+  "imageViewCallCounts": {
+    "attempted": 41,
+    "succeeded": 37,
+    "originalSizeErrors": 4,
+    "contentExclusionErrors": 0
+  },
+  "sinesBoundsComparison": {
+    "coordinateConvention": "Approximate native original-image [left, top, right, bottom] rectangles; origin at top left. Manually estimated from actually viewed lossless crops and the equal-density comparison sheet, not automated segmentation.",
+    "scope": "Complete visible working quay/crane/silo/warehouse/berthed-hull assembly. Include all connected working quay arms, not just the most conspicuous crane. Exclude labels/rings, lower photographic installation card, water reflections and separate cliff-top heritage/background structures.",
+    "reference": {
+      "rectangleXYXY": [
+        733,
+        617,
+        1009,
+        812
+      ],
+      "width": 276,
+      "height": 195,
+      "observation": "Entire spread-out connected quay and its working vertical/hull-like geometry; not just the rear crane or foreground block."
+    },
+    "outputs": [
+      {
+        "variant": "v1",
+        "rectangleXYXY": [
+          804,
+          624,
+          966,
+          755
+        ],
+        "width": 162,
+        "height": 131,
+        "observation": "Complete quay, cranes, silos and berth/hull remain readable, but working assembly width is substantially reduced to roughly half the selected reference, not a modest reduction."
+      },
+      {
+        "variant": "v2",
+        "rectangleXYXY": [
+          770,
+          645,
+          988,
+          763
+        ],
+        "width": 218,
+        "height": 118,
+        "observation": "Connected quay/warehouse arms, all cranes and berth/hull included. Width is modestly reduced; lower working roofline explains some height reduction. This subcondition is acceptable, while the on-map illustrative-model qualifier is missing."
+      },
+      {
+        "variant": "v3",
+        "rectangleXYXY": [
+          805,
+          640,
+          957,
+          755
+        ],
+        "width": 152,
+        "height": 115,
+        "observation": "Generous bounds of surviving berth, hull and slender harbor tower, excluding cliff-top castle; no complete industrial crane/silo/warehouse assembly is discernible. Bounds cannot supply that missing geometry and show substantial reduction."
+      },
+      {
+        "variant": "v4",
+        "rectangleXYXY": [
+          774,
+          636,
+          918,
+          760
+        ],
+        "width": 144,
+        "height": 124,
+        "observation": "All working quay, cranes and berth/hull included; separate low castle walls are excluded. Working width is near half of reference, substantially smaller rather than modestly smaller."
+      },
+      {
+        "variant": "v5",
+        "rectangleXYXY": [
+          776,
+          646,
+          930,
+          756
+        ],
+        "width": 154,
+        "height": 110,
+        "observation": "Complete crane/silo/quay/berthed-hull bounds, excluding small cliff-top heritage motif. Near-half width and significantly reduced total footprint exceed modest shrinkage while retaining readability."
+      }
+    ],
+    "framingAssessment": "All six files are 3840x2160 and keep essentially the same perspective, Iberian coastal extents, nearby labels and UI boundaries. Small local anchor displacements and changed assembly shapes are visible; no substantial camera zoom or regional reframe justifies treating the large width reductions as comparable scale. Height comparisons are more shape-sensitive than width because crane/silo/warehouse rooflines differ.",
+    "thresholdPolicy": "No numeric acceptance threshold added. Approximate widths/heights support the frozen qualitative 'modestly smaller while readable' judgment; pixel bounds are not survey measurements."
+  },
+  "webSourceScope": {
+    "decision": "Narrow public identity/silhouette verification only, explicitly authorized in the packet. No internal M365 research, community search, private brief/image/prompt upload or generation reference acquisition.",
+    "coveragePlan": [
+      "Sines municipal castle identity/context",
+      "Barcelona municipal Montjuic identity/context",
+      "Cape Spartel operator square tower profile",
+      "Ukrainian State Hydrography Vorontsov/Odesa identity"
+    ],
+    "sources": [
+      {
+        "policyEvidenceId": "sines-castle",
+        "url": "https://www.sines.pt/frontoffice/pages/701",
+        "sourceClass": "primary municipality",
+        "tool": "WebIQ-MCP-browse",
+        "status": "searched",
+        "resultCount": 1,
+        "crawlDate": "2026-07-04T13:07:00Z",
+        "publicationDate": null,
+        "supports": "Municipality describes a medieval fortress on a cliff overlooking the bay, with relatively small half-hectare extent and defensive enclosure.",
+        "limits": "Retrieved text establishes local identity and cliff context, not a terminal co-location survey. No original source photograph was inspected or copied."
+      },
+      {
+        "policyEvidenceId": "barcelona-montjuic",
+        "url": "https://www.barcelona.cat/en/discoverbcn/pics/el-castell-de-montjuic-99077121755",
+        "sourceClass": "primary municipality",
+        "tool": "WebIQ-MCP-browse",
+        "status": "searched",
+        "resultCount": 1,
+        "crawlDate": "2026-07-06T05:11:00Z",
+        "publicationDate": null,
+        "supports": "City identifies a hilltop fortress facing the sea and overlooking Barcelona's port. The frozen criterion supplies the low hill-fortress silhouette requirement, checked on actual native crops.",
+        "limits": "Text and frozen criterion are not measurements of exact geometry; no page photograph was inspected or copied."
+      },
+      {
+        "policyEvidenceId": "tangier-cape-spartel",
+        "url": "https://www.lecapspartel.com/en/phare-du-cap-spartel",
+        "sourceClass": "primary lighthouse operator",
+        "tool": "WebIQ-MCP-browse",
+        "status": "searched",
+        "resultCount": 1,
+        "crawlDate": "2026-08-28T16:40:00Z",
+        "publicationDate": null,
+        "supports": "Operator describes a Moorish square minaret with a fairly wide base and crenellated gallery, associated with the Tangier coast.",
+        "limits": "Cape Spartel is regional context, not a commercial-port terminal structure. Tangier's white medina also independently satisfies the packet's permitted motif. No original source photo was copied."
+      },
+      {
+        "policyEvidenceId": "odesa-vorontsov",
+        "url": "https://hydro.gov.ua/?p=2962",
+        "sourceClass": "primary state hydrography",
+        "tool": "WebIQ-MCP-browse",
+        "status": "searched",
+        "resultCount": 1,
+        "crawlDate": "2026-07-06T02:13:00Z",
+        "publicationDate": null,
+        "supports": "State Hydrography identifies Vorontsov lighthouse as situated in Odesa commercial seaport. Slim predominantly white silhouettes were checked in native output crops against the frozen criterion.",
+        "limits": "Historical/local identity only; no present operational status, vessel location or terminal survey is inferred. No original source photograph was inspected or copied."
+      }
+    ],
+    "lookupFailures": [],
+    "photosCopiedIntoGeneration": false,
+    "reservedPolicyEvidence": "The four policy evidence IDs are cited directly; none is redeclared as newly created report evidence."
+  },
+  "limitations": [
+    "Four of six large original concept PNGs exceeded the image-tool size limit. Only v3 and v4 are claimed as directly viewed original output PNGs; all five outputs and the selected reference were actually inspected through same-dimension JPEG overviews and original-derived lossless native crops.",
+    "Selected-reference Sines bounds are approximate, include the whole working assembly and are not survey geometry. No numeric acceptance threshold was introduced.",
+    "Public retrieval returned relevant primary-source text, not independently viewed landmark photographs; silhouette findings come from the frozen visible requirements and actual native output crops.",
+    "This is one bounded agent image review, not evidence of working UI, performance, interaction, regulatory correctness, human aesthetic judgment or approval."
+  ],
+  "totals": {
+    "images": 5,
+    "criteriaPerImage": 8,
+    "results": 40,
+    "pass": 31,
+    "fail": 9,
+    "blocked": 0
+  },
+  "stop": "Finished this batch only. No agent spawned, image generation/repair, project mutation or approval submitted. Findings are left for the separate guarded builder unchanged.",
+  "completedArtifactHashes": {
+    "review.json": "d3c70d43bf7a90c721256bfd54dda98591c265b1e6385aa89cd6f76930bec46b",
+    "inspection-observations.json": "cfb590501f1fcecf14623e92fa24a5148884c820045b1e247c8932ebd9f11c9e"
+  },
+  "immutability": "Created final report and evidence once; no pre-existing artifacts edited. Stop after validation; leave findings unchanged for guarded recording."
+}
