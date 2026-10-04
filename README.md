@@ -2,6 +2,15 @@
 
 Local knowledge base and capstone workspace.
 
+## Behind the Build
+
+[Carbon Harbor: Engineering the Loops](behind-the-build/README.md) is the
+English making-of research and storyboard package for interested judges and
+colleagues, separate from the capstone pitch. It preserves representative design
+attempts, prompt/review provenance, human decisions and an explicit boundary
+between completed reference work and future framework proof. Final HTML/video
+outputs are not produced yet.
+
 ## Skills
 
 | Skill | Entry point |

@@ -4,3 +4,6 @@
 .design-workbench/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 .design-workbench/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
 .design-workbench/**/*.webp filter=lfs diff=lfs merge=lfs -text
+# Preserve making-of evidence hashes and keep editorial image derivatives in LFS.
+behind-the-build/artifacts/snapshots/** -text
+behind-the-build/artifacts/snapshots/**/*.jpg filter=lfs diff=lfs merge=lfs -text
