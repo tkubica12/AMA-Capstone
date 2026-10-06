@@ -1,0 +1,2015 @@
+{
+  "scope": "Supplemental bounded receiving-state repair; integrated visual-quality tie, not canonical acceptance",
+  "savedAt": "2026-10-05T20:21:13.967Z",
+  "accepted": false,
+  "sourceBuild": "overnight-07-receiving-hold",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "machineMeaningfulImprovementEstablished": false,
+  "decision": "Retain only the open receiving hold in representative bulk-port models. Fresh23-image component critic prefers C locally and rejects heavier cranes/grid-like covers in B. Fresh22-image integrated critic narrowly prefers A for receiving-state clarity but explicitly rates integrated overallDelta=tie. No whole-scene craft gain or acceptance claimed.",
+  "changes": [
+    "Real aperture through the deck under a shared receiving-hatch coordinate, bordered by coamings and folded cover panels, with recessed cargo geometry.",
+    "Only bulk-port illustrative loading configurations use an open hold. Separate vessel models and non-bulk ports retain closed hatches.",
+    "Preferred hull, proportions, shipboard cranes, neighboring hatch covers, terminal, UI, cameras, fixtures and water remain unchanged.",
+    "Browser rays traverse the actual vessel: spout points to receiving-cargo, deck has no occluding cap, and cargo is below the hatch plane in both detail tiers and map/inset transforms."
+  ],
+  "evidence": {
+    "unitTestsPassed": 9,
+    "unitTestsFailed": 0,
+    "unitScope": "Model/fixture/context tests; actual geometry tested in browser.",
+    "totalFrames": 56,
+    "frozenFrames": 27,
+    "nativeFrames": 29,
+    "smokeViews": 20,
+    "actualPortConfigurations": 20,
+    "actualGroundConfigurations": 5,
+    "componentVariants": 3,
+    "componentExactRawRepeats": 9,
+    "componentIsolatedVesselUnchangedAtAllThreeTimes": true,
+    "previewChecks": {
+      "actualPortGeometry": [
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": false,
+          "scale": 0.8,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.09599999999999997,
+          "expectedGap": 0.096,
+          "dischargeHeight": 0.64403,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.05366400178527861,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.135857852635753,
+            0.11707106526244469,
+            0.13378678497250834,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932
+          ],
+          "bollardGaps": [
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886971906,
+            -0.014999986886986116,
+            -0.014999986886986116
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159799,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": false,
+          "scale": 0.8,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.09599999999999997,
+          "expectedGap": 0.096,
+          "dischargeHeight": 0.64403,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.053664001785278664,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.135857852635753,
+            0.11707106526244469,
+            0.13378678497250834,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932
+          ],
+          "bollardGaps": [
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886971906,
+            -0.014999986886986116,
+            -0.014999986886986116
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 2.7755575615628914e-17,
+              "shoreHorizontalError": 4.2449213910113274e-8,
+              "shoreHeight": 0.20699999999999996
+            },
+            {
+              "shipError": 2.7755575615628914e-17,
+              "shoreHorizontalError": 4.244921730229733e-8,
+              "shoreHeight": 0.20699999999999996
+            }
+          ]
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159746,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922338827594e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922338827594e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": false,
+          "inset": false,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": true,
+          "inset": false,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-tangier",
+          "detail": false,
+          "inset": false,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.1358578628895829,
+            0.11707107801023875,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886986116,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-tangier",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.1170710780102423,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-tangier",
+          "detail": true,
+          "inset": false,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.1358578628895829,
+            0.11707107801023875,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886986116,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 1.1102230246251565e-16,
+              "shoreHorizontalError": 4.2449218399768914e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 2.220446049250313e-16,
+              "shoreHorizontalError": 4.244921730229733e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-tangier",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.1170710780102423,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 4.440892098500626e-16,
+              "shoreHorizontalError": 4.24492232136782e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.24492232136782e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": false,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159807,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801023875,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159807,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801023875,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": false,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159777,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801023875,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 3.552713678800501e-15,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 3.552713678800501e-15,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159777,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801023875,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 3.552713678800501e-15,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 3.552713678800501e-15,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": false,
+          "scale": 0.25,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.029999999999999992,
+          "expectedGap": 0.03,
+          "dischargeHeight": 0.79528,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.016770000557899574,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1358578608685249,
+            0.11707109873748708,
+            0.13378681728913863,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273
+          ],
+          "bollardGaps": [
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8
+          ],
+          "fenderMountGaps": [
+            -0.014999986886986116,
+            -0.014999986886986116,
+            -0.014999986886986116,
+            -0.014999986886986116
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159799,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886977235,
+            -0.014999986886977235,
+            -0.014999986886977235,
+            -0.014999986886977235
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": false,
+          "scale": 0.25,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.029999999999999992,
+          "expectedGap": 0.03,
+          "dischargeHeight": 0.79528,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.016770000557899824,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1358578608685249,
+            0.11707109873748708,
+            0.13378681728913863,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273
+          ],
+          "bollardGaps": [
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8
+          ],
+          "fenderMountGaps": [
+            -0.014999986886986116,
+            -0.014999986886986116,
+            -0.014999986886986116,
+            -0.014999986886986116
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.2449216204825796e-8,
+              "shoreHeight": 0.207
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922059471222e-8,
+              "shoreHeight": 0.207
+            }
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159738,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886977235,
+            -0.014999986886977235,
+            -0.014999986886977235,
+            -0.014999986886977235
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922338827594e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922338827594e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        }
+      ],
+      "actualTerminalGround": [
+        {
+          "portId": "port-sines",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-barcelona",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-tangier",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75,
+            1.6
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-odesa",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75,
+            1.6
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75,
+            1.6
+          ],
+          "groundMaxZ": -0.5599999985098839
+        }
+      ],
+      "actualWaterReflection": {
+        "largePass": true,
+        "restoredAfterRender": true,
+        "initialShadowReady": true,
+        "waterExcluded": true,
+        "targetSize": [
+          768,
+          768
+        ],
+        "redPixels": 24840,
+        "submergedGreenPixels": 0,
+        "transparentPixels": 564984,
+        "shaderEnabled": 1,
+        "finiteTextureMatrix": true,
+        "smallSkipped": true,
+        "smallShaderDisabled": true,
+        "submergedCameraSkipped": true,
+        "renderFailurePropagated": true,
+        "restoredAfterFailure": true,
+        "usableAfterFailure": true,
+        "targetDisposed": true
+      },
+      "vesselPixelsPresentAfterTransitions": true,
+      "rehearsalRouteAndLayerRestoration": true,
+      "storyResponsive": [
+        {
+          "width": 1440,
+          "height": 900,
+          "sourceAction": {
+            "x": 72,
+            "y": 708.046875,
+            "width": 134.46875,
+            "height": 40.5
+          },
+          "navigation": {
+            "x": 0,
+            "y": 808,
+            "width": 1440,
+            "height": 92
+          }
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "sourceAction": {
+            "x": 64,
+            "y": 526.546875,
+            "width": 134.46875,
+            "height": 40.5
+          },
+          "navigation": {
+            "x": 0,
+            "y": 628,
+            "width": 1280,
+            "height": 92
+          }
+        }
+      ],
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "storySingleLinkedModel": true,
+      "storyMotionPauseAndReducedMotion": true,
+      "storySourceUnobstructed": true,
+      "storyHiddenAtlasSuspended": true,
+      "storySourceNavigation": true,
+      "storyCameraReset": true,
+      "storyRawCanvasRepeat": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    },
+    "artifactFileManifest": "evidence\\artifact-files.json",
+    "artifactFileManifestSha256": "016429180973cdade2d02a0afb9a2c8a0e2941e3ed9bf80e35fa1de444d8fb55",
+    "componentCritique": "diagnostics\\critique\\critique.json",
+    "integratedCritique": "critique\\critique.json"
+  },
+  "rejectedAlternatives": [
+    "The working-deck variant added heavier crane pedestals/cabs and repeated hatch ribs. Critic found more toy-like clutter and rejected these changes despite greater part count.",
+    "Original exact-base substitutions, source hashes, native/full images and the negative judgment remain preserved; rejected geometry is not in the retained deployment."
+  ],
+  "performance": {
+    "method": "Actual moving1920x1080 CSS nativeDPR2 ABBA, no simultaneous capture/recording. Four normal previews and moving route atlas; one Story harbor with hidden atlas suspended.",
+    "trials": [
+      {
+        "variant": "control",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 178,
+          "p50": 33.20000000000073,
+          "p95": 50,
+          "max": 66.80000000000109
+        },
+        "miniature": {
+          "samples": 139,
+          "p50": 33.399999999999636,
+          "p95": 50.099999999998545,
+          "max": 66.80000000000109
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "control",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 92,
+          "p50": 50.099999999998545,
+          "p95": 83.59999999999854,
+          "max": 150
+        },
+        "miniature": {
+          "samples": 53,
+          "p50": 83.59999999999854,
+          "p95": 133.40000000000146,
+          "max": 150.5
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "control",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 229,
+          "p50": 16.700000000000728,
+          "p95": 33.69999999999709,
+          "max": 50.20000000000073
+        },
+        "miniature": {
+          "samples": 135,
+          "p50": 33.400000000001455,
+          "p95": 50.10000000000218,
+          "max": 50.39999999999782
+        },
+        "activeModels": 1
+      },
+      {
+        "variant": "candidate",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 172,
+          "p50": 33.19999999999982,
+          "p95": 50.20000000000073,
+          "max": 83.39999999999964
+        },
+        "miniature": {
+          "samples": 133,
+          "p50": 33.399999999999636,
+          "p95": 66.60000000000036,
+          "max": 83.39999999999964
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 99,
+          "p50": 50,
+          "p95": 66.89999999999964,
+          "max": 133.5
+        },
+        "miniature": {
+          "samples": 60,
+          "p50": 83.29999999999927,
+          "p95": 116.80000000000109,
+          "max": 133.5
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 210,
+          "p50": 16.700000000000728,
+          "p95": 50,
+          "max": 66.70000000000073
+        },
+        "miniature": {
+          "samples": 130,
+          "p50": 33.400000000001455,
+          "p95": 50.30000000000291,
+          "max": 66.89999999999782
+        },
+        "activeModels": 1
+      },
+      {
+        "variant": "candidate",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 141,
+          "p50": 33.30000000000109,
+          "p95": 66.5,
+          "max": 66.80000000000018
+        },
+        "miniature": {
+          "samples": 128,
+          "p50": 33.399999999999636,
+          "p95": 66.59999999999945,
+          "max": 66.80000000000018
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 99,
+          "p50": 50.099999999998545,
+          "p95": 83,
+          "max": 83.59999999999854
+        },
+        "miniature": {
+          "samples": 61,
+          "p50": 83.29999999999927,
+          "p95": 116.60000000000218,
+          "max": 116.79999999999927
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 214,
+          "p50": 16.700000000000728,
+          "p95": 49.900000000001455,
+          "max": 67.19999999999709
+        },
+        "miniature": {
+          "samples": 127,
+          "p50": 33.400000000001455,
+          "p95": 50.20000000000073,
+          "max": 67.19999999999709
+        },
+        "activeModels": 1
+      },
+      {
+        "variant": "control",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 153,
+          "p50": 33.30000000000018,
+          "p95": 66.59999999999945,
+          "max": 66.80000000000018
+        },
+        "miniature": {
+          "samples": 126,
+          "p50": 33.400000000000546,
+          "p95": 66.59999999999945,
+          "max": 83.29999999999927
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "control",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 103,
+          "p50": 50,
+          "p95": 83.20000000000073,
+          "max": 100.20000000000073
+        },
+        "miniature": {
+          "samples": 58,
+          "p50": 83.39999999999964,
+          "p95": 116.79999999999927,
+          "max": 116.80000000000109
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "control",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 197,
+          "p50": 16.799999999999272,
+          "p95": 50.099999999998545,
+          "max": 66.59999999999854
+        },
+        "miniature": {
+          "samples": 126,
+          "p50": 33.400000000001455,
+          "p95": 50.29999999999927,
+          "max": 67
+        },
+        "activeModels": 1
+      }
+    ],
+    "finalPreviewMeasurements": [
+      {
+        "scenario": "world-reverse-installation",
+        "deviceDpr": 1,
+        "previewRenders": 320,
+        "visiblePreviews": 4,
+        "p95": 66.69999999999982,
+        "max": 116.59999999999945
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "deviceDpr": 1,
+        "previewRenders": 192,
+        "visiblePreviews": 4,
+        "p95": 50.100000000000364,
+        "max": 66.5
+      },
+      {
+        "scenario": "presentation-evidence-journey",
+        "deviceDpr": 1,
+        "previewRenders": 105,
+        "visiblePreviews": 1,
+        "p95": 33.30000000000018,
+        "max": 33.400000000000546
+      },
+      {
+        "scenario": "world-reverse-installation",
+        "deviceDpr": 2,
+        "previewRenders": 272,
+        "visiblePreviews": 4,
+        "p95": 83.39999999999964,
+        "max": 100.10000000000036
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "deviceDpr": 2,
+        "previewRenders": 188,
+        "visiblePreviews": 4,
+        "p95": 83.39999999999964,
+        "max": 116.69999999999982
+      },
+      {
+        "scenario": "presentation-evidence-journey",
+        "deviceDpr": 2,
+        "previewRenders": 98,
+        "visiblePreviews": 1,
+        "p95": 49.900000000000546,
+        "max": 50.19999999999982
+      }
+    ],
+    "limitation": "Installation control50/66.6ms browserp95 versus candidate50.2/66.5ms; route83.6/83.2 versus66.9/83; Story33.7/50.1 versus50/49.9. Strong order/host variability remains. No causal performance improvement or human comfort claim; this does not close the earlier berth-versus-Story-checkpoint performance risk."
+  },
+  "remaining": [
+    "The aperture improves meaning, not dominant primary forms: vessel freeboard/mass, superstructure/hull relationship and industrial scale remain weak.",
+    "Hold is shallow and folded cover support/identity still simplified; no cargo flow or operational correctness is simulated.",
+    "Materials, water contact, large empty terrain and limited wider industrial setting remain below approved intent.",
+    "Next bounded primary-form hypothesis: increase apparent ship freeboard while preserving the current outline, draft and waterline, rather than repeating rejected tapered hull geometry or adding more fine parts. Compare before adoption.",
+    "Cause-unresolved image differences and motion-cost risk remain open. Canonical caps/calibration/approval unchanged. No git staging, commit or push."
+  ]
+}

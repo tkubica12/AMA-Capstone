@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "purpose": "User-directed implementation recovery with Astra after the original acceptance run capped",
+  "status": "DEVELOPMENT_PREVIEW_NOT_ACCEPTED",
+  "originalRunId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+  "originalRunStatus": "CAPPED",
+  "originalRunReason": "ELAPSED_LIMIT",
+  "originalSixthArtifactHash": "31f2ce7dea636b61f20437c74ef670447b69aa553ee21e6b3be23fed1d671ad1",
+  "canonicalApprovalChanged": false,
+  "canonicalRunResumed": false,
+  "businessExecutionsAdded": false,
+  "changes": [
+    "Shared real Three.js ship and port model previews in registers, inspectors and installation workspace",
+    "Independent slow bounded camera motion, pause, reduced-motion, clipped/offscreen suspension and disposal",
+    "Deterministic preview time and actual model-pixel comparison",
+    "Improved bridge windows, hull bevels, crane trusses, linked bulk-loading conveyors and illustrative access apron",
+    "Continuous multiscale terrain/water materials and revised model lighting",
+    "Story chapter transitions retain a fully opaque headline",
+    "Gauntlet-informed component inventory and mechanism diagnosis added to UI framework skill"
+  ],
+  "attempts": [
+    {
+      "id": "a",
+      "artifact": "carbon-harbor-recovery-20261005-a",
+      "result": "Live preview checks passed; twenty-view smoke passed after narrowing the empty-selection assertion to actual entity cards instead of all toggle buttons."
+    },
+    {
+      "id": "b",
+      "artifact": "carbon-harbor-recovery-20261005-b",
+      "result": "Build failed: experimental folded global relief exceeded existing terrain-refinement geometry budget. Partial source staging retained. Relief change reverted; no limits increased."
+    },
+    {
+      "id": "c",
+      "artifact": "carbon-harbor-recovery-20261005-c",
+      "result": "Live preview checks passed. Fresh independent component critique retained separately; not a canonical PASS. Critic found terrain depth, industrial integration, elementary ship silhouette and route prominence still below target."
+    },
+    {
+      "id": "d",
+      "artifact": "carbon-harbor-recovery-20261005-d",
+      "result": "Adds projected-bounds framing, connected loading geometry and access apron. Functional and twenty-view checks passed; combined moving atlas/insets exposed p95 frame intervals of 50ms at DPR1 and 66.7ms at DPR2. No second independent aesthetic judgment."
+    },
+    {
+      "id": "e",
+      "artifact": "carbon-harbor-recovery-20261005-e",
+      "result": "Analytic shader derivatives alone did not recover performance. Retained paired active/paused-inset profiles, unchanged-sixth baseline and an explicitly shader-disabled diagnostic. The diagnostic was response interception only and is not evidence for an unchanged deployment."
+    },
+    {
+      "id": "f",
+      "artifact": "carbon-harbor-recovery-20261005-f",
+      "result": "Published recovery candidate. Regional models use coarse detail while close-ups retain fine detail; fewer shader octaves and analytic gradients; slow insets render at 15Hz while the primary atlas animates, 30Hz otherwise. All functional preview checks and twenty-view smoke passed. Integrated route browser-frame p95 observed 33.5ms at DPR1 and 50ms at DPR2; not a visual/performance acceptance claim."
+    }
+  ],
+  "remainingVisualGaps": [
+    "Terrain relief and large-scale dimensional hierarchy remain below approved reference.",
+    "Regional port scale and schematic route prominence still need work.",
+    "Vessel silhouette and industrial detail remain simplified relative to target.",
+    "Simultaneous atlas/inset motion remains slower than the old artifact, particularly at DPR2; further renderer consolidation or surface optimization needs investigation.",
+    "Actual hands-on aesthetic and motion approval has not occurred."
+  ],
+  "sourcesForMethod": [
+    "https://github.com/mshumer/Claude-of-Duty",
+    "https://github.com/mrdoob/three.js/blob/r185/manual/en/multiple-scenes.html"
+  ]
+}

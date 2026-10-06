@@ -1,0 +1,307 @@
+import * as THREE from 'three';
+import { interpolatePose, relief, noise } from './motion.mjs';
+
+const vector = values => new THREE.Vector3(...values);
+const pointToWorld = ([lon, lat], y = .25) => new THREE.Vector3(2 * (lon - 15), y, -2 * (lat - 36));
+const material = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: .8, ...extra });
+function box(group, size, position, mat, rotation = 0) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), mat);
+  mesh.position.set(...position); mesh.rotation.y = rotation;
+  mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh);
+  return mesh;
+}
+function cylinder(group, radius, height, position, mat, segments = 16) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, segments), mat);
+  mesh.position.set(...position); mesh.castShadow = true; group.add(mesh);
+  return mesh;
+}
+function vessel(color = '#244452') {
+  const group = new THREE.Group();
+  const hull = material(color), deck = material('#c5bbae'), dark = material('#283941'), copper = material('#b67643');
+  const outline = new THREE.Shape();
+  outline.moveTo(-.26, -.9); outline.lineTo(.26, -.9); outline.lineTo(.34, .58);
+  outline.quadraticCurveTo(.25, 1.1, 0, 1.25); outline.quadraticCurveTo(-.25, 1.1, -.34, .58); outline.closePath();
+  const geometry = new THREE.ExtrudeGeometry(outline, { depth: .22, bevelEnabled: true, bevelSize: .055, bevelThickness: .045, bevelSegments: 2, steps: 1 });
+  geometry.rotateX(-Math.PI / 2);
+  const mesh = new THREE.Mesh(geometry, hull); mesh.castShadow = true; group.add(mesh);
+  box(group, [.54, .06, 1.45], [0, .28, -.02], deck);
+  box(group, [.44, .32, .35], [0, .44, -.58], deck);
+  box(group, [.46, .07, .16], [0, .58, -.58], dark);
+  for (let i = 0; i < 4; i++) box(group, [.42, .09, .16], [0, .32, -.27 + i * .24], copper);
+  cylinder(group, .025, .8, [0, .72, -.65], dark, 8);
+  return group;
+}
+function portModel(port) {
+  const group = new THREE.Group(), stone = material('#b8aa8b'), pale = material('#d3cbbb'), metal = material('#687d83'), copper = material('#ca9052'), dark = material('#354b55');
+  group.position.set(...port.position); group.position.y = .16;
+  group.userData.entityId = port.id;
+  const scale = port.relativeModelScale * 1.2;
+  group.scale.setScalar(scale);
+  box(group, [3.6, .22, 1.85], [0, .03, 0], stone);
+  box(group, [3.1, .12, .5], [0, -.04, 1.25], stone);
+  for (let i = 0; i < 5; i++) {
+    const x = -1.35 + i * .61;
+    box(group, [.42, .48 + i % 2 * .18, .67], [x, .39, -.48], pale);
+    box(group, [.46, .06, .71], [x, .68 + i % 2 * .18, -.48], metal);
+    for (let j = 0; j < 3; j++) box(group, [.07, .075, .008], [x - .13 + j * .13, .42, -.14], dark);
+  }
+  for (let i = 0; i < 3; i++) {
+    const x = -.75 + i * .54;
+    cylinder(group, .19, .92, [x, .6, -.93], pale);
+    cylinder(group, .205, .05, [x, 1.08, -.93], metal);
+  }
+  for (let i = 0; i < 2; i++) {
+    const x = -.95 + i * 1.9;
+    for (const z of [.2, .5]) box(group, [.065, 1.3, .065], [x, .85, z], copper);
+    box(group, [.11, .095, 1.65], [x, 1.46, .69], copper);
+    box(group, [.026, .46, .026], [x, 1.21, 1.35], metal);
+    box(group, [.2, .08, .2], [x, .93, 1.35], metal);
+  }
+  for (let i = 0; i < 12; i++) box(group, [.23, .16, .36], [-1.3 + i % 6 * .44, .28 + Math.floor(i / 6) * .16, .05], i % 3 ? metal : copper);
+  const berth = vessel(); berth.position.set(0, .04, 1.88); berth.rotation.y = Math.PI / 2; group.add(berth);
+  if (port.id === 'port-sines' || port.id === 'port-barcelona') {
+    box(group, [1.25, .13, .7], [1, .19, -1.65], stone);
+    for (const z of [-1.95, -1.35]) {
+      box(group, [1.25, .23, .1], [1, .36, z], pale);
+      for (let i = 0; i < 7; i++) box(group, [.09, .08, .12], [.47 + i * .18, .51, z], pale);
+    }
+    for (const x of [.4, 1.6]) box(group, [.1, .23, .7], [x, .36, -1.65], pale);
+  } else if (['port-tangier', 'port-odesa'].includes(port.id)) {
+    cylinder(group, .12, 1.1, [1.45, .67, -.95], pale);
+    cylinder(group, .18, .12, [1.45, 1.26, -.95], dark);
+    cylinder(group, .08, .18, [1.45, 1.4, -.95], pale);
+  }
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.65, .033, 8, 48), new THREE.MeshBasicMaterial({ color: '#55b8f0' }));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(0, .21, 0); group.add(ring);
+  group.userData.ring = ring;
+  return group;
+}
+function terrain(polygons) {
+  const positions = [], colors = [], normals = [];
+  const dry = new THREE.Color('#ad976a'), green = new THREE.Color('#6e8062'), rock = new THREE.Color('#afa58f');
+  function add(p) {
+    const [x, north] = p, lon = x / 2 + 15, lat = north / 2 + 36;
+    const height = relief(lon, lat);
+    positions.push(x, height, -north);
+    const normal = new THREE.Vector3(-(relief(lon + .002, lat) - relief(lon - .002, lat)) / .008, 1,
+      (relief(lon, lat + .002) - relief(lon, lat - .002)) / .008).normalize();
+    normals.push(...normal.toArray());
+    const color = dry.clone().lerp(green, THREE.MathUtils.smoothstep(lat, 34, 46)).lerp(rock, Math.max(0, height - .65) * .48);
+    color.multiplyScalar(.82 + .25 * noise(lon * 5, lat * 5));
+    colors.push(color.r, color.g, color.b);
+  }
+  for (const polygon of polygons) {
+    const shape = new THREE.Shape(polygon[0].map(([lon, lat]) => new THREE.Vector2(2 * (lon - 15), 2 * (lat - 36))));
+    for (const hole of polygon.slice(1)) shape.holes.push(new THREE.Path(hole.map(([lon, lat]) => new THREE.Vector2(2 * (lon - 15), 2 * (lat - 36)))));
+    const base = new THREE.ShapeGeometry(shape), points = base.attributes.position, indices = base.index.array;
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = new THREE.Vector2(points.getX(indices[i]), points.getY(indices[i]));
+      const b = new THREE.Vector2(points.getX(indices[i + 1]), points.getY(indices[i + 1]));
+      const c = new THREE.Vector2(points.getX(indices[i + 2]), points.getY(indices[i + 2]));
+      const n = Math.min(36, Math.max(1, Math.ceil(Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)) / .6)));
+      const at = (u, v) => [a.x + (b.x - a.x) * u / n + (c.x - a.x) * v / n, a.y + (b.y - a.y) * u / n + (c.y - a.y) * v / n];
+      for (let u = 0; u < n; u++) for (let v = 0; v < n - u; v++) {
+        add(at(u, v)); add(at(u + 1, v)); add(at(u, v + 1));
+        if (u + v < n - 1) { add(at(u + 1, v)); add(at(u + 1, v + 1)); add(at(u, v + 1)); }
+      }
+    }
+    base.dispose();
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  const mesh = new THREE.Mesh(geometry, material('#ffffff', { vertexColors: true }));
+  mesh.receiveShadow = true;
+  return mesh;
+}
+function ocean() {
+  const geometry = new THREE.PlaneGeometry(230, 130, 192, 96); geometry.rotateX(-Math.PI / 2);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { time: { value: 0 }, eye: { value: new THREE.Vector3() } },
+    vertexShader: `uniform float time; varying vec3 p; varying vec3 n;
+      void main(){ p=position; float phase=position.x*.9+position.z*.52+time*.4;
+        p.y=-.13+sin(phase)*.018+cos(position.z*1.5-position.x*.4+time*.3)*.01;
+        n=normalize(vec3(-cos(phase)*.025,1.,-cos(phase)*.016));
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
+    fragmentShader: `uniform vec3 eye; uniform float time; varying vec3 p; varying vec3 n;
+      void main(){vec3 light=normalize(vec3(-.6,1.,-.3));
+        float ripple=sin(p.x*3.1+p.z*2.6+time*.55)*sin(p.x*1.3-p.z*3.4-time*.4);
+        vec3 normal=normalize(n+vec3(ripple*.035,0.,ripple*.018));
+        float spec=pow(max(dot(reflect(-light,normal),normalize(eye-p)),0.),100.);
+        float pattern=sin(p.x*.2+p.z*.1)*.025;
+        vec3 sea=mix(vec3(.018,.16,.245),vec3(.045,.26,.36),.45+pattern+ripple*.06);
+        sea+=vec3(.68,.74,.71)*spec*.38;
+        float haze=smoothstep(100.,230.,length(eye-p));
+        gl_FragColor=vec4(mix(sea,vec3(.075,.15,.2),haze*.6),1.); }`,
+  });
+  return new THREE.Mesh(geometry, mat);
+}
+
+export class SpatialViewport {
+  constructor(canvas, source, land, { select, cameraChanged, labelsChanged, reducedMotion }) {
+    this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion };
+    this.scene = new THREE.Scene(); this.scene.background = new THREE.Color('#0a2639');
+    this.scene.fog = new THREE.Fog('#193d50', 120, 260);
+    this.camera = new THREE.PerspectiveCamera(45, 1, .1, 420);
+    this.target = new THREE.Vector3();
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.18;
+    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.scene.add(new THREE.HemisphereLight('#d7e6ed', '#6a624b', 1.65));
+    const sun = new THREE.DirectionalLight('#fff0d8', 3.1); sun.position.set(-50, 70, -35);
+    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 40, bottom: -40, near: 1, far: 180 });
+    sun.shadow.bias = -.00015; sun.shadow.normalBias = .035; this.scene.add(sun);
+    this.sea = ocean(); this.scene.add(this.sea, terrain(land.polygons));
+    this.ports = source.ports.map(portModel); this.scene.add(...this.ports);
+    this.routes = new THREE.Group(); this.scene.add(this.routes); this.curves = new Map();
+    const lookup = id => source.ports.find(port => port.id === id)?.position ?? source.routeWaypoints.find(point => point.id === id)?.position;
+    for (const route of source.routes) {
+      if (route.id === 'route-034') continue;
+      const points = [route.from, ...route.via, route.to].map(id => vector(lookup(id)).setY(.29));
+      const curve = new THREE.CurvePath();
+      for (let i = 0; i < points.length - 1; i++) curve.add(new THREE.LineCurve3(points[i], points[i + 1]));
+      this.curves.set(route.id, curve);
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(120)),
+        new THREE.LineDashedMaterial({ color: route.id === 'route-026' ? '#d99858' : '#55b8f0', dashSize: .55, gapSize: .32 }));
+      line.computeLineDistances(); line.userData.routeId = route.id; this.routes.add(line);
+    }
+    this.ship = vessel('#3d5d66'); this.ship.scale.setScalar(1.25); this.ship.userData.entityId = 'shipment-026'; this.scene.add(this.ship);
+    this.halo = new THREE.Mesh(new THREE.TorusGeometry(.72, .035, 8, 48), new THREE.MeshBasicMaterial({ color: '#d99858' }));
+    this.halo.rotation.x = Math.PI / 2; this.halo.position.y = .36; this.ship.add(this.halo);
+    this.ship.visible = false;
+    this.metrics = { renderCount: 0, intervals: [], renders: [], raycasts: [], inputs: [], transitions: [], listeners: 0,
+      rendererDisposed: false, geometryDisposed: 0, materialDisposed: 0, rafActive: false };
+    const gl = this.renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
+    this.backend = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+    this.listeners = []; this.paused = true; this.visible = true; this.disposed = false; this.time = 0;
+    this.setPose(source.cameraConventions.presets.overview);
+    this.listen(canvas, 'contextmenu', event => event.preventDefault());
+    this.listen(canvas, 'pointerdown', event => {
+      if (event.button !== 0 && event.button !== 2) return;
+      this.transition = null; this.drag = { x: event.clientX, y: event.clientY, distance: 0, button: event.button };
+      canvas.setPointerCapture(event.pointerId); this.metrics.inputs.push({ type: 'pointerdown', button: event.button, x: event.clientX, y: event.clientY, at: performance.now() });
+    });
+    this.listen(canvas, 'pointermove', event => {
+      if (!this.drag) return;
+      const dx = event.clientX - this.drag.x, dy = event.clientY - this.drag.y;
+      this.drag.distance += Math.hypot(dx, dy); this.drag.x = event.clientX; this.drag.y = event.clientY;
+      if (this.drag.button === 2) {
+        const right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 0);
+        const forward = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 1); forward.y = 0; forward.normalize();
+        const offset = right.multiplyScalar(-dx * .035 / this.camera.zoom).add(forward.multiplyScalar(dy * .035 / this.camera.zoom));
+        this.target.add(offset); this.camera.position.add(offset);
+      } else {
+        const spherical = new THREE.Spherical().setFromVector3(this.camera.position.clone().sub(this.target));
+        spherical.theta -= dx * .005; spherical.phi = THREE.MathUtils.clamp(spherical.phi + dy * .004, 25 * Math.PI / 180, 70 * Math.PI / 180);
+        this.camera.position.copy(this.target).add(new THREE.Vector3().setFromSpherical(spherical));
+      }
+      this.camera.lookAt(this.target); this.callbacks.cameraChanged(this.pose()); this.invalidate();
+    });
+    this.listen(canvas, 'pointerup', event => {
+      if (this.drag?.distance < 5 && event.button === 0) this.pick(event.clientX, event.clientY);
+      this.drag = null;
+      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    });
+    this.listen(canvas, 'pointercancel', () => { this.drag = null; });
+    this.listen(canvas, 'wheel', event => {
+      event.preventDefault(); this.transition = null;
+      this.camera.zoom = THREE.MathUtils.clamp(this.camera.zoom * Math.exp(-event.deltaY * .001), .7, 3);
+      this.camera.updateProjectionMatrix(); this.callbacks.cameraChanged(this.pose());
+      this.metrics.inputs.push({ type: 'wheel', delta: event.deltaY, at: performance.now() }); this.invalidate();
+    }, { passive: false });
+    this.resizeObserver = new ResizeObserver(() => this.resize()); this.resizeObserver.observe(canvas.parentElement);
+    this.resize(); this.invalidate();
+  }
+  listen(target, name, callback, options) {
+    target.addEventListener(name, callback, options); this.listeners.push(() => target.removeEventListener(name, callback, options)); this.metrics.listeners++;
+  }
+  resize() {
+    const { width, height } = this.canvas.parentElement.getBoundingClientRect();
+    if (width < 1 || height < 1 || this.disposed) return;
+    this.renderer.setSize(width, height, false); this.camera.aspect = width / height; this.camera.updateProjectionMatrix(); this.invalidate();
+  }
+  pose() { return { position: this.camera.position.toArray(), target: this.target.toArray(), zoom: this.camera.zoom }; }
+  setPose(pose, animated = false) {
+    if (animated && !this.callbacks.reducedMotion()) {
+      this.transition = { from: this.pose(), to: structuredClone(pose), started: performance.now(), renders: this.metrics.renderCount };
+      this.invalidate(); return;
+    }
+    this.transition = null; this.camera.position.fromArray(pose.position); this.target.fromArray(pose.target);
+    this.camera.zoom = pose.zoom; this.camera.lookAt(this.target); this.camera.updateProjectionMatrix();
+    this.callbacks.cameraChanged(this.pose()); this.invalidate();
+  }
+  pick(x, y) {
+    const rect = this.canvas.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2((x - rect.left) / rect.width * 2 - 1, -(y - rect.top) / rect.height * 2 + 1), this.camera);
+    const hit = ray.intersectObjects([...this.ports, ...(this.ship.visible ? [this.ship] : [])], true)[0];
+    if (!hit) return;
+    let entity = hit.object;
+    while (!entity.userData.entityId && entity.parent) entity = entity.parent;
+    const entityId = entity.userData.entityId;
+    this.metrics.raycasts.push({ entityId, triangle: hit.faceIndex, point: hit.point.toArray(), distance: hit.distance, input: { x, y }, at: performance.now() });
+    this.callbacks.select(entityId, 'raycast');
+  }
+  project(position) {
+    const p = vector(position).project(this.camera), rect = this.canvas.getBoundingClientRect();
+    return { x: (p.x + 1) / 2 * rect.width + rect.left, y: (1 - p.y) / 2 * rect.height + rect.top, visible: p.z > -1 && p.z < 1 };
+  }
+  setSelection(id) {
+    for (const port of this.ports) port.userData.ring.material.color.set(port.userData.entityId === id ? '#d99858' : '#55b8f0');
+    const shipment = this.source.syntheticFixtures.shipments.find(item => item.id === id);
+    for (const route of this.routes.children) route.material.color.set(!shipment || route.userData.routeId === shipment.routeId ? '#d99858' : '#55b8f0');
+    this.invalidate();
+  }
+  setContext({ mode, timeline, paused, time, layer }) {
+    this.time = time; this.paused = paused; this.routes.visible = mode === 'work' && layer === 'trade';
+    this.ship.visible = mode === 'work' && timeline === 'simulation'; this.invalidate();
+  }
+  setVisible(visible) { this.visible = visible; if (!visible && this.raf) { cancelAnimationFrame(this.raf); this.raf = null; this.metrics.rafActive = false; } else if (visible) this.invalidate(); }
+  invalidate() {
+    if (this.disposed || !this.visible || this.raf) return;
+    this.raf = requestAnimationFrame(now => this.render(now)); this.metrics.rafActive = true;
+  }
+  render(now) {
+    this.raf = null; this.metrics.rafActive = false;
+    if (this.disposed || !this.visible) return;
+    if (this.lastRAF && !this.paused && !this.callbacks.reducedMotion()) this.time += Math.min((now - this.lastRAF) / 1000, .1);
+    this.lastRAF = now;
+    if (this.transition) {
+      const elapsed = now - this.transition.started, pose = interpolatePose(this.transition.from, this.transition.to, elapsed / 900);
+      this.camera.position.fromArray(pose.position); this.target.fromArray(pose.target); this.camera.zoom = pose.zoom;
+      this.camera.lookAt(this.target); this.camera.updateProjectionMatrix(); this.callbacks.cameraChanged(pose);
+      if (elapsed >= 900) {
+        this.metrics.transitions.push({ duration: elapsed, frames: this.metrics.renderCount - this.transition.renders + 1 });
+        this.transition = null;
+      }
+    }
+    this.sea.material.uniforms.time.value = this.time; this.sea.material.uniforms.eye.value.copy(this.camera.position);
+    if (this.ship.visible) {
+      const curve = this.curves.get('route-026'), progress = this.time / 22 % 1;
+      this.ship.position.copy(curve.getPoint(progress)); this.ship.rotation.y = Math.atan2(curve.getTangent(progress).x, curve.getTangent(progress).z);
+    }
+    const start = performance.now(); this.renderer.render(this.scene, this.camera);
+    this.metrics.renderCount++; this.metrics.renders.push({ at: now, duration: performance.now() - start, triangles: this.renderer.info.render.triangles });
+    if (this.lastRender) this.metrics.intervals.push(now - this.lastRender);
+    this.lastRender = now;
+    if (this.metrics.renders.length > 20000) this.metrics.renders.shift();
+    if (this.metrics.intervals.length > 20000) this.metrics.intervals.shift();
+    this.callbacks.labelsChanged(this.source.ports.map(port => ({ ...this.project([port.position[0], 1.8, port.position[2]]), id: port.id, name: port.name })));
+    if (this.transition || (!this.paused && !this.callbacks.reducedMotion())) this.invalidate();
+  }
+  pause() { this.paused = true; this.transition = null; this.lastRAF = null; this.invalidate(); }
+  dispose() {
+    if (this.disposed) return;
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null; this.metrics.rafActive = false; this.resizeObserver.disconnect();
+    for (const remove of this.listeners) { remove(); this.metrics.listeners--; }
+    const geometries = new Set(), materials = new Set();
+    this.scene.traverse(object => { if (object.geometry) geometries.add(object.geometry); if (object.material) for (const mat of Array.isArray(object.material) ? object.material : [object.material]) materials.add(mat); });
+    for (const geometry of geometries) { geometry.dispose(); this.metrics.geometryDisposed++; }
+    for (const mat of materials) { mat.dispose(); this.metrics.materialDisposed++; }
+    this.renderer.dispose(); this.metrics.rendererDisposed = true; this.disposed = true;
+  }
+}

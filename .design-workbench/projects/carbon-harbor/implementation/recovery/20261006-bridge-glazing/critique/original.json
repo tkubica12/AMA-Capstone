@@ -1,0 +1,193 @@
+{
+  "inspectedFiles": [
+    "A-overview.png",
+    "A-installation.png",
+    "A-finance.png",
+    "A-story.png",
+    "A-shipment.png",
+    "A-story-native.png",
+    "A-bridge-native.png",
+    "A-story-middle-native.png",
+    "A-installation-native.png",
+    "A-story-medium.png",
+    "A-story-short.png",
+    "B-overview.png",
+    "B-installation.png",
+    "B-finance.png",
+    "B-story.png",
+    "B-shipment.png",
+    "B-story-native.png",
+    "B-bridge-native.png",
+    "B-story-middle-native.png",
+    "B-installation-native.png",
+    "B-story-medium.png",
+    "B-story-short.png",
+    "intent-overview.png",
+    "intent-installation.png",
+    "intent-story.png",
+    "intent-shipment.png"
+  ],
+  "preferredVariantOrTie": "B",
+  "overallDelta": "small",
+  "conceptIntentReached": false,
+  "confidence": "medium",
+  "comparisons": [
+    {
+      "files": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "A-story-middle-native.png",
+        "B-story-middle-native.png"
+      ],
+      "finding": "B has a narrow native-detail advantage: the bridge windows have more explicit dark frames and separation from the pale superstructure, whereas A's blue panes read more like flat colored rectangles. This gives B a slightly more constructed, less schematic wheelhouse. The hull, cargo arrangement, berth relationship, loading structure, quay details and overall lighting otherwise read as a tie. This is a local refinement, not a transformed vessel or terminal."
+    },
+    {
+      "files": [
+        "A-bridge-native.png",
+        "B-bridge-native.png"
+      ],
+      "finding": "The dedicated bridge crops were inspected, but their framing mostly contains water and the reflection below the stern, with only the lower superstructure and railing along the top. They exclude the bridge window row that distinguishes the larger native images. These dedicated crops therefore do not establish a bridge-detail improvement by themselves. The visible lower structure is effectively tied; minor differences in water marks are not a defensible craft advantage."
+    },
+    {
+      "files": [
+        "A-story.png",
+        "B-story.png",
+        "intent-story.png"
+      ],
+      "finding": "Whole-screen Story is essentially tied. Both have the same strong headline, pale source-summary card, legible warning cards and terminal-to-vessel visual relationship. B's window treatment barely changes the full-screen impression. Both retain the reference's missing-proof narrative and navy maritime identity, but neither reaches its environmental richness, luminous water, layered port context or foreground-to-horizon depth. There is no meaningful whole-scene advancement here."
+    },
+    {
+      "files": [
+        "A-installation.png",
+        "B-installation.png",
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "intent-installation.png"
+      ],
+      "finding": "Installation is tied in composition and nearly tied in scene craft. The large central view clearly connects silos, conveyor, berth and ship; native ladders, rails, fenders, mooring detail and shadows support that relationship. B's tiny bridge detail does not change the screen's overall quality. Both remain sparse miniature terminals with broad empty ground and simple buildings, rather than the dense, geographically situated industrial harbor conveyed by the reference. The nested preview panel also separates the scene from the surrounding workspace more than the reference's integrated backdrop."
+    },
+    {
+      "files": [
+        "A-shipment.png",
+        "B-shipment.png",
+        "intent-shipment.png"
+      ],
+      "finding": "Shipment is a whole-screen tie. Vessel thumbnails remain small, the same selected-shipment pane dominates the right, and the route and relief occupy the center. No meaningful vessel improvement is discernible at these display sizes. Both communicate origin, destination and unknown position, but the reference has stronger map annotation, more differentiated port imagery and a much more immediately visible declaration/status composition. The lower compliance content is not visible beyond its section heading in either supplied candidate frame."
+    },
+    {
+      "files": [
+        "A-overview.png",
+        "B-overview.png",
+        "intent-overview.png"
+      ],
+      "finding": "Overview is a perceptual tie in geography, route emphasis, port miniatures, sidebars and color hierarchy. Both achieve a recognizable Mediterranean trade atlas, but the broad smooth land shading and sparse labels leave the center less articulate than the reference. Neither acquires the reference's rich relief, textured coastlines, differentiated terminal silhouettes or prominent installation inset through the small vessel-window change."
+    },
+    {
+      "files": [
+        "A-finance.png",
+        "B-finance.png"
+      ],
+      "finding": "Finance is tied. Both show the same restrained navy layout, legible comparison bars, orange conditional scenario and explicit qualification panels. Its typography and warning language are coherent with the other screens. There is no visible advancement or regression, and no dedicated Finance intent reference was supplied."
+    },
+    {
+      "files": [
+        "A-story-medium.png",
+        "B-story-medium.png",
+        "A-story-short.png",
+        "B-story-short.png"
+      ],
+      "finding": "The medium and short Story layouts are tied in hierarchy and fit. Both retain the headline, source, status, owner/request explanation and bottom navigation. The short layout moves the status cards beside the source card, which preserves visible content but places more opaque UI over the installation. B's bridge panes are too small here to shift the overall scene judgment. No new clipping or layout regression is apparent between variants."
+    },
+    {
+      "files": [
+        "A-story.png",
+        "B-story.png",
+        "A-installation.png",
+        "B-installation.png",
+        "A-overview.png",
+        "B-overview.png",
+        "A-shipment.png",
+        "B-shipment.png",
+        "A-finance.png",
+        "B-finance.png"
+      ],
+      "finding": "Integrated judgment: B is marginally preferable for the native wheelhouse treatment, while the whole-screen evidence is overwhelmingly tied. The same maritime assets, dark interface palette and evidence warnings give both variants a coherent identity. A small close-detail benefit does not overcome shared scene-level deficiencies or justify calling overall advancement meaningful."
+    }
+  ],
+  "regressions": [],
+  "remainingGaps": [
+    {
+      "files": [
+        "A-story.png",
+        "B-story.png",
+        "A-installation.png",
+        "B-installation.png",
+        "intent-story.png",
+        "intent-installation.png"
+      ],
+      "finding": "Shared environmental gap: largely empty sand, simplified hills, isolated storage blocks and a small set of buildings still make the scene read as a demonstration miniature. The references' intent depends on a inhabited industrial coastline with multiple depth layers, distant harbor context and a convincing relationship between terrain, port and sea. Exact generated building placement is not necessary to achieve that."
+    },
+    {
+      "files": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "A-story-middle-native.png",
+        "B-story-middle-native.png",
+        "A-installation-native.png",
+        "B-installation-native.png"
+      ],
+      "finding": "Shared native-material gap: the vessel and quay remain dominated by broad uniform faces, repeated hard-edged forms and limited material differentiation. The hull still looks very clean and the superstructure strongly block-like. B's framed windows help locally but do not supply the larger hierarchy of plate detail, recesses, varied surface response and industrial wear needed for a convincing close maritime view."
+    },
+    {
+      "files": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "intent-story.png",
+        "intent-installation.png"
+      ],
+      "finding": "Shared lighting/water gap: the candidates have readable cast shadows and reflections, but the dark water, comparatively subdued highlights and soft reflected structures provide less luminous, materially varied contact than the references. Roof shadow banding and sharp structural shadows attract attention while broad surfaces remain visually plain. This is a shared limitation, not evidence of a B regression."
+    },
+    {
+      "files": [
+        "A-overview.png",
+        "B-overview.png",
+        "A-shipment.png",
+        "B-shipment.png",
+        "intent-overview.png",
+        "intent-shipment.png"
+      ],
+      "finding": "Shared atlas gap: the route is clear, but terrain reads as relatively smooth colored relief, ports repeat a similar small industrial motif, and geographic labeling is sparse. The references provide a more layered visual explanation of a maritime network, not just a line over terrain."
+    },
+    {
+      "files": [
+        "A-story.png",
+        "B-story.png",
+        "A-story-short.png",
+        "B-story-short.png",
+        "intent-story.png"
+      ],
+      "finding": "Shared Story gap: source retention and missing verification are very clear, but the source exhibit has been reduced to a sparse summary rather than the reference's richer document-like evidence surface. The short layout's status cards cover more of the terminal. Both remain understandable; neither gains an improved evidence-to-scene balance over the other."
+    },
+    {
+      "files": [
+        "A-finance.png",
+        "B-finance.png",
+        "A-installation.png",
+        "B-installation.png"
+      ],
+      "finding": "Shared layout polish gap: Finance has a substantial unused lower field, while Installation presents several competing frames, a central preview and a separate right explanation panel. These are coherent dashboard layouts, but their visual density and framing are less integrated than the supplied concept screens. This observation does not imply that Finance requires a decorative maritime background."
+    }
+  ],
+  "qualifications": [
+    "Read only packet.json and opened all 26 listed image files with view. Every image was accessible. Image identities were read from the visible filename bands, not inferred from tool-response order.",
+    "A and B were treated as anonymous variants. No chronological meaning, implementation history or prior opinion was used.",
+    "The preference for B is small and grounded primarily in the larger native Story crops. Confidence is medium because most whole-screen pairs are effectively tied and the dedicated bridge crops omit the main distinguishing feature.",
+    "An empty regressions array means no confident comparative regression was established in these stills. It does not mean either variant is free of deficiencies; shared deficiencies are listed separately.",
+    "Full-screen and reference images are supplied downsampled, while native images are supplied fixed crops. Whole-screen hierarchy and native-detail judgments were kept separate.",
+    "Concept intent is partly achieved through maritime identity, clear evidence semantics and a consistent interface. conceptIntentReached is false for the integrated visual-craft target, not a claim that the narrative is absent.",
+    "The four references are visual-intent evidence, not mutually consistent engineering blueprints. Exact copying of their generated geometry, ship arrangement or industrial machinery is neither required nor a sound acceptance criterion.",
+    "Still images cannot establish motion quality, performance, interaction, implementation correctness or software acceptance. Visible camera and action controls were judged only as displayed interface elements."
+  ]
+}

@@ -1353,6 +1353,15 @@ test('a fifteen-screen campaign advances three batches without invented ratings 
     assert.equal(state.phase, 'materials');
     const resumed = await createWorkbench({ root: f.root, provider: f.provider });
     assert.deepEqual(await resumed.getState(state.projectId), state);
+    const before = structuredClone(state);
+    state = await resumed.approveMaterialCampaign(state.projectId, campaignApproval(state));
+    assert.equal(state.phase, 'handoff');
+    assert.equal(state.approvedMaterialIds.length, 15);
+    assert.deepEqual(state.rounds, before.rounds);
+    assert.deepEqual(state.feedback.at(-1).ratings, []);
+    assert.equal(state.feedback.at(-1).reviewedImages.length, 15);
+    assert.equal(state.feedback.at(-1).source, 'local-browser');
+    assert.equal(state.feedback.at(-1).approvedSpecificationRevision, before.specificationRevision);
 });
 
 async function campaignForExtension(t, { reviewed = true, scenarioCount = 5, maxAttemptsPerVariant = 1 } = {}) {
@@ -1380,6 +1389,60 @@ async function campaignForExtension(t, { reviewed = true, scenarioCount = 5, max
     }
     return { ...f, state };
 }
+
+function campaignApproval(state) {
+    const variants = state.rounds.filter((round) => round.campaignId === state.materialCampaign.id).flatMap((round) => round.variants);
+    return {
+        expectedRevision: state.revision, campaignId: state.materialCampaign.id,
+        actor: 'human', source: 'local-browser', materialsConfirmed: true,
+        reviewedImages: state.materialCampaign.scenarios.map((scenario) => {
+            const variant = variants.find((image) => image.scenarioId === scenario.scenarioId);
+            return { scenarioId: scenario.scenarioId, imageId: variant?.id,
+                attemptId: variant?.successfulAttemptId, imageHash: variant?.sha256 };
+        }),
+    };
+}
+
+test('campaign reference approval rejects stale, partial, changed and impersonated confirmations without mutation', async (t) => {
+    const f = await campaignForExtension(t);
+    const input = campaignApproval(f.state);
+    for (const [changes, code] of [
+        [{ expectedRevision: f.state.revision - 1 }, 'revision_conflict'],
+        [{ campaignId: 'campaign-foreign' }, 'campaign_conflict'],
+        [{ actor: 'ai-test' }, 'invalid_actor'],
+        [{ source: 'cli' }, 'invalid_actor'],
+        [{ materialsConfirmed: false }, 'invalid_actor'],
+        [{ reviewedImages: input.reviewedImages.slice(1) }, 'image_changed'],
+        [{ reviewedImages: input.reviewedImages.map((image) => ({ ...image, imageHash: '0'.repeat(64) })) }, 'image_changed'],
+    ]) {
+        await assert.rejects(f.service.approveMaterialCampaign(f.state.projectId, { ...input, ...changes }), { code });
+        assert.deepEqual(await f.service.getState(f.state.projectId), f.state);
+    }
+    const approved = await f.service.approveMaterialCampaign(f.state.projectId, input);
+    assert.deepEqual(approved.feedback.at(-1).ratings, []);
+    assert.equal(approved.approvedMaterialIds.length, 5);
+    await assert.rejects(f.service.approveMaterialCampaign(f.state.projectId, {
+        ...input, expectedRevision: approved.revision,
+    }), { code: 'campaign_conflict' });
+});
+
+test('campaign reference approval requires complete coverage and preserves existing feedback drafts', async (t) => {
+    const partial = await campaignForExtension(t, { scenarioCount: 10 });
+    await assert.rejects(partial.service.approveMaterialCampaign(partial.state.projectId, campaignApproval(partial.state)), { code: 'scenario_conflict' });
+    const pending = await campaignForExtension(t, { reviewed: false });
+    await assert.rejects(pending.service.approveMaterialCampaign(pending.state.projectId, campaignApproval(pending.state)), { code: 'agent_review_pending' });
+    const f = await campaignForExtension(t);
+    const state = await f.service.saveFeedbackDraft(f.state.projectId, {
+        expectedRevision: f.state.revision, roundId: f.state.rounds.at(-1).id,
+        ratings: [], overall: 'Human comments must not be discarded.',
+    });
+    await assert.rejects(f.service.approveMaterialCampaign(state.projectId, campaignApproval(state)), { code: 'review_busy' });
+    assert.deepEqual(await f.service.getState(state.projectId), state);
+    const tampered = await campaignForExtension(t);
+    await writeFile(path.join(tampered.base, tampered.state.rounds.at(-1).variants[0].imagePath), buffer.subarray(0, 10));
+    await assert.rejects(tampered.service.approveMaterialCampaign(tampered.state.projectId, campaignApproval(tampered.state)));
+    assert.deepEqual((await tampered.service.getState(tampered.state.projectId)).approvedMaterialIds, []);
+});
 
 function campaignExtension(state) {
     return { expectedRevision: state.revision, campaignId: state.materialCampaign.id,

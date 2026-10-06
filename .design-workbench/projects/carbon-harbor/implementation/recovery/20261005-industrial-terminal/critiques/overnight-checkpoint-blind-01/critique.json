@@ -1,0 +1,24 @@
+{
+  "scope": "Fresh independent image-only integrated comparison; not canonical scoring or human acceptance",
+  "agent": "checkpoint-pixel-critic",
+  "inspectedFiles": ["intent-overview.png", "intent-installation.png", "intent-story.png", "A-overview.png", "A-installation.png", "A-finance.png", "A-story.png", "A-terminal-native.png", "A-ports-native.png", "B-overview.png", "B-installation.png", "B-finance.png", "B-story.png", "B-terminal-native.png", "B-ports-native.png"],
+  "preferredVariantOrTie": "A",
+  "meaningfulVisibleDifferences": [
+    "A's tall silo bank, ladders, catwalk and conveyor form a clearer industrial hierarchy than B's overlapping orange gantries and compact buildings.",
+    "A adds a separate service building and paved yard, improving site organization. Its surrounding ground appears less smeared.",
+    "A's changed Sines and Odesa silhouettes make terminal types more distinguishable. Atlas framing, route contrast and label legibility are otherwise substantially unchanged.",
+    "Story benefits from A's clearer terminal inset, but composition is essentially unchanged: strong headline and evidence hierarchy, substantial empty upper-right space, and a disconnected inset rather than an immersive maritime setting.",
+    "Finance is effectively tied: readable comparison bars, values and caveats; no meaningful layout or readability difference observed.",
+    "Vessel finish and water contact show no convincing improvement."
+  ],
+  "highConfidenceRegressions": { "preferredVariantRelativeToOther": [], "severeNewDefectCheck": "No severe new defect observed in A; this does not establish that no defects exist." },
+  "referenceCraftMet": "No. A provides modest structural progress, not the approved intent's premium maritime finish.",
+  "remainingCraftGaps": [
+    "Native crops still expose thin-edge stair-stepping, blocky fittings and weak differentiation between painted metal, concrete and hull surfaces.",
+    "Hull and quay waterlines lack convincing reflective contact; hard shadows alone leave a model-on-water impression.",
+    "Ports remain isolated miniature platforms against blunt coastlines; terrain is soft and faceted rather than richly articulated.",
+    "Story lacks the reference's environmental depth and integrated vessel/terminal focal point."
+  ],
+  "nextBestHypothesis": "Preserve A's structural hierarchy and test a focused material-and-contact pass: differentiated surface roughness, restrained edge wear, softer contact shading and localized waterline reflections before adding more geometry.",
+  "limitations": "Image-only supplemental evidence. Full-frame derivatives can conceal native defects; crops cover limited regions. No chronology, motion, functionality, canonical acceptance or human approval inferred. Intent judged aesthetically, without requiring copied glyphs or geography."
+}

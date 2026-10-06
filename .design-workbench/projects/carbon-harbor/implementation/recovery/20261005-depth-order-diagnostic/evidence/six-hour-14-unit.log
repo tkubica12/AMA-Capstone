@@ -1,0 +1,36 @@
+✔ elevation interpolation preserves corners, orientation, boundaries and owned samples (2.0547ms)
+✔ malformed or misaligned elevation grids fail explicitly (0.6435ms)
+✔ retained regional relief is data-bound, finite and within the unchanged height ceiling (17.6989ms)
+✔ regional detail retains its reviewed samples and actual mixed-source provenance (32.7721ms)
+✔ regional boundary blends continuously, preserves outside data and avoids hard peak clipping (12.6637ms)
+✔ interior legalization repairs a curved skinny strip without relaxing refinement or moving its boundary (11.1711ms)
+✔ clipping propagates shared-edge and sibling-fragment cuts before triangulation (12.0964ms)
+✔ legalization rejects non-convex flips and diagonals that violate the existing height error (1.4791ms)
+✔ pinned height field fixes the diagnosed normals and clips without interior edge breaks or Float32 slivers (44041.6686ms)
+✔ waterway subtraction removes actual mesh coverage, preserves surrounding land and opens a continuous channel (2.0599ms)
+✔ illustrative relief meets water continuously without moving polygon coastlines (2.8532ms)
+✔ precomputed terrain round-trips without copying and rejects corrupt geometry (0.7502ms)
+✔ actual beveled hull is forward-facing, immersed and inside the shared clearance bounds (774.5787ms)
+✔ adaptive terrain shares edge chains, preserves winding and area, and closes only the original boundary (5.363ms)
+✔ all pinned polygons including coastline slivers refine with shared topology and bounded relief (63715.4742ms)
+✔ canonical fixture is immutable and twenty views remain available (2.531ms)
+✔ invalid schema, duplicate anchor and dangling route are rejected (1.117ms)
+✔ intent schema rejects executable extras, invalid revisions and missing fields (0.5063ms)
+✔ camera interpolation is bounded, continuous and exact at endpoints (15.2178ms)
+✔ every representative berth fits pinned coastline water without changing its geographic anchor (327.9769ms)
+✔ linked transport, installation identity and filter never borrow unrelated evidence (22.4611ms)
+✔ empty selection never implies a default shipment or source authority (1.3297ms)
+✔ miniature surfaces retain entity identity, motion controls and truthful qualifications (0.9981ms)
+✔ Story carries one linked installation detail only in its evidence chapter (0.479ms)
+✔ retained previews are explicit, read-only, root-bounded and support video ranges (236.3576ms)
+✔ preview tiles retain every full-resolution pixel and stable bottom-origin offsets (1.6292ms)
+✔ oversized combined atlases split into bounded batches without lowering resolution (1.0851ms)
+✔ retained waterways preserve the approved anchors and distinguish display width from surveyed data (10.4209ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109717.7725

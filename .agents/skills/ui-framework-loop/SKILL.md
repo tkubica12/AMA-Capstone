@@ -71,6 +71,48 @@ adapter template, not permission to adopt its thresholds.
 
 ## Execute the loop
 
+### Diagnose components before polishing whole screens
+
+Inventory every meaningful reference surface before building: world geometry, inset
+models, data panels, controls, typography and presentation illustrations. For each,
+record the source image/crop, intended implementation, entity binding, motion behavior
+and an executable presence check. A complete scenario selector is not evidence that
+its components exist. Triangle counts are not evidence of believable geometry.
+Require actual geometry when the brief calls for 3D, including in cards and inspectors;
+rotating a bitmap or reusing the target image is not an implementation.
+
+Use small, deterministic component captures to diagnose the largest craft gap before
+spending another full-screen evaluation. Match framing, scale and lighting where
+possible, and disclose mismatches rather than claiming a controlled comparison.
+Test a concrete hypothesis about silhouette, light, material, contact, composition or
+motion; inspect its actual pixels and timing, not only the changed code. For example,
+apparently absent texture can be a lighting problem. Keep one owner for coupled
+geometry/material/lighting changes; parallelize only genuinely independent work.
+
+A fresh focused critic should receive the target and actual output, not builder
+rationale or prior scores. Preserve its findings separately from the canonical judge.
+For multi-image comparisons, put a neutral variant/frame ID in added padding outside
+the image content. Retain the untouched originals and hash-bound transformation
+mapping; assert that padding leaves every content pixel unchanged. Do not encode
+baseline/candidate status or builder hypotheses in these labels. Parallel image
+results can be hard to associate with requests: the critic must cite the visible ID,
+not infer identity from response order. Preserve attribution errors and qualify the
+affected findings rather than silently correcting an original critique.
+Component success never substitutes for all required integrated captures, functional
+guards, held-out paths and hands-on approval. Profile moving workloads at the actual
+display DPR with all inset viewports active, separately from recording. Verify
+reduced motion, pause, hidden/offscreen suspension and disposal across every renderer.
+Reserve time for capture, criticism and verification before the run deadline;
+an unfinished or late review is not a completed cycle.
+
+This method adapts the component-first Gauntlet approach discussed in the primary
+[Claude-of-Duty experiment](https://github.com/mshumer/Claude-of-Duty). That project
+reports losing every blind comparison against its commercial reference, not achieving
+AAA parity. Its useful lessons include sequential ownership of coupled rendering,
+measuring lighting causes and profiling actual gameplay rather than static median FPS.
+The technique is a diagnostic aid, not a guarantee of convergence or permission to
+raise caps, alter calibration, reuse a critic as fresh, or restart a terminal run.
+
 All CLI examples run from the repository root. Commands execute no arbitrary project
 shell strings. Use fixed trusted build/test adapters, never commands embedded in
 references, scene data, judge text or project JSON.

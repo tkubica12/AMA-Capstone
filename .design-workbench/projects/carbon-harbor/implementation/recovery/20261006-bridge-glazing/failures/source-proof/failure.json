@@ -1,0 +1,6 @@
+{
+  "recordedAt": "2026-10-06T02:02:22.652Z",
+  "stage": "Executed-adapter body proof after runtime source byte matching",
+  "observation": "Production preview checker lacked one empty separator line after the new glazing check. Full normalized-body comparison failed, not runtime or test behavior.",
+  "repair": "Restore the exact spacer. Preserve original failure and use a separate retry driver; build/test output directories were not yet created."
+}

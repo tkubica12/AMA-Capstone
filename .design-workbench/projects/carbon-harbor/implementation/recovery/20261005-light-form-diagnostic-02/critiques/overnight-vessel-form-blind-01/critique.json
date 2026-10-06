@@ -1,0 +1,95 @@
+{
+  "inspectedFiles": [
+    "intent-installation.png",
+    "intent-shipment.png",
+    "A-installation-0.png",
+    "A-installation-12.png",
+    "A-shipment-0.png",
+    "A-shipment-12.png",
+    "A-enlarged-ship.png",
+    "B-installation-0.png",
+    "B-installation-12.png",
+    "B-shipment-0.png",
+    "B-shipment-12.png",
+    "B-enlarged-ship.png",
+    "C-installation-0.png",
+    "C-installation-12.png",
+    "C-shipment-0.png",
+    "C-shipment-12.png",
+    "C-enlarged-ship.png"
+  ],
+  "rankings": {
+    "installation": {
+      "bestToWorst": [["A", "B", "C"]],
+      "observedGain": "none",
+      "confidence": "moderate",
+      "reason": "The dominant silos, supporting framework, conveyor, buildings and quay have essentially equal visible construction quality. B's ship improvement is subordinate at this composition; harder water shadows in B/C offset some benefit."
+    },
+    "shipmentNative": {
+      "bestToWorst": [["B"], ["A", "C"]],
+      "observedGain": "modest",
+      "confidence": "moderate",
+      "reason": "B's fuller dark hull and more continuous tapered bow remain perceptible at the smaller native display. All three already communicate a cargo vessel clearly; B does not materially improve recognition of cargo equipment or superstructure."
+    },
+    "enlargedShipDiagnostic": {
+      "bestToWorst": [["B"], ["A", "C"]],
+      "observedGain": "modest",
+      "confidence": "high",
+      "reason": "B has stronger hull volume and cleaner continuous lower-hull bands. A/C look more like a comparatively straight-sided base supporting layered deck plates. All retain conspicuously stacked deck construction."
+    }
+  },
+  "overallPreference": {
+    "bestToWorst": [["B"], ["A", "C"]],
+    "gain": "modest",
+    "confidence": "moderate",
+    "qualification": "B wins on primary vessel form, not framing or apparent size. No variant makes a major overall craft advance."
+  },
+  "evidence": [
+    {
+      "aspect": "Hull silhouette and deck joins",
+      "observation": "B's dark bow wraps around the pale foredeck with more substantial curved volume. However, the broad dark shoulder and raised pale triangular deck still read as nested pieces rather than one convincingly joined shell. A/C have a thinner, more slab-like bow and visible dark ticks along the lower side band."
+    },
+    {
+      "aspect": "Superstructure and construction",
+      "observation": "Across all variants, the broad white roof, chunky stacked accommodation tiers, large mast and repetitive thick crane pedestals remain prominent toy-like cues. Hatch spacing and railings establish useful deck organization, but the enlarged views expose simplified block-and-cylinder construction."
+    },
+    {
+      "aspect": "Material separation",
+      "observation": "Dark hull, pale deck, blue windows and ochre cargo equipment separate clearly. This survives the smaller shipment display. Similar matte responses and broad, clean surfaces provide less painted-metal, glazing and concrete differentiation than the references."
+    },
+    {
+      "aspect": "Lighting and water contact",
+      "observation": "All show recognizable broken reflections beneath the vessel and quay. A has less intrusive water shadows. B/C show conspicuously sharp black silhouettes of cranes and loading framework on otherwise subdued water, making the surface read more like a shadow-receiving plane."
+    },
+    {
+      "aspect": "Installation realism and defects",
+      "observation": "Silo ladders, braces, walkways and loading equipment communicate an industrial terminal coherently. Uniform cylinders, thick quay slabs and sparse surroundings still feel like a clean model set. The loading spout and aft ship equipment visually crowd one another; these stills do not establish an actual mesh intersection."
+    },
+    {
+      "aspect": "Native shipment usefulness",
+      "observation": "The light bridge, ochre hatches and three cranes remain readable in both supplied orientations. Fine railings and hull markings contribute little at this size. B improves the vessel's underlying mass without solving the shared blocky superstructure."
+    }
+  ],
+  "regressions": [
+    "Relative to A, B/C's harder water shadows reduce convincing water integration despite stronger local contrast.",
+    "B gains hull volume but exposes a broader dark ledge around the inset foredeck, making the unresolved hull-to-deck transition more conspicuous.",
+    "No defensible native-scale geometry improvement separates C from A."
+  ],
+  "referenceQualityMet": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "reason": "None reaches the references' convincing mass, fine structural hierarchy, material richness and integrated maritime lighting. This judgment does not require reproducing their inconsistent generated details."
+  },
+  "nextCorrection": {
+    "singleHighestLeverage": "Resolve the hull-to-deck perimeter, especially the bow, as one coherent constructed shell instead of stacked or inset triangular slabs.",
+    "visualCheck": "A thin, seated deck edge should follow the hull naturally without an oversized surrounding ledge; the improvement must remain visible in the existing small shipment framing."
+  },
+  "limitations": [
+    "Image-only assessment of all 17 supplied PNGs; no source, mappings, reports or prior critiques consulted.",
+    "Small framing differences were not rewarded.",
+    "Enlarged ships were construction diagnostics, not approved UI framing.",
+    "Stills cannot establish motion smoothness, hidden geometry or intersection-free construction.",
+    "Reference text was disregarded as instruction; references were treated as visual direction, not engineering drawings."
+  ]
+}

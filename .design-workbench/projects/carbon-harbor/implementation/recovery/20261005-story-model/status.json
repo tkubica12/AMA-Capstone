@@ -1,0 +1,72 @@
+{
+  "scope": "User-directed supplemental checkpoint; original canonical run remains CAPPED / ELAPSED_LIMIT",
+  "savedAt": "2026-10-05T10:04:50.009Z",
+  "accepted": false,
+  "sourceBuild": "six-hour-08-story-detail",
+  "changes": [
+    "Layered slender cargo vessel with shared draft compensation",
+    "Broader smooth shoreline and foundation grades",
+    "Intermediate main-atlas water frequency",
+    "One relevant real-3D Story Evidence installation linked to the retained source",
+    "Shared Story Pause/Resume and reduced-motion control over its illustration"
+  ],
+  "evidence": {
+    "frozenFrames": 27,
+    "totalFrames": 56,
+    "smokeViews": 20,
+    "preview": {
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "storySingleLinkedModel": true,
+      "storyMotionPauseAndReducedMotion": true,
+      "storySourceUnobstructed": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    },
+    "performance": [
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 1,
+        "p95": 8.599999999999454,
+        "max": 16.600000000000364
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 1,
+        "p95": 25,
+        "max": 33.19999999999982
+      },
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 2,
+        "p95": 8.5,
+        "max": 16.800000000000182
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 2,
+        "p95": 33.5,
+        "max": 41.399999999999636
+      }
+    ]
+  },
+  "critique": "Fresh anonymized nine-image comparison prefers this checkpoint for Story subject clarity and ship craft. World quality is mixed. Supplemental image-only criticism, not integrated acceptance or a canonical score.",
+  "retainedFailure": "Candidate07 placed a class getter inside sync and failed module parsing. Exact failed deployment and browser report retained. Candidate08 corrects it; trusted builds now syntax-check every source module.",
+  "limitations": [
+    "Story framing and repeated captions still too heavy",
+    "Regional water too flat while relief looks pitted",
+    "Directional route hierarchy remains weak",
+    "Vessel materials still read as clean miniature",
+    "Shared-host timing is variable",
+    "No canonical evaluation or hands-on approval"
+  ]
+}

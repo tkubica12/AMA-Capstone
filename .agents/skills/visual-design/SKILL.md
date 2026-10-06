@@ -175,6 +175,11 @@ ratings on each. Preserve varied contextual, floating, fixed and focused workspa
 when the brief calls for them; no map is universally required. A requested per-screen
 critic must receive its own independent context and image evidence. Campaign
 authorization is paid-design scope, never direction/material/framework approval.
+For a completed human-directed campaign, the canvas also supports explicitly
+approving the entire displayed reference set without per-image scores. Its
+browser confirmation binds all scenario/image/attempt/hash identities, preserves
+critiques and counters, and never labels capped checks as passes. Do not automate
+that human confirmation; it is not an agent-callable action.
 
 When the user later requests additional screens, use `extend_material_campaign`
 after existing coverage reaches its bounded terminal state. Append new canonical

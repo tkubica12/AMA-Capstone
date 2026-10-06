@@ -1,0 +1,124 @@
+{
+  "scope": "Supplemental component diagnostics only; no candidate promotion or canonical acceptance cycle",
+  "savedAt": "2026-10-06T00:10:11.238Z",
+  "accepted": false,
+  "status": "DIAGNOSED_VARIANTS_NOT_ADOPTED",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "publishedCheckpointUnchanged": "20261006-coastal-context",
+  "sourceFilesVerifiedUnchanged": 22,
+  "completeBaseFiles": 42,
+  "reconstruction": "Copy base-snapshot to a new directory; overlay world.mjs from an isolation variant, or miniatures.mjs from a lighting variant. Each variant has its complete42-file effective-artifact-files.json. All original vendor/data bytes are retained. The test-only observer and rays are in each executed capture-adapter.mjs, not an unrecorded deployment edit.",
+  "isolation": {
+    "variants": [
+      "control",
+      "no-roof-shadow",
+      "no-roof-weathering"
+    ],
+    "capturedImages": 42,
+    "finding": "Removing only roof receiveShadow removes bands; replacing only its weathered material does not. Actual geometric rays hit terminal conveyor beams and ship fittings, not a coplanar roof surface. Broad bands are principally real cast shadows, not demonstrated self-shadow acne or diffuse-noise stripes. Ragged boundary quality remains unresolved.",
+    "installation": {
+      "visibleSamples": 121,
+      "geometricallyOccluded": 78,
+      "mainConveyorBeamSamples": 65
+    },
+    "story": {
+      "visibleSamples": 116,
+      "geometricallyOccluded": 74,
+      "mainConveyorBeamSamples": 61
+    },
+    "pixelAnalysis": [
+      {
+        "scene": "installation",
+        "shadowedSamples": {
+          "count": 78,
+          "meanShadowDifference": 58.42307692307692,
+          "differenceOver10": 74,
+          "meanWeatherDifference": 3.769230769230769
+        },
+        "clearSamples": {
+          "count": 43,
+          "meanShadowDifference": 14.046511627906977,
+          "differenceOver10": 15,
+          "meanWeatherDifference": 3.116279069767442
+        }
+      },
+      {
+        "scene": "story",
+        "shadowedSamples": {
+          "count": 74,
+          "meanShadowDifference": 60.567567567567565,
+          "differenceOver10": 69,
+          "meanWeatherDifference": 3.824324324324324
+        },
+        "clearSamples": {
+          "count": 42,
+          "meanShadowDifference": 11.928571428571429,
+          "differenceOver10": 15,
+          "meanWeatherDifference": 3.0952380952380953
+        }
+      },
+      {
+        "scene": "vessel",
+        "shadowedSamples": {
+          "count": 13,
+          "meanShadowDifference": 45.53846153846154,
+          "differenceOver10": 10,
+          "meanWeatherDifference": 3.076923076923077
+        },
+        "clearSamples": {
+          "count": 106,
+          "meanShadowDifference": 0.5471698113207547,
+          "differenceOver10": 2,
+          "meanWeatherDifference": 2.858490566037736
+        }
+      }
+    ],
+    "qualification": "Point rays do not model bias or PCF filtering. The clear-sample differences near boundaries are not automatically rendering errors. Blanket removal would also erase real mast/stack/conveyor shadows and is not proposed as a fix."
+  },
+  "lighting": {
+    "variants": [
+      "control",
+      "seaward",
+      "seaward-high"
+    ],
+    "capturedImages": 42,
+    "change": "Only Ain Sokhna key-light position, preserving all original geometry, camera, materials and cast/receive shadows.",
+    "unrelatedVesselNativeFramesExact": true,
+    "controlNativeFramesExactAcrossRuns": 9,
+    "originalCritique": "critique\\original.json",
+    "criticImages": 19,
+    "verdict": "tie / small / conceptIntentReached false",
+    "critiqueAttributionLimitation": "critique\\attribution-addendum.json",
+    "decision": "Not adopted. Brighter roof/bridge trades readability against flatter mass or harder water shadows; it does not solve primary form, material or edge craft."
+  },
+  "checks": {
+    "errors": [],
+    "deterministicCases": 18,
+    "observerPixelIdentityPairs": 6,
+    "geometryAndCameraInvariant": true
+  },
+  "capture": {
+    "browser": "154.0.4258.62",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "dpr": 2,
+    "launch": {
+      "channel": "msedge",
+      "headless": true
+    },
+    "times": [
+      0,
+      12,
+      0
+    ]
+  },
+  "limitations": [
+    "This is component attribution and still-image criticism, not full56-frame/20-view integration, moving-performance observation or hands-on approval.",
+    "No performance, smoothness, premium4K or whole-app improvement is inferred from these PNGs.",
+    "Original roof, lighting, preferred hull, camera, berth/loading/mooring coordinates and the published deployment remain unchanged.",
+    "Responsive Story placard crowding, atlas instance disposal and existing performance risks remain open."
+  ],
+  "next": "Move to a single bounded primary-form or native-edge hypothesis under unchanged source08 lighting. Preserve preferred hull envelope and functional berth/receiving/mast coordinates. Diagnose faceting versus normals and over-thick bridge/railing mass before another broad redesign; compare native pixels with a fresh critic and retain rejected alternatives."
+}

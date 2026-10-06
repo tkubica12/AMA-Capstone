@@ -1,0 +1,446 @@
+import { WORKSPACES, CHAPTERS, validateIntent, validateScene, initialState, scenarioForWorkspace, entityContext } from './model.mjs';
+import { SpatialViewport } from './world.mjs';
+import { UnavailableSpatialViewport } from './unavailable-world.mjs';
+import { decodeTerrain } from './terrain-data.mjs';
+import { escape, renderRegister, renderInspector, renderWorkspace, renderStory, renderStoryInstallation, renderContext, sourcePage, assumptions, RECOVERY_STATES } from './views.mjs';
+import { placeBadge } from './vendor/labels.mjs';
+import { MiniatureViews } from './miniatures.mjs';
+
+const $ = selector => document.querySelector(selector);
+const app = $('#app'), main = $('#main'), dialog = $('#detail');
+const icons = ['◎', '≋', '▥', '▤', '◇', '⌘', '€', '!', '↗', '▦'];
+const shortNames = {
+  'world-port-angle': '01 / Western ports', 'shipment-tracking-declaration': '02 / Shipment & declaration',
+  'finance-same-portfolio': '03 / CFO comparison', 'alerts-financial-priority': '04 / Exception priority',
+  'insights-source-and-rule-impact': '05 / Source & rule impact', 'world-approved-overview': '06 / Regional atlas',
+  'world-reverse-installation': '07 / Supplier installation', 'document-provenance-review': '08 / Document provenance',
+  'calculation-customs-comparison': '09 / Calculation & customs', 'declaration-audit-gate': '10 / Declaration gate',
+  'story-exposure-to-control': '11 / Work narrative', 'technical-process-trace': '12 / Process trace',
+  'states-and-recovery': '13 / Recovery states', 'accessible-table-reduced-motion': '14 / Accessible register',
+  'route-simulation-keyframes': '15 / Route simulation', 'presentation-business-stakes': '16 / Stakes',
+  'presentation-evidence-journey': '17 / Evidence', 'presentation-cfo-value': '18 / Value',
+  'presentation-cto-control': '19 / Control', 'presentation-executive-decision': '20 / Decision',
+};
+const inputLog = [], intents = [];
+const renderedMarkup = new WeakMap();
+let state, scene, scenarios, world, miniatures, savedWork = null, savedStory = null, notificationTimer, disposed = false;
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+const storyDesktop = matchMedia('(min-width:1200px)');
+const listeners = [];
+function listen(target, name, callback, options) {
+  target.addEventListener(name, callback, options); listeners.push(() => target.removeEventListener(name, callback, options));
+}
+function emit(name, payload) {
+  const intent = { ...validateIntent(name, payload), at: performance.now() };
+  intents.push(intent); window.dispatchEvent(new CustomEvent('carbon-harbor:intent', { detail: intent }));
+  return intent;
+}
+function announce(text) {
+  $('#notification').textContent = text; $('#notification').hidden = false;
+  clearTimeout(notificationTimer); notificationTimer = setTimeout(() => { $('#notification').hidden = true; }, 6500);
+}
+function showDetail(title, content) {
+  $('#detail-content').innerHTML = `<div class="eyebrow">View-only demo preview</div><h2>${title}</h2>${content}`;
+  dialog.showModal();
+}
+function select(id, source = 'control') {
+  const known = scene.ports.some(item => item.id === id) || scene.syntheticFixtures.shipments.some(item => item.id === id || item.installationId === id || item.vesselId === id) ||
+    scene.syntheticFixtures.evidencePath.nodes.some(item => item.id === id) || id === 'document-demo-026';
+  if (!known) throw new Error(`Unknown selectable entity ${id}`);
+  emit('entity.select', { entityId: id, source }); state.selectedId = id;
+  const stopSimulation = world.available && state.timeline === 'simulation' && !world.canSimulate(id);
+  if (stopSimulation) {
+    state.timeline = 'current'; state.paused = true; state.time = 0;
+    emit('timeline.mode', { mode: 'current', time: 0 });
+    announce('Simulation stopped: no complete illustrative route is supplied for the selected context. Actual position remains unknown.');
+  }
+  world.setSelection(id); render({ resetTime: stopSimulation });
+}
+function spatialFor(scenario) { return Boolean(scenario.camera) && !['financial', 'exceptions', 'analysis', 'document', 'calculation', 'declaration', 'trace', 'state-board', 'accessible'].includes(scenario.kind); }
+function markup(selector, html) {
+  const element = $(selector);
+  if (renderedMarkup.get(element) === html) return;
+  element.innerHTML = html; renderedMarkup.set(element, html);
+}
+function render({ resetTime = false } = {}) {
+  if (!resetTime) state.time = world.time;
+  const focused = document.activeElement;
+  const focusRegion = focused?.closest('[id]')?.id;
+  const focusAttributes = focused?.matches('button') ? focused.getAttributeNames().filter(name => name.startsWith('data-')).map(name => [name, focused.getAttribute(name)]) : [];
+  const scenario = scenarios.find(item => item.id === state.viewId), spatial = spatialFor(scenario);
+  document.body.classList.toggle('story-mode', state.mode === 'story');
+  document.body.classList.toggle('precise', !spatial);
+  main.classList.toggle('focus', state.focus);
+  Object.assign(app.dataset, { workspace: state.workspace, viewId: state.viewId, mode: state.mode, selected: state.selectedId ?? '', layer: state.layer });
+  $('#story').hidden = state.mode !== 'story';
+  $('#story-spatial-context').hidden = $('#story-link-leader').hidden = state.mode !== 'story' || state.chapter !== 'evidence' || !world.available;
+  markup('#navigation', WORKSPACES.map((workspace, index) => `<button data-workspace="${workspace}" aria-pressed="${state.workspace === workspace}"><span class="glyph" aria-hidden="true">${icons[index]}</span>${workspace}</button>`).join('') +
+    `<button class="secondary" data-action="settings"><span class="glyph" aria-hidden="true">+</span>Settings</button><button data-action="help"><span class="glyph" aria-hidden="true">?</span>Help</button>`);
+  markup('#register', renderRegister(scene, state));
+  markup('#inspector', renderInspector(scene, state));
+  $('#inspector').dataset.entityId = state.selectedId ?? '';
+  markup('#workspace', renderWorkspace(scene, state, scenario));
+  markup('#layers', ['trade', 'evidence', 'finance'].map(layer => `<button data-layer="${layer}" aria-pressed="${state.layer === layer}">${layer[0].toUpperCase() + layer.slice(1)}</button>`).join(''));
+  markup('#context', renderContext(scene, state, spatial));
+  if (state.mode === 'story') markup('#story', renderStory(state));
+  markup('#story-spatial-context', renderStoryInstallation(scene, state));
+  const storyCanvas = $('#story-spatial-context canvas');
+  const harbor = state.mode === 'story' && state.chapter === 'evidence' && storyDesktop.matches && world.available && Boolean(storyCanvas);
+  app.dataset.storyHarbor = String(harbor);
+  if (storyCanvas) storyCanvas.dataset.modelFraming = harbor ? 'harbor' : '';
+  if (harbor) {
+    $('#story-spatial-context').hidden = false;
+    $('#story-link-leader').hidden = true;
+  }
+  $('#view-select').value = state.viewId;
+  const preset = Object.entries(scene.cameraConventions.presets).find(([, pose]) => JSON.stringify(pose) === JSON.stringify(world.transition?.to ?? world.pose()));
+  $('#camera-select').value = preset?.[0] ?? '';
+  $('[data-action=focus]').textContent = state.focus ? 'Restore panels' : 'Expand atlas';
+  $('[data-action=focus]').setAttribute('aria-pressed', state.focus);
+  $('[data-action=motion]').setAttribute('aria-pressed', state.reducedMotion);
+  world.setVisible(spatial && !harbor);
+  world.setContext(state);
+  if (spatial && !harbor) world.resize();
+  miniatures?.sync(app, state.reducedMotion, state.mode === 'story' ? state.paused : null);
+  if (focusRegion && focusAttributes.length && !focused.isConnected) {
+    const replacement = [...document.getElementById(focusRegion).querySelectorAll('button')].find(button => focusAttributes.every(([name, value]) => button.getAttribute(name) === value));
+    if (replacement?.getClientRects().length) replacement.focus({ preventScroll: true });
+  }
+}
+function applyView(id, animate = true) {
+  const scenario = scenarios.find(item => item.id === id);
+  if (!scenario) throw new Error(`Unknown canonical view ${id}`);
+  const previousMode = state.mode;
+  if (scenario.kind === 'presentation' && previousMode === 'work' && !savedWork) savedWork = structuredClone({ ...state, time: world.time, camera: world.pose() });
+  const workspace = scenario.workspace ?? (scenario.kind === 'animation' ? 'Shipments' : null);
+  if (!workspace) throw new Error(`Canonical view ${id} has no supported workspace capability`);
+  state.viewId = id; state.workspace = workspace; state.selectedId = scenario.selectedId ?? null; state.registerFilter = 'all';
+  state.layer = scenario.layer ?? 'evidence'; state.time = scenario.time; state.focus = false;
+  state.mode = scenario.kind === 'presentation' ? 'story' : 'work';
+  state.chapter = scenario.presentation?.chapterId ?? state.chapter;
+  state.timeline = scenario.mode ?? 'current'; state.paused = true;
+  emit('workspace.open', { workspaceId: state.workspace });
+  if (state.mode === 'story') emit('story.chapter', { chapterId: state.chapter });
+  world.setSelection(state.selectedId);
+  if (scenario.camera) world.setPose(scenario.camera, animate);
+  render({ resetTime: true });
+  if (state.mode === 'story' && animate && !state.reducedMotion) {
+    $('#story .story-content').animate([{ transform: 'translateY(8px)' }, { transform: 'translateY(0)' }], { duration: 340, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  }
+}
+function enterStory() {
+  if (savedStory) {
+    const story = savedStory; savedStory = null;
+    applyView(story.viewId); state.paused = story.paused; render(); return;
+  }
+  if (state.mode !== 'story') savedWork = structuredClone({ ...state, time: world.time, camera: world.pose() });
+  applyView(scenarios.find(item => item.presentation?.chapterId === 'stakes').id);
+}
+function exitStory() {
+  if (!savedWork) { applyView('world-approved-overview'); return; }
+  const restore = savedWork; savedWork = null; savedStory = null;
+  state = structuredClone(restore); emit('workspace.open', { workspaceId: state.workspace });
+  world.setPose(restore.camera, false); world.setSelection(state.selectedId); render({ resetTime: true });
+}
+function chapter(id) { applyView(scenarios.find(item => item.presentation?.chapterId === id).id); }
+function inspectStory() {
+  savedStory = structuredClone(state);
+  const target = { stakes: 'world-approved-overview', evidence: 'document-provenance-review', value: 'finance-same-portfolio', control: 'technical-process-trace', decision: 'declaration-audit-gate' }[state.chapter];
+  applyView(target);
+  announce('Inspecting the same fixtures. Use Story to return to the chapter; no business action occurred.');
+}
+function action(name, element) {
+  switch (name) {
+    case 'work': if (state.mode === 'story' || savedStory) exitStory(); break;
+    case 'story': enterStory(); break;
+    case 'exit-story': exitStory(); break;
+    case 'next': if (CHAPTERS.indexOf(state.chapter) < 4) chapter(CHAPTERS[CHAPTERS.indexOf(state.chapter) + 1]); break;
+    case 'back': if (CHAPTERS.indexOf(state.chapter) > 0) chapter(CHAPTERS[CHAPTERS.indexOf(state.chapter) - 1]); break;
+    case 'chapter': chapter(element.dataset.chapter); break;
+    case 'inspect-story': inspectStory(); break;
+    case 'focus': state.focus = !state.focus; render(); break;
+    case 'preview-motion': miniatures.setPaused(!miniatures.paused); render(); break;
+    case 'register-mode': select(state.selectedId?.startsWith('installation-') ? entityContext(scene, state.selectedId).shipment.id : state.selectedId?.startsWith('port-') ? 'shipment-026' : 'port-sines'); break;
+    case 'linked-shipment': {
+      const linked = entityContext(scene, state.selectedId).linkedShipments;
+      if (linked.length === 1) select(linked[0].id);
+      else showDetail('Linked shipments / choose explicit context', linked.length ? linked.map(ship => `<p><button data-select="${ship.id}">${ship.displayId} / ${escape(ship.product)}</button></p>`).join('') : '<p>No linked shipment is supplied for this entity.</p>');
+      break;
+    }
+    case 'show-atlas': applyView('world-approved-overview'); break;
+    case 'motion':
+      {
+      const pose = world.transition?.to ?? world.pose();
+      state.reducedMotion = !state.reducedMotion; world.pause(); state.paused = true;
+      world.setPose(pose, false); render(); break;
+      }
+    case 'pause': state.paused = !state.paused; world.lastRAF = null; render(); break;
+    case 'current': case 'history':
+      state.timeline = name; state.paused = true; state.time = 0;
+      emit('timeline.mode', { mode: name, time: state.time }); render({ resetTime: true });
+      if (name === 'history') announce('History shows the retained synthetic snapshot only. No historical tracking source is supplied.');
+      break;
+    case 'simulation':
+      if (!world.available) { announce('Simulation cannot render: the 3D capability is unavailable. No vessel movement is being shown.'); break; }
+      if (!world.canSimulate(state.selectedId)) { showDetail('Illustrative route unavailable', '<p>No complete illustrative maritime path is supplied for this selected context. No track or position is invented. Select a supported route or inspect the non-spatial shipment register.</p>'); break; }
+      if (state.timeline === 'simulation') { state.paused = !state.paused; state.time = world.time; }
+      else { state.timeline = 'simulation'; state.time = 0; state.paused = false; }
+      clearTimeout(notificationTimer); $('#notification').hidden = true;
+      world.lastRAF = null; emit('timeline.mode', { mode: 'simulation', time: state.time }); render({ resetTime: true }); break;
+    case 'source':
+      if (entityContext(scene, state.selectedId).shipment?.id !== 'shipment-026') {
+        showDetail('Source unavailable / no document is invented', '<p>No retained supplier source or source revision is supplied for this selected entity. The SHP-026 exhibit is not proof for another shipment.</p>'); break;
+      }
+      emit('document.open', { documentId: 'document-demo-026', version: 1, page: 2 });
+      if (element.dataset.sourceField && !['supplier', 'product', 'mass', 'origin', 'verifier'].includes(element.dataset.sourceField)) throw new Error('Unknown retained source field');
+      showDetail('Retained source / version 1 / page 2', sourcePage(element.dataset.sourceField)); break;
+    case 'trace':
+      if (entityContext(scene, state.selectedId).shipment?.id !== 'shipment-026') {
+        showDetail('Trace unavailable / no linked process is invented', '<p>The supplied DEMO-TRACE-026 belongs to SHP-026. No process trace is supplied for the selected shipment.</p>'); break;
+      }
+      emit('trace.open', { processId: 'DEMO-TRACE-026' }); applyView('technical-process-trace'); break;
+    case 'compare':
+      emit('scenario.compare', { baselineId: 'annual-baseline-hypothesis', scenarioId: 'scenario-finance-hypothesis' });
+      showDetail('Same annual portfolio / comparison assumptions', assumptions() + '<p>No recalculation, purchase or approval is executed.</p>'); break;
+    case 'finance-review':
+      emit('review.request', { artifactId: 'scenario-finance-hypothesis', revision: 3, role: 'finance-reviewer' });
+      showDetail('Finance review / preview not sent', '<p>Review requested as a typed UI intention only. No backend acknowledgment or approval is fabricated.</p><p>Finance review is not authorised declarant sign-off.</p>'); break;
+    case 'evidence-request':
+      if (entityContext(scene, state.selectedId).shipment?.id !== 'shipment-026') {
+        showDetail('Review preview blocked / source revision unknown', '<p>A supplied versioned source is required for this review contract. No retained source revision is supplied for the selected shipment. No document identity, revision or successful request is fabricated.</p>'); break;
+      }
+      emit('review.request', { artifactId: 'document-demo-026', revision: 1, role: 'supplier-evidence-team' });
+      showDetail('Evidence request / preview not sent', '<p>Owner: importer supplier-evidence team.</p><p>Request eligible verifier evidence for SHP-026. The actual route stays blocked; the default route needs domain review.</p>'); break;
+    case 'filing-gate':
+      emit('review.request', { artifactId: 'declaration-demo-2026', revision: 3, role: 'authorised-declarant' });
+      showDetail('Filing denied / sign-off missing', '<p>Annual declaration 2026, exact draft revision 3. Sign-off is not granted.</p><p>Simulated connector. No submission executed. Receipt absent.</p>'); break;
+    case 'tool-contract':
+      emit('trace.open', { processId: 'DEMO-TRACE-026' });
+      showDetail('Typed intent / not an executable tool command', '<pre class="trace-code">review.request\n{ artifactId: "declaration-demo-2026",\n  revision: 3,\n  role: "authorised-declarant" }\n\nBoundary: authorised sign-off on exact revision.\nOutcome: preview only / no receipt.</pre><p>Correlation: DEMO-TRACE-026 / retained source v1 / p.2.</p><p>Execution timestamp, retry key and backend acknowledgment: not supplied. This recorded UI intention is not a production tool execution.</p><p>Recovery: require exact-revision authority before filing; reconcile the receipt/idempotency state before any retry after an unknown outcome.</p>'); break;
+    case 'recovery': {
+      const recovery = RECOVERY_STATES.find(item => item.id === element.dataset.recovery);
+      if (!recovery) throw new Error('Unknown recovery state');
+      showDetail(`${escape(recovery.title)} / recovery boundary`, `<p><strong>${escape(recovery.text)}</strong></p><p>${escape(recovery.next)}</p><p>Illustrative state component, not a live backend result. Assigned reviewer, execution time and acknowledgment are not supplied.</p><p>No retry, source replacement, approval or receipt is executed by opening this plan.</p>`);
+      break;
+    }
+    case 'customs-review':
+      emit('review.request', { artifactId: 'declaration-demo-2026', revision: 3, role: 'customs-reconciler' });
+      showDetail('Reconciliation review / preview not sent', '<p>Compare the preserved supplier and customs records before proposing a correction. Customs line values, source revision, discrepancy amount and assigned reviewer are not supplied.</p><p>No customs record is changed and no mismatch is cleared. A versioned source and domain review are required.</p>'); break;
+    case 'correction': case 'impact-review':
+      emit('review.request', { artifactId: 'document-demo-026', revision: 1, role: 'domain-reviewer' });
+      showDetail('Audited change / preview only', '<p>Retain original v1 / page 2. Proposed correction requires review and a new immutable source revision. Nothing is overwritten.</p>'); break;
+    case 'select-alert': select(element.dataset.entity); break;
+    case 'close-dialog': dialog.close(); break;
+    case 'legacy-chapter': emit('story.chapter', { chapterId: element.dataset.chapter }); $('#legacy-claim').textContent = ({ exposure: 'Annual hypothesis, not payable liability.', cause: 'Verifier evidence is missing.', repair: 'Preview evidence request; not sent.', value: 'EUR 6m / 15% conditional annual potential.', control: 'Finance review is not declarant sign-off.', trust: 'Source to version to calculation to approval to receipt.' })[element.dataset.chapter]; break;
+    case 'inspector-overview': break;
+    case 'help': showDetail('Explore Carbon Harbor', '<p>Drag the atlas to orbit. Right-drag to pan. Scroll to zoom. Every map selection has a keyboard-accessible register equivalent.</p><p>Story uses Arrow keys, Space to pause and Escape to exit. Inspect context returns to the same fixtures.</p><p>All business actions are explicit view-only previews.</p>'); break;
+    case 'account': showDetail('Demo account / no production authority', '<p>Demo Iberia Imports / synthetic Lisbon importer.</p><p>No authenticated production account, finance approval or authorised declarant permission is connected.</p>'); break;
+    case 'settings': showDetail('Presentation and accessibility', `<p>Motion ${state.reducedMotion ? 'reduced' : 'enabled'}.</p><button data-action="motion" aria-pressed="${state.reducedMotion}">${state.reducedMotion ? 'Enable illustrative motion' : 'Reduce motion'}</button><p>Preferences apply only to this running demo. They do not change source data, approvals or the frozen evaluation contract.</p>`); break;
+    default: throw new Error(`Unknown control ${name}`);
+  }
+}
+async function start() {
+  const responses = await Promise.all(['scene.json', 'scenarios.json', 'land.json', 'terrain.bin', 'waterways.json'].map(async file => {
+    const response = await fetch(`./data/${file}`);
+    if (!response.ok) throw new Error(`Cannot load ${file}: HTTP ${response.status}`);
+    return file === 'terrain.bin' ? response.arrayBuffer() : response.json();
+  }));
+  scene = validateScene(responses[0]); scenarios = responses[1];
+  if (!Array.isArray(scenarios) || scenarios.length !== 20) throw new Error('Twenty canonical views are required');
+  state = initialState(scene, scenarios); state.reducedMotion = preference.matches;
+  const spatialCallbacks = {
+    select, reducedMotion: () => state.reducedMotion,
+    cameraChanged: pose => {
+      state.camera = pose;
+      if (!world?.transition) $('#camera-select').value = Object.entries(scene.cameraConventions.presets).find(([, expected]) => JSON.stringify(expected) === JSON.stringify(pose))?.[0] ?? '';
+    },
+    labelsChanged: (labels, simulation) => {
+      const progress = $('#simulation-progress');
+      progress.hidden = !simulation;
+      const restarting = simulation && simulation.loopIndex > 0 && simulation.elapsed < 1.2;
+      progress.classList.toggle('loop-restart', Boolean(restarting));
+      if (simulation) {
+        const text = `${restarting ? 'Rehearsal restarted / ' : ''}Illustrative loop: ${Math.round(simulation.progress * 100)}% / ${simulation.elapsed.toFixed(1)} of 22 s / repeats. Position unknown / no AIS.`;
+        if (progress.textContent !== text) progress.textContent = text;
+      }
+      const context = entityContext(scene, state.selectedId);
+      const shipment = context.shipment ?? (context.linkedShipments.length === 1 ? context.linkedShipments[0] : null);
+      const route = scene.routes.find(route => route.id === shipment?.routeId);
+      const caption = $('#story-spatial-context'), storyLeader = $('#story-link-leader');
+      const supplierPoint = labels.find(point => point.id === route?.from);
+      const hasStoryContext = state.mode === 'story' && state.chapter === 'evidence' && supplierPoint?.visible && supplierPoint.bounds && shipment?.id === 'shipment-026';
+      const harbor = app.dataset.storyHarbor === 'true';
+      caption.hidden = harbor ? false : !hasStoryContext;
+      storyLeader.hidden = harbor || !hasStoryContext;
+      if (hasStoryContext && !harbor) {
+        const rect = main.getBoundingClientRect();
+        const large = rect.width >= 1200;
+        const left = large ? rect.width * .56 : Math.min(rect.width - 284, Math.max(rect.width * .56, supplierPoint.bounds.right - rect.left + 20));
+        const top = large ? Math.max(24, Math.min(rect.height * .43, rect.height - caption.offsetHeight - 24)) : Math.max(24, Math.min(rect.height - 160, supplierPoint.y - rect.top - 26));
+        caption.style.left = `${left}px`; caption.style.top = `${top}px`;
+        const line = storyLeader.querySelector('line');
+        line.setAttribute('x1', supplierPoint.x - rect.left); line.setAttribute('y1', supplierPoint.y - rect.top);
+        line.setAttribute('x2', left); line.setAttribute('y2', top + 26);
+      }
+      const container = $('#map-labels'), rect = container.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const localRect = box => ({ left: box.left - rect.left, right: box.right - rect.left, top: box.top - rect.top, bottom: box.bottom - rect.top });
+      const obstacles = ['#register', '#inspector', '#atlas-controls', '.floating-summary', '#simulation-progress'].flatMap(selector =>
+        [...document.querySelectorAll(selector)].filter(item => item.getClientRects().length).map(item => localRect(item.getBoundingClientRect())));
+      obstacles.push(...labels.filter(point => point.visible && point.bounds).map(point => localRect(point.bounds)));
+      if (simulation?.marker.bounds) obstacles.push(localRect(simulation.marker.bounds));
+      const left = Math.max(18, $('#register').getClientRects().length ? $('#register').getBoundingClientRect().right - rect.left + 18 : 18);
+      const right = Math.min(rect.width - 18, $('#inspector').getClientRects().length ? $('#inspector').getBoundingClientRect().left - rect.left - 18 : rect.width - 18);
+      const labelById = new Map([...container.querySelectorAll('button')].map(item => [item.dataset.select, item]));
+      const leaders = $('#label-leaders'); leaders.replaceChildren();
+      const viewport = { width: rect.width, height: rect.height };
+      const ordered = [...labels].sort((a, b) => Number([route?.from, route?.to].includes(b.id)) - Number([route?.from, route?.to].includes(a.id)));
+      for (const point of ordered) {
+        let item = labelById.get(point.id);
+        if (!item) { item = document.createElement('button'); item.className = 'port-label'; item.dataset.select = point.id; item.textContent = point.name; container.append(item); }
+        const anchor = { x: point.x - rect.left, y: point.y - rect.top };
+        const outside = anchor.x < 0 || anchor.x > rect.width || anchor.y < 0 || anchor.y > rect.height || !point.visible;
+        const endpoint = state.mode === 'work' && [route?.from, route?.to].includes(point.id);
+        const text = `${endpoint ? point.id === route.from ? 'Origin / ' : 'Destination / ' : ''}${point.name}${endpoint && outside ? ' / off screen' : ''}`;
+        if (item.textContent !== text) item.textContent = text;
+        item.hidden = false;
+        const size = { width: item.offsetWidth, height: item.offsetHeight };
+        const edgeAnchor = { x: Math.max(left + size.width / 2, Math.min(right - size.width / 2, anchor.x)), y: Math.max(size.height + 36, Math.min(rect.height - 38, anchor.y)) };
+        const anchors = endpoint ? [outside ? edgeAnchor : anchor, edgeAnchor,
+          { x: (left + right) / 2, y: rect.height * .25 }, { x: (left + right) / 2, y: rect.height * .7 }] : [anchor];
+        const placement = placeBadge(anchors, size, obstacles, viewport, 240);
+        item.hidden = !placement || outside && !endpoint;
+        if (item.hidden) continue;
+        item.style.left = `${placement.left}px`; item.style.top = `${placement.top}px`;
+        obstacles.push(placement);
+        item.classList.toggle('edge-label', endpoint && outside);
+        item.title = endpoint && outside ? `${point.name}: endpoint outside this camera. Its direction is shown without moving the geographic anchor. No live position is inferred.` : point.name;
+        item.classList.toggle('selected', state.selectedId === point.id);
+        item.setAttribute('aria-label', `Select ${point.name}`);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', endpoint && outside ? edgeAnchor.x : anchor.x); line.setAttribute('y1', endpoint && outside ? edgeAnchor.y : anchor.y);
+        const leaderAnchor = endpoint && outside ? edgeAnchor : anchor;
+        line.setAttribute('x2', Math.max(placement.left, Math.min(placement.right, leaderAnchor.x)));
+        line.setAttribute('y2', Math.max(placement.top, Math.min(placement.bottom, leaderAnchor.y)));
+        line.classList.toggle('endpoint-leader', endpoint); leaders.append(line);
+      }
+    },
+  };
+  try {
+    world = new SpatialViewport($('#world'), scene, responses[2], decodeTerrain(responses[3]), spatialCallbacks, responses[4]);
+  } catch (error) {
+    if (!['THREE.WebGLRenderer: Error creating WebGL context.', 'THREE.WebGLRenderer: Error creating WebGL context with your selected attributes.'].includes(error.message)) throw error;
+    console.warn(`Spatial capability unavailable: ${error.message}`);
+    world = new UnavailableSpatialViewport($('#world'), scene, error.message);
+    $('#camera-select').disabled = true; $('[data-action=focus]').disabled = true;
+  }
+  miniatures = new MiniatureViews(scene, world.metrics.portModels ?? [], world.available, error => {
+    announce(`3D preview failed: ${error.message}`); console.error(error);
+  }, () => world.visible && Boolean(world.transition || (!world.paused && !state.reducedMotion)));
+  listen(storyDesktop, 'change', () => render());
+  $('#view-select').innerHTML = scenarios.map(item => `<option value="${item.id}">${escape(shortNames[item.id])}</option>`).join('');
+  $('#camera-select').innerHTML = '<option value="" disabled>Custom camera</option>' + Object.keys(scene.cameraConventions.presets).map(id => `<option value="${id}">${id.replaceAll('-', ' ')}</option>`).join('');
+  listen($('#entity-search'), 'submit', event => {
+    event.preventDefault();
+    const query = $('#search-input').value.trim().toLowerCase();
+    if (!query) { announce('Enter a shipment, supplier or port name to search the synthetic register.'); return; }
+    const candidates = [...scene.ports.map(port => ({ id: port.id, label: `${port.name} / ${port.country}` })),
+      ...scene.syntheticFixtures.shipments.map(ship => ({ id: ship.id, label: `${ship.displayId} / ${ship.product} / ${ship.supplier}` }))];
+    const matches = candidates.filter(item => item.label.toLowerCase().includes(query));
+    showDetail(`Synthetic register / ${matches.length} matches`, matches.length
+      ? matches.map(item => `<p><button data-search-select="${escape(item.id)}">${escape(item.label)}</button></p>`).join('')
+      : '<p>No matching entity exists in the supplied synthetic fixture. No external search or live AIS query was made.</p>');
+  });
+  listen(app, 'click', event => {
+    const element = event.target.closest('button,a.brand');
+    if (!element || element.disabled) return;
+    const start = performance.now();
+    try {
+      if (element.matches('a.brand')) { event.preventDefault(); applyView('world-approved-overview'); }
+      else if (element.dataset.searchSelect) {
+        dialog.close(); applyView('world-approved-overview'); select(element.dataset.searchSelect);
+      }
+      else if (element.dataset.select) { if (dialog.contains(element)) dialog.close(); select(element.dataset.select, event.detail === 0 ? 'keyboard' : 'control'); }
+      else if (element.dataset.workspace) {
+        const workspace = element.dataset.workspace;
+        const scenario = scenarioForWorkspace(scenarios, workspace);
+        if (scenario) applyView(scenario.id);
+        else if (workspace === 'Trade') { applyView('world-approved-overview'); state.workspace = 'Trade'; emit('workspace.open', { workspaceId: 'Trade' }); render(); }
+        else throw new Error(`No configured view for workspace ${workspace}`);
+      }
+      else if (element.dataset.layer) { state.layer = element.dataset.layer; emit('layer.select', { layerId: state.layer }); render(); }
+      else if (element.dataset.action) action(element.dataset.action, element);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const visibleAt = performance.now();
+        inputLog.push({ type: 'click', action: element.dataset.action ?? element.dataset.select ?? element.dataset.workspace ?? element.dataset.layer, source: event.detail === 0 ? 'keyboard' : 'pointer', at: start, visibleAt, latency: visibleAt - start });
+      }));
+    } catch (error) { announce(`Control failed: ${error.message}`); console.error(error); }
+  });
+  listen($('#view-select'), 'change', event => applyView(event.target.value));
+  listen(app, 'change', event => {
+    if (!event.target.matches('[data-register-filter]')) return;
+    if (!['all', 'planned', 'departed'].includes(event.target.value)) throw new Error('Unknown transport filter');
+    state.registerFilter = event.target.value; render();
+    app.querySelector('[data-register-filter]')?.focus({ preventScroll: true });
+  });
+  listen($('#camera-select'), 'change', event => {
+    emit('camera.preset', { presetId: event.target.value });
+    world.setPose(scene.cameraConventions.presets[event.target.value], true);
+  });
+  listen(document, 'keydown', event => {
+    if (dialog.open || ['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName) || state.mode !== 'story') return;
+    if (event.key === 'Escape') { event.preventDefault(); exitStory(); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); action('next'); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); action('back'); }
+    else if (event.code === 'Space') { event.preventDefault(); action('pause'); }
+  });
+  listen(preference, 'change', event => {
+    state.reducedMotion = event.matches; state.paused = true;
+    const pose = world.transition?.to ?? world.pose(); world.pause(); world.setPose(pose, false); render();
+  });
+  window.cityFramework = {
+    ready: true,
+    getState: () => structuredClone({ ...state, time: world.time, camera: world.available ? world.pose() : null, renderer: world.backend,
+      spatialAvailable: world.available, spatialFailure: world.reason ?? null,
+      cameraTransition: world.transition ? { started: world.transition.started, target: world.transition.to } : null,
+      simulationShipId: world.ship?.userData.entityId ?? null,
+      visibleRouteIds: world.visible && world.routes?.visible ? world.routes.children.filter(route => route.visible).map(route => route.userData.routeId) : [],
+      rendererPixelRatio: world.renderer?.getPixelRatio() ?? null, renderCount: world.metrics.renderCount, rafActive: world.metrics.rafActive,
+      listenerCount: world.metrics.listeners + listeners.length, rendererDisposed: world.metrics.rendererDisposed,
+      geometryDisposed: world.metrics.geometryDisposed, materialDisposed: world.metrics.materialDisposed,
+      disposed, triangles: world.renderer?.info.render.triangles ?? 0, intents, inputLog, worldMetrics: world.metrics, miniatures: miniatures.state() }),
+    pause: () => { state.paused = true; world.pause(); miniatures.setPaused(true); render(); },
+    dispose: () => { if (disposed) return; clearTimeout(notificationTimer); for (const remove of listeners.splice(0)) remove(); miniatures.dispose(); world.dispose(); disposed = true; },
+    validateIntent,
+    loadScene: value => {
+      const candidate = validateScene(value);
+      if (JSON.stringify(candidate) !== JSON.stringify(scene)) throw new Error('This bound demo accepts only its canonical scene; a different scene requires a new application instance');
+      world.setPose(candidate.cameraConventions.presets.overview, false); return { loaded: true, ports: candidate.ports.length };
+    },
+    projectEntity: id => {
+      const port = scene.ports.find(item => item.id === id);
+      if (!port) throw new Error('Entity has no spatial anchor');
+      return world.project(world.portAnchor(id));
+    },
+    marker: () => world.project(world.ship.position.toArray()),
+    capture: frame => {
+      if (typeof frame.time !== 'number' || frame.time < 0 || !Number.isFinite(frame.time)) throw new Error('Capture needs deterministic simulation time');
+      if (frame.scenarioId) applyView(frame.scenarioId, false);
+      else applyView('world-approved-overview', false);
+      state.selectedId = frame.selectedId ?? null; state.time = frame.time; state.paused = true;
+      if (frame.kind === 'animation' || frame.scenarioId === 'route-simulation-keyframes') state.timeline = 'simulation';
+      if (frame.camera) world.setPose(frame.camera, false);
+      miniatures.capture(frame.time);
+      world.setSelection(state.selectedId); render({ resetTime: true });
+      for (const selector of ['#register', '#inspector', '#workspace', '#story']) $(selector).scrollTop = 0;
+      return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    },
+  };
+  render(); app.setAttribute('aria-busy', 'false'); $('#loading').hidden = true;
+  const requested = new URLSearchParams(location.search).get('view');
+  if (requested) applyView(requested, false);
+}
+start().catch(error => {
+  $('#failure').hidden = false; $('#failure').textContent = `Carbon Harbor could not start: ${error.message}. No successful fallback is shown.`;
+  app.hidden = true; console.error(error);
+});

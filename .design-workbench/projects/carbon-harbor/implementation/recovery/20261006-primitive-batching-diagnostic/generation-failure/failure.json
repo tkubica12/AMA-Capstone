@@ -1,0 +1,10 @@
+{
+  "savedAt": "2026-10-06T02:22:32.028Z",
+  "error": "AssertionError3!==4 before output creation/browser launch.",
+  "cause": "Adapter incorrectly expected three textual paleMetal() call sites. Actual vessel has two:14rungs from nestedloops plus one antenna bar.",
+  "observedSourceLines": [
+    "    for (let rung = 0; rung < 7; rung++) box(group, [.08, .008, .018], [side * .25, .325 + rung * .034, -.79 + rung * .025], paleMetal());\r",
+    "  box(group, [.16, .013, .013], [0, 1.08, -.65], paleMetal());\r"
+  ],
+  "correction": "Assert both actual call sites and exactlytwo occurrences; create new02output. No production change."
+}

@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "scope": "User-directed autonomous supplemental development, not a restarted canonical acceptance run",
+  "startedAt": "2026-10-05T05:23:55.035Z",
+  "resumedAt": "2026-10-05T09:46:11.000Z",
+  "updatedAt": "2026-10-05T13:00:08.394Z",
+  "deadline": "2026-10-05T13:00:00.000Z",
+  "deadlineAuthority": "User extended the local stop time to 15:00 to allow a roughly one-hour pause",
+  "originalRun": {
+    "id": "48800438-6e68-4c84-9375-1a56a1a5af88",
+    "status": "CAPPED",
+    "reason": "ELAPSED_LIMIT",
+    "unchangedArtifactHash": "31f2ce7dea636b61f20437c74ef670447b69aa553ee21e6b3be23fed1d671ad1"
+  },
+  "baseline": "20261005-live-models",
+  "status": "STOPPED_AT_USER_DEADLINE",
+  "accepted": false,
+  "priorities": [
+    "Isolate GPU, shared-preview copy, shadows and draw-call costs with small controlled experiments",
+    "Improve terrain dimensional hierarchy without relaxing geometry budgets or approved camera contracts",
+    "Improve regional route readability and port/vessel craft",
+    "Retain independently criticized live snapshots and motion evidence"
+  ],
+  "experiments": [
+    {
+      "id": "01-bounded-relief",
+      "hypothesis": "Smooth domain-warped folds and regional foothills can increase actual surface relief without the previous global cusp-driven refinement explosion",
+      "status": "COMPONENT_CRITIQUE_COMPLETE",
+      "build": "six-hour-01-relief",
+      "baselineTriangles": 263481,
+      "candidateTriangles": 329383,
+      "maximumHeight": 2,
+      "unchangedGeometryTestsPassed": 10,
+      "limitation": "Fresh image-only critique preferred combined relief, lower fill and readable routes; terrain remains rounded and integrated acceptance is not established"
+    },
+    {
+      "id": "02-lighting",
+      "hypothesis": "Lower hemispheric fill, a lower key angle and restrained micro-normal noise expose the real relief instead of producing cloudy pigment",
+      "status": "ADOPTED_FROM_COMPONENT_COMPARISON",
+      "adapter": "six-hour-terrain-poc.mjs",
+      "authority": "Original PoC retained as modified responses; lower fill/key and restrained normal intensity integrated in candidate05"
+    },
+    {
+      "id": "03-route-width",
+      "hypothesis": "A true screen-space 2.5 CSS-pixel selected route stays legible where native WebGL single-pixel lines disappear",
+      "status": "ADOPTED_FROM_COMPONENT_COMPARISON",
+      "implementation": "Installed pinned Three.js Line2 helpers; paths, route height and depth testing preserved"
+    },
+    {
+      "id": "04-port-presence",
+      "hypothesis": "Trying the declared relative model scale before reduced fallback scales removes unnecessary shrinkage without weakening coastal clearance",
+      "status": "ADOPTED_FROM_COMPONENT_COMPARISON",
+      "unchangedBerthAndActualHullTestsPassed": 2
+    },
+    {
+      "id": "05-vessel-proportions",
+      "hypothesis": "Slender, lower superstructure proportions produce a cargo-carrier silhouette rather than a toy tug within conservative shared hull bounds",
+      "status": "INTEGRATED_PREVIEW_PASS",
+      "adapter": "six-hour-terrain-poc.mjs",
+      "authority": "Low-confidence critic preference for scale .7/.78; candidate05 integrates proportions with draft compensation, layered accommodation and cargo hardware"
+    },
+    {
+      "id": "06-integrated-render-cost",
+      "hypothesis": "Isolate shared-renderer copies, preview draw calls, shadows and procedural shaders before choosing a production performance repair",
+      "status": "DIAGNOSIS_COMPLETE_INTEGRATION_RETAINED",
+      "agentId": "b6a87f58-2893-4dcf-bc88-dd072247ac47",
+      "gpuCoordination": "Independent diagnostic helpers stopped before parent GPU validation",
+      "report": "tools\\ui-framework-tools\\output\\six-hour-perf-20261005\\report.json",
+      "observations": 56,
+      "recommendation": "Render all full-resolution scissored inset tiles before copying to destination 2D canvases",
+      "pairedDpr2P95Ms": {
+        "control": [
+          50,
+          41.7
+        ],
+        "batched": [
+          33.5,
+          33.5
+        ]
+      },
+      "limitation": "Diagnostic evidence binds retained F, not current terrain/routes or production integration; shared-host drift observed"
+    },
+    {
+      "id": "07-preview-batch-integration",
+      "status": "RETAINED_CHECKPOINT04",
+      "build": "six-hour-03-batched",
+      "unitTestsPassed": 22,
+      "implementation": "Native-resolution bounded tile batches with explicit individual-oversize and context-loss failure",
+      "attempts": [
+        {
+          "output": "six-hour-03-preview-check",
+          "status": "FAIL",
+          "reason": "Thirty-second initial preview wait expired; retained state shows first tile frame followed by a 31.8-second gap and later resumed rendering, without console errors"
+        },
+        {
+          "output": "six-hour-03-preview-check-retry",
+          "status": "PASS",
+          "scope": "Unchanged-artifact retry to distinguish a cold/shared-host stall from persistent failure"
+        }
+      ]
+    },
+    {
+      "id": "08-terrain-cast-shadows",
+      "status": "NOT_ADOPTED",
+      "authority": "Modified-response diagnostic only, not production",
+      "limitation": "Component critic found near-tie with no-cast-shadows variant and harsher black Story coastline; extra cost not justified"
+    },
+    {
+      "id": "09-coastal-grades",
+      "status": "GEOMETRY_PASS_COMPONENT_CAPTURED",
+      "build": "six-hour-06-coastal-grades",
+      "geometryTestsPassed": 10,
+      "hypothesis": "Broader smooth shore taper and installation foundation apron remove canyon-like banks without moving any geographic anchor",
+      "diagnostic": "six-hour-coastal-poc-01",
+      "limitation": "Full integrated smoke and capture inventory pending"
+    },
+    {
+      "id": "10-water-frequency",
+      "status": "LOW_SWELL_INTEGRATED_UNDER_TEST",
+      "diagnostic": "six-hour-coastal-poc-01",
+      "observation": "Eightfold frequency improves close-up wave scale but filters into nearly flat navy in regional overview",
+      "candidate": "Candidate08 threefold frequency was judged too flat regionally. Matched low/mid-swell PoCs restore restrained distant texture; candidate09 adds the low-amplitude larger scale only to the atlas, not the inset ocean."
+    },
+    {
+      "id": "11-story-illustration",
+      "status": "CHECKPOINT08_RETAINED",
+      "build": "six-hour-08-story-detail",
+      "hypothesis": "One linked true-3D installation detail makes the Evidence subject readable without changing the frozen geographic camera or adding unrelated operational controls",
+      "scope": "Evidence chapter only, shared Story Pause/Resume and reduced motion; other chapters contain no added model",
+      "modelTestsPassed": 9,
+      "retainedFailure": "Candidate07 getter was incorrectly nested inside sync, causing a browser parse failure; exact failing source/report retained under checkpoint08 attempts",
+      "critique": "Fresh image-only comparison prefers subject clarity; framing and repeated qualifications remain too heavy"
+    },
+    {
+      "id": "12-terrain-shape",
+      "status": "CAPTURED_NOT_ADOPTED",
+      "output": "six-hour-terrain-shape-poc-01",
+      "variants": [
+        "current",
+        "narrow",
+        "rounded-crest"
+      ],
+      "terrainTriangles": [
+        329383,
+        329152,
+        323291
+      ],
+      "finding": "Matched captures show only modest regional shape differences; none addresses the dominant mottled/pitted appearance sufficiently to justify adoption"
+    },
+    {
+      "id": "13-surface-hierarchy",
+      "status": "PREVIEW_PASS_RETAINED_INTERMEDIATE",
+      "build": "six-hour-09-surface-hierarchy",
+      "diagnostic": "six-hour-surface-poc-01",
+      "changes": [
+        "Restrained larger-scale atlas water normal",
+        "Separate hull/deck/cabin materials and visible waterline stripe",
+        "Static direction chevrons and stronger selected route",
+        "Less Story framing and only one visible model qualification"
+      ],
+      "rejected": "Radially masked compositing creates a ghosted image patch and was not adopted; intermediate lighter fill did not demonstrate enough benefit",
+      "actualHullAndWaterlineCoastTest": "PASS",
+      "limitation": "No full56-frame capture inventory for candidate09; candidate10 includes these changes with further pigment cleanup"
+    },
+    {
+      "id": "14-pigment-contrast",
+      "status": "CANDIDATE10_ALL_CAPTURES_RETAINED",
+      "build": "six-hour-10-clean-terrain",
+      "diagnostic": "six-hour-surface-poc-02",
+      "decision": "Lower fine strata contrast while retaining macro frequency; broader cloudy patches not adopted",
+      "unitTestsPassed": 23,
+      "preview": "PASS",
+      "smokeViewsPassed": 20,
+      "frozenAndNativeFrames": 56,
+      "independentVisualAcceptance": "NOT_RUN"
+    },
+    {
+      "id": "15-real-elevation",
+      "status": "CHECKPOINT11_RETAINED_COMPONENT_PREFERENCE",
+      "data": "six-hour-elevation-data-01",
+      "scope": "99 public Mapzen zoom5 Terrarium tiles; every source header identifies NOAA ETOPO1. Original bytes retained and derived coarse relief adopted in checkpoint11.",
+      "attempts": [
+        {
+          "id": "six-hour-elevation-poc-01",
+          "status": "FAIL",
+          "reason": "747265 triangles exceeded conservative600000 PoC ceiling; no relaxation"
+        },
+        {
+          "id": "six-hour-elevation-poc-02",
+          "status": "CAPTURED",
+          "triangles": 218101,
+          "finding": "Heavy0.3375-degree low-pass removes craters but flattens regional structure"
+        },
+        {
+          "id": "six-hour-elevation-poc-03",
+          "status": "CAPTURED",
+          "triangles": 448293,
+          "hypothesis": "Lighter0.1125-degree smoothing and stronger bounded height restore geographic ridge structure"
+        }
+      ],
+      "decision": "Adopted lightly smoothed PoC03 after fresh blinded preference; exact integrated terrain bytes match the viewed prototype. All26 unit tests and integrated checks passed; no canonical acceptance."
+    },
+    {
+      "id": "16-rehearsal-route-and-glare",
+      "status": "CHECKPOINT12_RETAINED",
+      "build": "six-hour-12-route-context",
+      "diagnostic": "six-hour-route-light-poc-01",
+      "decision": "Selected-only rehearsal route on non-Trade layers; lower atlas glare without changing inset water.",
+      "preview": "PASS",
+      "unitTestsPassed": 26,
+      "smokeViewsPassed": 20,
+      "frozenAndNativeFrames": 56
+    },
+    {
+      "id": "17-lighting-refinement",
+      "status": "NOT_ADOPTED",
+      "critique": "06",
+      "finding": "Only marginal preference; baseline light retained."
+    },
+    {
+      "id": "18-story-composition",
+      "status": "NOT_ADOPTED",
+      "finding": "Transparent cutaways and oversized frames did not establish a coherent improvement; compact fields remain diagnostic."
+    },
+    {
+      "id": "19-elevation-residual-normals",
+      "status": "NOT_ADOPTED",
+      "critique": "07",
+      "finding": "Marginal distinction; geometry hierarchy remained the main gap."
+    },
+    {
+      "id": "20-regional-relief",
+      "status": "CHECKPOINT13_RETAINED",
+      "critiques": [
+        "08",
+        "09"
+      ],
+      "build": "six-hour-13-regional-relief",
+      "sourceTiles": 308,
+      "gridStepDegrees": 0.05,
+      "decision": "Adopt reviewed regional ridge detail and bounded height compression; retain stated craft and performance limitations.",
+      "preview": "PASS",
+      "unitTestsPassed": 28,
+      "smokeViewsPassed": 20,
+      "frozenAndNativeFrames": 56
+    },
+    {
+      "id": "21-depth-order",
+      "status": "NOT_ADOPTED_DIAGNOSTIC_RETAINED",
+      "build": "six-hour-14-depth-order",
+      "decision": "Do not adopt before resolving3 differences in the integrated56-frame comparison",
+      "invalidFirstTimingAttemptRetained": true,
+      "rejectedShorelineRegressionRetained": true,
+      "unitTestsPassed": 28,
+      "smokeViewsPassed": 20,
+      "frozenAndNativeFrames": 56,
+      "ordinaryFramePacingImprovementEstablished": false
+    }
+  ],
+  "retainedDiagnostics": [
+    {
+      "output": "six-hour-terrain-poc-01",
+      "status": "PARTIAL_ADAPTER_FAILURE",
+      "completedVariants": [
+        "baseline",
+        "light-only",
+        "relief-only",
+        "relief-and-light",
+        "readability"
+      ],
+      "failure": "LF-only multiline source anchor did not match CRLF before terrain-shadow intervention; no production source changed"
+    },
+    {
+      "output": "six-hour-terrain-poc-02",
+      "status": "CAPTURED",
+      "completedVariants": [
+        "terrain-shadows",
+        "slender-vessel",
+        "long-vessel"
+      ],
+      "repair": "CRLF-safe explicit response replacement; original attempt retained"
+    },
+    {
+      "output": "six-hour-blind-01",
+      "status": "CRITIQUE_COMPLETE",
+      "agentId": "2a37ec57-1f76-4abd-9b9d-9b2b30fc33fc",
+      "mapping": "six-hour-blind-01-mapping.json",
+      "scope": "Anonymized actual PNGs and approved references only; supplemental component criticism",
+      "report": "six-hour-blind-01-critique.json",
+      "limitation": "Oversized approved direction required a retained aspect-preserving derivative; original image-load failure and supplement remain recorded"
+    },
+    {
+      "output": "six-hour-preview-presence-01/02/03",
+      "status": "SUSPECTED_FAILURE_NOT_REPRODUCED",
+      "finding": "Models present in raw pixels; control ship close-up decoded RGB bytes match original exactly. No renderer intervention adopted."
+    },
+    {
+      "path": "20261005-depth-order-diagnostic",
+      "candidate": "six-hour-14-depth-order",
+      "status": "NOT_ADOPTED",
+      "identicalFrames": 53,
+      "unresolvedFrames": 3,
+      "gpuCostReduced": true,
+      "ordinaryFramePacingImprovementEstablished": false
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "20261005-batched-atlas",
+      "build": "six-hour-04-batch-loss",
+      "status": "SUPPLEMENTAL_UNACCEPTED",
+      "frozenAndNativeFrames": 56,
+      "smokeViewsPassed": 20,
+      "previewLifecycle": "PASS",
+      "retainedFailure": "Smoke adapter omitted returning the asynchronous deterministic capture promise; unchanged artifact passed after the adapter was repaired",
+      "path": ".design-workbench\\projects\\carbon-harbor\\implementation\\recovery\\20261005-batched-atlas",
+      "live": "http://127.0.0.1:50750/snapshots/20261005-batched-atlas/index.html",
+      "video": "http://127.0.0.1:50750/watch/20261005-batched-atlas"
+    },
+    {
+      "id": "20261005-story-model",
+      "build": "six-hour-08-story-detail",
+      "status": "SUPPLEMENTAL_UNACCEPTED",
+      "frozenAndNativeFrames": 56,
+      "smokeViewsPassed": 20,
+      "previewLifecycle": "PASS",
+      "critique": "Fresh paired comparison prefers Story subject and ship craft; world appearance mixed",
+      "path": ".design-workbench\\projects\\carbon-harbor\\implementation\\recovery\\20261005-story-model",
+      "live": "http://127.0.0.1:50750/snapshots/20261005-story-model/index.html",
+      "video": "http://127.0.0.1:50750/watch/20261005-story-model"
+    },
+    {
+      "id": "20261005-surface-hierarchy",
+      "build": "six-hour-10-clean-terrain",
+      "status": "SUPPLEMENTAL_UNACCEPTED",
+      "frozenAndNativeFrames": 56,
+      "smokeViewsPassed": 20,
+      "previewLifecycle": "PASS"
+    },
+    {
+      "id": "20261005-elevation",
+      "build": "six-hour-11-elevation",
+      "status": "SUPPLEMENTAL_UNACCEPTED",
+      "frozenAndNativeFrames": 56,
+      "smokeViewsPassed": 20,
+      "previewLifecycle": "PASS",
+      "critique": "Fresh component preference, not integrated acceptance",
+      "live": "http://127.0.0.1:50750/snapshots/20261005-elevation/index.html",
+      "video": "http://127.0.0.1:50750/watch/20261005-elevation"
+    },
+    {
+      "id": "20261005-route-context",
+      "build": "six-hour-12-route-context",
+      "status": "SUPPLEMENTAL_UNACCEPTED",
+      "frozenAndNativeFrames": 56,
+      "smokeViewsPassed": 20,
+      "previewLifecycle": "PASS",
+      "critique": "Fresh focused craft diagnosis, not canonical acceptance",
+      "live": "http://127.0.0.1:50750/snapshots/20261005-route-context/index.html",
+      "video": "http://127.0.0.1:50750/watch/20261005-route-context"
+    },
+    {
+      "id": "20261005-regional-relief",
+      "build": "six-hour-13-regional-relief",
+      "status": "SUPPLEMENTAL_UNACCEPTED",
+      "frozenAndNativeFrames": 56,
+      "smokeViewsPassed": 20,
+      "previewLifecycle": "PASS",
+      "critique": "Fresh regional image-only comparison09, not canonical acceptance",
+      "live": "http://127.0.0.1:50750/snapshots/20261005-regional-relief/index.html",
+      "video": "http://127.0.0.1:50750/watch/20261005-regional-relief"
+    }
+  ],
+  "latestSupplementalCheckpoint": {
+    "id": "20261005-regional-relief",
+    "build": "six-hour-13-regional-relief",
+    "status": "SUPPLEMENTAL_UNACCEPTED",
+    "frozenAndNativeFrames": 56,
+    "smokeViewsPassed": 20,
+    "previewLifecycle": "PASS",
+    "critique": "Fresh regional image-only comparison09, not canonical acceptance",
+    "live": "http://127.0.0.1:50750/snapshots/20261005-regional-relief/index.html",
+    "video": "http://127.0.0.1:50750/watch/20261005-regional-relief"
+  },
+  "constraints": [
+    "No change to approved source specifications, calibration or old run",
+    "No canonical PASS or human acceptance inferred from supplemental tests",
+    "Preserve all attempts including failures",
+    "No commit or push without new explicit authorization",
+    "Stop starting new work at the deadline"
+  ],
+  "stoppedAt": "2026-10-05T13:00:08.394Z",
+  "stopReason": "No further implementation or diagnostic iteration; final evidence retention and handoff only"
+}

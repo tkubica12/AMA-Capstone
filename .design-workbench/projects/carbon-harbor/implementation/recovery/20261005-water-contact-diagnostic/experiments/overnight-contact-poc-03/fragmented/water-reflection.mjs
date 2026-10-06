@@ -1,0 +1,49 @@
+import * as THREE from 'three';
+import { Reflector } from './vendor/Reflector.js';
+
+export function waterReflection(water, strength = .36) {
+  const probe = new Reflector(new THREE.PlaneGeometry(1, 1), { textureWidth: 768, textureHeight: 768, multisample: 0, clipBias: .002 });
+  probe.rotation.x = -Math.PI / 2; probe.position.y = water.position.y; probe.updateMatrixWorld(true);
+  const matrix = { value: new THREE.Matrix4() }, texture = { value: probe.getRenderTarget().texture };
+  const compile = water.material.onBeforeCompile, cacheKey = water.material.customProgramCacheKey;
+  water.material.onBeforeCompile = shader => {
+    compile(shader);
+    shader.uniforms.harborReflection = texture; shader.uniforms.harborReflectionMatrix = matrix;
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
+      uniform sampler2D harborReflection;
+      uniform mat4 harborReflectionMatrix;`)
+      .replace('#include <opaque_fragment>', `
+        vec4 mirrorPosition = harborReflectionMatrix * vec4(waterPosition, 1.);
+        vec2 mirrorUv = mirrorPosition.xy / mirrorPosition.w;
+        mirrorUv += combined * vec2(.014, .008) + surfaceGradient(waterPosition.xz * vec2(11., 6.) + waterTime * .05) * vec2(.003, .0012);
+        vec4 reflected = texture2D(harborReflection, mirrorUv) * .4;
+        reflected += texture2D(harborReflection, mirrorUv + vec2(.0015, .0015)) * .15;
+        reflected += texture2D(harborReflection, mirrorUv + vec2(-.0015, .0015)) * .15;
+        reflected += texture2D(harborReflection, mirrorUv + vec2(.0015, -.0015)) * .15;
+        reflected += texture2D(harborReflection, mirrorUv - vec2(.0015, .0015)) * .15;
+        float facing = clamp(dot(normal, normalize(vViewPosition)), 0., 1.);
+        float fresnel = .06 + .94 * pow(1. - facing, 3.);
+        float reflectionWeight = reflected.a * ${strength.toFixed(3)} * (.32 + fresnel);
+        vec3 reflectedColor = reflected.rgb / max(reflected.a, .001);
+        outgoingLight = mix(outgoingLight, reflectedColor * vec3(.82, .93, 1.), reflectionWeight);
+        #include <opaque_fragment>`);
+  };
+  water.material.customProgramCacheKey = () => `${cacheKey()}-planar-${strength}`;
+  water.material.needsUpdate = true;
+  return {
+    update(renderer, scene, camera) {
+      const viewport = renderer.getViewport(new THREE.Vector4()), scissor = renderer.getScissor(new THREE.Vector4());
+      const scissorTest = renderer.getScissorTest(), background = scene.background;
+      const clearColor = renderer.getClearColor(new THREE.Color()), clearAlpha = renderer.getClearAlpha(), visible = water.visible;
+      try {
+        water.visible = false; scene.background = null; renderer.setClearColor('#000000', 0); renderer.setScissorTest(false);
+        probe.onBeforeRender(renderer, scene, camera);
+        matrix.value.copy(probe.material.uniforms.textureMatrix.value).multiply(probe.matrixWorld.clone().invert());
+      } finally {
+        water.visible = visible; scene.background = background; renderer.setClearColor(clearColor, clearAlpha);
+        renderer.setViewport(viewport); renderer.setScissor(scissor); renderer.setScissorTest(scissorTest);
+      }
+    },
+    dispose() { probe.geometry.dispose(); probe.dispose(); },
+  };
+}

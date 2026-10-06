@@ -1,0 +1,7 @@
+{
+  "recordedAt": "2026-10-06T01:38:59.293Z",
+  "stage": "Packaging before candidate files or browser captures",
+  "observedError": "ERR_FS_CP_EEXIST: recursive cp with errorOnExist=true rejected the newly pre-created empty destination directory.",
+  "unchanged": "Source09 and reviewed component files were not modified. Original empty artifact/package directories retained.",
+  "repair": "Let exclusive cp create its destination rather than mkdir first. Use new -02 artifact/package directories; initial evidence outputs were never created."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "ARCHIVE_INCOMPLETE",
+  "accepted": false,
+  "sourceBuild": "overnight-04-terminal-context",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "failure": "ENOENT copying overnight-terminal-context-blind-01-critique.json: the component reviewer claimed the structured JSON was saved, but that file is absent.",
+  "scope": "Partial first retention attempt. Existing deployment, captures and reports are preserved; this directory is not the completed preferred checkpoint.",
+  "repair": "Retain the original component agent response with explicit missing-output provenance, without manufacturing a structured critique. Publish the corrected archive in a new unique directory.",
+  "failedAdapter": "failed-publisher.mjs"
+}

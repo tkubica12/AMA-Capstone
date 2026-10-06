@@ -1,0 +1,383 @@
+{
+  "scope": "Supplemental connected-coast and shadow diagnostic; modest image-only preference, NOT promoted or integrated acceptance",
+  "savedAt": "2026-10-05T21:40:34.470Z",
+  "accepted": false,
+  "productionChanged": false,
+  "publishedCheckpointUnchanged": "20261005-receiving-hold",
+  "canonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "effectiveArtifactManifests": [
+    {
+      "variant": "control",
+      "file": "diagnostics\\context\\control\\effective-artifact-files.json",
+      "sha256": "657dd23f658e7ecfb6c4a242c91b452f3792a60fba76edb024b48a480c68c03d",
+      "files": 41
+    },
+    {
+      "variant": "district",
+      "file": "diagnostics\\context\\district\\effective-artifact-files.json",
+      "sha256": "d75f2901fb46e5b6d5d44d870f962eb2cca2ab5ae620d717fed95916364ae60e",
+      "files": 42
+    },
+    {
+      "variant": "broad-shadow",
+      "file": "diagnostics\\broad-shadow\\effective-artifact-files.json",
+      "sha256": "f033f00b27ba07d4aaf2032a30515e0c00db4b2098767321c9b95c37cd6e401f",
+      "files": 42
+    },
+    {
+      "variant": "fine-shadow",
+      "file": "diagnostics\\fine-shadow\\effective-artifact-files.json",
+      "sha256": "044f28cf5a7de9b3975850631c9a4027976a3259bb996ab89a85051be3acea24",
+      "files": 42
+    }
+  ],
+  "productionSourceChecks": [
+    {
+      "file": "app.mjs",
+      "sha256": "211b18ccb22e597f1925a71ce674470a9083284a33b48073de8369635a9abc09"
+    },
+    {
+      "file": "berth-detail.mjs",
+      "sha256": "9765bcf1072264e50d65b3b1eb4c095e7d23f4951a7c21ef84108dba9eb692dc"
+    },
+    {
+      "file": "elevation-grid.json",
+      "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+    },
+    {
+      "file": "elevation-regional-grid.json",
+      "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+    },
+    {
+      "file": "elevation.mjs",
+      "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+    },
+    {
+      "file": "index.html",
+      "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+    },
+    {
+      "file": "mesh-topology.mjs",
+      "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+    },
+    {
+      "file": "miniatures.mjs",
+      "sha256": "3b7ee448925cac409e96495b96ce055d378cb2f49b40d25ee347704b34a5a8b9"
+    },
+    {
+      "file": "model.mjs",
+      "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+    },
+    {
+      "file": "motion.mjs",
+      "sha256": "dc3bcd30fe8597639f8386f633e5727d7a1287458b7b1b3f3d38805efc7ad3ea"
+    },
+    {
+      "file": "preview-layout.mjs",
+      "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+    },
+    {
+      "file": "spatial-geometry.mjs",
+      "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+    },
+    {
+      "file": "styles.css",
+      "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+    },
+    {
+      "file": "terminal-ground.mjs",
+      "sha256": "bbef589e34043646aa0ad0e018b125808ae39c49ded13219ed1d5ca4487d7d4a"
+    },
+    {
+      "file": "terrain-data.mjs",
+      "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+    },
+    {
+      "file": "unavailable-world.mjs",
+      "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+    },
+    {
+      "file": "vessel-contract.mjs",
+      "sha256": "9635729379b9bf3af501bc885ed06c23e06beb66afa348dff00646adddda7f0d"
+    },
+    {
+      "file": "views.mjs",
+      "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+    },
+    {
+      "file": "water-reflection.mjs",
+      "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+    },
+    {
+      "file": "waterway-geometry.mjs",
+      "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+    },
+    {
+      "file": "world.mjs",
+      "sha256": "d8044c21e861eeb7c1c5d8844d3e546105cfb7b38d4fc0ed85da147cb945df1f"
+    }
+  ],
+  "decision": "Keep source07 published. Fresh23-image critic prefers A/C setting to controlB but ties expanded2048 shadowsA against sharper unexpandedC. Fresh16-image critic modestly prefers fine4096 candidateB to controlA and finds no clear foreground detail loss. Neither reaches reference craft. Native moving observations are adverse enough to require a bounded cost repair before integration; no performance equivalence or comfort claim.",
+  "changesTested": [
+    "Dry-port-only curved shoreline with real revetment, three supported secondary industrial plots and access roads. Hypothetical representative context, not surveyed site data. Existing foreground, camera and materials unchanged.",
+    "First lighting alternative expands only dry-port shadow bounds from+/-4 to+/-16, far20 to45, resolution1024 to2048. This halves world-space texel density and loses foreground shadow articulation.",
+    "Second alternative uses4096 for original world-space texel density and scales normalized depth bias by19.9/44.9. Shadow texture area is16x the old map; allocation/startup and rendering costs are not free."
+  ],
+  "evidence": {
+    "rawNativeFrames": 36,
+    "fullPageFrames": 12,
+    "exactRawRepeats": 12,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 2,
+    "independentGeometryConfigurations": 10,
+    "foundationCorners": 12,
+    "buildingOrTankSupportCorners": 24,
+    "roadSupportSamples": 39,
+    "shadowVariantsUseIdenticalContextGeometry": true,
+    "isolatedVesselPixelsExactlyUnchanged": true,
+    "critics": [
+      {
+        "file": "critique\\01\\critique.json",
+        "images": 23
+      },
+      {
+        "file": "critique\\02\\critique.json",
+        "images": 16
+      }
+    ],
+    "fullFrozenCycle": "NOT_RUN: candidate remains unpromoted pending cost repair",
+    "integratedSmokeAndLifecycle": "NOT_RUN: component support/capture checks are not full software acceptance"
+  },
+  "performance": {
+    "method": "ABBA native DPR2 moving insets/atlas/Story. Same base plus hash-verified coastal and4096 shadow overrides; no capture or recording while profiling. Shared-host observations, not causal equivalence or comfort.",
+    "trials": [
+      {
+        "variant": "control",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 206,
+          "p50": 16.799999999999272,
+          "p95": 49.899999999999636,
+          "max": 100.20000000000073
+        },
+        "miniature": {
+          "samples": 144,
+          "p50": 33.39999999999782,
+          "p95": 50,
+          "max": 100.20000000000073
+        },
+        "activeModels": 4,
+        "readyMilliseconds": 1917.1838
+      },
+      {
+        "variant": "control",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 83,
+          "p50": 66.5,
+          "p95": 116.5,
+          "max": 166.59999999999854
+        },
+        "miniature": {
+          "samples": 56,
+          "p50": 83.30000000000291,
+          "p95": 133.5,
+          "max": 166.59999999999854
+        },
+        "activeModels": 4,
+        "readyMilliseconds": 1917.1838
+      },
+      {
+        "variant": "control",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 225,
+          "p50": 16.700000000000728,
+          "p95": 50.099999999998545,
+          "max": 66.79999999999927
+        },
+        "miniature": {
+          "samples": 122,
+          "p50": 33.400000000001455,
+          "p95": 66.69999999999709,
+          "max": 66.90000000000146
+        },
+        "activeModels": 1,
+        "readyMilliseconds": 1917.1838
+      },
+      {
+        "variant": "candidate",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 149,
+          "p50": 33.30000000000109,
+          "p95": 50.100000000000364,
+          "max": 66.79999999999927
+        },
+        "miniature": {
+          "samples": 133,
+          "p50": 33.399999999999636,
+          "p95": 66.5,
+          "max": 66.79999999999927
+        },
+        "activeModels": 4,
+        "readyMilliseconds": 1346.2690999999977
+      },
+      {
+        "variant": "candidate",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 87,
+          "p50": 50.099999999998545,
+          "p95": 133.20000000000073,
+          "max": 133.60000000000036
+        },
+        "miniature": {
+          "samples": 58,
+          "p50": 83.30000000000109,
+          "p95": 133.40000000000146,
+          "max": 133.60000000000036
+        },
+        "activeModels": 4,
+        "readyMilliseconds": 1346.2690999999977
+      },
+      {
+        "variant": "candidate",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 140,
+          "p50": 33.39999999999782,
+          "p95": 66.60000000000218,
+          "max": 66.90000000000146
+        },
+        "miniature": {
+          "samples": 114,
+          "p50": 49.79999999999927,
+          "p95": 66.79999999999927,
+          "max": 67
+        },
+        "activeModels": 1,
+        "readyMilliseconds": 1346.2690999999977
+      },
+      {
+        "variant": "candidate",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 133,
+          "p50": 33.399999999999636,
+          "p95": 66.70000000000073,
+          "max": 83.5
+        },
+        "miniature": {
+          "samples": 116,
+          "p50": 33.5,
+          "p95": 66.80000000000018,
+          "max": 83.5
+        },
+        "activeModels": 4,
+        "readyMilliseconds": 1223.8972000000067
+      },
+      {
+        "variant": "candidate",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 79,
+          "p50": 50.20000000000073,
+          "p95": 150.1999999999989,
+          "max": 199.89999999999964
+        },
+        "miniature": {
+          "samples": 51,
+          "p50": 83.5,
+          "p95": 183.29999999999927,
+          "max": 216.5
+        },
+        "activeModels": 4,
+        "readyMilliseconds": 1223.8972000000067
+      },
+      {
+        "variant": "candidate",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 169,
+          "p50": 33.20000000000073,
+          "p95": 50.29999999999927,
+          "max": 66.89999999999782
+        },
+        "miniature": {
+          "samples": 110,
+          "p50": 49.89999999999782,
+          "p95": 66.79999999999927,
+          "max": 83.5
+        },
+        "activeModels": 1,
+        "readyMilliseconds": 1223.8972000000067
+      },
+      {
+        "variant": "control",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 156,
+          "p50": 16.899999999999636,
+          "p95": 66.69999999999982,
+          "max": 83.30000000000109
+        },
+        "miniature": {
+          "samples": 115,
+          "p50": 33.5,
+          "p95": 66.80000000000018,
+          "max": 83.30000000000109
+        },
+        "activeModels": 4,
+        "readyMilliseconds": 1230.5685999999987
+      },
+      {
+        "variant": "control",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 91,
+          "p50": 50,
+          "p95": 100,
+          "max": 133.5
+        },
+        "miniature": {
+          "samples": 58,
+          "p50": 83.29999999999927,
+          "p95": 133.3000000000011,
+          "max": 133.5
+        },
+        "activeModels": 4,
+        "readyMilliseconds": 1230.5685999999987
+      },
+      {
+        "variant": "control",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 198,
+          "p50": 16.799999999999272,
+          "p95": 50.099999999998545,
+          "max": 66.70000000000073
+        },
+        "miniature": {
+          "samples": 133,
+          "p50": 33.39999999999782,
+          "p95": 50.20000000000073,
+          "max": 67
+        },
+        "activeModels": 1,
+        "readyMilliseconds": 1230.5685999999987
+      }
+    ],
+    "observation": "Browserp95 installation control49.9/66.7ms vs candidate50.1/66.7; movingroute116.5/100 vs133.2/150.2; Story50.1/50.1 vs66.6/50.3. Story miniaturep50 shifts33.4/33.4 to49.8/49.9. Shared-host/order variance remains, but candidate is not proven cost-neutral and route/Story observations are adverse."
+  },
+  "reconstruction": "Copy base-deployment, then overlay the .mjs files named in the chosen diagnostic report.sources. Effective inventories include the ADDED coastal-district.mjs, not only replaced modules. Original capture adapters for2048 and4096 are retained in their diagnostic folders. Use normal local server/import map.",
+  "next": "One bounded performance hypothesis: batch only repeated unnamed coastal geometry using the existing batchDetails helper, preserving named support meshes. Capture fresh0/12/0 raw canvases and require exact comparison to the fine-shadow candidate, then repeat separate nativeDPR2 moving ABBA. Do not assume batching helps or close older unexplained image differences. If costs remain unacceptable, test bounded shadow coverage without sacrificing hero detail instead of silently lowering quality. Full56-frame20-view/lifecycle/motion evidence and a fresh integrated critic remain prerequisites to promotion.",
+  "limitations": [
+    "No new live deployment, human approval, canonical cycle, staging, commit or push.",
+    "Background cylinders/pointed caps, simple warehouses, abrupt terrain grading and model-edge shore remain visible craft liabilities.",
+    "Original vessel, water, material hierarchy and reference-quality4K craft remain unresolved."
+  ]
+}

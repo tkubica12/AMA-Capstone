@@ -1,0 +1,266 @@
+{
+  "status": "CAPTURED",
+  "scope": "Offline elevation residual shading experiment; vertex geometry, cameras, light and UI unchanged",
+  "artifact": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\six-hour-12-route-context",
+  "rawGridHash": "3c4d3d9c050c4155a792ab2fb8a877cde1005064bc743953411df32c4527bed4",
+  "smoothGridHash": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec",
+  "detailHash": "09f7c0c50951c81d021050356d3a2673b87ffd9a40b8ffce42de39f840cd2f0b",
+  "derivation": "Central differences of clamped raw minus smoothed elevation at0.00065scale, world-Z north inversion; residual slope clamped +/-0.45 and encoded RG8. Shore/foundation attenuation by actual vertex elevation.",
+  "variants": [
+    {
+      "id": "control",
+      "sourceSha256": "5c1a14a7d88c07e7f876188dc3c33d5bd1afec5f927b6fb00416468346159965",
+      "frames": [
+        {
+          "file": "control-world-approved-overview.png",
+          "sha256": "804e20acac00ce3a722cb67d785540e6cefa6a670f32e9e12435a4b209397587",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "triangles": 536664,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T11:40:05.113Z"
+        },
+        {
+          "file": "control-route-simulation-keyframes.png",
+          "sha256": "ac7a6d2f61ab0fa8a749845f5148e463163fcb781c38b36f4ce9b46360eca675",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "triangles": 537804,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T11:40:08.996Z"
+        },
+        {
+          "file": "control-world-port-angle.png",
+          "sha256": "784f3a2f72bdf9ce0610278777fcae4ce778399729614055705facef60968264",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "triangles": 511858,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T11:40:12.045Z"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "residual-half",
+      "sourceSha256": "a7d132f6f07da8e64591774e034103fd02e4807480e4f67309f8a9fa3dfcf4a7",
+      "frames": [
+        {
+          "file": "residual-half-world-approved-overview.png",
+          "sha256": "fc182d0a472af509d24f4c8418bf53fca1d73cd30f998164d1e8aa18cf4d6a4c",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "triangles": 536664,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T11:40:18.983Z"
+        },
+        {
+          "file": "residual-half-route-simulation-keyframes.png",
+          "sha256": "aa28ce4eb8ac961374ee2665d8f144c4c2a3f422b4299290a45a8278e8b5271f",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "triangles": 537804,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T11:40:22.877Z"
+        },
+        {
+          "file": "residual-half-world-port-angle.png",
+          "sha256": "bf827f6d58f1926e431888eecc6d396de0a2cd31442640aed2034b8a8b86decd",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "triangles": 511858,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T11:40:26.341Z"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "residual-full",
+      "sourceSha256": "03429d46ee7b20cf42b1f7d9cd6d47c49a4b52565f0ed5621553ccc1c7fa191e",
+      "frames": [
+        {
+          "file": "residual-full-world-approved-overview.png",
+          "sha256": "bc7b17c5e3cb3d1ef9f4e75233ff7ac33a5083dc9eeda7e48afd4a455bcbf52c",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "triangles": 536664,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T11:40:32.929Z"
+        },
+        {
+          "file": "residual-full-route-simulation-keyframes.png",
+          "sha256": "5ff8f4293d1d7adb258b0f7748c64ce4db967c6823d4ce9679f4d2cbc0ebfc5f",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "triangles": 537804,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T11:40:36.651Z"
+        },
+        {
+          "file": "residual-full-world-port-angle.png",
+          "sha256": "3f0eb3da3496a8eaaa8311ef18f8b2265a2e23bc980efdf901d618472e2090dc",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "triangles": 511858,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T11:40:39.831Z"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

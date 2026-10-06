@@ -1,0 +1,319 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+... Skipped lines
+
+  "import { createRequire } from 'node:module';\n" +
+    "import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';\n" +
+    "import { createHash } from 'node:crypto';\n" +
+    "import path from 'node:path';\n" +
+    "import assert from 'node:assert/strict';\n" +
+...
+    "      } ,'recessed-frames');\n" +
+-   '\n' +
+    '  report.checks.hullNormalContinuity = await page.evaluate(async () => {\n' +
+    '    const [THREE, { vessel }, { vesselOutline, VESSEL_BEVEL }] = await Promise.all([\n' +
+    "      import('three'), import('./world.mjs'), import('./vessel-contract.mjs'),\n" +
+    '    ]);\n' +
+    '    const checks = [];\n' +
+...
+    "        throw new Error('Bootstripe normals no longer derive from the hull');\n" +
++   '      checks.push({ detail, loading, vertices: attributes.po'... 45697 more characters
+-   '      checks.push({ detail, loading, vertices: attributes.p'... 45698 more characters
+
+    at file:///C:/Users/tokubica/.copilot/session-state/8732db78-731a-4321-94fd-3dee64537b69/files/overnight-source-proof-10.mjs:28:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: "import { createRequire } from 'node:module';\n" +
+    "import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';\n" +
+    "import { createHash } from 'node:crypto';\n" +
+    "import path from 'node:path';\n" +
+    "import assert from 'node:assert/strict';\n" +
+    "import { pathToFileURL } from 'node:url';\n" +
+    '\n' +
+    "const root = 'D:\\\\AMA-Capstone';\n" +
+    "const { startServer } = await import(pathToFileURL(path.join(root, 'tools', 'ui-framework-tools', 'scripts', 'server.mjs')));\n" +
+    "const require = createRequire(path.join(root, 'tools', 'ui-framework-tools', 'package.json'));\n" +
+    "const { chromium } = require('@playwright/test');\n" +
+    'const artifact = process.env.FRAMEWORK_ARTIFACT_ROOT, output = process.env.FRAMEWORK_OUTPUT;\n' +
+    "if (!artifact || !output || !path.isAbsolute(artifact) || !path.isAbsolute(output)) throw new Error('Explicit absolute artifact and new output roots are required');\n" +
+    'await mkdir(output, { recursive: false });\n' +
+    'const files = [];\n' +
+    'for (const relative of (await readdir(artifact, { recursive: true, withFileTypes: true })).filter(entry => entry.isFile()).map(entry => path.relative(artifact, path.join(entry.parentPath, entry.name))).sort()) {\n' +
+    "  files.push({ path: relative, sha256: createHash('sha256').update(await readFile(path.join(artifact, relative))).digest('hex') });\n" +
+    '}\n' +
+    "const report = { status: 'RUNNING', scope: 'Supplemental recovery checks, not canonical acceptance', artifact, files, errors: [], checks: {}, performance: [] };\n" +
+    "await writeFile(path.join(output, 'artifact-files.json'), JSON.stringify(files, null, 2));\n" +
+    'const server = await startServer({ root: artifact, port: 0 });\n' +
+    "const browser = await chromium.launch({ channel: 'msedge', headless: true });\n" +
+    'const url = `http://127.0.0.1:${server.address().port}`;\n' +
+    'let page;\n' +
+    'function observe(page) {\n' +
+    "  page.on('pageerror', error => report.errors.push(error.message));\n" +
+    "  page.on('console', message => { if (message.type() === 'error') report.errors.push(message.text()); });\n" +
+    '}\n' +
+    'const frame = (scenarioId, selectedId, time = 0) => ({ scenarioId, selectedId, time });\n' +
+    'const pixels = async selector => page.locator(selector).evaluate(canvas => canvas.toDataURL());\n' +
+    'const assertVesselPresence = async () => {\n' +
+    "  const fractions = await page.locator('canvas[data-model-kind=vessel]').evaluateAll(canvases => canvases.filter(canvas => canvas.getClientRects().length).map(canvas => {\n" +
+    "    const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);\n" +
+    '    let vesselPixels = 0;\n' +
+    '    for (let index = 0; index < data.length; index += 4) {\n' +
+    '      if (data[index] > data[index + 2] * .9 && data[index + 1] > 70) vesselPixels++;\n' +
+    '    }\n' +
+    '    return { id: canvas.dataset.modelId, fraction: vesselPixels / (data.length / 4) };\n' +
+    '  }));\n' +
+    "  assert.ok(fractions.length > 0, 'Expected visible vessel previews');\n" +
+    '  for (const { id, fraction } of fractions) assert.ok(fraction > .01, `${id} must contain its light/deck palette, not only moving blue water`);\n' +
+    '};\n' +
+    'const capture = async (value, name) => {\n' +
+    '  await page.evaluate(value => window.cityFramework.capture(value), value);\n' +
+    '  await page.waitForTimeout(150);\n' +
+    '  await page.screenshot({ path: path.join(output, `${name}.png`) });\n' +
+    '};\n' +
+    'try {\n' +
+    '  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });\n' +
+    '  page = await context.newPage(); observe(page);\n' +
+    '  await page.goto(url); await page.waitForFunction(() => window.cityFramework?.ready, null, { timeout: 60000 });\n' +
+    '  await page.waitForFunction(() => window.cityFramework.getState().miniatures.renders > 5);\n' +
+    '  const initial = await page.evaluate(() => window.cityFramework.getState());\n' +
+    '      report.checks.bridgeGlazing=await page.evaluate(async variantId=>{\n' +
+    "        const THREE=await import('three'),{vessel}=await import('./world.mjs');\n" +
+    '        const checks=[];\n' +
+    '        for(const detail of [false,true])for(const loading of [false,true]){\n' +
+    "          const model=vessel('#244452',{detail,loading}),group=model.children[0];\n" +
+    '          const panes=[];\n' +
+    '          model.traverse(object=>{\n' +
+    '            if(!object.isMesh)return;\n' +
+    "            if(object.name==='bridge-window-glass'||object.material.color?.getHexString()==='8ab4bd')panes.push(object);\n" +
+    '          });\n' +
+    '          let paneCount=0;const offsets=[];\n' +
+    '          for(const pane of panes){\n' +
+    '            pane.geometry.computeBoundingBox();\n' +
+    '            const matrix=new THREE.Matrix4();\n' +
+    '            for(let i=0;i<pane.count;i++){\n' +
+    '              pane.getMatrixAt(i,matrix);const center=new THREE.Vector3().setFromMatrixPosition(matrix);\n' +
+    '              const box=pane.geometry.boundingBox.clone().applyMatrix4(matrix);paneCount++;\n' +
+    '              const front=Math.abs(center.x)<.21;\n' +
+    '              const offset=front?box.min.z+.455:Math.abs(center.x)-(box.max.x-box.min.x)/2-.235;\n' +
+    '              offsets.push(offset);\n' +
+    "              if(variantId==='control'&&Math.abs(offset-(front?.025:.0095))>1e-6)throw new Error('Original stand-off diagnosis differs');\n" +
+    "              if(variantId==='flush-placement'&&Math.abs(offset-.0005)>1e-6)throw new Error('Pane not attached');\n" +
+    "              if(variantId==='recessed-frames'){\n" +
+    "                if(Math.abs(offset-.0015)>1e-6)throw new Error('Inset pane depth differs');\n" +
+    "                const frame=group.getObjectByName('bridge-window-frame'),gasket=group.getObjectByName('bridge-window-gasket');\n" +
+    "                if(!frame||!gasket||frame.count!==pane.count||gasket.count!==pane.count)throw new Error('Frame/pane instance mismatch');\n" +
+    '                frame.getMatrixAt(i,matrix);\n' +
+    '                const inverse=matrix.clone().invert();\n' +
+    '                const local=center.clone().applyMatrix4(inverse);\n' +
+    "                if(Math.abs(local.x)>1e-6||Math.abs(local.y)>1e-6||Math.abs(local.z-.001)>1e-6)throw new Error('Pane not inside aperture');\n" +
+    '                const ray=new THREE.Raycaster(new THREE.Vector3(0,0,.02),new THREE.Vector3(0,0,-1),0,.04);\n' +
+    '                for(const rim of [frame,gasket]){\n' +
+    '                  const mesh=new THREE.Mesh(rim.geometry,rim.material);mesh.updateMatrixWorld();\n' +
+    "                  if(ray.intersectObject(mesh).length)throw new Error('Window center aperture obstructed');\n" +
+    '                }\n' +
+    '                if(front){\n' +
+    "                  if(box.min.x<-.213-1e-6||box.max.x>.213+1e-6)throw new Error('Front pane beyond cabin flat face');\n" +
+    "                }else if(box.min.z<-.703-1e-6||box.max.z>-.477+1e-6)throw new Error('Side pane beyond cabin flat face');\n" +
+    '              }\n' +
+    '            }\n' +
+    '          }\n' +
+    "          if(paneCount!==(detail?15:7))throw new Error('Missing navigation panes');\n" +
+    '          checks.push({detail,loading,paneCount,minWallOffset:Math.min(...offsets),maxWallOffset:Math.max(...offsets)});\n' +
+    '          const geometries=new Set(),materials=new Set();\n' +
+    '          model.traverse(object=>{if(object.isInstancedMesh)object.dispose();if(object.geometry)geometries.add(object.geometry);if(object.material)materials.add(object.material);});\n' +
+    '          geometries.forEach(geometry=>geometry.dispose());materials.forEach(material=>material.dispose());\n' +
+    '        }\n' +
+    '        return checks;\n' +
+    "      } ,'recessed-frames');\n" +
+    '  report.checks.hullNormalContinuity = await page.evaluate(async () => {\n' +
+    '    const [THREE, { vessel }, { vesselOutline, VESSEL_BEVEL }] = await Promise.all([\n' +
+    "      import('three'), import('./world.mjs'), import('./vessel-contract.mjs'),\n" +
+    '    ]);\n' +
+    '    const checks = [];\n' +
+    '    for (const detail of [false, true]) for (const loading of [false, true]) {\n' +
+    "      const model = vessel('#244452', { detail, loading }), group = model.children[0];\n" +
+    "      const hull = group.children.find(object => object.geometry?.parameters?.options?.depth === .22 && object.material.color.getHexString() === '244452');\n" +
+    "      if (!hull) throw new Error('Actual hull mesh was not found');\n" +
+    '      const reference = new THREE.ExtrudeGeometry(new THREE.Shape(vesselOutline().map(point => new THREE.Vector2(...point))),\n' +
+    '        { depth: .22, bevelEnabled: true, bevelSize: VESSEL_BEVEL, bevelThickness: .045, bevelSegments: detail ? 4 : 2, steps: 1 });\n' +
+    '      reference.rotateX(-Math.PI / 2); reference.rotateY(Math.PI);\n' +
+    '      const attributes = hull.geometry.attributes, expected = reference.attributes;\n' +
+    "      for (const name of Object.keys(expected).filter(name => name !== 'normal')) {\n" +
+    '        if (attributes[name].array.length !== expected[name].array.length ||\n' +
+    '          attributes[name].array.some((value, index) => value !== expected[name].array[index]))\n' +
+    "          throw new Error('Hull non-normal attribute changed: ' + name);\n" +
+    '      }\n' +
+    '      let changed = 0, maxUnitError = 0, minOriginalDot = 1;\n' +
+    '      for (let i = 0; i < attributes.normal.count; i++) {\n' +
+    '        const actual = new THREE.Vector3().fromBufferAttribute(attributes.normal, i);\n' +
+    '        const before = new THREE.Vector3().fromBufferAttribute(expected.normal, i);\n' +
+    "        if (![actual.x, actual.y, actual.z].every(Number.isFinite)) throw new Error('Non-finite hull normal');\n" +
+    '        maxUnitError = Math.max(maxUnitError, Math.abs(actual.length() - 1));\n' +
+    '        minOriginalDot = Math.min(minOriginalDot, actual.dot(before));\n' +
+    '        if (actual.distanceTo(before) > .00001) changed++;\n' +
+    '      }\n' +
+    '      const scaled = reference.clone(); scaled.scale(1000, 1000, 1000);\n' +
+    '      const welds = new Map();\n' +
+    '      for (let i = 0; i < scaled.attributes.position.count; i++) {\n' +
+    '        const point = new THREE.Vector3().fromBufferAttribute(scaled.attributes.position, i);\n' +
+    "        const key = point.toArray().map(value => Math.trunc(value * (1 + 1e-10) * 100)).join(',');\n" +
+    '        if (welds.has(key) && welds.get(key).distanceTo(point) > .0001)\n' +
+    "          throw new Error('Normal-source weld grid collapsed distinct hull positions');\n" +
+    '        welds.set(key, point);\n' +
+    '      }\n' +
+    "      const stripe = group.children.find(object => object.geometry?.parameters?.options?.depth === .22 && object.material.color.getHexString() === '713c31');\n" +
+    '      if (detail && (!stripe || stripe.geometry.attributes.normal.array.some((value, i) => value !== attributes.normal.array[i])))\n' +
+    "        throw new Error('Bootstripe normals no longer derive from the hull');\n" +
+    '      checks.push({ detail, loading, vertices: attributes.po'... 45697 more characters,
+  expected: "import { createRequire } from 'node:module';\n" +
+    "import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';\n" +
+    "import { createHash } from 'node:crypto';\n" +
+    "import path from 'node:path';\n" +
+    "import assert from 'node:assert/strict';\n" +
+    "import { pathToFileURL } from 'node:url';\n" +
+    '\n' +
+    "const root = 'D:\\\\AMA-Capstone';\n" +
+    "const { startServer } = await import(pathToFileURL(path.join(root, 'tools', 'ui-framework-tools', 'scripts', 'server.mjs')));\n" +
+    "const require = createRequire(path.join(root, 'tools', 'ui-framework-tools', 'package.json'));\n" +
+    "const { chromium } = require('@playwright/test');\n" +
+    'const artifact = process.env.FRAMEWORK_ARTIFACT_ROOT, output = process.env.FRAMEWORK_OUTPUT;\n' +
+    "if (!artifact || !output || !path.isAbsolute(artifact) || !path.isAbsolute(output)) throw new Error('Explicit absolute artifact and new output roots are required');\n" +
+    'await mkdir(output, { recursive: false });\n' +
+    'const files = [];\n' +
+    'for (const relative of (await readdir(artifact, { recursive: true, withFileTypes: true })).filter(entry => entry.isFile()).map(entry => path.relative(artifact, path.join(entry.parentPath, entry.name))).sort()) {\n' +
+    "  files.push({ path: relative, sha256: createHash('sha256').update(await readFile(path.join(artifact, relative))).digest('hex') });\n" +
+    '}\n' +
+    "const report = { status: 'RUNNING', scope: 'Supplemental recovery checks, not canonical acceptance', artifact, files, errors: [], checks: {}, performance: [] };\n" +
+    "await writeFile(path.join(output, 'artifact-files.json'), JSON.stringify(files, null, 2));\n" +
+    'const server = await startServer({ root: artifact, port: 0 });\n' +
+    "const browser = await chromium.launch({ channel: 'msedge', headless: true });\n" +
+    'const url = `http://127.0.0.1:${server.address().port}`;\n' +
+    'let page;\n' +
+    'function observe(page) {\n' +
+    "  page.on('pageerror', error => report.errors.push(error.message));\n" +
+    "  page.on('console', message => { if (message.type() === 'error') report.errors.push(message.text()); });\n" +
+    '}\n' +
+    'const frame = (scenarioId, selectedId, time = 0) => ({ scenarioId, selectedId, time });\n' +
+    'const pixels = async selector => page.locator(selector).evaluate(canvas => canvas.toDataURL());\n' +
+    'const assertVesselPresence = async () => {\n' +
+    "  const fractions = await page.locator('canvas[data-model-kind=vessel]').evaluateAll(canvases => canvases.filter(canvas => canvas.getClientRects().length).map(canvas => {\n" +
+    "    const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);\n" +
+    '    let vesselPixels = 0;\n' +
+    '    for (let index = 0; index < data.length; index += 4) {\n' +
+    '      if (data[index] > data[index + 2] * .9 && data[index + 1] > 70) vesselPixels++;\n' +
+    '    }\n' +
+    '    return { id: canvas.dataset.modelId, fraction: vesselPixels / (data.length / 4) };\n' +
+    '  }));\n' +
+    "  assert.ok(fractions.length > 0, 'Expected visible vessel previews');\n" +
+    '  for (const { id, fraction } of fractions) assert.ok(fraction > .01, `${id} must contain its light/deck palette, not only moving blue water`);\n' +
+    '};\n' +
+    'const capture = async (value, name) => {\n' +
+    '  await page.evaluate(value => window.cityFramework.capture(value), value);\n' +
+    '  await page.waitForTimeout(150);\n' +
+    '  await page.screenshot({ path: path.join(output, `${name}.png`) });\n' +
+    '};\n' +
+    'try {\n' +
+    '  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });\n' +
+    '  page = await context.newPage(); observe(page);\n' +
+    '  await page.goto(url); await page.waitForFunction(() => window.cityFramework?.ready, null, { timeout: 60000 });\n' +
+    '  await page.waitForFunction(() => window.cityFramework.getState().miniatures.renders > 5);\n' +
+    '  const initial = await page.evaluate(() => window.cityFramework.getState());\n' +
+    '      report.checks.bridgeGlazing=await page.evaluate(async variantId=>{\n' +
+    "        const THREE=await import('three'),{vessel}=await import('./world.mjs');\n" +
+    '        const checks=[];\n' +
+    '        for(const detail of [false,true])for(const loading of [false,true]){\n' +
+    "          const model=vessel('#244452',{detail,loading}),group=model.children[0];\n" +
+    '          const panes=[];\n' +
+    '          model.traverse(object=>{\n' +
+    '            if(!object.isMesh)return;\n' +
+    "            if(object.name==='bridge-window-glass'||object.material.color?.getHexString()==='8ab4bd')panes.push(object);\n" +
+    '          });\n' +
+    '          let paneCount=0;const offsets=[];\n' +
+    '          for(const pane of panes){\n' +
+    '            pane.geometry.computeBoundingBox();\n' +
+    '            const matrix=new THREE.Matrix4();\n' +
+    '            for(let i=0;i<pane.count;i++){\n' +
+    '              pane.getMatrixAt(i,matrix);const center=new THREE.Vector3().setFromMatrixPosition(matrix);\n' +
+    '              const box=pane.geometry.boundingBox.clone().applyMatrix4(matrix);paneCount++;\n' +
+    '              const front=Math.abs(center.x)<.21;\n' +
+    '              const offset=front?box.min.z+.455:Math.abs(center.x)-(box.max.x-box.min.x)/2-.235;\n' +
+    '              offsets.push(offset);\n' +
+    "              if(variantId==='control'&&Math.abs(offset-(front?.025:.0095))>1e-6)throw new Error('Original stand-off diagnosis differs');\n" +
+    "              if(variantId==='flush-placement'&&Math.abs(offset-.0005)>1e-6)throw new Error('Pane not attached');\n" +
+    "              if(variantId==='recessed-frames'){\n" +
+    "                if(Math.abs(offset-.0015)>1e-6)throw new Error('Inset pane depth differs');\n" +
+    "                const frame=group.getObjectByName('bridge-window-frame'),gasket=group.getObjectByName('bridge-window-gasket');\n" +
+    "                if(!frame||!gasket||frame.count!==pane.count||gasket.count!==pane.count)throw new Error('Frame/pane instance mismatch');\n" +
+    '                frame.getMatrixAt(i,matrix);\n' +
+    '                const inverse=matrix.clone().invert();\n' +
+    '                const local=center.clone().applyMatrix4(inverse);\n' +
+    "                if(Math.abs(local.x)>1e-6||Math.abs(local.y)>1e-6||Math.abs(local.z-.001)>1e-6)throw new Error('Pane not inside aperture');\n" +
+    '                const ray=new THREE.Raycaster(new THREE.Vector3(0,0,.02),new THREE.Vector3(0,0,-1),0,.04);\n' +
+    '                for(const rim of [frame,gasket]){\n' +
+    '                  const mesh=new THREE.Mesh(rim.geometry,rim.material);mesh.updateMatrixWorld();\n' +
+    "                  if(ray.intersectObject(mesh).length)throw new Error('Window center aperture obstructed');\n" +
+    '                }\n' +
+    '                if(front){\n' +
+    "                  if(box.min.x<-.213-1e-6||box.max.x>.213+1e-6)throw new Error('Front pane beyond cabin flat face');\n" +
+    "                }else if(box.min.z<-.703-1e-6||box.max.z>-.477+1e-6)throw new Error('Side pane beyond cabin flat face');\n" +
+    '              }\n' +
+    '            }\n' +
+    '          }\n' +
+    "          if(paneCount!==(detail?15:7))throw new Error('Missing navigation panes');\n" +
+    '          checks.push({detail,loading,paneCount,minWallOffset:Math.min(...offsets),maxWallOffset:Math.max(...offsets)});\n' +
+    '          const geometries=new Set(),materials=new Set();\n' +
+    '          model.traverse(object=>{if(object.isInstancedMesh)object.dispose();if(object.geometry)geometries.add(object.geometry);if(object.material)materials.add(object.material);});\n' +
+    '          geometries.forEach(geometry=>geometry.dispose());materials.forEach(material=>material.dispose());\n' +
+    '        }\n' +
+    '        return checks;\n' +
+    "      } ,'recessed-frames');\n" +
+    '\n' +
+    '  report.checks.hullNormalContinuity = await page.evaluate(async () => {\n' +
+    '    const [THREE, { vessel }, { vesselOutline, VESSEL_BEVEL }] = await Promise.all([\n' +
+    "      import('three'), import('./world.mjs'), import('./vessel-contract.mjs'),\n" +
+    '    ]);\n' +
+    '    const checks = [];\n' +
+    '    for (const detail of [false, true]) for (const loading of [false, true]) {\n' +
+    "      const model = vessel('#244452', { detail, loading }), group = model.children[0];\n" +
+    "      const hull = group.children.find(object => object.geometry?.parameters?.options?.depth === .22 && object.material.color.getHexString() === '244452');\n" +
+    "      if (!hull) throw new Error('Actual hull mesh was not found');\n" +
+    '      const reference = new THREE.ExtrudeGeometry(new THREE.Shape(vesselOutline().map(point => new THREE.Vector2(...point))),\n' +
+    '        { depth: .22, bevelEnabled: true, bevelSize: VESSEL_BEVEL, bevelThickness: .045, bevelSegments: detail ? 4 : 2, steps: 1 });\n' +
+    '      reference.rotateX(-Math.PI / 2); reference.rotateY(Math.PI);\n' +
+    '      const attributes = hull.geometry.attributes, expected = reference.attributes;\n' +
+    "      for (const name of Object.keys(expected).filter(name => name !== 'normal')) {\n" +
+    '        if (attributes[name].array.length !== expected[name].array.length ||\n' +
+    '          attributes[name].array.some((value, index) => value !== expected[name].array[index]))\n' +
+    "          throw new Error('Hull non-normal attribute changed: ' + name);\n" +
+    '      }\n' +
+    '      let changed = 0, maxUnitError = 0, minOriginalDot = 1;\n' +
+    '      for (let i = 0; i < attributes.normal.count; i++) {\n' +
+    '        const actual = new THREE.Vector3().fromBufferAttribute(attributes.normal, i);\n' +
+    '        const before = new THREE.Vector3().fromBufferAttribute(expected.normal, i);\n' +
+    "        if (![actual.x, actual.y, actual.z].every(Number.isFinite)) throw new Error('Non-finite hull normal');\n" +
+    '        maxUnitError = Math.max(maxUnitError, Math.abs(actual.length() - 1));\n' +
+    '        minOriginalDot = Math.min(minOriginalDot, actual.dot(before));\n' +
+    '        if (actual.distanceTo(before) > .00001) changed++;\n' +
+    '      }\n' +
+    '      const scaled = reference.clone(); scaled.scale(1000, 1000, 1000);\n' +
+    '      const welds = new Map();\n' +
+    '      for (let i = 0; i < scaled.attributes.position.count; i++) {\n' +
+    '        const point = new THREE.Vector3().fromBufferAttribute(scaled.attributes.position, i);\n' +
+    "        const key = point.toArray().map(value => Math.trunc(value * (1 + 1e-10) * 100)).join(',');\n" +
+    '        if (welds.has(key) && welds.get(key).distanceTo(point) > .0001)\n' +
+    "          throw new Error('Normal-source weld grid collapsed distinct hull positions');\n" +
+    '        welds.set(key, point);\n' +
+    '      }\n' +
+    "      const stripe = group.children.find(object => object.geometry?.parameters?.options?.depth === .22 && object.material.color.getHexString() === '713c31');\n" +
+    '      if (detail && (!stripe || stripe.geometry.attributes.normal.array.some((value, i) => value !== attributes.normal.array[i])))\n' +
+    "        throw new Error('Bootstripe normals no longer derive from the hull');\n" +
+    '      checks.push({ detail, loading, vertices: attributes.p'... 45698 more characters,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.17.0

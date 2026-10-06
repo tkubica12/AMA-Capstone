@@ -1,0 +1,45 @@
+export const eased = t => t * t * (3 - 2 * t);
+export function interpolatePose(from, to, progress) {
+  const t = eased(Math.max(0, Math.min(1, progress)));
+  if (t === 0) return structuredClone(from);
+  if (t === 1) return structuredClone(to);
+  const spherical = pose => {
+    const [x, y, z] = pose.position.map((value, index) => value - pose.target[index]), radius = Math.hypot(x, y, z);
+    if (radius === 0) throw new Error('Camera position must differ from its target');
+    return { radius, phi: Math.acos(Math.max(-1, Math.min(1, y / radius))), theta: Math.atan2(x, z) };
+  };
+  const a = spherical(from), b = spherical(to), mix = (x, y) => x + (y - x) * t;
+  const target = from.target.map((value, index) => mix(value, to.target[index]));
+  const theta = a.theta + Math.atan2(Math.sin(b.theta - a.theta), Math.cos(b.theta - a.theta)) * t;
+  const phi = mix(a.phi, b.phi), radius = mix(a.radius, b.radius), horizontal = radius * Math.sin(phi);
+  return {
+    position: [target[0] + horizontal * Math.sin(theta), target[1] + radius * Math.cos(phi), target[2] + horizontal * Math.cos(theta)],
+    target,
+    zoom: from.zoom + (to.zoom - from.zoom) * t,
+  };
+}
+export function noise(x, y) {
+  const hash = (a, b) => {
+    const value = Math.sin(a * 127.1 + b * 311.7) * 43758.5453123;
+    return value - Math.floor(value);
+  };
+  const ix = Math.floor(x), iy = Math.floor(y), fx = eased(x - ix), fy = eased(y - iy);
+  const a = hash(ix, iy) * (1 - fx) + hash(ix + 1, iy) * fx;
+  const b = hash(ix, iy + 1) * (1 - fx) + hash(ix + 1, iy + 1) * fx;
+  return a * (1 - fy) + b * fy;
+}
+export function relief(lon, lat) {
+  let height = elevationAt(lon, lat);
+  const [west, south, east, north] = regionalElevation.bounds;
+  if (lon > west && lon < east && lat > south && lat < north) {
+    const blend = eased(Math.min(1, lon - west, east - lon, lat - south, north - lat));
+    height += (regionalElevationAt(lon, lat) - height) * blend;
+  }
+  return .035 + 1.965 * Math.tanh(Math.max(0, height) * .00065 / 1.965);
+}
+import elevation from './elevation-grid.json' with { type: 'json' };
+import regionalElevation from './elevation-regional-grid.json' with { type: 'json' };
+import { createElevationSampler } from './elevation.mjs';
+
+const elevationAt = createElevationSampler(elevation);
+const regionalElevationAt = createElevationSampler(regionalElevation);

@@ -1,0 +1,185 @@
+{
+  "inspectedImages": [
+    "intent-installation.png",
+    "intent-story.png",
+    "A-story.png",
+    "A-canvas.png",
+    "A-later.png",
+    "A-native-upper.png",
+    "A-native-lower.png",
+    "A-installation.png",
+    "A-installation-later.png",
+    "B-story.png",
+    "B-canvas.png",
+    "B-later.png",
+    "B-native-upper.png",
+    "B-native-lower.png",
+    "B-installation.png",
+    "B-installation-later.png",
+    "C-story.png",
+    "C-canvas.png",
+    "C-later.png",
+    "C-native-upper.png",
+    "C-native-lower.png",
+    "C-installation.png",
+    "C-installation-later.png"
+  ],
+  "preferredVariantOrTie": "tie",
+  "preferenceStrength": "none",
+  "conceptIntentReached": false,
+  "wholeSceneReason": {
+    "tieScope": "A and C tie for the preferred whole scene. B is less convincing as a surrounding industrial setting. The 'none' strength refers to choosing a single winner between A and C, not to all three images being equivalent.",
+    "settingCoherence": "A-canvas.png and C-canvas.png place the principal berth within a visibly continuing waterfront: a curved, vertically expressed shoreline, a warehouse to the left, and tanks and a warehouse behind the right-hand road. These give the central installation a neighborhood and a land/water boundary rather than simply adding objects. B-canvas.png and B-later.png instead expose a very long straight sand/water cut and a road through largely empty terrain; the installation feels more like an isolated model placed on a plane. A-later.png and C-later.png retain that contextual advantage. However, the neighboring assets in A and C remain widely separated, plainly modeled blocks, not a richly integrated port.",
+    "mainFocalHierarchy": "A-story.png, B-story.png and C-story.png have essentially the same successful text-first composition: a large left headline, light evidence card, and the main four-silo group on the right. The additional upper-right context in A and C does not seriously obstruct the main silo/loader silhouette. It does not fundamentally improve that silhouette either. In all three, the ship sits relatively small and low, while the tall silo bank and loader dominate. A and C therefore do not become different or substantially stronger visual stories merely because their backgrounds contain more objects.",
+    "readableScale": "Ladders, catwalks, doors, lamps, berth ladders and mooring fittings provide recognizable scale cues in all native upper and lower crops. The A and C installation pairs provide more useful surrounding relationships than the B pair. Nevertheless, large empty aprons, uniformly repeated fixtures and the small, simplified vessel still give all three a clean diorama character rather than the expansive, multi-scale maritime weight of intent-story.png and intent-installation.png. This is a perceptual observation, not a claim that any dimension is incorrect.",
+    "materialLightingAndContact": "A-native-upper.png more convincingly seats the background tanks, roadside lamps and warehouse through visible cast shading. C-native-upper.png retains crisper shadows and stronger structural articulation in the main berth, but its background assets have markedly less visible ground contact. A-native-lower.png softens some of the main roof, quay and over-water shadow detail that is more definite in B-native-lower.png and C-native-lower.png. These are local tradeoffs. At full Story scale A and C remain too close for an honest whole-scene winner; neither resolves the shared material, hull and water limitations."
+  },
+  "localPreferences": [
+    {
+      "region": "Surrounding coast and industrial context",
+      "preference": "A and C over B",
+      "evidence": [
+        "A-canvas.png",
+        "C-canvas.png",
+        "B-canvas.png",
+        "A-later.png",
+        "C-later.png",
+        "B-later.png"
+      ],
+      "reason": "The curved waterfront and secondary roadside facilities provide a more coherent setting without displacing the primary silo bank. B's long straight shore and unbroken empty sand make the same foreground read as a standalone exhibit."
+    },
+    {
+      "region": "Upper-right tank pad, warehouse and lamps",
+      "preference": "A over C locally",
+      "evidence": [
+        "A-native-upper.png",
+        "C-native-upper.png"
+      ],
+      "reason": "A has visible shadows extending from the tanks and roadside objects, and a darker grounded relationship beneath the long horizontal member in front of the tank pad. In C that member reads more like a detached bar and the tank bases sit on a comparatively unmodulated pale pad. The difference is much clearer in the native crop than in the Story screen."
+    },
+    {
+      "region": "Main gantry, silo shading, loader and apron",
+      "preference": "C and B for crisp articulation; A for gentler shadow contrast",
+      "evidence": [
+        "A-native-upper.png",
+        "B-native-upper.png",
+        "C-native-upper.png"
+      ],
+      "reason": "B and C make the main structure's cast-shadow pattern easier to read on the apron and silo surfaces. A reduces the hard graphic effect, particularly over water, but also makes several structural shadows broader and less distinct. Neither treatment is an unqualified material-quality win."
+    },
+    {
+      "region": "Vessel and berth contact",
+      "preference": "No decisive winner; B and C are visually indistinguishable in the lower crop",
+      "evidence": [
+        "A-native-lower.png",
+        "B-native-lower.png",
+        "C-native-lower.png"
+      ],
+      "reason": "All show a consistent moored-vessel composition with visible lines, dark berth fittings, a red lower hull strip and a pale broken reflection. C does not supply a visibly better hull, deck or waterline than B. A's softer shadows are a change of emphasis, not a cure for the faceted hull or slab-like hatch surfaces."
+    },
+    {
+      "region": "Uncovered installation views at both supplied camera positions",
+      "preference": "A and C for context, tie for principal installation composition",
+      "evidence": [
+        "A-installation.png",
+        "A-installation-later.png",
+        "B-installation.png",
+        "B-installation-later.png",
+        "C-installation.png",
+        "C-installation-later.png"
+      ],
+      "reason": "The surrounding shore helps A and C belong to a larger site. In every pair, however, the elevated view exposes the same broad empty hardstand, repetitive four-silo arrangement and relatively small vessel. Changing the supplied camera position does not reveal a substantially different craft level."
+    }
+  ],
+  "regressions": [
+    {
+      "comparison": "A relative to B and C, without implying chronology",
+      "evidence": [
+        "A-native-upper.png",
+        "B-native-upper.png",
+        "C-native-upper.png",
+        "A-native-lower.png",
+        "C-native-lower.png"
+      ],
+      "finding": "Main-structure shadows are softer and less legible across the loader apron, vessel roof and water to the right. This diminishes some of the foreground's structural definition at native size, even though the softer contrast can be less harsh. It is a local clarity cost, not evidence of a global visual failure."
+    },
+    {
+      "comparison": "C relative to A",
+      "evidence": [
+        "C-native-upper.png",
+        "A-native-upper.png",
+        "C-canvas.png",
+        "A-canvas.png"
+      ],
+      "finding": "The background tank group, warehouse and lamps feel less grounded because their contact and cast shading is weak beside the much more strongly shaded foreground. The long bar ahead of the tanks is especially detached-looking. Reduced Story views conceal much of this inconsistency."
+    },
+    {
+      "comparison": "A and C relative to B's simpler setting",
+      "evidence": [
+        "A-native-upper.png",
+        "C-native-upper.png",
+        "B-native-upper.png"
+      ],
+      "finding": "The added context exposes conspicuously basic cylinder/cone tanks and blank warehouse doors with broad, uniform surfaces. Although their presence improves the surrounding setting, their primitive finish introduces another obvious low-detail tier. More background inventory should not be mistaken for concept-level craft."
+    }
+  ],
+  "remainingGaps": [
+    {
+      "gap": "Premium spatial depth and industrial scale",
+      "evidence": [
+        "intent-story.png",
+        "intent-installation.png",
+        "A-canvas.png",
+        "B-canvas.png",
+        "C-canvas.png"
+      ],
+      "finding": "The concepts establish a large harbor through overlapping near, middle and distant structures, an assertive vessel silhouette and articulated terrain. All alternatives retain a sparse object-on-platform composition, smooth tan hills and a largely undifferentiated dark-blue distance. An original stylized solution could achieve the same depth and importance without copying the concepts' specific geometry."
+    },
+    {
+      "gap": "Material separation and surface hierarchy",
+      "evidence": [
+        "A-native-upper.png",
+        "B-native-upper.png",
+        "C-native-upper.png",
+        "intent-installation.png"
+      ],
+      "finding": "Concrete, silo shells, warehouse walls and much of the equipment share a similarly subdued, uniform finish. Some texture and panel lines are visible, but variation seldom explains joints, wear, mass or contact. The concept's warm/cool light separation and distinct material response are not matched."
+    },
+    {
+      "gap": "Vessel shape, focal weight and contact refinement",
+      "evidence": [
+        "A-native-lower.png",
+        "B-native-lower.png",
+        "C-native-lower.png",
+        "intent-story.png"
+      ],
+      "finding": "The bow's horizontal faceted bands, simple brown hatch slabs, blocky white bridge and relatively small ship silhouette remain prominent limitations. The vessel is visibly related to the quay through fittings and lines, so it is not fair to call it simply unconnected; nevertheless, the hull/water transition and reflected body lack the convincing weight of the concept vessel."
+    },
+    {
+      "gap": "Water, shore and light integration",
+      "evidence": [
+        "A-native-lower.png",
+        "B-native-lower.png",
+        "C-native-lower.png",
+        "A-installation.png",
+        "C-installation.png",
+        "B-installation.png"
+      ],
+      "finding": "The water has visible broad wave bands and reflections, but remains a large flat navy field. Pale ghost-like reflected forms and very dark cast silhouettes do not yet blend into one persuasive surface. A and C give the shore a face, but its thin, segmented wall still reads as a model boundary; B's straight land/water cut is more exposed."
+    }
+  ],
+  "nextHighestLeverageChange": {
+    "priority": "Refine the existing hero berth as one material-and-contact composition before adding more background objects.",
+    "target": "The silo bases, loader feet, concrete apron, berth fittings, hull and immediately adjacent water visible together in the native upper/lower crops.",
+    "direction": "Keep the useful A/C coastal context and protect the current text/scene hierarchy. Give those adjacent hero surfaces distinct but coordinated material responses, readable contact shading and controlled shadow softness; improve the hull silhouette and waterline so the ship has convincing weight rather than relying on extra fixtures. Bring the secondary tanks and warehouse under the same visible lighting logic. The goal is coherent mass and surface behavior, not indiscriminate texture or photographic imitation.",
+    "successCheck": "The full Story image should read as a more substantial maritime place at a glance, while native crops should retain sharp structural relationships without detached background objects, muddy contact or hard black over-water silhouettes. A difference visible only in a small crop should not be promoted to a whole-scene victory."
+  },
+  "limitations": [
+    "This is an original image-only assessment of packet.json and all 23 listed images. No source, variant mappings, neighboring files, historical results, session history or web material was consulted.",
+    "A/B/C labels were treated as anonymous alternatives, not as chronology. 'Regressions' describes comparative visible disadvantages, not which change caused them.",
+    "The packet's resized Story/canvas images establish whole-screen relationships; the supplied unresampled crops and installation images establish finer visible details. No additional image transformations were created.",
+    "The later images were evaluated as additional still compositions only. They establish nothing about movement, interpolation, frame rate, camera behavior or performance.",
+    "Crops do not establish clipping. No geography, dimensional accuracy, engineering validity, functional behavior, software acceptance or human approval is inferred.",
+    "None reaches the concepts' premium maritime industrial craft. This conclusion concerns depth, material distinction, visual scale and integration, not a requirement to reproduce generated-image details literally."
+  ]
+}

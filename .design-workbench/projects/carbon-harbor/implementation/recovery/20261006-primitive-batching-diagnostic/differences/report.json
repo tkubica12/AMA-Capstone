@@ -1,0 +1,565 @@
+{
+  "input": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\overnight-primitive-batching-02\\report.json",
+  "inputSha256": "2253a7e8f225c9a02f5aa9fd4196a7a88e27b0c15cf67bd5db2b3e8d85512cc8",
+  "scope": "Native pixel-difference counts and unchanged-scale largest-difference crops. Highlight amplification is diagnostic only, not original appearance or proof of harmlessness.",
+  "comparisons": [
+    {
+      "variant": "tori",
+      "file": "installation-0-0-native.png",
+      "sha256": "c95594ffaf3eaffd928d0ce80ab1433f979fd6fa2907b877cd93effd62717510",
+      "controlSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "exact": false,
+      "dimensions": [
+        2184,
+        1061
+      ],
+      "changedPixels": 2,
+      "maxChannel": 1,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": [
+        842,
+        494,
+        847,
+        543
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          842,
+          494
+        ],
+        "control": [
+          78,
+          97,
+          98
+        ],
+        "candidate": [
+          79,
+          97,
+          98
+        ]
+      },
+      "diagnosticCrop": [
+        662,
+        344,
+        1023,
+        645
+      ]
+    },
+    {
+      "variant": "tori",
+      "file": "installation-12-1-native.png",
+      "sha256": "0ff4856cfd75a6fb1a2850e5a0a8fffa789b72abbc700bdda1aeaba1788add11",
+      "controlSha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "exact": false,
+      "dimensions": [
+        2184,
+        1061
+      ],
+      "changedPixels": 7,
+      "maxChannel": 11,
+      "pixelsAbove1": 5,
+      "pixelsAbove10": 1,
+      "bounds": [
+        813,
+        380,
+        1101,
+        446
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          813,
+          380
+        ],
+        "control": [
+          78,
+          99,
+          101
+        ],
+        "candidate": [
+          68,
+          88,
+          91
+        ]
+      },
+      "diagnosticCrop": [
+        633,
+        230,
+        994,
+        531
+      ]
+    },
+    {
+      "variant": "tori",
+      "file": "story-0-0-native.png",
+      "sha256": "914ddbd58a47d89e7ea749b52f6daf177e6541d43a23ae100a9db5632a7a08bf",
+      "controlSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "exact": false,
+      "dimensions": [
+        3840,
+        1976
+      ],
+      "changedPixels": 43,
+      "maxChannel": 16,
+      "pixelsAbove1": 23,
+      "pixelsAbove10": 10,
+      "bounds": [
+        2082,
+        692,
+        2704,
+        1806
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          2368,
+          1109
+        ],
+        "control": [
+          24,
+          42,
+          48
+        ],
+        "candidate": [
+          38,
+          58,
+          64
+        ]
+      },
+      "diagnosticCrop": [
+        2188,
+        959,
+        2549,
+        1260
+      ]
+    },
+    {
+      "variant": "tori",
+      "file": "story-12-1-native.png",
+      "sha256": "95447a9aad92f32f0a1f0c9709a339c77468533ad2a2c91b88ab0f5a352fe85d",
+      "controlSha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+      "exact": false,
+      "dimensions": [
+        3840,
+        1976
+      ],
+      "changedPixels": 37,
+      "maxChannel": 33,
+      "pixelsAbove1": 16,
+      "pixelsAbove10": 10,
+      "bounds": [
+        2110,
+        679,
+        2756,
+        1794
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          2110,
+          904
+        ],
+        "control": [
+          143,
+          150,
+          144
+        ],
+        "candidate": [
+          176,
+          179,
+          168
+        ]
+      },
+      "diagnosticCrop": [
+        1930,
+        754,
+        2291,
+        1055
+      ]
+    },
+    {
+      "variant": "tori",
+      "file": "vessel-0-0-native.png",
+      "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "controlSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "exact": true,
+      "dimensions": [
+        574,
+        360
+      ],
+      "changedPixels": 0,
+      "maxChannel": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": null
+    },
+    {
+      "variant": "tori",
+      "file": "vessel-12-1-native.png",
+      "sha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "controlSha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "exact": true,
+      "dimensions": [
+        574,
+        360
+      ],
+      "changedPixels": 0,
+      "maxChannel": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": null
+    },
+    {
+      "variant": "shared-metal",
+      "file": "installation-0-0-native.png",
+      "sha256": "eb390a20865c9902a10e9a371b9d17cb5e4bafaa283603862580c1402ceedb5c",
+      "controlSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "exact": false,
+      "dimensions": [
+        2184,
+        1061
+      ],
+      "changedPixels": 1,
+      "maxChannel": 1,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": [
+        1383,
+        677,
+        1384,
+        678
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          1383,
+          677
+        ],
+        "control": [
+          81,
+          109,
+          115
+        ],
+        "candidate": [
+          80,
+          109,
+          116
+        ]
+      },
+      "diagnosticCrop": [
+        1203,
+        527,
+        1564,
+        828
+      ]
+    },
+    {
+      "variant": "shared-metal",
+      "file": "installation-12-1-native.png",
+      "sha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "controlSha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "exact": true,
+      "dimensions": [
+        2184,
+        1061
+      ],
+      "changedPixels": 0,
+      "maxChannel": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": null
+    },
+    {
+      "variant": "shared-metal",
+      "file": "story-0-0-native.png",
+      "sha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "controlSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "exact": true,
+      "dimensions": [
+        3840,
+        1976
+      ],
+      "changedPixels": 0,
+      "maxChannel": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": null
+    },
+    {
+      "variant": "shared-metal",
+      "file": "story-12-1-native.png",
+      "sha256": "69a4a2b028555eab92510b2f7e6cf796f3de1f816fee08a8a218fe81eb363d2f",
+      "controlSha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+      "exact": false,
+      "dimensions": [
+        3840,
+        1976
+      ],
+      "changedPixels": 1,
+      "maxChannel": 7,
+      "pixelsAbove1": 1,
+      "pixelsAbove10": 0,
+      "bounds": [
+        3173,
+        1514,
+        3174,
+        1515
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          3173,
+          1514
+        ],
+        "control": [
+          117,
+          139,
+          139
+        ],
+        "candidate": [
+          124,
+          142,
+          140
+        ]
+      },
+      "diagnosticCrop": [
+        2993,
+        1364,
+        3354,
+        1665
+      ]
+    },
+    {
+      "variant": "shared-metal",
+      "file": "vessel-0-0-native.png",
+      "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "controlSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "exact": true,
+      "dimensions": [
+        574,
+        360
+      ],
+      "changedPixels": 0,
+      "maxChannel": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": null
+    },
+    {
+      "variant": "shared-metal",
+      "file": "vessel-12-1-native.png",
+      "sha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "controlSha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "exact": true,
+      "dimensions": [
+        574,
+        360
+      ],
+      "changedPixels": 0,
+      "maxChannel": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": null
+    },
+    {
+      "variant": "combined",
+      "file": "installation-0-0-native.png",
+      "sha256": "d8f1846a7d12e2d1c82f9b0f01ebb0b7a5031fb9a02051503b92040fb82ec3b0",
+      "controlSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "exact": false,
+      "dimensions": [
+        2184,
+        1061
+      ],
+      "changedPixels": 3,
+      "maxChannel": 1,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": [
+        842,
+        494,
+        1384,
+        678
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          842,
+          494
+        ],
+        "control": [
+          78,
+          97,
+          98
+        ],
+        "candidate": [
+          79,
+          97,
+          98
+        ]
+      },
+      "diagnosticCrop": [
+        662,
+        344,
+        1023,
+        645
+      ]
+    },
+    {
+      "variant": "combined",
+      "file": "installation-12-1-native.png",
+      "sha256": "0ff4856cfd75a6fb1a2850e5a0a8fffa789b72abbc700bdda1aeaba1788add11",
+      "controlSha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "exact": false,
+      "dimensions": [
+        2184,
+        1061
+      ],
+      "changedPixels": 7,
+      "maxChannel": 11,
+      "pixelsAbove1": 5,
+      "pixelsAbove10": 1,
+      "bounds": [
+        813,
+        380,
+        1101,
+        446
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          813,
+          380
+        ],
+        "control": [
+          78,
+          99,
+          101
+        ],
+        "candidate": [
+          68,
+          88,
+          91
+        ]
+      },
+      "diagnosticCrop": [
+        633,
+        230,
+        994,
+        531
+      ]
+    },
+    {
+      "variant": "combined",
+      "file": "story-0-0-native.png",
+      "sha256": "914ddbd58a47d89e7ea749b52f6daf177e6541d43a23ae100a9db5632a7a08bf",
+      "controlSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "exact": false,
+      "dimensions": [
+        3840,
+        1976
+      ],
+      "changedPixels": 43,
+      "maxChannel": 16,
+      "pixelsAbove1": 23,
+      "pixelsAbove10": 10,
+      "bounds": [
+        2082,
+        692,
+        2704,
+        1806
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          2368,
+          1109
+        ],
+        "control": [
+          24,
+          42,
+          48
+        ],
+        "candidate": [
+          38,
+          58,
+          64
+        ]
+      },
+      "diagnosticCrop": [
+        2188,
+        959,
+        2549,
+        1260
+      ]
+    },
+    {
+      "variant": "combined",
+      "file": "story-12-1-native.png",
+      "sha256": "1f01c60430774087f6972cedcddc0f1da9efbab3290743fe66ef842b799a7528",
+      "controlSha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+      "exact": false,
+      "dimensions": [
+        3840,
+        1976
+      ],
+      "changedPixels": 38,
+      "maxChannel": 33,
+      "pixelsAbove1": 17,
+      "pixelsAbove10": 10,
+      "bounds": [
+        2110,
+        679,
+        3174,
+        1794
+      ],
+      "largestDeltaPixel": {
+        "xy": [
+          2110,
+          904
+        ],
+        "control": [
+          143,
+          150,
+          144
+        ],
+        "candidate": [
+          176,
+          179,
+          168
+        ]
+      },
+      "diagnosticCrop": [
+        1930,
+        754,
+        2291,
+        1055
+      ]
+    },
+    {
+      "variant": "combined",
+      "file": "vessel-0-0-native.png",
+      "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "controlSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "exact": true,
+      "dimensions": [
+        574,
+        360
+      ],
+      "changedPixels": 0,
+      "maxChannel": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": null
+    },
+    {
+      "variant": "combined",
+      "file": "vessel-12-1-native.png",
+      "sha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "controlSha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "exact": true,
+      "dimensions": [
+        574,
+        360
+      ],
+      "changedPixels": 0,
+      "maxChannel": 0,
+      "pixelsAbove1": 0,
+      "pixelsAbove10": 0,
+      "bounds": null
+    }
+  ]
+}

@@ -183,6 +183,7 @@ export function createController({
         if (current.project.phase !== "handoff" || current.framework?.status !== "AWAITING_HUMAN_APPROVAL") {
             throw new Error("The framework must pass its evidence checks before requesting human approval.");
         }
+
         await recordApproval({
             workspaceRoot: root, projectId, actor: "human", source: "local-browser",
             expectedRevision: input.expectedRevision,
@@ -192,6 +193,14 @@ export function createController({
             handsOnConfirmed: input.handsOnConfirmed,
             handsOnScenarios: input.handsOnScenarios,
         });
+        return state(projectId);
+    }
+
+    async function approveMaterials(projectId, input) {
+        const result = await workbench.approveMaterialCampaign(projectId, {
+            ...input, actor: "human", source: "local-browser",
+        });
+        await wakeAgent(projectId, "User approved the complete material campaign without numeric ratings; prepare the calibrated framework contract for review", result.feedback.at(-1).id);
         return state(projectId);
     }
 
@@ -226,7 +235,7 @@ export function createController({
         return state(projectId);
     }
 
-    return { state, generate, feedback, proposeFramework, approveFrameworkContract, approveFramework, wakeAgent, jobs };
+    return { state, generate, feedback, approveMaterials, proposeFramework, approveFrameworkContract, approveFramework, wakeAgent, jobs };
 }
 
 export async function startCanvasServer({ panel, workbench, provider, controller }) {
@@ -287,6 +296,7 @@ export async function startCanvasServer({ panel, workbench, provider, controller
                 return sendJson(response, 200, await controller.state(panel.projectId));
             }
             if (route === "api/feedback") return sendJson(response, 200, await controller.feedback(panel.projectId, body, "human"));
+            if (route === "api/approve-materials") return sendJson(response, 200, await controller.approveMaterials(panel.projectId, body));
             if (route === "api/approve-framework") return sendJson(response, 200, await controller.approveFramework(panel.projectId, body));
             if (route === "api/approve-contract") return sendJson(response, 200, await controller.approveFrameworkContract(panel.projectId, body, "human"));
             if (route === "api/resume") {

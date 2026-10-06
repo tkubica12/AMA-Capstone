@@ -1,0 +1,2378 @@
+[
+  {
+    "profile": "01",
+    "index": 2,
+    "variant": "candidate-timed",
+    "scenario": "world-reverse-installation",
+    "browser": {
+      "samples": 97,
+      "p50": 50,
+      "p95": 83.5,
+      "max": 116.80000000000109,
+      "mean": 52.06494845360825
+    },
+    "frameCpu": {
+      "samples": 94,
+      "p50": 50,
+      "p95": 81.39999999850988,
+      "max": 84.29999999701977,
+      "mean": 51.30106382943848
+    },
+    "backingSize": [
+      2184,
+      1529
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:140x156:reflection",
+        "samples": 94,
+        "cpuMean": 0.004255319212345367,
+        "gpuMean": 0.0002428510638297871,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:140x156:main",
+        "samples": 94,
+        "cpuMean": 10.18936170185817,
+        "gpuMean": 0.6478895851063825,
+        "callsMean": 311.13829787234044,
+        "trianglesMean": 51829.765957446805
+      },
+      {
+        "key": "port-tangier:140x156:reflection",
+        "samples": 94,
+        "cpuMean": 0.003191489409259025,
+        "gpuMean": 0.0002395319148936169,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:main",
+        "samples": 94,
+        "cpuMean": 7.342553191441805,
+        "gpuMean": 0.3883013297872341,
+        "callsMean": 216.25531914893617,
+        "trianglesMean": 37594.425531914894
+      },
+      {
+        "key": "port-odesa:140x156:reflection",
+        "samples": 94,
+        "cpuMean": 0.0021276596061726833,
+        "gpuMean": 0.00025723404255319134,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:main",
+        "samples": 94,
+        "cpuMean": 8.379787234549827,
+        "gpuMean": 0.5692244255319147,
+        "callsMean": 274.4255319148936,
+        "trianglesMean": 50288.574468085106
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:reflection",
+        "samples": 94,
+        "cpuMean": 11.896808510606594,
+        "gpuMean": 0.6812977553191493,
+        "callsMean": 332.82978723404256,
+        "trianglesMean": 51985.382978723406
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:main",
+        "samples": 94,
+        "cpuMean": 11.779787233931588,
+        "gpuMean": 5.366937329787235,
+        "callsMean": 324.02127659574467,
+        "trianglesMean": 51887.234042553195
+      },
+      {
+        "key": "port-ain-sokhna:140x156:copy",
+        "samples": 94,
+        "cpuMean": 0.1851063830421326,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:copy",
+        "samples": 94,
+        "cpuMean": 0.02659574452232807,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:copy",
+        "samples": 94,
+        "cpuMean": 0.015957446887772134,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:copy",
+        "samples": 94,
+        "cpuMean": 0.012765957478513109,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 2,
+    "variant": "candidate-timed",
+    "scenario": "route-simulation-keyframes",
+    "browser": {
+      "samples": 90,
+      "p50": 50.20000000000073,
+      "p95": 116.40000000000146,
+      "max": 116.90000000000146,
+      "mean": 55.55666666666665
+    },
+    "frameCpu": {
+      "samples": 55,
+      "p50": 15.299999997019768,
+      "p95": 28.100000001490116,
+      "max": 30.200000002980232,
+      "mean": 15.587272727218542
+    },
+    "backingSize": [
+      574,
+      828
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "shipment-026:140x156:reflection",
+        "samples": 55,
+        "cpuMean": 0,
+        "gpuMean": 0.000020799999999999997,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:140x156:main",
+        "samples": 55,
+        "cpuMean": 2.767272726920518,
+        "gpuMean": 0.15430172727272726,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-031:140x156:reflection",
+        "samples": 55,
+        "cpuMean": 0.005454545535824516,
+        "gpuMean": 0.00020705454545454533,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:main",
+        "samples": 55,
+        "cpuMean": 2.4727272723208773,
+        "gpuMean": 0.13495132727272724,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-034:140x156:reflection",
+        "samples": 55,
+        "cpuMean": 0.005454545535824516,
+        "gpuMean": 0.0002146181818181817,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:main",
+        "samples": 55,
+        "cpuMean": 2.4399999996477906,
+        "gpuMean": 0.13843989090909087,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:574x360:reflection",
+        "samples": 55,
+        "cpuMean": 3.410909091207114,
+        "gpuMean": 0.24201561818181813,
+        "callsMean": 64,
+        "trianglesMean": 4956
+      },
+      {
+        "key": "shipment-026:574x360:main",
+        "samples": 55,
+        "cpuMean": 3.229090909118002,
+        "gpuMean": 0.4582888545454546,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:140x156:copy",
+        "samples": 55,
+        "cpuMean": 0.2199999998916279,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:copy",
+        "samples": 55,
+        "cpuMean": 0.021818181872367857,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:copy",
+        "samples": 55,
+        "cpuMean": 0.014545454762198708,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:574x360:copy",
+        "samples": 55,
+        "cpuMean": 0.02000000002709302,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 2,
+    "variant": "candidate-timed",
+    "scenario": "presentation-evidence-journey",
+    "browser": {
+      "samples": 177,
+      "p50": 33,
+      "p95": 50.10000000000218,
+      "max": 66.29999999999927,
+      "mean": 28.437853107344633
+    },
+    "frameCpu": {
+      "samples": 128,
+      "p50": 30.700000002980232,
+      "p95": 48.100000001490116,
+      "max": 52.79999999701977,
+      "mean": 30.012500000593718
+    },
+    "backingSize": [
+      3840,
+      1976
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:3840x1976:reflection",
+        "samples": 128,
+        "cpuMean": 14.803124999569263,
+        "gpuMean": 0.7575585000000004,
+        "callsMean": 327,
+        "trianglesMean": 51920
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:main",
+        "samples": 128,
+        "cpuMean": 14.46484375,
+        "gpuMean": 16.524767124999997,
+        "callsMean": 331.2578125,
+        "trianglesMean": 52038.578125
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:copy",
+        "samples": 128,
+        "cpuMean": 0.2320312504307367,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 3,
+    "variant": "control-timed",
+    "scenario": "world-reverse-installation",
+    "browser": {
+      "samples": 128,
+      "p50": 33.400000000000546,
+      "p95": 66.70000000000073,
+      "max": 83.29999999999927,
+      "mean": 39.1953125
+    },
+    "frameCpu": {
+      "samples": 114,
+      "p50": 43.80000000447035,
+      "p95": 64,
+      "max": 73.70000000298023,
+      "mean": 42.74824561361681
+    },
+    "backingSize": [
+      2184,
+      1529
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:140x156:reflection",
+        "samples": 114,
+        "cpuMean": 0.002631578986582003,
+        "gpuMean": 0.0002449473684210525,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:140x156:main",
+        "samples": 114,
+        "cpuMean": 8.513157894540774,
+        "gpuMean": 0.5321550789473684,
+        "callsMean": 269.1929824561403,
+        "trianglesMean": 50069.70175438596
+      },
+      {
+        "key": "port-tangier:140x156:reflection",
+        "samples": 114,
+        "cpuMean": 0.005263157907808036,
+        "gpuMean": 0.0002385614035087718,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:main",
+        "samples": 114,
+        "cpuMean": 6.803508771746828,
+        "gpuMean": 0.5563221754385966,
+        "callsMean": 216.359649122807,
+        "trianglesMean": 37594.649122807015
+      },
+      {
+        "key": "port-odesa:140x156:reflection",
+        "samples": 114,
+        "cpuMean": 0.0008771929955273343,
+        "gpuMean": 0.00025133333333333317,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:main",
+        "samples": 114,
+        "cpuMean": 7.614035087327163,
+        "gpuMean": 0.6160676929824564,
+        "callsMean": 274.50877192982455,
+        "trianglesMean": 50288.52631578947
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:reflection",
+        "samples": 114,
+        "cpuMean": 9.692982455944282,
+        "gpuMean": 0.5152050877192983,
+        "callsMean": 285.44736842105266,
+        "trianglesMean": 50160.89473684211
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:main",
+        "samples": 114,
+        "cpuMean": 8.461403508588933,
+        "gpuMean": 4.8759617631578935,
+        "callsMean": 284.67543859649123,
+        "trianglesMean": 50159.350877192985
+      },
+      {
+        "key": "port-ain-sokhna:140x156:copy",
+        "samples": 114,
+        "cpuMean": 0.18771929855932268,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:copy",
+        "samples": 114,
+        "cpuMean": 0.0184210525139382,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:copy",
+        "samples": 114,
+        "cpuMean": 0.011403508680431466,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:copy",
+        "samples": 114,
+        "cpuMean": 0.013157894606130165,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 3,
+    "variant": "control-timed",
+    "scenario": "route-simulation-keyframes",
+    "browser": {
+      "samples": 89,
+      "p50": 50,
+      "p95": 116.79999999999927,
+      "max": 133.60000000000218,
+      "mean": 57.3056179775281
+    },
+    "frameCpu": {
+      "samples": 55,
+      "p50": 14.399999998509884,
+      "p95": 29,
+      "max": 34.899999998509884,
+      "mean": 16.027272727272727
+    },
+    "backingSize": [
+      574,
+      828
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "shipment-026:140x156:reflection",
+        "samples": 55,
+        "cpuMean": 0.0018181818452748385,
+        "gpuMean": 0.00002363636363636363,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:140x156:main",
+        "samples": 55,
+        "cpuMean": 2.74909090900963,
+        "gpuMean": 0.32155823636363634,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-031:140x156:reflection",
+        "samples": 55,
+        "cpuMean": 0.005454545535824516,
+        "gpuMean": 0.00020894545454545443,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:main",
+        "samples": 55,
+        "cpuMean": 2.534545453705571,
+        "gpuMean": 0.23419841818181814,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-034:140x156:reflection",
+        "samples": 55,
+        "cpuMean": 0.0018181818452748385,
+        "gpuMean": 0.00021178181818181806,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:main",
+        "samples": 55,
+        "cpuMean": 2.4818181815472515,
+        "gpuMean": 0.14516334545454546,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:574x360:reflection",
+        "samples": 55,
+        "cpuMean": 3.569090908765793,
+        "gpuMean": 0.329098090909091,
+        "callsMean": 64,
+        "trianglesMean": 4956
+      },
+      {
+        "key": "shipment-026:574x360:main",
+        "samples": 55,
+        "cpuMean": 3.294545454870571,
+        "gpuMean": 0.4704755454545455,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:140x156:copy",
+        "samples": 55,
+        "cpuMean": 0.22181818092411215,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:copy",
+        "samples": 55,
+        "cpuMean": 0.016363636336543343,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:copy",
+        "samples": 55,
+        "cpuMean": 0.007272727381099354,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:574x360:copy",
+        "samples": 55,
+        "cpuMean": 0.016363636607473548,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 3,
+    "variant": "control-timed",
+    "scenario": "presentation-evidence-journey",
+    "browser": {
+      "samples": 204,
+      "p50": 16.799999999999272,
+      "p95": 50,
+      "max": 50.30000000000291,
+      "mean": 24.510784313725495
+    },
+    "frameCpu": {
+      "samples": 137,
+      "p50": 28.100000001490116,
+      "p95": 42.899999998509884,
+      "max": 46.600000001490116,
+      "mean": 27.15328467142408
+    },
+    "backingSize": [
+      3840,
+      1976
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:3840x1976:reflection",
+        "samples": 137,
+        "cpuMean": 13.580291971074839,
+        "gpuMean": 0.622598372262774,
+        "callsMean": 282,
+        "trianglesMean": 50124
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:main",
+        "samples": 137,
+        "cpuMean": 12.792700729774733,
+        "gpuMean": 14.650528700729918,
+        "callsMean": 277.9051094890511,
+        "trianglesMean": 50145.810218978106
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:copy",
+        "samples": 137,
+        "cpuMean": 0.2547445256453361,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 4,
+    "variant": "control-timed",
+    "scenario": "world-reverse-installation",
+    "browser": {
+      "samples": 111,
+      "p50": 49.899999999999636,
+      "p95": 83.30000000000109,
+      "max": 83.5,
+      "mean": 45.351351351351354
+    },
+    "frameCpu": {
+      "samples": 100,
+      "p50": 52.19999999552965,
+      "p95": 75.5,
+      "max": 90.60000000149012,
+      "mean": 49.17899999961257
+    },
+    "backingSize": [
+      2184,
+      1529
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:140x156:reflection",
+        "samples": 100,
+        "cpuMean": 0.0029999999701976776,
+        "gpuMean": 0.00025687999999999986,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:140x156:main",
+        "samples": 100,
+        "cpuMean": 9.76599999986589,
+        "gpuMean": 0.5063895800000001,
+        "callsMean": 269.16,
+        "trianglesMean": 50069.32
+      },
+      {
+        "key": "port-tangier:140x156:reflection",
+        "samples": 100,
+        "cpuMean": 0.005999999940395355,
+        "gpuMean": 0.00023867999999999988,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:main",
+        "samples": 100,
+        "cpuMean": 8.079999999552966,
+        "gpuMean": 0.4317828500000001,
+        "callsMean": 216.41,
+        "trianglesMean": 37595.12
+      },
+      {
+        "key": "port-odesa:140x156:reflection",
+        "samples": 100,
+        "cpuMean": 0.004000000059604645,
+        "gpuMean": 0.00025427999999999985,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:main",
+        "samples": 100,
+        "cpuMean": 8.338999999314547,
+        "gpuMean": 0.4934938099999999,
+        "callsMean": 274.52,
+        "trianglesMean": 50288.64
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:reflection",
+        "samples": 100,
+        "cpuMean": 11.182999999895692,
+        "gpuMean": 0.5945380500000002,
+        "callsMean": 285.41,
+        "trianglesMean": 50160.82
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:main",
+        "samples": 100,
+        "cpuMean": 10.033999999910593,
+        "gpuMean": 4.739837120000002,
+        "callsMean": 284.65,
+        "trianglesMean": 50159.3
+      },
+      {
+        "key": "port-ain-sokhna:140x156:copy",
+        "samples": 100,
+        "cpuMean": 0.2069999997317791,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:copy",
+        "samples": 100,
+        "cpuMean": 0.019000000208616256,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:copy",
+        "samples": 100,
+        "cpuMean": 0.011999999955296516,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:copy",
+        "samples": 100,
+        "cpuMean": 0.009999999925494194,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 4,
+    "variant": "control-timed",
+    "scenario": "route-simulation-keyframes",
+    "browser": {
+      "samples": 87,
+      "p50": 66.40000000000146,
+      "p95": 100.09999999999854,
+      "max": 116.80000000000109,
+      "mean": 57.47471264367815
+    },
+    "frameCpu": {
+      "samples": 61,
+      "p50": 22.700000002980232,
+      "p95": 29,
+      "max": 34.5,
+      "mean": 19.6377049181305
+    },
+    "backingSize": [
+      574,
+      828
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "shipment-026:140x156:reflection",
+        "samples": 61,
+        "cpuMean": 0.00327868857344643,
+        "gpuMean": 0.000026426229508196716,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:140x156:main",
+        "samples": 61,
+        "cpuMean": 3.3622950818695005,
+        "gpuMean": 0.23738942622950818,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-031:140x156:reflection",
+        "samples": 61,
+        "cpuMean": 0.0032786884513057645,
+        "gpuMean": 0.0002045901639344261,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:main",
+        "samples": 61,
+        "cpuMean": 2.970491803571826,
+        "gpuMean": 0.13214604918032788,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-034:140x156:reflection",
+        "samples": 61,
+        "cpuMean": 0.008196721433616076,
+        "gpuMean": 0.0002207868852459015,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:main",
+        "samples": 61,
+        "cpuMean": 2.91803278761809,
+        "gpuMean": 0.13675411475409835,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:574x360:reflection",
+        "samples": 61,
+        "cpuMean": 4.381967213188038,
+        "gpuMean": 0.3148082950819672,
+        "callsMean": 64,
+        "trianglesMean": 4956
+      },
+      {
+        "key": "shipment-026:574x360:main",
+        "samples": 61,
+        "cpuMean": 4.337704918179356,
+        "gpuMean": 0.4481881803278688,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:140x156:copy",
+        "samples": 61,
+        "cpuMean": 0.25245901649115515,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:copy",
+        "samples": 61,
+        "cpuMean": 0.027868852141450663,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:copy",
+        "samples": 61,
+        "cpuMean": 0.00983606547605796,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:574x360:copy",
+        "samples": 61,
+        "cpuMean": 0.018032787153955367,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 4,
+    "variant": "control-timed",
+    "scenario": "presentation-evidence-journey",
+    "browser": {
+      "samples": 165,
+      "p50": 33.29999999999927,
+      "p95": 50,
+      "max": 50.20000000000073,
+      "mean": 30.607272727272733
+    },
+    "frameCpu": {
+      "samples": 135,
+      "p50": 34.29999999701977,
+      "p95": 44.399999998509884,
+      "max": 48,
+      "mean": 32.377777777281075
+    },
+    "backingSize": [
+      3840,
+      1976
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:3840x1976:reflection",
+        "samples": 135,
+        "cpuMean": 15.24888888856879,
+        "gpuMean": 0.584659614814815,
+        "callsMean": 282,
+        "trianglesMean": 50124
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:main",
+        "samples": 135,
+        "cpuMean": 16.261481481790543,
+        "gpuMean": 14.029479859259258,
+        "callsMean": 277.8,
+        "trianglesMean": 50145.6
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:copy",
+        "samples": 135,
+        "cpuMean": 0.27111111062544363,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 5,
+    "variant": "candidate-timed",
+    "scenario": "world-reverse-installation",
+    "browser": {
+      "samples": 97,
+      "p50": 50,
+      "p95": 99.90000000000055,
+      "max": 100.10000000000036,
+      "mean": 51.8917525773196
+    },
+    "frameCpu": {
+      "samples": 90,
+      "p50": 53,
+      "p95": 87.69999999552965,
+      "max": 96.60000000149012,
+      "mean": 54.50222222175863
+    },
+    "backingSize": [
+      2184,
+      1529
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:140x156:reflection",
+        "samples": 90,
+        "cpuMean": 0.0022222222553359137,
+        "gpuMean": 0.0002484444444444443,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:140x156:main",
+        "samples": 90,
+        "cpuMean": 11.320000000132454,
+        "gpuMean": 0.599308577777778,
+        "callsMean": 310.9555555555556,
+        "trianglesMean": 51830.35555555556
+      },
+      {
+        "key": "port-tangier:140x156:reflection",
+        "samples": 90,
+        "cpuMean": 0.0033333333002196416,
+        "gpuMean": 0.00024786666666666655,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:main",
+        "samples": 90,
+        "cpuMean": 7.547777777496312,
+        "gpuMean": 0.5691054222222222,
+        "callsMean": 216.1888888888889,
+        "trianglesMean": 37595.822222222225
+      },
+      {
+        "key": "port-odesa:140x156:reflection",
+        "samples": 90,
+        "cpuMean": 0.004444444510671827,
+        "gpuMean": 0.0002530666666666665,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:main",
+        "samples": 90,
+        "cpuMean": 8.535555555257533,
+        "gpuMean": 0.5602321444444442,
+        "callsMean": 274.24444444444447,
+        "trianglesMean": 50288.48888888889
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:reflection",
+        "samples": 90,
+        "cpuMean": 12.817777777214845,
+        "gpuMean": 0.8334925999999999,
+        "callsMean": 333.0444444444444,
+        "trianglesMean": 51987.08888888889
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:main",
+        "samples": 90,
+        "cpuMean": 12.446666666948133,
+        "gpuMean": 5.10921432222222,
+        "callsMean": 324.31111111111113,
+        "trianglesMean": 51889.73333333333
+      },
+      {
+        "key": "port-ain-sokhna:140x156:copy",
+        "samples": 90,
+        "cpuMean": 0.20333333396249348,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:copy",
+        "samples": 90,
+        "cpuMean": 0.026666666650109822,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:copy",
+        "samples": 90,
+        "cpuMean": 0.01222222207321061,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:copy",
+        "samples": 90,
+        "cpuMean": 0.013333333283662796,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 5,
+    "variant": "candidate-timed",
+    "scenario": "route-simulation-keyframes",
+    "browser": {
+      "samples": 87,
+      "p50": 50.10000000000218,
+      "p95": 116.70000000000073,
+      "max": 133.60000000000218,
+      "mean": 58.049425287356314
+    },
+    "frameCpu": {
+      "samples": 55,
+      "p50": 13.199999995529652,
+      "p95": 25.600000001490116,
+      "max": 26.899999998509884,
+      "mean": 14.609090908413583
+    },
+    "backingSize": [
+      574,
+      828
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "shipment-026:140x156:reflection",
+        "samples": 55,
+        "cpuMean": 0.007272727245634252,
+        "gpuMean": 0.000018909090909090905,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:140x156:main",
+        "samples": 55,
+        "cpuMean": 2.6199999996206977,
+        "gpuMean": 0.15992383636363633,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-031:140x156:reflection",
+        "samples": 55,
+        "cpuMean": 0.0018181817098097367,
+        "gpuMean": 0.0002127272727272726,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:main",
+        "samples": 55,
+        "cpuMean": 2.3218181814659724,
+        "gpuMean": 0.1385838727272727,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-034:140x156:reflection",
+        "samples": 55,
+        "cpuMean": 0.0018181818452748385,
+        "gpuMean": 0.00021650909090909079,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:main",
+        "samples": 55,
+        "cpuMean": 2.1454545453190805,
+        "gpuMean": 0.14122392727272723,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:574x360:reflection",
+        "samples": 55,
+        "cpuMean": 3.129090908982537,
+        "gpuMean": 0.2400374181818182,
+        "callsMean": 64,
+        "trianglesMean": 4956
+      },
+      {
+        "key": "shipment-026:574x360:main",
+        "samples": 55,
+        "cpuMean": 3.0472727275707503,
+        "gpuMean": 0.5118475818181818,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:140x156:copy",
+        "samples": 55,
+        "cpuMean": 0.23090909082781186,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:copy",
+        "samples": 55,
+        "cpuMean": 0.0145454542203383,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:copy",
+        "samples": 55,
+        "cpuMean": 0.016363636472008444,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:574x360:copy",
+        "samples": 55,
+        "cpuMean": 0.012727272645993666,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "01",
+    "index": 5,
+    "variant": "candidate-timed",
+    "scenario": "presentation-evidence-journey",
+    "browser": {
+      "samples": 168,
+      "p50": 33.20000000000073,
+      "p95": 50.099999999998545,
+      "max": 50.30000000000291,
+      "mean": 30.06011904761906
+    },
+    "frameCpu": {
+      "samples": 130,
+      "p50": 36.399999998509884,
+      "p95": 48.100000001490116,
+      "max": 52.80000000447035,
+      "mean": 33.27076923067753
+    },
+    "backingSize": [
+      3840,
+      1976
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:3840x1976:reflection",
+        "samples": 130,
+        "cpuMean": 16.216153846279934,
+        "gpuMean": 0.8861325076923078,
+        "callsMean": 327,
+        "trianglesMean": 51920
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:main",
+        "samples": 130,
+        "cpuMean": 16.250769231124565,
+        "gpuMean": 16.396876492307698,
+        "callsMean": 330.2307692307692,
+        "trianglesMean": 52029.92307692308
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:copy",
+        "samples": 130,
+        "cpuMean": 0.2699999998968381,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 2,
+    "variant": "candidate-timed",
+    "scenario": "world-reverse-installation",
+    "browser": {
+      "samples": 105,
+      "p50": 50,
+      "p95": 83.5,
+      "max": 100.10000000000036,
+      "mean": 48.25714285714286
+    },
+    "frameCpu": {
+      "samples": 95,
+      "p50": 54.69999999552965,
+      "p95": 80.39999999850988,
+      "max": 93.5,
+      "mean": 52.35052631622867
+    },
+    "backingSize": [
+      2184,
+      1529
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:140x156:reflection",
+        "samples": 95,
+        "cpuMean": 0.003157894548616911,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:140x156:main",
+        "samples": 95,
+        "cpuMean": 10.364210526566756,
+        "gpuMean": null,
+        "callsMean": 311.1578947368421,
+        "trianglesMean": 51829.78947368421
+      },
+      {
+        "key": "port-tangier:140x156:reflection",
+        "samples": 95,
+        "cpuMean": 0.0021052631892656023,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:main",
+        "samples": 95,
+        "cpuMean": 7.434736841368048,
+        "gpuMean": null,
+        "callsMean": 216.3684210526316,
+        "trianglesMean": 37595.05263157895
+      },
+      {
+        "key": "port-odesa:140x156:reflection",
+        "samples": 95,
+        "cpuMean": 0.004210526300104041,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:main",
+        "samples": 95,
+        "cpuMean": 8.961052632096566,
+        "gpuMean": null,
+        "callsMean": 274.4947368421053,
+        "trianglesMean": 50288.673684210524
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:reflection",
+        "samples": 95,
+        "cpuMean": 12.575789473637155,
+        "gpuMean": null,
+        "callsMean": 332.6842105263158,
+        "trianglesMean": 51983.78947368421
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:main",
+        "samples": 95,
+        "cpuMean": 11.61578947344893,
+        "gpuMean": null,
+        "callsMean": 323.90526315789475,
+        "trianglesMean": 51886.231578947365
+      },
+      {
+        "key": "port-ain-sokhna:140x156:copy",
+        "samples": 95,
+        "cpuMean": 0.19473684241897182,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:copy",
+        "samples": 95,
+        "cpuMean": 0.027368421068317012,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:copy",
+        "samples": 95,
+        "cpuMean": 0.012631578978739287,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:copy",
+        "samples": 95,
+        "cpuMean": 0.009473684273268047,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 2,
+    "variant": "candidate-timed",
+    "scenario": "route-simulation-keyframes",
+    "browser": {
+      "samples": 105,
+      "p50": 50,
+      "p95": 83.30000000000291,
+      "max": 99.89999999999782,
+      "mean": 47.780952380952364
+    },
+    "frameCpu": {
+      "samples": 63,
+      "p50": 18.799999997019768,
+      "p95": 29.5,
+      "max": 32.69999999552965,
+      "mean": 18.722222221867433
+    },
+    "backingSize": [
+      574,
+      828
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "shipment-026:140x156:reflection",
+        "samples": 63,
+        "cpuMean": 0.003174603103645264,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:140x156:main",
+        "samples": 63,
+        "cpuMean": 3.2269841268185586,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-031:140x156:reflection",
+        "samples": 63,
+        "cpuMean": 0.007936507818244752,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:main",
+        "samples": 63,
+        "cpuMean": 3.0730158733943154,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-034:140x156:reflection",
+        "samples": 63,
+        "cpuMean": 0.011111111158416384,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:main",
+        "samples": 63,
+        "cpuMean": 3.009523809547462,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:574x360:reflection",
+        "samples": 63,
+        "cpuMean": 4.0984126976321615,
+        "gpuMean": null,
+        "callsMean": 64,
+        "trianglesMean": 4956
+      },
+      {
+        "key": "shipment-026:574x360:main",
+        "samples": 63,
+        "cpuMean": 3.968253968608758,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:140x156:copy",
+        "samples": 63,
+        "cpuMean": 0.2587301584463271,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:copy",
+        "samples": 63,
+        "cpuMean": 0.015873015873015872,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:copy",
+        "samples": 63,
+        "cpuMean": 0.01904761909492432,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:574x360:copy",
+        "samples": 63,
+        "cpuMean": 0.012698412769370608,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 2,
+    "variant": "candidate-timed",
+    "scenario": "presentation-evidence-journey",
+    "browser": {
+      "samples": 177,
+      "p50": 33.10000000000218,
+      "p95": 50.10000000000218,
+      "max": 66.79999999999927,
+      "mean": 28.34463276836158
+    },
+    "frameCpu": {
+      "samples": 130,
+      "p50": 28,
+      "p95": 46.79999999701977,
+      "max": 52.400000005960464,
+      "mean": 28.616153845993374
+    },
+    "backingSize": [
+      3840,
+      1976
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:3840x1976:reflection",
+        "samples": 130,
+        "cpuMean": 14.223846154430738,
+        "gpuMean": null,
+        "callsMean": 327,
+        "trianglesMean": 51920
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:main",
+        "samples": 130,
+        "cpuMean": 13.766153845993372,
+        "gpuMean": null,
+        "callsMean": 331.3692307692308,
+        "trianglesMean": 52039.73846153846
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:copy",
+        "samples": 130,
+        "cpuMean": 0.24461538436321112,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 3,
+    "variant": "control-timed",
+    "scenario": "world-reverse-installation",
+    "browser": {
+      "samples": 155,
+      "p50": 33.29999999999927,
+      "p95": 66.60000000000036,
+      "max": 67,
+      "mean": 32.5825806451613
+    },
+    "frameCpu": {
+      "samples": 126,
+      "p50": 35.5,
+      "p95": 58.20000000298023,
+      "max": 67.70000000298023,
+      "mean": 38.18333333316777
+    },
+    "backingSize": [
+      2184,
+      1529
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:140x156:reflection",
+        "samples": 126,
+        "cpuMean": 0.004761904714599488,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:140x156:main",
+        "samples": 126,
+        "cpuMean": 7.4047619048210365,
+        "gpuMean": null,
+        "callsMean": 269.07142857142856,
+        "trianglesMean": 50069.25396825397
+      },
+      {
+        "key": "port-tangier:140x156:reflection",
+        "samples": 126,
+        "cpuMean": 0.0015873016109542242,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:main",
+        "samples": 126,
+        "cpuMean": 6.287301587443503,
+        "gpuMean": null,
+        "callsMean": 216.32539682539684,
+        "trianglesMean": 37595.11111111111
+      },
+      {
+        "key": "port-odesa:140x156:reflection",
+        "samples": 126,
+        "cpuMean": 0.004761904714599488,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:main",
+        "samples": 126,
+        "cpuMean": 6.683333333226896,
+        "gpuMean": null,
+        "callsMean": 274.43650793650795,
+        "trianglesMean": 50288.60317460317
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:reflection",
+        "samples": 126,
+        "cpuMean": 8.677777777470293,
+        "gpuMean": null,
+        "callsMean": 285.4920634920635,
+        "trianglesMean": 50160.98412698413
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:main",
+        "samples": 126,
+        "cpuMean": 7.8952380955692325,
+        "gpuMean": null,
+        "callsMean": 284.6904761904762,
+        "trianglesMean": 50159.380952380954
+      },
+      {
+        "key": "port-ain-sokhna:140x156:copy",
+        "samples": 126,
+        "cpuMean": 0.17063492010273631,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:copy",
+        "samples": 126,
+        "cpuMean": 0.011904761963893496,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:copy",
+        "samples": 126,
+        "cpuMean": 0.008730158623721864,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:copy",
+        "samples": 126,
+        "cpuMean": 0.011111111217547976,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 3,
+    "variant": "control-timed",
+    "scenario": "route-simulation-keyframes",
+    "browser": {
+      "samples": 92,
+      "p50": 50,
+      "p95": 116.70000000000073,
+      "max": 233.59999999999854,
+      "mean": 54.89347826086957
+    },
+    "frameCpu": {
+      "samples": 58,
+      "p50": 12.300000004470348,
+      "p95": 26.799999997019768,
+      "max": 27.599999994039536,
+      "mean": 14.025862069093975
+    },
+    "backingSize": [
+      574,
+      828
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "shipment-026:140x156:reflection",
+        "samples": 58,
+        "cpuMean": 0,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:140x156:main",
+        "samples": 58,
+        "cpuMean": 2.4810344819621792,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-031:140x156:reflection",
+        "samples": 58,
+        "cpuMean": 0.00344827591345228,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:main",
+        "samples": 58,
+        "cpuMean": 2.1137931034739674,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-034:140x156:reflection",
+        "samples": 58,
+        "cpuMean": 0.00344827591345228,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:main",
+        "samples": 58,
+        "cpuMean": 2.149999999023717,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:574x360:reflection",
+        "samples": 58,
+        "cpuMean": 3.143103448738312,
+        "gpuMean": null,
+        "callsMean": 64,
+        "trianglesMean": 4956
+      },
+      {
+        "key": "shipment-026:574x360:main",
+        "samples": 58,
+        "cpuMean": 3.0896551723367183,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:140x156:copy",
+        "samples": 58,
+        "cpuMean": 0.21206896572277464,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:copy",
+        "samples": 58,
+        "cpuMean": 0.013793103525350833,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:copy",
+        "samples": 58,
+        "cpuMean": 0.017241379438803113,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:574x360:copy",
+        "samples": 58,
+        "cpuMean": 0.0086206897836307,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 3,
+    "variant": "control-timed",
+    "scenario": "presentation-evidence-journey",
+    "browser": {
+      "samples": 199,
+      "p50": 16.799999999999272,
+      "p95": 50,
+      "max": 50.400000000001455,
+      "mean": 25.21105527638191
+    },
+    "frameCpu": {
+      "samples": 129,
+      "p50": 21.5,
+      "p95": 38.19999999552965,
+      "max": 44.29999999701977,
+      "mean": 23.07364341108374
+    },
+    "backingSize": [
+      3840,
+      1976
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:3840x1976:reflection",
+        "samples": 129,
+        "cpuMean": 11.48759689944428,
+        "gpuMean": null,
+        "callsMean": 282,
+        "trianglesMean": 50124
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:main",
+        "samples": 129,
+        "cpuMean": 10.964341085086497,
+        "gpuMean": null,
+        "callsMean": 277.7829457364341,
+        "trianglesMean": 50145.56589147287
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:copy",
+        "samples": 129,
+        "cpuMean": 0.24186046513938164,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 4,
+    "variant": "control-timed",
+    "scenario": "world-reverse-installation",
+    "browser": {
+      "samples": 228,
+      "p50": 16.700000000000728,
+      "p95": 49.80000000000018,
+      "max": 66.69999999999982,
+      "mean": 22.005263157894735
+    },
+    "frameCpu": {
+      "samples": 143,
+      "p50": 29.5,
+      "p95": 50.20000000298023,
+      "max": 53.600000001490116,
+      "mean": 30.167132867435058
+    },
+    "backingSize": [
+      2184,
+      1529
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:140x156:reflection",
+        "samples": 143,
+        "cpuMean": 0.002797202838884367,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:140x156:main",
+        "samples": 143,
+        "cpuMean": 5.967132867164128,
+        "gpuMean": null,
+        "callsMean": 268.7832167832168,
+        "trianglesMean": 50070.293706293705
+      },
+      {
+        "key": "port-tangier:140x156:reflection",
+        "samples": 143,
+        "cpuMean": 0.0034965034444015344,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:main",
+        "samples": 143,
+        "cpuMean": 5.332167832428342,
+        "gpuMean": null,
+        "callsMean": 216.01398601398603,
+        "trianglesMean": 37596.853146853144
+      },
+      {
+        "key": "port-odesa:140x156:reflection",
+        "samples": 143,
+        "cpuMean": 0.002797202786782405,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:main",
+        "samples": 143,
+        "cpuMean": 5.4629370628537,
+        "gpuMean": null,
+        "callsMean": 273.97902097902096,
+        "trianglesMean": 50288.503496503494
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:reflection",
+        "samples": 143,
+        "cpuMean": 6.476923077048122,
+        "gpuMean": null,
+        "callsMean": 285.7902097902098,
+        "trianglesMean": 50161.58041958042
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:main",
+        "samples": 143,
+        "cpuMean": 5.896503496524337,
+        "gpuMean": null,
+        "callsMean": 284.9230769230769,
+        "trianglesMean": 50159.846153846156
+      },
+      {
+        "key": "port-ain-sokhna:140x156:copy",
+        "samples": 143,
+        "cpuMean": 0.14475524461977965,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:copy",
+        "samples": 143,
+        "cpuMean": 0.020279720269299886,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:copy",
+        "samples": 143,
+        "cpuMean": 0.004895104968047642,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:copy",
+        "samples": 143,
+        "cpuMean": 0.008391608360347214,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 4,
+    "variant": "control-timed",
+    "scenario": "route-simulation-keyframes",
+    "browser": {
+      "samples": 84,
+      "p50": 50.20000000000073,
+      "p95": 83.5,
+      "max": 149.89999999999782,
+      "mean": 59.32857142857141
+    },
+    "frameCpu": {
+      "samples": 56,
+      "p50": 12.399999998509884,
+      "p95": 24.200000002980232,
+      "max": 26.100000001490116,
+      "mean": 13.398214285528022
+    },
+    "backingSize": [
+      574,
+      828
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "shipment-026:140x156:reflection",
+        "samples": 56,
+        "cpuMean": 0.005357142803924424,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:140x156:main",
+        "samples": 56,
+        "cpuMean": 2.419642856876765,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-031:140x156:reflection",
+        "samples": 56,
+        "cpuMean": 0.008928571162479264,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:main",
+        "samples": 56,
+        "cpuMean": 2.1267857141792774,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-034:140x156:reflection",
+        "samples": 56,
+        "cpuMean": 0.0017857143123235022,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:main",
+        "samples": 56,
+        "cpuMean": 2.066071428624647,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:574x360:reflection",
+        "samples": 56,
+        "cpuMean": 3.0517857147912895,
+        "gpuMean": null,
+        "callsMean": 64,
+        "trianglesMean": 4956
+      },
+      {
+        "key": "shipment-026:574x360:main",
+        "samples": 56,
+        "cpuMean": 2.7517857156427845,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:140x156:copy",
+        "samples": 56,
+        "cpuMean": 0.20178571343421936,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:copy",
+        "samples": 56,
+        "cpuMean": 0.023214285661067282,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:copy",
+        "samples": 56,
+        "cpuMean": 0.012499999920172351,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:574x360:copy",
+        "samples": 56,
+        "cpuMean": 0.012500000186264515,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 4,
+    "variant": "control-timed",
+    "scenario": "presentation-evidence-journey",
+    "browser": {
+      "samples": 201,
+      "p50": 16.799999999999272,
+      "p95": 50,
+      "max": 50.5,
+      "mean": 24.87611940298507
+    },
+    "frameCpu": {
+      "samples": 131,
+      "p50": 24.5,
+      "p95": 40.100000001490116,
+      "max": 42.399999998509884,
+      "mean": 24.945801526364935
+    },
+    "backingSize": [
+      3840,
+      1976
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:3840x1976:reflection",
+        "samples": 131,
+        "cpuMean": 12.550381679173189,
+        "gpuMean": null,
+        "callsMean": 282,
+        "trianglesMean": 50124
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:main",
+        "samples": 131,
+        "cpuMean": 11.75801526749407,
+        "gpuMean": null,
+        "callsMean": 277.90076335877865,
+        "trianglesMean": 50145.80152671756
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:copy",
+        "samples": 131,
+        "cpuMean": 0.24503816817780488,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 5,
+    "variant": "candidate-timed",
+    "scenario": "world-reverse-installation",
+    "browser": {
+      "samples": 78,
+      "p50": 66.69999999999891,
+      "p95": 83.70000000000073,
+      "max": 100.20000000000073,
+      "mean": 64.53076923076924
+    },
+    "frameCpu": {
+      "samples": 79,
+      "p50": 66.80000000447035,
+      "p95": 87.5,
+      "max": 102.29999999701977,
+      "mean": 63.20886075939936
+    },
+    "backingSize": [
+      2184,
+      1529
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:140x156:reflection",
+        "samples": 79,
+        "cpuMean": 0.005063291120378277,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:140x156:main",
+        "samples": 79,
+        "cpuMean": 12.315189873493171,
+        "gpuMean": null,
+        "callsMean": 311.1645569620253,
+        "trianglesMean": 51830.73417721519
+      },
+      {
+        "key": "port-tangier:140x156:reflection",
+        "samples": 79,
+        "cpuMean": 0.0050632912146894235,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:main",
+        "samples": 79,
+        "cpuMean": 9.412658228810075,
+        "gpuMean": null,
+        "callsMean": 216.25316455696202,
+        "trianglesMean": 37594.784810126584
+      },
+      {
+        "key": "port-odesa:140x156:reflection",
+        "samples": 79,
+        "cpuMean": 0.005063291120378277,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:main",
+        "samples": 79,
+        "cpuMean": 9.796202531532396,
+        "gpuMean": null,
+        "callsMean": 274.34177215189874,
+        "trianglesMean": 50288.101265822785
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:reflection",
+        "samples": 79,
+        "cpuMean": 14.959493671414219,
+        "gpuMean": null,
+        "callsMean": 332.8101265822785,
+        "trianglesMean": 51984.91139240506
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:main",
+        "samples": 79,
+        "cpuMean": 15.053164556622505,
+        "gpuMean": null,
+        "callsMean": 324.1645569620253,
+        "trianglesMean": 51888.63291139241
+      },
+      {
+        "key": "port-ain-sokhna:140x156:copy",
+        "samples": 79,
+        "cpuMean": 0.27341772068904924,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-tangier:140x156:copy",
+        "samples": 79,
+        "cpuMean": 0.027848101209236097,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-odesa:140x156:copy",
+        "samples": 79,
+        "cpuMean": 0.017721519157101837,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "port-ain-sokhna:2184x1061:copy",
+        "samples": 79,
+        "cpuMean": 0.017721519251412982,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 5,
+    "variant": "candidate-timed",
+    "scenario": "route-simulation-keyframes",
+    "browser": {
+      "samples": 92,
+      "p50": 50,
+      "p95": 83.5,
+      "max": 149.90000000000146,
+      "mean": 54.170652173913034
+    },
+    "frameCpu": {
+      "samples": 58,
+      "p50": 12,
+      "p95": 24.80000000447035,
+      "max": 28.200000002980232,
+      "mean": 13.549999999974307
+    },
+    "backingSize": [
+      574,
+      828
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "shipment-026:140x156:reflection",
+        "samples": 58,
+        "cpuMean": 0,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:140x156:main",
+        "samples": 58,
+        "cpuMean": 2.3896551723110266,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-031:140x156:reflection",
+        "samples": 58,
+        "cpuMean": 0.005172413613261847,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:main",
+        "samples": 58,
+        "cpuMean": 2.1189655167018544,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-034:140x156:reflection",
+        "samples": 58,
+        "cpuMean": 0.005172413741720134,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:main",
+        "samples": 58,
+        "cpuMean": 2.103448275733611,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:574x360:reflection",
+        "samples": 58,
+        "cpuMean": 3.0379310342772254,
+        "gpuMean": null,
+        "callsMean": 64,
+        "trianglesMean": 4956
+      },
+      {
+        "key": "shipment-026:574x360:main",
+        "samples": 58,
+        "cpuMean": 2.8827586211264133,
+        "gpuMean": null,
+        "callsMean": 65,
+        "trianglesMean": 4958
+      },
+      {
+        "key": "shipment-026:140x156:copy",
+        "samples": 58,
+        "cpuMean": 0.1982758623258821,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-031:140x156:copy",
+        "samples": 58,
+        "cpuMean": 0.02413793075187453,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-034:140x156:copy",
+        "samples": 58,
+        "cpuMean": 0.018965517267070967,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      },
+      {
+        "key": "shipment-026:574x360:copy",
+        "samples": 58,
+        "cpuMean": 0.010344827483440268,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  },
+  {
+    "profile": "02",
+    "index": 5,
+    "variant": "candidate-timed",
+    "scenario": "presentation-evidence-journey",
+    "browser": {
+      "samples": 178,
+      "p50": 33.20000000000073,
+      "p95": 50.10000000000218,
+      "max": 50.400000000001455,
+      "mean": 28.185955056179786
+    },
+    "frameCpu": {
+      "samples": 126,
+      "p50": 25.19999999552965,
+      "p95": 41.29999999701977,
+      "max": 50,
+      "mean": 26.676984127137867
+    },
+    "backingSize": [
+      3840,
+      1976
+    ],
+    "batches": 1,
+    "stages": [
+      {
+        "key": "port-ain-sokhna:3840x1976:reflection",
+        "samples": 126,
+        "cpuMean": 13.373809523939613,
+        "gpuMean": null,
+        "callsMean": 327,
+        "trianglesMean": 51920
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:main",
+        "samples": 126,
+        "cpuMean": 12.6865079366262,
+        "gpuMean": null,
+        "callsMean": 330.8809523809524,
+        "trianglesMean": 52035.269841269845
+      },
+      {
+        "key": "port-ain-sokhna:3840x1976:copy",
+        "samples": 126,
+        "cpuMean": 0.23095238125986522,
+        "gpuMean": null,
+        "callsMean": 0,
+        "trianglesMean": 0
+      }
+    ]
+  }
+]

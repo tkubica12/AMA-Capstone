@@ -1,0 +1,33 @@
+{
+  "savedAt": "2026-10-06T03:12:28.559Z",
+  "status": "CONFIRMED_DISPOSAL_AND_DIRTY_TILE_DEFECTS_CANDIDATE13_PENDING",
+  "accepted": false,
+  "scope": "Supplemental diagnostics; no production adoption or canonical reset. Published source10 retained.",
+  "disposal": {
+    "control10": "262instancebuffers plus sunshadowtexture survive renderer.dispose withcontextalive;repeatstill262.",
+    "control11": "263instancebuffers plus sunshadowtexture survive.",
+    "repair": "Explicit InstancedMesh.dispose andsun.shadow.dispose yield0buffers/deletedshadowtexture inbothbuilds;repeat0,contextalive,listeners0.",
+    "scope": "Actual application atlas, not miniature proxy."
+  },
+  "candidate12": {
+    "base": "source10",
+    "change": "Only atlas instance/shadow disposal; no material/torus batching.",
+    "integrated": "56frames(27frozen29native),20views/fullpreview includingactualatlas262->0 andminiature463->0.",
+    "pixelComparison": "53/56exact. BusinessStory114px/max1, CTOStory95px/max2, route7933px/max17 differ. Original captures/comparison retained.",
+    "review": "26image packet prepared but fresh visual review deliberately NOT_RUN after detecting route nondeterminism. No inherited11critique or publication.",
+    "disposition": "Superseded as a candidate, not discarded; disposal repair carried into13 with separately tested dirty-tile repair."
+  },
+  "dirtyTileCause": {
+    "source": "Unchanged source10; five all/inspector/all/inspector/all frozen route captures.",
+    "result": "Dirtysubset alone shifts shared framebuffer from574x828/y468 to574x360/y0; samecamera/time yields7934rawchangedpixels. Eachmode repeats exactly.",
+    "shaderEvidence": "InstalledThree185shadowfilter rotates its sampling disk using interleavedGradientNoise(gl_FragCoord.xy). Framebuffer pixel origin is therefore an appearance input.",
+    "historicalAttribution": "All7933changedpixels in candidate12historicalroute lie in controlled raw-change mask and have EXACT signedRGBAchanges. Rawcrops themselves differ from composited screenshots at77pixels; originalcomparison andexplicitaddendum retained. Oneextra rawchange is absent in historicalscreen.",
+    "limitation": "No CSS edge-compositing cause was separately tested. Does not resolve older candidate14 or Storytext color differences."
+  },
+  "stableTileComponent": {
+    "candidate": "13, not yet integrated/accepted at seal time",
+    "repair": "Pack allvisible tiles consistently, render/copy onlydirty tiles whenpaused; do not change shaders/filter/radius/materials/geometry.",
+    "result": "Allfive frozen rawframes exactlyequal source10all-dirty control. Inspector-only repaint keeps574x828/y468 whileissuingonly1main+1reflectionpass, not4mainpasses.",
+    "next": "FullDPR1/DPR2 normal/splitbatch0/12/0guards,56captures20views andfreshintegratedreview beforepromotion."
+  }
+}

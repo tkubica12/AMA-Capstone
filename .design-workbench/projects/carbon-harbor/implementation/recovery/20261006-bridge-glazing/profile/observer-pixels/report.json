@@ -1,0 +1,5002 @@
+{
+  "status": "CAPTURED_EXACT",
+  "createdAt": "2026-10-06T01:58:38.938Z",
+  "base": {
+    "root": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\overnight-09-hull-normals",
+    "files": [
+      {
+        "path": "app.mjs",
+        "sha256": "211b18ccb22e597f1925a71ce674470a9083284a33b48073de8369635a9abc09"
+      },
+      {
+        "path": "berth-detail.mjs",
+        "sha256": "9765bcf1072264e50d65b3b1eb4c095e7d23f4951a7c21ef84108dba9eb692dc"
+      },
+      {
+        "path": "build.json",
+        "sha256": "0b064b982db235214a4afa5f585433f008bf51a3fc38fe0a68e353f98081d540"
+      },
+      {
+        "path": "coastal-district.mjs",
+        "sha256": "c5149ad18ba5902b96349cc283052b9f553330837863f4fff273a5d835a1ae5b"
+      },
+      {
+        "path": "data\\elevation-regional-source.json",
+        "sha256": "59a912e95b42c8de44472b6c3273d73ede3a9fe95de2211ef93687564f9a51cc"
+      },
+      {
+        "path": "data\\elevation-source.json",
+        "sha256": "1d74296877b98474642ab6a5f16962832b0ed969ecec09400479d67499d0046f"
+      },
+      {
+        "path": "data\\geography-source.json",
+        "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+      },
+      {
+        "path": "data\\land.json",
+        "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+      },
+      {
+        "path": "data\\scenarios.json",
+        "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+      },
+      {
+        "path": "data\\scene.json",
+        "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+      },
+      {
+        "path": "data\\terrain.bin",
+        "sha256": "1fd6e43cfd5713b4f160ce92678a8750f57a99fe56735b775e459ae64764cbe9"
+      },
+      {
+        "path": "data\\waterways-source.json",
+        "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+      },
+      {
+        "path": "data\\waterways.json",
+        "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+      },
+      {
+        "path": "elevation-grid.json",
+        "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+      },
+      {
+        "path": "elevation-regional-grid.json",
+        "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+      },
+      {
+        "path": "elevation.mjs",
+        "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+      },
+      {
+        "path": "index.html",
+        "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+      },
+      {
+        "path": "mesh-topology.mjs",
+        "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+      },
+      {
+        "path": "miniatures.mjs",
+        "sha256": "21e03e6ff34951bf3a09bd7622309df9c90d36f7a0c715de941a09837966d960"
+      },
+      {
+        "path": "model.mjs",
+        "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+      },
+      {
+        "path": "motion.mjs",
+        "sha256": "dc3bcd30fe8597639f8386f633e5727d7a1287458b7b1b3f3d38805efc7ad3ea"
+      },
+      {
+        "path": "preview-layout.mjs",
+        "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+      },
+      {
+        "path": "spatial-geometry.mjs",
+        "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+      },
+      {
+        "path": "styles.css",
+        "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+      },
+      {
+        "path": "terminal-ground.mjs",
+        "sha256": "8b1725af1ccd19047bdc6e75c9dcc883446dd7088444e0aa45e63195c6c3cf99"
+      },
+      {
+        "path": "terrain-data.mjs",
+        "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+      },
+      {
+        "path": "unavailable-world.mjs",
+        "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+      },
+      {
+        "path": "vendor\\BufferGeometryUtils.js",
+        "sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595"
+      },
+      {
+        "path": "vendor\\Reflector.js",
+        "sha256": "57836df976f02a474b2dcfbb6609bca8bde0ccc6e77159ad8e418fa11c065d3b"
+      },
+      {
+        "path": "vendor\\THREE-LICENSE.txt",
+        "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      },
+      {
+        "path": "vendor\\labels.mjs",
+        "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+      },
+      {
+        "path": "vendor\\lines\\Line2.js",
+        "sha256": "69dd2120d4df14208796acf199f80a64d37e042cfa65dc2b98286694b2954194"
+      },
+      {
+        "path": "vendor\\lines\\LineGeometry.js",
+        "sha256": "b7ec6b0011e3b09dc72e17cfd8e8945295cb2bc8c8aa9aa19e47119680bdad7e"
+      },
+      {
+        "path": "vendor\\lines\\LineMaterial.js",
+        "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+      },
+      {
+        "path": "vendor\\lines\\LineSegments2.js",
+        "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+      },
+      {
+        "path": "vendor\\lines\\LineSegmentsGeometry.js",
+        "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+      },
+      {
+        "path": "vendor\\three.core.js",
+        "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+      },
+      {
+        "path": "vendor\\three.module.js",
+        "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+      },
+      {
+        "path": "vessel-contract.mjs",
+        "sha256": "9635729379b9bf3af501bc885ed06c23e06beb66afa348dff00646adddda7f0d"
+      },
+      {
+        "path": "views.mjs",
+        "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+      },
+      {
+        "path": "water-reflection.mjs",
+        "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+      },
+      {
+        "path": "waterway-geometry.mjs",
+        "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+      },
+      {
+        "path": "world.mjs",
+        "sha256": "46dc8efb4842a02ed5287683cb8f77936e393afb1b4b7d2e74a1e663ced833b7"
+      }
+    ]
+  },
+  "scope": "Sampled observer noninterference at native DPR2; captured separately after all moving profiling. Not full-cycle equivalence or visual approval.",
+  "launch": {
+    "channel": "msedge",
+    "headless": true
+  },
+  "variants": [
+    {
+      "id": "control",
+      "profileId": "01",
+      "variantId": "control",
+      "profileSha256": "9f6048f06cc8e3ff2ddece34566d118988494f8dfecfd2b19f4c5a3511d5f0d8",
+      "sources": [],
+      "captures": [
+        {
+          "file": "installation-0-0-native.png",
+          "sha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:58:57.293Z"
+        },
+        {
+          "file": "installation-full.png",
+          "sha256": "a3f54836a52a915219a3037bc7fffbc268e20a1087e29c8c892c70a56169c0d8",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:58:57.293Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "installation-12-1-native.png",
+          "sha256": "d78ed8680c4693661fa0d0b297e825a6e6a9584e972706484f80860d3fd3e7ed",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -5.165397830926038,
+                6.653181854789122,
+                7.926866244076832
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9561102368241772,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -5.175626110953665,
+                6.509222092689187,
+                7.83614298088046
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9357194510144312,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -5.28816756856569,
+                6.788697842032884,
+                7.995729449709959
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.9504690984384765,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -4.674658907275587,
+                6.111493235134108,
+                7.241888043972585
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9674987046062955,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:58:59.833Z"
+        },
+        {
+          "file": "installation-0-2-native.png",
+          "sha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:00.389Z"
+        },
+        {
+          "file": "story-0-0-native.png",
+          "sha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:01.438Z"
+        },
+        {
+          "file": "story-full.png",
+          "sha256": "3f0c603a9495fe2a17e83d1c7cd9b124c891fef88d1f9eea169e6d2682991734",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:01.438Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "story-12-1-native.png",
+          "sha256": "346ba3fd93403cefc47d30c723c006b5a262631811be2b5407a828c8c80e2008",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -3.7798497385809227,
+                4.009273765160423,
+                8.9432014534378
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0913628136644407,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:05.022Z"
+        },
+        {
+          "file": "story-0-2-native.png",
+          "sha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:05.979Z"
+        },
+        {
+          "file": "vessel-0-0-native.png",
+          "sha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:06.551Z"
+        },
+        {
+          "file": "vessel-full.png",
+          "sha256": "41260018b996bd6ff8b94766e687b2dfcdf23e1463b926738c3788c1148add41",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:06.551Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "vessel-12-1-native.png",
+          "sha256": "b10c954f6133d864b7acc289de9f6a8b5e177ac71b32bc47c36660ffef0cfad1",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.197143460769128,
+                2.7353061838651955,
+                3.2486789601964787
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0417431704673723,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:10.005Z"
+        },
+        {
+          "file": "vessel-0-2-native.png",
+          "sha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:10.380Z"
+        }
+      ]
+    },
+    {
+      "id": "control-cpu",
+      "profileId": "01",
+      "variantId": "control-timed",
+      "profileSha256": "9f6048f06cc8e3ff2ddece34566d118988494f8dfecfd2b19f4c5a3511d5f0d8",
+      "sources": [
+        {
+          "file": "miniatures.mjs",
+          "sha256": "02456966a6eac691f91c9bd598aadd7ecbe8fe9c63a75608a9fd1ee9a6e30ef1"
+        },
+        {
+          "file": "overnight-stage-probe.mjs",
+          "sha256": "67fffb45f5ec8b1141ffc6e508c66b4d8a27271dc14c42d25762a02388b5e669"
+        }
+      ],
+      "captures": [
+        {
+          "file": "installation-0-0-native.png",
+          "sha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:16.607Z"
+        },
+        {
+          "file": "installation-full.png",
+          "sha256": "a3f54836a52a915219a3037bc7fffbc268e20a1087e29c8c892c70a56169c0d8",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:16.607Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "installation-12-1-native.png",
+          "sha256": "d78ed8680c4693661fa0d0b297e825a6e6a9584e972706484f80860d3fd3e7ed",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -5.165397830926038,
+                6.653181854789122,
+                7.926866244076832
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9561102368241772,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -5.175626110953665,
+                6.509222092689187,
+                7.83614298088046
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9357194510144312,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -5.28816756856569,
+                6.788697842032884,
+                7.995729449709959
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.9504690984384765,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -4.674658907275587,
+                6.111493235134108,
+                7.241888043972585
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9674987046062955,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:19.239Z"
+        },
+        {
+          "file": "installation-0-2-native.png",
+          "sha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:19.968Z"
+        },
+        {
+          "file": "story-0-0-native.png",
+          "sha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:20.971Z"
+        },
+        {
+          "file": "story-full.png",
+          "sha256": "3f0c603a9495fe2a17e83d1c7cd9b124c891fef88d1f9eea169e6d2682991734",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:20.971Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "story-12-1-native.png",
+          "sha256": "346ba3fd93403cefc47d30c723c006b5a262631811be2b5407a828c8c80e2008",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -3.7798497385809227,
+                4.009273765160423,
+                8.9432014534378
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0913628136644407,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:24.396Z"
+        },
+        {
+          "file": "story-0-2-native.png",
+          "sha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:25.606Z"
+        },
+        {
+          "file": "vessel-0-0-native.png",
+          "sha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:26.269Z"
+        },
+        {
+          "file": "vessel-full.png",
+          "sha256": "41260018b996bd6ff8b94766e687b2dfcdf23e1463b926738c3788c1148add41",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:26.269Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "vessel-12-1-native.png",
+          "sha256": "b10c954f6133d864b7acc289de9f6a8b5e177ac71b32bc47c36660ffef0cfad1",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.197143460769128,
+                2.7353061838651955,
+                3.2486789601964787
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0417431704673723,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:29.717Z"
+        },
+        {
+          "file": "vessel-0-2-native.png",
+          "sha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:30.136Z"
+        }
+      ],
+      "queryDisposal": {
+        "created": 0,
+        "deleted": 0,
+        "pending": 0
+      }
+    },
+    {
+      "id": "candidate",
+      "profileId": "01",
+      "variantId": "candidate",
+      "profileSha256": "9f6048f06cc8e3ff2ddece34566d118988494f8dfecfd2b19f4c5a3511d5f0d8",
+      "sources": [
+        {
+          "file": "world.mjs",
+          "sha256": "2f225a3c8868693725e292530aff90e2bc6f98c3102a01246aa95117c078cc8a"
+        }
+      ],
+      "captures": [
+        {
+          "file": "installation-0-0-native.png",
+          "sha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:35.766Z"
+        },
+        {
+          "file": "installation-full.png",
+          "sha256": "f44d90ea9ec6a1c6fd836284bc165789d4ace70f126939382eeecf087b329e1c",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:35.766Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "installation-12-1-native.png",
+          "sha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -5.165397830926038,
+                6.653181854789122,
+                7.926866244076832
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9561102368241772,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -5.175626110953665,
+                6.509222092689187,
+                7.83614298088046
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9357194510144312,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -5.28816756856569,
+                6.788697842032884,
+                7.995729449709959
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.9504690984384765,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -4.674658907275587,
+                6.111493235134108,
+                7.241888043972585
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9674987046062955,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:38.563Z"
+        },
+        {
+          "file": "installation-0-2-native.png",
+          "sha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:39.290Z"
+        },
+        {
+          "file": "story-0-0-native.png",
+          "sha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:40.387Z"
+        },
+        {
+          "file": "story-full.png",
+          "sha256": "d761def1f5fbf3dd3c40480334c4970dd5845e37034173cdf347300a56fc2b87",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:40.387Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "story-12-1-native.png",
+          "sha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -3.7798497385809227,
+                4.009273765160423,
+                8.9432014534378
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0913628136644407,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:44.694Z"
+        },
+        {
+          "file": "story-0-2-native.png",
+          "sha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:45.546Z"
+        },
+        {
+          "file": "vessel-0-0-native.png",
+          "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:46.110Z"
+        },
+        {
+          "file": "vessel-full.png",
+          "sha256": "e00acb783d81249f97c3fe5fd5122e3386e2f063f9b4c5cf0d1573322d25b918",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:46.110Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "vessel-12-1-native.png",
+          "sha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.197143460769128,
+                2.7353061838651955,
+                3.2486789601964787
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0417431704673723,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:49.172Z"
+        },
+        {
+          "file": "vessel-0-2-native.png",
+          "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:49.572Z"
+        }
+      ]
+    },
+    {
+      "id": "candidate-cpu",
+      "profileId": "01",
+      "variantId": "candidate-timed",
+      "profileSha256": "9f6048f06cc8e3ff2ddece34566d118988494f8dfecfd2b19f4c5a3511d5f0d8",
+      "sources": [
+        {
+          "file": "world.mjs",
+          "sha256": "2f225a3c8868693725e292530aff90e2bc6f98c3102a01246aa95117c078cc8a"
+        },
+        {
+          "file": "miniatures.mjs",
+          "sha256": "02456966a6eac691f91c9bd598aadd7ecbe8fe9c63a75608a9fd1ee9a6e30ef1"
+        },
+        {
+          "file": "overnight-stage-probe.mjs",
+          "sha256": "67fffb45f5ec8b1141ffc6e508c66b4d8a27271dc14c42d25762a02388b5e669"
+        }
+      ],
+      "captures": [
+        {
+          "file": "installation-0-0-native.png",
+          "sha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:55.302Z"
+        },
+        {
+          "file": "installation-full.png",
+          "sha256": "f44d90ea9ec6a1c6fd836284bc165789d4ace70f126939382eeecf087b329e1c",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:55.302Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "installation-12-1-native.png",
+          "sha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -5.165397830926038,
+                6.653181854789122,
+                7.926866244076832
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9561102368241772,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -5.175626110953665,
+                6.509222092689187,
+                7.83614298088046
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9357194510144312,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -5.28816756856569,
+                6.788697842032884,
+                7.995729449709959
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.9504690984384765,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -4.674658907275587,
+                6.111493235134108,
+                7.241888043972585
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9674987046062955,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:58.103Z"
+        },
+        {
+          "file": "installation-0-2-native.png",
+          "sha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-demo-sokhna",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.947547964486304,
+                6.653181854789122,
+                6.230187979716765
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9532497614179793,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.961305175143087,
+                6.509222092689187,
+                6.136105033302819
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6119533210873604
+              ],
+              "zoom": 0.9370577935375196,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.1126753503639515,
+                6.788697842032884,
+                6.258725008704358
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6144533201932908
+              ],
+              "zoom": 0.951671178119412,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.287495762952264,
+                6.111493235134108,
+                5.706402797553578
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 0.9518164274449838,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T01:59:58.766Z"
+        },
+        {
+          "file": "story-0-0-native.png",
+          "sha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T02:00:00.037Z"
+        },
+        {
+          "file": "story-full.png",
+          "sha256": "d761def1f5fbf3dd3c40480334c4970dd5845e37034173cdf347300a56fc2b87",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T02:00:00.037Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "story-12-1-native.png",
+          "sha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -3.7798497385809227,
+                4.009273765160423,
+                8.9432014534378
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0913628136644407,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T02:00:03.304Z"
+        },
+        {
+          "file": "story-0-2-native.png",
+          "sha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+          "scenarioId": "presentation-evidence-journey",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "harbor",
+              "position": [
+                -4.731934060213961,
+                4.009273765160423,
+                8.434933784548564
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.716953317809105
+              ],
+              "zoom": 1.0600707570968846,
+              "fov": 34,
+              "aspect": 1.94331983805668,
+              "view": {
+                "enabled": true,
+                "fullWidth": 3840,
+                "fullHeight": 1976,
+                "offsetX": -729.6,
+                "offsetY": -98.80000000000001,
+                "width": 3840,
+                "height": 1976
+              },
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T02:00:04.241Z"
+        },
+        {
+          "file": "vessel-0-0-native.png",
+          "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T02:00:04.649Z"
+        },
+        {
+          "file": "vessel-full.png",
+          "sha256": "e00acb783d81249f97c3fe5fd5122e3386e2f063f9b4c5cf0d1573322d25b918",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T02:00:04.649Z",
+          "kind": "full-page"
+        },
+        {
+          "file": "vessel-12-1-native.png",
+          "sha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 12,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -2.4277964000382015,
+                2.989906066349821,
+                3.5706265938058737
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0860018249682388,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 12
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.197143460769128,
+                2.7353061838651955,
+                3.2486789601964787
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.0417431704673723,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 12
+            }
+          ],
+          "capturedAt": "2026-10-06T02:00:08.019Z"
+        },
+        {
+          "file": "vessel-0-2-native.png",
+          "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "time": 0,
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "primaryCamera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2654274635509872,
+                2.989906066349821,
+                2.7731682920320573
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 0.9583322209468166,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9551953360026726,
+                2.7353061838651955,
+                2.5269832311185283
+              ],
+              "target": [
+                0,
+                0.31005000162720675,
+                0.18188458013534547
+              ],
+              "zoom": 1.1866122379299444,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "capturedAt": "2026-10-06T02:00:08.536Z"
+        }
+      ],
+      "queryDisposal": {
+        "created": 0,
+        "deleted": 0,
+        "pending": 0
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "variant": "control",
+      "file": "installation-0-0-native.png",
+      "sha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "parentSha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control",
+      "file": "installation-12-1-native.png",
+      "sha256": "d78ed8680c4693661fa0d0b297e825a6e6a9584e972706484f80860d3fd3e7ed",
+      "parentSha256": "d78ed8680c4693661fa0d0b297e825a6e6a9584e972706484f80860d3fd3e7ed",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "d78ed8680c4693661fa0d0b297e825a6e6a9584e972706484f80860d3fd3e7ed",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control",
+      "file": "installation-0-2-native.png",
+      "sha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "parentSha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control",
+      "file": "story-0-0-native.png",
+      "sha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "parentSha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control",
+      "file": "story-12-1-native.png",
+      "sha256": "346ba3fd93403cefc47d30c723c006b5a262631811be2b5407a828c8c80e2008",
+      "parentSha256": "346ba3fd93403cefc47d30c723c006b5a262631811be2b5407a828c8c80e2008",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "346ba3fd93403cefc47d30c723c006b5a262631811be2b5407a828c8c80e2008",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control",
+      "file": "story-0-2-native.png",
+      "sha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "parentSha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control",
+      "file": "vessel-0-0-native.png",
+      "sha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "parentSha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control",
+      "file": "vessel-12-1-native.png",
+      "sha256": "b10c954f6133d864b7acc289de9f6a8b5e177ac71b32bc47c36660ffef0cfad1",
+      "parentSha256": "b10c954f6133d864b7acc289de9f6a8b5e177ac71b32bc47c36660ffef0cfad1",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "b10c954f6133d864b7acc289de9f6a8b5e177ac71b32bc47c36660ffef0cfad1",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control",
+      "file": "vessel-0-2-native.png",
+      "sha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "parentSha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control-cpu",
+      "file": "installation-0-0-native.png",
+      "sha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "parentSha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control-cpu",
+      "file": "installation-12-1-native.png",
+      "sha256": "d78ed8680c4693661fa0d0b297e825a6e6a9584e972706484f80860d3fd3e7ed",
+      "parentSha256": "d78ed8680c4693661fa0d0b297e825a6e6a9584e972706484f80860d3fd3e7ed",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "d78ed8680c4693661fa0d0b297e825a6e6a9584e972706484f80860d3fd3e7ed",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control-cpu",
+      "file": "installation-0-2-native.png",
+      "sha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "parentSha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "407b7d8900ceeb350c0bd1898422f91838c6c2b0c260286a6809841244813ad8",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control-cpu",
+      "file": "story-0-0-native.png",
+      "sha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "parentSha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control-cpu",
+      "file": "story-12-1-native.png",
+      "sha256": "346ba3fd93403cefc47d30c723c006b5a262631811be2b5407a828c8c80e2008",
+      "parentSha256": "346ba3fd93403cefc47d30c723c006b5a262631811be2b5407a828c8c80e2008",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "346ba3fd93403cefc47d30c723c006b5a262631811be2b5407a828c8c80e2008",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control-cpu",
+      "file": "story-0-2-native.png",
+      "sha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "parentSha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "691c1285d0a92b67f78e10d160d7e322ca9a00a848d0f782e430312af183d938",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control-cpu",
+      "file": "vessel-0-0-native.png",
+      "sha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "parentSha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control-cpu",
+      "file": "vessel-12-1-native.png",
+      "sha256": "b10c954f6133d864b7acc289de9f6a8b5e177ac71b32bc47c36660ffef0cfad1",
+      "parentSha256": "b10c954f6133d864b7acc289de9f6a8b5e177ac71b32bc47c36660ffef0cfad1",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "b10c954f6133d864b7acc289de9f6a8b5e177ac71b32bc47c36660ffef0cfad1",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "control-cpu",
+      "file": "vessel-0-2-native.png",
+      "sha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "parentSha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "504fe0d4af1674f0ae28dc3b002d4d1b07a4048d547b1afaceed73ad04d42a78",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate",
+      "file": "installation-0-0-native.png",
+      "sha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "parentSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate",
+      "file": "installation-12-1-native.png",
+      "sha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "parentSha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate",
+      "file": "installation-0-2-native.png",
+      "sha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "parentSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate",
+      "file": "story-0-0-native.png",
+      "sha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "parentSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate",
+      "file": "story-12-1-native.png",
+      "sha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+      "parentSha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate",
+      "file": "story-0-2-native.png",
+      "sha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "parentSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate",
+      "file": "vessel-0-0-native.png",
+      "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "parentSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate",
+      "file": "vessel-12-1-native.png",
+      "sha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "parentSha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate",
+      "file": "vessel-0-2-native.png",
+      "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "parentSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate-cpu",
+      "file": "installation-0-0-native.png",
+      "sha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "parentSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate-cpu",
+      "file": "installation-12-1-native.png",
+      "sha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "parentSha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "0f5a9391091f47f83ccf1ef2449750f225c284121168baef8522070f6c6ef53d",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate-cpu",
+      "file": "installation-0-2-native.png",
+      "sha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "parentSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "1bd6ce5d23b1e3d89ebe369b2c421ed4c49db298c833df1edc4a8f3a985a8ee9",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate-cpu",
+      "file": "story-0-0-native.png",
+      "sha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "parentSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate-cpu",
+      "file": "story-12-1-native.png",
+      "sha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+      "parentSha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "2dc37dbe304e7a17b2161041760b5b79056c7615aecdbf7d41c910ce521d1991",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate-cpu",
+      "file": "story-0-2-native.png",
+      "sha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "parentSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "70b47653428b688fe80a3b9abfaf6ab2a765c1e6677d409239308c138a0250b8",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate-cpu",
+      "file": "vessel-0-0-native.png",
+      "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "parentSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate-cpu",
+      "file": "vessel-12-1-native.png",
+      "sha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "parentSha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+      "sameAsHistorical": true
+    },
+    {
+      "variant": "candidate-cpu",
+      "file": "vessel-0-2-native.png",
+      "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "parentSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "sameAsUninstrumented": true,
+      "historicalSha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+      "sameAsHistorical": true
+    }
+  ],
+  "errors": [],
+  "browserVersion": "154.0.4258.62",
+  "completedAt": "2026-10-06T02:00:11.669Z"
+}

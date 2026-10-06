@@ -1,0 +1,822 @@
+{
+  "binding": {
+    "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+    "cycle": 5,
+    "projectRevision": 597,
+    "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+    "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+    "artifactHash": "e0cdb48f3816a43c77977ba19d0f344b54549c659be2354e8e69199c0d9f4a09"
+  },
+  "seed": 2618,
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "frames": [
+    {
+      "id": "calibration-world-overview",
+      "kind": "overview",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": null,
+      "file": "implementation/incoming/cycle-5-1791151000999/calibration-world-overview.png"
+    },
+    {
+      "id": "calibration-reverse-angle",
+      "kind": "angle",
+      "time": 0,
+      "camera": {
+        "position": [
+          -35,
+          54,
+          -48
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": null,
+      "file": "implementation/incoming/cycle-5-1791151000999/calibration-reverse-angle.png"
+    },
+    {
+      "id": "calibration-installation-detail",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "selectedId": null,
+      "file": "implementation/incoming/cycle-5-1791151000999/calibration-installation-detail.png"
+    },
+    {
+      "id": "calibration-selected-shipment",
+      "kind": "selected",
+      "time": 0,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/calibration-selected-shipment.png"
+    },
+    {
+      "id": "calibration-route-three",
+      "kind": "animation",
+      "time": 3,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/calibration-route-three.png"
+    },
+    {
+      "id": "calibration-route-six",
+      "kind": "animation",
+      "time": 6,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/calibration-route-six.png"
+    },
+    {
+      "id": "calibration-held-out",
+      "kind": "held-out",
+      "time": 4,
+      "camera": {
+        "position": [
+          -35,
+          54,
+          -48
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "port-odesa",
+      "file": "implementation/incoming/cycle-5-1791151000999/calibration-held-out.png"
+    },
+    {
+      "id": "view-world-port-angle",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "selectedId": "port-tangier",
+      "scenarioId": "world-port-angle",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-world-port-angle.png"
+    },
+    {
+      "id": "view-shipment-tracking-declaration",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "shipment-tracking-declaration",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-shipment-tracking-declaration.png"
+    },
+    {
+      "id": "view-finance-same-portfolio",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "scenario-finance-hypothesis",
+      "scenarioId": "finance-same-portfolio",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-finance-same-portfolio.png"
+    },
+    {
+      "id": "view-alerts-financial-priority",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "verification-demo-026",
+      "scenarioId": "alerts-financial-priority",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-alerts-financial-priority.png"
+    },
+    {
+      "id": "view-insights-source-and-rule-impact",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "insights-source-and-rule-impact",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-insights-source-and-rule-impact.png"
+    },
+    {
+      "id": "view-world-approved-overview",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "world-approved-overview",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-world-approved-overview.png"
+    },
+    {
+      "id": "view-world-reverse-installation",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "selectedId": "installation-demo-sokhna",
+      "scenarioId": "world-reverse-installation",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-world-reverse-installation.png"
+    },
+    {
+      "id": "view-document-provenance-review",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "document-demo-026",
+      "scenarioId": "document-provenance-review",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-document-provenance-review.png"
+    },
+    {
+      "id": "view-calculation-customs-comparison",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "calculation-customs-comparison",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-calculation-customs-comparison.png"
+    },
+    {
+      "id": "view-declaration-audit-gate",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "declaration-demo-2026",
+      "scenarioId": "declaration-audit-gate",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-declaration-audit-gate.png"
+    },
+    {
+      "id": "view-story-exposure-to-control",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "story-exposure-to-control",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-story-exposure-to-control.png"
+    },
+    {
+      "id": "view-technical-process-trace",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "technical-process-trace",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-technical-process-trace.png"
+    },
+    {
+      "id": "view-states-and-recovery",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": null,
+      "scenarioId": "states-and-recovery",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-states-and-recovery.png"
+    },
+    {
+      "id": "view-accessible-table-reduced-motion",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "accessible-table-reduced-motion",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-accessible-table-reduced-motion.png"
+    },
+    {
+      "id": "view-route-simulation-keyframes",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "route-simulation-keyframes",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-route-simulation-keyframes.png"
+    },
+    {
+      "id": "view-presentation-business-stakes",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-business-stakes",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-presentation-business-stakes.png"
+    },
+    {
+      "id": "view-presentation-evidence-journey",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-evidence-journey",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-presentation-evidence-journey.png"
+    },
+    {
+      "id": "view-presentation-cfo-value",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "scenario-finance-hypothesis",
+      "scenarioId": "presentation-cfo-value",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-presentation-cfo-value.png"
+    },
+    {
+      "id": "view-presentation-cto-control",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-cto-control",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-presentation-cto-control.png"
+    },
+    {
+      "id": "view-presentation-executive-decision",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-executive-decision",
+      "file": "implementation/incoming/cycle-5-1791151000999/view-presentation-executive-decision.png"
+    }
+  ],
+  "scenarioFrames": [
+    {
+      "id": "world-port-angle",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "time": 0,
+      "selectedId": "port-tangier",
+      "file": "implementation/incoming/cycle-5-1791151000999/native-spatial-world-port-angle.png"
+    },
+    {
+      "id": "shipment-tracking-declaration",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/native-spatial-shipment-tracking-declaration.png"
+    },
+    {
+      "id": "world-approved-overview",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/native-spatial-world-approved-overview.png"
+    },
+    {
+      "id": "world-reverse-installation",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "time": 0,
+      "selectedId": "installation-demo-sokhna",
+      "file": "implementation/incoming/cycle-5-1791151000999/native-spatial-world-reverse-installation.png"
+    },
+    {
+      "id": "story-exposure-to-control",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/native-spatial-story-exposure-to-control.png"
+    },
+    {
+      "id": "route-simulation-keyframes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/native-spatial-route-simulation-keyframes.png"
+    },
+    {
+      "id": "presentation-business-stakes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/native-spatial-presentation-business-stakes.png"
+    },
+    {
+      "id": "presentation-evidence-journey",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/native-spatial-presentation-evidence-journey.png"
+    },
+    {
+      "id": "presentation-executive-decision",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "file": "implementation/incoming/cycle-5-1791151000999/native-spatial-presentation-executive-decision.png"
+    }
+  ]
+}

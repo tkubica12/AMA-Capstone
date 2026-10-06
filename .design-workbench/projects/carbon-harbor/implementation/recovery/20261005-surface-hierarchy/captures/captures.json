@@ -1,0 +1,3002 @@
+{
+  "status": "CAPTURED",
+  "scope": "Supplemental immutable snapshot captures; not a canonical evaluation or human approval",
+  "startedAt": "2026-10-05T10:33:21.189Z",
+  "artifact": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\six-hour-10-clean-terrain",
+  "artifactFiles": [
+    {
+      "path": "app.mjs",
+      "sha256": "a119c7aacc2d36f24c4938f5f05a446b7a2f88769d5cb5d368b2c837fc885a0f"
+    },
+    {
+      "path": "build.json",
+      "sha256": "9fa900caa473daf8bb13f24decd0263e8bc6442a5d566d7b1bd7bd6239b518a5"
+    },
+    {
+      "path": "data\\geography-source.json",
+      "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+    },
+    {
+      "path": "data\\land.json",
+      "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+    },
+    {
+      "path": "data\\scenarios.json",
+      "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+    },
+    {
+      "path": "data\\scene.json",
+      "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+    },
+    {
+      "path": "data\\terrain.bin",
+      "sha256": "35e08e7ac7900dfa2a2f0c5a8ecf01aa7ab93126064c100a1262b0f677122c28"
+    },
+    {
+      "path": "data\\waterways-source.json",
+      "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+    },
+    {
+      "path": "data\\waterways.json",
+      "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+    },
+    {
+      "path": "index.html",
+      "sha256": "61108a72f437b4d3e7ce94eb3b52950e281eef732498ce7550fe054e5d91fd18"
+    },
+    {
+      "path": "mesh-topology.mjs",
+      "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+    },
+    {
+      "path": "miniatures.mjs",
+      "sha256": "8033782505a8ea6f0f2b0fb69db48f83bdbdf9ae3a77cb8681dd7ea3e450d000"
+    },
+    {
+      "path": "model.mjs",
+      "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+    },
+    {
+      "path": "motion.mjs",
+      "sha256": "e3f01dc20abf54f2a05020d61eac5b71e2226144cc3a0aed21c251e593072d32"
+    },
+    {
+      "path": "preview-layout.mjs",
+      "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+    },
+    {
+      "path": "spatial-geometry.mjs",
+      "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+    },
+    {
+      "path": "styles.css",
+      "sha256": "9b853ddea4deb84bee0774a226cd833e6691d75dc576eccfc4d7d94c64330365"
+    },
+    {
+      "path": "terrain-data.mjs",
+      "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+    },
+    {
+      "path": "unavailable-world.mjs",
+      "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+    },
+    {
+      "path": "vendor\\THREE-LICENSE.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "vendor\\labels.mjs",
+      "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+    },
+    {
+      "path": "vendor\\lines\\Line2.js",
+      "sha256": "69dd2120d4df14208796acf199f80a64d37e042cfa65dc2b98286694b2954194"
+    },
+    {
+      "path": "vendor\\lines\\LineGeometry.js",
+      "sha256": "b7ec6b0011e3b09dc72e17cfd8e8945295cb2bc8c8aa9aa19e47119680bdad7e"
+    },
+    {
+      "path": "vendor\\lines\\LineMaterial.js",
+      "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+    },
+    {
+      "path": "vendor\\lines\\LineSegments2.js",
+      "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+    },
+    {
+      "path": "vendor\\lines\\LineSegmentsGeometry.js",
+      "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+    },
+    {
+      "path": "vendor\\three.core.js",
+      "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+    },
+    {
+      "path": "vendor\\three.module.js",
+      "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+    },
+    {
+      "path": "vessel-contract.mjs",
+      "sha256": "fa453941a36776422f665fde3f9c263f4bfd82cb3b5aceb409b97cefae2e11e7"
+    },
+    {
+      "path": "views.mjs",
+      "sha256": "7a1eaec81ec27d501f6bcdff87672709f7107d72d00195985cb8e880dd7e155c"
+    },
+    {
+      "path": "waterway-geometry.mjs",
+      "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+    },
+    {
+      "path": "world.mjs",
+      "sha256": "27c9c28eb6c7b11b18677bf2b4a3d42fdfe5db44b1b6a956b45c9d678bdb5c1c"
+    }
+  ],
+  "contractHash": "2230993f9eb08cd67410e672bf77572a1b4c7f8379875f2b89d798241a710307",
+  "seed": 2618,
+  "browser": "Installed Edge",
+  "headless": true,
+  "launchFlags": [],
+  "frames": [
+    {
+      "id": "calibration-world-overview",
+      "kind": "overview",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": null,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "calibration-world-overview.png",
+      "sha256": "0a84b70d0fb01919c852ddb863c67636a597bdcd9173dc4071a13157db0122e2",
+      "capturedAt": "2026-10-05T10:33:28.787Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "calibration-reverse-angle",
+      "kind": "angle",
+      "time": 0,
+      "camera": {
+        "position": [
+          -35,
+          54,
+          -48
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": null,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "calibration-reverse-angle.png",
+      "sha256": "a7311e610b39eb748c01055b1c38ea584f02d64f13abf8425e9cf3199093d382",
+      "capturedAt": "2026-10-05T10:33:30.381Z",
+      "actualCamera": {
+        "position": [
+          -35,
+          54,
+          -48
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "calibration-installation-detail",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "selectedId": null,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "calibration-installation-detail.png",
+      "sha256": "2ce5d3824b09bc79020c851b164a0ad176c30be1826625eed2a30481c33b896a",
+      "capturedAt": "2026-10-05T10:33:31.528Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "calibration-selected-shipment",
+      "kind": "selected",
+      "time": 0,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "calibration-selected-shipment.png",
+      "sha256": "5f416da34a3d3bb342f52314c72dbaa5cff5c578b2b70ca2fee1d11561f4afd5",
+      "capturedAt": "2026-10-05T10:33:32.956Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "calibration-route-three",
+      "kind": "animation",
+      "time": 3,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "calibration-route-three.png",
+      "sha256": "47815722126eb80d39caddf9cf5f30531a61d9317a7d101ef48caef38b6ec151",
+      "capturedAt": "2026-10-05T10:33:35.510Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 3,
+      "miniatureTime": 3
+    },
+    {
+      "id": "calibration-route-six",
+      "kind": "animation",
+      "time": 6,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "calibration-route-six.png",
+      "sha256": "88e19bfb6e0778e94db2f31043cf9da755f4959d4bd58dc42a4386a638f2cdb2",
+      "capturedAt": "2026-10-05T10:33:37.138Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 6,
+      "miniatureTime": 6
+    },
+    {
+      "id": "calibration-held-out",
+      "kind": "held-out",
+      "time": 4,
+      "camera": {
+        "position": [
+          -35,
+          54,
+          -48
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "port-odesa",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "calibration-held-out.png",
+      "sha256": "c72b8f6c52b7884e3b9f3ed3473d6b74036c010c58875a2a59acfbaf35b44115",
+      "capturedAt": "2026-10-05T10:33:42.056Z",
+      "actualCamera": {
+        "position": [
+          -35,
+          54,
+          -48
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 4,
+      "miniatureTime": 4
+    },
+    {
+      "id": "view-world-port-angle",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "selectedId": "port-tangier",
+      "scenarioId": "world-port-angle",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-world-port-angle.png",
+      "sha256": "b3bcd7868415aa872b6e1efeca029ffd270753e0cb96d22da0a2ad56e5b76a9e",
+      "capturedAt": "2026-10-05T10:33:43.519Z",
+      "actualCamera": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "actualScenario": "world-port-angle",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-shipment-tracking-declaration",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "shipment-tracking-declaration",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-shipment-tracking-declaration.png",
+      "sha256": "0f450af5977610afbc73f51445378f5c338192002c114267672233fc1eea3662",
+      "capturedAt": "2026-10-05T10:33:44.941Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "shipment-tracking-declaration",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-finance-same-portfolio",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "scenario-finance-hypothesis",
+      "scenarioId": "finance-same-portfolio",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-finance-same-portfolio.png",
+      "sha256": "9251ca99a6b8c1664799a18f3586f57c52f5c6a2cd960b0421484313bdcccf3f",
+      "capturedAt": "2026-10-05T10:33:45.531Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "finance-same-portfolio",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-alerts-financial-priority",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "verification-demo-026",
+      "scenarioId": "alerts-financial-priority",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-alerts-financial-priority.png",
+      "sha256": "43a709e6f2832100dab1b40061f2c47377bba430969ae257799bdec38ed24b25",
+      "capturedAt": "2026-10-05T10:33:46.128Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "alerts-financial-priority",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-insights-source-and-rule-impact",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "insights-source-and-rule-impact",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-insights-source-and-rule-impact.png",
+      "sha256": "ba43b1982292fa6aad926277bc1daab3217b0bec5b9f30d91c77d3067372c21a",
+      "capturedAt": "2026-10-05T10:33:46.711Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "insights-source-and-rule-impact",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-world-approved-overview",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "world-approved-overview",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-world-approved-overview.png",
+      "sha256": "dafc1eecdd96ef7def186f674d187a3c5d6749493c2e468c31096dcfc3cf0fbe",
+      "capturedAt": "2026-10-05T10:33:48.206Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-world-reverse-installation",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "selectedId": "installation-demo-sokhna",
+      "scenarioId": "world-reverse-installation",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-world-reverse-installation.png",
+      "sha256": "adb7468b8aba270f3c685dc27255cdf1fb9018c1ea96c880c32382a72fcb791e",
+      "capturedAt": "2026-10-05T10:33:49.636Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "world-reverse-installation",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-document-provenance-review",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "document-demo-026",
+      "scenarioId": "document-provenance-review",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-document-provenance-review.png",
+      "sha256": "cc936e4fa9ab8b14b3e3c357c84ab9081465188360fea29b2b73849b924a5789",
+      "capturedAt": "2026-10-05T10:33:50.502Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "document-provenance-review",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-calculation-customs-comparison",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "calculation-customs-comparison",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-calculation-customs-comparison.png",
+      "sha256": "9c3e07b719ca8ba9319594335ef9ce30b409377fb1c7e5d966b72dcb2d4fd66f",
+      "capturedAt": "2026-10-05T10:33:51.127Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "calculation-customs-comparison",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-declaration-audit-gate",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "declaration-demo-2026",
+      "scenarioId": "declaration-audit-gate",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-declaration-audit-gate.png",
+      "sha256": "790017010303aff9d31a3805b0986dd10859f56d5e981b862d5176ac8db9b415",
+      "capturedAt": "2026-10-05T10:33:51.791Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "declaration-audit-gate",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-story-exposure-to-control",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "story-exposure-to-control",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-story-exposure-to-control.png",
+      "sha256": "e495d3129c1cc1ed74652eb1009c3f3ce98d6b8548b919d8ea8e80d6a0ec224a",
+      "capturedAt": "2026-10-05T10:33:53.098Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "story-exposure-to-control",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-technical-process-trace",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "technical-process-trace",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-technical-process-trace.png",
+      "sha256": "c9bb3724c16281e7ed838913bad0330a4090dc5451ea22a39e87ae1e2192387d",
+      "capturedAt": "2026-10-05T10:33:53.650Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "technical-process-trace",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-states-and-recovery",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": null,
+      "scenarioId": "states-and-recovery",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-states-and-recovery.png",
+      "sha256": "68e90705d7771e9526b29f19d559d40baa77ab5719d818197b097502d8e694f6",
+      "capturedAt": "2026-10-05T10:33:54.310Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "states-and-recovery",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-accessible-table-reduced-motion",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "accessible-table-reduced-motion",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-accessible-table-reduced-motion.png",
+      "sha256": "5cb1feece9ef9ecd7291376603802b15ffb415cd102c461afd3ade3f8e4e1e32",
+      "capturedAt": "2026-10-05T10:33:54.868Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "accessible-table-reduced-motion",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-route-simulation-keyframes",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "route-simulation-keyframes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-route-simulation-keyframes.png",
+      "sha256": "b5520c6a04abb866897bcc490711504d61b7829984cbf4c63c5c215bc0d3482e",
+      "capturedAt": "2026-10-05T10:33:56.819Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "route-simulation-keyframes",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-presentation-business-stakes",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-business-stakes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-presentation-business-stakes.png",
+      "sha256": "fef42bc425ef314c0a30032ad1760670ba455625fc71820ce5bde1d90bfa2000",
+      "capturedAt": "2026-10-05T10:34:02.774Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "presentation-business-stakes",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-presentation-evidence-journey",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-evidence-journey",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-presentation-evidence-journey.png",
+      "sha256": "63be8b982ec4d67172bf4e56d9af809dca5cab61ed93629fb76510cae178a389",
+      "capturedAt": "2026-10-05T10:34:04.302Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "presentation-evidence-journey",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-presentation-cfo-value",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "scenario-finance-hypothesis",
+      "scenarioId": "presentation-cfo-value",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-presentation-cfo-value.png",
+      "sha256": "782595221d0f511344832ca5e269ff6e82d117acf78dea845a1a8c0ad7bd740b",
+      "capturedAt": "2026-10-05T10:34:05.308Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "presentation-cfo-value",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-presentation-cto-control",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-cto-control",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-presentation-cto-control.png",
+      "sha256": "12b40ab080b0360b1ba0b9f20eb945a89f8f38b4564eb05a763a077ccac9e366",
+      "capturedAt": "2026-10-05T10:34:06.260Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "presentation-cto-control",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "view-presentation-executive-decision",
+      "kind": "detail",
+      "time": 0,
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-executive-decision",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "view-presentation-executive-decision.png",
+      "sha256": "193b90b95798ff49e29676783820ec61eb4584ebeb8b05176cd68f7cf5c0ecaa",
+      "capturedAt": "2026-10-05T10:34:08.127Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "presentation-executive-decision",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 1,
+      "rendererPixelRatio": 1,
+      "actualPixels": [
+        1920,
+        1080
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "native-spatial-world-port-angle",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "time": 0,
+      "selectedId": "port-tangier",
+      "scenarioId": "world-port-angle",
+      "file": "native-spatial-world-port-angle.png",
+      "sha256": "c7ccb49506ec3249b121c6c297e8633901565fe6c1629505fdc1ca08a979679b",
+      "capturedAt": "2026-10-05T10:34:17.454Z",
+      "actualCamera": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "actualScenario": "world-port-angle",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "native-spatial-shipment-tracking-declaration",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "scenarioId": "shipment-tracking-declaration",
+      "file": "native-spatial-shipment-tracking-declaration.png",
+      "sha256": "feae32e37953cb775107011219713ec8a4d575d3b43f01fdb60867ac5d5bc965",
+      "capturedAt": "2026-10-05T10:34:22.371Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "shipment-tracking-declaration",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "native-spatial-world-approved-overview",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "scenarioId": "world-approved-overview",
+      "file": "native-spatial-world-approved-overview.png",
+      "sha256": "21a65ae4b7bd793e994af5f2cc149215f4a60fd6fa4c57af1a1255617bc472e5",
+      "capturedAt": "2026-10-05T10:34:26.814Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "native-spatial-world-reverse-installation",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "time": 0,
+      "selectedId": "installation-demo-sokhna",
+      "scenarioId": "world-reverse-installation",
+      "file": "native-spatial-world-reverse-installation.png",
+      "sha256": "7a3d0b486d2dfb0bb84a8a61c033e39c127ba2e9479b1e461745834b839a7d10",
+      "capturedAt": "2026-10-05T10:34:31.830Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "world-reverse-installation",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "native-spatial-story-exposure-to-control",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "scenarioId": "story-exposure-to-control",
+      "file": "native-spatial-story-exposure-to-control.png",
+      "sha256": "a8e525367ff6ea68ab291ac67b250b1e283e6e6453fc7f0a1c8cb39c4a98c36e",
+      "capturedAt": "2026-10-05T10:34:36.043Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "story-exposure-to-control",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "native-spatial-route-simulation-keyframes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "scenarioId": "route-simulation-keyframes",
+      "file": "native-spatial-route-simulation-keyframes.png",
+      "sha256": "944b9bc42a1fc37069b40c6ee7b882baa116c995f2fc0ac7a274bf2aa71e7e87",
+      "capturedAt": "2026-10-05T10:34:40.897Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "route-simulation-keyframes",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "native-spatial-presentation-business-stakes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-business-stakes",
+      "file": "native-spatial-presentation-business-stakes.png",
+      "sha256": "674e428b3fd86345c41a78d88b3cf3a0aedf264aa054012d8535cac5d688918f",
+      "capturedAt": "2026-10-05T10:34:46.785Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "presentation-business-stakes",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "native-spatial-presentation-evidence-journey",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-evidence-journey",
+      "file": "native-spatial-presentation-evidence-journey.png",
+      "sha256": "fb65899a8608fc31d2560bead81d7a938871a7c08e82b2b9f05cd0fb0206b962",
+      "capturedAt": "2026-10-05T10:34:52.012Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "presentation-evidence-journey",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "id": "native-spatial-presentation-executive-decision",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "scenarioId": "presentation-executive-decision",
+      "file": "native-spatial-presentation-executive-decision.png",
+      "sha256": "ee1207d5709871a1cc35069526924e544dbffe22a610c9b80137671505aa33ea",
+      "capturedAt": "2026-10-05T10:34:57.379Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "presentation-executive-decision",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "world-port-angle",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "time": 0,
+      "selectedId": "port-tangier",
+      "id": "native-world-port-angle",
+      "file": "native-world-port-angle.png",
+      "sha256": "c7ccb49506ec3249b121c6c297e8633901565fe6c1629505fdc1ca08a979679b",
+      "capturedAt": "2026-10-05T10:35:02.022Z",
+      "actualCamera": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "actualScenario": "world-port-angle",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "shipment-tracking-declaration",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-shipment-tracking-declaration",
+      "file": "native-shipment-tracking-declaration.png",
+      "sha256": "feae32e37953cb775107011219713ec8a4d575d3b43f01fdb60867ac5d5bc965",
+      "capturedAt": "2026-10-05T10:35:06.807Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "shipment-tracking-declaration",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "finance-same-portfolio",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "scenario-finance-hypothesis",
+      "id": "native-finance-same-portfolio",
+      "file": "native-finance-same-portfolio.png",
+      "sha256": "3b9eee5e4dc4805dca83ddc3f082451e84e366509b952c2242034af8cc78e992",
+      "capturedAt": "2026-10-05T10:35:08.548Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "finance-same-portfolio",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "alerts-financial-priority",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "verification-demo-026",
+      "id": "native-alerts-financial-priority",
+      "file": "native-alerts-financial-priority.png",
+      "sha256": "b27a1d2a74d995460f7eeb884bf9609b20aba36ae23c5969b7945ae19429c9a9",
+      "capturedAt": "2026-10-05T10:35:10.088Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "alerts-financial-priority",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "insights-source-and-rule-impact",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-insights-source-and-rule-impact",
+      "file": "native-insights-source-and-rule-impact.png",
+      "sha256": "625ec200c52a032e94306ba65fa30b121234ab16e242420f1fc9fd6d8ea5007e",
+      "capturedAt": "2026-10-05T10:35:11.786Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "insights-source-and-rule-impact",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "world-approved-overview",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-world-approved-overview",
+      "file": "native-world-approved-overview.png",
+      "sha256": "21a65ae4b7bd793e994af5f2cc149215f4a60fd6fa4c57af1a1255617bc472e5",
+      "capturedAt": "2026-10-05T10:35:16.318Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "world-approved-overview",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "world-reverse-installation",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "time": 0,
+      "selectedId": "installation-demo-sokhna",
+      "id": "native-world-reverse-installation",
+      "file": "native-world-reverse-installation.png",
+      "sha256": "7a3d0b486d2dfb0bb84a8a61c033e39c127ba2e9479b1e461745834b839a7d10",
+      "capturedAt": "2026-10-05T10:35:19.770Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "world-reverse-installation",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "document-provenance-review",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "document-demo-026",
+      "id": "native-document-provenance-review",
+      "file": "native-document-provenance-review.png",
+      "sha256": "b540ce81c742c13bfc0df43afcb0026db6cb856ae06eb4475300d804b7725a98",
+      "capturedAt": "2026-10-05T10:35:21.457Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "document-provenance-review",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "calculation-customs-comparison",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-calculation-customs-comparison",
+      "file": "native-calculation-customs-comparison.png",
+      "sha256": "0898117cb4ebe6fee3b3b62ae532b14aa1748fc5ac9be21e7756f9c51e4a98e5",
+      "capturedAt": "2026-10-05T10:35:23.217Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "calculation-customs-comparison",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "declaration-audit-gate",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "declaration-demo-2026",
+      "id": "native-declaration-audit-gate",
+      "file": "native-declaration-audit-gate.png",
+      "sha256": "13aa54e361e76a2e63df1aa5824a0b76e0277e1077137976948e6a1fe92b9168",
+      "capturedAt": "2026-10-05T10:35:24.871Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "declaration-audit-gate",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "story-exposure-to-control",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-story-exposure-to-control",
+      "file": "native-story-exposure-to-control.png",
+      "sha256": "a8e525367ff6ea68ab291ac67b250b1e283e6e6453fc7f0a1c8cb39c4a98c36e",
+      "capturedAt": "2026-10-05T10:35:28.982Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "story-exposure-to-control",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "technical-process-trace",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-technical-process-trace",
+      "file": "native-technical-process-trace.png",
+      "sha256": "662ee10b8484444ad02e1be69df40ee2fe3bbda6bd9ede3733902f3496749bf9",
+      "capturedAt": "2026-10-05T10:35:30.570Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "technical-process-trace",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "states-and-recovery",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": null,
+      "id": "native-states-and-recovery",
+      "file": "native-states-and-recovery.png",
+      "sha256": "63387eb37b598b051e277a7ae844f54e4a15b6233effcd84164e5456a237ebd8",
+      "capturedAt": "2026-10-05T10:35:32.217Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "states-and-recovery",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "accessible-table-reduced-motion",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureViewport": {
+        "width": 2880,
+        "height": 1800
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-accessible-table-reduced-motion",
+      "file": "native-accessible-table-reduced-motion.png",
+      "sha256": "8a911905dc18df042d6be64940433cab4e8c7eaab894f6f2fcf983cb851f229e",
+      "capturedAt": "2026-10-05T10:35:33.647Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "accessible-table-reduced-motion",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        2880,
+        1800
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "route-simulation-keyframes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-route-simulation-keyframes",
+      "file": "native-route-simulation-keyframes.png",
+      "sha256": "944b9bc42a1fc37069b40c6ee7b882baa116c995f2fc0ac7a274bf2aa71e7e87",
+      "capturedAt": "2026-10-05T10:35:38.166Z",
+      "actualCamera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "actualScenario": "route-simulation-keyframes",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "presentation-business-stakes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-presentation-business-stakes",
+      "file": "native-presentation-business-stakes.png",
+      "sha256": "674e428b3fd86345c41a78d88b3cf3a0aedf264aa054012d8535cac5d688918f",
+      "capturedAt": "2026-10-05T10:35:44.480Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "presentation-business-stakes",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "presentation-evidence-journey",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-presentation-evidence-journey",
+      "file": "native-presentation-evidence-journey.png",
+      "sha256": "05ea48d309fcd00c29f99af5a1fb402638d5df13b6e3af080fe3049d789b6533",
+      "capturedAt": "2026-10-05T10:35:48.955Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "presentation-evidence-journey",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "presentation-cfo-value",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "scenario-finance-hypothesis",
+      "id": "native-presentation-cfo-value",
+      "file": "native-presentation-cfo-value.png",
+      "sha256": "976a6cea43bf715ee69f21351d1c17c870ed3dd653d15f546ff40e418254977a",
+      "capturedAt": "2026-10-05T10:35:51.523Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "presentation-cfo-value",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "presentation-cto-control",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-presentation-cto-control",
+      "file": "native-presentation-cto-control.png",
+      "sha256": "46a0d15dab47e4d4eae8711fd13af76f71c1f7da4a89fc45ea96621251a80794",
+      "capturedAt": "2026-10-05T10:35:53.945Z",
+      "actualCamera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "actualScenario": "presentation-cto-control",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    },
+    {
+      "scenarioId": "presentation-executive-decision",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026",
+      "id": "native-presentation-executive-decision",
+      "file": "native-presentation-executive-decision.png",
+      "sha256": "ee1207d5709871a1cc35069526924e544dbffe22a610c9b80137671505aa33ea",
+      "capturedAt": "2026-10-05T10:35:59.365Z",
+      "actualCamera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "actualScenario": "presentation-executive-decision",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "devicePixelRatio": 2,
+      "rendererPixelRatio": 2,
+      "actualPixels": [
+        3840,
+        2160
+      ],
+      "simulationTime": 0,
+      "miniatureTime": 0
+    }
+  ],
+  "errors": [],
+  "browserVersion": "154.0.4258.53",
+  "completedAt": "2026-10-05T10:35:59.589Z"
+}

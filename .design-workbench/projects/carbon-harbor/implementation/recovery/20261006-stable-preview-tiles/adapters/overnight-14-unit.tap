@@ -1,0 +1,21 @@
+✔ interior legalization repairs a curved skinny strip without relaxing refinement or moving its boundary (9.1353ms)
+✔ clipping propagates shared-edge and sibling-fragment cuts before triangulation (12.1336ms)
+✔ legalization rejects non-convex flips and diagonals that violate the existing height error (1.3759ms)
+✔ pinned height field fixes the diagnosed normals and clips without interior edge breaks or Float32 slivers (79164.6926ms)
+✔ waterway subtraction removes actual mesh coverage, preserves surrounding land and opens a continuous channel (1.836ms)
+✔ illustrative relief meets water continuously without moving polygon coastlines (2.1375ms)
+✔ precomputed terrain round-trips without copying and rejects corrupt geometry (0.4588ms)
+✔ actual beveled hull is forward-facing, immersed and inside the shared clearance bounds (743.7624ms)
+✔ adaptive terrain shares edge chains, preserves winding and area, and closes only the original boundary (7.9206ms)
+✔ all pinned polygons including coastline slivers refine with shared topology and bounded relief (46282.6647ms)
+✔ retained previews are explicit, read-only, root-bounded and support video ranges (268.4458ms)
+✔ preview tiles retain every full-resolution pixel and stable bottom-origin offsets (1.6922ms)
+✔ oversized combined atlases split into bounded batches without lowering resolution (1.2673ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127015.6215

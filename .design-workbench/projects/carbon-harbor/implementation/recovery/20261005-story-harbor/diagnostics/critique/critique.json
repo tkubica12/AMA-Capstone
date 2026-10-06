@@ -1,0 +1,188 @@
+{
+  "inspectedImages": [
+    "intent.png",
+    "A-wide.png",
+    "A-medium.png",
+    "A-later.png",
+    "A-native.png",
+    "B-wide.png",
+    "B-medium.png",
+    "B-later.png",
+    "B-native.png",
+    "C-wide.png",
+    "C-medium.png",
+    "C-later.png",
+    "C-native.png"
+  ],
+  "preferredVariant": "A",
+  "ranking": ["A", "C", "B"],
+  "comparison": {
+    "A_over_B": {
+      "wholeScreenImprovement": "clear",
+      "evidence": ["A-wide.png", "A-medium.png", "A-later.png", "B-wide.png", "B-medium.png", "B-later.png", "B-native.png"],
+      "reason": "A presents one dominant industrial waterfront beside the evidence, rather than a small installation on a coarse regional map plus another installation inside a rectangular inset. Its larger silos, more readable ship silhouette and continuous scene make the supplier feel like the subject of the story. B spends substantial screen area on largely empty land and water, duplicates the installation at incompatible presentation scales and makes the detail view look like a technical preview. This is a substantial composition and environmental-integration improvement, not evidence of better underlying materials or geometry."
+    },
+    "A_over_C": {
+      "wholeScreenImprovement": "modest",
+      "evidence": ["A-wide.png", "A-medium.png", "A-later.png", "A-native.png", "C-wide.png", "C-medium.png", "C-later.png", "C-native.png"],
+      "reason": "Both integrate essentially the same-looking terminal directly into the story screen. A's lower, more frontal presentation gives the silos stronger vertical weight, makes more of the ship read broadside and introduces a distant land silhouette. C's higher diagonal overview exposes more of the rectangular platform and empty tan ground, retaining an isometric site-model character. C does make the loader span and site layout easier to parse; A compresses that machinery into a denser overlap. A wins the maritime presentation, but it is not a new level of asset craft and the unchanged evidence UI limits the whole-screen gain."
+    },
+    "C_over_B": {
+      "wholeScreenImprovement": "clear",
+      "reason": "C removes the competing map/inset composition and gives the industrial scene enough space to be a primary visual subject. B's regional context could be useful in a separate inspection view, but the supplied screen is less coherent as this evidence-story presentation."
+    },
+    "approvedIntent": "The reference combines a large, materially credible waterfront and ship with a readable source document, explicitly differentiated evidence states and a clear next step. A best approaches its single-scene composition; none approaches its environmental depth, perceived industrial scale, material differentiation or documentary specificity. Matching those qualities does not require copying the reference's generated machinery, exact typography or incidental objects."
+  },
+  "referenceCraftReached": {
+    "anyVariant": false,
+    "A": false,
+    "B": false,
+    "C": false,
+    "reason": "All three still read as clean low-detail industrial visualization under a polished headline, rather than the premium, situated maritime environment of intent.png. A is the best framing of that visualization, not reference-level craft."
+  },
+  "strengths": [
+    {
+      "appliesTo": ["A", "C"],
+      "evidence": ["A-wide.png", "A-later.png", "C-wide.png", "C-later.png"],
+      "observation": "The scene and evidence share a continuous screen instead of competing through another image container. The left-side dark treatment preserves headline legibility while leaving the terminal identifiable on the right."
+    },
+    {
+      "appliesTo": ["A"],
+      "evidence": ["A-wide.png", "A-medium.png", "A-native.png"],
+      "observation": "The more frontal silo bank is the strongest industrial silhouette in the set. The broadside ship and land behind the facility create a more convincing foreground-to-background relationship than the high overview in C."
+    },
+    {
+      "appliesTo": ["A", "B", "C"],
+      "evidence": ["A-native.png", "B-native.png", "C-native.png"],
+      "observation": "Ladders, braced supports, catwalks, quay fittings, deck hatches and the loader give the installation a recognizable working-port vocabulary. Cast shadows and water reflections provide some grounding; the scene is not merely a collection of unshaded icons."
+    },
+    {
+      "appliesTo": ["A", "B", "C"],
+      "evidence": ["A-wide.png", "B-wide.png", "C-wide.png"],
+      "observation": "The headline is immediately readable, the pale source card is easy to locate, the quantity is conspicuous and the amber missing-evidence card establishes a useful exception color. Synthetic-source and illustrative-geometry caveats are visibly present."
+    },
+    {
+      "appliesTo": ["C"],
+      "evidence": ["C-wide.png", "C-native.png"],
+      "observation": "The diagonal angle reveals the loader span, quayside arrangement and silo bases more clearly than A. That is useful explanatory geometry even though the camera also reinforces the model-like appearance."
+    }
+  ],
+  "weaknesses": [
+    {
+      "priority": "high",
+      "appliesTo": ["A", "B", "C"],
+      "evidence": ["A-medium.png", "B-medium.png", "C-medium.png"],
+      "observation": "At the medium viewport, the owner line visibly runs into the fixed bottom navigation boundary; the evidence-request preview and Open source action visible in the wide screens are not visible above it. The headline and large, mostly empty exhibit card retain their space while the practical next-step area loses visibility.",
+      "impact": "This makes the composition feel insufficiently finished at a supplied viewport. The still does not establish whether scrolling can recover the content."
+    },
+    {
+      "priority": "high",
+      "appliesTo": ["A", "B", "C"],
+      "evidence": ["intent.png", "A-wide.png", "B-wide.png", "C-wide.png"],
+      "observation": "The industrial site is a solitary, neatly bounded set of slabs beside a straight road and broad empty terrain. A adds an undulating backdrop, but its smooth tan hills do not supply the layered, populated port context in the reference. C emphasizes the empty tan plane; B adds a coarse, angular coastline at a very different scale.",
+      "impact": "The installation still resembles an exhibit model placed on a board, not one working berth within a much larger harbor."
+    },
+    {
+      "priority": "high",
+      "appliesTo": ["A", "B", "C"],
+      "evidence": ["A-native.png", "B-native.png", "C-native.png"],
+      "observation": "Repeated silo cylinders, uniform dark seam lines, simple block buildings, equally spaced quay fittings and very clean slab boundaries make the construction grammar conspicuous. Large surfaces have little material-specific variation. Fine rods and ladders add detail, but do not overcome the simplified large forms.",
+      "impact": "The scene reads as procedural CAD or a miniature kit. Adding more thin lines alone would increase busyness without delivering industrial weight."
+    },
+    {
+      "priority": "high",
+      "appliesTo": ["A", "C"],
+      "evidence": ["A-native.png", "C-native.png", "A-wide.png", "C-wide.png"],
+      "observation": "The ship reads as a narrow, low-sided miniature next to the massive silo and loader assembly. Its faceted dark hull, small repeated brown hatches and delicate upright fittings do not convey the loaded bulk-carrier presence of the reference. The descending loader and ship structures overlap in ways that make the final transfer/contact relationship visually ambiguous, especially in A's frontal angle.",
+      "impact": "Maritime scale and believable mechanical relationships remain weaker than the terminal silhouette. The images do not establish any actual dimensional or capacity error."
+    },
+    {
+      "priority": "high",
+      "appliesTo": ["A", "B", "C"],
+      "evidence": ["A-native.png", "B-native.png", "C-native.png"],
+      "observation": "Water is predominantly a uniform saturated blue field with broad blurred reflections near the structures. The dark, sharply legible machinery patterns on the water feel stencil-like beside those soft reflections. Quay walls and hulls lack a persuasive continuous wet/contact transition, while support feet and building bases remain rather clean and lightly grounded.",
+      "impact": "The differing shadow/reflection treatments and weak waterline cues expose the scene as a render, even where the geometry is recognizable."
+    },
+    {
+      "priority": "high",
+      "appliesTo": ["A", "B", "C"],
+      "evidence": ["intent.png", "A-wide.png", "B-wide.png", "C-wide.png"],
+      "observation": "The source exhibit is mostly blank cream space containing a supplier name and quantity. It looks more like a title card or business card than a retained page excerpt. The reference visibly supplies document structure and field rows. Below it, retained source and technical checks use nearly identical cards, while the next step is separated into small lower-screen text and controls.",
+      "impact": "The scene and business story share a palette but not yet a strong evidence relationship. The viewer gets a slogan and a number more readily than a credible, inspectable document narrative."
+    },
+    {
+      "priority": "medium",
+      "appliesTo": ["B"],
+      "evidence": ["B-wide.png", "B-medium.png", "B-native.png"],
+      "observation": "The inset's hard rectangular boundary, duplicate small terminal behind it and label floating over the angular shoreline split attention across three representational layers. The surrounding map is visually coarse enough to undermine the detail view rather than support it.",
+      "impact": "This is the most diagrammatic whole-screen presentation, despite offering more geographic context in principle."
+    },
+    {
+      "priority": "medium",
+      "appliesTo": ["A", "C"],
+      "evidence": ["A-medium.png", "C-medium.png"],
+      "observation": "The lower-right supplier label covers part of the ship at the medium viewport. A's denser frontal overlap and C's strongly diagonal berth both make the vessel's silhouette less clean once the label is included.",
+      "impact": "The maritime object most needed to balance the evidence narrative is partially consumed by its own annotation."
+    },
+    {
+      "priority": "medium",
+      "appliesTo": ["A", "B", "C"],
+      "evidence": ["A-wide.png", "B-wide.png", "C-wide.png"],
+      "observation": "The bottom bar divides numerous small rectangular controls into distant groups. The evidence step is highlighted, but the navigation does not have the strong single progression of the reference. The very large headline also consumes considerable area without the reference's color distinction between problem and consequence.",
+      "impact": "The UI is orderly but generic and less deliberately prioritized than the approved intent."
+    }
+  ],
+  "highestLeverageRepairs": [
+    {
+      "order": 1,
+      "repair": "Make the complete evidence task fit the medium composition.",
+      "visibleBasis": ["A-medium.png", "B-medium.png", "C-medium.png"],
+      "concreteChange": "Reduce the combined headline and blank exhibit height at this viewport, reserve space above the footer, and keep owner, missing-evidence consequence, preview status and Open source visibly grouped. Move the supplier annotation away from the ship silhouette.",
+      "desiredVisualResult": "A complete, intentional story screen rather than a good wide layout cropped by its controls."
+    },
+    {
+      "order": 2,
+      "repair": "Keep A's integrated framing, but establish a harbor larger than the foreground model.",
+      "visibleBasis": ["intent.png", "A-wide.png", "C-wide.png", "B-wide.png"],
+      "concreteChange": "Introduce restrained mid-distance industrial silhouettes, connected quays or breakwaters and a more differentiated land-to-port transition. Shape the background into distinct depth layers instead of a large smooth tan sheet. Retain a clear water opening and the terminal's main silhouette; do not fill every empty area with detail.",
+      "desiredVisualResult": "A legible foreground supplier situated within an expansive maritime setting, without reverting to B's map-plus-preview composition."
+    },
+    {
+      "order": 3,
+      "repair": "Resolve ship mass and the loader-to-berth relationship before adding decorative microdetail.",
+      "visibleBasis": ["A-native.png", "C-native.png"],
+      "concreteChange": "Refine the cargo vessel's hull volume, deck and hatch proportions, waterline and superstructure so it feels substantial beside the terminal. Adjust camera or object separation to show where the loader is supported and where its discharge terminates. Add only a few coherent human-scale cues, such as correctly proportioned access stairs, service equipment or mooring connections.",
+      "desiredVisualResult": "A believable ship alongside a working berth, not a thin toy tucked beneath an oversized apparatus."
+    },
+    {
+      "order": 4,
+      "repair": "Differentiate materials and strengthen local physical contact.",
+      "visibleBasis": ["A-native.png", "B-native.png", "C-native.png"],
+      "concreteChange": "Give concrete, painted steel, silo surfaces, roof panels and hull paint distinct roughness and tonal behavior. Add restrained edge wear or streaking where it explains use, improve support-foot and building-base grounding, and make quay/hull waterline transitions continuous. Reconcile the sharp dark machinery shapes on water with the softer reflected structures and give open water finer, scale-appropriate light variation.",
+      "desiredVisualResult": "Large forms carry convincing weight and surface identity at native resolution rather than relying on outlines and repeated fittings."
+    },
+    {
+      "order": 5,
+      "repair": "Turn the cream card into an unmistakable source excerpt and connect it to the next decision.",
+      "visibleBasis": ["intent.png", "A-wide.png", "A-medium.png"],
+      "concreteChange": "Use the existing card space for a compact document header, section identity and a few clearly labeled shipment fields with the quantity highlighted in context. Differentiate retained, checked and missing states with a coherent icon/label hierarchy, and place the preview-not-sent next step adjacent to the missing state. Preserve the synthetic and not-accredited caveats without elevating technical checks into verification.",
+      "desiredVisualResult": "Evidence software with a readable audit story, not a large promotional card above three generic tiles."
+    },
+    {
+      "order": 6,
+      "repair": "Simplify navigation and tune headline emphasis only after the structural repairs.",
+      "visibleBasis": ["intent.png", "A-wide.png", "A-medium.png"],
+      "concreteChange": "Make story progression and the current evidence step a single strong group, keep secondary inspection/exit controls quieter, and consider a restrained accent on the blocked consequence. Preserve the current headline's excellent legibility.",
+      "desiredVisualResult": "A more intentional premium interface without confusing cosmetic polish with the larger scene-craft gap."
+    }
+  ],
+  "limitations": [
+    "This assessment read only packet.json and opened all 13 supplied images using view. No repository source, variant mappings, history, external reports or other critiques were inspected.",
+    "The full-screen images are downsampled as declared in the packet. The native crops preserve source pixels but cover only the declared common rectangle, not the entire interface.",
+    "The native crops contain different scene coverage because of the different compositions; they support observation of visible craft, not an equal-magnification asset benchmark.",
+    "The later images show another deterministic camera time. They do not demonstrate smooth motion, transitions, temporal stability or performance.",
+    "Visible clipping is a screenshot observation. These stills cannot establish scrolling behavior, control functionality, evidence correctness, accessibility, deployment readiness or human acceptance.",
+    "Perceived scale, material quality and improvement magnitude are qualitative visual judgments. No numeric scores, dimensional measurements, performance results or acceptance results are asserted.",
+    "The approved intent is used for composition, hierarchy, maritime atmosphere and craft level, not as a requirement to reproduce generated inconsistencies or claim that its depicted site is geographically exact."
+  ]
+}

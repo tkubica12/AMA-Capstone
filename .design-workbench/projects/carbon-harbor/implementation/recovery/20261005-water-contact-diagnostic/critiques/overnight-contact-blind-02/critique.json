@@ -1,0 +1,34 @@
+{
+  "inspectedFiles": ["intent-installation.png", "intent-shipment.png", "A-installation-0.png", "A-installation-12.png", "A-shipment-0.png", "A-shipment-12.png", "B-installation-0.png", "B-installation-12.png", "B-shipment-0.png", "B-shipment-12.png", "C-installation-0.png", "C-installation-12.png", "C-shipment-0.png", "C-shipment-12.png"],
+  "preferenceBySubject": {
+    "installation": {
+      "ranking": [["A", "C"], ["B"]],
+      "evidence": [
+        "At both poses, A and C have broken pale reflections immediately below the foreground quay wall and beside the vessel. These connect the concrete and hull to the water more convincingly than B's nearly uninterrupted dark-blue surface.",
+        "All three retain readable silo seams, ladders, elevated walkways, conveyor supports and quay fittings. No defensible construction or material advantage separates A from C."
+      ]
+    },
+    "shipment": {
+      "ranking": [["A", "C"], ["B"]],
+      "evidence": [
+        "At both poses, A and C show the white aft superstructure and ochre crane posts reflected below the near hull edge. B's sharply isolated red waterline feels more pasted onto the water.",
+        "The same readable cargo-hatch rhythm, railings and bridge silhouette appear across variants. A versus C is a visual tie, not a defensible improvement.",
+        "A and C's narrow crane reflections sometimes resemble dangling rods; their contact advantage does not eliminate this artifact."
+      ]
+    }
+  },
+  "overallRanking": [["A", "C"], ["B"]],
+  "referenceQualityMet": false,
+  "remainingHighestImpactProblems": [
+    "Water remains broadly uniform and subdued compared with the intent images' varied surface highlights; hull and quay intersections lack convincing localized wet-edge detail.",
+    "Installation shadows form hard, black structural outlines across the water, competing with the softer reflections.",
+    "Concrete, silo metal and painted ship surfaces remain uniformly clean and matte; stronger material differentiation and restrained wear would improve craft.",
+    "The installation's large loading tube visually crowds the small vessel; its discharge relationship to the cargo hold is not immediately clear."
+  ],
+  "confidence": {"AAndCOverB": "high", "AversusC": "insufficient evidence to separate", "referenceQualityGap": "high"},
+  "limitations": [
+    "Image-only component comparison, not canonical acceptance.",
+    "Unmatched reference framing and generated incidental details were not treated as requirements.",
+    "Displayed stills cannot establish motion, temporal stability, performance or implementation changes."
+  ]
+}

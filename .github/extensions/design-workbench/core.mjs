@@ -1513,6 +1513,70 @@ export async function createWorkbench({ root, provider } = {}) {
         });
     }
 
+    async function approveMaterialCampaign(projectId, input = {}) {
+        plain(input, 'Campaign approval');
+        if (input.actor !== 'human' || input.source !== 'local-browser' || input.materialsConfirmed !== true) {
+            fail('invalid_actor', 'Campaign approval requires explicit human confirmation in the local canvas.', 403);
+        }
+        return locked(projectId, async (base, state) => {
+            revision(state, input.expectedRevision);
+            const campaign = state.materialCampaign;
+            const current = state.rounds.at(-1);
+            if (state.aiTestMode || state.phase !== 'materials' || !campaign || campaign.id !== input.campaignId
+                || current?.campaignId !== campaign.id || state.approvedMaterialIds.length
+                || !state.specification || !Number.isSafeInteger(state.specificationRevision)) {
+                fail('campaign_conflict', 'Approve a current human-directed material campaign before handoff.', 409);
+            }
+            const rounds = state.rounds.filter((round) => round.campaignId === campaign.id);
+            if (rounds.some((round) => state.feedback.some((item) => item.roundId === round.id)
+                || state.feedbackDrafts[round.id])) {
+                fail('review_busy', 'Preserve existing material feedback and drafts; resolve them before campaign approval.', 409);
+            }
+            for (const round of rounds) {
+                if (round.agentReview && !['passed', 'capped'].includes(round.agentReview.status)) {
+                    fail('agent_review_pending', 'Every campaign review must finish; blocked or cancelled reviews need resolution.', 409);
+                }
+                await verifyCompleteRound(base, state, round);
+                if (round.agentReview && round.variants.some((variant) => {
+                    const best = bestReviewedAttempt(variant);
+                    return !best || best.attempt.id !== variant.successfulAttemptId || best.attempt.sha256 !== variant.sha256;
+                })) {
+                    fail('image_changed', 'Select the best reviewed saved attempts before approving the displayed campaign.', 409);
+                }
+            }
+            const variants = rounds.flatMap((round) => round.variants);
+            const reviewedImages = campaign.scenarios.map((scenario) => {
+                const matches = variants.filter((variant) => variant.scenarioId === scenario.scenarioId);
+                if (matches.length !== 1) fail('scenario_conflict', 'Every campaign scenario requires exactly one saved reference.', 409);
+                const variant = matches[0];
+                return { scenarioId: scenario.scenarioId, imageId: variant.id,
+                    attemptId: variant.successfulAttemptId, imageHash: variant.sha256 };
+            });
+            if (variants.length !== reviewedImages.length || !Array.isArray(input.reviewedImages)
+                || input.reviewedImages.length !== reviewedImages.length
+                || reviewedImages.some((image, index) => Object.entries(image).some(([key, value]) => input.reviewedImages[index]?.[key] !== value))) {
+                fail('image_changed', 'Confirm the exact complete reference set currently displayed in the canvas.', 409);
+            }
+            const feedback = {
+                id: `feedback-${randomUUID()}`, roundId: current.id, campaignId: campaign.id,
+                actor: 'human', source: 'local-browser', approvalKind: 'campaign-reference-set',
+                ratings: [], overall: 'Explicitly approved the complete displayed campaign reference set; no numeric ratings supplied.',
+                decision: 'approve-materials', materialsConfirmed: true, reviewedImages,
+                reviewedProjectRevision: state.revision, revision: state.revision + 1, createdAt: now(),
+                approvedSpecificationRevision: state.specificationRevision,
+                approvedSpecificationHash: digest(json(state.specification)),
+                generationSpecificationRevision: current.specificationRevision,
+            };
+            state.feedback.push(feedback);
+            state.approvedMaterialIds = reviewedImages.map((image) => image.imageId);
+            state.phase = 'handoff';
+            await commit(base, state, 'material-campaign-approved', {
+                feedbackId: feedback.id, campaignId: campaign.id, reviewedImages,
+            }, [{ path: path.join('feedback', `${feedback.id}.json`), content: json(feedback) }]);
+            return copy(state);
+        });
+    }
+
     async function saveSpecification(projectId, input = {}) {
         plain(input, 'Specification');
         return locked(projectId, async (base, state) => {
@@ -1558,7 +1622,7 @@ export async function createWorkbench({ root, provider } = {}) {
     }
 
     return Object.freeze({
-        openProject, getState, planRound, generateRound, saveFeedbackDraft, recordFeedback,
+        openProject, getState, planRound, generateRound, saveFeedbackDraft, recordFeedback, approveMaterialCampaign,
         saveSpecification, resolveImage, preflight,
         configureAgentReview, amendAgentReviewBudget, authorizeMaterialCampaign, extendMaterialCampaign, reviseMaterialRound, reassessMaterialCampaign,
         getAgentReviewPacket, recordAgentReview, selectBestReviewedAttempts, prepareImageRepairs, stopAgentReview, resolveAttempt,

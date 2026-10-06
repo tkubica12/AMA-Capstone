@@ -1,0 +1,52 @@
+{
+  "savedAt": "2026-10-06T02:54:49.988Z",
+  "status": "INTEGRATED_VISUAL_TIE_NO_STABLE_SPEEDUP_NOT_PROMOTED",
+  "accepted": false,
+  "scope": "Supplemental experiment26, not canonical acceptance. Production/live remains source10; capped run unchanged.",
+  "change": "One shared per-vessel pale-metal material instead of15identical materials;14ladder rungs share one existing BoxGeometry instance batch. Silo rings unchanged.",
+  "integration": {
+    "frozenFrames": 27,
+    "nativeFrames": 29,
+    "smokeViews": 20,
+    "actualSharingConfigurations": 4,
+    "previewLifecycle": "PASS",
+    "miniatureInstanceBuffers": {
+      "before": 468,
+      "after": 0,
+      "repeatedSurvivors": 0,
+      "contextAlive": true
+    }
+  },
+  "visual": {
+    "mapping": {
+      "A": "candidate11",
+      "B": "source10"
+    },
+    "freshImageReview": "26images, tie/none/intentfalse/mediumconfidence",
+    "originalCritique": "adapters\\overnight-checkpoint-blind-11-critique.json",
+    "exactFrames": 50,
+    "totalFrames": 56,
+    "differences": "Two pairs of duplicated port-angle/install frames:1px max2 and2px max1. BusinessStory114px max1, executiveStory93px max2. Exact cameras/time/selection/resolution checked. Small differences are not claimed to be harmless or causally explained.",
+    "note": "Reviewer-visible material/geometry/UI/Story remained tied. No4Kcraft gain."
+  },
+  "performance": {
+    "trials": 12,
+    "dpr": 2,
+    "activeInsetModels": "4installation/route;1Story",
+    "draws": "Installation1217candidate versus1282/1281control;route264versus329;Story553/552versus578/579. Moving samples differ by a culled12trianglebox in some cases; do not claim all per-frame triangle counts identical.",
+    "installation": "Miniature p50~33.3-33.4ms both; p95~50ms both. Latecontrolmax383.4ms retained.",
+    "route": "Controlminiaturep50~83.3/83.4ms, candidate100/83.5ms;candidatep95~200.2/166.7ms versus150/149.9ms.",
+    "story": "Controlminiaturep50~49.9/50.1ms, candidate66.6/50ms;candidatep95~100/66.8ms versus66.9/66.9ms.",
+    "decision": "Lower submission counts/material allocations did not establish a stable moving-workload benefit; some candidate samples adverse. Combined experiment25routegain is not credited to this candidate. No comfort claim."
+  },
+  "decision": "Retain complete candidate/evidence without adoption. Stop batching micro-optimization promotion rather than re-reviewing until favorable.",
+  "relatedNextDiagnostic": "Atlas disposal probe separately demonstrates262controlGPUinstancebuffers plus sun-shadowtexture survive renderer.dispose; explicit instance/shadow disposal releases them whilecontextalive. Candidate12startsfromsource10withoutsharedmetal and requires its own integration.",
+  "baselineArchive": {
+    "path": "20261006-bridge-glazing",
+    "packageManifestSha256": "0edbbd6062ab7e5f2d5cd26392d09a44eda266978424bee827109d019b9b7442"
+  },
+  "componentArchive": {
+    "path": "20261006-primitive-batching-diagnostic",
+    "packageManifestSha256": "e5e5c55a1b53f3540ff2e6a416c2671df9fff27e4700659b8917d134db1eed3c"
+  }
+}

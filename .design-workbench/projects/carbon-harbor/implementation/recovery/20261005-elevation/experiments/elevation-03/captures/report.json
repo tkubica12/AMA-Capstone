@@ -1,0 +1,507 @@
+{
+  "scope": "Reconstructible real-elevation experiment; unchanged coastline, port foundations, cameras and height/geometry guards. Not adopted or accepted.",
+  "status": "CAPTURED",
+  "variants": [
+    {
+      "id": "current",
+      "artifact": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\six-hour-elevation-poc-03\\current",
+      "scale": null,
+      "errors": [],
+      "frames": [
+        {
+          "file": "current-world-approved-overview.png",
+          "sha256": "21a65ae4b7bd793e994af5f2cc149215f4a60fd6fa4c57af1a1255617bc472e5",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "scenarioId": "world-approved-overview",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T10:42:30.990Z"
+        },
+        {
+          "file": "current-world-port-angle.png",
+          "sha256": "c7ccb49506ec3249b121c6c297e8633901565fe6c1629505fdc1ca08a979679b",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "scenarioId": "world-port-angle",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T10:42:37.603Z"
+        },
+        {
+          "file": "current-route-simulation-keyframes.png",
+          "sha256": "944b9bc42a1fc37069b40c6ee7b882baa116c995f2fc0ac7a274bf2aa71e7e87",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "scenarioId": "route-simulation-keyframes",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T10:42:42.018Z"
+        },
+        {
+          "file": "current-presentation-evidence-journey.png",
+          "sha256": "86fa12279911b275746f0c1370459e1175b6944e9410618c0e2a176176e47a14",
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "scenarioId": "presentation-evidence-journey",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T10:42:46.353Z"
+        }
+      ],
+      "files": [
+        {
+          "path": "app.mjs",
+          "sha256": "a119c7aacc2d36f24c4938f5f05a446b7a2f88769d5cb5d368b2c837fc885a0f"
+        },
+        {
+          "path": "build.json",
+          "sha256": "9fa900caa473daf8bb13f24decd0263e8bc6442a5d566d7b1bd7bd6239b518a5"
+        },
+        {
+          "path": "index.html",
+          "sha256": "61108a72f437b4d3e7ce94eb3b52950e281eef732498ce7550fe054e5d91fd18"
+        },
+        {
+          "path": "mesh-topology.mjs",
+          "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+        },
+        {
+          "path": "miniatures.mjs",
+          "sha256": "8033782505a8ea6f0f2b0fb69db48f83bdbdf9ae3a77cb8681dd7ea3e450d000"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "e3f01dc20abf54f2a05020d61eac5b71e2226144cc3a0aed21c251e593072d32"
+        },
+        {
+          "path": "preview-layout.mjs",
+          "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+        },
+        {
+          "path": "spatial-geometry.mjs",
+          "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "9b853ddea4deb84bee0774a226cd833e6691d75dc576eccfc4d7d94c64330365"
+        },
+        {
+          "path": "terrain-data.mjs",
+          "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+        },
+        {
+          "path": "unavailable-world.mjs",
+          "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+        },
+        {
+          "path": "vessel-contract.mjs",
+          "sha256": "fa453941a36776422f665fde3f9c263f4bfd82cb3b5aceb409b97cefae2e11e7"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "7a1eaec81ec27d501f6bcdff87672709f7107d72d00195985cb8e880dd7e155c"
+        },
+        {
+          "path": "waterway-geometry.mjs",
+          "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "27c9c28eb6c7b11b18677bf2b4a3d42fdfe5db44b1b6a956b45c9d678bdb5c1c"
+        },
+        {
+          "path": "vendor\\labels.mjs",
+          "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+        },
+        {
+          "path": "vendor\\THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor\\three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor\\three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "vendor\\lines\\Line2.js",
+          "sha256": "69dd2120d4df14208796acf199f80a64d37e042cfa65dc2b98286694b2954194"
+        },
+        {
+          "path": "vendor\\lines\\LineGeometry.js",
+          "sha256": "b7ec6b0011e3b09dc72e17cfd8e8945295cb2bc8c8aa9aa19e47119680bdad7e"
+        },
+        {
+          "path": "vendor\\lines\\LineMaterial.js",
+          "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+        },
+        {
+          "path": "vendor\\lines\\LineSegments2.js",
+          "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+        },
+        {
+          "path": "vendor\\lines\\LineSegmentsGeometry.js",
+          "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+        },
+        {
+          "path": "data\\geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data\\land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data\\scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data\\scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "data\\terrain.bin",
+          "sha256": "35e08e7ac7900dfa2a2f0c5a8ecf01aa7ab93126064c100a1262b0f677122c28"
+        },
+        {
+          "path": "data\\waterways-source.json",
+          "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+        },
+        {
+          "path": "data\\waterways.json",
+          "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+        }
+      ]
+    },
+    {
+      "id": "dem",
+      "artifact": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\six-hour-elevation-poc-03\\dem",
+      "scale": 0.00065,
+      "errors": [],
+      "frames": [
+        {
+          "file": "dem-world-approved-overview.png",
+          "sha256": "713ad4f8fa77b9934cc204278d7a1a037e419d4f91f02b512009672f7d993aee",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "scenarioId": "world-approved-overview",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T10:42:56.630Z"
+        },
+        {
+          "file": "dem-world-port-angle.png",
+          "sha256": "9169cd91b6d9dc1d3fe6d1a7b0dd3006fba0bbcc2b6045d6cf79688e3db083f0",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "scenarioId": "world-port-angle",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T10:43:01.520Z"
+        },
+        {
+          "file": "dem-route-simulation-keyframes.png",
+          "sha256": "58bc32d21f3bfcbaffdcfed644c038a605fb243bafd4bac4288540a1066528f3",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "scenarioId": "route-simulation-keyframes",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T10:43:05.012Z"
+        },
+        {
+          "file": "dem-presentation-evidence-journey.png",
+          "sha256": "13fb1be190cf4e2b0fbebde48a0563fc0ad5924d9c59451b56f877833e36cde9",
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "scenarioId": "presentation-evidence-journey",
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "capturedAt": "2026-10-05T10:43:09.407Z"
+        }
+      ],
+      "smoothing": {
+        "sigmaDegrees": 0.11249999999999999,
+        "radiusDegrees": 0.44999999999999996
+      },
+      "terrainTriangles": 448293,
+      "files": [
+        {
+          "path": "app.mjs",
+          "sha256": "a119c7aacc2d36f24c4938f5f05a446b7a2f88769d5cb5d368b2c837fc885a0f"
+        },
+        {
+          "path": "build.json",
+          "sha256": "9fa900caa473daf8bb13f24decd0263e8bc6442a5d566d7b1bd7bd6239b518a5"
+        },
+        {
+          "path": "diagnostic.json",
+          "sha256": "f898d84380cef9403ea439a00682ae6b89f1dad4fa4b3d838435904b38bd7793"
+        },
+        {
+          "path": "index.html",
+          "sha256": "61108a72f437b4d3e7ce94eb3b52950e281eef732498ce7550fe054e5d91fd18"
+        },
+        {
+          "path": "mesh-topology.mjs",
+          "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+        },
+        {
+          "path": "miniatures.mjs",
+          "sha256": "8033782505a8ea6f0f2b0fb69db48f83bdbdf9ae3a77cb8681dd7ea3e450d000"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "27a88d32f1eb1b326ad2af95bc15181a9769dabe85e0ceda3d612c47a43fe681"
+        },
+        {
+          "path": "preview-layout.mjs",
+          "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+        },
+        {
+          "path": "spatial-geometry.mjs",
+          "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "9b853ddea4deb84bee0774a226cd833e6691d75dc576eccfc4d7d94c64330365"
+        },
+        {
+          "path": "terrain-data.mjs",
+          "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+        },
+        {
+          "path": "unavailable-world.mjs",
+          "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+        },
+        {
+          "path": "vessel-contract.mjs",
+          "sha256": "fa453941a36776422f665fde3f9c263f4bfd82cb3b5aceb409b97cefae2e11e7"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "7a1eaec81ec27d501f6bcdff87672709f7107d72d00195985cb8e880dd7e155c"
+        },
+        {
+          "path": "waterway-geometry.mjs",
+          "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "27c9c28eb6c7b11b18677bf2b4a3d42fdfe5db44b1b6a956b45c9d678bdb5c1c"
+        },
+        {
+          "path": "vendor\\labels.mjs",
+          "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+        },
+        {
+          "path": "vendor\\THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor\\three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor\\three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "vendor\\lines\\Line2.js",
+          "sha256": "69dd2120d4df14208796acf199f80a64d37e042cfa65dc2b98286694b2954194"
+        },
+        {
+          "path": "vendor\\lines\\LineGeometry.js",
+          "sha256": "b7ec6b0011e3b09dc72e17cfd8e8945295cb2bc8c8aa9aa19e47119680bdad7e"
+        },
+        {
+          "path": "vendor\\lines\\LineMaterial.js",
+          "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+        },
+        {
+          "path": "vendor\\lines\\LineSegments2.js",
+          "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+        },
+        {
+          "path": "vendor\\lines\\LineSegmentsGeometry.js",
+          "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+        },
+        {
+          "path": "data\\elevation-grid.json",
+          "sha256": "82c4776a065baf6d5ab921c307997eced5fda1a79f0b4186cac4144b173937bc"
+        },
+        {
+          "path": "data\\elevation-provenance.json",
+          "sha256": "1ef81c429cef5cbfc7891d47cec8ee42c993a6abfa673f13fafb3aaacbcd8e87"
+        },
+        {
+          "path": "data\\geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data\\land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data\\scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data\\scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "data\\terrain.bin",
+          "sha256": "b705f719e84971e03c7b255b6fcd740df3c195f9f94757d3226a71dffa0938d6"
+        },
+        {
+          "path": "data\\waterways-source.json",
+          "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+        },
+        {
+          "path": "data\\waterways.json",
+          "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+        }
+      ]
+    }
+  ]
+}

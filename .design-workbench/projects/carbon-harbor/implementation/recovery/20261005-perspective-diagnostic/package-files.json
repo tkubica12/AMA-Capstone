@@ -1,0 +1,422 @@
+[
+  {
+    "path": "adapters\\overnight-perspective-packet.py",
+    "sha256": "9faf561cf66ac24f19b093eced5f1862f05ab3f137ac506fc2ae217c4d3768bb"
+  },
+  {
+    "path": "adapters\\overnight-perspective-poc.mjs",
+    "sha256": "a6b6d806fbf7b0e1cb1a1ba9636029833221211834f84d91363271a92900cff1"
+  },
+  {
+    "path": "adapters\\overnight-retain-perspective-01.mjs",
+    "sha256": "c668b7394f052dd5dea9eca49ceae767f26c427df16df95ac54760fe89410bb7"
+  },
+  {
+    "path": "base-deployment\\app.mjs",
+    "sha256": "211b18ccb22e597f1925a71ce674470a9083284a33b48073de8369635a9abc09"
+  },
+  {
+    "path": "base-deployment\\berth-detail.mjs",
+    "sha256": "9765bcf1072264e50d65b3b1eb4c095e7d23f4951a7c21ef84108dba9eb692dc"
+  },
+  {
+    "path": "base-deployment\\build.json",
+    "sha256": "e176f4089727f0665ad90867aa3a5906186ebe983bd0303bee8ae37bd5a0e889"
+  },
+  {
+    "path": "base-deployment\\data\\elevation-regional-source.json",
+    "sha256": "59a912e95b42c8de44472b6c3273d73ede3a9fe95de2211ef93687564f9a51cc"
+  },
+  {
+    "path": "base-deployment\\data\\elevation-source.json",
+    "sha256": "1d74296877b98474642ab6a5f16962832b0ed969ecec09400479d67499d0046f"
+  },
+  {
+    "path": "base-deployment\\data\\geography-source.json",
+    "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+  },
+  {
+    "path": "base-deployment\\data\\land.json",
+    "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+  },
+  {
+    "path": "base-deployment\\data\\scenarios.json",
+    "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+  },
+  {
+    "path": "base-deployment\\data\\scene.json",
+    "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+  },
+  {
+    "path": "base-deployment\\data\\terrain.bin",
+    "sha256": "1fd6e43cfd5713b4f160ce92678a8750f57a99fe56735b775e459ae64764cbe9"
+  },
+  {
+    "path": "base-deployment\\data\\waterways-source.json",
+    "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+  },
+  {
+    "path": "base-deployment\\data\\waterways.json",
+    "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+  },
+  {
+    "path": "base-deployment\\elevation-grid.json",
+    "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+  },
+  {
+    "path": "base-deployment\\elevation-regional-grid.json",
+    "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+  },
+  {
+    "path": "base-deployment\\elevation.mjs",
+    "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+  },
+  {
+    "path": "base-deployment\\index.html",
+    "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+  },
+  {
+    "path": "base-deployment\\mesh-topology.mjs",
+    "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+  },
+  {
+    "path": "base-deployment\\miniatures.mjs",
+    "sha256": "3b7ee448925cac409e96495b96ce055d378cb2f49b40d25ee347704b34a5a8b9"
+  },
+  {
+    "path": "base-deployment\\model.mjs",
+    "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+  },
+  {
+    "path": "base-deployment\\motion.mjs",
+    "sha256": "dc3bcd30fe8597639f8386f633e5727d7a1287458b7b1b3f3d38805efc7ad3ea"
+  },
+  {
+    "path": "base-deployment\\preview-layout.mjs",
+    "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+  },
+  {
+    "path": "base-deployment\\spatial-geometry.mjs",
+    "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+  },
+  {
+    "path": "base-deployment\\styles.css",
+    "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+  },
+  {
+    "path": "base-deployment\\terminal-ground.mjs",
+    "sha256": "bbef589e34043646aa0ad0e018b125808ae39c49ded13219ed1d5ca4487d7d4a"
+  },
+  {
+    "path": "base-deployment\\terrain-data.mjs",
+    "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+  },
+  {
+    "path": "base-deployment\\unavailable-world.mjs",
+    "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+  },
+  {
+    "path": "base-deployment\\vendor\\labels.mjs",
+    "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+  },
+  {
+    "path": "base-deployment\\vendor\\lines\\Line2.js",
+    "sha256": "69dd2120d4df14208796acf199f80a64d37e042cfa65dc2b98286694b2954194"
+  },
+  {
+    "path": "base-deployment\\vendor\\lines\\LineGeometry.js",
+    "sha256": "b7ec6b0011e3b09dc72e17cfd8e8945295cb2bc8c8aa9aa19e47119680bdad7e"
+  },
+  {
+    "path": "base-deployment\\vendor\\lines\\LineMaterial.js",
+    "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+  },
+  {
+    "path": "base-deployment\\vendor\\lines\\LineSegments2.js",
+    "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+  },
+  {
+    "path": "base-deployment\\vendor\\lines\\LineSegmentsGeometry.js",
+    "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+  },
+  {
+    "path": "base-deployment\\vendor\\Reflector.js",
+    "sha256": "57836df976f02a474b2dcfbb6609bca8bde0ccc6e77159ad8e418fa11c065d3b"
+  },
+  {
+    "path": "base-deployment\\vendor\\THREE-LICENSE.txt",
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  {
+    "path": "base-deployment\\vendor\\three.core.js",
+    "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+  },
+  {
+    "path": "base-deployment\\vendor\\three.module.js",
+    "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+  },
+  {
+    "path": "base-deployment\\vessel-contract.mjs",
+    "sha256": "9635729379b9bf3af501bc885ed06c23e06beb66afa348dff00646adddda7f0d"
+  },
+  {
+    "path": "base-deployment\\views.mjs",
+    "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+  },
+  {
+    "path": "base-deployment\\water-reflection.mjs",
+    "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+  },
+  {
+    "path": "base-deployment\\waterway-geometry.mjs",
+    "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+  },
+  {
+    "path": "base-deployment\\world.mjs",
+    "sha256": "d8044c21e861eeb7c1c5d8844d3e546105cfb7b38d4fc0ed85da147cb945df1f"
+  },
+  {
+    "path": "critique\\critique.json",
+    "sha256": "77f456adef1c856de34e6801026acf17146515448be496935618fc2dcf02e2f0"
+  },
+  {
+    "path": "critique\\mapping.json",
+    "sha256": "585accae8ade6103065c02c1ff9c24608345f60328e8d57b7cb087eb54b8cfbb"
+  },
+  {
+    "path": "critique\\packet\\A-canvas.png",
+    "sha256": "f4ae7eeec0f2581344506cdf3ab99af8b71e86d2ff41a0512ffc70891b5c45a3"
+  },
+  {
+    "path": "critique\\packet\\A-later.png",
+    "sha256": "4f4892a562d63b8adf6b8e005713cb3dec85cd924bd338c135e058691cb1dcdf"
+  },
+  {
+    "path": "critique\\packet\\A-native.png",
+    "sha256": "858e51fc8ff21c520c0a71321f0ce097082515cd868083c98b077ecbc87dda66"
+  },
+  {
+    "path": "critique\\packet\\A-story.png",
+    "sha256": "fa92933f1b78a1dd29c5347cc1438eafca8e5eb50cc977e2c287941c3c419f4b"
+  },
+  {
+    "path": "critique\\packet\\B-canvas.png",
+    "sha256": "943c70fedd1f8019a38bff794662bacbf10e47bc092a5c5d10e067a52ce87059"
+  },
+  {
+    "path": "critique\\packet\\B-later.png",
+    "sha256": "1eb5ed00f2623fab001e944db5bd9f1b323bb94b764b82e1bffc21153f358bb1"
+  },
+  {
+    "path": "critique\\packet\\B-native.png",
+    "sha256": "2ed7b4179279a6459ea7fdb16d7c42e0447509cf8ff3310cd79a0eae2d7d8841"
+  },
+  {
+    "path": "critique\\packet\\B-story.png",
+    "sha256": "b2d3fcff0bbf1bf3689e34904e8a380f396d63809c854c1a6cbd481a4165dba8"
+  },
+  {
+    "path": "critique\\packet\\C-canvas.png",
+    "sha256": "4c0e402392dbabc1fbca9614ce0c346beb68451d3d3b13075b3309ae0e9999cf"
+  },
+  {
+    "path": "critique\\packet\\C-later.png",
+    "sha256": "4c9009269b29568b9e63936b56cb2b7df314811cf8590292ae5bcf94959b7602"
+  },
+  {
+    "path": "critique\\packet\\C-native.png",
+    "sha256": "187bd5cb47a6f156be2efe2c8816daf27449669111c17d1c34b731642ff20d0c"
+  },
+  {
+    "path": "critique\\packet\\C-story.png",
+    "sha256": "07ecd499a4287a27ef89815a9d44d2bdd6d2545ed9a1ac25b9cecdceb4bc9d9c"
+  },
+  {
+    "path": "critique\\packet\\intent-installation.png",
+    "sha256": "4c0d9e4e6ddad0899439e40982a3221b26ba0499e114d9b93fe6df98f7b33533"
+  },
+  {
+    "path": "critique\\packet\\intent-story.png",
+    "sha256": "1cad4afe7f9f88a013608d3fc5b8c19ad816a563407e37f32867a709a06f46e1"
+  },
+  {
+    "path": "critique\\packet\\packet.json",
+    "sha256": "6f93b7b778ed451886c49ccefdc3184a7fac7826503dc25b99dab0f94c091399"
+  },
+  {
+    "path": "diagnostics\\control\\effective-artifact-files.json",
+    "sha256": "57816470ee3f43aec043948b06afb06d248e6db8d3dd438f2ffaf8ef66516251"
+  },
+  {
+    "path": "diagnostics\\control\\installation-0-0-native.png",
+    "sha256": "6691ff9baa82c1e1ba965e0a4871b4bf55b472f1ac270a0c4523d02ce372abd1"
+  },
+  {
+    "path": "diagnostics\\control\\installation-0-2-native.png",
+    "sha256": "6691ff9baa82c1e1ba965e0a4871b4bf55b472f1ac270a0c4523d02ce372abd1"
+  },
+  {
+    "path": "diagnostics\\control\\installation-12-1-native.png",
+    "sha256": "01f3034dc3b8ba80b84fc9740187481ee0f8e13e6b7276a4eb146b691659ea51"
+  },
+  {
+    "path": "diagnostics\\control\\installation-full.png",
+    "sha256": "477bc3d790f5622dc1f6e79660a8185636c0c99eca6c9ea82e3dca5d0c858983"
+  },
+  {
+    "path": "diagnostics\\control\\miniatures.mjs",
+    "sha256": "3b7ee448925cac409e96495b96ce055d378cb2f49b40d25ee347704b34a5a8b9"
+  },
+  {
+    "path": "diagnostics\\control\\story-0-0-native.png",
+    "sha256": "4c1fa8ab575aabffefc1abf4c4efaa2260da59f9460f594e2f15d027077f842a"
+  },
+  {
+    "path": "diagnostics\\control\\story-0-2-native.png",
+    "sha256": "4c1fa8ab575aabffefc1abf4c4efaa2260da59f9460f594e2f15d027077f842a"
+  },
+  {
+    "path": "diagnostics\\control\\story-12-1-native.png",
+    "sha256": "bf547ee8709c99348c33c3ab93fdaf31f183292bfcb17712e6803601d921417b"
+  },
+  {
+    "path": "diagnostics\\control\\story-full.png",
+    "sha256": "b318c8927f4fe1113efb21ebd110ff694e02ecd3dcbc5d61ab07168e3b4d0282"
+  },
+  {
+    "path": "diagnostics\\control\\vessel-0-0-native.png",
+    "sha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661"
+  },
+  {
+    "path": "diagnostics\\control\\vessel-0-2-native.png",
+    "sha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661"
+  },
+  {
+    "path": "diagnostics\\control\\vessel-12-1-native.png",
+    "sha256": "3eac1e27cbd564dfae4367bf57aede633bc799478a18016214a524a45bfe76a7"
+  },
+  {
+    "path": "diagnostics\\control\\vessel-full.png",
+    "sha256": "e51cc75f599c421f19052f8788527d912d862e8b6aae3949442feb0810d898a5"
+  },
+  {
+    "path": "diagnostics\\report.json",
+    "sha256": "500e6f37998de734fa86664787554292a4975d0c9d3dd13099feedb974718787"
+  },
+  {
+    "path": "diagnostics\\wide\\effective-artifact-files.json",
+    "sha256": "2fe5692f7262e472fc996d78abed0bd78f2993d7976ec003c4cdf6c8035003fd"
+  },
+  {
+    "path": "diagnostics\\wide\\installation-0-0-native.png",
+    "sha256": "6691ff9baa82c1e1ba965e0a4871b4bf55b472f1ac270a0c4523d02ce372abd1"
+  },
+  {
+    "path": "diagnostics\\wide\\installation-0-2-native.png",
+    "sha256": "6691ff9baa82c1e1ba965e0a4871b4bf55b472f1ac270a0c4523d02ce372abd1"
+  },
+  {
+    "path": "diagnostics\\wide\\installation-12-1-native.png",
+    "sha256": "01f3034dc3b8ba80b84fc9740187481ee0f8e13e6b7276a4eb146b691659ea51"
+  },
+  {
+    "path": "diagnostics\\wide\\installation-full.png",
+    "sha256": "477bc3d790f5622dc1f6e79660a8185636c0c99eca6c9ea82e3dca5d0c858983"
+  },
+  {
+    "path": "diagnostics\\wide\\miniatures.mjs",
+    "sha256": "d7400c0c7def44d011d2f075d8dbcdc1df9744be46502fb52d8309a2fafc0fd3"
+  },
+  {
+    "path": "diagnostics\\wide\\story-0-0-native.png",
+    "sha256": "c26424dfcb2c910aad8abcd0640944209606991b650a820382496f8307ff646e"
+  },
+  {
+    "path": "diagnostics\\wide\\story-0-2-native.png",
+    "sha256": "c26424dfcb2c910aad8abcd0640944209606991b650a820382496f8307ff646e"
+  },
+  {
+    "path": "diagnostics\\wide\\story-12-1-native.png",
+    "sha256": "4130a8b069e25a2eb576585d3a0a222b765daa0cf292aa31b68be7c334bf2fdc"
+  },
+  {
+    "path": "diagnostics\\wide\\story-full.png",
+    "sha256": "02cdda2615d39cdac842e7b387cc0922c3ec163f30db83e4b7f3cf347a80271b"
+  },
+  {
+    "path": "diagnostics\\wide\\vessel-0-0-native.png",
+    "sha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661"
+  },
+  {
+    "path": "diagnostics\\wide\\vessel-0-2-native.png",
+    "sha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661"
+  },
+  {
+    "path": "diagnostics\\wide\\vessel-12-1-native.png",
+    "sha256": "3eac1e27cbd564dfae4367bf57aede633bc799478a18016214a524a45bfe76a7"
+  },
+  {
+    "path": "diagnostics\\wide\\vessel-full.png",
+    "sha256": "e51cc75f599c421f19052f8788527d912d862e8b6aae3949442feb0810d898a5"
+  },
+  {
+    "path": "diagnostics\\wider\\effective-artifact-files.json",
+    "sha256": "d9903df746e2c4dbc5a84149e561ebed685851f71e1ab798528752f5851fa17a"
+  },
+  {
+    "path": "diagnostics\\wider\\installation-0-0-native.png",
+    "sha256": "6691ff9baa82c1e1ba965e0a4871b4bf55b472f1ac270a0c4523d02ce372abd1"
+  },
+  {
+    "path": "diagnostics\\wider\\installation-0-2-native.png",
+    "sha256": "6691ff9baa82c1e1ba965e0a4871b4bf55b472f1ac270a0c4523d02ce372abd1"
+  },
+  {
+    "path": "diagnostics\\wider\\installation-12-1-native.png",
+    "sha256": "01f3034dc3b8ba80b84fc9740187481ee0f8e13e6b7276a4eb146b691659ea51"
+  },
+  {
+    "path": "diagnostics\\wider\\installation-full.png",
+    "sha256": "477bc3d790f5622dc1f6e79660a8185636c0c99eca6c9ea82e3dca5d0c858983"
+  },
+  {
+    "path": "diagnostics\\wider\\miniatures.mjs",
+    "sha256": "c6d7a43c53c24f9121d97e9eb416ac425d9a147f0b32fa7f968449b761ff0b62"
+  },
+  {
+    "path": "diagnostics\\wider\\story-0-0-native.png",
+    "sha256": "8f570a7b15c252fab658773c6258c48aefed3ed1749cecd02dae4c07ada8e316"
+  },
+  {
+    "path": "diagnostics\\wider\\story-0-2-native.png",
+    "sha256": "8f570a7b15c252fab658773c6258c48aefed3ed1749cecd02dae4c07ada8e316"
+  },
+  {
+    "path": "diagnostics\\wider\\story-12-1-native.png",
+    "sha256": "3fd25c3bd3ffc63f92de0ce4e8a82cafd288ca848e12fdba97b782a7116337f7"
+  },
+  {
+    "path": "diagnostics\\wider\\story-full.png",
+    "sha256": "9339b4be8c6163ca048009a4389c137f3b32d2013fe30de06317cc61c6a05e17"
+  },
+  {
+    "path": "diagnostics\\wider\\vessel-0-0-native.png",
+    "sha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661"
+  },
+  {
+    "path": "diagnostics\\wider\\vessel-0-2-native.png",
+    "sha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661"
+  },
+  {
+    "path": "diagnostics\\wider\\vessel-12-1-native.png",
+    "sha256": "3eac1e27cbd564dfae4367bf57aede633bc799478a18016214a524a45bfe76a7"
+  },
+  {
+    "path": "diagnostics\\wider\\vessel-full.png",
+    "sha256": "e51cc75f599c421f19052f8788527d912d862e8b6aae3949442feb0810d898a5"
+  },
+  {
+    "path": "status.json",
+    "sha256": "c94c5c9e8a24cc1dc91cc95328c6d9ffd16dfa05c21684a955e903b5a37629f6"
+  }
+]

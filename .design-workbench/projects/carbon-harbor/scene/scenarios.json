@@ -31,7 +31,12 @@
       "transport-timeline"
     ],
     "fixture": "syntheticFixtures",
-    "requiredContent": "Modestly zoomed and rotated western regional view; Tangier working-port detail and Sines/Barcelona geographic context; planned SHP-031; local illustrative-model qualification; camera reset and nonspatial selection alternative."
+    "requiredContent": "Modestly zoomed and rotated western regional view; Tangier working-port detail and Sines/Barcelona geographic context; planned SHP-031; local illustrative-model qualification; camera reset and nonspatial selection alternative.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "shipment-tracking-declaration",
@@ -66,7 +71,12 @@
       "transport-timeline"
     ],
     "fixture": "syntheticFixtures",
-    "requiredContent": "SHP-026, Clinker, 18,000 t, Ain Sokhna to Barcelona, departed 02 Apr, planned ETA 12 Apr; position unknown with no AIS source; document, calculation and physical states separate; annual declaration 2026 draft v3, simulated connector, no receipt."
+    "requiredContent": "SHP-026, Clinker, 18,000 t, Ain Sokhna to Barcelona, departed 02 Apr, planned ETA 12 Apr; position unknown with no AIS source; document, calculation and physical states separate; annual declaration 2026 draft v3, simulated connector, no receipt.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "finance-same-portfolio",
@@ -88,7 +98,12 @@
       "finance-review-inspector"
     ],
     "fixture": "syntheticFixtures",
-    "requiredContent": "Precise 2D workspace, not a forced map. Same annual hypothetical portfolio: EUR 40m baseline and EUR 34m scenario, EUR 6m / 15% illustrative target, not realised savings. Scope, units, price period, eligible evidence, supported adjustments and uncertainty. Forecast and finance-review gate; no executed purchase."
+    "requiredContent": "Precise 2D workspace, not a forced map. Same annual hypothetical portfolio: EUR 40m baseline and EUR 34m scenario, EUR 6m / 15% illustrative target, not realised savings. Scope, units, price period, eligible evidence, supported adjustments and uncertainty. Forecast and finance-review gate; no executed purchase.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "alerts-financial-priority",
@@ -110,7 +125,12 @@
       "activity"
     ],
     "fixture": "syntheticFixtures",
-    "requiredContent": "2D exception queue prioritised by illustrative financial impact, severity, owner and due date. Selected SHP-026 missing verifier evidence; actual route blocked, default route requires review. Separate customs mismatch and position-unknown examples. Explicit request-evidence next step, not automatic clearance."
+    "requiredContent": "2D exception queue prioritised by illustrative financial impact, severity, owner and due date. Selected SHP-026 missing verifier evidence; actual route blocked, default route requires review. Separate customs mismatch and position-unknown examples. Explicit request-evidence next step, not automatic clearance.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "insights-source-and-rule-impact",
@@ -132,7 +152,12 @@
       "impact-inspector"
     ],
     "fixture": "syntheticFixtures",
-    "requiredContent": "Deep analytical workspace: trace exposure through shipment and calculation to synthetic document page 2. Demo rule v2/v3 simulation, three affected shipments, source/version differences and approval-required state. Explicit missing verification; no claim of autonomous legal verification. Preserve original records and transport status."
+    "requiredContent": "Deep analytical workspace: trace exposure through shipment and calculation to synthetic document page 2. Demo rule v2/v3 simulation, three affected shipments, source/version differences and approval-required state. Explicit missing verification; no claim of autonomous legal verification. Preserve original records and transport status.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "world-approved-overview",
@@ -158,7 +183,12 @@
     "selectedId": "shipment-026",
     "workspace": "World",
     "layer": "trade",
-    "requiredContent": "Canonical approved-style overall portfolio view with all five ports, preserved controls and clearly schematic route."
+    "requiredContent": "Canonical approved-style overall portfolio view with all five ports, preserved controls and clearly schematic route.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "world-reverse-installation",
@@ -184,7 +214,12 @@
     "selectedId": "installation-demo-sokhna",
     "workspace": "Installations",
     "layer": "trade",
-    "requiredContent": "Selected installation in a second camera pose, stable industrial geometry, evidence completeness, owner and supplier request state."
+    "requiredContent": "Selected installation in a second camera pose, stable industrial geometry, evidence completeness, owner and supplier request state.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "document-provenance-review",
@@ -198,7 +233,12 @@
     "selectedId": "document-demo-026",
     "workspace": "Documents",
     "layer": "evidence",
-    "requiredContent": "Synthetic original page beside extracted facts, page/cell provenance, missing fields, version and audited correction intent."
+    "requiredContent": "Synthetic original page beside extracted facts, page/cell provenance, missing fields, version and audited correction intent.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "calculation-customs-comparison",
@@ -212,7 +252,12 @@
     "selectedId": "shipment-026",
     "workspace": "Evidence",
     "layer": "evidence",
-    "requiredContent": "Actual/default route distinction, pending methodology/factor confirmation, units and source revisions; side-by-side customs records and explicit mismatch resolution. No invented authoritative result."
+    "requiredContent": "Actual/default route distinction, pending methodology/factor confirmation, units and source revisions; side-by-side customs records and explicit mismatch resolution. No invented authoritative result.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "declaration-audit-gate",
@@ -226,7 +271,12 @@
     "selectedId": "declaration-demo-2026",
     "workspace": "Declarations",
     "layer": "evidence",
-    "requiredContent": "Annual draft revision, readiness, unresolved lines, evidence pack, separate authorised sign-off and simulated connector; receipt absent, denied and unknown outcomes distinct."
+    "requiredContent": "Annual draft revision, readiness, unresolved lines, evidence pack, separate authorised sign-off and simulated connector; receipt absent, denied and unknown outcomes distinct.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "story-exposure-to-control",
@@ -260,7 +310,12 @@
       "control",
       "trust"
     ],
-    "requiredContent": "One short claim and six chapter controls in the real application shell. Escape to free exploration; restoring story context never performs or rolls back a business transaction."
+    "requiredContent": "One short claim and six chapter controls in the real application shell. Escape to free exploration; restoring story context never performs or rolls back a business transaction.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "technical-process-trace",
@@ -274,7 +329,12 @@
     "selectedId": "shipment-026",
     "workspace": "Evidence",
     "layer": "evidence",
-    "requiredContent": "Process correlation, typed tool calls, times, permissions and exception recovery. Explicitly synthetic trace; five logical agent responsibilities in context, not five chat windows."
+    "requiredContent": "Process correlation, typed tool calls, times, permissions and exception recovery. Explicitly synthetic trace; five logical agent responsibilities in context, not five chat windows.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "states-and-recovery",
@@ -286,7 +346,12 @@
     },
     "camera": null,
     "workspace": "Declarations",
-    "requiredContent": "Component states for empty/loading, stale source, permission denied, partial completion and submission outcome unknown. No green fallback or unsafe blind retry."
+    "requiredContent": "Component states for empty/loading, stale source, permission denied, partial completion and submission outcome unknown. No green fallback or unsafe blind retry.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "accessible-table-reduced-motion",
@@ -299,7 +364,12 @@
     "camera": null,
     "workspace": "Shipments",
     "selectedId": "shipment-026",
-    "requiredContent": "Complete 2D alternative, visible keyboard focus, text status, reduced-motion control, readable responsive inspector; do not require spatial interaction."
+    "requiredContent": "Complete 2D alternative, visible keyboard focus, text status, reduced-motion control, readable responsive inspector; do not require spatial interaction.",
+    "time": 0,
+    "captureViewport": {
+      "width": 2880,
+      "height": 1800
+    }
   },
   {
     "id": "route-simulation-keyframes",
@@ -338,7 +408,12 @@
         "time": 2
       }
     ],
-    "requiredContent": "Clearly labelled illustrative keyframes, pause and exit controls; no simulated point presented as observed AIS or actual operational motion."
+    "requiredContent": "Clearly labelled illustrative keyframes, pause and exit controls; no simulated point presented as observed AIS or actual operational motion.",
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
+    }
   },
   {
     "id": "presentation-business-stakes",
@@ -409,6 +484,11 @@
         "Control",
         "Decision"
       ]
+    },
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
     }
   },
   {
@@ -481,6 +561,11 @@
         "Control",
         "Decision"
       ]
+    },
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
     }
   },
   {
@@ -540,6 +625,11 @@
         "Control",
         "Decision"
       ]
+    },
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
     }
   },
   {
@@ -600,6 +690,11 @@
         "Control",
         "Decision"
       ]
+    },
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
     }
   },
   {
@@ -671,6 +766,11 @@
         "Control",
         "Decision"
       ]
+    },
+    "time": 0,
+    "captureViewport": {
+      "width": 3840,
+      "height": 2160
     }
   }
 ]

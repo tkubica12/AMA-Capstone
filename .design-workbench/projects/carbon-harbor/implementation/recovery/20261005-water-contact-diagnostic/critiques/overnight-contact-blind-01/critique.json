@@ -1,0 +1,32 @@
+{
+  "scope": "Fresh independent image-only material/contact comparison; no canonical score or approval",
+  "agent": "water-contact-critic",
+  "inspectedFiles": ["intent-installation.png", "intent-shipment.png", "A-shipment-native.png", "A-installation-native.png", "A-full.png", "B-shipment-native.png", "B-installation-native.png", "B-full.png", "C-shipment-native.png", "C-installation-native.png", "C-full.png", "D-shipment-native.png", "D-installation-native.png", "D-full.png"],
+  "rankingWithTies": {
+    "bestToWorst": [["B", "D"], ["A", "C"]],
+    "confidence": "Moderate between groups; insufficient evidence to separate either tied pair.",
+    "basis": "B/D provide a visible, localized improvement in the relationship between objects and water. This is not a comparable improvement in materials, lighting or edge quality."
+  },
+  "visibleDifferences": {
+    "shipment": "B/D show recognizable bridge and crane reflections beneath the near hull, with some horizontal fragmentation. A/C leave this water substantially uninterrupted. The reflected features reduce the detached-model impression, although the straight crane stems remain conspicuous.",
+    "installation": "B/D introduce pale, interrupted reflections beneath the foreground quay and adjacent ship. These connect the structure to the water more successfully than A/C's abrupt concrete-to-blue boundary. The difference remains visible in the full screenshots, but occupies a small area.",
+    "materials": "All variants separate dark hull, orange equipment, pale superstructure and concrete primarily through color. Their surface responses remain similarly matte and simplified. I cannot substantiate improved metal, paint or concrete differentiation between letters.",
+    "lightGradients": "All have directional shading and readable structural shadows. Silo curvature and hull volume are present, but broad, relatively uniform tones and hard transitions dominate. No convincing variant-level improvement in gradients is visible.",
+    "nativeEdges": "Hull silhouettes and structural details remain legible. Thin railings, cables and diagonals can look brittle or stepped against contrasting backgrounds. No clear edge-quality advantage separates the variants.",
+    "coherenceAndRestraint": "B/D keep the additional reflections localized rather than covering the sea with glitter. That restraint helps. However, the recognizable mirrored structures and largely quiet surrounding water do not yet feel fully integrated."
+  },
+  "regressions": [
+    { "variants": ["B", "D"], "relativeTo": ["A", "C"], "observation": "Reflected crane stems read partly as straight extensions below the hull rather than consistently broken water marks." },
+    { "variants": ["B", "D"], "relativeTo": ["A", "C"], "observation": "The pale reflection beneath the foreground quay becomes a noticeable soft patch. It adds contact information, but its isolated brightness risks reading as an applied effect." }
+  ],
+  "referenceCraftMet": {
+    "A": "Not met", "B": "Not met; modest contact improvement", "C": "Not met", "D": "Not met; modest contact improvement",
+    "reason": "The approved intent has richer material separation, more nuanced light gradients and a more continuous visual relationship between hulls, quays and textured water. All candidates retain a comparatively uniform, hard-edged miniature appearance. Original geometry and framing are acceptable; matching reference clutter, geometry or image artifacts is not required."
+  },
+  "oneNextHypothesis": {
+    "change": "Test a B/D alternative with the long, recognizable reflected crane stems broken into shorter, irregular, fading fragments, without increasing reflection brightness or coverage.",
+    "prediction": "Water contact will remain legible while the impression of objects continuing below the hull decreases.",
+    "check": "Compare identical framing at native and full-view sizes. Prefer it only if grounding improves without adding a bright halo or more visual noise."
+  },
+  "limitations": ["Only the fourteen specified images were inspected; no other files, history, source or web material was consulted.", "The tied pairs are visually indistinguishable or marginal at the presented scale; this is not a claim of pixel identity.", "Observations are visual, not computed pixel measurements. Full screenshots are downsampled derivatives.", "A single instant cannot establish reflection behavior over time, physical correctness, genuine 3D, animation smoothness or performance.", "This critique does not constitute software approval."]
+}

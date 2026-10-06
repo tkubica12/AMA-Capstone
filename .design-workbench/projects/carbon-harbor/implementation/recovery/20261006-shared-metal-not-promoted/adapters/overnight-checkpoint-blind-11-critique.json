@@ -1,0 +1,183 @@
+{
+  "inspectedFiles": [
+    "packet.json",
+    "A-overview.png",
+    "A-installation.png",
+    "A-finance.png",
+    "A-story.png",
+    "A-shipment.png",
+    "A-route.png",
+    "A-story-native.png",
+    "A-story-middle-native.png",
+    "A-installation-native.png",
+    "A-story-medium.png",
+    "A-story-short.png",
+    "B-overview.png",
+    "B-installation.png",
+    "B-finance.png",
+    "B-story.png",
+    "B-shipment.png",
+    "B-route.png",
+    "B-story-native.png",
+    "B-story-middle-native.png",
+    "B-installation-native.png",
+    "B-story-medium.png",
+    "B-story-short.png",
+    "intent-overview.png",
+    "intent-installation.png",
+    "intent-story.png",
+    "intent-shipment.png"
+  ],
+  "preferredVariantOrTie": "tie",
+  "overallDelta": "none",
+  "conceptIntentReached": false,
+  "confidence": "medium",
+  "comparisons": [
+    {
+      "files": [
+        "A-overview.png",
+        "B-overview.png",
+        "intent-overview.png"
+      ],
+      "finding": "Whole-screen tie. Both present the same defensible visual hierarchy: navy interface, readable selected-shipment cards, cyan selection treatment, geographic relief and a gold dashed maritime connection. Neither visibly improves the port silhouettes, map framing or panel legibility. The broad product direction agrees with the reference, although the rendered landscape is visibly more simplified."
+    },
+    {
+      "files": [
+        "A-installation.png",
+        "B-installation.png",
+        "intent-installation.png"
+      ],
+      "finding": "Whole-screen tie. The large central installation view, left selection list and right evidence panel are similarly composed and legible. Silos, conveyor, loading structure, quay and adjacent vessel form a recognizable industrial harbor ensemble in both. No defensible difference in geometry impression, material separation or emphasis is visible at this downsampled scale."
+    },
+    {
+      "files": [
+        "A-finance.png",
+        "B-finance.png"
+      ],
+      "finding": "Whole-screen tie. Both have a clear headline, two easily distinguished comparison bars, a separate component ledger and an amber-qualified review panel. The major figures and conditional wording are visible. Neither has a defensible advantage in chart spacing, typography or information grouping. This assesses presentation, not the validity of the figures."
+    },
+    {
+      "files": [
+        "A-shipment.png",
+        "B-shipment.png",
+        "intent-shipment.png"
+      ],
+      "finding": "Whole-screen tie. The diagonal origin-to-destination connection, flanking shipment panels and bottom status strip have the same visible organization. The vessel thumbnail and explicit unknown-position text are recognizable in both. The reference's richer shipment and declaration presentation is not reproduced in these pictured states, but no A/B improvement is visible."
+    },
+    {
+      "files": [
+        "A-route.png",
+        "B-route.png"
+      ],
+      "finding": "Whole-screen tie. Both show the same legible simulation disclaimer, controls, origin marker and highlighted vessel. Neither changes the visual separation between the illustrative route and the unknown-position messaging in a way I can defend. The pictured controls and progress text do not demonstrate animation or responsiveness."
+    },
+    {
+      "files": [
+        "A-story.png",
+        "B-story.png",
+        "intent-story.png"
+      ],
+      "finding": "Whole-screen tie. The large two-line message, pale retained-source card, three evidence-state cards and lower navigation are clearly distinguished in both. The harbor occupies the right side without hiding the main message. Both convey the reference's missing-proof narrative and maritime setting; neither shows a defensible change in text hierarchy or overall composition."
+    },
+    {
+      "files": [
+        "A-story-medium.png",
+        "B-story-medium.png",
+        "A-story-short.png",
+        "B-story-short.png"
+      ],
+      "finding": "Static-layout tie at both supplied sizes. The medium views retain three evidence cards below the source card. The short views place the evidence cards in a vertical stack beside a narrower source card while keeping the heading, source button and footer navigation visible. I see no defensible variant-specific improvement or loss of text. This supports only the pictured layout adaptation, not interactive responsiveness or coverage of other viewport sizes."
+    },
+    {
+      "files": [
+        "A-story-native.png",
+        "B-story-native.png"
+      ],
+      "finding": "Local native-detail tie. These crops picture the ship, quay edge, water, camera label and part of the footer, not the main Story text or full silos. Both show the dark rounded lower hull, more angular upper bow, red waterline stripe, brown hatch areas, blue bridge windows and fine deck rails with comparable definition. I cannot defend a glazing, hull-smoothness or edge-quality advantage for either."
+    },
+    {
+      "files": [
+        "A-story-middle-native.png",
+        "B-story-middle-native.png"
+      ],
+      "finding": "Local native-detail tie. These crops show lower silo bodies and ladders, the horizontal conveyor, loading structure, quay furniture and vessel. Repeated silo rings, rails, fenders, bollards and the pale mooring line give both versions a coherent industrial reading. No visible change in those connections, silhouette clarity or surface treatment supports choosing A or B."
+    },
+    {
+      "files": [
+        "A-installation-native.png",
+        "B-installation-native.png"
+      ],
+      "finding": "Local native-detail tie. These facility crops include the warehouse, silo bank, elevated loader, berth, small vessel and background tanks, but exclude the surrounding application panels. Fine roof-walkway and silo-ladder detail is readable in both. I cannot reliably isolate a material or edge difference large enough to call an improvement or regression; this crop does not establish a whole-screen UI difference."
+    }
+  ],
+  "regressions": [],
+  "remainingGaps": [
+    {
+      "files": [
+        "A-story.png",
+        "B-story.png",
+        "A-installation.png",
+        "B-installation.png",
+        "intent-story.png",
+        "intent-installation.png"
+      ],
+      "finding": "Shared whole-screen intent gap: the harbor is recognizable, but its mostly uniform gray buildings, smooth tan backdrop and sparse surroundings retain a model-like appearance. The references communicate stronger separation of concrete, painted metal, water and distant terrain, with greater atmospheric depth. More selective material and lighting differentiation would help more than simply adding objects. Exact generated structures need not be copied."
+    },
+    {
+      "files": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "A-story-middle-native.png",
+        "B-story-middle-native.png"
+      ],
+      "finding": "Shared local native-detail gap: the bright bridge roof carries conspicuous alternating pale and gray bands, while the upper bow and some deck boundaries read as angular segments. Fine rails, seams and diagonal lines have visibly stepped sections. These observations concern the pictured local finish; they do not prove a rendering defect, its cause or any temporal aliasing."
+    },
+    {
+      "files": [
+        "A-story-middle-native.png",
+        "B-story-middle-native.png",
+        "A-installation-native.png",
+        "B-installation-native.png"
+      ],
+      "finding": "Shared local material gap: the quay, silo surfaces and small buildings have broad, relatively even color areas, while the crisp repeated linework often supplies most of their detail. Water reflections are visible but soft and smeared beneath the hard-edged structures. The material distinction is adequate for a diagrammatic model, less convincing as the richly grounded industrial scene suggested by the intent references."
+    },
+    {
+      "files": [
+        "A-overview.png",
+        "B-overview.png",
+        "A-shipment.png",
+        "B-shipment.png",
+        "intent-overview.png",
+        "intent-shipment.png"
+      ],
+      "finding": "Shared whole-screen map gap: the terrain is dominated by broad smooth color fields and rounded relief, with tiny harbor models relative to the land area. Country and sea labeling is much less developed than in the references. The route remains legible, but geography and port identity have less visual character; clearer geographic hierarchy and selectively stronger port emphasis would help without reproducing exaggerated reference geography."
+    },
+    {
+      "files": [
+        "A-installation.png",
+        "B-installation.png"
+      ],
+      "finding": "Shared whole-screen layering gap: the destination/off-screen map badge remains partly visible behind the upper-left edge of the central installation panel. Its dark text and overlap make it look like competing background interface residue rather than part of the installation hierarchy. This is a visible composition issue, not an inference about its implementation."
+    },
+    {
+      "files": [
+        "A-story-short.png",
+        "B-story-short.png",
+        "A-story-medium.png",
+        "B-story-medium.png"
+      ],
+      "finding": "Shared constrained-layout tradeoff: the short layout preserves the message and controls, but its stacked evidence cards cover more of the central facility than the medium layout, and supporting copy is small in these downsampled presentations. This is not evidence of missing content or a broken breakpoint. A native text crop or hands-on viewing would be needed to judge small-type comfort at the actual display scale."
+    }
+  ],
+  "qualifications": [
+    "Only the supplied packet and its 26 listed PNGs were inspected. Every PNG was opened with an image-capable view call, and identities were taken from the visible filename bands rather than parallel response order.",
+    "The verdict is based on visible appearance, not hashes, variant letters, presumed chronology, complexity or implementation assumptions.",
+    "Overall delta 'none' means no defensible visible A/B advantage in this inspection. It does not assert pixel equivalence, and the empty regressions array does not certify absence of every possible local difference.",
+    "Confidence is medium because subtle native changes can escape unaided inspection, while the overall compositions and visual hierarchies are clearly tied.",
+    "Concept intent is partially achieved: the maritime subject, navy/cyan interface and missing-proof Story are recognizable. The false value indicates that the richer material, environmental and presentation finish of the supplied visual intent is not yet fully reached; it is not a demand for photorealism or duplication of accidental generated forms.",
+    "Full-screen and intent images are explicitly downsampled. Native crops are unscaled matching rectangles, and their local findings have not been promoted into unsupported whole-screen claims.",
+    "Cut-off buttons or structures at native crop boundaries are crop framing, not evidence of application clipping.",
+    "Still images cannot establish performance, movement quality, implementation correctness, functional safety, interaction success or human acceptance. Responsiveness comments are limited to the visible layouts at the supplied sizes.",
+    "No dedicated finance or route intent image was supplied, so those views were assessed for internal visual clarity rather than invented reference requirements."
+  ]
+}

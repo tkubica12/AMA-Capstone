@@ -1,0 +1,79 @@
+{
+  "scope": "Supplemental retained checkpoint, not a new canonical acceptance run",
+  "savedAt": "2026-10-05T11:02:25.810Z",
+  "accepted": false,
+  "sourceBuild": "six-hour-11-elevation",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "changes": [
+    "Coarse geographically sourced relief instead of procedural folded hills",
+    "Validated, bilinear offline elevation sampler shared by Node and browser",
+    "Public-data attribution, exact source and derived hashes, and explicit illustrative-modification notice"
+  ],
+  "provenance": "All99 original Mapzen zoom5 Terrarium PNGs and response headers retained. Every tile header names NOAA ETOPO1. Negative heights clamped, light low-pass filtering, vertical exaggeration and unchanged two-unit cap; no surveyed-site or water-depth claim.",
+  "terrainHash": "b705f719e84971e03c7b255b6fcd740df3c195f9f94757d3226a71dffa0938d6",
+  "evidence": {
+    "unitTests": 26,
+    "frozenFrames": 27,
+    "totalFrames": 56,
+    "smokeViews": 20,
+    "preview": {
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "storySingleLinkedModel": true,
+      "storyMotionPauseAndReducedMotion": true,
+      "storySourceUnobstructed": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    },
+    "terrainPrototypeByteMatch": true,
+    "performance": [
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 1,
+        "p95": 16.5,
+        "max": 16.800000000000182
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 1,
+        "p95": 25,
+        "max": 25.399999999999636
+      },
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 2,
+        "p95": 8.600000000000364,
+        "max": 17
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 2,
+        "p95": 41.40000000000009,
+        "max": 41.79999999999927
+      }
+    ]
+  },
+  "independentComponentCritique": "Fresh ten-image A/B/C comparison preferred A, this exact terrain, with high confidence. Meaningful ridge/restraint improvement; full integrated canonical score and human acceptance not established.",
+  "retainedFailures": [
+    "Unsmooth DEM experiment exceeded its conservative600000-triangle ceiling at747265; ceiling not relaxed",
+    "Heavily smoothed218101-triangle alternative captured but rejected for flattening relief",
+    "Water-normal paired-cost diagnostic timed out before its first observation; no performance conclusion"
+  ],
+  "limitations": [
+    "Blunt coastal shoulders in some views",
+    "Quay-to-land contacts remain stylized",
+    "Paused simulation in Evidence layer hides the journey line",
+    "Water glare near destination",
+    "Shared-host DPR2 moving-route p95 about41.4ms; not a controlled cross-build improvement",
+    "No canonical PASS or hands-on approval"
+  ]
+}

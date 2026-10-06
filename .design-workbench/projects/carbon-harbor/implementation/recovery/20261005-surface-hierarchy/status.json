@@ -1,0 +1,72 @@
+{
+  "scope": "Supplemental immutable checkpoint; original canonical run remains CAPPED / ELAPSED_LIMIT",
+  "savedAt": "2026-10-05T10:44:04.943Z",
+  "accepted": false,
+  "sourceBuild": "six-hour-10-clean-terrain",
+  "changes": [
+    "Separate vessel deck, accommodation and hull materials with visible waterline stripe",
+    "Directional chevrons and stronger selected route",
+    "Restrained coarse atlas water normals with unchanged miniature water scale",
+    "Reduced Story illustration framing and duplicate qualifications",
+    "Lower fine terrain pigment contrast; procedural terrain geometry unchanged"
+  ],
+  "evidence": {
+    "unitTests": 23,
+    "frozenFrames": 27,
+    "totalFrames": 56,
+    "smokeViews": 20,
+    "preview": {
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "storySingleLinkedModel": true,
+      "storyMotionPauseAndReducedMotion": true,
+      "storySourceUnobstructed": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    },
+    "performance": [
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 1,
+        "p95": 8.699999999999818,
+        "max": 24.799999999999727
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 1,
+        "p95": 25.09999999999991,
+        "max": 50.19999999999982
+      },
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 2,
+        "p95": 8.600000000000364,
+        "max": 16.800000000000182
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 2,
+        "p95": 41.899999999999636,
+        "max": 116.59999999999991
+      }
+    ]
+  },
+  "visualJudgment": "Not independently scored as an integrated build. Prior checkpoint08 component criticism informed new hypotheses; it is not a judgment of this artifact.",
+  "intermediates": "Candidate09 retained with its exact deployment and passing preview evidence; no full56-frame inventory was claimed for that intermediate.",
+  "experiments": "Exact modified-response sources, comparison images and metadata retained; radial Story masking, gentle lighting and large pigment patches were not adopted.",
+  "limitations": [
+    "Procedural terrain still appears pitted",
+    "New real-elevation alternatives remain isolated diagnostics, not this deployment",
+    "DPR2 moving-route observation p95 41.9ms/max116.6ms; host cadence varies and is not a controlled cross-build benchmark",
+    "No canonical PASS, full independent visual acceptance or human hands-on approval"
+  ]
+}

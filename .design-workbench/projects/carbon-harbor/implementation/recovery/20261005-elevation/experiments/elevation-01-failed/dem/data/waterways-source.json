@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "dataset": "ne_10m_rivers_lake_centerlines",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_rivers_lake_centerlines.geojson",
+      "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a"
+    },
+    {
+      "dataset": "ne_10m_lakes",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson",
+      "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9"
+    }
+  ],
+  "commit": "ca96624a56bd078437bca8184e78163e5039ad19",
+  "license": "Public domain",
+  "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "derivation": "Only the named Suez Canal centerlines and Great Bitter Lake polygon are retained. Ordered centerline vertices connect the unchanged approved passage anchors. No port coordinates, AIS, elevations or production transport data are inferred.",
+  "consultedUnused": [
+    {
+      "dataset": "ne_10m_land",
+      "reason": "The canonical pinned 1:50m coastline remains unchanged."
+    }
+  ]
+}

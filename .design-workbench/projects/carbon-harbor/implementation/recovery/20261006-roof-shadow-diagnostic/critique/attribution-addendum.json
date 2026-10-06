@@ -1,0 +1,20 @@
+{
+  "scope": "Builder evidence/attribution addendum, not a replacement critic or revised objective score. Original judgment retained verbatim.",
+  "originalVerdict": {
+    "preferredVariantOrTie": "tie",
+    "overallDelta": "small",
+    "conceptIntentReached": false
+  },
+  "mapping": {
+    "A": "seaward-high",
+    "B": "control",
+    "C": "seaward"
+  },
+  "inconsistency": "The critic describes conspicuous roof bands in C-first and calls B-first comparatively bright. Builder inspection of these exact native PNGs sees bands on B-first, while C-first and A-first have a clear roof. Several frame-specific labels therefore appear confused. Its claims about within-label lighting variation must not be treated as established runtime behavior.",
+  "bindingFacts": [
+    "For each label, story-context and story-foreground-native are transformations of the exact same raw time0 PNG, verified by the mapping source hash. They cannot depict different light configurations.",
+    "The alternate frame changes deterministic camera time, not the configured key position. Sun positions are retained in the actual-scene report; original materials and cast/receive-shadow behavior remain enabled.",
+    "All nine raw control frames match exactly across the independent isolation and lighting runs. Each0/12/0 repeat and each before/after diagnostic-observer comparison passed."
+  ],
+  "decision": "Conservative non-adoption. Overall tie and remaining craft gaps do not justify promotion. No new critic was used to fish for a favorable verdict; original label-attribution limitation remains explicit."
+}

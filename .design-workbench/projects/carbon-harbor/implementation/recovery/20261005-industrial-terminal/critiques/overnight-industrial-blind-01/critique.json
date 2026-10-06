@@ -1,0 +1,39 @@
+{
+  "scope": "Fresh independent image-only terminal comparison; not canonical scoring or human acceptance",
+  "agent": "terminal-pixel-critic",
+  "inspectedFiles": ["intent-installation.png", "intent-installation-native.png", "A-full.png", "A-native.png", "A-orbit.png", "B-full.png", "B-native.png", "B-orbit.png", "C-full.png", "C-native.png", "C-orbit.png", "D-full.png", "D-native.png", "D-orbit.png"],
+  "observations": {
+    "A": {
+      "strengths": ["Tall silo bank, supporting steelwork and descending conveyor establish a clear industrial silhouette. Ladders, silo seams and catwalks remain identifiable in the native crop.", "Warehouse, paved apron and continuing road give the terminal a readable landside relationship. Quieter ground texture avoids competing with the structures."],
+      "deficiencies": ["Uniform silo repetition and sparse machinery still suggest an architectural miniature rather than a materially rich working terminal.", "Conveyor discharge-to-vessel relationship is not visually resolved. Large bare slabs and abrupt shoreline transitions expose the assembly's schematic nature."]
+    },
+    "B": {
+      "strengths": ["Ochre gantry-like structures introduce color contrast and varied heights. Individual roof masses, tanks and trusses are recognizable at native pixels."],
+      "deficiencies": ["Oversized crossing trusses obscure the tanks and fragment the main silhouette in both viewpoints.", "The crane-like forms lack clearly legible operating mechanisms; more members create congestion rather than stronger construction logic.", "Broad, wavy ground texture competes with the installation, while the road terminates visibly in empty terrain."]
+    },
+    "C": {
+      "strengths": ["The exposed silo row and restrained conveyor give stronger functional hierarchy than B. Repeated ladders and support bays communicate access and structure."],
+      "deficiencies": ["Without the landside warehouse/apron seen in A and D, the terminal reads as a standalone kit on a rectangular platform.", "Coarse ground undulations and the abruptly ending road weaken environmental scale and integration."]
+    },
+    "D": {
+      "strengths": ["Shares A's legible silo/conveyor hierarchy, landside warehouse and quieter terrain. Native details are readily identifiable without B's overlapping gantries."],
+      "deficiencies": ["Shares A's repeated primitive-like surfaces, sparse transfer equipment and unresolved water contact.", "Shadows appear harder than A's, particularly around the conveyor and water, but this does not establish a decisive overall quality difference."]
+    },
+    "shared": {
+      "vessel": "Essentially indistinguishable craft: tapered bow, orange hatch sequence and white aft bridge produce a readable freighter silhouette. Thin cargo-handling posts, angular hull transitions and uniformly simple surfaces remain toy-like. Waterline interaction is barely expressed.",
+      "materialsAndContact": "Concrete, steel, roofs and hull separate mainly by color. Directional shadows establish orientation, but dark, graphic shadows substitute for nuanced contact, reflected light and material response. Water is particularly feature-poor around hull and quay.",
+      "ui": "Consistent navy/cyan framing, readable titles and restrained warning accents work well. However, nested panels and large empty sand/water areas make the installation a relatively small exhibit surrounded by interface, rather than a strong visual focal point."
+    }
+  },
+  "ranking": { "bestToWorstGroups": [["A", "D"], ["C"], ["B"]], "reason": "A and D have no defensible decisive separation. Their contextual additions improve legibility; C preserves industrial clarity but loses integration. B's greater visible complexity weakens hierarchy." },
+  "referenceCraftMet": { "met": false, "reason": "None matches the reference's convincing cylindrical shading, differentiated surfaces, layered structural detail, substantial ship construction and integrated waterfront contact. This is not a requirement to reproduce its camera, glyphs, density or geographical accuracy: the implementations lack comparable finish even within their own miniature framing." },
+  "regressions": [
+    { "comparison": "B relative to A/C/D", "finding": "Overlapping ochre trusses reduce silo recognition and functional readability; added geometric complexity does not translate into better craft." },
+    { "comparison": "B/C relative to A/D", "finding": "Coarser terrain texture and visible road endpoints make the surrounding site less coherent." }
+  ],
+  "nextHypotheses": [
+    { "hypothesis": "Material and contact refinement will yield more than additional structures.", "test": "Hold geometry and camera fixed; improve cylindrical light gradients, concrete/painted-steel roughness separation, grounded joints, and restrained hull/quay water reflections. Check improvement at both native and full-frame scale." },
+    { "hypothesis": "A legible transfer chain and stronger vessel construction will outperform generic industrial density.", "test": "Expose one coherent silo-to-conveyor-to-loading relationship and refine hull volume, deck edges and handling equipment. Preserve silhouette gaps; compare against equally complex decorative gantries." }
+  ],
+  "limitations": ["Image-only bounded diagnosis; no source, history, mappings, earlier critiques or other folders inspected.", "Pairwise regressions do not imply chronology.", "Different reference framing limits direct scale comparisons.", "Stills cannot verify originality, true-3D implementation, smooth motion, interaction or engineering validity.", "No canonical score or human-acceptance conclusion."]
+}

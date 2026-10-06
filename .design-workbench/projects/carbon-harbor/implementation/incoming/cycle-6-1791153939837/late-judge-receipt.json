@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "late-independent-review-receipt-not-a-cycle-evaluation",
+  "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+  "cycle": 6,
+  "artifactHash": "31f2ce7dea636b61f20437c74ef670447b69aa553ee21e6b3be23fed1d671ad1",
+  "packetHash": "46ad25ed10140b67bf0afb7f6373b8671c8617387af9b754b8d50b47a0b45eea",
+  "judgeReport": "implementation/incoming/cycle-6-1791153939837/judge.json",
+  "judgeHash": "d3add1ccb2ee37b851f67e4470c44aad12e783b6737d35bed6d561215972ddc7",
+  "agentId": "5f3f59fa-856b-4abb-950a-5d93ae60cc30",
+  "modelFromAgentTool": "gpt-6-astra",
+  "requestedReasoningEffort": "xhigh",
+  "judgeRuntimeMetadataLimit": "The judge reported that its exact runtime model identifier and version were unavailable. The original report is unchanged.",
+  "unchangedDeadline": "2026-10-04T23:30:04.099Z",
+  "observedJudgeFileLastWriteUtc": "2026-10-04T23:29:49.1897326Z",
+  "judgeReportedFinalVerificationAt": "2026-10-04T23:30:14Z",
+  "terminalStateObservedAt": "2026-10-04T23:31:05.4297434Z",
+  "receiptVerificationAt": "2026-10-04T23:32:02.5278901Z",
+  "runStatus": "CAPPED",
+  "runReason": "ELAPSED_LIMIT",
+  "cycleStatus": "OPEN",
+  "recordedByRunner": false,
+  "evaluatedByRunner": false,
+  "verdict": "FAIL",
+  "weightedScoreRecomputed": 85.6,
+  "minimumOverallScore": 90,
+  "minimumDimensionScore": 85,
+  "failingDimensions": {
+    "craft": 72
+  },
+  "failedInvariants": [],
+  "requiredNumericGuardsRecheckedAgainstFrozenComparators": 26,
+  "passingRequiredNumericGuards": 26,
+  "humanApproval": "NOT_RUN",
+  "limitations": [
+    "The file existed before the deadline, but the reviewer explicitly reported that final verification completed after it. File time is not substituted for review completion time.",
+    "This receipt preserves late feedback; it does not record, seal, resume, reset or extend the terminal run.",
+    "Official best-score and no-progress counters remain unchanged.",
+    "The 31 ms input p95 covers seven layer-control clicks, not universal interaction latency.",
+    "The retained executable and video are steering snapshots, not accepted software."
+  ]
+}

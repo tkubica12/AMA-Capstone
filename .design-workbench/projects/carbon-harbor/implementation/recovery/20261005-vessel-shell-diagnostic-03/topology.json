@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "scope": "Unified deck/shell actual geometry prototype; not adoption or visual quality evidence",
+  "checks": [
+    {
+      "detail": false,
+      "vertices": 563,
+      "triangles": 1122,
+      "minimumArea": 0.00014247178881813532,
+      "volume": 0.4330533237662694,
+      "bounds": [
+        [
+          -0.266532,
+          -0.1443,
+          -0.94
+        ],
+        [
+          0.266532,
+          0.1521,
+          1.27
+        ]
+      ],
+      "portClearances": 5
+    },
+    {
+      "detail": true,
+      "vertices": 1651,
+      "triangles": 3298,
+      "minimumArea": 0.00004749059627271159,
+      "volume": 0.43332002017541243,
+      "bounds": [
+        [
+          -0.266532,
+          -0.1443,
+          -0.94
+        ],
+        [
+          0.266532,
+          0.1521,
+          1.27
+        ]
+      ],
+      "portClearances": 5
+    }
+  ],
+  "sourceSha256": "9211d6ca8841bb8fe72cd0a0961d8eebd515f8367d7bfb2bb7a530628d8b2b81"
+}

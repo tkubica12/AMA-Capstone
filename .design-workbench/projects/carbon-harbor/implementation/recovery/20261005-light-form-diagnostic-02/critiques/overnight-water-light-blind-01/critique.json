@@ -1,0 +1,23 @@
+{
+  "inspectedFiles": ["intent-installation.png", "intent-shipment.png", "A-installation-0.png", "A-installation-12.png", "A-shipment-0.png", "A-shipment-12.png", "B-installation-0.png", "B-installation-12.png", "B-shipment-0.png", "B-shipment-12.png", "C-installation-0.png", "C-installation-12.png", "C-shipment-0.png", "C-shipment-12.png", "D-installation-0.png", "D-installation-12.png", "D-shipment-0.png", "D-shipment-12.png"],
+  "perSubjectRanking": {"installation": [["B"], ["A"], ["C", "D"]], "shipment": [["A", "B"], ["C", "D"]], "order": "Best first; grouped variants are tied."},
+  "preferredVariantOrTie": "B overall, with a modest installation advantage rather than a substantial shipment improvement.",
+  "evidenceForDifferences": [
+    "B preserves readable structural shadows across the terminal apron while making the loader's water-side silhouette less intrusive than A or C. Reflections and dark hull/quay boundaries remain visible.",
+    "A retains useful water-side shadow cues, but its apron and loader-shadow edges appear softer and more granular than B in both poses.",
+    "C has the strongest, sharpest dark lattice silhouettes on the water. These communicate structure but resemble markings on a flat surface more than shadows integrated with rippled water.",
+    "D removes the most conspicuous water-side silhouettes. Reflections still anchor the objects, but directional shadow continuity is weaker; cleaner water alone is not sufficient improvement.",
+    "Shipment construction, hull shading, orange hatches, bridge glazing and reflected superstructure look substantially alike across variants. A versus B is not a defensible major quality difference.",
+    "Both poses retain coherent, legible silos, ladders, catwalks, conveyors and ship construction. None visibly transforms the underlying material richness."
+  ],
+  "visibleRegressions": ["C: overly crisp, dark water shadows compete with the reflected structures.", "D: reduced water-side shadow evidence weakens light/contact coherence.", "A relative to B: mottled shadow transitions reduce apron clarity."],
+  "referenceQualityMet": false,
+  "highestImpactRemainingGaps": [
+    "Integrate shadow softness and breakup with the water while preserving localized hull and quay contact darkness.",
+    "Give water more convincing fine-scale highlight variation; broad dark-blue areas and pale reflection smears remain visually simplified.",
+    "Differentiate concrete, painted steel, glazing and hull surfaces through restrained roughness, tonal variation and highlights rather than global brightening.",
+    "Approach the references' richer directional light and industrial material depth without duplicating their generated construction details."
+  ],
+  "confidence": {"installationRanking": "Moderate-high", "shipmentRanking": "Moderate; differences are small at the supplied resolution.", "referenceQualityGap": "High"},
+  "limitations": ["Image-only judgment; no source, mappings or history inspected.", "Reference framing differs and was not treated as a defect.", "Stills cannot establish motion quality, performance, implementation causes or human acceptance."]
+}

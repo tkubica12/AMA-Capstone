@@ -1,0 +1,561 @@
+{
+  "scope": "Supplemental component diagnostic only; no promoted deployment or integrated acceptance cycle",
+  "savedAt": "2026-10-05T20:40:10.581Z",
+  "accepted": false,
+  "productionChanged": false,
+  "publishedCheckpointUnchanged": "20261005-receiving-hold",
+  "canonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "decision": "Do not promote either raised-freeboard variant. Fresh23-image critic returns preferredVariantOrTie=tie and overallDelta=tie. Stronger A gains a qualified local silhouette preference but creates more blank hull sidewall and does not improve whole-screen craft; C is intermediate, B is control. All fail concept intent.",
+  "variants": [
+    {
+      "id": "control",
+      "lift": 0,
+      "geometry": [
+        {
+          "detail": false,
+          "horizontalError": 0,
+          "submergedError": 0,
+          "raisedError": 0,
+          "bootstripeExact": true
+        },
+        {
+          "detail": true,
+          "horizontalError": 0,
+          "submergedError": 0,
+          "raisedError": 0,
+          "bootstripeExact": true
+        },
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": false,
+          "gapError": 2.7755575615628914e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159825,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159799,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": false,
+          "gapError": 2.7755575615628914e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159832,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159746,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": false,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159807,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159807,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": false,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159777,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159777,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": false,
+          "gapError": 6.938893903907228e-18,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.0670800022315983,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159799,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": false,
+          "gapError": 6.938893903907228e-18,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.0670800022315993,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159738,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moderate",
+      "lift": 0.08,
+      "geometry": [
+        {
+          "detail": false,
+          "horizontalError": 0,
+          "submergedError": 0,
+          "raisedError": 1.3113021848920603e-8,
+          "bootstripeExact": true
+        },
+        {
+          "detail": true,
+          "horizontalError": 0,
+          "submergedError": 0,
+          "raisedError": 1.3113021848920603e-8,
+          "bootstripeExact": true
+        },
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": false,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.0670800022315983,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159799,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": false,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159837,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159746,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": false,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159807,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159807,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": false,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159777,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159777,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": false,
+          "gapError": 6.938893903907228e-18,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.0670800022315983,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159799,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": false,
+          "gapError": 6.938893903907228e-18,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.0670800022315993,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": true,
+          "gapError": 1.1102230246251565e-16,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159738,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "lift": 0.14,
+      "geometry": [
+        {
+          "detail": false,
+          "horizontalError": 0,
+          "submergedError": 0,
+          "raisedError": 1.4305114759416426e-8,
+          "bootstripeExact": true
+        },
+        {
+          "detail": true,
+          "horizontalError": 0,
+          "submergedError": 0,
+          "raisedError": 1.4305114759416426e-8,
+          "bootstripeExact": true
+        },
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": false,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159825,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": true,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159799,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": false,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159832,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": true,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159746,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": false,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159802,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": true,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159802,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": false,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159777,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": true,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159777,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": false,
+          "gapError": 2.7755575615628914e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159832,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": true,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159799,
+          "deckOccludes": false,
+          "mooringHeightErrors": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": false,
+          "gapError": 2.7755575615628914e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159932,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": true,
+          "gapError": 5.551115123125783e-17,
+          "horizontalError": 0,
+          "receivingHit": "receiving-cargo",
+          "depth": 0.06708000223159738,
+          "deckOccludes": false,
+          "mooringHeightErrors": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "effectiveArtifactManifests": [
+    {
+      "variant": "control",
+      "file": "diagnostics\\control\\effective-artifact-files.json",
+      "sha256": "57816470ee3f43aec043948b06afb06d248e6db8d3dd438f2ffaf8ef66516251"
+    },
+    {
+      "variant": "moderate",
+      "file": "diagnostics\\moderate\\effective-artifact-files.json",
+      "sha256": "4dfda02e3cf52b7d1ccef20351a520aa3f319f185f37434a9c6100f508b068ed"
+    },
+    {
+      "variant": "strong",
+      "file": "diagnostics\\strong\\effective-artifact-files.json",
+      "sha256": "857e88ad37dd501f5efc12e6f4a243c5f5ba288be6b7552cae273090fd2e89c6"
+    }
+  ],
+  "evidence": {
+    "rawNativeFrames": 27,
+    "fullPageFrames": 9,
+    "exactRawRepeats": 9,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 2,
+    "criticImages": 23,
+    "unchangedHullXZ": true,
+    "unchangedSubmergedVertices": true,
+    "unchangedBootstripe": true,
+    "actualReceivingAndMooringAnchorsChecked": true,
+    "fullFrozenCycle": "NOT_RUN: component evidence did not justify promotion",
+    "motionPerformance": "NOT_RUN: deterministic still diagnostic only"
+  },
+  "reconstruction": "Copy base-deployment, overlay the three module sources from diagnostics/<variant>. Effective artifact manifests bind each actual served variant; no old deployed snapshot was modified.",
+  "limitations": [
+    "No whole-screen craft gain established. Narrow silhouette preference retained for future research only.",
+    "Camera auto-fit can change framing. Native captures, actual camera metadata, original critic, mappings and source bindings are retained.",
+    "Prior berth motion-cost risk and unexplained frame differences remain open. No new source implementation, git staging, commit or push."
+  ]
+}

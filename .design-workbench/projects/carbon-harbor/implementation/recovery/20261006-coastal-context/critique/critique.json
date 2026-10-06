@@ -1,0 +1,361 @@
+{
+  "inspectedFiles": [
+    "A-overview.png",
+    "A-installation.png",
+    "A-finance.png",
+    "A-story.png",
+    "A-shipment.png",
+    "A-story-native.png",
+    "A-story-middle-native.png",
+    "A-installation-native.png",
+    "A-story-medium.png",
+    "A-story-short.png",
+    "B-overview.png",
+    "B-installation.png",
+    "B-finance.png",
+    "B-story.png",
+    "B-shipment.png",
+    "B-story-native.png",
+    "B-story-middle-native.png",
+    "B-installation-native.png",
+    "B-story-medium.png",
+    "B-story-short.png",
+    "intent-overview.png",
+    "intent-installation.png",
+    "intent-story.png",
+    "intent-shipment.png"
+  ],
+  "preferredVariantOrTie": "B",
+  "overallDelta": "small",
+  "overallDeltaExplanation": "B has the better integrated industrial-coast context: a shaped shoreline with a visible edge, a secondary tank group, a shed and connecting road details. These make the terminal less isolated. This is a contextual improvement, not a meaningful improvement to the foreground vessel, berth, material response, lighting or UI. The principal maritime close-up is a visual tie. Three complete Work views are exact ties. B is worth retaining as the slightly better composition, but neither variant reaches the intended premium 4K craft.",
+  "conceptIntentReached": false,
+  "observations": [
+    {
+      "view": "Regional overview",
+      "files": [
+        "A-overview.png",
+        "B-overview.png",
+        "intent-overview.png"
+      ],
+      "comparison": "Exact A/B tie, visually and according to the identical image hashes disclosed in packet.json.",
+      "findings": [
+        "The Mediterranean geography, gold dashed origin-to-destination line, dark blue UI and selected shipment are easy to distinguish at the overall layout level.",
+        "The land is a broad, softly mottled tan-and-green relief surface. It lacks the intent image's fine terrain hierarchy, cartographic labels and developed port context. Small terminal symbols read as models placed on a map rather than convincing port districts.",
+        "The left list and right detail card establish a clear workbench structure, but much of the secondary copy is very small in the supplied reduced image. This is not evidence of native 4K text failure.",
+        "The intent is visually richer and more geographically articulated; its generated detail is not a literal construction specification."
+      ]
+    },
+    {
+      "view": "Installation integrated Work view",
+      "files": [
+        "A-installation.png",
+        "B-installation.png",
+        "intent-installation.png"
+      ],
+      "comparison": "Small B preference for site context; no material UI improvement.",
+      "findings": [
+        "A presents the main terminal against an almost ruler-straight sand/water boundary and a long road in empty terrain. B shows a curved shore edge and a second industrial cluster beyond that road.",
+        "The added cluster gives the road somewhere visible to lead and makes the foreground terminal feel like part of a larger site. It does not make the ship or primary installation look more detailed or heavier.",
+        "Both use a large framed model view over an already visible geographic background, with a list to the left and a separate details panel to the right. The multiple spatial layers and frames are less unified than the intent's environmental hero composition.",
+        "The miniature still has broad empty concrete surfaces and simplified roofs and walls. Neither approaches the intent's grounded industrial density, material differentiation or richer light."
+      ]
+    },
+    {
+      "view": "Finance",
+      "files": [
+        "A-finance.png",
+        "B-finance.png"
+      ],
+      "comparison": "Exact A/B tie, visually and according to the identical image hashes disclosed in packet.json.",
+      "findings": [
+        "The headline, two-bar comparison and amber potential-delta figure have a clear hierarchy. The pale-blue and amber bars separate the two stated hypotheses well.",
+        "The layout is orderly and legible as a dashboard, but the large middle card contains considerable unused space below its content and the page has a broad empty lower region.",
+        "There is no maritime rendering here and no supplied finance intent image. This view provides no basis for preferring either environmental variant."
+      ]
+    },
+    {
+      "view": "Integrated Story",
+      "files": [
+        "A-story.png",
+        "B-story.png",
+        "intent-story.png"
+      ],
+      "comparison": "Small B preference, restricted to background context.",
+      "findings": [
+        "Both make the principal message immediate: a large two-line heading, a cream source exhibit and a visually distinct missing-verifier card. The left-to-right reading order is coherent.",
+        "B replaces some empty upper-right terrain with tanks, a low shed, paved connections and a curved coastal edge. The site reads less like a single model on an empty plane.",
+        "The foreground silo group, loading structure, quay and ship remain effectively the same visual subject. The ship is still a relatively small, dark, narrow component beneath the much larger silos rather than a commanding maritime mass.",
+        "The dune-like background and broad blue water remain very simplified. The scene lacks the intent's layered industrial distance, articulated mountain backdrop, larger vessel presence and luminous metal/water response.",
+        "The left gradient protects text readability but also darkens and flattens part of the environment. B does not alter that lighting/composition compromise."
+      ]
+    },
+    {
+      "view": "Shipment Work view",
+      "files": [
+        "A-shipment.png",
+        "B-shipment.png",
+        "intent-shipment.png"
+      ],
+      "comparison": "Exact A/B tie, visually and according to the identical image hashes disclosed in packet.json.",
+      "findings": [
+        "The route and its endpoint labels are visible, and the selected-shipment panel has clear grouping. Neither variant introduces a different geographic or interface composition.",
+        "Relief forms are soft and generalized compared with the intent. Large unlabeled terrain areas contrast with very compact panel copy.",
+        "The shipment preview uses the same simplified vessel vocabulary as the terminal scene. It does not deliver the photographic-like maritime richness suggested by the intent thumbnails.",
+        "The intent's declaration card and additional labels demonstrate a different information composition; their absence here is not treated as evidence of missing functionality."
+      ]
+    },
+    {
+      "view": "Native vessel and berth crop",
+      "files": [
+        "A-story-native.png",
+        "B-story-native.png"
+      ],
+      "comparison": "Visual tie for the actual foreground craft. The packet hashes differ, so this is not a claim of byte identity.",
+      "findings": [
+        "The same angular bow, horizontally banded dark hull, red lower stripe, brown hatch surfaces, deck cranes, stepped white bridge and orange lifeboat are visible in both. I cannot defend a vessel-model or material-quality gain for either.",
+        "The vessel is recognizable and has a coherent overall silhouette, but the bow's faceting, broad simplified hull bands and block-like superstructure remain conspicuous at this crop.",
+        "Quay fenders, a ladder, bollards and a visible line toward the vessel are useful berth cues. They improve spatial explanation, but the scene still reads as a clean miniature rather than a weighty weathered working waterfront.",
+        "Reflections are present and help locate ship and quay on the water. Their broad soft shapes, the very smooth surrounding water and the crisp, thin hull/water boundary do not yet convincingly convey close-range water contact.",
+        "A bright repeated striped pattern on the bridge roof and hard dark shadows beside the stern draw attention. Their visual cause cannot be determined from the stills; neither variant resolves their synthetic appearance.",
+        "There is no basis here to claim a change to actual ship displacement, physical operation or motion."
+      ]
+    },
+    {
+      "view": "Native middle-terminal crop",
+      "files": [
+        "A-story-middle-native.png",
+        "B-story-middle-native.png"
+      ],
+      "comparison": "Foreground tie with a small visible B improvement at the upper-right coast.",
+      "findings": [
+        "The main cylinders, ladders, structural frame, loading chute, small control building, quay equipment and vessel show no defensible foreground craft improvement.",
+        "B's upper-right land/water boundary bends and has a dark vertical side. A's corresponding boundary is straight and visually thinner. B supplies a more deliberate coastal contour.",
+        "The new edge is still a smooth, nearly uniform extruded strip. It is better site definition, not yet a convincingly varied shoreline or engineered revetment.",
+        "Silo ladders and railings give useful scale cues, but their dense dark lines contrast with very plain silo skins, building walls and concrete faces.",
+        "Cast shadows explain the large structures, yet contact darkening and surface variation at building feet, supports and quay joints remain weak. Added distant context does not repair those foreground relationships."
+      ]
+    },
+    {
+      "view": "Native installation crop",
+      "files": [
+        "A-installation-native.png",
+        "B-installation-native.png"
+      ],
+      "comparison": "The clearest B contextual gain, still a small overall craft delta.",
+      "findings": [
+        "B has a curved lower-left coastal edge and a recess behind the loading structure, rather than A's uninterrupted straight diagonal coast.",
+        "The additional upper tank cluster, paved pad, lamps and road junction give B some credible adjacency and scale progression. The primary terminal is no longer the only developed object in an otherwise empty strip.",
+        "The extra tanks remain plain cylinders with simple caps on a clean rectangle. They are context props, not persuasive evidence of richer industrial material craft.",
+        "The core concrete pad, buildings, loading structure, ship and lighting remain essentially unchanged. The expansive sand and road still terminate visually as a schematic environment rather than a deep port landscape.",
+        "Neither image has the surface hierarchy needed for a premium close inspection: foundations, concrete joints and edges, roof construction, painted steel and waterline transitions remain too uniform or schematic."
+      ]
+    },
+    {
+      "view": "Medium responsive Story",
+      "files": [
+        "A-story-medium.png",
+        "B-story-medium.png"
+      ],
+      "comparison": "Small B preference for context; shared layout and readable hierarchy.",
+      "findings": [
+        "The headline, source card, three status cards and bottom controls remain visually available without an obvious clipped primary label.",
+        "The larger relative document card overlaps the environment more than in the wider Story composition. This is a shared tradeoff, not a B-specific regression.",
+        "B's background cluster helps the upper-right area feel like a continuation of the terminal. It also introduces additional roof and tank silhouettes near the annotation panel.",
+        "The vessel remains visible, but there is no responsive-view evidence of improved hull mass, quay contact or surface treatment."
+      ]
+    },
+    {
+      "view": "Short responsive Story",
+      "files": [
+        "A-story-short.png",
+        "B-story-short.png"
+      ],
+      "comparison": "B retains a small contextual advantage, with a minor upper-right crowding tradeoff.",
+      "findings": [
+        "Both rearrange the exhibit into a narrow left card with vertically stacked status blocks beside it. The headline and bottom navigation remain apparent.",
+        "The status stack covers part of the terminal's left-side structure. The explanatory copy below the stack sits over a visually busier and lighter part of the scene than the headline does.",
+        "B adds tanks and a shed immediately beneath and partly behind the upper-right context placard. A's empty background gives that placard more visual breathing room.",
+        "The visible ship and key loading structure survive the tighter composition in both. There is no major new clipping or primary-text obstruction that would justify rejecting B outright.",
+        "This is still a landscape screenshot, not evidence of a phone layout or tested interaction."
+      ]
+    },
+    {
+      "view": "Approved intent as a cross-view craft reference",
+      "files": [
+        "intent-overview.png",
+        "intent-installation.png",
+        "intent-story.png",
+        "intent-shipment.png"
+      ],
+      "comparison": "Neither integrated variant reaches the aspirational craft level.",
+      "findings": [
+        "Across the intent images, premium character comes from layered geography, differentiated metal and concrete, richer reflected light, convincing waterfront contact and an industrial scene that extends beyond the immediate hero objects.",
+        "The intent Story gives the vessel greater visual weight and places it within a developed harbor. The supplied A/B scenes preserve the broad industrial concept but not that maritime presence or environmental depth.",
+        "A/B offer a clean, consistent navy-and-amber UI and a recognizable site. Their principal craft shortfall is not a lack of additional small objects; it is the large-scale silhouette, contact, material and lighting hierarchy.",
+        "Generated inconsistencies, exact crane arrangements, document wording and literal terrain shapes in the intents are not requirements and are not used to manufacture failures."
+      ]
+    }
+  ],
+  "localGains": [
+    {
+      "variant": "B",
+      "files": [
+        "B-installation.png",
+        "B-installation-native.png",
+        "B-story.png",
+        "B-story-middle-native.png"
+      ],
+      "gain": "A curved coast with a visible side better locates the terminal on a continuous landmass than A's straight, thin sand/water seam."
+    },
+    {
+      "variant": "B",
+      "files": [
+        "B-installation-native.png",
+        "B-story.png",
+        "B-story-medium.png"
+      ],
+      "gain": "A neighboring tank group, shed and connecting paved elements make the road and site feel less isolated. This is visible compositional context, not a reward for presumed geometry count."
+    },
+    {
+      "variant": "B",
+      "files": [
+        "B-story.png",
+        "B-story-medium.png",
+        "B-story-short.png"
+      ],
+      "gain": "The extra context generally stays behind the main terminal, preserving the left message hierarchy and the foreground vessel instead of covering the primary subject."
+    }
+  ],
+  "regressions": [
+    {
+      "direction": "A to B",
+      "severity": "minor local compositional tradeoff",
+      "files": [
+        "A-story-short.png",
+        "B-story-short.png",
+        "A-story-medium.png",
+        "B-story-medium.png"
+      ],
+      "finding": "B's new tank and shed silhouettes reduce the quiet separation around the upper-right context placard, most clearly in the short view. Some background structure is partly hidden by that panel. This is extra visual crowding, not a demonstrated readability or functionality failure.",
+      "action": "Keep the neighboring-site cue but move or lower its highest silhouettes within the composition so the placard has a quieter margin."
+    }
+  ],
+  "remainingGaps": [
+    {
+      "priority": 1,
+      "weakness": "The vessel lacks the substantial maritime presence of the intent and remains visibly faceted and model-like at native detail.",
+      "files": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "A-story.png",
+        "B-story.png",
+        "intent-story.png"
+      ],
+      "action": "Improve the large hull silhouette, bow curvature, hull/deck/bridge proportions and controlled tonal separation before adding deck fittings. Give the vessel more compositional weight without merely enlarging every object or asserting a real-world capacity from the image."
+    },
+    {
+      "priority": 2,
+      "weakness": "Water contact and berth contact remain too clean and diagrammatic.",
+      "files": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "B-story-middle-native.png"
+      ],
+      "action": "Refine the local dark contact band, small reflected-light changes and water surface variation next to hull and quay. Make the fender-to-hull relationship and the most important mooring/contact cues visually unambiguous. Do not add a sailing wake to a berthed vessel just to create detail."
+    },
+    {
+      "priority": 3,
+      "weakness": "Painted steel, silos, concrete, roofing and sand have insufficiently distinct surface response.",
+      "files": [
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "A-story-middle-native.png",
+        "B-story-middle-native.png"
+      ],
+      "action": "Establish different broad roughness and highlight behavior, restrained edge wear, concrete panel/joint hierarchy and roof construction cues. Concentrate on large visible surfaces and a few high-value edges rather than uniform noise or more tiny geometry."
+    },
+    {
+      "priority": 4,
+      "weakness": "Building and support foundations do not have enough local grounding despite the presence of cast shadows.",
+      "files": [
+        "A-story-middle-native.png",
+        "B-story-middle-native.png",
+        "B-installation-native.png"
+      ],
+      "action": "Strengthen selective contact darkening, foundation/plinth transitions and credible pavement connections at the control building, silo feet and loading supports. Preserve the existing readable structural shadows."
+    },
+    {
+      "priority": 5,
+      "weakness": "Lighting remains flat across major materials, with distracting repetitive bright/dark patterns on the bridge roof and very hard adjacent shadows.",
+      "files": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "B-story-middle-native.png",
+        "intent-story.png",
+        "intent-installation.png"
+      ],
+      "action": "Use a more deliberate key/fill balance and highlight hierarchy, and visually inspect the bridge roof and loading-structure shadow shapes at native crop size. Resolve distracting banding or overly mechanical shadow response without washing out the hull or UI."
+    },
+    {
+      "priority": 6,
+      "weakness": "B's better coast is still a uniform extruded strip, and the wider site remains a sparse sand plane.",
+      "files": [
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "B-story.png",
+        "B-story-medium.png"
+      ],
+      "action": "Keep the shaped coast but articulate a restrained, plausible shore treatment and vary the transition between developed quay, undeveloped shore and terrain. Add depth through a few broad site layers and terrain forms, not a blanket of repeated tanks."
+    },
+    {
+      "priority": 7,
+      "weakness": "Regional terrain and port context remain much less articulated than the geographic intent.",
+      "files": [
+        "A-overview.png",
+        "B-overview.png",
+        "A-shipment.png",
+        "B-shipment.png",
+        "intent-overview.png",
+        "intent-shipment.png"
+      ],
+      "action": "Improve the hierarchy of regional relief, coastline and selected place labels. Keep the route legible and preserve ocean negative space; avoid simply sharpening all terrain equally or scaling up the port miniatures."
+    },
+    {
+      "priority": 8,
+      "weakness": "Short-view overlays compete with the environmental subject, and B's new upper-right silhouettes crowd the context panel.",
+      "files": [
+        "A-story-short.png",
+        "B-story-short.png",
+        "A-story-medium.png",
+        "B-story-medium.png"
+      ],
+      "action": "Reserve clearer low-detail zones behind the status stack, supporting copy and upper-right placard. Keep the ship visible while separating the UI footprint from the most informative structural silhouettes."
+    },
+    {
+      "priority": 9,
+      "weakness": "The installation Work view has multiple competing frames and spatial scales.",
+      "files": [
+        "A-installation.png",
+        "B-installation.png",
+        "intent-installation.png"
+      ],
+      "action": "Give the selected installation a clearer primary visual stage and quiet the geographic layer behind the framed model. Reduce competing decorative framing rather than increasing environmental clutter."
+    }
+  ],
+  "retentionRecommendation": "Retain B over A as a small, visible improvement to industrial and coastal context. It is worth keeping that integrated variant, but not describing it as a maritime realism upgrade or premium 4K completion. Preserve the unchanged UI and foreground readability, repair the minor short-view context-panel crowding, and direct the next effort toward hull mass, contact, large-surface material response and lighting. More background objects alone will not close the gap. No overall regression is observed in B relative to A.",
+  "confidence": {
+    "level": "high for the small B contextual preference and exact full-view ties; moderate for fine contact and shading judgments",
+    "basis": "All 24 named PNGs were visually inspected with the image-capable view tool. Relevant A and B Story and native-crop images were revisited to ensure variant attribution. The preference is driven by plainly visible coastline and neighboring-site changes; no hidden implementation work is credited."
+  },
+  "limitations": [
+    "Only packet.json and the supplied PNGs were used as input. No application source, past critique, variant mapping, diagnostic, session history, web material or outside reference was inspected.",
+    "A and B are anonymous variants, not chronological labels. Directional comparisons describe visible A-to-B differences only.",
+    "The full overview, installation, finance, Story and shipment files are disclosed 1920x1080 reductions from 3840x2160. The medium Story files are 1440x900 reductions from 2880x1800, and the short Story files are 1280x720 reductions from 2560x1440.",
+    "The native detail evidence is limited to the supplied common rectangles: Story [2300,1250,3600,2100], Story middle [1700,800,3600,1880], and installation [850,420,2770,1480]. No full-frame native 4K inspection was performed.",
+    "Identical packet hashes support the exact overview, finance and shipment ties. The native Story crop is described only as a visual tie because its disclosed hashes differ.",
+    "Small text and fine raster-edge quality in downsampled full screens cannot establish native-scale accessibility or antialiasing quality.",
+    "The source of the striped bridge-roof pattern and other shading characteristics is unknown; the critique describes their appearance, not a diagnosed rendering mechanism.",
+    "Intent images are aspirational references for composition and visual craft, not literal reconstruction targets for inconsistent generated geometry, geography or text.",
+    "Stills cannot establish motion quality, camera behavior, frame rate, performance, operational truth, real-world vessel dimensions, responsive interaction, human acceptance or a canonical rubric score. None is asserted."
+  ]
+}

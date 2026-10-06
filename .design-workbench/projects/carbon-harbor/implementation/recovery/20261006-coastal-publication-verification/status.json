@@ -1,0 +1,60 @@
+{
+  "savedAt": "2026-10-05T23:44:36.027Z",
+  "accepted": false,
+  "scope": "Publication verification and gallery-only repair; no deployment or historical evidence mutation",
+  "originalArchive": "20261006-coastal-context",
+  "originalPackageFileManifestSha256": "9000c3195a07b8aec8a929a3911f285179e4621acccfc87f4130a052eed2832d",
+  "originalFilesVerified": 227,
+  "attempts": [
+    {
+      "id": "01",
+      "status": "FAIL",
+      "cause": "Probe sampled cityFramework.ready before IntersectionObserver reported its visible Story model. It verified all42served hashes; adapter now waits for actual visible/renders state."
+    },
+    {
+      "id": "02",
+      "status": "FAIL",
+      "cause": "Video decoded27.96s at1920x1080 and3distinct seek frames, but a400console error remained."
+    },
+    {
+      "id": "03",
+      "status": "FAIL",
+      "cause": "Same400not surfaced as page response. A separate targeted console location probe identified http://127.0.0.1:50750/favicon.ico exactly."
+    },
+    {
+      "id": "04",
+      "status": "PASS",
+      "cause": "Gallery/watch documents now link a real same-origin SVG icon. No relaxed CSP, ignored error, snapshot modification or test suppression. Owned read-only gallery restarted on same50750port."
+    }
+  ],
+  "result": {
+    "servedFiles": 42,
+    "liveStory": "presentation-evidence-journey",
+    "visibleModel": 1,
+    "video": {
+      "duration": 27.96,
+      "width": 1920,
+      "height": 1080
+    },
+    "decodedFrames": [
+      {
+        "file": "video-8s.png",
+        "time": 8,
+        "sha256": "12db6d33b302d6ed187a735c076aabc4d857314dcb1e8232c51632d0e283c5f8"
+      },
+      {
+        "file": "video-15s.png",
+        "time": 15,
+        "sha256": "f31de0de14c4f8d71a8cbcb958165394118fb2b7e0b5c8dc4537e2e1f09854b0"
+      },
+      {
+        "file": "video-25s.png",
+        "time": 25,
+        "sha256": "f8acd82d829d7a9c9ac7fac2baf835888e0eaf3d664393360f6cec34c05d7423"
+      }
+    ],
+    "errors": []
+  },
+  "tests": "One gallery regression test passed, including GET/HEAD icon behavior, POST405, root-bounded file paths and video ranges.",
+  "limitation": "Decoded1080pvideo frames verify availability/decoding, not native4K quality, fluid motion, comfort or human acceptance. Original native captures and independent image critique remain in original unchanged227-entry checkpoint."
+}

@@ -1,0 +1,408 @@
+import { createRequire } from 'node:module';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { startServer } from '../../../tools/ui-framework-tools/scripts/server.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const require = createRequire(path.join(root, 'tools', 'ui-framework-tools', 'package.json'));
+const { chromium } = require('@playwright/test');
+const artifact = process.env.FRAMEWORK_ARTIFACT_ROOT, output = process.env.FRAMEWORK_OUTPUT;
+if (!artifact || !output || !path.isAbsolute(artifact) || !path.isAbsolute(output)) throw new Error('Explicit absolute artifact and new output roots are required');
+await mkdir(output, { recursive: false });
+const files = [];
+for (const relative of (await readdir(artifact, { recursive: true, withFileTypes: true })).filter(entry => entry.isFile()).map(entry => path.relative(artifact, path.join(entry.parentPath, entry.name))).sort()) {
+  files.push({ path: relative, sha256: createHash('sha256').update(await readFile(path.join(artifact, relative))).digest('hex') });
+}
+const report = { status: 'RUNNING', scope: 'Supplemental recovery checks, not canonical acceptance', artifact, files, errors: [], checks: {}, performance: [] };
+await writeFile(path.join(output, 'artifact-files.json'), JSON.stringify(files, null, 2));
+const server = await startServer({ root: artifact, port: 0 });
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const url = `http://127.0.0.1:${server.address().port}`;
+let page;
+function observe(page) {
+  page.on('pageerror', error => report.errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') report.errors.push(message.text()); });
+}
+const frame = (scenarioId, selectedId, time = 0) => ({ scenarioId, selectedId, time });
+const pixels = async selector => page.locator(selector).evaluate(canvas => canvas.toDataURL());
+const assertVesselPresence = async () => {
+  const fractions = await page.locator('canvas[data-model-kind=vessel]').evaluateAll(canvases => canvases.filter(canvas => canvas.getClientRects().length).map(canvas => {
+    const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+    let vesselPixels = 0;
+    for (let index = 0; index < data.length; index += 4) {
+      if (data[index] > data[index + 2] * .9 && data[index + 1] > 70) vesselPixels++;
+    }
+    return { id: canvas.dataset.modelId, fraction: vesselPixels / (data.length / 4) };
+  }));
+  assert.ok(fractions.length > 0, 'Expected visible vessel previews');
+  for (const { id, fraction } of fractions) assert.ok(fraction > .01, `${id} must contain its light/deck palette, not only moving blue water`);
+};
+const capture = async (value, name) => {
+  await page.evaluate(value => window.cityFramework.capture(value), value);
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: path.join(output, `${name}.png`) });
+};
+try {
+  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
+  page = await context.newPage(); observe(page);
+  await page.goto(url); await page.waitForFunction(() => window.cityFramework?.ready, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.cityFramework.getState().miniatures.renders > 5);
+  const initial = await page.evaluate(() => window.cityFramework.getState());
+  assert.equal(initial.miniatures.contexts, 1);
+  assert.ok(initial.miniatures.triangles > 1000, 'Preview must render actual model geometry');
+  const modelChecks = await page.evaluate(async () => {
+    const [{ portModel }, { portPlacement }, THREE, source, land] = await Promise.all([
+      import('./world.mjs'), import('./spatial-geometry.mjs'), import('three'),
+      fetch('./data/scene.json').then(response => response.json()), fetch('./data/land.json').then(response => response.json()),
+    ]);
+    const checks = [];
+    for (const port of source.ports) for (const detail of [false, true]) for (const inset of [false, true]) {
+      const placement = portPlacement(port, land.polygons);
+      if (inset) Object.assign(placement, { scale: 1, rotation: 0 });
+      const model = portModel(port, placement, { detail }); model.updateMatrixWorld(true);
+      const discharge = model.getObjectByName('bulk-discharge');
+      const bulk = ['port-ain-sokhna', 'port-sines', 'port-odesa'].includes(port.id);
+      const result = { portId: port.id, detail, inset, bulk, dischargePresent: Boolean(discharge), finiteGeometry: true };
+      if (discharge) {
+        const hatch = model.userData.berth.children[0].localToWorld(new THREE.Vector3(0, .364, -.03));
+        const outlet = discharge.localToWorld(new THREE.Vector3(0, -discharge.geometry.parameters.height / 2, 0));
+        result.horizontalError = Math.hypot(outlet.x - hatch.x, outlet.z - hatch.z);
+        result.verticalGap = outlet.y - hatch.y; result.expectedGap = .12 * placement.scale;
+        result.dischargeHeight = discharge.geometry.parameters.height;
+      }
+      const geometries = new Set(), materials = new Set();
+      model.traverse(object => {
+        if (object.geometry) {
+          geometries.add(object.geometry);
+          if (!object.geometry.attributes.position.array.every(Number.isFinite)) result.finiteGeometry = false;
+          if (object.geometry.attributes.normal && !object.geometry.attributes.normal.array.every(Number.isFinite)) result.finiteGeometry = false;
+        }
+        if (object.material) for (const material of Array.isArray(object.material) ? object.material : [object.material]) materials.add(material);
+      });
+      for (const geometry of geometries) geometry.dispose();
+      for (const material of materials) material.dispose();
+      checks.push(result);
+    }
+    return checks;
+  });
+  assert.equal(modelChecks.length, 20);
+  for (const check of modelChecks) {
+    assert.equal(check.finiteGeometry, true, `${check.portId} must have finite actual geometry and normals`);
+    assert.equal(check.dischargePresent, check.bulk, `${check.portId} must retain its terminal type`);
+    if (check.bulk) {
+      assert.ok(check.horizontalError < 1e-7, `${check.portId} discharge must align with the rotated cargo hatch`);
+      assert.ok(Math.abs(check.verticalGap - check.expectedGap) < 1e-7, `${check.portId} discharge must clear the actual scaled deck`);
+      assert.ok(check.dischargeHeight > 0);
+    }
+  }
+  report.checks.actualPortGeometry = modelChecks;
+  const reflectionChecks = await page.evaluate(async () => {
+    const [THREE, { ocean }, { waterReflection }] = await Promise.all([import('three'), import('./world.mjs'), import('./water-reflection.mjs')]);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(160, 96, false); renderer.shadowMap.enabled = true;
+    const scene = new THREE.Scene(), background = new THREE.Color('#123456'); scene.background = background;
+    const water = ocean(), geometry = new THREE.BoxGeometry(.8, .8, .8);
+    const red = new THREE.MeshBasicMaterial({ color: '#ff0000' }), green = new THREE.MeshBasicMaterial({ color: '#00ff00' });
+    const above = new THREE.Mesh(geometry, red), below = new THREE.Mesh(geometry, green);
+    above.position.y = .7; above.castShadow = true; below.position.y = -1;
+    const sun = new THREE.DirectionalLight('#ffffff', 2); sun.position.set(2, 4, 3); sun.castShadow = true;
+    sun.shadow.mapSize.set(64, 64); sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
+    scene.add(water, above, below, sun); scene.updateMatrixWorld(true);
+    const camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
+    camera.position.set(3, 3, 4); camera.lookAt(0, 0, 0); camera.updateMatrixWorld(true);
+    let shader;
+    const compile = water.material.onBeforeCompile;
+    water.material.onBeforeCompile = value => { shader = value; compile(value); };
+    const reflection = waterReflection(water), target = new THREE.WebGLRenderTarget(128, 96);
+    const render = renderer.render.bind(renderer);
+    let reflectionTarget, calls = 0, waterExcluded = true;
+    renderer.render = (scene, camera) => {
+      reflectionTarget = renderer.getRenderTarget(); calls++; waterExcluded &&= !water.visible && scene.background === null;
+      return render(scene, camera);
+    };
+    renderer.setClearColor('#2f4051', .7); renderer.setRenderTarget(target);
+    renderer.setViewport(4, 5, 72, 58); renderer.setScissor(6, 7, 60, 42); renderer.setScissorTest(true);
+    const state = () => ({
+      target: renderer.getRenderTarget() === target, viewport: renderer.getViewport(new THREE.Vector4()).toArray(),
+      scissor: renderer.getScissor(new THREE.Vector4()).toArray(), scissorTest: renderer.getScissorTest(),
+      clearColor: renderer.getClearColor(new THREE.Color()).toArray(), alpha: renderer.getClearAlpha(),
+      xr: renderer.xr.enabled, shadowAuto: renderer.shadowMap.autoUpdate, waterVisible: water.visible, background: scene.background === background,
+    });
+    const before = JSON.stringify(state()), result = {};
+    try {
+      result.largePass = reflection.update(renderer, scene, camera, 574, 360);
+      result.restoredAfterRender = JSON.stringify(state()) === before;
+      result.initialShadowReady = Boolean(sun.shadow.map);
+      result.waterExcluded = waterExcluded; result.targetSize = [reflectionTarget.width, reflectionTarget.height];
+      const rgba = new Uint16Array(reflectionTarget.width * reflectionTarget.height * 4);
+      renderer.readRenderTargetPixels(reflectionTarget, 0, 0, reflectionTarget.width, reflectionTarget.height, rgba);
+      result.redPixels = 0; result.submergedGreenPixels = 0; result.transparentPixels = 0;
+      for (let i = 0; i < rgba.length; i += 4) {
+        const r = THREE.DataUtils.fromHalfFloat(rgba[i]), g = THREE.DataUtils.fromHalfFloat(rgba[i + 1]), a = THREE.DataUtils.fromHalfFloat(rgba[i + 3]);
+        if (a === 0) result.transparentPixels++;
+        if (r > .1 && g < .01 && a > .5) result.redPixels++;
+        if (g > .1 && r < .01 && a > .5) result.submergedGreenPixels++;
+      }
+      render(scene, camera);
+      result.shaderEnabled = shader.uniforms.harborReflectionEnabled.value;
+      result.finiteTextureMatrix = shader.uniforms.harborReflectionMatrix.value.elements.every(Number.isFinite);
+      const rendered = calls;
+      result.smallSkipped = !reflection.update(renderer, scene, camera, 1000, 191) && calls === rendered;
+      result.smallShaderDisabled = shader.uniforms.harborReflectionEnabled.value === 0;
+      camera.position.y = -2; camera.updateMatrixWorld(true);
+      result.submergedCameraSkipped = !reflection.update(renderer, scene, camera, 574, 360) && calls === rendered;
+      camera.position.y = 3; camera.updateMatrixWorld(true);
+      renderer.render = () => { throw new Error('Expected reflection render failure'); };
+      try { reflection.update(renderer, scene, camera, 574, 360); }
+      catch (error) { if (error.message !== 'Expected reflection render failure') throw error; result.renderFailurePropagated = true; }
+      result.restoredAfterFailure = JSON.stringify(state()) === before;
+      renderer.render = render;
+      result.usableAfterFailure = reflection.update(renderer, scene, camera, 574, 360);
+      let released = 0; reflectionTarget.addEventListener('dispose', () => released++);
+      reflection.dispose(); result.targetDisposed = released === 1;
+    } finally {
+      renderer.render = render; renderer.setRenderTarget(null); target.dispose(); geometry.dispose(); red.dispose(); green.dispose();
+      water.geometry.dispose(); water.material.dispose(); sun.shadow.dispose(); renderer.dispose();
+    }
+    return result;
+  });
+  for (const key of ['largePass', 'restoredAfterRender', 'initialShadowReady', 'waterExcluded', 'finiteTextureMatrix', 'smallSkipped', 'smallShaderDisabled',
+    'submergedCameraSkipped', 'renderFailurePropagated', 'restoredAfterFailure', 'usableAfterFailure', 'targetDisposed']) assert.equal(reflectionChecks[key], true, key);
+  assert.deepEqual(reflectionChecks.targetSize, [768, 768]); assert.equal(reflectionChecks.shaderEnabled, 1);
+  assert.ok(reflectionChecks.redPixels > 100, 'Reflection must contain actual above-water geometry');
+  assert.equal(reflectionChecks.submergedGreenPixels, 0, 'The reflected camera must clip submerged geometry');
+  assert.ok(reflectionChecks.transparentPixels > 100, 'Only reflected scene geometry should contribute');
+  report.checks.actualWaterReflection = reflectionChecks;
+  const preview = '#inspector canvas[data-model-kind=vessel]';
+  await capture(frame('shipment-tracking-declaration', 'shipment-026', 0), 'shipment');
+  const atZero = await pixels(preview);
+  await page.locator(preview).screenshot({ path: path.join(output, 'ship-closeup.png') });
+  await assertVesselPresence();
+  await capture(frame('shipment-tracking-declaration', 'shipment-026', 12), 'shipment-orbit');
+  assert.notEqual(await pixels(preview), atZero, 'Different camera times must change actual model pixels');
+  await capture(frame('shipment-tracking-declaration', 'shipment-026', 0), 'shipment-repeat');
+  assert.equal(await pixels(preview), atZero, 'Frozen camera time must reproduce model pixels');
+  await page.locator('#inspector [data-action=preview-motion]').click();
+  const moving = await pixels(preview);
+  await page.waitForTimeout(650);
+  assert.notEqual(await pixels(preview), moving, 'Default model motion must really render');
+  await page.locator('#inspector [data-action=preview-motion]').click();
+  await page.waitForTimeout(100);
+  const pausedPixels = await pixels(preview), paused = await page.evaluate(() => window.cityFramework.getState().miniatures);
+  await page.waitForTimeout(250);
+  assert.equal(await pixels(preview), pausedPixels);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).renders, paused.renders);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).reflectionRenders, paused.reflectionRenders);
+  await page.locator('#inspector [data-action=preview-motion]').click();
+  await page.locator('#inspector').evaluate(element => { element.scrollTop = element.scrollHeight; });
+  await page.waitForTimeout(150);
+  const offscreenPixels = await pixels(preview);
+  await page.waitForTimeout(250);
+  assert.equal(await pixels(preview), offscreenPixels, 'A scrolled-out inspector must stop rendering while register previews continue');
+  await page.locator('#inspector').evaluate(element => { element.scrollTop = 0; });
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.waitForTimeout(150);
+  const reduced = await page.evaluate(() => window.cityFramework.getState().miniatures);
+  await page.waitForTimeout(250);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).renders, reduced.renders);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).reflectionRenders, reduced.reflectionRenders);
+  assert.equal(await page.locator('#inspector [data-action=preview-motion]').isDisabled(), true);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(200);
+  const resized = await page.locator('#inspector canvas').evaluate(canvas => {
+    const box = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2);
+    return { actual: [canvas.width, canvas.height], expected: [Math.round(box.width * dpr), Math.round(box.height * dpr)] };
+  });
+  assert.deepEqual(resized.actual, resized.expected, 'Resizing must preserve native DPR preview resolution');
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.waitForTimeout(200);
+  await page.locator('#view-select').selectOption('world-approved-overview');
+  await page.locator('#register [data-select=shipment-031]').click();
+  assert.equal(await page.locator('#inspector canvas').getAttribute('data-model-id'), 'shipment-031');
+  await page.locator('#register [data-action=register-mode]').click();
+  await page.locator('#register [data-select=port-tangier]').click();
+  assert.equal(await page.locator('#inspector canvas').getAttribute('data-model-id'), 'port-tangier');
+  await capture(frame('world-reverse-installation', 'installation-demo-sokhna'), 'installation');
+  await page.locator('#workspace canvas').screenshot({ path: path.join(output, 'port-closeup.png') });
+  await page.locator('#workspace [data-action=preview-motion]').click();
+  await page.locator('[data-action=focus]').click(); await page.waitForTimeout(150);
+  const hidden = await page.evaluate(() => window.cityFramework.getState().miniatures);
+  await page.waitForTimeout(250);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).renders, hidden.renders);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).reflectionRenders, hidden.reflectionRenders);
+  assert.equal(hidden.visible, 0);
+  await page.locator('[data-action=focus]').click();
+  await page.locator('#view-select').selectOption('presentation-business-stakes');
+  for (let index = 0; index < 4; index++) {
+    await page.locator('#context [data-action=next]').click();
+    const opacity = await page.locator('#story h1').evaluate(heading => {
+      let opacity = 1;
+      for (let element = heading; element; element = element.parentElement) opacity *= Number(getComputedStyle(element).opacity);
+      return opacity;
+    });
+    assert.ok(opacity >= .99, 'Story claim must stay opaque during the chapter transition');
+  }
+  await page.locator('#context [data-action=exit-story]').click();
+  await capture(frame('world-approved-overview', 'shipment-026'), 'overview');
+  await assertVesselPresence();
+  report.checks.vesselPixelsPresentAfterTransitions = true;
+  await capture(frame('route-simulation-keyframes', 'shipment-026'), 'rehearsal-route');
+  assert.deepEqual((await page.evaluate(() => window.cityFramework.getState())).visibleRouteIds, ['route-026']);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState())).layer, 'evidence');
+  await page.locator('#layers [data-layer=finance]').click();
+  assert.deepEqual((await page.evaluate(() => window.cityFramework.getState())).visibleRouteIds, ['route-026']);
+  await page.locator('#workspace [data-action=current]').click();
+  assert.deepEqual((await page.evaluate(() => window.cityFramework.getState())).visibleRouteIds, [], 'Exiting rehearsal must restore the chosen layer visibility');
+  assert.equal((await page.evaluate(() => window.cityFramework.getState())).layer, 'finance');
+  await page.locator('#layers [data-layer=trade]').click();
+  assert.deepEqual((await page.evaluate(() => window.cityFramework.getState())).visibleRouteIds.sort(), ['route-026', 'route-031']);
+  await capture(frame('route-simulation-keyframes', 'shipment-031'), 'rehearsal-selected-route');
+  assert.deepEqual((await page.evaluate(() => window.cityFramework.getState())).visibleRouteIds, ['route-031']);
+  await capture(frame('route-simulation-keyframes', 'shipment-034'), 'rehearsal-unsupported-route');
+  assert.deepEqual((await page.evaluate(() => window.cityFramework.getState())).visibleRouteIds, [], 'An unsupported shipment must not borrow a rehearsal route');
+  report.checks.rehearsalRouteAndLayerRestoration = true;
+  await capture(frame('presentation-evidence-journey', 'shipment-026'), 'story-evidence');
+  assert.deepEqual((await page.evaluate(() => window.cityFramework.getState())).visibleRouteIds, [], 'Story must not inherit a rehearsal route');
+  const storyPreview = '#story-spatial-context canvas';
+  assert.equal(await page.locator(storyPreview).getAttribute('data-model-id'), 'port-ain-sokhna');
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).visible, 1);
+  const storyBounds = await page.locator('#story-spatial-context').boundingBox();
+  const sourceBounds = await page.locator('#story .source-excerpt').boundingBox();
+  assert.ok(storyBounds.x >= sourceBounds.x + sourceBounds.width, 'The linked model must not cover its evidence source');
+  await page.locator('#context [data-action=pause]').click();
+  await page.waitForTimeout(150);
+  const storyMovingPixels = await pixels(storyPreview);
+  await page.waitForTimeout(650);
+  assert.notEqual(await pixels(storyPreview), storyMovingPixels, 'Story Resume must animate its actual 3D illustration');
+  await page.locator('#context [data-action=pause]').click();
+  await page.waitForTimeout(150);
+  const storyPausedPixels = await pixels(storyPreview);
+  await page.waitForTimeout(250);
+  assert.equal(await pixels(storyPreview), storyPausedPixels, 'Story Pause must freeze its illustration');
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.waitForTimeout(150);
+  const storyReducedPixels = await pixels(storyPreview);
+  await page.waitForTimeout(250);
+  assert.equal(await pixels(storyPreview), storyReducedPixels);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('#context [data-action=next]').click(); await page.waitForTimeout(150);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).visible, 0, 'Other chapters must not retain an irrelevant model');
+  await page.locator('#context [data-action=exit-story]').click();
+  report.checks = { ...report.checks, realSharedRenderer: true, timeChangesPixels: true, deterministicRepeat: true, pauseFreezesPixelsAndRenders: true,
+    reducedMotionFreezes: true, nativeResolutionAfterResize: true, entityBinding: true, hiddenViewsStop: true, offscreenInspectorStops: true, storyClaimNeverFadesOut: true,
+    storySingleLinkedModel: true, storyMotionPauseAndReducedMotion: true, storySourceUnobstructed: true };
+  await page.evaluate(() => window.cityFramework.dispose());
+  const disposed = await page.evaluate(() => window.cityFramework.getState().miniatures);
+  assert.equal(disposed.disposed, true); assert.equal(disposed.contexts, 0); assert.equal(disposed.rafActive, false);
+  await page.waitForTimeout(150);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).renders, disposed.renders);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).reflectionRenders, disposed.reflectionRenders);
+  report.checks.disposal = true;
+  await context.close();
+
+  const boundedContext = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
+  await boundedContext.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+      const context = original.call(this, kind, ...args);
+      if (kind === 'webgl2' && context && !this.isConnected && !window.previewTestContext) {
+        window.previewTestContext = context;
+        const getParameter = context.getParameter.bind(context);
+        context.getParameter = parameter => parameter === context.MAX_RENDERBUFFER_SIZE ? 640 : getParameter(parameter);
+      }
+      return context;
+    };
+  });
+  try {
+    page = await boundedContext.newPage();
+    const expectedErrors = [];
+    page.on('pageerror', error => report.errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') expectedErrors.push(message.text()); });
+    await page.goto(url); await page.waitForFunction(() => window.cityFramework?.ready);
+    await page.waitForFunction(() => window.cityFramework.getState().miniatures.renders > 5);
+    const tiled = await page.evaluate(() => window.cityFramework.getState().miniatures);
+    assert.ok(tiled.batches >= 2 && tiled.backingSize.every(size => size <= 640), 'An oversized combined preview atlas must split without reducing resolution');
+    assert.deepEqual(expectedErrors, []);
+    await page.evaluate(() => {
+      const extension = window.previewTestContext.getExtension('WEBGL_lose_context');
+      if (!extension) throw new Error('Required context-loss test extension unavailable');
+      extension.loseContext();
+    });
+    await page.waitForFunction(() => !window.cityFramework.getState().miniatures.available);
+    const lost = await page.evaluate(() => window.cityFramework.getState().miniatures);
+    await page.waitForTimeout(200);
+    assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).renders, lost.renders);
+    assert.equal(lost.rafActive, false);
+    assert.ok(expectedErrors.length > 0 && expectedErrors.every(message => message.includes('3D preview graphics context was lost')));
+    assert.ok((await page.locator('#inspector').innerText()).includes('3D preview failed / text context retained'));
+    await page.locator('#layers button[data-layer=finance]').click();
+    assert.ok((await page.locator('#inspector').innerText()).includes('3D preview failed / text context retained'), 'UI refresh must not relabel a lost renderer as working');
+    await page.locator('#register [data-select=shipment-031]').click();
+    assert.ok((await page.locator('#inspector').innerText()).includes('3D preview failed / text context retained'), 'New preview surfaces must retain the failure');
+    assert.equal(await page.locator('#inspector [data-action=preview-motion]').isDisabled(), true);
+    assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).renders, lost.renders);
+    await page.evaluate(() => window.cityFramework.dispose());
+    report.checks.boundedBatchFallback = true; report.checks.contextLossExplicitlyStopsPreviews = true;
+    report.expectedContextLossErrors = expectedErrors;
+  } finally { await boundedContext.close(); }
+
+  for (const dpr of [1, 2]) for (const scenario of ['world-reverse-installation', 'route-simulation-keyframes']) {
+    const perfContext = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: dpr });
+    page = await perfContext.newPage(); observe(page);
+    await page.goto(url); await page.waitForFunction(() => window.cityFramework?.ready);
+    await page.locator('#view-select').selectOption(scenario);
+    if (scenario === 'route-simulation-keyframes') await page.locator('#context [data-action=simulation]').click();
+    await page.waitForTimeout(1500);
+    const observation = await page.evaluate(async () => {
+      const before = window.cityFramework.getState(), intervals = [], start = performance.now();
+      let last;
+      await new Promise(resolve => {
+        const sample = now => {
+          if (last != null) intervals.push(now - last); last = now;
+          if (now - start < 3500) requestAnimationFrame(sample); else resolve();
+        };
+        requestAnimationFrame(sample);
+      });
+      const after = window.cityFramework.getState();
+      return { renderer: after.renderer, rendererDpr: after.rendererPixelRatio, deviceDpr: devicePixelRatio,
+        viewport: [innerWidth, innerHeight], intervals, previewFrames: after.miniatures.frames.filter(frame => frame.at >= start),
+        previewRenders: after.miniatures.renders - before.miniatures.renders, visiblePreviews: after.miniatures.visible,
+        atlasRenders: after.worldMetrics.renders.filter(frame => frame.at >= start), errors: after.miniatures.errors };
+    });
+    observation.scenario = scenario;
+    const ordered = [...observation.intervals].sort((a, b) => a - b);
+    observation.p95 = ordered[Math.ceil(ordered.length * .95) - 1]; observation.max = ordered.at(-1);
+    assert.ok(observation.previewRenders > 20 && observation.visiblePreviews >= 2, 'Performance observation must include actual animated inset geometry');
+    if (scenario === 'route-simulation-keyframes') assert.ok(observation.atlasRenders.length > 20, 'Route performance observation must include a moving atlas as well as previews');
+    assert.deepEqual(observation.errors, []);
+    report.performance.push(observation);
+    await perfContext.close();
+  }
+  const videoContext = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1,
+    recordVideo: { dir: path.join(output, 'video'), size: { width: 1920, height: 1080 } } });
+  page = await videoContext.newPage(); observe(page);
+  await page.goto(url); await page.waitForFunction(() => window.cityFramework?.ready);
+  await page.waitForTimeout(2000);
+  await page.locator('#view-select').selectOption('world-reverse-installation'); await page.waitForTimeout(6500);
+  await page.locator('#view-select').selectOption('shipment-tracking-declaration'); await page.waitForTimeout(5000);
+  await page.locator('#view-select').selectOption('presentation-business-stakes'); await page.waitForTimeout(1800);
+  for (let index = 0; index < 4; index++) { await page.locator('#context [data-action=next]').click(); await page.waitForTimeout(1800); }
+  const video = page.video(); await videoContext.close();
+  await video.saveAs(path.join(output, 'recovery-motion.webm'));
+  await video.delete();
+  assert.deepEqual(report.errors, []);
+  report.status = 'PASS';
+} catch (error) {
+  report.status = 'FAIL'; report.failure = error.stack;
+  if (page && !page.isClosed()) {
+    await page.screenshot({ path: path.join(output, 'failure.png') });
+    report.state = await page.evaluate(() => window.cityFramework?.getState());
+  }
+  throw error;
+} finally {
+  await writeFile(path.join(output, 'preview-check.json'), JSON.stringify(report, null, 2) + '\n');
+  await browser.close(); await new Promise(resolve => server.close(resolve));
+  console.log(JSON.stringify({ status: report.status, checks: report.checks, performance: report.performance.map(({ scenario, rendererDpr, p95, max }) => ({ scenario, rendererDpr, p95, max })), errors: report.errors }));
+}

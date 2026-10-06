@@ -1,0 +1,61 @@
+{
+  "scope": "Supplemental camera mechanism diagnostic; no promoted deployment or integrated acceptance cycle",
+  "savedAt": "2026-10-05T21:04:09.822Z",
+  "accepted": false,
+  "productionChanged": false,
+  "publishedCheckpointUnchanged": "20261005-receiving-hold",
+  "canonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "decision": "Retain control34-degree framing. Fresh14-image critic prefers B=control modestly for continuous setting over A=58 and C=78. Wider alternatives provide local foreshortening but expose finite land and empty navy space, reinforcing the isolated-model impression. This preference is for the previous build, not new visual progress.",
+  "variants": [
+    {
+      "id": "control",
+      "fov": 34
+    },
+    {
+      "id": "wide",
+      "fov": 58
+    },
+    {
+      "id": "wider",
+      "fov": 78
+    }
+  ],
+  "effectiveArtifactManifests": [
+    {
+      "variant": "control",
+      "file": "diagnostics\\control\\effective-artifact-files.json",
+      "sha256": "57816470ee3f43aec043948b06afb06d248e6db8d3dd438f2ffaf8ef66516251"
+    },
+    {
+      "variant": "wide",
+      "file": "diagnostics\\wide\\effective-artifact-files.json",
+      "sha256": "2fe5692f7262e472fc996d78abed0bd78f2993d7976ec003c4cdf6c8035003fd"
+    },
+    {
+      "variant": "wider",
+      "file": "diagnostics\\wider\\effective-artifact-files.json",
+      "sha256": "d9903df746e2c4dbc5a84149e561ebed685851f71e1ab798528752f5851fa17a"
+    }
+  ],
+  "evidence": {
+    "rawNativeFrames": 27,
+    "fullPageFrames": 9,
+    "exactRawRepeats": 9,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 2,
+    "criticImages": 14,
+    "ordinaryPortAndVesselPixelsExactlyUnchanged": true,
+    "ordinaryCameraFoVReset": 34,
+    "fullFrozenCycle": "NOT_RUN: control remains preferred",
+    "motionPerformance": "NOT_RUN: deterministic still diagnostic only"
+  },
+  "reconstruction": "Copy base-deployment and overlay diagnostics/<variant>/miniatures.mjs. Effective manifests bind actual served modules; old deployments unchanged.",
+  "diagnosis": "Lens/stand-off alone does not overcome missing intermediate coastal-industrial layers. Preserve prior camera and foreground; next bounded research should construct a coherent connected coastal district rather than another isolated-part or noise refinement.",
+  "limitations": [
+    "Image-only preference, not motion, engineering or software acceptance.",
+    "No source adoption, staging, commit or push. Prior performance and image-repeat risks remain open."
+  ]
+}

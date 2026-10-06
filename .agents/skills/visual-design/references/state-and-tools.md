@@ -91,6 +91,13 @@ scoring/check/scenario details and two explicit confirmations. Draft metadata
 must stay pending until approval; the runner records the real actor and time.
 Human contract approval wakes the agent to start the bounded implementation loop.
 It is not final software acceptance.
+Completed human-directed material campaigns also expose a browser-only
+**Approve all material references** confirmation. It binds every scenario's
+displayed image, attempt and SHA-256, including earlier batches, without creating
+per-image scores. It preserves all critiques and paid counters; capped residual
+defects remain recorded, not converted into passes. Missing coverage, stale
+images, active/blocked/cancelled reviews and existing feedback drafts prevent
+this approval. It is not an agent-callable action or an AI-test approval.
 Final framework acceptance is also browser-only. It appears only after the
 runner reaches `AWAITING_HUMAN_APPROVAL` in a human-directed project. The user
 checks the frozen hands-on scenario list and approves the exact artifact/contract

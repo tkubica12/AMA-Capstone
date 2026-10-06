@@ -1,0 +1,83 @@
+{
+  "inspectedFiles": [
+    "intent-installation.png", "intent-shipment.png",
+    "A-installation-0.png", "A-installation-12.png", "A-shipment-0.png", "A-shipment-12.png", "A-enlarged-ship.png",
+    "B-installation-0.png", "B-installation-12.png", "B-shipment-0.png", "B-shipment-12.png", "B-enlarged-ship.png",
+    "C-installation-0.png", "C-installation-12.png", "C-shipment-0.png", "C-shipment-12.png", "C-enlarged-ship.png"
+  ],
+  "rankings": {
+    "installation": {
+      "bestFirst": [["A"], ["B", "C"]], "magnitude": "modest", "confidence": "medium",
+      "reason": "A's pointed, relatively unified vessel silhouette is preferable beside the terminal. B's rounded nose and C's layered perimeter introduce different toy-like readings. Shore infrastructure is visually tied."
+    },
+    "shipmentNative": {
+      "bestFirst": [["A"], ["B", "C"]], "magnitude": "modest", "confidence": "medium",
+      "reason": "Both small views preserve the important differences: A's pointed bow, B's blunt capsule end, and C's contrasting perimeter bands. Neither alternative clearly improves the complete vessel."
+    },
+    "enlargedShip": {
+      "bestFirst": [["A"], ["B"], ["C"]], "magnitude": "modest", "confidence": "medium",
+      "reason": "A has the least distracting construction. B maintains a coherent deck-to-side join despite its blunt bow. C exposes a conspicuous inset deck and broad, tiered outer hull."
+    }
+  },
+  "overallPreference": {
+    "bestFirst": [["A"], ["B", "C"]], "preferred": "A", "magnitude": "modest", "confidence": "medium",
+    "meaningfulImprovement": "No major improvement is demonstrated. B improves contour smoothness and C introduces more cross-sectional shaping, but both trade existing simplification for new silhouette or construction defects."
+  },
+  "evidence": [
+    {
+      "subject": "Primary volume and hull/deck perimeter",
+      "observation": "A and B read as relatively simple slab-sided hulls with decks meeting their outer sides. C has more visibly modeled volume, but its pale deck sits inside a much wider dark perimeter. The successive horizontal bands resemble a molded base rather than one continuous steel shell."
+    },
+    {
+      "subject": "Bow and waterline",
+      "observation": "A's converging bow best communicates directional ship form, although its shoulder and lower contour remain angular. B replaces that with a broad rounded cap. C restores a pointed outer silhouette, but the deck tip and outer hull tip are conspicuously separated. All retain a readable reddish lower stripe."
+    },
+    {
+      "subject": "Construction and accommodation",
+      "observation": "Hatches, crane bases, railings, lifeboat and aft accommodation remain recognizable across all variants. Accommodation proportions appear effectively unchanged: the broad white roof, stacked terraces and large blue window band still feel blocky. No variant demonstrates a meaningful improvement here."
+    },
+    {
+      "subject": "Material separation",
+      "observation": "Dark hull, pale deck, white accommodation and ochre equipment separate clearly in every variant. However, broad matte surfaces and thick fittings maintain a model-like appearance. C's extra bands increase visual layering without establishing a more convincing material hierarchy."
+    },
+    {
+      "subject": "Water and light contact",
+      "observation": "Broken reflections beneath the vessel establish water presence in all variants. Hard, dark crane and bow shadows remain conspicuous on the comparatively uniform water. No convincing contact-light improvement distinguishes the variants; greater reflected area is not itself better contact."
+    },
+    {
+      "subject": "Native-scale survival",
+      "observation": "The silhouette changes survive both 574-by-360 shipment images. B remains visibly blunt and C retains a collar-like outline. These are not benefits visible only in enlarged inspection, but neither constitutes an unambiguous native-display improvement."
+    }
+  ],
+  "regressions": [
+    {
+      "variant": "B", "relativeTo": "A", "magnitude": "modest",
+      "description": "Smoother curvature comes at the expense of bow character: the rounded, nearly vertical nose reads more like a capsule or tub."
+    },
+    {
+      "variant": "C", "relativeTo": "A", "magnitude": "modest",
+      "description": "Additional hull shaping creates a wide peripheral collar, horizontal striping and an inset foredeck. These weaken construction coherence and remain visible at shipment size."
+    },
+    {
+      "variant": "A",
+      "description": "Preferred does not mean resolved: angular side transitions, simple freeboard volume and blocky accommodation remain."
+    }
+  ],
+  "referenceQualityMet": {
+    "A": false, "B": false, "C": false, "confidence": "high",
+    "reason": "The references establish integrated maritime massing, finer structural hierarchy, differentiated surfaces and convincing water/light relationships. All three candidates remain visibly simplified component models. This judgment does not require reproducing accidental generated details or reference framing."
+  },
+  "nextCorrection": {
+    "priority": 1,
+    "correction": "Reprofile the hull and deck boundary as one continuous, fair vessel shell.",
+    "direction": "Use A's pointed silhouette as the starting point, soften its abrupt shoulder into a controlled bow taper, and introduce restrained cross-sectional curvature while keeping the deck edge integrated with the outer hull. Avoid B's rounded cap and C's oversized perimeter collar.",
+    "verification": "Both native shipment views should read as one coherent hull without an angular shoulder, capsule nose or nested-deck outline."
+  },
+  "limitations": [
+    "Image-only comparison; no files outside the specified image folder were read.",
+    "Apparent size and camera auto-fit differences were not rewarded.",
+    "Enlarged ships were used only to inspect form, not to approve UI framing.",
+    "Generated references were treated as craft targets, not engineering drawings.",
+    "Stills cannot establish smooth motion, temporal stability, hidden geometry or implementation correctness."
+  ]
+}

@@ -1,0 +1,27 @@
+✔ interior legalization repairs a curved skinny strip without relaxing refinement or moving its boundary (8.4256ms)
+✔ clipping propagates shared-edge and sibling-fragment cuts before triangulation (10.824ms)
+✔ legalization rejects non-convex flips and diagonals that violate the existing height error (0.7709ms)
+✔ pinned height field fixes the diagnosed normals and clips without interior edge breaks or Float32 slivers (82314.2182ms)
+✔ waterway subtraction removes actual mesh coverage, preserves surrounding land and opens a continuous channel (3.4255ms)
+✔ illustrative relief meets water continuously without moving polygon coastlines (4.8699ms)
+✔ precomputed terrain round-trips without copying and rejects corrupt geometry (5.6313ms)
+✔ actual beveled hull is forward-facing, immersed and inside the shared clearance bounds (1241.4825ms)
+✔ adaptive terrain shares edge chains, preserves winding and area, and closes only the original boundary (5.4363ms)
+✔ all pinned polygons including coastline slivers refine with shared topology and bounded relief (62340.0063ms)
+✔ canonical fixture is immutable and twenty views remain available (5.9169ms)
+✔ invalid schema, duplicate anchor and dangling route are rejected (1.7178ms)
+✔ intent schema rejects executable extras, invalid revisions and missing fields (1.4961ms)
+✔ camera interpolation is bounded, continuous and exact at endpoints (20.2278ms)
+✔ every representative berth fits pinned coastline water without changing its geographic anchor (283.8015ms)
+✔ linked transport, installation identity and filter never borrow unrelated evidence (33.6961ms)
+✔ empty selection never implies a default shipment or source authority (1.4245ms)
+✔ miniature surfaces retain entity identity, motion controls and truthful qualifications (1.0228ms)
+✔ Story carries one linked installation detail only in its evidence chapter (0.3302ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146904.4195

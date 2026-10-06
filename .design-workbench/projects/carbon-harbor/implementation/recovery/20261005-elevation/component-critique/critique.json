@@ -1,0 +1,55 @@
+{
+  "agentId": "d1787972-aeea-444b-912c-27284f053a31",
+  "scope": {
+    "method": "Fresh, read-only comparison of the ten specified PNGs only.",
+    "intent": "Sculpted regional relief, differentiated ridges and lowlands, convincing maritime edges, and legible ships, ports and routes, not pixel matching.",
+    "assessment": "Visual preference only; no canonical score or human-acceptance claim."
+  },
+  "ranking": {
+    "overall": ["A", "C", "B"],
+    "confidence": "High that A is strongest; moderate-to-low for C versus B.",
+    "rationale": "A best balances dimensional landforms with restrained detail. C is cleaner but substantially flatter. B supplies stronger relief than C, but conspicuous rounded cavities and inflated ridges weaken naturalness, especially closer in.",
+    "meaningfulImprovement": "A provides a meaningful visual advantage over C in ridge hierarchy and over B in restraint, not merely more texture. It still falls short of the intent's crisp, branching terrain. B versus C is principally a tradeoff between dimensionality and distracting morphology."
+  },
+  "perView": {
+    "overview": {
+      "ranking": ["A", "B", "C"],
+      "reason": "A has the clearest selective ridge hierarchy with quieter surrounding terrain. B reads more three-dimensional than C, but its North African foreground is crowded with similarly sized grooves. C relies heavily on broad mottled shading.",
+      "maritimeReadability": "The amber route remains conspicuous in all three; terrain differences do not materially improve its legibility."
+    },
+    "port": {
+      "ranking": ["A", "C", "B"],
+      "reason": "A gives the ports a dimensional regional setting without B's dominant wall-like northern ridge and foreground cavities. C lets the crisp models dominate, but land looks like a softly textured sheet.",
+      "coherence": "All three retain a visible contrast between sharply constructed port models and soft terrain. Rectangular quay pads appear placed against the shoreline rather than integrated into a developed coastal setting."
+    },
+    "route": {
+      "ranking": ["A", "C", "B"],
+      "reason": "A offers useful relief around the basin. C is calmer but shallow. B's repeated scooped forms along the right-hand landmass compete with the maritime subject.",
+      "maritimeReadability": "No continuous journey line is visible in these paused frames. Endpoints and the origin ship are identifiable, but terrain quality alone does not establish the journey."
+    }
+  },
+  "findings": [
+    {"images": ["B-overview.png", "B-port.png", "B-route.png"], "location": "North African foreground; northern Iberian ridge; land east of the central island cluster.", "defect": "Rounded, dark-centered hollows and thick smooth crests resemble molded or eroded foam more than connected mountain-and-valley systems.", "confidence": "High"},
+    {"images": ["C-overview.png", "C-port.png", "C-route.png"], "location": "Iberian interior, North Africa and broad green northern land.", "defect": "Large areas have weak shape hierarchy; cloudy material variation carries more visual information than convincing relief.", "confidence": "High"},
+    {"images": ["A-port.png", "A-route.png"], "location": "Southeastern Iberian coast; lower-right coast above the elongated island.", "defect": "Broad dark coastal faces and blunt slopes produce locally slab-like edges. A's stronger relief is not consistently resolved into believable shoreline transitions.", "confidence": "High"},
+    {"images": ["A-port.png", "B-port.png", "C-port.png"], "location": "Sines and Tangier quay-to-land contacts.", "defect": "Crisp platforms and deep model shadows meet comparatively featureless terrain abruptly, reinforcing a miniature-on-map appearance.", "confidence": "High"},
+    {"images": ["A-route.png", "B-route.png", "C-route.png"], "location": "Upper-left water and bottom-center origin channel.", "defect": "Bright water glare competes with the destination area; the ship silhouette nearly fills the narrow channel width, weakening apparent clearance.", "confidence": "High for appearance, not physical intersection"}
+  ],
+  "hypotheses": [
+    "Starting from A's balance, test narrower connected crests with subordinate branching valleys; avoid adding equally strong bumps everywhere.",
+    "Test more gradual coastal shoulders and localized quay-to-land transitions while preserving crisp coast silhouettes and visible water clearance.",
+    "Test a restrained paused-route cue and reduced destination-area glare so the journey remains readable independently of terrain detail."
+  ],
+  "limits": [
+    "Still images cannot establish motion, performance, geographic correctness, actual geometry construction or physical intersections.",
+    "The approved intent is conceptual and uses different composition and presentation.",
+    "No chronology, provenance or implementation superiority was inferred from candidate labels.",
+    "Preferences are bounded to these views; repair hypotheses are unverified and do not imply perfection is achievable."
+  ],
+  "parentMapping": {
+    "A": "six-hour-elevation-poc-03 / dem",
+    "B": "six-hour-10-clean-terrain / unchanged current",
+    "C": "six-hour-elevation-poc-02 / dem",
+    "disclosure": "Mapping added after receiving the independent critique, not supplied to the critic."
+  }
+}

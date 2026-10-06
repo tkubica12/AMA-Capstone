@@ -1,0 +1,204 @@
+{
+  "inspectedFiles": [
+    "A-installation-native.png",
+    "A-story-context.png",
+    "A-story-foreground-later-native.png",
+    "A-story-foreground-native.png",
+    "A-story-screen.png",
+    "B-installation-native.png",
+    "B-story-context.png",
+    "B-story-foreground-later-native.png",
+    "B-story-foreground-native.png",
+    "B-story-screen.png",
+    "C-installation-native.png",
+    "C-story-context.png",
+    "C-story-foreground-later-native.png",
+    "C-story-foreground-native.png",
+    "C-story-screen.png",
+    "intent-installation.png",
+    "intent-overview.png",
+    "intent-shipment.png",
+    "intent-story.png"
+  ],
+  "preferredVariantOrTie": "tie",
+  "overallDelta": "small",
+  "conceptIntentReached": false,
+  "findings": [
+    {
+      "aspect": "Overall comparative judgment",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "A-story-foreground-later-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-later-native.png",
+        "A-story-screen.png",
+        "B-story-screen.png",
+        "C-story-screen.png"
+      ],
+      "observation": "No variant consistently wins across the supplied views. The visible differences chiefly redistribute light and shadow over essentially the same vessel, terminal and page composition. C's first foreground image and B's later foreground image have conspicuously stronger roof and deck shadows; their respective other foreground images are brighter. A also shows stronger surrounding shadows in its context image than in its foreground crops. Consequently, a single appealing still is not enough to establish a durable variant advantage. There are small local gains in modeled depth, not a step change in original 3D craft."
+    },
+    {
+      "aspect": "Foreground vessel primary forms and proportions",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "intent-installation.png",
+        "intent-overview.png"
+      ],
+      "observation": "All three clearly read as a moored cargo vessel: dark hull, rust-red waterline band, repeated orange hatch covers and deck cranes, and an aft white superstructure. Nevertheless, the broad layered bow, shallow-looking hull side, very slab-like foredeck and thick stacked bridge terraces give the foreground asset a simplified model-kit character. The hull silhouette is visibly faceted around the bow. Neither B nor C visibly remedies those primary-form limitations. The references communicate weight and ship-scale construction through more nuanced hull curvature and a richer hierarchy of large and small forms; matching their accidental individual details is unnecessary."
+    },
+    {
+      "aspect": "Bridge and deck readability",
+      "preferredVariantOrTie": "A",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "A-story-foreground-later-native.png",
+        "B-story-foreground-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-native.png",
+        "C-story-foreground-later-native.png"
+      ],
+      "observation": "A has a narrow advantage in the two supplied foreground crops for unobstructed reading of the pale roof, blue window band, bridge terraces and outer railing. This is a legibility advantage, not a realism victory: its illuminated surfaces can look too evenly exposed. The shadowed B-later and C-first views make crane bases and hatch edges more spatially distinct, but darken the bridge side and turn the outer rail into a much less articulated gray band. All variants retain oversized-looking roof and balcony slabs, flat blue glazing and relatively schematic deck fittings."
+    },
+    {
+      "aspect": "Surface and material separation",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "C-installation-native.png",
+        "intent-overview.png"
+      ],
+      "observation": "Color separates concrete, dark hull, pale painted superstructure and orange hatch covers effectively in all three. Separation is much less convincing at the material-response level: glazing reads as opaque cyan panels, orange covers are broad matte blocks, and bridge paint, deck and quay have similarly subdued surface character. Stronger shadows increase local contrast without making these materials independently convincing. The references offer substantially more varied sheen, surface scale and subtle wear while keeping the large forms legible."
+    },
+    {
+      "aspect": "Native-scale fine edges",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "A-story-foreground-later-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-later-native.png",
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "C-installation-native.png"
+      ],
+      "observation": "The unscaled crops expose an unresolved fine-detail finish. The long outer ship railing becomes a dense gray, mottled or striped strip rather than a consistently clean hierarchy of rails and posts. Bow edges reveal polygonal segments; diagonal cables and slim ladders have visible stepped edges. The dark diagonal bands on C's first bridge roof and B's later bridge roof have conspicuously ragged boundaries. Silo ladders, rings and elevated walkways are identifiable at installation scale, but their repetitive fine lines still have a diagrammatic quality. None provides premium close-up edge craft."
+    },
+    {
+      "aspect": "Installation volume, shadow and contact",
+      "preferredVariantOrTie": "C",
+      "evidenceFiles": [
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "C-installation-native.png"
+      ],
+      "observation": "C's installation still most clearly expresses a shared directional-light composition: the office projects a readable shadow onto the apron, the conveyor structure casts a recognizable diagonal pattern, and the silos have stronger light-to-dark volume. B offers a brighter middle ground; A's installation feels more evenly exposed. C's gain is qualified: the very dark, sharply drawn structural silhouettes on the water compete with the much softer reflections, and its shaded vessel loses some separation. This is a local installation preference, insufficient to win the whole evidence set."
+    },
+    {
+      "aspect": "Water, vessel contact and scene depth",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-native.png",
+        "A-story-context.png",
+        "B-story-context.png",
+        "C-story-context.png",
+        "intent-installation.png"
+      ],
+      "observation": "Fenders, mooring lines, the narrow quay gap and distorted reflections provide useful berth-contact cues. The large ship reflection is recognizable in every variant, but the surrounding water remains a largely uniform dark-blue field with much less fine-scale activity than the reference. The sharp dark silhouettes in the more heavily shadowed stills and the broad soft reflected bridge produce noticeably different edge languages on the same water surface. The thin red band and dark hull do not yet convey the reference's convincing mass meeting water. None shows a decisive overall improvement in marine contact."
+    },
+    {
+      "aspect": "Harbor composition and environmental depth",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-context.png",
+        "B-story-context.png",
+        "C-story-context.png",
+        "intent-installation.png",
+        "intent-overview.png",
+        "intent-story.png",
+        "intent-shipment.png"
+      ],
+      "observation": "The silo-to-conveyor-to-vessel grouping is coherent and usefully concentrates industrial activity at the berth. However, all context images are dominated by a broad, sparsely articulated tan terrain mass, isolated rectangular warehouses and a simple road. The coastline has a cut-out edge; near and far land share similar visual treatment. The supplied intent images establish layered maritime geography, developed port surroundings and differentiated distance. Their useful lesson is environmental hierarchy and depth, not a requirement to duplicate every building or the world-map view. All three variants remain materially below that level."
+    },
+    {
+      "aspect": "Integration with the Story UI",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-screen.png",
+        "B-story-screen.png",
+        "C-story-screen.png",
+        "intent-installation.png",
+        "intent-overview.png",
+        "intent-story.png",
+        "intent-shipment.png"
+      ],
+      "observation": "All three preserve a strong readable headline, a distinct light source-document card, compact evidence states and a dark navigation footer. The right-side terminal remains visible without directly obstructing that reading path. This is a credible translation of the navy maritime/evidence concept. Yet the large empty tan slope occupies a dominant share of the scene, while the vessel is small and low in the frame. The rich harbor image in the installation intent acts as a compelling co-lead to the evidence UI; here the cleaner UI sits over visibly schematic scenery. Changes in shadow do not correct that imbalance, and no meaningful layout advantage distinguishes A, B or C."
+    }
+  ],
+  "regressions": [
+    {
+      "aspect": "Readability sacrificed for stronger shadows",
+      "evidenceFiles": [
+        "C-story-foreground-native.png",
+        "B-story-foreground-later-native.png",
+        "A-story-foreground-native.png",
+        "A-story-foreground-later-native.png"
+      ],
+      "observation": "Relative to A's brighter foreground crops, the heavily shadowed C-first and B-later stills obscure bridge-side and railing detail while adding coarse diagonal bands to the roof. Their extra depth is not an unqualified visual gain."
+    },
+    {
+      "aspect": "Overassertive shadow shapes on water",
+      "evidenceFiles": [
+        "C-installation-native.png",
+        "C-story-foreground-native.png",
+        "B-story-foreground-later-native.png"
+      ],
+      "observation": "The darkest structural silhouettes beside the stern and quay read more graphic and hard-edged than the nearby soft reflected forms. They add visual clutter and do not automatically make contact more plausible."
+    },
+    {
+      "aspect": "Flatness in the clearer foreground alternative",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "A-story-foreground-later-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-later-native.png"
+      ],
+      "observation": "A's clean bridge roof and exposed deck make the asset easy to inspect, but the pale stacked surfaces and crane-foot surroundings feel less volumetrically connected than the selectively stronger-shadowed alternatives."
+    }
+  ],
+  "remainingGaps": [
+    "Give the vessel more convincing primary mass and construction hierarchy: subtler bow and hull transitions, less slab-like bridge terraces, and more persuasive relationships between deck depth, hatch covers, fittings and superstructure.",
+    "Resolve close-up edge quality in rails, cables, ladders and projected shadow boundaries without relying on full-screen downsampling to conceal it.",
+    "Differentiate painted steel, glazing, concrete, hatch surfaces and water through their visible material response, not predominantly through base color.",
+    "Balance readable bridge and deck surfaces with convincing local occlusion and cast shadows; neither flat exposure nor dark jagged roof bands reaches the intended craft.",
+    "Make the waterline and berth feel physically grounded while bringing surface detail, reflections and shadows into a more coherent visual treatment.",
+    "Replace the dominant undifferentiated terrain impression with a designed hierarchy of foreground harbor, supporting industrial context and distant land. Retain the coherent terminal grouping rather than merely adding arbitrary clutter.",
+    "Strengthen the harbor and vessel as visual partners to the evidence narrative. The page is readable, but the 3D scene does not yet supply the premium sense of place in the approved references."
+  ],
+  "confidence": "high",
+  "scopeLimitations": [
+    "Inspected all 19 listed PNGs with view. No source, history, variant mapping, previous critique, session store or builder rationale was consulted.",
+    "The overall tie applies to the supplied evidence set. Local preferences for A's foreground readability and C's installation depth do not establish a consistent overall winner.",
+    "The Story screen images are disclosed downsampled 1920x1080 images; Story context images are disclosed downsampled 1920x988 images. Fine-edge judgments instead rely on the supplied unscaled native crops.",
+    "Native foreground crops are disclosed as 1240x700 and installation crops as 1200x850. No additional image transformation was used.",
+    "The two foreground times are still images only. No conclusions about performance, motion smoothness, temporal stability or human comfort can be drawn.",
+    "Light and shadow distributions vary between supplied views within individual labels. Their causes and any implementation differences are unknown and were not inferred.",
+    "Regression statements are comparative image tradeoffs, not claims about a known baseline or chronological change.",
+    "The four intent PNGs are reference images rather than rendered software outputs. The comparison concerns coherent original craft and visual intent, not literal reproduction of potentially accidental reference geometry.",
+    "This is a bounded visual component critique, not a software acceptance decision, functional test, human approval or AMA rubric assessment."
+  ],
+  "recommendation": "Treat A, B and C as an overall tie with small image-level differences, not as evidence that the concept target has been reached. Preserve the readable evidence UI and coherent silo-conveyor-vessel grouping. Pursue a more substantial vessel-form, native-edge, material and environmental-depth pass; use A's clear foreground reading and C's installation volume as separate desirable qualities, without accepting their respective flatness or harsh shadow tradeoffs. All three remain materially below the premium reference craft."
+}

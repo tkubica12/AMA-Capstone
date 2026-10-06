@@ -1,0 +1,222 @@
+{
+  "reviewType": "Fresh, strict, image-only diagnostic",
+  "scope": "Only packet.json and its 17 listed PNGs were read as review evidence. All images were visually inspected with view. No source, mappings, history, sibling folders, previous critique or delegated review was used.",
+  "inspectedImages": [
+    "intent-installation.png",
+    "intent-story.png",
+    "A-installation.png",
+    "A-installation-later.png",
+    "A-story.png",
+    "A-story-native.png",
+    "A-story-later.png",
+    "B-installation.png",
+    "B-installation-later.png",
+    "B-story.png",
+    "B-story-native.png",
+    "B-story-later.png",
+    "C-installation.png",
+    "C-installation-later.png",
+    "C-story.png",
+    "C-story-native.png",
+    "C-story-later.png"
+  ],
+  "preferredVariantOrTie": "tie",
+  "preferredTieMembers": ["A", "B"],
+  "overallDelta": "tie",
+  "overallDeltaExplanation": "A and B trade quieter but rubbery slopes against busier, somewhat grittier but streaky slopes. B has a small local surface-read advantage; it does not establish a net whole-scene craft advantage. Both have more mountain-like silhouettes than C, but none approaches the approved coastal-industrial intent. Delta describes comparative visual separation only, not chronological progress. No variant is identified as baseline or new.",
+  "conceptIntent": {
+    "evidence": ["intent-installation.png", "intent-story.png"],
+    "interpretation": "A convincing, substantial working harbor with an integrated arid mountain backdrop, a ship and terminal sharing a believable visual scale, layered near/middle/far space, differentiated sunlit concrete and metal, dark hulls and lively blue water. Industrial complexity supports a legible focal hierarchy rather than competing with it. The scene feels like a continuous place, not a model placed on a ground sheet.",
+    "notRequired": "Literal replication of every generated building, crane, rock or other accidental concept detail."
+  },
+  "rankedVariants": [
+    {
+      "rank": 1,
+      "variant": "A",
+      "tiedWith": ["B"],
+      "verdict": "Co-first only within this unsuccessful set; not concept-ready.",
+      "strengths": [
+        {
+          "observation": "The overlapping ridges and alternating light/shadow faces give the background more spatial articulation and a more mountain-like silhouette than C's low rolling forms.",
+          "evidence": ["A-story.png", "A-story-later.png", "C-story.png", "C-story-later.png"]
+        },
+        {
+          "observation": "Relative to B, broad slope shading is quieter and does not add as much dark granular streaking behind the clean silo gantry. The terminal remains readily recognizable.",
+          "evidence": ["A-story-native.png", "B-story-native.png", "A-installation.png"]
+        }
+      ],
+      "weaknesses": [
+        {
+          "observation": "The mountains resemble rounded, stretched rubber or molded clay with sharply nicked crests. Smooth bulging faces, pointed silhouette teeth and broad dark patches do not resolve into a coherent rock structure.",
+          "evidence": ["A-story-native.png", "A-story-later.png"]
+        },
+        {
+          "observation": "A large bare slope rises directly behind the road without enough middle-distance structure or atmospheric separation. This makes the terrain feel like an enclosing model backdrop rather than a distant coastal range.",
+          "evidence": ["A-story.png", "A-story-later.png"]
+        },
+        {
+          "observation": "The site remains an isolated set of very clean, thick rectangular platforms, simple buildings and uniform gray silos beside an unbroken straight land-water boundary. Terrain relief does not repair the diorama-like scale or material character.",
+          "evidence": ["A-installation.png", "A-installation-later.png"]
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "variant": "B",
+      "tiedWith": ["A"],
+      "verdict": "A limited local terrain alternative, not a demonstrated overall winner.",
+      "strengths": [
+        {
+          "observation": "Fine uneven tonal variation breaks up some of A's broad smooth slope faces. The foreground mound and lit ridge shoulders have a slightly grittier, less uniformly smeared surface read.",
+          "evidence": ["B-story-native.png", "A-story-native.png"]
+        },
+        {
+          "observation": "Ridge overlap and light/dark plane changes provide a mountain backdrop absent from C's flatter installation surroundings and low rolling Story terrain.",
+          "evidence": ["B-installation.png", "C-installation.png", "B-story-later.png", "C-story-later.png"]
+        }
+      ],
+      "weaknesses": [
+        {
+          "observation": "The added apparent intricacy reads substantially as vertically stretched mottling on the same rounded masses. Dark faces look stippled or dirty rather than convincingly fractured, stratified or eroded. It is not enough to call this believable rock.",
+          "evidence": ["B-story-native.png", "B-story-later.png"]
+        },
+        {
+          "observation": "The darker textured ridge band is more conspicuous above the terminal. It spends contrast on an unconvincing backdrop without improving the ship, berth, coastal transition or industrial material hierarchy.",
+          "evidence": ["B-story.png", "B-story-later.png", "B-installation-later.png"]
+        },
+        {
+          "observation": "At installation scale, terrain differences occupy peripheral ground while the same sparse, clean miniature terminal and broad dark water still dominate the judgment. A local surface change cannot be promoted to a whole-scene realism claim.",
+          "evidence": ["B-installation.png", "A-installation.png", "B-installation-later.png"]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "variant": "C",
+      "tiedWith": [],
+      "verdict": "Quietest backdrop, but weakest match to the approved mountainous harbor intent.",
+      "strengths": [
+        {
+          "observation": "Low-contrast rolling terrain leaves the terminal outline and Story text less contested. It avoids the busy dark streaks and repeated sharp crest teeth visible in the other alternatives.",
+          "evidence": ["C-story.png", "C-story-native.png", "C-installation.png"]
+        }
+      ],
+      "weaknesses": [
+        {
+          "observation": "The hills read as broad sand-colored humps with little geological character or intermediate scale. Their smooth, lightly textured surface does not supply the concept's rugged arid setting.",
+          "evidence": ["C-story-native.png", "C-story-later.png", "intent-story.png"]
+        },
+        {
+          "observation": "The installation views are especially dominated by vacant beige land and dark blue water. Calmness here becomes under-articulation rather than convincing large-scale coastal space.",
+          "evidence": ["C-installation.png", "C-installation-later.png"]
+        },
+        {
+          "observation": "The quiet terrain does not solve the common foreground deficits: simplified material response, sparse surroundings, ruler-straight shore and a small-looking vessel beside dominant silos.",
+          "evidence": ["C-installation-later.png", "C-story-later.png"]
+        }
+      ]
+    }
+  ],
+  "comparisonsBySurface": {
+    "installation": {
+      "evidence": [
+        "A-installation.png",
+        "A-installation-later.png",
+        "B-installation.png",
+        "B-installation-later.png",
+        "C-installation.png",
+        "C-installation-later.png",
+        "intent-installation.png"
+      ],
+      "localJudgment": "A and B introduce relief into the upper-left inland area, whereas C is much flatter in these framings. B is more mottled; A is smoother. These distinctions are secondary to the sharply legible silos, conveyor, quay and ship. Neither A nor B supplies convincing rock at this view.",
+      "wholeCanvasJudgment": "Effectively tied in foreground craft. All three show a recognizable industrial asset but not a convincing harbor environment: a sparse, oversized-looking apron, repeated clean cylinders, thick block edges, isolated road strip and almost diagrammatic straight coastline. The narrow vessel looks toy-like against the dominant plant; this is an appearance judgment, not a dimensional or engineering finding. The broad water field has some berth reflections but little of the concept's rich light response or contextual depth.",
+      "conceptComparison": "The concept embeds the terminal in a visibly continuous industrial coast with many useful intermediate scale cues. The supplied installation canvases isolate a small asset group. Missing application panels are not scored as a renderer defect because these are canvas views, not equivalent full-interface captures.",
+      "decision": "No meaningful installation-wide winner; A/B relief is a limited contextual advantage over C, not a concept-level improvement."
+    },
+    "story": {
+      "evidence": [
+        "A-story.png",
+        "B-story.png",
+        "C-story.png",
+        "A-story-later.png",
+        "B-story-later.png",
+        "C-story-later.png",
+        "intent-story.png"
+      ],
+      "localJudgment": "A and B read as mountain ranges rather than C's rolling dunes. B slightly roughens the surface read, but its dark streaking also makes the upper backdrop busier. A's smoother hills are less noisy but more visibly molded. Neither has the coherent rocky plane structure and convincing distance of the concept.",
+      "wholeScreenJudgment": "The initial Story screens have a clear text-left/terminal-right hierarchy and readable contrast. However, the vessel and water sit in a relatively dark lower band while a broad, bright brown mountain field occupies much of the background. The industrial focal group still reads as an illustrative model. A and B gain silhouette layering but also bring a conspicuous artificial ridge wall into the composition. C reduces that distraction while weakening the setting. This is a trade, not a persuasive overall win.",
+      "laterCanvasJudgment": "The later, unobscured canvases make the shared problem clearer: an isolated compact terminal in front of vacant land, with little connective industrial middle ground or atmospheric recession. B's mottling is more visible but does not make the location more convincing. A remains smooth and rubbery; C remains bland.",
+      "decision": "A/B tie against the requested intent, with C below them for setting specificity. Reject all three as having reached the approved whole-scene standard."
+    },
+    "nativeCrops": {
+      "evidence": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "C-story-native.png"
+      ],
+      "localJudgment": "B has the narrowest local advantage: its mound and ridge faces are less uniformly smooth than A. That advantage is weak and partly offset by vertical streaks and dark granular patches that resemble procedural surface noise. A has cleaner broad shading but obvious soft bulges under angular crests. C is simpler and quieter, yet essentially a textured rolling sheet. None earns a convincing-rock verdict.",
+      "wholeSceneQualification": "These crops mostly show terrain and upper silo structure. They cannot establish ship/shore integration, balanced full-screen attention or the craft of the complete harbor. The local B-over-A surface preference must not be reported as an overall B win.",
+      "cropBoundaryCaution": "The card and objects cut by these crop boundaries are not evidence of on-screen clipping."
+    }
+  },
+  "conceptIntentReached": false,
+  "dominantRemainingGaps": [
+    {
+      "priority": 1,
+      "gap": "Continuous place and believable visual scale",
+      "diagnosis": "The terminal still feels placed on a slab between a road stripe and water, not embedded in a coastal industrial landscape. The absence of intermediate structures and connected ground treatment is more important than another layer of terrain texture.",
+      "evidence": ["A-installation-later.png", "B-installation-later.png", "C-installation-later.png", "intent-installation.png"]
+    },
+    {
+      "priority": 2,
+      "gap": "Coherent terrain form rather than surface intricacy",
+      "diagnosis": "A/B combine smooth inflated masses, abrupt pointed crests and weakly structured faces. B's extra texture does not reconcile those conflicting cues. C avoids the conflict by becoming too generic. The missing quality is convincing shape organization across scales, not merely more visible detail.",
+      "evidence": ["A-story-native.png", "B-story-native.png", "C-story-native.png"]
+    },
+    {
+      "priority": 3,
+      "gap": "Depth hierarchy",
+      "diagnosis": "The mountains appear too immediate and similarly solid relative to the terminal, with insufficient middle-distance context and tonal recession. Ridge overlap exists in A/B, but overlap alone does not produce the concept's expansive harbor depth.",
+      "evidence": ["A-story-later.png", "B-story-later.png", "C-story-later.png", "intent-story.png"]
+    },
+    {
+      "priority": 4,
+      "gap": "Material and lighting differentiation",
+      "diagnosis": "Concrete, painted structures and silos remain unusually clean and close in their matte gray response. The dark water and small bright reflections establish separation but not the concept's varied, luminous water surface. A brown terrain treatment cannot compensate for the shared foreground's plastic/model-like finish.",
+      "evidence": ["A-installation.png", "B-installation.png", "C-installation.png", "intent-installation.png"]
+    },
+    {
+      "priority": 5,
+      "gap": "Whole-scene focal balance",
+      "diagnosis": "The vessel is a relatively small, dark component beneath dominant silos, while the more articulated mountains become another strong visual subject. The concept's substantial ship, terminal and coastal setting reinforce one another more effectively. Added ridge contrast risks distracting from the harbor without earning environmental credibility.",
+      "evidence": ["A-story.png", "B-story.png", "C-story.png", "intent-story.png"]
+    }
+  ],
+  "retainRecommendation": {
+    "decision": "Do not promote any variant as concept-ready or as a demonstrated whole-scene improvement.",
+    "variantSelection": "No exclusive retain recommendation between A and B. Keep them as a visual tradeoff if a comparison must be preserved. Do not choose B merely because it looks more intricate; do not choose C merely because it is quieter.",
+    "qualitiesWorthRetaining": [
+      "The common recognizable silo/conveyor/berth/ship grouping and clear Story text-to-scene partition.",
+      "A/B ridge overlap as a limited compositional depth cue, without endorsing their present rock appearance.",
+      "B's restrained breakup of broad smooth surfaces only as a local observation, not approval of its streaky treatment or of the complete scene."
+    ],
+    "rejectionBoundary": "All three are rejected as satisfying the approved concept's coherent, believable coastal-industrial scene craft. This is an image-review judgment, not a request for implementation changes or a statement of human acceptance."
+  },
+  "confidence": {
+    "overall": "high that concept intent is not reached; moderate for A/B co-first ordering",
+    "localTerrainComparison": "high that B is more visibly mottled than A and C is smoother/lower in relief; moderate that B's surface breakup is a net local benefit",
+    "wholeSceneConclusion": "high that common scale, integration, depth and material deficits dominate the differences",
+    "basis": "All 17 images inspected, including both camera-time groups, full Story screens and each native crop. Key anonymous-label associations were visually rechecked directly."
+  },
+  "limitations": [
+    "Image-only aesthetic judgment; no source, mappings, history, sibling folders or previous critic was consulted.",
+    "A, B and C are anonymous alternatives. No baseline/new identity, chronology or implementation mechanism is inferred.",
+    "Stills prove no motion quality, temporal stability, performance, frame rate, interaction, software correctness or implementation validity.",
+    "No geographic, dimensional, engineering, operational or compliance validity is established by these images.",
+    "No software acceptance or human acceptance is established. Concept-ready rejection here is only this diagnostic visual assessment.",
+    "Concept and full/later Story images are resized as recorded in the packet. The installation canvases and native Story crops are supplied at their recorded original-pixel sizes; any viewer fitting limits fine-detail certainty.",
+    "Later images are second camera-time stills, not motion evidence. Initial Story screens include interface overlays, while later Story canvases expose more scene; they are not identical presentation surfaces.",
+    "Native crop boundaries do not imply screen clipping, and crop-level terrain judgments do not stand in for full-scene quality.",
+    "Apparent rubber, plastic and procedural-noise descriptions refer to visible impressions, not verified materials, algorithms or source-code facts."
+  ]
+}

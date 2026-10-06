@@ -1,0 +1,451 @@
+{
+  "scope": "Quantitative changed-build image classification, not an equivalence or harmlessness judgment. All fresh unbatched captures exactly match prior candidate; instancing caused repeatable changed-build differences.",
+  "records": [
+    {
+      "file": "installation-0-0-native.png",
+      "size": [
+        2184,
+        1061
+      ],
+      "controlSha256": "fbb59c68e1a1ca5d9bdaa9b16c9ff4c1934d52fe3f4322196c60d8b517a4de40",
+      "batchedSha256": "fbb59c68e1a1ca5d9bdaa9b16c9ff4c1934d52fe3f4322196c60d8b517a4de40",
+      "changedPixels": 0,
+      "totalPixels": 2317224,
+      "maxChannelDifference": 0,
+      "above1": 0,
+      "above10": 0,
+      "bbox": null
+    },
+    {
+      "file": "installation-12-1-native.png",
+      "size": [
+        2184,
+        1061
+      ],
+      "controlSha256": "7908f2713a8a377d79776a3d494894a92bf8e30a6cc5b609804497c12880c74b",
+      "batchedSha256": "f8f5e641707e3e921ec6ba612c9b63da890a8c6f6d557805307608d76b97afe7",
+      "changedPixels": 2,
+      "totalPixels": 2317224,
+      "maxChannelDifference": 3,
+      "above1": 2,
+      "above10": 0,
+      "bbox": [
+        1220,
+        130,
+        1420,
+        186
+      ],
+      "pixels": [
+        {
+          "x": 1419,
+          "y": 130,
+          "before": [
+            75,
+            84,
+            75,
+            255
+          ],
+          "after": [
+            72,
+            82,
+            73,
+            255
+          ]
+        },
+        {
+          "x": 1220,
+          "y": 185,
+          "before": [
+            76,
+            85,
+            76,
+            255
+          ],
+          "after": [
+            74,
+            83,
+            74,
+            255
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "column": 5,
+          "row": 0,
+          "changed": 1,
+          "above10": 0
+        },
+        {
+          "column": 4,
+          "row": 1,
+          "changed": 1,
+          "above10": 0
+        }
+      ]
+    },
+    {
+      "file": "installation-0-2-native.png",
+      "size": [
+        2184,
+        1061
+      ],
+      "controlSha256": "fbb59c68e1a1ca5d9bdaa9b16c9ff4c1934d52fe3f4322196c60d8b517a4de40",
+      "batchedSha256": "fbb59c68e1a1ca5d9bdaa9b16c9ff4c1934d52fe3f4322196c60d8b517a4de40",
+      "changedPixels": 0,
+      "totalPixels": 2317224,
+      "maxChannelDifference": 0,
+      "above1": 0,
+      "above10": 0,
+      "bbox": null
+    },
+    {
+      "file": "story-0-0-native.png",
+      "size": [
+        3840,
+        1976
+      ],
+      "controlSha256": "23415d3291f6ebc2bba0fb8096108b2d3b85bdbf145af00bdb34e1f25270e0cd",
+      "batchedSha256": "ba3e5d6ee5b128adf8cbb6757af1c2dd0a33d8db2d4fdbc65b2c89d5780498f1",
+      "changedPixels": 6,
+      "totalPixels": 7587840,
+      "maxChannelDifference": 15,
+      "above1": 5,
+      "above10": 1,
+      "bbox": [
+        387,
+        564,
+        3494,
+        948
+      ],
+      "pixels": [
+        {
+          "x": 3493,
+          "y": 564,
+          "before": [
+            15,
+            27,
+            30,
+            255
+          ],
+          "after": [
+            29,
+            42,
+            43,
+            255
+          ]
+        },
+        {
+          "x": 3407,
+          "y": 700,
+          "before": [
+            120,
+            122,
+            105,
+            255
+          ],
+          "after": [
+            120,
+            121,
+            105,
+            255
+          ]
+        },
+        {
+          "x": 3407,
+          "y": 702,
+          "before": [
+            132,
+            131,
+            112,
+            255
+          ],
+          "after": [
+            124,
+            124,
+            106,
+            255
+          ]
+        },
+        {
+          "x": 3004,
+          "y": 766,
+          "before": [
+            81,
+            89,
+            80,
+            255
+          ],
+          "after": [
+            78,
+            87,
+            78,
+            255
+          ]
+        },
+        {
+          "x": 3009,
+          "y": 766,
+          "before": [
+            74,
+            84,
+            75,
+            255
+          ],
+          "after": [
+            72,
+            81,
+            73,
+            255
+          ]
+        },
+        {
+          "x": 387,
+          "y": 947,
+          "before": [
+            56,
+            73,
+            75,
+            255
+          ],
+          "after": [
+            65,
+            83,
+            81,
+            255
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "column": 7,
+          "row": 1,
+          "changed": 1,
+          "above10": 1
+        },
+        {
+          "column": 0,
+          "row": 2,
+          "changed": 1,
+          "above10": 0
+        },
+        {
+          "column": 6,
+          "row": 2,
+          "changed": 2,
+          "above10": 0
+        },
+        {
+          "column": 7,
+          "row": 2,
+          "changed": 2,
+          "above10": 0
+        }
+      ]
+    },
+    {
+      "file": "story-12-1-native.png",
+      "size": [
+        3840,
+        1976
+      ],
+      "controlSha256": "b773cc29bcee3f6b5318b12e69fecada8d0692ef04848de61d3cfa82a5c23b2c",
+      "batchedSha256": "b773cc29bcee3f6b5318b12e69fecada8d0692ef04848de61d3cfa82a5c23b2c",
+      "changedPixels": 0,
+      "totalPixels": 7587840,
+      "maxChannelDifference": 0,
+      "above1": 0,
+      "above10": 0,
+      "bbox": null
+    },
+    {
+      "file": "story-0-2-native.png",
+      "size": [
+        3840,
+        1976
+      ],
+      "controlSha256": "23415d3291f6ebc2bba0fb8096108b2d3b85bdbf145af00bdb34e1f25270e0cd",
+      "batchedSha256": "ba3e5d6ee5b128adf8cbb6757af1c2dd0a33d8db2d4fdbc65b2c89d5780498f1",
+      "changedPixels": 6,
+      "totalPixels": 7587840,
+      "maxChannelDifference": 15,
+      "above1": 5,
+      "above10": 1,
+      "bbox": [
+        387,
+        564,
+        3494,
+        948
+      ],
+      "pixels": [
+        {
+          "x": 3493,
+          "y": 564,
+          "before": [
+            15,
+            27,
+            30,
+            255
+          ],
+          "after": [
+            29,
+            42,
+            43,
+            255
+          ]
+        },
+        {
+          "x": 3407,
+          "y": 700,
+          "before": [
+            120,
+            122,
+            105,
+            255
+          ],
+          "after": [
+            120,
+            121,
+            105,
+            255
+          ]
+        },
+        {
+          "x": 3407,
+          "y": 702,
+          "before": [
+            132,
+            131,
+            112,
+            255
+          ],
+          "after": [
+            124,
+            124,
+            106,
+            255
+          ]
+        },
+        {
+          "x": 3004,
+          "y": 766,
+          "before": [
+            81,
+            89,
+            80,
+            255
+          ],
+          "after": [
+            78,
+            87,
+            78,
+            255
+          ]
+        },
+        {
+          "x": 3009,
+          "y": 766,
+          "before": [
+            74,
+            84,
+            75,
+            255
+          ],
+          "after": [
+            72,
+            81,
+            73,
+            255
+          ]
+        },
+        {
+          "x": 387,
+          "y": 947,
+          "before": [
+            56,
+            73,
+            75,
+            255
+          ],
+          "after": [
+            65,
+            83,
+            81,
+            255
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "column": 7,
+          "row": 1,
+          "changed": 1,
+          "above10": 1
+        },
+        {
+          "column": 0,
+          "row": 2,
+          "changed": 1,
+          "above10": 0
+        },
+        {
+          "column": 6,
+          "row": 2,
+          "changed": 2,
+          "above10": 0
+        },
+        {
+          "column": 7,
+          "row": 2,
+          "changed": 2,
+          "above10": 0
+        }
+      ]
+    },
+    {
+      "file": "vessel-0-0-native.png",
+      "size": [
+        574,
+        360
+      ],
+      "controlSha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661",
+      "batchedSha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661",
+      "changedPixels": 0,
+      "totalPixels": 206640,
+      "maxChannelDifference": 0,
+      "above1": 0,
+      "above10": 0,
+      "bbox": null
+    },
+    {
+      "file": "vessel-12-1-native.png",
+      "size": [
+        574,
+        360
+      ],
+      "controlSha256": "3eac1e27cbd564dfae4367bf57aede633bc799478a18016214a524a45bfe76a7",
+      "batchedSha256": "3eac1e27cbd564dfae4367bf57aede633bc799478a18016214a524a45bfe76a7",
+      "changedPixels": 0,
+      "totalPixels": 206640,
+      "maxChannelDifference": 0,
+      "above1": 0,
+      "above10": 0,
+      "bbox": null
+    },
+    {
+      "file": "vessel-0-2-native.png",
+      "size": [
+        574,
+        360
+      ],
+      "controlSha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661",
+      "batchedSha256": "13ddd3906b8e5e2d8bffd727f63b9c387730332251964270e2238bc376fdc661",
+      "changedPixels": 0,
+      "totalPixels": 206640,
+      "maxChannelDifference": 0,
+      "above1": 0,
+      "above10": 0,
+      "bbox": null
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "scope": "Supplemental retained checkpoint, not a canonical acceptance run",
+  "savedAt": "2026-10-05T11:24:51.924Z",
+  "accepted": false,
+  "sourceBuild": "six-hour-12-route-context",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "changes": [
+    "Only the selected supported rehearsal route remains visible on Evidence/Finance",
+    "Exit restores the chosen analytic layer; Story and unsupported rehearsal paths remain hidden",
+    "Atlas-only roughness/specular adjustment reduces destination glare; inset finish unchanged",
+    "Visible route IDs expose actual render visibility for regression checks"
+  ],
+  "evidence": {
+    "unitTests": 26,
+    "totalFrames": 56,
+    "frozenFrames": 27,
+    "smokeViews": 20,
+    "preview": {
+      "vesselPixelsPresentAfterTransitions": true,
+      "rehearsalRouteAndLayerRestoration": true,
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "storySingleLinkedModel": true,
+      "storyMotionPauseAndReducedMotion": true,
+      "storySourceUnobstructed": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    },
+    "performance": [
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 1,
+        "p95": 8.5,
+        "max": 8.599999999999909
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 1,
+        "p95": 25,
+        "max": 25.199999999999818
+      },
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 2,
+        "p95": 8.5,
+        "max": 16.700000000000728
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 2,
+        "p95": 41.70000000000073,
+        "max": 91.69999999999982
+      }
+    ]
+  },
+  "retainedDiagnostics": [
+    "Three matched route/glare variants retained with modified sources and capture identities",
+    "Initial preview adapter executed route assertions but overwrote their report flag; repaired adapter rerun against the unchanged deployment retained separately",
+    "Suspected missing model in displayed images was not reproduced. All12 control diagnostic canvases contain subject pixels; original ship-closeup and control RGB arrays are byte-identical. No speculative renderer repair applied."
+  ],
+  "independentComponentCritique": "Fresh seven-image review finds coherent color hierarchy and recognizable ship craft; soft terrain, detached Story inset and vessel shading remain below intent.",
+  "limitations": [
+    "Soft terrain and stylized coastal/quay contacts",
+    "Story inset integration",
+    "Shared-host DPR2 moving-route p95 about41.8ms; no controlled improvement claim",
+    "No canonical PASS or human hands-on acceptance"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "savedAt": "2026-10-06T01:17:05.646Z",
+  "accepted": false,
+  "status": "DIAGNOSTIC_TIE_NOT_ADOPTED",
+  "scope": "Supplemental material-only comparison, not a canonical cycle or software acceptance",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "productionAndPublishedCheckpointUnchanged": "20261006-hull-normals",
+  "sourceFilesVerifiedUnchanged": 22,
+  "baseFiles": 43,
+  "mapping": {
+    "A": "dielectric-matte .65roughness/0metalness",
+    "B": "control .42roughness/.35metalness",
+    "C": "dielectric .42roughness/0metalness"
+  },
+  "controls": "Actual model census verifies geometry including normals, positions/indices/UVs, transforms/instances, colors and other materials/shadow flags exact. Exactly one hull material changes per actual scene. All camera poses and roof geometric visibility/occlusion samples equal control.",
+  "captures": {
+    "imagesIncludingObserverPairs": 42,
+    "exactRawRepeats": 9,
+    "observerPixelIdentityPairs": 3,
+    "controlNativeFramesMatchingPrior": 9,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "dpr": 2,
+    "browser": "154.0.4258.62",
+    "launch": {
+      "channel": "msedge",
+      "headless": true
+    },
+    "times": [
+      0,
+      12,
+      0
+    ]
+  },
+  "originalCritique": "critique\\original.json",
+  "verdict": "tie / small visible differences / conceptIntentReached false / medium confidence",
+  "decision": "No adoption. Matte A suppresses useful bow-highlight definition; B/C are closely tied and retain a glossy/molded tradeoff. A more plausible scalar metalness setting alone does not establish visibly convincing marine paint or integrated improvement.",
+  "qualifications": [
+    "All 25 listed PNGs were visually inspected. Image identities were taken from their visible exterior filename bands, not the order of parallel tool responses.",
+    "Only the supplied packet and its listed images informed this critique. No source, mappings, history, prior scores, web material or other artifacts were consulted.",
+    "The packet identifies Story screen/context images as downsampled and local crops as native. Whole-screen and local-detail judgments are kept separate; display rendering of the large intent images also limits fine-detail comparison.",
+    "B/C distinctions are near the threshold for a robust visual preference. Medium confidence reflects that uncertainty rather than a claim of exact pixel equality.",
+    "The small overall delta describes visible differences among anonymous alternatives, not chronological improvement. No implementation, geometry change or shader-setting attribution is inferred from shading.",
+    "Later foreground frames have changed framing/time. They are additional static views, not evidence of motion quality, temporal stability or performance.",
+    "Concept images guide coherence, material distinction and premium craft, not literal replication of their geometry, composition or generated inconsistencies.",
+    "This is one supplemental image-only critique, not a canonical judgment, functional assessment, acceptance result or human approval."
+  ],
+  "remainingGaps": [
+    "Make the long hull side read as painted marine steel rather than a mostly uninterrupted smooth dark band: restrained surface-value variation, subtle plate or coating cues, and a more informative transition between the illuminated shoulder, side and waterline would matter more than a brighter bow spot alone.",
+    "Improve material distinction among deck paint, hatch covers, crane metal and bridge glazing. The flat cyan windows and broad orange-brown cover faces remain particularly simple next to the thin, relatively detailed rails.",
+    "The repeated bright and dark bands across the bridge roof in the foreground images compete with otherwise plain surfaces. Their visible pattern needs a more coherent lighting-and-surface reading; these stills do not establish its technical cause.",
+    "Bring water and shoreline craft closer to the intended material hierarchy: the supplied views have broad dark-blue fields with long streaks and blurred object reflections, while quay and coast boundaries are unusually clean and uniform. More restrained multiscale water detail and less uniform land-water contact would strengthen integration without copying the concepts literally.",
+    "The context views still contain large empty, softly undulating beige landforms and very sparse surrounding development. More differentiated coastal ground, background depth and selectively placed industrial context would improve the whole composition more than the observed hull-finish differences.",
+    "Preserve the clear information hierarchy while making the maritime focal object carry more of the intended visual quality at actual Story-screen scale. Current native-crop refinements largely disappear beneath the stronger headline, source card and silo composition."
+  ],
+  "fullIntegration": "NOT_RUN: no selected rendering change. No56-frame promotion, moving-performance claim, reused acceptance or replacement of published09.",
+  "reconstruction": "Copy base-snapshot into a new directory and overlay probe/<variant>/world.mjs; verify against the variant complete43-file effective-artifact-files.json.",
+  "next": "Stop scalar hull material tuning. Diagnose shadow-filter granularity under unchanged original light/casters/receivers: installed Three185 maps deprecated PCFSoft to PCF and its5-sample per-pixel rotated disk obeys shadow.radius. A bounded radius comparison can test noisy/soft boundary tradeoffs without removing real shadows, moving the light or increasing map memory. VSM not a pure filter replacement here: its renderer additionally includes receive-only meshes as casters. Retain negative outcomes."
+}

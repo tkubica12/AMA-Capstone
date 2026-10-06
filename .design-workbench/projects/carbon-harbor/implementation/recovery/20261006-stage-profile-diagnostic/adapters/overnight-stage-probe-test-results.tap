@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: queries remain nonblocking, resolve in milliseconds and release once
+ok 1 - queries remain nonblocking, resolve in milliseconds and release once
+  ---
+  duration_ms: 6.5912
+  type: 'test'
+  ...
+# Subtest: disjoint intervals are invalidated and outstanding queries bounded
+ok 2 - disjoint intervals are invalidated and outstanding queries bounded
+  ---
+  duration_ms: 3.1494
+  type: 'test'
+  ...
+# Subtest: unsupported timer is explicit, exceptions propagate, disposal cancels pending work
+ok 3 - unsupported timer is explicit, exceptions propagate, disposal cancels pending work
+  ---
+  duration_ms: 1.6393
+  type: 'test'
+  ...
+# Subtest: CPU-only observer does not issue GPU queries or report support as absent
+ok 4 - CPU-only observer does not issue GPU queries or report support as absent
+  ---
+  duration_ms: 0.6725
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 384.6969

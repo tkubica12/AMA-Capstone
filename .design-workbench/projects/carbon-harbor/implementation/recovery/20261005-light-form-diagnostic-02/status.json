@@ -1,0 +1,33 @@
+{
+  "savedAt": "2026-10-05T16:15:15.538Z",
+  "scope": "Immutable supplemental component diagnostics; not full integrated acceptance evidence",
+  "accepted": false,
+  "productionChanged": false,
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "evidence": [
+    {
+      "name": "overnight-water-light-poc-01",
+      "status": "CAPTURED",
+      "variants": 4
+    },
+    {
+      "name": "overnight-vessel-form-poc-01",
+      "status": "CAPTURED",
+      "variants": 3
+    }
+  ],
+  "reconstruction": "Use base-deployment plus each variant world.mjs and miniatures.mjs; hull variants additionally serve experiments/overnight-vessel-form-poc-01/vessel-loft.mjs at deployment root. Retained originals and exact source/capture hashes are authoritative.",
+  "findings": [
+    "Water-only quarter-strength directional shadows modestly preferred in fresh18-image comparison; unadopted pending integrated evidence.",
+    "Closed loft hull passed actual data topology, winding, finite normals, waterline, bounds and five-port clearance checks in both detail tiers.",
+    "Browser actual mesh rays hit side material0 and top material1. Native0-12-0 repeat hashes matched all hull variants.",
+    "Fresh17-image hull critic preferred B, which is the EXISTING production hull. New loft variants A/C were not improvements and remain rejected.",
+    "Primary remaining correction: hull/deck perimeter should read as a unified shell, not stacked inset plates. No variant reaches reference craft."
+  ],
+  "limitations": [
+    "Enlarged ship is a diagnostic native1920x1200component, not approved UI framing.",
+    "Hull capture report records camera/state/time/resolution and launch configuration in its adapter but did not query actual GPU/backend/version; do not treat it as full frozen-cycle metadata.",
+    "Still comparisons do not establish comfortable animation or integrated functional acceptance.",
+    "Published water-contact deployment remains unchanged; no human acceptance."
+  ]
+}

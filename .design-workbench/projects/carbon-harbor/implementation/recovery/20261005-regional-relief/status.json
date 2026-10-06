@@ -1,0 +1,84 @@
+{
+  "scope": "Supplemental retained checkpoint, not a canonical acceptance run",
+  "savedAt": "2026-10-05T12:32:38.480Z",
+  "accepted": false,
+  "sourceBuild": "six-hour-13-regional-relief",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "changes": [
+    "0.05-degree regional detail from308 retained public zoom7 tiles, with actual mixed SRTM/GMTED2010/ETOPO1 source metadata",
+    "One-degree transition into the unchanged coarse ETOPO1 base grid",
+    "Smooth bounded height response preserves high-peak variation without raising the two-unit ceiling",
+    "Visible NOAA/USGS attribution and linked provenance; offline verified import and blend-boundary coverage"
+  ],
+  "evidence": {
+    "unitTests": 28,
+    "unitExecution": "Session shell60: node --test apps\\carbon-harbor\\tests\\*.test.mjs; all28 passed before build",
+    "totalFrames": 56,
+    "frozenFrames": 27,
+    "smokeViews": 20,
+    "smokeTriangles": 591077,
+    "terrainHash": "1fd6e43cfd5713b4f160ce92678a8750f57a99fe56735b775e459ae64764cbe9",
+    "reviewedAndIntegratedTerrainIdentical": true,
+    "preview": {
+      "vesselPixelsPresentAfterTransitions": true,
+      "rehearsalRouteAndLayerRestoration": true,
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "storySingleLinkedModel": true,
+      "storyMotionPauseAndReducedMotion": true,
+      "storySourceUnobstructed": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    },
+    "performance": [
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 1,
+        "p95": 25,
+        "max": 33.70000000000073
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 1,
+        "p95": 25.099999999999454,
+        "max": 33.30000000000018
+      },
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 2,
+        "p95": 8.600000000000364,
+        "max": 33.5
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 2,
+        "p95": 49.899999999999636,
+        "max": 58.399999999999636
+      }
+    ]
+  },
+  "retainedDiagnostics": [
+    "Lighting changes had only marginal independent preference and were not adopted.",
+    "Story transparent cutaways looked detached; first larger document experiment overflowed the initial fold. Second compact framed variant remained diagnostic; no Story change adopted.",
+    "Residual-normal shader variants were independently judged marginal; no normal-map production adoption.",
+    "Localized higher-detail Alpine data exposed actual crest/valley structure, with serrated-wall limitations. Continuous height compression and broader regional detail were then evaluated.",
+    "All original tiles, modified-response sources, deployable PoCs, comparison pixels and fresh critiques remain retained."
+  ],
+  "independentComponentCritique": "Critique09 preferred regional detail with confidence0.87 and meaningful mountain articulation; repetitive knobs, dark cavities and weak foothill hierarchy remain. Not canonical scoring.",
+  "limitations": [
+    "Regional terrain remains illustrative and below the design reference in landform hierarchy",
+    "591077 full-scene triangles versus536658 in the prior observed smoke",
+    "Observed moving-route DPR2 p95 about49.9ms versus about41.8ms previously; shared-host observations, not controlled causal proof or a performance improvement claim",
+    "Story inset integration and vessel shading remain unresolved",
+    "No canonical PASS or human hands-on acceptance"
+  ]
+}

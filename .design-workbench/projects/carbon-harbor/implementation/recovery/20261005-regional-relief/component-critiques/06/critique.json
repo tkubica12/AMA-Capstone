@@ -1,0 +1,16 @@
+{
+  "scope": "Fresh anonymized component comparison, not acceptance",
+  "reviewer": "blind-lighting-06",
+  "ranking": "C marginally ahead of B, both ahead of A",
+  "confidence": "Low confidence separating C and B",
+  "byView": {"overview": "C >= B > A", "route": "B = C > A", "port": "B = C > A"},
+  "findings": [
+    "C balances ridge volume with less intrusive port shadows than A.",
+    "B slightly softer; route/label hierarchy effectively unchanged.",
+    "All substantially smoother than intent terrain.",
+    "C obscures slightly more Iberian/Turkish slope detail than B; no consequential new regression established."
+  ],
+  "adoption": "C over B is only marginal, not enough evidence for a meaningful change.",
+  "mappingAddedAfterReview": {"A": "grazing-key", "B": "control", "C": "low-fill"},
+  "builderDecision": "Retain all four lighting variants; do not alter production lighting."
+}

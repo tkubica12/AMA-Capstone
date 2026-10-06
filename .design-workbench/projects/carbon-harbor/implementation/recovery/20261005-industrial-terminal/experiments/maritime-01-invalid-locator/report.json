@@ -1,0 +1,77 @@
+{
+  "status": "FAIL",
+  "scope": "Diagnostic modified-response components; no source production edits",
+  "artifact": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\six-hour-13-regional-relief",
+  "createdAt": "2026-10-05T13:23:51.285Z",
+  "variants": [
+    {
+      "id": "control",
+      "sources": [
+        {
+          "file": "world.mjs",
+          "sha256": "3b1d09a8849a3a7e15210d781ab83faf49a3403deb481e31e98d30b524fda3b4"
+        },
+        {
+          "file": "miniatures.mjs",
+          "sha256": "8033782505a8ea6f0f2b0fb69db48f83bdbdf9ae3a77cb8681dd7ea3e450d000"
+        }
+      ],
+      "captures": [
+        {
+          "file": "shipment.png",
+          "sha256": "8cb6b8dbd16737f2dcd74cd08f6c988ff466f37acbb18662a97ceb0ce675f2a7",
+          "scenarioId": "shipment-tracking-declaration",
+          "selectedId": "shipment-026",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "miniatureTime": 0
+        },
+        {
+          "file": "installation.png",
+          "sha256": "7537ce5f2c7af84329d3c91e7ca860c9143a0087cdf35ceeff55b2e4e9c6eda2",
+          "scenarioId": "world-reverse-installation",
+          "selectedId": "installation-sokhna",
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "miniatureTime": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "failure": "locator.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#inspector [data-model-preview]').locator('canvas')\u001b[22m\n\n    at C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\overnight-maritime-poc.mjs:145:51"
+}

@@ -1,0 +1,148 @@
+{
+  "event": "evaluate",
+  "at": "2026-10-04T19:05:11.918Z",
+  "details": {
+    "cycle": 2,
+    "result": {
+      "checks": [
+        {
+          "id": "orbit",
+          "status": "PASS",
+          "measured": 46.71402118229196
+        },
+        {
+          "id": "pan",
+          "status": "PASS",
+          "measured": 8.68407971460379
+        },
+        {
+          "id": "zoom",
+          "status": "PASS",
+          "measured": 0.19721736312181015
+        },
+        {
+          "id": "picking",
+          "status": "PASS",
+          "measured": 3
+        },
+        {
+          "id": "event-contract",
+          "status": "PASS",
+          "measured": 10
+        },
+        {
+          "id": "camera-presets",
+          "status": "PASS",
+          "measured": 5
+        },
+        {
+          "id": "animation",
+          "status": "PASS",
+          "measured": 4060
+        },
+        {
+          "id": "scene-loading",
+          "status": "PASS",
+          "measured": 2
+        },
+        {
+          "id": "real-geometry",
+          "status": "PASS",
+          "measured": 569434
+        },
+        {
+          "id": "motion-displacement",
+          "status": "PASS",
+          "measured": 133.05427189801966
+        },
+        {
+          "id": "keyboard-selection",
+          "status": "PASS",
+          "measured": 3
+        },
+        {
+          "id": "layer-controls",
+          "status": "PASS",
+          "measured": 3
+        },
+        {
+          "id": "story-chapters",
+          "status": "PASS",
+          "measured": 5
+        },
+        {
+          "id": "state-restoration",
+          "status": "PASS",
+          "measured": 4
+        },
+        {
+          "id": "transition-frames",
+          "status": "PASS",
+          "measured": 25
+        },
+        {
+          "id": "transition-duration",
+          "status": "PASS",
+          "measured": 940.3000000059619
+        },
+        {
+          "id": "reduced-motion",
+          "status": "PASS",
+          "measured": 3
+        },
+        {
+          "id": "responsive-layout",
+          "status": "PASS",
+          "measured": 3
+        },
+        {
+          "id": "text-contrast",
+          "status": "PASS",
+          "measured": 5.4236027254789905
+        },
+        {
+          "id": "native-capture-coverage",
+          "status": "PASS",
+          "measured": 20
+        },
+        {
+          "id": "fixture-truth",
+          "status": "PASS",
+          "measured": 24
+        },
+        {
+          "id": "input-latency-p95",
+          "status": "PASS",
+          "measured": 71.09999999403954
+        },
+        {
+          "id": "frame-interval-p95",
+          "status": "PASS",
+          "measured": 25.19999999999709
+        },
+        {
+          "id": "frame-interval-max",
+          "status": "PASS",
+          "measured": 75
+        },
+        {
+          "id": "paused-render-growth",
+          "status": "PASS",
+          "measured": 0
+        },
+        {
+          "id": "disposal",
+          "status": "PASS",
+          "measured": 4
+        }
+      ],
+      "functional": "PASS",
+      "visual": "FAIL",
+      "score": 81.86666666666666,
+      "functionalFailures": 0
+    }
+  },
+  "revision": 11,
+  "previous": "960894f155553d81989aab2eae36f3fb5cfda8d2594389168fd00e65087509fe",
+  "status": "RUNNING"
+}

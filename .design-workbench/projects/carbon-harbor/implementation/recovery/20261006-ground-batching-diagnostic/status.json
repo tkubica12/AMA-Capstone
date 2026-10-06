@@ -1,0 +1,242 @@
+{
+  "scope": "Supplemental flat-ground batching and explicit instance-buffer disposal prototype; partial cost improvement and sampled visual tie, not integrated acceptance",
+  "savedAt": "2026-10-05T22:58:51.281Z",
+  "accepted": false,
+  "productionChanged": false,
+  "publishedCheckpointUnchanged": "20261005-receiving-hold",
+  "canonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "productionSourceChecks": [
+    {
+      "file": "app.mjs",
+      "sha256": "211b18ccb22e597f1925a71ce674470a9083284a33b48073de8369635a9abc09"
+    },
+    {
+      "file": "berth-detail.mjs",
+      "sha256": "9765bcf1072264e50d65b3b1eb4c095e7d23f4951a7c21ef84108dba9eb692dc"
+    },
+    {
+      "file": "elevation-grid.json",
+      "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+    },
+    {
+      "file": "elevation-regional-grid.json",
+      "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+    },
+    {
+      "file": "elevation.mjs",
+      "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+    },
+    {
+      "file": "index.html",
+      "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+    },
+    {
+      "file": "mesh-topology.mjs",
+      "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+    },
+    {
+      "file": "miniatures.mjs",
+      "sha256": "3b7ee448925cac409e96495b96ce055d378cb2f49b40d25ee347704b34a5a8b9"
+    },
+    {
+      "file": "model.mjs",
+      "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+    },
+    {
+      "file": "motion.mjs",
+      "sha256": "dc3bcd30fe8597639f8386f633e5727d7a1287458b7b1b3f3d38805efc7ad3ea"
+    },
+    {
+      "file": "preview-layout.mjs",
+      "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+    },
+    {
+      "file": "spatial-geometry.mjs",
+      "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+    },
+    {
+      "file": "styles.css",
+      "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+    },
+    {
+      "file": "terminal-ground.mjs",
+      "sha256": "bbef589e34043646aa0ad0e018b125808ae39c49ded13219ed1d5ca4487d7d4a"
+    },
+    {
+      "file": "terrain-data.mjs",
+      "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+    },
+    {
+      "file": "unavailable-world.mjs",
+      "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+    },
+    {
+      "file": "vessel-contract.mjs",
+      "sha256": "9635729379b9bf3af501bc885ed06c23e06beb66afa348dff00646adddda7f0d"
+    },
+    {
+      "file": "views.mjs",
+      "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+    },
+    {
+      "file": "water-reflection.mjs",
+      "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+    },
+    {
+      "file": "waterway-geometry.mjs",
+      "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+    },
+    {
+      "file": "world.mjs",
+      "sha256": "d8044c21e861eeb7c1c5d8844d3e546105cfb7b38d4fc0ed85da147cb945df1f"
+    }
+  ],
+  "effectiveArtifactManifests": [
+    {
+      "variant": "control",
+      "file": "diagnostic\\control\\effective-artifact-files.json",
+      "sha256": "84ea2f04a85b1354c551147960effc23df46101ba50f319cd6c051b5c5149ce6"
+    },
+    {
+      "variant": "batched",
+      "file": "diagnostic\\batched\\effective-artifact-files.json",
+      "sha256": "4e40258a7be6fa8f1aee32ab249b27ab2b2c5b5fc595a870deb21249e9d4d09b"
+    }
+  ],
+  "changes": "Original terminal flat paint/joint planes only:70or73individual surfaces become4instancedmeshes perport. Named/graded geometry remains untouched, actual geometry attributes/index bytes are checked before batching; modified-plane test rejects with original meshes intact. Existing Box/Cylinder helper default unchanged. Miniature release now calls each InstancedMesh.dispose() in prototype.",
+  "evidence": {
+    "rawNativeFrames": 18,
+    "fullPageFrames": 6,
+    "exactRepeats": 6,
+    "actualGroundConfigurations": 10,
+    "movingTrials": 36,
+    "freshCriticImages": 16,
+    "namedGeometry": "All named actual geometry attribute hashes and world matrices match control across5ports. Real warehouse/apron/access/coastal support rays pass.",
+    "differences": [
+      {
+        "file": "installation-0-0-native.png",
+        "changedPixels": 1,
+        "maxChannelDifference": 12
+      },
+      {
+        "file": "installation-12-1-native.png",
+        "changedPixels": 0,
+        "maxChannelDifference": 0
+      },
+      {
+        "file": "installation-0-2-native.png",
+        "changedPixels": 1,
+        "maxChannelDifference": 12
+      },
+      {
+        "file": "story-0-0-native.png",
+        "changedPixels": 4,
+        "maxChannelDifference": 31
+      },
+      {
+        "file": "story-12-1-native.png",
+        "changedPixels": 1,
+        "maxChannelDifference": 13
+      },
+      {
+        "file": "story-0-2-native.png",
+        "changedPixels": 4,
+        "maxChannelDifference": 31
+      },
+      {
+        "file": "vessel-0-0-native.png",
+        "changedPixels": 0,
+        "maxChannelDifference": 0
+      },
+      {
+        "file": "vessel-12-1-native.png",
+        "changedPixels": 0,
+        "maxChannelDifference": 0
+      },
+      {
+        "file": "vessel-0-2-native.png",
+        "changedPixels": 0,
+        "maxChannelDifference": 0
+      }
+    ],
+    "resourceDisposal": [
+      {
+        "variant": "control",
+        "before": 438,
+        "after": 438,
+        "survivingSurfaceBuffers": 0,
+        "counts": [
+          {
+            "portId": "port-sines",
+            "surfaceBuffers": 0
+          },
+          {
+            "portId": "port-barcelona",
+            "surfaceBuffers": 0
+          },
+          {
+            "portId": "port-tangier",
+            "surfaceBuffers": 0
+          },
+          {
+            "portId": "port-odesa",
+            "surfaceBuffers": 0
+          },
+          {
+            "portId": "port-ain-sokhna",
+            "surfaceBuffers": 0
+          }
+        ],
+        "errors": [],
+        "contextLost": false
+      },
+      {
+        "variant": "batched",
+        "before": 458,
+        "after": 0,
+        "survivingSurfaceBuffers": 0,
+        "counts": [
+          {
+            "portId": "port-sines",
+            "surfaceBuffers": 4
+          },
+          {
+            "portId": "port-barcelona",
+            "surfaceBuffers": 4
+          },
+          {
+            "portId": "port-tangier",
+            "surfaceBuffers": 4
+          },
+          {
+            "portId": "port-odesa",
+            "surfaceBuffers": 4
+          },
+          {
+            "portId": "port-ain-sokhna",
+            "surfaceBuffers": 4
+          }
+        ],
+        "errors": [],
+        "contextLost": false
+      }
+    ],
+    "fullFrozenCycle": "NOT_RUN",
+    "integratedSmokeAndLifecycle": "NOT_RUN"
+  },
+  "resourceFinding": "In a real MiniatureViews fixture with5ports and retained instance-buffer handles, control leaves438/438GPUbuffers live immediately afterdispose; patched prototype deletes458/458, including20newflat-surface instance buffers. Context was not lost during measurement. Forced context loss cleans each fixture only after recording. This proves missing explicit cleanup, not persistent lifetime leakage after unobserved garbage collection/context teardown.",
+  "visual": {
+    "originalFile": "judgment\\overnight-ground-blind-01-critique.json",
+    "sha256": "15cdf681013e00363919323f02dc49033f69a0cfb53f20782de0670d3f9f370e",
+    "preferred": "tie",
+    "meaningfulDifference": "none",
+    "conceptIntentReached": false,
+    "statement": "A=batched candidate/B=unmodifiedcoast. Freshcritic inspected16images, foundtie/no confident sample-specific regression; substantial shared material/form/coast/water craft gaps remain. Not pixelidentity, fullview equivalence, motion or acceptance."
+  },
+  "performance": {
+    "drawSubmission": "Actual one-frame post-observation counts:installation coastalcontrol1463-1464 vs candidate1277 (~13%fewer), baseline1327-1329. Story658-659 vs576 (~12.5%fewer), baseline560. Route stays324. Counts collected after timing windows, not inferred from mesh count.",
+    "first": "Browserp95 baseline/control/candidate:installation50/66.6,66.5/66.8,50.1/66.8; route83.3/100,133.4/99.9,116.7/150; Story50/50.1,66.7/50.1,50.2/50.2. Image-only critic ran concurrently with possible local file-processing load; no GPU capture or recording.",
+    "second": "Repeated without concurrent session-owned critic/image work. Installation50.1/83.3,66.8/83.1,66.8/67.1; route83.3/83.3,83.3/83.5,83.2/83.3; Story50/49.9,50.2/50.1,50.1/50.1. Originalbad/variablevaluesretained. Submission reduced, but whole-app stable performance parity or comfort not established; host/order drift visible evenbaseline."
+  },
+  "next": "Prototype merits a complete new staged artifact and integrated evidence rather than more blind micro-tuning. Preserve source07/live and this archive; before adopting source changes, package exactcandidate then run full56frozen/nativeframes,20views and geometry/reflection/pause/reduced/hidden/resource-disposal/Story-restore checks plus fresh integrated criticism. Carry residual performance risk, all tiny image differences and unmet craft honestly; do not reset capped run or reuse this component tie as integrated approval. If integration blocked, the directly verified resource-disposal correction can be isolated and tested separately."
+}

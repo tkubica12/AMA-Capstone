@@ -1,0 +1,1243 @@
+{
+  "schemaVersion": 1,
+  "intent": "Build Carbon Harbor as an original reusable interactive framework: premium maritime 3D where relevant, precise map-free workspaces, twenty canonical views, a shared CEO/CFO/CTO live Story, truthful synthetic fixtures, interruptible camera/motion and accessible equivalent controls. Reference defects are not implementation requirements.",
+  "approval": {
+    "actor": "human",
+    "approvedAt": "2026-10-04T17:28:31.514Z"
+  },
+  "visual": {
+    "minimumScore": 90,
+    "minimumDimensionScore": 85,
+    "meaningfulImprovement": 2,
+    "calibration": {
+      "status": "approved",
+      "actor": "human",
+      "examples": [
+        {
+          "id": "image-584fcd3d-d598-4612-9051-598c6b89e387",
+          "imageHash": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+          "imagePath": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+          "score": 92,
+          "reason": "Inspected actual artwork: strong maritime relief, readable flat navy panels, cyan/copper hierarchy and subordinate working ports. This is a passing visual-family anchor, not approval of its accidental grain row, pseudo-text, route geography or fixture counts; canonical corrections and truth invariants remain mandatory."
+        },
+        {
+          "id": "image-0ef264a4-b5ba-4a69-95d0-a2c0963c27ed",
+          "imageHash": "fc8dad115a29dbf9651bfa82e44205eb7d7aa79063a65783ff8581de9087b679",
+          "imagePath": "rounds\\round-be83b48f-8b3e-4171-8d17-e02cd84a1dad\\images\\image-0ef264a4-b5ba-4a69-95d0-a2c0963c27ed-attempt-2e092e69-5193-4fac-8832-daf040d1492a.png",
+          "score": 62,
+          "reason": "Inspected actual artwork: the CTO story retains a bright unrelated terminal/slogan and large permanent calculation inspector. It invents an 18,420 tCO2e result and official-looking CBAM v1.4 while the fixture calculation is pending. Certificate Strategy authority and exact draft-revision sign-off are unclear. Visually polished artwork can still be insufficient."
+        }
+      ]
+    },
+    "dimensions": [
+      {
+        "id": "composition",
+        "weight": 3,
+        "description": "Purposeful spatial and flat composition; Story contains one dominant claim and only relevant supporting illustrations."
+      },
+      {
+        "id": "coherence",
+        "weight": 3,
+        "description": "Stable geography, ports, components, lighting, scale and visual identity across all twenty views and camera angles."
+      },
+      {
+        "id": "craft",
+        "weight": 3,
+        "description": "Original detailed geometry, convincing sea/terrain/materials, crisp type, clean edges and restrained premium lighting without screenshot backdrops."
+      },
+      {
+        "id": "usability",
+        "weight": 2,
+        "description": "Clear selection, readable qualifiers, useful workspaces, keyboard paths and responsive layouts; no map requirement for exact work."
+      },
+      {
+        "id": "motion",
+        "weight": 2,
+        "description": "Evidence-backed continuity, camera travel, selection response and restrained chapter choreography; stills alone cannot establish comfort."
+      },
+      {
+        "id": "truth",
+        "weight": 2,
+        "description": "Synthetic hypotheses, pending sources, authority gates, absence of AIS and filing receipt remain unmistakable; no invented regulated arithmetic."
+      }
+    ],
+    "invariants": [
+      {
+        "id": "real-3d",
+        "description": "Original real geometry with view-dependent parallax; generated reference images are never the rendered background or a mesh substitute."
+      },
+      {
+        "id": "approved-language",
+        "description": "Preserve the approved navy/cyan/copper maritime family, restrained relief and working ports; map-free workspaces remain valid."
+      },
+      {
+        "id": "canonical-geography",
+        "description": "All five port anchors and Gulf of Suez/Port Said semantics stay canonical from every camera; schematic routes never claim AIS evidence."
+      },
+      {
+        "id": "synchronized-selection",
+        "description": "Pointer and keyboard selection synchronize stable IDs between available scene, register, inspector and evidence controls."
+      },
+      {
+        "id": "presentation-relevance",
+        "description": "Audience-facing Story suppresses unrelated operational chrome and motion; retains readable assumptions, synthetic label and presenter navigation."
+      },
+      {
+        "id": "financial-truth",
+        "description": "EUR 40m to 34m is a conditional same-annual-portfolio hypothesis, EUR 6m/15%, with same rule/import-period/price reference; not measured savings or a sample sum."
+      },
+      {
+        "id": "authority-truth",
+        "description": "Calculation remains pending without verifier evidence; finance review is not exact-revision declarant sign-off, and no receipt/purchase/production execution is fabricated."
+      },
+      {
+        "id": "motion-access",
+        "description": "Motion is interruptible, reduced-motion aware, pausable and supported by actual render/timing/video evidence, not encoded video FPS alone."
+      },
+      {
+        "id": "view-coverage",
+        "description": "All twenty canonical work and presentation views preserve their purpose, fixture semantics and equivalent accessible task paths."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "orbit",
+      "measure": "camera displacement in world units after actual pointer drag",
+      "operator": "gte",
+      "value": 1
+    },
+    {
+      "id": "pan",
+      "measure": "target displacement in world units after actual right-button drag",
+      "operator": "gte",
+      "value": 0.5
+    },
+    {
+      "id": "zoom",
+      "measure": "absolute camera zoom change after actual wheel input",
+      "operator": "gte",
+      "value": 0.05
+    },
+    {
+      "id": "picking",
+      "measure": "distinct stable entities selected through actual pointer/triangle raycasts",
+      "operator": "gte",
+      "value": 3
+    },
+    {
+      "id": "event-contract",
+      "measure": "distinct canonical typed intent event names exercised with validated payloads and invalid-payload rejection",
+      "operator": "gte",
+      "value": 10
+    },
+    {
+      "id": "camera-presets",
+      "measure": "distinct actual DOM preset controls reaching canonical camera/target/zoom within 0.02 units",
+      "operator": "gte",
+      "value": 5
+    },
+    {
+      "id": "animation",
+      "measure": "changed rendered route-marker-region pixels after a real-time interval",
+      "operator": "gte",
+      "value": 20
+    },
+    {
+      "id": "scene-loading",
+      "measure": "successful valid scene import and explicit invalid-schema rejection",
+      "operator": "gte",
+      "value": 2
+    },
+    {
+      "id": "real-geometry",
+      "measure": "actual rendered world triangles, not reference-image pixels",
+      "operator": "gte",
+      "value": 20000
+    },
+    {
+      "id": "motion-displacement",
+      "measure": "maximum visible simulated route marker displacement in screen pixels",
+      "operator": "gte",
+      "value": 4
+    },
+    {
+      "id": "keyboard-selection",
+      "measure": "distinct entity selections using focused DOM controls and actual keyboard Enter",
+      "operator": "gte",
+      "value": 3
+    },
+    {
+      "id": "layer-controls",
+      "measure": "trade/evidence/finance controls exercised with visible state and preserved selection",
+      "operator": "gte",
+      "value": 3
+    },
+    {
+      "id": "story-chapters",
+      "measure": "five audience chapters reached through actual presenter controls with no business execution",
+      "operator": "gte",
+      "value": 5
+    },
+    {
+      "id": "state-restoration",
+      "measure": "work camera/selection/workspace/timeline state assertions after inspection and Exit story",
+      "operator": "gte",
+      "value": 4
+    },
+    {
+      "id": "transition-frames",
+      "measure": "distinct actual rendered frames during a normal-motion camera/chapter transition",
+      "operator": "gte",
+      "value": 12
+    },
+    {
+      "id": "transition-duration",
+      "measure": "longest bounded normal-motion transition in milliseconds",
+      "operator": "lte",
+      "value": 1600
+    },
+    {
+      "id": "reduced-motion",
+      "measure": "camera/story/route reduced-motion paths exercised through actual preference emulation",
+      "operator": "gte",
+      "value": 3
+    },
+    {
+      "id": "responsive-layout",
+      "measure": "1920x1080, 1440x900 and 420x900 task layouts with readable qualifications and no horizontal clipping",
+      "operator": "gte",
+      "value": 3
+    },
+    {
+      "id": "text-contrast",
+      "measure": "minimum contrast ratio of ordinary essential text/status/qualification content against its rendered surface",
+      "operator": "gte",
+      "value": 4.5
+    },
+    {
+      "id": "native-capture-coverage",
+      "measure": "distinct canonical views with actual DPR2 PNG output matching nativeCaptureInventory; no upscaling",
+      "operator": "gte",
+      "value": 20
+    },
+    {
+      "id": "fixture-truth",
+      "measure": "explicit fixture/finance/authority/receipt/AIS/source-version assertions exercised in actual DOM",
+      "operator": "gte",
+      "value": 12
+    },
+    {
+      "id": "input-latency-p95",
+      "measure": "normal graphics p95 interaction-to-visible-update latency in milliseconds",
+      "operator": "lte",
+      "value": 100
+    },
+    {
+      "id": "frame-interval-p95",
+      "measure": "normal graphics actual application render interval p95 in milliseconds at 1920x1080 during motion, without video capture",
+      "operator": "lte",
+      "value": 33.34
+    },
+    {
+      "id": "frame-interval-max",
+      "measure": "normal graphics maximum actual render interval in milliseconds during the same motion observation",
+      "operator": "lte",
+      "value": 250
+    },
+    {
+      "id": "paused-render-growth",
+      "measure": "render-count growth after pause has settled and input is idle",
+      "operator": "lte",
+      "value": 1
+    },
+    {
+      "id": "disposal",
+      "measure": "verified RAF cancellation, listener removal, renderer disposal and geometry/material disposal assertions",
+      "operator": "gte",
+      "value": 4
+    }
+  ],
+  "captures": {
+    "width": 1920,
+    "height": 1080,
+    "seed": 2618,
+    "heldOutScenarioIds": [
+      "held-out-reverse-port-path"
+    ],
+    "frames": [
+      {
+        "id": "calibration-world-overview",
+        "kind": "overview",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": null
+      },
+      {
+        "id": "calibration-reverse-angle",
+        "kind": "angle",
+        "time": 0,
+        "camera": {
+          "position": [
+            -35,
+            54,
+            -48
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": null
+      },
+      {
+        "id": "calibration-installation-detail",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            43,
+            15,
+            21
+          ],
+          "target": [
+            34,
+            0,
+            12
+          ],
+          "zoom": 2
+        },
+        "selectedId": null
+      },
+      {
+        "id": "calibration-selected-shipment",
+        "kind": "selected",
+        "time": 0,
+        "camera": {
+          "position": [
+            48,
+            45,
+            34
+          ],
+          "target": [
+            20,
+            0,
+            1
+          ],
+          "zoom": 1.25
+        },
+        "selectedId": "shipment-026"
+      },
+      {
+        "id": "calibration-route-three",
+        "kind": "animation",
+        "time": 3,
+        "camera": {
+          "position": [
+            48,
+            45,
+            34
+          ],
+          "target": [
+            20,
+            0,
+            1
+          ],
+          "zoom": 1.25
+        },
+        "selectedId": "shipment-026"
+      },
+      {
+        "id": "calibration-route-six",
+        "kind": "animation",
+        "time": 6,
+        "camera": {
+          "position": [
+            48,
+            45,
+            34
+          ],
+          "target": [
+            20,
+            0,
+            1
+          ],
+          "zoom": 1.25
+        },
+        "selectedId": "shipment-026"
+      },
+      {
+        "id": "calibration-held-out",
+        "kind": "held-out",
+        "time": 4,
+        "camera": {
+          "position": [
+            -35,
+            54,
+            -48
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "port-odesa"
+      },
+      {
+        "id": "view-world-port-angle",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            -42,
+            33,
+            22
+          ],
+          "target": [
+            -39,
+            0,
+            -2
+          ],
+          "zoom": 1.5
+        },
+        "selectedId": "port-tangier",
+        "scenarioId": "world-port-angle"
+      },
+      {
+        "id": "view-shipment-tracking-declaration",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            48,
+            45,
+            34
+          ],
+          "target": [
+            20,
+            0,
+            1
+          ],
+          "zoom": 1.25
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "shipment-tracking-declaration"
+      },
+      {
+        "id": "view-finance-same-portfolio",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "scenario-finance-hypothesis",
+        "scenarioId": "finance-same-portfolio"
+      },
+      {
+        "id": "view-alerts-financial-priority",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "verification-demo-026",
+        "scenarioId": "alerts-financial-priority"
+      },
+      {
+        "id": "view-insights-source-and-rule-impact",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "insights-source-and-rule-impact"
+      },
+      {
+        "id": "view-world-approved-overview",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "world-approved-overview"
+      },
+      {
+        "id": "view-world-reverse-installation",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            43,
+            15,
+            21
+          ],
+          "target": [
+            34,
+            0,
+            12
+          ],
+          "zoom": 2
+        },
+        "selectedId": "installation-demo-sokhna",
+        "scenarioId": "world-reverse-installation"
+      },
+      {
+        "id": "view-document-provenance-review",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "document-demo-026",
+        "scenarioId": "document-provenance-review"
+      },
+      {
+        "id": "view-calculation-customs-comparison",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "calculation-customs-comparison"
+      },
+      {
+        "id": "view-declaration-audit-gate",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "declaration-demo-2026",
+        "scenarioId": "declaration-audit-gate"
+      },
+      {
+        "id": "view-story-exposure-to-control",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "story-exposure-to-control"
+      },
+      {
+        "id": "view-technical-process-trace",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "technical-process-trace"
+      },
+      {
+        "id": "view-states-and-recovery",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": null,
+        "scenarioId": "states-and-recovery"
+      },
+      {
+        "id": "view-accessible-table-reduced-motion",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "accessible-table-reduced-motion"
+      },
+      {
+        "id": "view-route-simulation-keyframes",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            48,
+            45,
+            34
+          ],
+          "target": [
+            20,
+            0,
+            1
+          ],
+          "zoom": 1.25
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "route-simulation-keyframes"
+      },
+      {
+        "id": "view-presentation-business-stakes",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "presentation-business-stakes"
+      },
+      {
+        "id": "view-presentation-evidence-journey",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            43,
+            15,
+            21
+          ],
+          "target": [
+            34,
+            0,
+            12
+          ],
+          "zoom": 2
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "presentation-evidence-journey"
+      },
+      {
+        "id": "view-presentation-cfo-value",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "scenario-finance-hypothesis",
+        "scenarioId": "presentation-cfo-value"
+      },
+      {
+        "id": "view-presentation-cto-control",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "presentation-cto-control"
+      },
+      {
+        "id": "view-presentation-executive-decision",
+        "kind": "detail",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "selectedId": "shipment-026",
+        "scenarioId": "presentation-executive-decision"
+      }
+    ]
+  },
+  "nativeCaptureInventory": [
+    {
+      "scenarioId": "world-port-angle",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "time": 0,
+      "selectedId": "port-tangier"
+    },
+    {
+      "scenarioId": "shipment-tracking-declaration",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "finance-same-portfolio",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "scenario-finance-hypothesis"
+    },
+    {
+      "scenarioId": "alerts-financial-priority",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "verification-demo-026"
+    },
+    {
+      "scenarioId": "insights-source-and-rule-impact",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "world-approved-overview",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "world-reverse-installation",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "time": 0,
+      "selectedId": "installation-demo-sokhna"
+    },
+    {
+      "scenarioId": "document-provenance-review",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "document-demo-026"
+    },
+    {
+      "scenarioId": "calculation-customs-comparison",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "declaration-audit-gate",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "declaration-demo-2026"
+    },
+    {
+      "scenarioId": "story-exposure-to-control",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "technical-process-trace",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "states-and-recovery",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": null
+    },
+    {
+      "scenarioId": "accessible-table-reduced-motion",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureViewport": {
+        "width": 2880,
+        "height": 1800
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "route-simulation-keyframes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "presentation-business-stakes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "presentation-evidence-journey",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "presentation-cfo-value",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "scenario-finance-hypothesis"
+    },
+    {
+      "scenarioId": "presentation-cto-control",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": null,
+      "time": 0,
+      "selectedId": "shipment-026"
+    },
+    {
+      "scenarioId": "presentation-executive-decision",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureViewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "camera": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "time": 0,
+      "selectedId": "shipment-026"
+    }
+  ],
+  "framework": {
+    "source": "canonical scene/scenarios, never generated glyphs, false fixture values or invented business outcomes",
+    "components": [
+      "ApplicationShell",
+      "SpatialViewport",
+      "EntityRegister",
+      "ContextInspector",
+      "EvidenceTrail",
+      "PreciseWorkspace",
+      "PresenterFocus",
+      "MotionController"
+    ],
+    "sceneLoading": "schema-validated declarative scenes with optional spatial capability and stable IDs; invalid input produces an explicit visible error",
+    "camera": "orbit/pan/zoom bounds and all five canonical presets; interruptible 900ms easing, immediate reduced-motion change",
+    "events": "canonical typed UI intent names; no arbitrary project commands, approvals, purchases or filings",
+    "story": "shared fixtures/components, five executive chapters, Back/Next/Pause/Inspect/Exit story; entering/exiting restores work state",
+    "snapshots": "retain versioned PNGs, actual demo-video recordings, raw input/timing logs and live artifact-bound previews each evaluated cycle; user steering is asynchronous and does not reset counters"
+  },
+  "humanScenarios": [
+    {
+      "id": "free-camera",
+      "description": "Freely orbit, pan, zoom and interrupt all five presets; inspect real parallax and port detail beyond captured viewpoints."
+    },
+    {
+      "id": "work-selection",
+      "description": "Select ports and shipments by pointer and keyboard; verify synchronized register/inspector/evidence and unknown AIS state."
+    },
+    {
+      "id": "precise-work",
+      "description": "Inspect finance, alerts, document provenance, customs and declaration gates without a forced geographic background."
+    },
+    {
+      "id": "live-story",
+      "description": "Present all five executive chapters; use Back/Next/Pause/Inspect/Exit story and confirm relevant illustrations, qualifiers and work-state restoration."
+    },
+    {
+      "id": "motion-comfort",
+      "description": "Watch camera travel and route simulation live; judge continuity/pacing, pause/resume, reduced motion and comfort independently of recorded video FPS."
+    },
+    {
+      "id": "responsive-access",
+      "description": "Use the equivalent table/keyboard paths and narrow layout; confirm readability, focus and essential assumptions."
+    }
+  ],
+  "limits": {
+    "maxCycles": 25,
+    "maxElapsedMs": 21600000,
+    "noProgressCycles": 3
+  }
+}

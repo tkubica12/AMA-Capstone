@@ -1,0 +1,30 @@
+{
+  "scope": "Fresh supplemental image-only comparison, not a canonical score or approval",
+  "agentId": "4e19644b-147c-428d-99d5-06d6b1c55dc6",
+  "packet": "six-hour-blind-02",
+  "mapping": "six-hour-blind-02-mapping.json",
+  "overall": "Prefer A, moderate-to-high confidence. Story illustration and ship construction meaningfully better; world rendering mixed.",
+  "areas": {
+    "story": {
+      "preference": "A",
+      "confidence": "high",
+      "finding": "A's enlarged lower-right installation makes supplier, infrastructure and vessel legible; B leaves a tiny central subject. Headline/evidence hierarchy tied. A has excessive framing and repeated qualification captions. Neither matches the integrated industrial setting of intent-story.png."
+    },
+    "world": {
+      "preference": "split",
+      "confidence": "moderate",
+      "finding": "A's quieter Mediterranean helps the route but becomes featureless; stronger relief shadows make North Africa pitted. B retains water texture, but bright repetitive Gibraltar ripples compete with labels. Route hierarchy tied and weaker than directional routes/prominent markers in intent."
+    },
+    "ship": {
+      "preference": "A",
+      "confidence": "high",
+      "finding": "A's bow deck, stepped bridge, rails and bracing/cables give a coherent working-vessel silhouette. B has a blockier bridge and blank dark bow. A still reads as a clean miniature with uniform ivory surfaces and simple dark hull."
+    }
+  },
+  "priorities": [
+    "Retain readable Story installation, reduce framing and duplicate captions, integrate composition",
+    "Soften crater-like relief, restore restrained water texture, strengthen route direction and endpoints before adding terrain detail",
+    "Refine hull/freeboard/material separation; selective mechanical detail instead of uniformly increasing complexity"
+  ],
+  "limits": "Stills do not establish motion, accessibility, geographic accuracy, implementation correctness or human acceptance."
+}

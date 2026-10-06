@@ -1,0 +1,39 @@
+{
+  "savedAt": "2026-10-06T02:11:19.530Z",
+  "accepted": false,
+  "status": "PASS",
+  "scope": "Publication identity/availability/decoding only, not quality or motion comfort approval",
+  "originalCheckpoint": "20261006-bridge-glazing",
+  "originalManifestSha256": "0edbbd6062ab7e5f2d5cd26392d09a44eda266978424bee827109d019b9b7442",
+  "originalEntriesVerified": 493,
+  "servedFileHashes": 43,
+  "liveView": "presentation-evidence-journey",
+  "visibleModels": 1,
+  "previousCheckpointStillAvailable": true,
+  "video": {
+    "duration": 27.56,
+    "width": 1920,
+    "height": 1080
+  },
+  "decodedFrames": [
+    {
+      "file": "video-8s.png",
+      "time": 8,
+      "sha256": "534cce93e19b316b1eae0b32c2728c80ea2b83c1afc52ecd4eab1ab835604424"
+    },
+    {
+      "file": "video-15s.png",
+      "time": 15,
+      "sha256": "86ea30ac4b54238152b0f87decb870a903bb0253db9ec71449bdf3593de219a5"
+    },
+    {
+      "file": "video-25s.png",
+      "time": 25,
+      "sha256": "18c53a1d2c625e9263f0ab7c90389fe6ed472f9d8ada650fb7fceeff9cde58be"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "publicationFailure": "Initial C:->D: rename rejected EXDEV before publication. Original493-entry sealed package preserved. Retry copied to unique undiscoverable D: staging, verified every manifest entry and atomically renamed on D:. Failure and retry retained here without rewriting the sealed package.",
+  "limitation": "1080p video decode at three distinct times does not establish4Kdetail, smoothness or human comfort. Complete native captures and adverse/mixed moving observations remain bound to the original checkpoint."
+}

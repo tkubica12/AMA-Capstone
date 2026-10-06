@@ -1,0 +1,160 @@
+{
+  "inspectedImages": [
+    "intent-installation.png",
+    "intent-story.png",
+    "A-story.png",
+    "A-canvas.png",
+    "A-later.png",
+    "A-native-upper.png",
+    "A-native-lower.png",
+    "A-installation.png",
+    "A-installation-later.png",
+    "B-story.png",
+    "B-canvas.png",
+    "B-later.png",
+    "B-native-upper.png",
+    "B-native-lower.png",
+    "B-installation.png",
+    "B-installation-later.png"
+  ],
+  "preferredVariantOrTie": "B",
+  "preferenceStrength": "modest",
+  "overallDelta": "modest",
+  "conceptIntentReached": false,
+  "wholeSceneReason": "B is modestly more convincing as a terminal within a coastal industrial setting, rather than an isolated model on a sand plane. In B-canvas.png and B-later.png, the shoreline bends around the terminal, and the road relates the foreground facility to separate industrial plots on either side. B-installation.png and B-installation-later.png retain that relationship from the higher viewpoints. This is a useful change to setting and spatial continuity, not simply a reward for more tanks and buildings. However, A and B share essentially the same foreground visual quality, dominant silo-loader-ship arrangement, broad sandy backdrop, subdued materials and dark water. In A-story.png and B-story.png the headline and pale evidence card dominate equally; B's extra context occupies the upper-right background without changing the principal reading order. The difference is meaningful but modest, not a transformation into the approved concept's premium maritime world. intent-story.png and intent-installation.png convey an extensive, grounded harbor through differentiated surfaces, layered terrain, harbor depth and light interacting with dense but organized industrial masses. Neither candidate yet achieves that richness or sense of scale; matching accidental concept-image details is not required.",
+  "localPreferences": [
+    {
+      "region": "Shoreline and the relationship between the terminal and neighboring land",
+      "preferredVariantOrTie": "B",
+      "evidence": [
+        "A-canvas.png",
+        "B-canvas.png",
+        "A-installation.png",
+        "B-installation.png",
+        "A-installation-later.png",
+        "B-installation-later.png"
+      ],
+      "reason": "A's long straight sand-water boundary makes the concrete terminal look placed against a generic plane. B's shaped coast, visible edge and nearby developed plots establish more of a continuous place. That advantage survives the alternate installation viewpoints."
+    },
+    {
+      "region": "Full Story hierarchy",
+      "preferredVariantOrTie": "tie",
+      "evidence": [
+        "A-story.png",
+        "B-story.png"
+      ],
+      "reason": "Both have a very legible headline and evidence block, with the illustrated installation on the right. B's background remains subordinate, but neither gives the ship the visual presence it has in intent-story.png. The main silo structure still reads as a much stronger scene anchor than the relatively small vessel."
+    },
+    {
+      "region": "Foreground silos, loading structure, quay and ship",
+      "preferredVariantOrTie": "tie",
+      "evidence": [
+        "A-native-upper.png",
+        "B-native-upper.png",
+        "A-native-lower.png",
+        "B-native-lower.png"
+      ],
+      "reason": "The useful scale cues are already present in both: ladders, catwalks, lamps, mooring lines, fenders and hatch divisions. The foreground contact, hull silhouette and detailed edges do not show a persuasive B advantage. Extra background mass does not improve their material or lighting craft."
+    },
+    {
+      "region": "Background industrial extent versus background finish",
+      "preferredVariantOrTie": "B",
+      "evidence": [
+        "A-later.png",
+        "B-later.png",
+        "A-native-upper.png",
+        "B-native-upper.png"
+      ],
+      "reason": "B better suggests that the berth belongs to a larger district. This preference is limited: the neighboring tanks and warehouse remain very schematic, and the large nearly uniform terrain area still dominates the uncovered composition."
+    }
+  ],
+  "regressions": [
+    {
+      "classification": "B-relative craft liability, not a chronological claim",
+      "evidence": [
+        "B-native-upper.png",
+        "B-story.png",
+        "B-canvas.png"
+      ],
+      "region": "Upper-right tank plot and warehouse",
+      "observation": "The large plain cylinders with small pointed caps, simple slab base and repeated dark warehouse openings look less resolved than the foreground silos. Their prominence creates a visible mismatch in detail and grounding across the scene. A avoids this mismatch by leaving the area empty, although that emptiness is itself a setting weakness."
+    },
+    {
+      "classification": "B-relative terrain liability",
+      "evidence": [
+        "B-native-upper.png",
+        "B-canvas.png",
+        "B-installation.png",
+        "B-installation-later.png"
+      ],
+      "region": "Curved shoreline edge and land immediately behind neighboring buildings",
+      "observation": "The coast gains shape, but its narrow, dark, near-vertical face can read like the cut edge of a model base rather than a convincingly resolved coastal transition. Abrupt terrain depressions behind the outlying buildings also look sculpted rather than naturally or industrially graded. B therefore improves setting continuity without fully resolving ground craft."
+    },
+    {
+      "classification": "No clear differential foreground shadow or contact regression established",
+      "evidence": [
+        "A-native-upper.png",
+        "B-native-upper.png",
+        "A-native-lower.png",
+        "B-native-lower.png"
+      ],
+      "region": "Ship cabin roof, loading structure, water beside the stern and berth edge",
+      "observation": "Both show conspicuous bright/dark bands across the cabin roof, very dark detailed shadows on the water, and broad blurred reflections below the ship and quay. Mooring-line and fender contact cues remain visible in both. These are shared craft concerns rather than evidence that one variant damaged an otherwise clean foreground. No clear loss of foreground detail is apparent."
+    }
+  ],
+  "remainingGaps": [
+    {
+      "topic": "Whole-scene setting and scale",
+      "evidence": [
+        "intent-story.png",
+        "intent-installation.png",
+        "A-canvas.png",
+        "B-canvas.png"
+      ],
+      "gap": "The concepts establish layered rocky terrain, developed waterfront and water space that make the terminal feel part of a much larger harbor. Both candidates devote too much of the visible world to smooth, uniformly colored sand. B supplies useful neighboring plots but still reads as a compact demonstration model, not an extensive maritime place."
+    },
+    {
+      "topic": "Material and lighting hierarchy",
+      "evidence": [
+        "A-native-upper.png",
+        "B-native-upper.png",
+        "A-native-lower.png",
+        "B-native-lower.png"
+      ],
+      "gap": "Silo skins, concrete, roofs and hull are recognizable by shape and color more than by convincing material response. The broad matte surfaces and similar gray values suppress volume and surface distinction. Sharp black water shadows and soft pale reflections feel insufficiently integrated with the otherwise restrained lighting."
+    },
+    {
+      "topic": "Grounding and coastal contact",
+      "evidence": [
+        "A-installation.png",
+        "A-installation-later.png",
+        "B-installation.png",
+        "B-installation-later.png"
+      ],
+      "gap": "The berth has useful physical contact cues, but the large clean slab edges, sparse ground transitions and simple surrounding terrain keep it looking assembled from discrete blocks. B's contextual pads have a weaker contact and surface treatment than the already more articulated berth."
+    },
+    {
+      "topic": "Scene-to-UI balance",
+      "evidence": [
+        "intent-story.png",
+        "A-story.png",
+        "B-story.png"
+      ],
+      "gap": "The functional visual hierarchy is clear, but the oversized title and pale card are much more visually assertive than the maritime scene. A premium scene must remain legible under this composition; background objects alone will not create a stronger ship-and-harbor focal relationship."
+    }
+  ],
+  "nextHighestLeverageChange": {
+    "change": "Resolve the existing terrain-to-terminal-to-water transition as one coherent coastal setting before adding more discrete equipment.",
+    "rationale": "The broad sand stage and model-base shoreline dominate the quality gap across full Story, uncovered and installation views. Retain B's useful spatial continuity, but replace the undifferentiated ground treatment with restrained, larger-scale rocky relief and graded industrial ground, and make the coast and concrete edges meet the water convincingly. Keep adjacent industrial masses quieter and consistently grounded so the foreground berth remains the focus. This targets the largest visible surfaces and the scene's sense of place rather than increasing part count.",
+    "visibleSuccessCheck": "In the same supplied view types, the terminal should feel embedded in one continuous coastal-industrial environment, with readable near/middle/far scale and consistent material/contact treatment. That improvement should remain apparent at full-screen viewing size while the existing headline and evidence card remain readable; native views should not acquire harsher shadow bands, weaker fender/mooring contact or less legible fine structures."
+  },
+  "limitations": [
+    "Read only packet.json and the sixteen named image files for this assessment; all sixteen images were actually viewed.",
+    "A and B are anonymous labels. No chronology, implementation identity or source mapping is inferred.",
+    "Full Story and uncovered/later images are resized as stated in the packet. Native crops and installation canvases are assessed as the supplied image evidence; image-viewer display fit may differ from one physical screen pixel per image pixel.",
+    "Cropped frame boundaries are not evidence of clipping in the application.",
+    "The later stills provide additional viewpoints only. They do not establish motion quality, continuity, performance or interaction.",
+    "Images do not establish functionality, real-world dimensions, geographical accuracy, engineering correctness, software acceptance or human approval.",
+    "This is a visual comparison against the two supplied concepts, not an AMA rubric review or a claim that the concepts depict a real surveyed installation."
+  ]
+}

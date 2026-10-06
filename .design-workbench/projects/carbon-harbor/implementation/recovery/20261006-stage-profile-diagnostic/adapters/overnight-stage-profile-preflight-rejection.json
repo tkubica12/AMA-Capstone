@@ -1,0 +1,10 @@
+{
+  "status": "PREFLIGHT_REJECTED",
+  "adapter": "overnight-stage-profile-preflight-rejected.mjs",
+  "observedAt": "2026-10-05T22:18:33.026Z",
+  "failure": "Unique multiline replacement failed before creating output directory or launching browser. Source07 module has CRLF while inserted search string has LF.",
+  "assertion": "Expected source.split(before).length === 2, actual 1",
+  "repair": "Normalize line endings in instrumented override only; preserve and hash original base separately.",
+  "capturesProduced": 0,
+  "productionChanged": false
+}

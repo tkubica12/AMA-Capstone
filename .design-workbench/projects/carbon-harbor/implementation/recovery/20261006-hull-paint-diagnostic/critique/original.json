@@ -1,0 +1,69 @@
+{
+  "inspectedFiles": [
+    "A-story-screen.png",
+    "A-story-context.png",
+    "A-story-foreground-native.png",
+    "A-story-foreground-later-native.png",
+    "A-installation-native.png",
+    "A-vessel-native.png",
+    "A-bow-native.png",
+    "B-story-screen.png",
+    "B-story-context.png",
+    "B-story-foreground-native.png",
+    "B-story-foreground-later-native.png",
+    "B-installation-native.png",
+    "B-vessel-native.png",
+    "B-bow-native.png",
+    "C-story-screen.png",
+    "C-story-context.png",
+    "C-story-foreground-native.png",
+    "C-story-foreground-later-native.png",
+    "C-installation-native.png",
+    "C-vessel-native.png",
+    "C-bow-native.png",
+    "intent-overview.png",
+    "intent-installation.png",
+    "intent-story.png",
+    "intent-shipment.png"
+  ],
+  "preferredVariantOrTie": "tie",
+  "overallDelta": "small",
+  "conceptIntentReached": false,
+  "confidence": "medium",
+  "reasons": [
+    "A-bow-native.png has a broad, subdued blue-green shoulder above an almost black lower side and a clean rust-red waterline strip. B-bow-native.png and C-bow-native.png add a noticeably brighter, compact highlight near the left bow and stronger light-dark separation around that shoulder. This is a visible local surface-response difference, not evidence of a different hull shape. It makes the surface turn easier to locate but does not establish convincing painted-steel detail.",
+    "Between B-bow-native.png and C-bow-native.png, B's bright bow accent appears slightly sharper against its dark side; C's shoulder reads a little more softly blended. The distinction is too slight to support a confident overall winner. Both retain the same broad, smooth, rounded-looking strip with very little readable surface information across it.",
+    "A-story-foreground-native.png, B-story-foreground-native.png and C-story-foreground-native.png all clearly separate the dark hull, pale deck and bridge, orange-brown cranes and covers, and red lower stripe. B and C offer a little more highlight definition around the bow than A, but the ship's broad side remains largely featureless in every version. Fine railings and dock fixtures provide more convincing scale information than the hull finish.",
+    "A-story-foreground-later-native.png, B-story-foreground-later-native.png and C-story-foreground-later-native.png show the same tradeoff from the later framing: A is quieter and more uniformly matte-looking, while B and C have a brighter bow streak and more pronounced shoulder response. That small gain does not resolve the dark, smooth flank or the very simple bridge and cargo-cover surfaces. These are comparisons within the later-frame set, not claims about animation.",
+    "A-vessel-native.png, B-vessel-native.png and C-vessel-native.png remain nearly equivalent as compact isolated vessel views. The pale bridge, three orange cranes, orange-brown covers and thin red hull stripe do the recognition work in all three. The subtle surface differences do not substantially improve the vessel's visual hierarchy or small-scale maritime credibility.",
+    "A-installation-native.png, B-installation-native.png and C-installation-native.png have essentially the same visual balance: tall silos and the diagonal loader dominate, while the ship is a relatively small dark object at the quay. The hull finish differences are subordinate to the strong silo outlines, dock edges and loader shadows. There is no confident installation-scale craft improvement.",
+    "A-story-screen.png, B-story-screen.png and C-story-screen.png preserve a legible, coherent navy-and-cream presentation, but the ship occupies a small area near the bottom right. The headline, source card and silos attract attention before its surface treatment. A-story-context.png, B-story-context.png and C-story-context.png likewise read as the same sparse beige coastal installation over dark blue water. The native-crop differences do not become a meaningful whole-screen improvement.",
+    "intent-installation.png and intent-story.png distinguish dark painted hulls, lighter superstructure, warm industrial machinery, concrete and water through varied surface values, small-scale detail and more complex reflected light. The candidates establish those broad color families but not comparable material richness. Their smooth hull band, flat cyan bridge windows and simple orange-brown covers continue to read as a simplified model rather than premium maritime visualization.",
+    "intent-overview.png and intent-shipment.png demonstrate coherence across richly differentiated terrain, blue water, miniature ports and dark interface framing. The candidates share the warm-land/cool-water palette and restrained interface colors, but their large low-detail sand slopes, sparsely occupied ground and broad dark water regions remain the stronger determinants of scene quality. Matching generated incidental details is neither necessary nor the basis of this judgment.",
+    "The overall tie is deliberate: B and C have a small local advantage in highlight-defined hull curvature over A, while A avoids some of their concentrated glossy accent. B versus C is especially close. None produces a sufficiently larger gain in material credibility or whole-screen integration to justify declaring a clear maritime-craft winner."
+  ],
+  "regressions": [
+    "No confident scene-wide regression is visible for A, B or C in the matched Story and installation views.",
+    "B-bow-native.png and B-story-foreground-native.png have a more conspicuous bright bow accent beside a very dark lower side than A. This introduces a possible glossy molded-surface reading rather than unambiguously better painted steel. It is a small material tradeoff, not a demonstrated regression in geometry.",
+    "C-bow-native.png shows a similar glossy-shoulder tradeoff, though its transition appears slightly softer than B's. No confident C-specific regression relative to B is established at these supplied sizes.",
+    "A-bow-native.png lacks some of the localized highlight definition visible in B and C, so its bow surface turn is less emphatic. Because A/B/C are anonymous alternatives, this is a comparative weakness, not a claim that A is an earlier or later regression."
+  ],
+  "remainingGaps": [
+    "Make the long hull side read as painted marine steel rather than a mostly uninterrupted smooth dark band: restrained surface-value variation, subtle plate or coating cues, and a more informative transition between the illuminated shoulder, side and waterline would matter more than a brighter bow spot alone.",
+    "Improve material distinction among deck paint, hatch covers, crane metal and bridge glazing. The flat cyan windows and broad orange-brown cover faces remain particularly simple next to the thin, relatively detailed rails.",
+    "The repeated bright and dark bands across the bridge roof in the foreground images compete with otherwise plain surfaces. Their visible pattern needs a more coherent lighting-and-surface reading; these stills do not establish its technical cause.",
+    "Bring water and shoreline craft closer to the intended material hierarchy: the supplied views have broad dark-blue fields with long streaks and blurred object reflections, while quay and coast boundaries are unusually clean and uniform. More restrained multiscale water detail and less uniform land-water contact would strengthen integration without copying the concepts literally.",
+    "The context views still contain large empty, softly undulating beige landforms and very sparse surrounding development. More differentiated coastal ground, background depth and selectively placed industrial context would improve the whole composition more than the observed hull-finish differences.",
+    "Preserve the clear information hierarchy while making the maritime focal object carry more of the intended visual quality at actual Story-screen scale. Current native-crop refinements largely disappear beneath the stronger headline, source card and silo composition."
+  ],
+  "qualifications": [
+    "All 25 listed PNGs were visually inspected. Image identities were taken from their visible exterior filename bands, not the order of parallel tool responses.",
+    "Only the supplied packet and its listed images informed this critique. No source, mappings, history, prior scores, web material or other artifacts were consulted.",
+    "The packet identifies Story screen/context images as downsampled and local crops as native. Whole-screen and local-detail judgments are kept separate; display rendering of the large intent images also limits fine-detail comparison.",
+    "B/C distinctions are near the threshold for a robust visual preference. Medium confidence reflects that uncertainty rather than a claim of exact pixel equality.",
+    "The small overall delta describes visible differences among anonymous alternatives, not chronological improvement. No implementation, geometry change or shader-setting attribution is inferred from shading.",
+    "Later foreground frames have changed framing/time. They are additional static views, not evidence of motion quality, temporal stability or performance.",
+    "Concept images guide coherence, material distinction and premium craft, not literal replication of their geometry, composition or generated inconsistencies.",
+    "This is one supplemental image-only critique, not a canonical judgment, functional assessment, acceptance result or human approval."
+  ]
+}

@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-construction-canon-pending-material-review",
+  "direction": {
+    "feedbackId": "feedback-f25d4688-537f-4843-889b-91cd0cfb77fd",
+    "approvedRevision": 176,
+    "imageId": "image-584fcd3d-d598-4612-9051-598c6b89e387",
+    "attemptId": "attempt-33de47c8-df8f-4af2-a882-b241ddf5a121",
+    "imageHash": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+    "humanScore": 10,
+    "approvalScope": "visual-direction-only"
+  },
+  "coordinateSystem": {
+    "units": "schematic-world-units",
+    "upAxis": "Y",
+    "eastAxis": "+X",
+    "northAxis": "-Z",
+    "originLongitudeLatitude": [
+      15,
+      36
+    ],
+    "horizontalUnitsPerDegree": 2,
+    "projection": "proposed-equirectangular-regional-display",
+    "mapping": "x = 2 * (longitude - 15); z = -2 * (latitude - 36); y = ground height",
+    "geographicBounds": {
+      "longitude": [
+        -12,
+        43
+      ],
+      "latitude": [
+        25,
+        49
+      ]
+    },
+    "terrainHeightRange": [
+      0,
+      2
+    ],
+    "heightQualification": "exaggerated illustrative relief, not surveyed elevation",
+    "parameterProvenance": "design proposal, not inferred mesh reconstruction",
+    "geographySource": "existing local Natural Earth evidence; source coordinates control geography, not generated coastlines"
+  },
+  "cameraConventions": {
+    "projection": "perspective",
+    "fovDegrees": 45,
+    "polarAngleDegrees": [
+      25,
+      70
+    ],
+    "zoomRange": [
+      0.7,
+      3
+    ],
+    "transition": "interruptible; preserve selection and panel focus",
+    "presets": {
+      "overview": {
+        "position": [
+          8,
+          68,
+          66
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      },
+      "western-port-angle": {
+        "position": [
+          -42,
+          33,
+          22
+        ],
+        "target": [
+          -39,
+          0,
+          -2
+        ],
+        "zoom": 1.5
+      },
+      "shipment-026": {
+        "position": [
+          48,
+          45,
+          34
+        ],
+        "target": [
+          20,
+          0,
+          1
+        ],
+        "zoom": 1.25
+      },
+      "installation-sokhna": {
+        "position": [
+          43,
+          15,
+          21
+        ],
+        "target": [
+          34,
+          0,
+          12
+        ],
+        "zoom": 2
+      },
+      "reverse-network": {
+        "position": [
+          -35,
+          54,
+          -48
+        ],
+        "target": [
+          3,
+          0,
+          -1
+        ],
+        "zoom": 1
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "trade",
+      "purpose": "suppliers, installations, ports, shipments and transport milestones"
+    },
+    {
+      "id": "evidence",
+      "purpose": "selected-entity source, validation, calculation, reconciliation and approval relationships"
+    },
+    {
+      "id": "finance",
+      "purpose": "exposure and same-portfolio scenario comparison with assumptions"
+    }
+  ],
+  "workspaceKinds": [
+    {
+      "id": "geographic-atlas",
+      "spatialScene": "optional-geographic-3d",
+      "equivalent": "entity-list-and-table"
+    },
+    {
+      "id": "tracking-register",
+      "spatialScene": "optional-selected-route",
+      "equivalent": "shipment-register"
+    },
+    {
+      "id": "financial-workspace",
+      "spatialScene": "none-required",
+      "equivalent": "comparison-chart-and-ledger"
+    },
+    {
+      "id": "exception-workspace",
+      "spatialScene": "none-required",
+      "equivalent": "priority-queue-and-inspector"
+    },
+    {
+      "id": "analytical-workspace",
+      "spatialScene": "optional-semantic-graph-not-geography",
+      "equivalent": "evidence-table-and-document"
+    }
+  ],
+  "ports": [
+    {
+      "id": "port-sines",
+      "name": "Sines",
+      "country": "Portugal",
+      "longitudeLatitude": [
+        -8.869,
+        37.956
+      ],
+      "position": [
+        -47.738,
+        0,
+        -3.912
+      ],
+      "modelId": "model-sines-working-port",
+      "landmarkId": "landmark-sines-castle",
+      "relativeModelScale": 0.8,
+      "geometry": "compact quay, cranes, silos or warehouses, berthed illustrative hull; low castle walls on a separate subordinate terrace",
+      "landmarkQualification": "Sines castle silhouette, not a generic tall keep"
+    },
+    {
+      "id": "port-barcelona",
+      "name": "Barcelona",
+      "country": "Spain",
+      "longitudeLatitude": [
+        2.174,
+        41.349
+      ],
+      "position": [
+        -25.652,
+        0,
+        -10.698
+      ],
+      "modelId": "model-barcelona-working-port",
+      "landmarkId": "landmark-montjuic",
+      "relativeModelScale": 1,
+      "geometry": "compact quay, cranes, warehouses and light industrial facades",
+      "landmarkQualification": "low Montjuic fortress and hillside; no fantasy spire skyline"
+    },
+    {
+      "id": "port-tangier",
+      "name": "Tangier",
+      "country": "Morocco",
+      "longitudeLatitude": [
+        -5.799,
+        35.787
+      ],
+      "position": [
+        -41.598,
+        0,
+        0.426
+      ],
+      "modelId": "model-tangier-working-port",
+      "landmarkId": "landmark-cape-spartel",
+      "relativeModelScale": 1,
+      "geometry": "legible working quay, crane, warehouse, berth and separate small white medina context",
+      "landmarkQualification": "Cape Spartel lighthouse suggests the regional context; it is not claimed to sit on the working quay"
+    },
+    {
+      "id": "port-odesa",
+      "name": "Odesa",
+      "country": "Ukraine",
+      "longitudeLatitude": [
+        30.748,
+        46.49
+      ],
+      "position": [
+        31.496,
+        0,
+        -20.98
+      ],
+      "modelId": "model-odesa-working-port",
+      "landmarkId": "landmark-vorontsov",
+      "relativeModelScale": 1,
+      "geometry": "working quays, cranes and small warehouses",
+      "landmarkQualification": "restrained Vorontsov lighthouse; no invented monumental skyline"
+    },
+    {
+      "id": "port-ain-sokhna",
+      "name": "Ain Sokhna",
+      "country": "Egypt",
+      "longitudeLatitude": [
+        32.35,
+        29.61
+      ],
+      "position": [
+        34.7,
+        0,
+        12.78
+      ],
+      "modelId": "model-sokhna-working-port",
+      "landmarkId": "landmark-sokhna-industry",
+      "relativeModelScale": 1,
+      "geometry": "silos, warehouses, crane, quay, berth and desert foothills",
+      "landmarkQualification": "representative industrial context, not a surveyed named plant"
+    }
+  ],
+  "routeWaypoints": [
+    {
+      "id": "via-suez",
+      "longitudeLatitude": [
+        32.55,
+        29.97
+      ],
+      "position": [
+        35.1,
+        0,
+        12.06
+      ]
+    },
+    {
+      "id": "via-port-said",
+      "longitudeLatitude": [
+        32.3,
+        31.26
+      ],
+      "position": [
+        34.6,
+        0,
+        9.48
+      ]
+    },
+    {
+      "id": "via-mediterranean",
+      "longitudeLatitude": [
+        18,
+        35
+      ],
+      "position": [
+        6,
+        0,
+        2
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-026",
+      "from": "port-ain-sokhna",
+      "to": "port-barcelona",
+      "via": [
+        "via-suez",
+        "via-port-said",
+        "via-mediterranean"
+      ],
+      "qualification": "schematic sea route, illustrative vessel; position unknown",
+      "measuredNavigation": false
+    },
+    {
+      "id": "route-031",
+      "from": "port-tangier",
+      "to": "port-sines",
+      "via": [],
+      "qualification": "schematic planned coastal sea route; no live position",
+      "measuredNavigation": false
+    },
+    {
+      "id": "route-034",
+      "from": "port-odesa",
+      "to": "port-sines",
+      "via": [
+        "via-mediterranean"
+      ],
+      "qualification": "schematic connection through sea corridors; omit line instead of drawing it across land",
+      "measuredNavigation": false
+    }
+  ],
+  "syntheticFixtures": {
+    "label": "Synthetic demo",
+    "snapshot": "2026-04-03T12:00:00Z",
+    "portfolio": "Cement & nitrogen fertilisers",
+    "importer": {
+      "id": "importer-demo-iberia",
+      "name": "Demo Iberia Imports",
+      "scope": "one synthetic legal importer across Portugal and Spain",
+      "eori": "not supplied"
+    },
+    "shipments": [
+      {
+        "id": "shipment-026",
+        "displayId": "SHP-026",
+        "vesselId": "vessel-demo-026",
+        "vesselName": "Demo Vessel 026",
+        "product": "Clinker",
+        "cn": "2523 10 00",
+        "classificationQualification": "synthetic example; TARIC/white-grey route pending domain confirmation",
+        "massTonnes": 18000,
+        "installationId": "installation-demo-sokhna",
+        "supplier": "Demo Sokhna Cement",
+        "customsOrigin": "Egypt",
+        "routeId": "route-026",
+        "departure": "2026-04-02",
+        "etaPlanned": "2026-04-12",
+        "transportStatus": "departed",
+        "currentPosition": null,
+        "trackingSource": "not connected",
+        "documentState": "facts extracted; technical validation recorded; verifier evidence missing",
+        "calculationState": "pending; actual route blocked by missing verification; default route needs domain review",
+        "customsState": "demo line linked; reconciliation needs review",
+        "declarationId": "declaration-demo-2026",
+        "declarationRevision": 3,
+        "financialComponents": {
+          "currency": "EUR",
+          "goodsValue": {
+            "value": 1350000,
+            "kind": "synthetic-demo-estimate"
+          },
+          "freight": {
+            "value": 90000,
+            "kind": "synthetic-demo-estimate"
+          },
+          "cbamExposure": {
+            "value": 420000,
+            "kind": "illustrative-planning-estimate-not-rule-calculation"
+          },
+          "completeLandedTotal": null,
+          "qualification": "Illustrative component estimates; incomplete cost breakdown, not an authoritative payable liability."
+        }
+      },
+      {
+        "id": "shipment-031",
+        "displayId": "SHP-031",
+        "vesselId": "vessel-demo-031",
+        "vesselName": "Demo Vessel 031",
+        "product": "Nitrogen fertilisers",
+        "cn": "classification pending",
+        "massTonnes": 6000,
+        "installationId": "installation-demo-tangier",
+        "supplier": "Demo Tangier Fertilisers",
+        "customsOrigin": "Morocco",
+        "routeId": "route-031",
+        "departurePlanned": "2026-04-08",
+        "etaPlanned": "2026-04-15",
+        "transportStatus": "planned",
+        "currentPosition": null,
+        "trackingSource": "not connected",
+        "documentState": "supplier documents requested",
+        "calculationState": "not started",
+        "customsState": "not yet linked",
+        "declarationId": "declaration-demo-2026"
+      },
+      {
+        "id": "shipment-034",
+        "displayId": "SHP-034",
+        "vesselId": "vessel-demo-034",
+        "vesselName": "Demo Vessel 034",
+        "product": "Nitrogen fertilisers",
+        "cn": "classification pending",
+        "massTonnes": 5200,
+        "installationId": "installation-demo-odesa",
+        "supplier": "Demo Odesa Fertilisers",
+        "customsOrigin": "Ukraine",
+        "routeId": "route-034",
+        "transportStatus": "planned",
+        "currentPosition": null,
+        "trackingSource": "not connected",
+        "documentState": "facts extracted; validation incomplete",
+        "calculationState": "pending",
+        "customsState": "demo mass mismatch under review",
+        "declarationId": "declaration-demo-2026"
+      }
+    ],
+    "annualScenario": {
+      "id": "scenario-finance-hypothesis",
+      "scope": "separate supplied annual hypothetical portfolio; not the sum of the three displayed example shipments",
+      "currency": "EUR",
+      "importYear": 2026,
+      "internalClose": "Q2 2026",
+      "baselineHypothesis": 40000000,
+      "improvedEvidenceHypothesis": 34000000,
+      "difference": 6000000,
+      "differencePercent": 15,
+      "interpretation": "illustrative target, not realised savings or an official obligation calculation",
+      "comparisonControls": "same annual portfolio, import period and price reference; explicit evidence eligibility and adjustment assumptions",
+      "priceReference": "import-quarter reference for 2026 obligations; no purchase-day repricing",
+      "certificateAction": "forecast and request finance review only; no executed 2026 purchase"
+    },
+    "declaration": {
+      "id": "declaration-demo-2026",
+      "label": "Annual declaration 2026",
+      "revision": 3,
+      "status": "draft",
+      "approval": "not granted",
+      "connector": "simulated",
+      "receipt": null,
+      "filingAction": "requires separate authorised declarant sign-off on exact revision",
+      "quarterlyScope": "Q2 is an internal close, not a definitive quarterly CBAM declaration"
+    },
+    "evidencePath": {
+      "shipmentId": "shipment-026",
+      "nodes": [
+        {
+          "id": "document-demo-026",
+          "type": "document",
+          "label": "Demo supplier document",
+          "source": "synthetic exhibit",
+          "version": 1,
+          "page": 2
+        },
+        {
+          "id": "extraction-demo-026",
+          "type": "extracted-facts",
+          "label": "Extracted",
+          "qualification": "not verified"
+        },
+        {
+          "id": "validation-demo-026",
+          "type": "technical-validation",
+          "label": "Technically validated",
+          "qualification": "not accredited verification"
+        },
+        {
+          "id": "verification-demo-026",
+          "type": "verification",
+          "label": "Verifier evidence missing",
+          "status": "missing"
+        },
+        {
+          "id": "calculation-demo-026",
+          "type": "calculation",
+          "label": "Draft calculation pending review",
+          "status": "pending"
+        },
+        {
+          "id": "customs-demo-026",
+          "type": "customs-reconciliation",
+          "label": "Reconciliation needs review",
+          "status": "review"
+        },
+        {
+          "id": "approval-demo-026",
+          "type": "approval",
+          "label": "Sign-off not granted",
+          "status": "pending"
+        },
+        {
+          "id": "declaration-demo-2026",
+          "type": "declaration",
+          "label": "Annual declaration draft v3",
+          "status": "draft"
+        }
+      ],
+      "edges": [
+        [
+          "document-demo-026",
+          "extraction-demo-026"
+        ],
+        [
+          "extraction-demo-026",
+          "validation-demo-026"
+        ],
+        [
+          "validation-demo-026",
+          "verification-demo-026"
+        ],
+        [
+          "verification-demo-026",
+          "calculation-demo-026"
+        ],
+        [
+          "calculation-demo-026",
+          "customs-demo-026"
+        ],
+        [
+          "customs-demo-026",
+          "approval-demo-026"
+        ],
+        [
+          "approval-demo-026",
+          "declaration-demo-2026"
+        ]
+      ],
+      "methodologyComparison": {
+        "from": "Demo rule v2",
+        "to": "Demo rule v3",
+        "qualification": "simulated methodology change, not a claim about a newly enacted rule or validated factor",
+        "affectedShipmentIds": [
+          "shipment-026",
+          "shipment-031",
+          "shipment-034"
+        ],
+        "nextStep": "review input differences, draft recalculation and required approvals; preserve previous snapshots",
+        "transportEffect": "none"
+      }
+    }
+  },
+  "typedUiEvents": [
+    {
+      "name": "workspace.open",
+      "payload": [
+        "workspaceId"
+      ]
+    },
+    {
+      "name": "entity.select",
+      "payload": [
+        "entityId",
+        "source"
+      ]
+    },
+    {
+      "name": "camera.preset",
+      "payload": [
+        "presetId"
+      ]
+    },
+    {
+      "name": "layer.select",
+      "payload": [
+        "layerId"
+      ]
+    },
+    {
+      "name": "document.open",
+      "payload": [
+        "documentId",
+        "version",
+        "page"
+      ]
+    },
+    {
+      "name": "scenario.compare",
+      "payload": [
+        "baselineId",
+        "scenarioId"
+      ]
+    },
+    {
+      "name": "review.request",
+      "payload": [
+        "artifactId",
+        "revision",
+        "role"
+      ]
+    },
+    {
+      "name": "timeline.mode",
+      "payload": [
+        "mode",
+        "time"
+      ]
+    },
+    {
+      "name": "story.chapter",
+      "payload": [
+        "chapterId"
+      ]
+    },
+    {
+      "name": "trace.open",
+      "payload": [
+        "processId"
+      ]
+    }
+  ],
+  "eventBoundary": "UI events are typed intent, not financial approval, calculation, filing or an executable command. Backend authority and acknowledged outcomes remain separate.",
+  "resolvedContradictions": [
+    "Approved direction 05 controls visual style; the original pale-terrain recommendation does not override human selection.",
+    "Use fixed geographic anchors and the same model IDs for all camera views. Artwork never defines a calibrated mesh.",
+    "A route marker may be illustrative only. No source supplies a current vessel position; never invent an AIS fix.",
+    "Remove the reference's out-of-portfolio grain example from the canonical demo; the application scope is cement/clinker and nitrogen fertilisers.",
+    "Installation photographs in artwork are representative synthetic visuals, not evidence of a surveyed supplier site.",
+    "The reference's residual Sines-size issue remains in immutable review history. Construction geometry is a legibility proposal subject to material review, not a reset of paid exploration caps.",
+    "Annual EUR 40m/EUR 34m figures are separate scenario hypotheses, not totals derived from a tiny visible shipment sample.",
+    "Layer and workspace are separate. Finance, alert and analytical tasks do not require a geographic map."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "scope": "Fresh independent image-only baseline craft diagnosis, not canonical scoring",
+  "packet": "overnight-native-01",
+  "taskToolCallId": "The synchronous Native detail critic task in this session",
+  "independentContext": true,
+  "canonicalScore": null,
+  "accepted": false,
+  "referenceCraftMet": false,
+  "verdict": "Palette, flat UI and Story argument are recognizable. Maritime rendering remains a simplified demonstration diorama rather than a premium atlas; primary shapes, surface response and physical contact are deficient.",
+  "findings": [
+    {
+      "severity": "high",
+      "surface": "terrain",
+      "evidence": ["actual-overview-central-native.png", "actual-shipment-central-native.png"],
+      "finding": "Rounded scalloped Alps, inflated green plains, repeated rounded hollows and abrupt cutout coasts read as molded material."
+    },
+    {
+      "severity": "high",
+      "surface": "maritime models",
+      "evidence": ["actual-overview-inspector-native.png", "actual-shipment-inspector-native.png", "actual-installation-central-native.png"],
+      "finding": "Planar bow, stacked block bridge, repetitive orange deck assemblies, heavy gantry beams, simple crowded sheds/silos and isolated road ending in sand look like a model kit."
+    },
+    {
+      "severity": "high",
+      "surface": "material and contact",
+      "evidence": ["actual-installation-central-native.png"],
+      "finding": "Near-black sharp shadows on featureless water dominate. Hull immersion and quay contact have little weight; roofs, painted metal and hull are insufficiently differentiated."
+    },
+    {
+      "severity": "medium-high",
+      "surface": "work framing",
+      "evidence": ["actual-shipment.png"],
+      "finding": "Endpoint models crowd or fall behind screen boundaries and controls, while the large inspector preview pushes compliance information below the fold."
+    },
+    {
+      "severity": "medium",
+      "surface": "Story",
+      "evidence": ["actual-story.png", "actual-story-central-native.png"],
+      "finding": "Strong headline, but enlarged atlas and a duplicate small installation compete with the larger installation card."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "maritime-hero",
+      "change": "Fair hull curvature/freeboard and bridge mass; resolve crane proportions and silo-conveyor-berth relationships; differentiated restrained surfaces and softer shadows.",
+      "expected": "Weighted vessel beside a comprehensible working terminal before inspecting tiny ornament.",
+      "reject": "Only added ornament, oversized gantry mass or ship-on-blue-ground appearance."
+    },
+    {
+      "id": "regional-landforms",
+      "change": "Articulated ridge-valley transitions, calmer lowlands, softer cavity fill and less cutout shoreline at unchanged geographic anchors.",
+      "expected": "Structured softly lit land rather than lumpy clay.",
+      "reject": "Extra noise, blurred/shifted coastlines or deeper hollows without structural improvement."
+    },
+    {
+      "id": "evidence-composition",
+      "change": "One installation illustration beside evidence argument on a quiet navy field; no duplicate geographic miniature.",
+      "expected": "Headline-source-missing verification reading order.",
+      "reject": "Competing illustration, lost qualifiers or oversized scenic panel."
+    }
+  ],
+  "protect": ["Navy/copper palette", "Crisp flat typography and controls", "Recognizable geographic anchors and route labels", "Strong Story headline and source document", "Synthetic/no-AIS/verification/not-sent qualifications"],
+  "limitations": ["15images inspected; full frames resized for composition and1:1 crops for detail", "No motion, interaction, legal or software acceptance conclusion", "Generated glyphs and inconsistent reference geography are not requirements"]
+}

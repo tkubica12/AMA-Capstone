@@ -1,0 +1,308 @@
+{
+  "overallRanking": {
+    "order": ["C", "A", "B"],
+    "basis": "Image-only preference across the supplied views, not an acceptance score. C wins narrowly because its working-berth receiving opening conveys something useful without B's heavier, busier handling equipment. A retains a cleaner cargo-vessel silhouette than B but leaves the shore chute apparently aimed at a closed orange cover. B adds a useful opening too, but its broader crane posts, block-like projections and repetitive hatch bars make the vessel more like a construction toy, not more like the substantial industrial ship in the concepts.",
+    "strengthOfPreference": "Clear preference for C's bounded receiving treatment; only moderate confidence in ordering A above B overall because they trade better visual restraint against better receiving-state information.",
+    "workingBerth": {
+      "overallVisualPreference": ["C", "A", "B"],
+      "receivingStateClarityOnly": ["C", "B", "A"],
+      "qualification": "The opening is a local semantic improvement, not a convincing demonstration of cargo transfer or a solved vessel."
+    },
+    "isolatedClosedCargoVessel": {
+      "rankGroups": [["A", "C"], ["B"]],
+      "exactTie": "A-vessel.png and C-vessel.png look identical; A-vessel-later.png and C-vessel-later.png also look identical. The packet reports matching SHA-256 values for each corresponding pair. No independent improvement may be credited to C in these views.",
+      "qualification": "A and C win for simpler, less crowded deck rhythm, not because their plain orange covers or skeletal cranes achieve realistic construction."
+    },
+    "referenceQuality": "None is reference-quality. All remain clean illustrative harbor dioramas with a small simplified cargo ship, generic surfaces and an underdeveloped industrial setting. C's local advantage is much smaller than the remaining concept-to-render gap."
+  },
+  "comparisonByView": [
+    {
+      "view": "Approved concept intent",
+      "images": ["intent-installation.png", "intent-story.png"],
+      "observations": [
+        "Both concepts communicate a substantial cargo vessel through a tall, volumetric hull, long articulated cargo deck, convincing superstructure-to-hull relationship and handling equipment embedded in a dense working waterfront.",
+        "The important construction cues are differentiated major assemblies, subordinate rails and access structures, clear deck and hatch edges, varied industrial materials, and strong waterline/contact integration. Merely reproducing fine lines would not reproduce this hierarchy.",
+        "The Story concept gives the vessel substantial visual weight in the waterfront composition. The installation concept retains a convincing larger port and mountainous environment behind the interface.",
+        "These are intent anchors, not surveyed engineering drawings. Literal duplication of potentially inconsistent generated components is not required."
+      ]
+    },
+    {
+      "view": "Installation overview",
+      "images": ["A-installation.png", "B-installation.png", "C-installation.png"],
+      "preference": "C narrowly preferred for local receiving logic; near tie for whole-scene craft.",
+      "A": "The silos, raised conveyor, berth, vessel and mooring relationship form an understandable illustrative installation. The vessel is slender and small beside the massive quay slab and tall silos. The orange cargo surfaces under the chute do not communicate a receiving aperture.",
+      "B": "The orange handling equipment and hatch bars are more noticeable, but the extra orange cluster draws attention without making the whole ship more convincing. The aperture benefit is difficult to read at this framing. There is no corresponding gain in hull mass, industrial scale or setting.",
+      "C": "Preserves A's quieter silhouette and introduces an opening near the chute. This is preferable when noticed, but it remains a very small intervention in the full installation.",
+      "ties": [
+        "No meaningful visible difference in shoreline, silo forms, buildings, roadway, main shore loader, quay, hull silhouette, superstructure, lighting or broad water treatment.",
+        "The enormous empty sand surface, straight road, isolated platform and limited surrounding port context give all three an explanatory model rather than a reference-grade industrial-place impression."
+      ]
+    },
+    {
+      "view": "Installation native detail",
+      "images": ["A-installation-detail.png", "B-installation-detail.png", "C-installation-detail.png"],
+      "preference": "C for the working berth. B improves the existence of a receiving opening over A but regresses the handling-equipment presentation.",
+      "A": "Thin orange posts and booms separate cleanly from the deck, but read as rudimentary crane symbols. Broad flat orange covers are easy to locate yet do not read strongly as fabricated steel. The vertical shore chute appears to end above a closed cargo surface.",
+      "B": "Thicker posts and additional side blocks create more solid equipment silhouettes but also a crowded, peg-like assembly. Hatch crossbars provide subdivisions, not a convincing mechanism. The receiving recess supplies more useful information than those bars do.",
+      "C": "The dark open compartment and upright orange panel distinguish an opened cargo area from adjacent closed covers. This makes the chute's intended destination more comprehensible while preserving clearer spacing around the cranes.",
+      "unresolved": [
+        "The recess still reads partly as a shallow dark rectangular insert; convincing internal hold volume, cover stowage and the exact chute-to-opening relationship are not resolved by this view.",
+        "The upright panel introduces a fence-like form whose identity as a supported or stowed hatch cover is not self-evident.",
+        "Hull and superstructure remain smooth, simplified masses; added hatch structure does not change that."
+      ]
+    },
+    {
+      "view": "Installation later still",
+      "images": ["A-installation-later.png", "B-installation-later.png", "C-installation-later.png"],
+      "preference": "C retains the best bounded receiving distinction; the whole-scene gap is unchanged.",
+      "observations": [
+        "The alternative angle still exposes the same slab-like quay, long loader, repeated silos and diminutive ship relationship.",
+        "A retains closed orange cargo planes beneath the shore equipment. C provides a local interruption/opening, though its interior is small and partly obscured. B's heavier orange assemblies remain conspicuously busy.",
+        "No variant gains a better hull profile, material separation, convincing industrial surroundings or materially better berth contact from this angle.",
+        "These are additional static viewpoints only. They do not establish movement, mechanical operation, temporal continuity or camera smoothness."
+      ]
+    },
+    {
+      "view": "Full Story composition",
+      "images": ["A-story.png", "B-story.png", "C-story.png"],
+      "preference": "Practical near tie at presentation scale; C's small local advantage does not materially raise whole-screen quality.",
+      "observations": [
+        "All three clearly subordinate the illustration to the large headline and light document card. The harbor reads as linked contextual illustration.",
+        "The ship sits low and relatively small against the silos, large uniform ground surface and dark water. The concepts provide a much stronger sense of a large working vessel within a developed port.",
+        "B's orange uprights and hatch grid are somewhat more conspicuous, but conspicuousness is not stronger realism or stronger explanatory value.",
+        "C's receiving opening is visible only as a modest local deck distinction. It does not fix the scene's miniature scale impression or generic material identity.",
+        "UI arrangement, text hierarchy, scene framing and background treatment show no meaningful variant-level improvement."
+      ]
+    },
+    {
+      "view": "Story native vessel/berth crop",
+      "images": ["A-story-native.png", "B-story-native.png", "C-story-native.png"],
+      "preference": "C clearly preferred for receiving-state readability; A cleaner than B for handling-equipment shape.",
+      "A": "This crop makes the closed-looking orange surface directly beneath the dark chute especially obvious. The ship has recognizable rails, a bridge and cargo bays, but the hull's stepped/faceted bands and the block-built superstructure still read like a simplified model.",
+      "B": "The open gray/dark rectangle and raised orange panel begin to explain a receiving area. However, chunky orange cylinders, squared side projections and strongly repeated pale hatch bars compete with that information. The bars make the covers resemble framed tiles or gratings more than heavy fabricated steel assemblies.",
+      "C": "The same kind of opening is easier to distinguish among quieter neighboring covers and thinner crane silhouettes. The negative space is the useful change: it supplies somewhere for the shore chute to lead rather than merely adding visible parts.",
+      "contactAndMaterials": [
+        "The mooring lines, quay fenders, hull waterline and reflections already establish proximity and some anchoring in all three. No visible contact improvement distinguishes the variants.",
+        "The fender-to-hull gap and precise contact are not clear enough to certify a properly berthed vessel. Reflections alone do not establish physical contact.",
+        "Dark hull, orange covers, white accommodation, pale concrete and gray silos are separated by color, but the surfaces have similarly clean, generic responses. The orange equipment can read as wood or molded plastic rather than painted steel.",
+        "The bright striped roof pattern and broad soft water reflections draw attention without supplying the missing construction or material hierarchy."
+      ]
+    },
+    {
+      "view": "Isolated closed-cargo vessel",
+      "images": ["A-vessel.png", "B-vessel.png", "C-vessel.png"],
+      "rankGroups": [["A", "C"], ["B"]],
+      "AandC": "Exact visual tie. The long hull, aft bridge, repeated orange cargo covers and lightly drawn crane booms communicate a cargo-vessel category efficiently at this small native UI size. They remain a simplified symbol with plain slab covers, thin generic cranes and weak material identity.",
+      "B": "The heavier, more clustered crane posts and hatch subdivisions make the deck busier and more toy-like. The framing around the covers slightly improves bay-edge separation, but no clear gain in cargo capacity, heavy steel construction or handling mechanism survives at this size.",
+      "importantSeparation": "There is no open receiving-state benefit to credit in these closed-cargo views. C's berth improvement must not be counted as an isolated-vessel improvement."
+    },
+    {
+      "view": "Isolated closed-cargo vessel later still",
+      "images": ["A-vessel-later.png", "B-vessel-later.png", "C-vessel-later.png"],
+      "rankGroups": [["A", "C"], ["B"]],
+      "observations": [
+        "A and C remain exactly tied in the supplied images.",
+        "The more end-on angle preserves A/C's simple bay rhythm. B's posts, projections and grid-marked covers become a denser small-scale assembly, not a more substantial ship.",
+        "All share essentially the same hull, bridge, bow, water and reflection treatment; the primary-form and material deficits are unchanged.",
+        "This second still supplies viewpoint coverage, not motion evidence."
+      ]
+    }
+  ],
+  "meaningfulDelta": [
+    {
+      "difference": "Open receiving area beneath the shore chute",
+      "comparison": "C over A; B also improves this aspect over A",
+      "meaningful": true,
+      "magnitude": "Bounded, modest",
+      "evidence": ["A-story-native.png", "B-story-native.png", "C-story-native.png", "A-installation-detail.png", "C-installation-detail.png"],
+      "reason": "A dark interior bounded by deck edges and an upright cover-like panel distinguishes an open cargo state from a closed surface. It improves the causal reading of shore equipment leading toward a ship's cargo space.",
+      "limit": "It does not yet establish a convincing deep hold, an unambiguous supported/stowed cover, actual cargo flow or correct machinery."
+    },
+    {
+      "difference": "Framing and subdivision of B's closed covers",
+      "comparison": "B versus A/C",
+      "meaningful": false,
+      "magnitude": "At most a slight local edge-legibility benefit, not a net realism improvement",
+      "evidence": ["B-story-native.png", "B-vessel.png", "B-vessel-later.png"],
+      "reason": "The outer framing helps separate some deck surfaces, but the strong repeated bars add a tiled/grid-like pattern without enough visible thickness, joint logic or differentiated material response to convey convincing hatch fabrication."
+    },
+    {
+      "difference": "Heavier B crane assemblies",
+      "comparison": "B versus A/C",
+      "meaningful": false,
+      "magnitude": "More conspicuous, with a negative craft tradeoff",
+      "evidence": ["B-installation-detail.png", "B-story-native.png", "B-vessel.png"],
+      "reason": "The posts look more solid but not more mechanically legible. Their peg-like cylinders and abrupt blocks strengthen the construction-toy impression. This is not a primary vessel-form improvement."
+    },
+    {
+      "difference": "Whole-scene and primary vessel form",
+      "comparison": "A versus B versus C",
+      "meaningful": false,
+      "magnitude": "No meaningful visible delta",
+      "reason": "Hull mass, bridge proportions, vessel-to-quay scale, surrounding port development, lighting, water contact and material identities remain effectively unchanged. The variants cannot be distinguished as different quality levels on these dominant dimensions."
+    }
+  ],
+  "regressions": [
+    {
+      "variant": "B",
+      "relativeTo": ["A", "C"],
+      "finding": "Chunkier orange crane posts and block-like side additions crowd the deck and strengthen a toy-kit impression.",
+      "where": ["B-installation-detail.png", "B-story-native.png", "B-vessel.png", "B-vessel-later.png"],
+      "severity": "Moderate local craft regression; insufficient to erase its receiving-state improvement over A, but sufficient to reject B as the preferred complete variant."
+    },
+    {
+      "variant": "B",
+      "relativeTo": ["A", "C"],
+      "finding": "Repeated hatch bars replace broad cargo surfaces with a conspicuous grid. This adds texture-like busyness without resolving steel construction.",
+      "where": ["B-story-native.png", "B-vessel.png", "B-vessel-later.png"],
+      "severity": "Small to moderate; clearest in native detail and isolated views."
+    },
+    {
+      "variant": "C",
+      "relativeTo": ["A"],
+      "finding": "The upright orange cover-like panel introduces some fence-like ambiguity. The area is less visually calm, but the receiving-state information is useful enough to justify the bounded addition.",
+      "where": ["C-story-native.png", "C-installation-detail.png"],
+      "severity": "Small local tradeoff, not a net rejection of C's opening."
+    },
+    {
+      "variant": "C",
+      "relativeTo": ["A"],
+      "finding": "No isolated closed-cargo-vessel regression or improvement: both supplied frame pairs are tied.",
+      "where": ["A-vessel.png", "C-vessel.png", "A-vessel-later.png", "C-vessel-later.png"],
+      "severity": "None."
+    }
+  ],
+  "retainRecommendation": {
+    "decision": "Retain only a bounded part",
+    "preferredSource": "C",
+    "retain": [
+      "The working-berth distinction between an open receiving compartment and adjacent closed cargo surfaces.",
+      "The clearer negative space beneath the shore chute, with the opening and cover treatment still requiring refinement."
+    ],
+    "doNotPromote": [
+      "Do not promote any whole variant as reference-quality or visually complete.",
+      "Do not retain B's heavier crane posts, block additions or repeated cover bars merely because they contain more visible parts.",
+      "Do not claim an isolated closed-vessel improvement from C; its supplied vessel frames tie A exactly."
+    ],
+    "fallbackIfAWholeSnapshotMustBeChosen": "Choose C provisionally, because it contains the best local state distinction without B's conspicuous handling-equipment regression. This is a least-problematic work-in-progress choice, not whole-scene acceptance.",
+    "why": "The receiving aperture changes what the viewer can understand. The other main differences mostly change busyness. The dominant form, scale, material and environmental shortcomings persist in all three."
+  },
+  "remainingBlockers": [
+    {
+      "priority": 1,
+      "area": "Primary vessel form and industrial scale",
+      "evidence": ["intent-story.png", "intent-installation.png", "A-story-native.png", "C-installation.png"],
+      "blocker": "The vessel reads as a narrow, shallow-bodied model alongside very massive quay and silo forms. The broad faceted hull bands, simple bow/foredeck and stacked accommodation blocks lack the concepts' substantial cargo-ship mass and proportion hierarchy. Fine hatch detail cannot solve this."
+    },
+    {
+      "priority": 2,
+      "area": "Cargo/deck/handling construction",
+      "evidence": ["A-story-native.png", "B-story-native.png", "C-story-native.png"],
+      "blocker": "Neither plain orange slabs nor gridded orange tiles convincingly explain fabricated hatch covers, coamings, mechanisms and working deck clearances. A/C cranes are skeletal symbols; B cranes are heavier toy-like symbols. Their defining assemblies and connections are still insufficiently differentiated."
+    },
+    {
+      "priority": 3,
+      "area": "Receiving and transfer",
+      "evidence": ["C-installation-detail.png", "C-story-native.png", "C-installation-later.png"],
+      "blocker": "C improves the existence of an opening, but its depth, interior, upright panel identity and relation to the chute remain weak. The shore-to-ship route is diagrammatically understandable but the final receiving interface is not convincingly constructed."
+    },
+    {
+      "priority": 4,
+      "area": "Material identity",
+      "evidence": ["B-story-native.png", "C-story-native.png", "intent-story.png"],
+      "blocker": "Color coding does most of the material work. Orange equipment and covers can read as wood/plastic, bridge surfaces as white blocks, and silos as repeated clean cylinders. Painted steel, concrete, rubber and cargo surfaces need distinct visual responses rather than universal microdetail."
+    },
+    {
+      "priority": 5,
+      "area": "Contact and integration",
+      "evidence": ["C-story-native.png", "C-installation-detail.png", "C-vessel.png"],
+      "blocker": "Moorings, fenders, waterline and reflections supply useful anchors, but do not yet give the strong weight, berth contact and locally convincing water interaction of the concepts. No variant visibly advances this."
+    },
+    {
+      "priority": 6,
+      "area": "Whole-scene craft and reference gap",
+      "evidence": ["intent-installation.png", "intent-story.png", "A-story.png", "B-story.png", "C-story.png"],
+      "blocker": "The models occupy an isolated concrete platform beside a largely empty uniform landscape. The concepts derive much of their credibility from developed port surroundings, terrain relief, environmental layering and a visually important ship. These are structural composition and scale differences, not a resolution problem."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "Resolve major hull/deck/superstructure proportions and the vessel-to-quay relationship before adding further small parts.",
+      "visibleSuccessCondition": "At full Story size, the ship should immediately read as a substantial cargo vessel rather than a small model attached to a silo demonstration. Its primary silhouette and mass must carry this without hatch gridlines."
+    },
+    {
+      "priority": 2,
+      "action": "Keep C's receiving-state distinction, then clarify the open hold's depth and rim, the cover's supported stowed position and the chute endpoint.",
+      "visibleSuccessCondition": "Both native detail and the alternate installation angle should show an unambiguous opening with interior volume and a clear destination for the shore chute. Do not imply verified transfer operation from that visual result."
+    },
+    {
+      "priority": 3,
+      "action": "Replace the thin-stick versus thick-peg crane choice with a coherent assembly hierarchy: recognizable pedestal, machinery body, boom, pivot and suspended line, with restrained supporting detail.",
+      "visibleSuccessCondition": "Handling machinery should look constructed and proportionate at its actual UI size, with readable spaces between assemblies. More cylinders or blocks alone do not satisfy this."
+    },
+    {
+      "priority": 4,
+      "action": "Give closed hatch covers restrained, credible edges, thickness and joints rather than B's dominant repeated grid pattern.",
+      "visibleSuccessCondition": "Covers should read as heavy fitted steel assemblies at both native vessel size and close crop, not as wood panels, floor tiles or gratings."
+    },
+    {
+      "priority": 5,
+      "action": "Differentiate the major material families through surface response, local tonal variation and contact shading; avoid uniform noise or indiscriminate weathering.",
+      "visibleSuccessCondition": "Painted metal, concrete, rubber and water should remain identifiable without relying solely on their colors."
+    },
+    {
+      "priority": 6,
+      "action": "Strengthen berth/contact legibility and the surrounding industrial-place hierarchy while retaining clear business-content presentation.",
+      "visibleSuccessCondition": "The ship should feel supported by water and related to an actual berth within a port, rather than floating beside a clean isolated plinth. Full-screen craft must improve, not only a diagnostic crop."
+    }
+  ],
+  "inspectedImages": [
+    "intent-installation.png",
+    "intent-story.png",
+    "A-installation.png",
+    "A-installation-detail.png",
+    "A-installation-later.png",
+    "A-story.png",
+    "A-story-native.png",
+    "A-vessel.png",
+    "A-vessel-later.png",
+    "B-installation.png",
+    "B-installation-detail.png",
+    "B-installation-later.png",
+    "B-story.png",
+    "B-story-native.png",
+    "B-vessel.png",
+    "B-vessel-later.png",
+    "C-installation.png",
+    "C-installation-detail.png",
+    "C-installation-later.png",
+    "C-story.png",
+    "C-story-native.png",
+    "C-vessel.png",
+    "C-vessel-later.png"
+  ],
+  "limitations": [
+    "The evidentiary review inspected only packet.json and all 23 supplied PNGs in overnight-hold-blind-01, using the image-view tool. No source code, variant mapping, neighboring evidence, history, prior judgments or builder rationale was inspected.",
+    "The images are stills. Later frames provide another deterministic viewpoint, not motion, continuity, functionality, performance, engineering correctness, accessibility or human-acceptance evidence.",
+    "The isolated vessel canvases are intentionally small native UI views. I did not treat their lower absolute pixel dimensions as a defect or assume hidden details would be legible in use.",
+    "The full Story and intent frames are downsampled; native crops were used to distinguish genuine construction changes from whole-screen visibility. A benefit apparent in a crop was not automatically credited at presentation scale.",
+    "The supplied concept images establish visual intent rather than literal engineering requirements. No real capacity, vessel dimensions or actual equipment correctness can be derived from these images.",
+    "Exact A/C isolated-frame identity is supported by direct visual inspection and matching hashes reported in packet.json; other ties describe visible quality equivalence, not a claim of byte identity.",
+    "No numeric acceptance rubric or human approval was supplied for this bounded judgment. Ranking expresses comparative visual preference, not completion or a passing threshold."
+  ],
+  "confidence": {
+    "overall": "High for the bounded retention recommendation and the substantial remaining reference-quality gap; moderate for the total A-versus-B ordering.",
+    "highConfidenceFindings": [
+      "C's berth opening adds useful receiving-state information relative to A.",
+      "B's added grid pattern and heavier orange equipment are not a net realism upgrade.",
+      "A and C tie in both isolated closed-vessel frame pairs.",
+      "The major hull, scale, material, contact and whole-scene deficits remain across all variants."
+    ],
+    "uncertainties": [
+      "Exact hold depth, chute endpoint clearance and hatch mechanism cannot be resolved confidently from the available perspectives.",
+      "A and B trade cleanliness against receiving-state information; weighting transfer explanation alone would place B above A.",
+      "Full Story-scale differences are small enough that none warrants a claim of meaningful whole-scene quality advancement."
+    ]
+  }
+}

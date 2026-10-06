@@ -1,0 +1,6 @@
+{
+  "originalChecker": "overnight-preview-check-13.mjs",
+  "originalOutput": "overnight-13-preview",
+  "issue": "First checker reused DPR2-only diagnostic canvasRect multiplication in the addedDPR1fixture; PNGs and render conditions were actualDPR1, but canvasRect metadata was incorrectly doubled. Original checker/output retained unchanged.",
+  "correction": "Read actual devicePixelRatio for screenorigin and canvas.width/height for physicaldimensions, then assert against actualPNG IHDR dimensions. Re-execute fullpreview with unchangedartifact into a newdirectory; no historical metadata rewrite."
+}

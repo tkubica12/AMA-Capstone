@@ -1,0 +1,43 @@
+{
+  "scope": "Exact pixel attribution of the candidate12 route difference to dirty-tile packing in unchanged source10.",
+  "probeReportSha256": "a7962781a47b89bee154d54b6676ab4fb5d38f36b0c8cc998d545b74ac40c847",
+  "crop": [
+    3158,
+    368,
+    574,
+    360
+  ],
+  "comparisons": [
+    {
+      "left": "all",
+      "right": "inspector",
+      "pixels": 7934,
+      "maxChannel": 17
+    },
+    {
+      "left": "all",
+      "right": "source10",
+      "pixels": 77,
+      "maxChannel": 40
+    },
+    {
+      "left": "inspector",
+      "right": "source10",
+      "pixels": 8010,
+      "maxChannel": 40
+    },
+    {
+      "left": "all",
+      "right": "candidate12",
+      "pixels": 8010,
+      "maxChannel": 40
+    },
+    {
+      "left": "inspector",
+      "right": "candidate12",
+      "pixels": 77,
+      "maxChannel": 40
+    }
+  ],
+  "limitation": "Does not explain historical candidate14, text-only Story differences or every GPU arithmetic difference."
+}

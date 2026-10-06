@@ -1,0 +1,404 @@
+{
+  "scope": "Supplemental rendering-cost diagnostic; pixel-exact limited instancing, but no demonstrated overall cost repair and no promotion",
+  "savedAt": "2026-10-05T22:07:46.915Z",
+  "accepted": false,
+  "productionChanged": false,
+  "publishedCheckpointUnchanged": "20261005-receiving-hold",
+  "canonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "productionSourceChecks": [
+    {
+      "file": "app.mjs",
+      "sha256": "211b18ccb22e597f1925a71ce674470a9083284a33b48073de8369635a9abc09"
+    },
+    {
+      "file": "berth-detail.mjs",
+      "sha256": "9765bcf1072264e50d65b3b1eb4c095e7d23f4951a7c21ef84108dba9eb692dc"
+    },
+    {
+      "file": "elevation-grid.json",
+      "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+    },
+    {
+      "file": "elevation-regional-grid.json",
+      "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+    },
+    {
+      "file": "elevation.mjs",
+      "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+    },
+    {
+      "file": "index.html",
+      "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+    },
+    {
+      "file": "mesh-topology.mjs",
+      "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+    },
+    {
+      "file": "miniatures.mjs",
+      "sha256": "3b7ee448925cac409e96495b96ce055d378cb2f49b40d25ee347704b34a5a8b9"
+    },
+    {
+      "file": "model.mjs",
+      "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+    },
+    {
+      "file": "motion.mjs",
+      "sha256": "dc3bcd30fe8597639f8386f633e5727d7a1287458b7b1b3f3d38805efc7ad3ea"
+    },
+    {
+      "file": "preview-layout.mjs",
+      "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+    },
+    {
+      "file": "spatial-geometry.mjs",
+      "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+    },
+    {
+      "file": "styles.css",
+      "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+    },
+    {
+      "file": "terminal-ground.mjs",
+      "sha256": "bbef589e34043646aa0ad0e018b125808ae39c49ded13219ed1d5ca4487d7d4a"
+    },
+    {
+      "file": "terrain-data.mjs",
+      "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+    },
+    {
+      "file": "unavailable-world.mjs",
+      "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+    },
+    {
+      "file": "vessel-contract.mjs",
+      "sha256": "9635729379b9bf3af501bc885ed06c23e06beb66afa348dff00646adddda7f0d"
+    },
+    {
+      "file": "views.mjs",
+      "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+    },
+    {
+      "file": "water-reflection.mjs",
+      "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+    },
+    {
+      "file": "waterway-geometry.mjs",
+      "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+    },
+    {
+      "file": "world.mjs",
+      "sha256": "d8044c21e861eeb7c1c5d8844d3e546105cfb7b38d4fc0ed85da147cb945df1f"
+    }
+  ],
+  "effectiveArtifactManifests": [
+    {
+      "attempt": "01",
+      "variant": "control",
+      "file": "diagnostics\\01\\control\\effective-artifact-files.json",
+      "sha256": "044f28cf5a7de9b3975850631c9a4027976a3259bb996ab89a85051be3acea24"
+    },
+    {
+      "attempt": "01",
+      "variant": "batched",
+      "file": "diagnostics\\01\\batched\\effective-artifact-files.json",
+      "sha256": "9ac5323e19a50ecca40020b5c594f8d4a7a3cc9f3da8db8f52e24f775d12848a"
+    },
+    {
+      "attempt": "02",
+      "variant": "control",
+      "file": "diagnostics\\02\\control\\effective-artifact-files.json",
+      "sha256": "044f28cf5a7de9b3975850631c9a4027976a3259bb996ab89a85051be3acea24"
+    },
+    {
+      "attempt": "02",
+      "variant": "batched",
+      "file": "diagnostics\\02\\batched\\effective-artifact-files.json",
+      "sha256": "2ba8d1e8d4bb0e5b962c59605f9d3f8964638c40ec303d4c03b25f45283f181e"
+    },
+    {
+      "attempt": "03",
+      "variant": "control",
+      "file": "diagnostics\\03\\control\\effective-artifact-files.json",
+      "sha256": "044f28cf5a7de9b3975850631c9a4027976a3259bb996ab89a85051be3acea24"
+    },
+    {
+      "attempt": "03",
+      "variant": "batched",
+      "file": "diagnostics\\03\\batched\\effective-artifact-files.json",
+      "sha256": "00a5eea641bdde43f28fa0f4d9dab528c322cf9ceb73d54520d05c24b4d99722"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "01",
+      "result": "NOT_PIXEL_EQUIVALENT",
+      "districtMeshes": [
+        86,
+        33
+      ],
+      "instances": 63,
+      "changedRawFrames": 6,
+      "pixels": "3 changed pixels in each installation sample;32-33 in Story, maximum33channel units. All controls match prior candidate and repeats are exact. Small magnitude is not an equivalence claim."
+    },
+    {
+      "id": "02",
+      "result": "NOT_PIXEL_EQUIVALENT",
+      "districtMeshes": [
+        86,
+        38
+      ],
+      "instances": 55,
+      "changedRawFrames": 3,
+      "pixels": "Keeping gutters and vents individual removes most differences, but installationtime12 has2 changed pixels and Storytime0 has6, maximum15channel units. Geometric ray probe locates door/window/beam-support edges and receiver surfaces; GPU arithmetic/root cause is not proven."
+    },
+    {
+      "id": "03",
+      "result": "EXACT_FOR_NINE_NATIVE_SAMPLES",
+      "districtMeshes": [
+        86,
+        68
+      ],
+      "instances": 20,
+      "changedRawFrames": 0,
+      "pixels": "Only flat painted markings are instanced. All9 raw native samples match same-run control and historical fine-shadow candidate exactly. No claim of all-view/full-cycle image equivalence."
+    }
+  ],
+  "evidence": {
+    "rawNativeFrames": 54,
+    "fullPageFrames": 18,
+    "exactRawRepeats": 18,
+    "actualGroundConfigurations": 30,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 2,
+    "supportChecksPerCoastalConfiguration": {
+      "foundationCorners": 12,
+      "buildingOrTankCorners": 24,
+      "roadSamples": 39
+    },
+    "freshVisualCritic": "NOT_RUN: diagnostic only; final native pixels exactly match prior reviewed candidate, but original criticism is not reused as integrated approval.",
+    "fullFrozenCycle": "NOT_RUN: performance repair not established",
+    "integratedLifecycle": "NOT_RUN"
+  },
+  "performance": {
+    "method": "ABBA native DPR2 moving insets/atlas/Story, source07 vs coastal4096 with pixel-exact paint-only instancing. No capture or recording while profiling. Shared-host observations, not causal equivalence or comfort; comparisons with earlier profiling sessions do not isolate an instancing effect.",
+    "trials": [
+      {
+        "variant": "control",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 176,
+          "p50": 33.20000000000073,
+          "p95": 50,
+          "max": 67
+        },
+        "miniature": {
+          "samples": 140,
+          "p50": 33.39999999999782,
+          "p95": 50,
+          "max": 67
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "control",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 102,
+          "p50": 50,
+          "p95": 83.30000000000291,
+          "max": 116.70000000000073
+        },
+        "miniature": {
+          "samples": 60,
+          "p50": 83.20000000000073,
+          "p95": 116.70000000000073,
+          "max": 133.39999999999782
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "control",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 195,
+          "p50": 16.900000000001455,
+          "p95": 49.900000000001455,
+          "max": 50.099999999998545
+        },
+        "miniature": {
+          "samples": 142,
+          "p50": 33.39999999999782,
+          "p95": 49.900000000001455,
+          "max": 50.099999999998545
+        },
+        "activeModels": 1
+      },
+      {
+        "variant": "candidate",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 115,
+          "p50": 33.5,
+          "p95": 83.19999999999891,
+          "max": 100.10000000000036
+        },
+        "miniature": {
+          "samples": 109,
+          "p50": 49.79999999999927,
+          "p95": 83.19999999999891,
+          "max": 100.10000000000036
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 109,
+          "p50": 49.900000000001455,
+          "p95": 83.30000000000291,
+          "max": 99.69999999999709
+        },
+        "miniature": {
+          "samples": 64,
+          "p50": 66.79999999999927,
+          "p95": 100.20000000000073,
+          "max": 116.70000000000073
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 141,
+          "p50": 33.400000000001455,
+          "p95": 50.10000000000218,
+          "max": 66.5
+        },
+        "miniature": {
+          "samples": 125,
+          "p50": 33.5,
+          "p95": 50.10000000000218,
+          "max": 66.5
+        },
+        "activeModels": 1
+      },
+      {
+        "variant": "candidate",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 89,
+          "p50": 66.5,
+          "p95": 83.40000000000146,
+          "max": 99.89999999999964
+        },
+        "miniature": {
+          "samples": 86,
+          "p50": 66.59999999999945,
+          "p95": 83.40000000000146,
+          "max": 99.89999999999964
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 101,
+          "p50": 50,
+          "p95": 83.29999999999927,
+          "max": 116.89999999999964
+        },
+        "miniature": {
+          "samples": 65,
+          "p50": 66.80000000000109,
+          "p95": 100.20000000000073,
+          "max": 116.89999999999964
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 197,
+          "p50": 16.799999999999272,
+          "p95": 50,
+          "max": 66.70000000000073
+        },
+        "miniature": {
+          "samples": 134,
+          "p50": 33.39999999999782,
+          "p95": 50.10000000000218,
+          "max": 66.70000000000073
+        },
+        "activeModels": 1
+      },
+      {
+        "variant": "control",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 115,
+          "p50": 49.899999999999636,
+          "p95": 66.90000000000146,
+          "max": 83.39999999999964
+        },
+        "miniature": {
+          "samples": 103,
+          "p50": 50,
+          "p95": 66.90000000000146,
+          "max": 83.39999999999964
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "control",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 105,
+          "p50": 50,
+          "p95": 66.90000000000146,
+          "max": 116.59999999999854
+        },
+        "miniature": {
+          "samples": 62,
+          "p50": 66.89999999999964,
+          "p95": 116.59999999999854,
+          "max": 116.69999999999891
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "control",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 226,
+          "p50": 16.700000000000728,
+          "p95": 33.70000000000073,
+          "max": 50.20000000000073
+        },
+        "miniature": {
+          "samples": 137,
+          "p50": 33.39999999999782,
+          "p95": 50.10000000000218,
+          "max": 50.20000000000073
+        },
+        "activeModels": 1
+      }
+    ],
+    "observation": "After paint-only instancing, installation browserp95 control50/66.9ms versus candidate83.2/83.4; movingroute83.3/66.9 versus83.3/83.3; Story49.9/33.7 versus50.1/50.0. Installation moving cost is still adverse. Earlier unbatched-session values differ substantially, so the two sessions do not isolate a causal batching benefit. No parity or comfort claim."
+  },
+  "reconstruction": "Copy base-deployment and overlay all modules named in diagnostics/<attempt>/<variant>/report parent sources. Each effective inventory includes the added coastal module and exported world helper. Every original capture/classifier/probe/profile adapter remains in its own evidence directory.",
+  "next": "Stop blind draw-count micro-optimization. Instrument separate CPU scene submission, reflection submission and2D canvas copying, and use nonblocking WebGL elapsed-time queries only if the normal supported extension is available. Compare source07 with the identical-look coastal candidate at nativeDPR2, no recording/capture. Report unsupported/disjoint GPU timing and observer overhead explicitly. Establish the expensive stage before choosing a remedy such as bounded shadow coverage at unchanged world-space texel density.",
+  "integrationCaveat": "Before adopting any new InstancedMesh in miniatures, add actual instance-resource disposal checks. Current MiniatureViews release disposes geometries/materials but not each InstancedMesh; installed Three WebGLObjects deletes instanceMatrix/instanceColor attributes on the mesh dispose event. This coupled resource concern has not been repaired or measured in production here.",
+  "limitations": [
+    "All21 production source files remain source07. No live snapshot, staging, commit or push.",
+    "Unresolved older image differences are not explained by this new attribution. Whole-scene concept craft remains unmet.",
+    "Canonical run, frozen thresholds and human approval boundary are unchanged."
+  ]
+}

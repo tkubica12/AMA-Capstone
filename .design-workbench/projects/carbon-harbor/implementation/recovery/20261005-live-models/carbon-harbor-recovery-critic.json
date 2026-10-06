@@ -1,0 +1,37 @@
+{
+  "scope": "Supplemental component critique, not canonical acceptance",
+  "candidate": "carbon-harbor-recovery-20261005-c",
+  "requestedModel": "gpt-6-astra",
+  "requestedReasoningEffort": "high",
+  "reviewerContext": "Fresh task context with approved reference images and candidate output only; no source, builder rationale or previous scores",
+  "inspectedImages": ["reference-2.png", "reference-7.png", "recovery-approved-direction.png", "ship-closeup.png", "port-closeup.png", "shipment.png", "installation.png", "overview.png", "story-evidence.png"],
+  "videoInspected": false,
+  "findings": [
+    {
+      "priority": 1,
+      "observation": "Terrain lacks convincing dimensional hierarchy. Continental interiors look softly mottled and nearly flat; bright fine-grained water detail dominates subdued relief.",
+      "suggestion": "Test a more oblique camera, stronger large-scale relief and restrained water highlights.",
+      "statusAfterReview": "Open. Approved camera/terrain boundaries preserved. Earlier aggressive global relief experiment exceeded the existing refinement budget and was reverted rather than raising the limit."
+    },
+    {
+      "priority": 2,
+      "observation": "Port lacks industrial integration and hero presence. Facility sits on a rectangular slab beside an uninterrupted diagonal shoreline with empty land behind; silos, sheds and cranes do not visibly form a material-handling network.",
+      "suggestion": "Add a conveyor-to-silo-to-berth arrangement, service apron/access road and tighter model framing.",
+      "statusAfterReview": "Candidate d adds linked collection/loading conveyors, loading spout, access road/apron and projected-bounds camera fitting. Changes require fresh capture and have not received another independent judgment."
+    },
+    {
+      "priority": 3,
+      "observation": "Vessel detailing remains elementary: broad faceted hull bands, box-shaped bridge and uniformly brown hatch/crane surfaces dominate.",
+      "suggestion": "Refine hull curvature and sheer, hatch/deck separation, bridge/rail/crane details and restrained material variation; no invented underway wake.",
+      "statusAfterReview": "Candidate d smooths hull bevel segmentation. Broader silhouette/material limitation remains open."
+    },
+    {
+      "priority": 4,
+      "observation": "Operational map loses selected-shipment hierarchy: overview dashed route barely visible; shipment endpoints near boundaries and no discernible connecting route.",
+      "suggestion": "Frame endpoints in unobscured map area and increase schematic route contrast/width without implying live tracking.",
+      "statusAfterReview": "Open. Canonical route paths and camera presets unchanged."
+    }
+  ],
+  "positiveFindings": "Navy/cyan interface, amber accents, recognizable ship/port silhouettes and cast shadows meet the direction. Illustrative-site, synthetic-source and unknown-position disclosures remain visible.",
+  "limitations": "Reviewer did not watch the motion video. Pixel/time checks support real rendering activity, not perceived fluidity. Candidate is not visually accepted."
+}

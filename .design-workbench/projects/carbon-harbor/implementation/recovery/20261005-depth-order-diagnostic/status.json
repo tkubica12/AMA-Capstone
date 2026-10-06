@@ -1,0 +1,189 @@
+{
+  "scope": "Rejected supplemental diagnostic candidate; production remains checkpoint13",
+  "savedAt": "2026-10-05T13:00:07.795Z",
+  "accepted": false,
+  "sourceBuild": "six-hour-14-depth-order",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "changes": [
+    "Opaque terrain before water; strict atlas-water depth comparison preserves equal-depth shorelines",
+    "No geometry, material-lighting, resolution, camera, inset-rendering or route-depth changes"
+  ],
+  "evidence": {
+    "unitTestsPassed": 28,
+    "totalFrames": 56,
+    "frozenFrames": 27,
+    "smokeViews": 20,
+    "all56DecodedRgbFramesIdenticalToCheckpoint13": false,
+    "identicalFrames": 53,
+    "differences": [
+      {
+        "file": "view-route-simulation-keyframes.png",
+        "width": 1920,
+        "height": 1080,
+        "oldPngSha256": "38201c3f58cbfb139517537a92a7e5caa72ec85410d6093cfc378f3610bb04d4",
+        "newPngSha256": "8d8492fc9633c04fb1d2474548cc45d30b667b49ae4a042175881325e7417976",
+        "decodedRgbIdentical": false,
+        "changedBounds": [
+          1661,
+          225,
+          1804,
+          329
+        ]
+      },
+      {
+        "file": "native-spatial-presentation-business-stakes.png",
+        "width": 3840,
+        "height": 2160,
+        "oldPngSha256": "5e057aa14e5eaf9c2084e28caad1ddf5eb1f9321481a0bde75b9946d9cb25eb7",
+        "newPngSha256": "65c760ad5390663076b09147b3e72ef097bb0f258f668607d73e2da604e27d16",
+        "decodedRgbIdentical": false,
+        "changedBounds": [
+          278,
+          612,
+          1559,
+          933
+        ]
+      },
+      {
+        "file": "native-technical-process-trace.png",
+        "width": 3840,
+        "height": 2160,
+        "oldPngSha256": "b915fa31c43a080cbd93df139979a81ba36911dae4c9138764f0e1b00232988d",
+        "newPngSha256": "662ee10b8484444ad02e1be69df40ee2fe3bbda6bd9ede3733902f3496749bf9",
+        "decodedRgbIdentical": false,
+        "changedBounds": [
+          94,
+          1211,
+          95,
+          1212
+        ]
+      }
+    ],
+    "changedDeployableFiles": [
+      "build.json",
+      "world.mjs"
+    ],
+    "preview": {
+      "vesselPixelsPresentAfterTransitions": true,
+      "rehearsalRouteAndLayerRestoration": true,
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "storySingleLinkedModel": true,
+      "storyMotionPauseAndReducedMotion": true,
+      "storySourceUnobstructed": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    },
+    "gpuObservations": [
+      {
+        "variant": "control",
+        "atlas": {
+          "count": 120,
+          "medianGpuMs": 29.223228,
+          "p95GpuMs": 31.669166,
+          "meanGpuMs": 28.646003500000006
+        },
+        "inset": {
+          "count": 120,
+          "medianGpuMs": 0.169947,
+          "p95GpuMs": 0.519166,
+          "meanGpuMs": 0.25018635000000006
+        }
+      },
+      {
+        "variant": "early-ground",
+        "atlas": {
+          "count": 120,
+          "medianGpuMs": 22.31578,
+          "p95GpuMs": 25.663801,
+          "meanGpuMs": 21.959672633333334
+        },
+        "inset": {
+          "count": 120,
+          "medianGpuMs": 0.164479,
+          "p95GpuMs": 0.444634,
+          "meanGpuMs": 0.22748974166666663
+        }
+      },
+      {
+        "variant": "early-ground",
+        "atlas": {
+          "count": 120,
+          "medianGpuMs": 22.914739,
+          "p95GpuMs": 25.700312,
+          "meanGpuMs": 22.82747596666666
+        },
+        "inset": {
+          "count": 120,
+          "medianGpuMs": 0.17125,
+          "p95GpuMs": 0.427916,
+          "meanGpuMs": 0.23119977500000002
+        }
+      },
+      {
+        "variant": "control",
+        "atlas": {
+          "count": 120,
+          "medianGpuMs": 28.328072,
+          "p95GpuMs": 32.90552,
+          "meanGpuMs": 28.456620258333324
+        },
+        "inset": {
+          "count": 120,
+          "medianGpuMs": 0.159322,
+          "p95GpuMs": 0.414478,
+          "meanGpuMs": 0.22090286666666667
+        }
+      }
+    ],
+    "performance": [
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 1,
+        "p95": 16.800000000000182,
+        "max": 33.5
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 1,
+        "p95": 33.30000000000018,
+        "max": 33.400000000000546
+      },
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 2,
+        "p95": 16.899999999999636,
+        "max": 41.79999999999927
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 2,
+        "p95": 41.599999999999454,
+        "max": 42.100000000000364
+      }
+    ]
+  },
+  "retainedDiagnostics": [
+    "First timing trial invalid: deterministic capture froze miniature animation before measurement. The adapter was repaired; production animation was not broken.",
+    "Terrain-first with default inclusive water depth changed coastline pixels. Original captures and red pixel overlays retained.",
+    "Strict water depth restored exact RGB pixels in three initial native-DPR2 comparison views; ordinary ABBA frame intervals showed no clear improvement.",
+    "Separate ABBA GPU queries measured approximately28.5ms control versus22.4ms candidate per atlas render, with120 samples per trial and no disjoint queries. Inset queries are per tile, not per complete frame.",
+    "Integrated56-frame comparison has53 exact RGB matches and3 differences. One difference is a single pixel; others include inset or scene areas. Cause is unresolved, not assumed to be harmless or caused by draw order.",
+    "Production changes were reverted before the deadline. Candidate source, measurements, images and all failed attempts remain retained without becoming the latest gallery snapshot."
+  ],
+  "limitations": [
+    "GPU query instrumentation is not an ordinary pacing or human-comfort measurement",
+    "No claim of improved end-to-end frame pacing; shared-host observations vary",
+    "All checkpoint13 craft limitations remain: weak foothill hierarchy, repetitive knobs, dark cavities, Story framing and vessel shading",
+    "No canonical PASS, new visual score or human hands-on acceptance"
+  ]
+}

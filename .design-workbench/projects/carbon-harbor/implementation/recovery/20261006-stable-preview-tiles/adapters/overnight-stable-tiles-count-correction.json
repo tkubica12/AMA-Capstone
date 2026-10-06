@@ -1,0 +1,9 @@
+{
+  "previousArtifact": "overnight-13-stable-tiles-01",
+  "previousChecker": "overnight-preview-check-13-02.mjs",
+  "issue": "Stable packing changed sizes from rendered entries to all visible entries. The existing frames[].count = sizes.length consequently overcounts partial repaint frames. Actual render calls and cumulative renders remain correct; the historical reports are retained.",
+  "repair": "Record the cumulative-render counter delta for each frame; assert reportedCount equals measured main-scene render calls for all/inspector modes at both DPRs and both batching limits.",
+  "nextArtifact": "overnight-14-stable-tiles-01",
+  "nextChecker": "overnight-preview-check-14.mjs",
+  "status": "REQUIRES_FRESH_FULL_INTEGRATION"
+}

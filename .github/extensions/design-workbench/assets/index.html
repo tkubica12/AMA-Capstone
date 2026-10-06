@@ -31,6 +31,11 @@
             <p id="material-overview-status"></p>
             <p>Click a numbered image to inspect it. No score is required here; report any issue by screen number in chat. Agent checks are not material or software approval.</p>
             <div id="material-overview-images" class="gallery"></div>
+            <div id="campaign-approval" hidden>
+                <p>Approve the complete displayed reference set, including recorded residual defects, without inventing numeric ratings. Framework checks and final software approval remain separate.</p>
+                <label class="approval-check"><input id="materials-confirmed" type="checkbox"> I reviewed this complete reference set and approve it as implementation guidance.</label>
+                <button id="approve-materials" disabled>Approve all material references</button>
+            </div>
         </section>
         <section class="toolbar">
             <label for="round">Round <select id="round"></select></label>

@@ -1,0 +1,55 @@
+function workingDeck(group, { detail, loading, articulated }, { deck, copper, dark }) {
+  const centers = articulated ? [-.29, -.03, .23, .49] : [-.27, -.03, .21, .45];
+  if (loading) {
+    const shape = new THREE.Shape();
+    shape.moveTo(-.27, -.745); shape.lineTo(.27, -.745); shape.lineTo(.27, .705); shape.lineTo(-.27, .705); shape.closePath();
+    const opening = new THREE.Path();
+    opening.moveTo(-.19, -.107); opening.lineTo(-.19, .047); opening.lineTo(.19, .047); opening.lineTo(.19, -.107); opening.closePath();
+    shape.holes.push(opening);
+    const geometry = new THREE.ExtrudeGeometry(shape, { depth: .052, bevelEnabled: true, bevelSize: .004, bevelThickness: .004, bevelSegments: 2 });
+    geometry.rotateX(-Math.PI / 2); geometry.rotateY(Math.PI); geometry.translate(0, .254, 0);
+    const slab = new THREE.Mesh(geometry, deck); slab.name = 'working-deck';
+    slab.castShadow = true; slab.receiveShadow = true; group.add(slab);
+  } else beveledBox(group, [.54, .06, 1.45], [0, .28, -.02], deck);
+  for (const [index, z] of centers.entries()) {
+    const open = loading && index === 1;
+    if (!articulated && !open) {
+      box(group, [.44, .06, .19], [0, .32, z], dark);
+      beveledBox(group, [.4, .025, .165], [0, .364, z], copper);
+      continue;
+    }
+    const hold = new THREE.Group(); hold.position.z = z; hold.name = `cargo-hold-${index}`; group.add(hold);
+    const coaming = material('#4b6066', { roughness: .7, metalness: .28 });
+    for (const side of [-1, 1]) {
+      box(hold, [.02, .06, .19], [side * .2, .334, 0], coaming);
+      box(hold, [.38, .06, .018], [0, .334, side * .086], coaming);
+      box(hold, [.026, .008, .19], [side * .2, .36, 0], deck);
+      if (detail) for (const rib of [-.064, 0, .064]) box(hold, [.011, .038, .013], [side * .216, .327, rib], deck);
+    }
+    if (open) {
+      const cargoMaterial = weatheredMaterial('#61574b', { scale: 95, strength: .2, roughness: .96 });
+      const geometry = new THREE.PlaneGeometry(.38, .155, detail ? 16 : 4, detail ? 8 : 2);
+      geometry.rotateX(-Math.PI / 2);
+      const positions = geometry.attributes.position;
+      for (let vertex = 0; vertex < positions.count; vertex++) {
+        const x = positions.getX(vertex), z = positions.getZ(vertex);
+        positions.setY(vertex, .278 + .003 * Math.sin(x * 147 + z * 93) * Math.sin(x * 51 - z * 197));
+      }
+      geometry.computeVertexNormals();
+      const cargo = new THREE.Mesh(geometry, cargoMaterial); cargo.name = 'receiving-cargo';
+      cargo.receiveShadow = true; hold.add(cargo);
+      for (const end of [-1, 1]) for (const fold of [-1, 1]) {
+        const panel = beveledBox(hold, [.38, .081, .009], [0, .404, end * (.105 + fold * .008)], copper);
+        panel.rotation.x = end * fold * .1;
+        if (detail) for (const x of [-.135, -.045, .045, .135]) box(hold, [.011, .067, .008], [x, .404, end * (.123 + fold * .006)], deck);
+      }
+      hold.userData.opening = { center: [0, .364, 0], width: .38, length: .154 };
+    } else {
+      for (const half of [-1, 1]) {
+        beveledBox(hold, [.382, .018, .072], [0, .367, half * .039], copper);
+        if (detail) for (const x of [-.14, -.07, 0, .07, .14]) box(hold, [.008, .007, .061], [x, .38, half * .039], deck);
+      }
+    }
+    batchDetails(hold);
+  }
+}

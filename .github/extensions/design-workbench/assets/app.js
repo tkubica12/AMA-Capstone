@@ -6,6 +6,7 @@ let busy = false;
 let revisionAtEdit;
 let approvalKey;
 let contractKey;
+let campaignApprovalKey;
 
 function message(text, error = false) {
     $("message").textContent = text;
@@ -236,6 +237,22 @@ function renderMaterialOverview(project, overview) {
     $("material-overview").hidden = !campaign;
     if (!campaign) return;
     const variants = project.rounds.filter((round) => round.campaignId === campaign.id).flatMap((round) => round.variants);
+    const rounds = project.rounds.filter((round) => round.campaignId === campaign.id);
+    const complete = variants.length === campaign.scenarios.length
+        && new Set(variants.map((variant) => variant.scenarioId)).size === campaign.scenarios.length
+        && campaign.scenarios.every((scenario) => variants.some((variant) => variant.scenarioId === scenario.scenarioId))
+        && rounds.every((round) => round.status === "complete"
+            && (!round.agentReview || ["passed", "capped"].includes(round.agentReview.status))
+            && !project.feedbackDrafts?.[round.id] && !project.feedback.some((item) => item.roundId === round.id))
+        && variants.every((variant) => variant.status === "succeeded" && variant.imagePath);
+    $("campaign-approval").hidden = project.aiTestMode || project.phase !== "materials" || !complete;
+    const key = `${project.projectId}:${campaign.id}:${project.revision}:${complete}`;
+    if (campaignApprovalKey !== key) {
+        campaignApprovalKey = key;
+        $("materials-confirmed").checked = false;
+        $("approve-materials").disabled = true;
+    }
+    $("approve-materials").textContent = `Approve all ${campaign.scenarios.length} material references`;
     const ready = overview.filter((entry) => entry.bestReviewed || variants.find((variant) => variant.id === entry.imageId)?.imagePath).length;
     $("material-overview-title").textContent = campaign.title;
     $("material-overview-status").textContent = `${ready} / ${campaign.scenarios.length} screens saved | ${campaign.maxAttemptsPerVariant} total paid attempts per scenario, including earlier attempts | ${campaign.noProgressLimit} consecutive no-progress repairs`;
@@ -416,6 +433,26 @@ $("stop-review").addEventListener("click", () => perform(async () => {
 }));
 $("iterate").addEventListener("click", () => perform(() => submit("iterate")));
 $("approve").addEventListener("click", () => perform(() => submit(snapshot.project.rounds.find((round) => round.id === currentRoundId).kind === "materials" ? "approve-materials" : "approve-direction")));
+$("materials-confirmed").addEventListener("change", () => {
+    $("approve-materials").disabled = !$("materials-confirmed").checked;
+});
+$("approve-materials").addEventListener("click", () => perform(async () => {
+    if (!$("materials-confirmed").checked) throw new Error("Review and confirm the complete material reference set first.");
+    if (dirty) throw new Error("Save your unsaved feedback before approving; your comments must not be discarded.");
+    const project = snapshot.project;
+    const variants = project.rounds.filter((round) => round.campaignId === project.materialCampaign.id).flatMap((round) => round.variants);
+    const reviewedImages = project.materialCampaign.scenarios.map((scenario) => {
+        const variant = variants.find((image) => image.scenarioId === scenario.scenarioId);
+        return { scenarioId: scenario.scenarioId, imageId: variant.id,
+            attemptId: variant.successfulAttemptId, imageHash: variant.sha256 };
+    });
+    const data = await api("approve-materials", {
+        expectedRevision: project.revision, campaignId: project.materialCampaign.id,
+        reviewedImages, materialsConfirmed: true,
+    });
+    render(data);
+    if (data.notification?.status !== "unknown") message("Complete reference set approved without numeric ratings. Framework contract review is next.");
+}));
 $("save-draft").addEventListener("click", () => perform(async () => {
     const data = await api("draft", collectFeedback());
     dirty = false;

@@ -1,0 +1,88 @@
+{
+  "binding": {
+    "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+    "cycle": 2,
+    "projectRevision": 597,
+    "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+    "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+    "artifactHash": "ce974caf079c1bfbb0a2ab6d55d8bbfe36c5f21b32d3efd7664b5dea1d915295"
+  },
+  "packetHash": "3e6c5ab765c25db509216410869c3e8ba1c049e7bcf01449d7c10de73653b664",
+  "model": "Exact provider/model version identifier is unavailable in the exposed runtime; no identifier is inferred.",
+  "independentContext": true,
+  "contextPolicy": "references-intent-rubric-captures-tests-only",
+  "verdict": "FAIL",
+  "dimensions": {
+    "composition": 84,
+    "coherence": 80,
+    "craft": 68,
+    "usability": 86,
+    "motion": 84,
+    "truth": 96
+  },
+  "invariants": [
+    {
+      "id": "real-3d",
+      "pass": true,
+      "evidence": "functional-5.png, functional-10.png and functional-11.png show view-dependent industrial geometry, relief and different camera poses. Ordered decoded functional-1.webm frames at 9.9-11.8 seconds show continuous perspective change; 14.8-15.5 seconds show travel into the installation. The frozen real-geometry check reports PASS with 569434 triangles. This supports real spatial rendering, not premium craft or an independent source-level provenance audit."
+    },
+    {
+      "id": "approved-language",
+      "pass": true,
+      "evidence": "functional-5.png through functional-24.png consistently retain navy surfaces, cyan selection, copper warnings/value emphasis and subordinate working-port models. functional-7.png and functional-12.png through functional-18.png appropriately use map-free exact-work surfaces. Inspected reference-0.png through reference-20.png and both calibration anchors via identified inspection derivatives. The family is retained; its current material/edge execution nevertheless falls substantially below the passing anchor."
+    },
+    {
+      "id": "canonical-geography",
+      "pass": false,
+      "evidence": "functional-10.png and captures-1.png have recognizable Mediterranean/Black Sea/Red Sea geography and all five named anchors; captures-6.png retains Odesa under the reverse view. However, functional-11.png, functional-21.png and captures-0.png visibly contain needle-shaped water/land cuts and radiating slivers around Ain Sokhna. The berth sits against a pinched water strip rather than reading convincingly as a working port touching continuous Gulf water. This violates the every-camera Gulf/berth semantics required by the frozen packet, independently of permitted schematic routes or illustrative model scale."
+    },
+    {
+      "id": "synchronized-selection",
+      "pass": true,
+      "evidence": "functional-6.png retains SHP-026 in its register, inspector, source controls and independent transport/compliance states. functional-11.png selects Demo Sokhna Cement without substituting its installation identity for linked SHP-026. captures-6.png shows Odesa selected with its own inspector and linked SHP-034. functional-4.png distinctly outlines keyboard focus rather than confusing it with selection. functional-0.json reports three pointer picks, three keyboard selections, installation-identity/cross-shipment truth assertions and restoration of Tangier/history/western-port context."
+    },
+    {
+      "id": "presentation-relevance",
+      "pass": true,
+      "evidence": "functional-20.png through functional-24.png show one dominant audience claim, Synthetic demo / Story labeling, shared Stakes/Evidence/Value/Control/Decision navigation and contextual drill-down rather than permanent operational registers. functional-22.png supports its financial claim with a qualified same-portfolio chart; functional-23.png uses exactly five logical responsibilities, not five chat windows or an invented calculation result. Evidence-scene composition and small supporting copy still need repair, but there is no unrelated terminal/slogan/operational inspector like the insufficient calibration-1.png anchor."
+    },
+    {
+      "id": "financial-truth",
+      "pass": true,
+      "evidence": "functional-7.png and functional-22.png distinguish the supplied annual 2026 portfolio hypothesis from the sample shipments: EUR 40m to EUR 34m, EUR 6m / 15% potential, not realised savings. The comparison retains the same annual portfolio/import period, rule and import-quarter price reference; unit price and eligible adjustments remain unsupplied/conditional. functional-9.png and functional-24.png do not turn illustrative source/rule impact or proposed pilot measures into realised business results. The inspected functional report marks fixture-truth PASS with 24 assertions."
+    },
+    {
+      "id": "authority-truth",
+      "pass": true,
+      "evidence": "functional-12.png through functional-14.png preserve source/version/page provenance, missing accredited verification, pending calculation, customs review and annual draft v3 with an exact-revision declarant gate. functional-16.png explicitly labels a synthetic trace and does not invent missing timestamps. functional-23.png separates Certificate Strategy financial authority from Declaration Filing authority and places technical validation inside Supplier Data. functional-24.png says proposed pilot and simulated filing connector, not production rollout or a fabricated receipt. functional-0.json records invalid intent rejection and zero business executions at disposal."
+    },
+    {
+      "id": "motion-access",
+      "pass": true,
+      "evidence": "Inspected functional-1.webm through all 15 ordered timestamped 10 FPS contact sheets, plus full-resolution decoded frames at 11.7, 12.7, 15.5 and 20.6 seconds, and functional-2.png/functional-3.png. Ship displacement and camera/chapter travel are visually present. Actual supplied checks report motion-displacement 133.05427189801966 px PASS, transition-frames 25 PASS, maximum transition duration 940.3000000059619 ms PASS, input-latency p95 71.09999999403954 ms PASS, render-interval p95 25.19999999999709 ms PASS and maximum 75 ms PASS. functional-0.json reports immediate reduced-motion camera response and unchanged route time 0 to 0, paused render count 1467 to 1467 with RAF inactive, and disposed resources/listeners. This is limited evidence of motion/access mechanisms, not full playback, hands-on comfort or independent performance reproduction."
+    },
+    {
+      "id": "view-coverage",
+      "pass": false,
+      "evidence": "All 20 native inventory views in functional-5.png through functional-24.png were inspected, with the accessible view at 2880x1800 and the others at 3840x2160. Presence of these views agrees with native-capture-coverage PASS=20, but does not prove complete frozen task evidence. canonicalScenarios.route-simulation-keyframes explicitly requires route-sim-start time 0, route-sim-middle time 1 and route-sim-paused time 2. The capture report binds that scenario only at time 0; functional-19.png and its identical captures-32.png show one paused start composition, not the three identified keyframes. The other motion stills/video establish movement but do not bind the three exact native keyframes and paused time to the frozen scenario. Provide the missing bound keyframe evidence rather than treating the inventory count as completeness."
+    }
+  ],
+  "motionLimitationAcknowledged": true,
+  "designChangeRequested": false,
+  "findings": [
+    "FAIL against the frozen numerical contract: weighted score is 81.8667/100 with weights 3/3/3/2/2/2, below 90; composition 84, coherence 80, craft 68 and motion 84 are below the per-dimension minimum 85. canonical-geography and view-coverage also fail. These are independent visual/evidence judgments, not reclassification of the supplied automated checks: all 26 supplied checks are explicitly reported PASS.",
+    "Critical geometry/semantics repair: functional-11.png and functional-21.png expose conspicuous triangular coastal cuts and fine slivers radiating through the Ain Sokhna neighborhood. captures-0.png independently exposes the same defect. Repair the visible land/water boundary and quay/berth relationship so the representative installation visibly touches coherent continuous Gulf water from the installation, reverse and audience cameras. Do not move the geographic anchor, invent a surveyed site, or copy erroneous generated-art coastlines.",
+    "Premium craft is not established by real triangles or palette matching. Against the inspected 92-point calibration-0.png passing anchor, functional-5.png, functional-10.png, functional-11.png, captures-33.png and functional-21.png have large almost-flat khaki/green land areas, weak relief articulation, limited sea/material depth and inconsistent clean-edge quality. Cranes, silos and quay details are genuinely present, but the detail views remain small kit-like islands inside vast sparse terrain. Improve restrained relief, clean silhouettes, scale balance and subtle maritime lighting/material separation within the approved family; photorealism and surveyed geometry are not requested.",
+    "Composition repair: functional-21.png covers most of the very installation intended to support the evidence claim with the source/evidence cards, while the defective oversized coast dominates its remaining support. Preserve the sharp source excerpt and truthful missing-verifier state, but arrange the quiet working-port illustration where it is actually visible. functional-6.png and functional-19.png place Ain Sokhna/ship near or behind lower camera controls and Barcelona near the top boundary; reserve safe framing space for both route endpoints and the selected vessel.",
+    "Exact-work readability/completeness: functional-7.png through functional-9.png and functional-12.png through functional-18.png use useful flat workspaces, truthful unknowns and readable task distinctions. Several shipment inspectors, including functional-6.png and functional-19.png, visibly cut the lower warning card off at the panel boundary. Still evidence does not establish whether scrolling makes its authority/connector qualification reachable. Keep the critical boundary visible or supply a demonstrable keyboard/scroll path; do not interpret clipped content as proven inaccessible. Retain not-supplied owner/due/customs values rather than inventing completion data.",
+    "Presentation support remains much smaller than the headline, especially the wrapped five responsibility cards/qualifiers in functional-23.png and the conditions beside the chart in functional-22.png. Improve use of the available support area and hierarchy while keeping the quiet single-claim composition. Native stills permit text inspection, but room-distance readability, human comfort and actual presenter use have not been tested by this judge.",
+    "Missing exact keyframe evidence needs repair: the native scenario entry is time 0 only, whereas the frozen route-simulation-keyframes contract names times 0, 1 and 2 with an identified paused frame. functional-2.png/functional-3.png, captures-3.png through captures-5.png and decoded video prove changing ship geometry, not that exact bound triplet. Capture and identify those native states with the illustrative simulation qualification, pause and exit controls intact. This is an evidence-completeness failure, not a claim that the animation check failed or that a scrubber is a frozen requirement.",
+    "Motion inspection was ordered decoded frames and stills plus reported metrics, not full real-time playback or hands-on interaction. All 226 sampled frames at nominal inspection timestamps 0.0-22.5 seconds were visually inspected in motion-ordered-10fps-sheet-01.jpg through -15.jpg. The recording begins with an empty navy spatial area through about 9.2 seconds before content appears at 9.3; this is a visible recording/readiness limitation, not a reinterpretation of scene-loading PASS=2 or proof of its cause. Camera travel is visibly continuous around 9.9-11.8; a highlighted ship moves from the Ain Sokhna edge into the Mediterranean schematic around 11.8-13.3. Story enters at about 13.4, Evidence fades in around 14.6 and travels into the installation around 14.8-15.5, Value appears around 16.0, Control around 17.4, Decision around 18.8 with an outward camera flight, and Work returns around 20.6. Brief faded/ghosted support during chapter entry and large background travel are observable; fine easing, all encoded frames, interruption latency, comfort and a complete route journey remain unproven.",
+    "Calibration was actually inspected: calibration-0.png/reference-0.png supplies the passing 92-point maritime-family anchor; calibration-1.png/reference-19.png supplies the insufficient 62-point anchor with unrelated visual support and invented regulated results. The framework correctly avoids that second anchor's invented 18,420 tCO2e/official-looking rule outcome and authority ambiguity. This truth improvement does not compensate for the separate spatial craft/coverage failures, and accidental generated detail is not a pixel-identity target.",
+    "Inspection/provenance coverage: read the entire blind-judge-packet.json, its rubric/canonical requirements and supplied capture/functional reports; locally verified its exact requested SHA-256 and all 84 unique immutable manifest files with zero mismatches, including a final recheck. Directly inspected functional-4.png keyboard focus and all 20 native inventory originals functional-5.png through functional-24.png. Also directly inspected captures-0.png through captures-6.png, captures-33.png and functional-2.png/functional-3.png. Additional native spatial images were covered by verified byte-identical counterparts: captures-27/28/29/30/31/32/34/35 equal functional-5/6/10/11/15/19/21/24 respectively. captures-7.png through captures-26.png were hash-verified but not used as lower-resolution substitutes for the native inventory.",
+    "All 21 approved reference originals and both calibration originals were hash-verified and visually inspected through reference-0-inspection.jpg through reference-20-inspection.jpg and calibration-0-inspection.jpg/calibration-1-inspection.jpg, downscaled to 1920x1080 JPEG in the expressly allowed cycle-two-judge-inspection directory. Original-to-derivative hashes and purpose are retained in derivative-manifest.json. Motion inspection aids in that directory are the 15 timestamped 4x4 sheets of 480x270 frames and four unscaled decoded PNGs motion-fullframe-11.7.png, -12.7.png, -15.5.png and -20.6.png; their source hash, transforms and derivative hashes are recorded in motion-derivative-manifest.json. The final sheet contains two real frames and black padding, not additional evidence. Derivatives are inspection aids only; native captures remain authoritative and no original was altered.",
+    "Hash agreement establishes consistency of supplied bytes, not independent attestation of fixture origins, measured hardware or artifact production. The supplied headless Edge observation reports Intel Iris Xe/ANGLE Direct3D11 with no forced software flag and no concurrent video during performance collection, but its own classification is hardware-reported, not independent hardware attestation. I did not execute the application, reproduce tests, inspect source/history/previous evaluations, consult another agent, install packages, start a server or upload evidence. Exact provider/model identity is not exposed. This is one actual independent judge report, not human acceptance.",
+    "The requested fixes are necessary repairs within the approved maritime visual intent and frozen evidence contract; no substantive replacement of the approved design is requested. A genuinely different design direction would require renewed human approval rather than a waiver. Neither this FAIL nor a future AI PASS supplies the separately required hands-on human acceptance."
+  ],
+  "simulated": false
+}

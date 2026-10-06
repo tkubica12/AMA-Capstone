@@ -1,0 +1,892 @@
+{
+  "scope": "Supplemental retained checkpoint; original canonical run remains terminal",
+  "savedAt": "2026-10-05T18:40:11.512Z",
+  "accepted": false,
+  "sourceBuild": "overnight-05-story-harbor-03",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "decision": "Retain modest integrated improvement: anonymous A is this candidate, B is terminal-context-02. Story composition improves clearly; four other paired main surfaces are visually tied. No reference craft or human acceptance.",
+  "changes": [
+    "One genuine linked harbor scene replaces regional atlas plus inset duplication in desktop Evidence Story.",
+    "Lower bounded camera with asymmetric framing leaves source content on the left; hidden atlas stops rendering.",
+    "Camera offsets reset for cached ordinary previews; actual camera poses and offsets now accompany capture metadata.",
+    "Compact medium/short desktop evidence layouts keep source action, owner, request-not-sent and authority boundaries visible. Supplier label moves above the vessel.",
+    "Narrow screens explicitly suspend the illustration and restore atlas/text context. Breakpoint changes, source inspection/return, pause and reduced motion remain wired.",
+    "Existing underlying terminal, vessel, water materials and business fixtures are unchanged. Composition improvement is not claimed as asset-realism improvement."
+  ],
+  "humanFeedback": {
+    "statement": "Images are improving, but still far from the reference 4K detail and realism; keep driving improvement.",
+    "source": "User message during this experiment",
+    "objectiveScore": null,
+    "approval": false
+  },
+  "evidence": {
+    "unitTestsPassed": 11,
+    "unitTestsFailed": 0,
+    "totalFrames": 56,
+    "frozenFrames": 27,
+    "nativeFrames": 29,
+    "smokeViews": 20,
+    "actualPortConfigurations": 20,
+    "actualGroundConfigurations": 5,
+    "componentVariants": 3,
+    "componentCaptureFrames": 18,
+    "componentNativeRawCanvasRepeats": 6,
+    "previewChecks": {
+      "actualPortGeometry": [
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": false,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.09600000000000003,
+          "expectedGap": 0.096,
+          "dischargeHeight": 0.9140299999999999
+        },
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": true,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.12,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.90028
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": false,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.09600000000000003,
+          "expectedGap": 0.096,
+          "dischargeHeight": 0.9140299999999999
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": true,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.12,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.90028
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": false,
+          "inset": false,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": false,
+          "inset": true,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": true,
+          "inset": false,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": true,
+          "inset": true,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true
+        },
+        {
+          "portId": "port-tangier",
+          "detail": false,
+          "inset": false,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true
+        },
+        {
+          "portId": "port-tangier",
+          "detail": false,
+          "inset": true,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true
+        },
+        {
+          "portId": "port-tangier",
+          "detail": true,
+          "inset": false,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true
+        },
+        {
+          "portId": "port-tangier",
+          "detail": true,
+          "inset": true,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": false,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.12,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.90028
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": true,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.12,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.90028
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": false,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.12,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.90028
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": true,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.12,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.90028
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": false,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.029999999999999964,
+          "expectedGap": 0.03,
+          "dischargeHeight": 1.06528
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": true,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.12,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.90028
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": false,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.029999999999999964,
+          "expectedGap": 0.03,
+          "dischargeHeight": 1.06528
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": true,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "horizontalError": 0,
+          "verticalGap": 0.12,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.90028
+        }
+      ],
+      "actualTerminalGround": [
+        {
+          "portId": "port-sines",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-barcelona",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-tangier",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75,
+            1.6
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-odesa",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75,
+            1.6
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75,
+            1.6
+          ],
+          "groundMaxZ": -0.5599999985098839
+        }
+      ],
+      "actualWaterReflection": {
+        "largePass": true,
+        "restoredAfterRender": true,
+        "initialShadowReady": true,
+        "waterExcluded": true,
+        "targetSize": [
+          768,
+          768
+        ],
+        "redPixels": 24840,
+        "submergedGreenPixels": 0,
+        "transparentPixels": 564984,
+        "shaderEnabled": 1,
+        "finiteTextureMatrix": true,
+        "smallSkipped": true,
+        "smallShaderDisabled": true,
+        "submergedCameraSkipped": true,
+        "renderFailurePropagated": true,
+        "restoredAfterFailure": true,
+        "usableAfterFailure": true,
+        "targetDisposed": true
+      },
+      "vesselPixelsPresentAfterTransitions": true,
+      "rehearsalRouteAndLayerRestoration": true,
+      "storyResponsive": [
+        {
+          "width": 1440,
+          "height": 900,
+          "sourceAction": {
+            "x": 72,
+            "y": 708.046875,
+            "width": 134.46875,
+            "height": 40.5
+          },
+          "navigation": {
+            "x": 0,
+            "y": 808,
+            "width": 1440,
+            "height": 92
+          }
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "sourceAction": {
+            "x": 64,
+            "y": 526.546875,
+            "width": 134.46875,
+            "height": 40.5
+          },
+          "navigation": {
+            "x": 0,
+            "y": 628,
+            "width": 1280,
+            "height": 92
+          }
+        }
+      ],
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "storySingleLinkedModel": true,
+      "storyMotionPauseAndReducedMotion": true,
+      "storySourceUnobstructed": true,
+      "storyHiddenAtlasSuspended": true,
+      "storySourceNavigation": true,
+      "storyCameraReset": true,
+      "storyRawCanvasRepeat": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    },
+    "artifactFileManifest": "evidence\\artifact-files.json",
+    "artifactFileManifestSha256": "7b72f16a51463f6686b58ae8db25e6d8db19d24e31919e311f306caef4aea680",
+    "componentCritique": "diagnostics\\critique\\critique.json",
+    "integratedCritique": "critique\\critique.json"
+  },
+  "failuresAndRepairs": [
+    "PoC01 stopped on exact full-page repeat mismatch: 219 changed headline-edge pixels, maximum channel delta2. Actual original images/report/adapter retained.",
+    "PoC02 separates raw 3D canvas identity from composited screenshot identity. All six 0-12-0 raw canvas repeats exact; full-frame 1920 repeats still differ by19/104/143 tiny text-edge pixels. Cause not proven; no claim of exact full-page determinism. Both screenshots and original reports retained.",
+    "Integrated first browser check timed out waiting for preview renders; its diagnostic screenshot also timed out. Original failure report retained. A lingering verified test GPU process exited before attempted cleanup. Same build retry reached responsive assertions; no renderer flags or security controls changed.",
+    "Build01 exposed source-action clipping at1280x720. Build02 compact two-column evidence layout repaired it, then revealed a pre-existing narrow CSS specificity issue showing a supposedly hidden miniature.",
+    "Build03 explicitly hides the miniature below1200px; complete checks pass. All three deployment identities and failed reports are preserved separately, never recaptured or retrofitted."
+  ],
+  "performance": {
+    "method": "Actual animated 1920x1080 CSS workloads, DPR1/2, installed Edge hardware path. One Story background or four normal insets. Separate from video recording. Not an ABBA comparison.",
+    "observations": [
+      {
+        "scenario": "world-reverse-installation",
+        "deviceDpr": 1,
+        "previewRenders": 284,
+        "visiblePreviews": 4,
+        "p95": 16.800000000000182,
+        "max": 1183.3000000000002
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "deviceDpr": 1,
+        "previewRenders": 200,
+        "visiblePreviews": 4,
+        "p95": 33.400000000000546,
+        "max": 50
+      },
+      {
+        "scenario": "presentation-evidence-journey",
+        "deviceDpr": 1,
+        "previewRenders": 97,
+        "visiblePreviews": 1,
+        "p95": 33.30000000000018,
+        "max": 83.39999999999964
+      },
+      {
+        "scenario": "world-reverse-installation",
+        "deviceDpr": 2,
+        "previewRenders": 364,
+        "visiblePreviews": 4,
+        "p95": 50,
+        "max": 267
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "deviceDpr": 2,
+        "previewRenders": 156,
+        "visiblePreviews": 4,
+        "p95": 66.80000000000018,
+        "max": 100.30000000000018
+      },
+      {
+        "scenario": "presentation-evidence-journey",
+        "deviceDpr": 2,
+        "previewRenders": 98,
+        "visiblePreviews": 1,
+        "p95": 33.599999999999454,
+        "max": 50.19999999999982
+      }
+    ],
+    "limitation": "Story native DPR2 browser p95 about33.6ms, max50.2ms. Installation DPR1 contained an1183ms stall; all observations retained. No human comfort, causal improvement or general stable-FPS claim."
+  },
+  "remaining": [
+    "Reference-quality asset realism remains unmet: vessel/loader scale impression, material identity, berth/mooring contact, water shadows and barren hinterland are visible deficits.",
+    "Story loses its regional locator backdrop; supplier caption remains, while explicit port/country context could improve orientation.",
+    "Source excerpt remains a sparse summary; original source/authority semantics unchanged.",
+    "Next bounded hypothesis: improve one coherent ship-loader-quay junction, measuring visible relationships before adding microdetail. Do not re-adopt the previously rejected tapered-hull integration without new evidence.",
+    "Canonical caps, calibration and approval remain unchanged; no git staging, commit or push."
+  ]
+}

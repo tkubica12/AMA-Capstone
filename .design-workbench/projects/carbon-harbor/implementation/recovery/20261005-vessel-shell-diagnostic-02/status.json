@@ -1,0 +1,43 @@
+{
+  "savedAt": "2026-10-05T16:21:26.579Z",
+  "scope": "Unified deck/shell vs existing hull, then preferred water-shadow variant. Deck slabs and detached plate ticks removed; crane bases seated on deck. Original hatch binding/camera/scales retained. Not adopted.",
+  "accepted": false,
+  "productionChanged": false,
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "reconstruction": "Use base-deployment plus each variant world.mjs and miniatures.mjs; modified hull variants also serve experiment/vessel-loft.mjs at the deployment root.",
+  "evidence": {
+    "variantCount": 3,
+    "browserVersion": "154.0.4258.53",
+    "repeatHashes": "Exact native0-12-0 repeats",
+    "actualGeometry": "Topology/winding/finite normals/draft/bounds/five-port checks and actual browser hull face rays"
+  },
+  "independentPreference": {
+    "order": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "magnitude": "modest",
+    "confidence": "medium",
+    "assessment": "B/C improve primary-volume coherence without resolving the toy-like construction. Neither demonstrates a decisive advantage over the other."
+  },
+  "regressions": [
+    "B/C lose A's stronger bow taper and replace layered construction with a flat, unprotected-looking foredeck and blunt extruded side.",
+    "The cleaner hull exposes rather than fixes the oversized accommodation and simplified deck equipment."
+  ],
+  "referenceQualityMet": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "reason": "None achieves the references' integrated vessel mass, restrained structural proportions, material richness and convincing water contact."
+  },
+  "limitations": [
+    "Supplemental component evidence, not integrated56-frame acceptance.",
+    "Enlarged ship is diagnostic framing, not approved UI.",
+    "No temporal fluidity or human acceptance claim."
+  ]
+}

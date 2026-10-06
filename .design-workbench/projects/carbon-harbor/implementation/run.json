@@ -1,0 +1,2808 @@
+{
+  "schemaVersion": 1,
+  "id": "48800438-6e68-4c84-9375-1a56a1a5af88",
+  "projectId": "carbon-harbor",
+  "revision": 30,
+  "projectRevision": 597,
+  "aiTestMode": false,
+  "allowSimulatedJudge": false,
+  "status": "CAPPED",
+  "reason": "ELAPSED_LIMIT",
+  "startedAt": "2026-10-04T17:30:04.099Z",
+  "limits": {
+    "maxCycles": 25,
+    "maxElapsedMs": 21600000,
+    "noProgressCycles": 3
+  },
+  "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+  "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+  "acceptanceSource": "implementation/framework-acceptance.json",
+  "sourceSpecificationHash": "a1d5b050ccfe49084a93aaeaa4c25b1f347ca0f0691c30e6b22885d2041fe621",
+  "scenariosHash": "e54f543c1bdc7ccd71803e6525d1a18be57b31df34997c8f3cf8b9da99b03ae8",
+  "contract": {
+    "schemaVersion": 1,
+    "intent": "Build Carbon Harbor as an original reusable interactive framework: premium maritime 3D where relevant, precise map-free workspaces, twenty canonical views, a shared CEO/CFO/CTO live Story, truthful synthetic fixtures, interruptible camera/motion and accessible equivalent controls. Reference defects are not implementation requirements.",
+    "approval": {
+      "actor": "human",
+      "approvedAt": "2026-10-04T17:28:31.514Z"
+    },
+    "visual": {
+      "minimumScore": 90,
+      "minimumDimensionScore": 85,
+      "meaningfulImprovement": 2,
+      "calibration": {
+        "status": "approved",
+        "actor": "human",
+        "examples": [
+          {
+            "id": "image-584fcd3d-d598-4612-9051-598c6b89e387",
+            "imageHash": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968",
+            "imagePath": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+            "score": 92,
+            "reason": "Inspected actual artwork: strong maritime relief, readable flat navy panels, cyan/copper hierarchy and subordinate working ports. This is a passing visual-family anchor, not approval of its accidental grain row, pseudo-text, route geography or fixture counts; canonical corrections and truth invariants remain mandatory."
+          },
+          {
+            "id": "image-0ef264a4-b5ba-4a69-95d0-a2c0963c27ed",
+            "imageHash": "fc8dad115a29dbf9651bfa82e44205eb7d7aa79063a65783ff8581de9087b679",
+            "imagePath": "rounds\\round-be83b48f-8b3e-4171-8d17-e02cd84a1dad\\images\\image-0ef264a4-b5ba-4a69-95d0-a2c0963c27ed-attempt-2e092e69-5193-4fac-8832-daf040d1492a.png",
+            "score": 62,
+            "reason": "Inspected actual artwork: the CTO story retains a bright unrelated terminal/slogan and large permanent calculation inspector. It invents an 18,420 tCO2e result and official-looking CBAM v1.4 while the fixture calculation is pending. Certificate Strategy authority and exact draft-revision sign-off are unclear. Visually polished artwork can still be insufficient."
+          }
+        ]
+      },
+      "dimensions": [
+        {
+          "id": "composition",
+          "weight": 3,
+          "description": "Purposeful spatial and flat composition; Story contains one dominant claim and only relevant supporting illustrations."
+        },
+        {
+          "id": "coherence",
+          "weight": 3,
+          "description": "Stable geography, ports, components, lighting, scale and visual identity across all twenty views and camera angles."
+        },
+        {
+          "id": "craft",
+          "weight": 3,
+          "description": "Original detailed geometry, convincing sea/terrain/materials, crisp type, clean edges and restrained premium lighting without screenshot backdrops."
+        },
+        {
+          "id": "usability",
+          "weight": 2,
+          "description": "Clear selection, readable qualifiers, useful workspaces, keyboard paths and responsive layouts; no map requirement for exact work."
+        },
+        {
+          "id": "motion",
+          "weight": 2,
+          "description": "Evidence-backed continuity, camera travel, selection response and restrained chapter choreography; stills alone cannot establish comfort."
+        },
+        {
+          "id": "truth",
+          "weight": 2,
+          "description": "Synthetic hypotheses, pending sources, authority gates, absence of AIS and filing receipt remain unmistakable; no invented regulated arithmetic."
+        }
+      ],
+      "invariants": [
+        {
+          "id": "real-3d",
+          "description": "Original real geometry with view-dependent parallax; generated reference images are never the rendered background or a mesh substitute."
+        },
+        {
+          "id": "approved-language",
+          "description": "Preserve the approved navy/cyan/copper maritime family, restrained relief and working ports; map-free workspaces remain valid."
+        },
+        {
+          "id": "canonical-geography",
+          "description": "All five port anchors and Gulf of Suez/Port Said semantics stay canonical from every camera; schematic routes never claim AIS evidence."
+        },
+        {
+          "id": "synchronized-selection",
+          "description": "Pointer and keyboard selection synchronize stable IDs between available scene, register, inspector and evidence controls."
+        },
+        {
+          "id": "presentation-relevance",
+          "description": "Audience-facing Story suppresses unrelated operational chrome and motion; retains readable assumptions, synthetic label and presenter navigation."
+        },
+        {
+          "id": "financial-truth",
+          "description": "EUR 40m to 34m is a conditional same-annual-portfolio hypothesis, EUR 6m/15%, with same rule/import-period/price reference; not measured savings or a sample sum."
+        },
+        {
+          "id": "authority-truth",
+          "description": "Calculation remains pending without verifier evidence; finance review is not exact-revision declarant sign-off, and no receipt/purchase/production execution is fabricated."
+        },
+        {
+          "id": "motion-access",
+          "description": "Motion is interruptible, reduced-motion aware, pausable and supported by actual render/timing/video evidence, not encoded video FPS alone."
+        },
+        {
+          "id": "view-coverage",
+          "description": "All twenty canonical work and presentation views preserve their purpose, fixture semantics and equivalent accessible task paths."
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "orbit",
+        "measure": "camera displacement in world units after actual pointer drag",
+        "operator": "gte",
+        "value": 1
+      },
+      {
+        "id": "pan",
+        "measure": "target displacement in world units after actual right-button drag",
+        "operator": "gte",
+        "value": 0.5
+      },
+      {
+        "id": "zoom",
+        "measure": "absolute camera zoom change after actual wheel input",
+        "operator": "gte",
+        "value": 0.05
+      },
+      {
+        "id": "picking",
+        "measure": "distinct stable entities selected through actual pointer/triangle raycasts",
+        "operator": "gte",
+        "value": 3
+      },
+      {
+        "id": "event-contract",
+        "measure": "distinct canonical typed intent event names exercised with validated payloads and invalid-payload rejection",
+        "operator": "gte",
+        "value": 10
+      },
+      {
+        "id": "camera-presets",
+        "measure": "distinct actual DOM preset controls reaching canonical camera/target/zoom within 0.02 units",
+        "operator": "gte",
+        "value": 5
+      },
+      {
+        "id": "animation",
+        "measure": "changed rendered route-marker-region pixels after a real-time interval",
+        "operator": "gte",
+        "value": 20
+      },
+      {
+        "id": "scene-loading",
+        "measure": "successful valid scene import and explicit invalid-schema rejection",
+        "operator": "gte",
+        "value": 2
+      },
+      {
+        "id": "real-geometry",
+        "measure": "actual rendered world triangles, not reference-image pixels",
+        "operator": "gte",
+        "value": 20000
+      },
+      {
+        "id": "motion-displacement",
+        "measure": "maximum visible simulated route marker displacement in screen pixels",
+        "operator": "gte",
+        "value": 4
+      },
+      {
+        "id": "keyboard-selection",
+        "measure": "distinct entity selections using focused DOM controls and actual keyboard Enter",
+        "operator": "gte",
+        "value": 3
+      },
+      {
+        "id": "layer-controls",
+        "measure": "trade/evidence/finance controls exercised with visible state and preserved selection",
+        "operator": "gte",
+        "value": 3
+      },
+      {
+        "id": "story-chapters",
+        "measure": "five audience chapters reached through actual presenter controls with no business execution",
+        "operator": "gte",
+        "value": 5
+      },
+      {
+        "id": "state-restoration",
+        "measure": "work camera/selection/workspace/timeline state assertions after inspection and Exit story",
+        "operator": "gte",
+        "value": 4
+      },
+      {
+        "id": "transition-frames",
+        "measure": "distinct actual rendered frames during a normal-motion camera/chapter transition",
+        "operator": "gte",
+        "value": 12
+      },
+      {
+        "id": "transition-duration",
+        "measure": "longest bounded normal-motion transition in milliseconds",
+        "operator": "lte",
+        "value": 1600
+      },
+      {
+        "id": "reduced-motion",
+        "measure": "camera/story/route reduced-motion paths exercised through actual preference emulation",
+        "operator": "gte",
+        "value": 3
+      },
+      {
+        "id": "responsive-layout",
+        "measure": "1920x1080, 1440x900 and 420x900 task layouts with readable qualifications and no horizontal clipping",
+        "operator": "gte",
+        "value": 3
+      },
+      {
+        "id": "text-contrast",
+        "measure": "minimum contrast ratio of ordinary essential text/status/qualification content against its rendered surface",
+        "operator": "gte",
+        "value": 4.5
+      },
+      {
+        "id": "native-capture-coverage",
+        "measure": "distinct canonical views with actual DPR2 PNG output matching nativeCaptureInventory; no upscaling",
+        "operator": "gte",
+        "value": 20
+      },
+      {
+        "id": "fixture-truth",
+        "measure": "explicit fixture/finance/authority/receipt/AIS/source-version assertions exercised in actual DOM",
+        "operator": "gte",
+        "value": 12
+      },
+      {
+        "id": "input-latency-p95",
+        "measure": "normal graphics p95 interaction-to-visible-update latency in milliseconds",
+        "operator": "lte",
+        "value": 100
+      },
+      {
+        "id": "frame-interval-p95",
+        "measure": "normal graphics actual application render interval p95 in milliseconds at 1920x1080 during motion, without video capture",
+        "operator": "lte",
+        "value": 33.34
+      },
+      {
+        "id": "frame-interval-max",
+        "measure": "normal graphics maximum actual render interval in milliseconds during the same motion observation",
+        "operator": "lte",
+        "value": 250
+      },
+      {
+        "id": "paused-render-growth",
+        "measure": "render-count growth after pause has settled and input is idle",
+        "operator": "lte",
+        "value": 1
+      },
+      {
+        "id": "disposal",
+        "measure": "verified RAF cancellation, listener removal, renderer disposal and geometry/material disposal assertions",
+        "operator": "gte",
+        "value": 4
+      }
+    ],
+    "captures": {
+      "width": 1920,
+      "height": 1080,
+      "seed": 2618,
+      "heldOutScenarioIds": [
+        "held-out-reverse-port-path"
+      ],
+      "frames": [
+        {
+          "id": "calibration-world-overview",
+          "kind": "overview",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": null
+        },
+        {
+          "id": "calibration-reverse-angle",
+          "kind": "angle",
+          "time": 0,
+          "camera": {
+            "position": [
+              -35,
+              54,
+              -48
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": null
+        },
+        {
+          "id": "calibration-installation-detail",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "selectedId": null
+        },
+        {
+          "id": "calibration-selected-shipment",
+          "kind": "selected",
+          "time": 0,
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "selectedId": "shipment-026"
+        },
+        {
+          "id": "calibration-route-three",
+          "kind": "animation",
+          "time": 3,
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "selectedId": "shipment-026"
+        },
+        {
+          "id": "calibration-route-six",
+          "kind": "animation",
+          "time": 6,
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "selectedId": "shipment-026"
+        },
+        {
+          "id": "calibration-held-out",
+          "kind": "held-out",
+          "time": 4,
+          "camera": {
+            "position": [
+              -35,
+              54,
+              -48
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "port-odesa"
+        },
+        {
+          "id": "view-world-port-angle",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "selectedId": "port-tangier",
+          "scenarioId": "world-port-angle"
+        },
+        {
+          "id": "view-shipment-tracking-declaration",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "shipment-tracking-declaration"
+        },
+        {
+          "id": "view-finance-same-portfolio",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "scenario-finance-hypothesis",
+          "scenarioId": "finance-same-portfolio"
+        },
+        {
+          "id": "view-alerts-financial-priority",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "verification-demo-026",
+          "scenarioId": "alerts-financial-priority"
+        },
+        {
+          "id": "view-insights-source-and-rule-impact",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "insights-source-and-rule-impact"
+        },
+        {
+          "id": "view-world-approved-overview",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "world-approved-overview"
+        },
+        {
+          "id": "view-world-reverse-installation",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "selectedId": "installation-demo-sokhna",
+          "scenarioId": "world-reverse-installation"
+        },
+        {
+          "id": "view-document-provenance-review",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "document-demo-026",
+          "scenarioId": "document-provenance-review"
+        },
+        {
+          "id": "view-calculation-customs-comparison",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "calculation-customs-comparison"
+        },
+        {
+          "id": "view-declaration-audit-gate",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "declaration-demo-2026",
+          "scenarioId": "declaration-audit-gate"
+        },
+        {
+          "id": "view-story-exposure-to-control",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "story-exposure-to-control"
+        },
+        {
+          "id": "view-technical-process-trace",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "technical-process-trace"
+        },
+        {
+          "id": "view-states-and-recovery",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": null,
+          "scenarioId": "states-and-recovery"
+        },
+        {
+          "id": "view-accessible-table-reduced-motion",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "accessible-table-reduced-motion"
+        },
+        {
+          "id": "view-route-simulation-keyframes",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "route-simulation-keyframes"
+        },
+        {
+          "id": "view-presentation-business-stakes",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "presentation-business-stakes"
+        },
+        {
+          "id": "view-presentation-evidence-journey",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "presentation-evidence-journey"
+        },
+        {
+          "id": "view-presentation-cfo-value",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "scenario-finance-hypothesis",
+          "scenarioId": "presentation-cfo-value"
+        },
+        {
+          "id": "view-presentation-cto-control",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "presentation-cto-control"
+        },
+        {
+          "id": "view-presentation-executive-decision",
+          "kind": "detail",
+          "time": 0,
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "selectedId": "shipment-026",
+          "scenarioId": "presentation-executive-decision"
+        }
+      ]
+    },
+    "nativeCaptureInventory": [
+      {
+        "scenarioId": "world-port-angle",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": {
+          "position": [
+            -42,
+            33,
+            22
+          ],
+          "target": [
+            -39,
+            0,
+            -2
+          ],
+          "zoom": 1.5
+        },
+        "time": 0,
+        "selectedId": "port-tangier"
+      },
+      {
+        "scenarioId": "shipment-tracking-declaration",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": {
+          "position": [
+            48,
+            45,
+            34
+          ],
+          "target": [
+            20,
+            0,
+            1
+          ],
+          "zoom": 1.25
+        },
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "finance-same-portfolio",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "scenario-finance-hypothesis"
+      },
+      {
+        "scenarioId": "alerts-financial-priority",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "verification-demo-026"
+      },
+      {
+        "scenarioId": "insights-source-and-rule-impact",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "world-approved-overview",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "world-reverse-installation",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": {
+          "position": [
+            43,
+            15,
+            21
+          ],
+          "target": [
+            34,
+            0,
+            12
+          ],
+          "zoom": 2
+        },
+        "time": 0,
+        "selectedId": "installation-demo-sokhna"
+      },
+      {
+        "scenarioId": "document-provenance-review",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "document-demo-026"
+      },
+      {
+        "scenarioId": "calculation-customs-comparison",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "declaration-audit-gate",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "declaration-demo-2026"
+      },
+      {
+        "scenarioId": "story-exposure-to-control",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "technical-process-trace",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "states-and-recovery",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": null
+      },
+      {
+        "scenarioId": "accessible-table-reduced-motion",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "captureViewport": {
+          "width": 2880,
+          "height": 1800
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "route-simulation-keyframes",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": {
+          "position": [
+            48,
+            45,
+            34
+          ],
+          "target": [
+            20,
+            0,
+            1
+          ],
+          "zoom": 1.25
+        },
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "presentation-business-stakes",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "presentation-evidence-journey",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": {
+          "position": [
+            43,
+            15,
+            21
+          ],
+          "target": [
+            34,
+            0,
+            12
+          ],
+          "zoom": 2
+        },
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "presentation-cfo-value",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "scenario-finance-hypothesis"
+      },
+      {
+        "scenarioId": "presentation-cto-control",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": null,
+        "time": 0,
+        "selectedId": "shipment-026"
+      },
+      {
+        "scenarioId": "presentation-executive-decision",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "captureViewport": {
+          "width": 3840,
+          "height": 2160
+        },
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        },
+        "time": 0,
+        "selectedId": "shipment-026"
+      }
+    ],
+    "framework": {
+      "source": "canonical scene/scenarios, never generated glyphs, false fixture values or invented business outcomes",
+      "components": [
+        "ApplicationShell",
+        "SpatialViewport",
+        "EntityRegister",
+        "ContextInspector",
+        "EvidenceTrail",
+        "PreciseWorkspace",
+        "PresenterFocus",
+        "MotionController"
+      ],
+      "sceneLoading": "schema-validated declarative scenes with optional spatial capability and stable IDs; invalid input produces an explicit visible error",
+      "camera": "orbit/pan/zoom bounds and all five canonical presets; interruptible 900ms easing, immediate reduced-motion change",
+      "events": "canonical typed UI intent names; no arbitrary project commands, approvals, purchases or filings",
+      "story": "shared fixtures/components, five executive chapters, Back/Next/Pause/Inspect/Exit story; entering/exiting restores work state",
+      "snapshots": "retain versioned PNGs, actual demo-video recordings, raw input/timing logs and live artifact-bound previews each evaluated cycle; user steering is asynchronous and does not reset counters"
+    },
+    "humanScenarios": [
+      {
+        "id": "free-camera",
+        "description": "Freely orbit, pan, zoom and interrupt all five presets; inspect real parallax and port detail beyond captured viewpoints."
+      },
+      {
+        "id": "work-selection",
+        "description": "Select ports and shipments by pointer and keyboard; verify synchronized register/inspector/evidence and unknown AIS state."
+      },
+      {
+        "id": "precise-work",
+        "description": "Inspect finance, alerts, document provenance, customs and declaration gates without a forced geographic background."
+      },
+      {
+        "id": "live-story",
+        "description": "Present all five executive chapters; use Back/Next/Pause/Inspect/Exit story and confirm relevant illustrations, qualifiers and work-state restoration."
+      },
+      {
+        "id": "motion-comfort",
+        "description": "Watch camera travel and route simulation live; judge continuity/pacing, pause/resume, reduced motion and comfort independently of recorded video FPS."
+      },
+      {
+        "id": "responsive-access",
+        "description": "Use the equivalent table/keyboard paths and narrow layout; confirm readability, focus and essential assumptions."
+      }
+    ],
+    "limits": {
+      "maxCycles": 25,
+      "maxElapsedMs": 21600000,
+      "noProgressCycles": 3
+    }
+  },
+  "references": [
+    {
+      "id": "image-584fcd3d-d598-4612-9051-598c6b89e387",
+      "path": "rounds\\round-e0467dc8-1f64-4ddd-9b3d-4a9552486de3\\images\\image-584fcd3d-d598-4612-9051-598c6b89e387-attempt-33de47c8-df8f-4af2-a882-b241ddf5a121.png",
+      "sha256": "56389afbf8ed84b97ed14d1c2a362c55e37a47ad94f18a68292f02a4426e6968"
+    },
+    {
+      "id": "image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8",
+      "path": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-ec7aa5b8-5cf5-4c12-9349-817b60a90ca8-attempt-0ae618ad-3a64-45e6-822a-f9ecf24c08b1.png",
+      "sha256": "8a679542dfe02496521869e1b1bd337aaefeb1a0be8faada720622082dda6a98"
+    },
+    {
+      "id": "image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2",
+      "path": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-01bfa64d-a7d7-4309-bafa-ee998bcb93f2-attempt-60e74022-aa6a-4d31-b64d-67173c3050ec.png",
+      "sha256": "edf141cc864c5ecbc7841b41e0b8c312aeeb3a8b7834a9890edc99e9fb596de0"
+    },
+    {
+      "id": "image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78",
+      "path": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-f28cebe0-b515-4ae8-ae3f-6a5e1e778a78-attempt-5b76b509-dfa0-418f-ba79-3cb961397769.png",
+      "sha256": "ec0714a43593d333a7ee4cfda669362c40a0d9cc09d185560b32419da70a8896"
+    },
+    {
+      "id": "image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503",
+      "path": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-4d06f47f-73e2-4ea2-9bf0-7eb33d361503-attempt-1ca9fbd1-ba48-4db1-aa22-8e2a0ee22102.png",
+      "sha256": "cba4dafe48f096da476aa88da49adcab57e35a73e3651c803cc92d0503140b81"
+    },
+    {
+      "id": "image-804f14cf-aa05-4264-8f25-fe9cd70cacba",
+      "path": "rounds\\round-6cb83566-c5ec-495c-9b1c-baeb5a9303d2\\images\\image-804f14cf-aa05-4264-8f25-fe9cd70cacba-attempt-36355709-18ef-4a78-8c0c-c9bb5efe2512.png",
+      "sha256": "99d5bd86a5c882f4a7ca2e1d1742cf799e2f074b1a2ce7309af52bd06f005508"
+    },
+    {
+      "id": "image-c77fafb4-4a77-4600-afb9-49f6d1ba18ed",
+      "path": "rounds\\round-5d5e5d9d-9b78-44d2-a3cc-1968d3940561\\images\\image-c77fafb4-4a77-4600-afb9-49f6d1ba18ed-attempt-4c969c2d-6734-48c1-a1b3-04261daf3724.png",
+      "sha256": "58c3db137c18adec27a66c4f41b2d29976d992ab6575d04492dcbbad7ea2a51b"
+    },
+    {
+      "id": "image-bb41b6c9-88f2-49a3-8d0c-c64e07eb9f89",
+      "path": "rounds\\round-5d5e5d9d-9b78-44d2-a3cc-1968d3940561\\images\\image-bb41b6c9-88f2-49a3-8d0c-c64e07eb9f89-attempt-68833f64-f2b1-47a2-902f-7d8f373de861.png",
+      "sha256": "2649ab55a8b8407bff63ab273b821785d10130253b8f0375fbc66c23f21a26fe"
+    },
+    {
+      "id": "image-aa560429-d68a-445c-82bb-6faa3d3bb527",
+      "path": "rounds\\round-5d5e5d9d-9b78-44d2-a3cc-1968d3940561\\images\\image-aa560429-d68a-445c-82bb-6faa3d3bb527-attempt-79e4258b-60bb-4628-ae7f-94b9ec962baf.png",
+      "sha256": "8469823002de822b3fa32263f87d0b8151f171978dbf13fe653a20de2b231b0e"
+    },
+    {
+      "id": "image-4da4cf26-979b-42eb-8ac5-c35596403530",
+      "path": "rounds\\round-5d5e5d9d-9b78-44d2-a3cc-1968d3940561\\images\\image-4da4cf26-979b-42eb-8ac5-c35596403530-attempt-e7377745-e310-45ac-bff4-bbeb6f8efe0b.png",
+      "sha256": "48ee5943f7a4418325af260e53f347d400dd3c8353aa6d5b4498ede9ae6c7b31"
+    },
+    {
+      "id": "image-510c5015-f8fb-423a-9273-e72d83d9f843",
+      "path": "rounds\\round-5d5e5d9d-9b78-44d2-a3cc-1968d3940561\\images\\image-510c5015-f8fb-423a-9273-e72d83d9f843-attempt-2740d74a-552f-49c4-bc11-197ede0274a3.png",
+      "sha256": "ffdb81a8631405de891433d815750f9c7d7c1279ec16911a850d8a66cc626c74"
+    },
+    {
+      "id": "image-5d1fe652-d43b-4727-92ae-1ab9137c5861",
+      "path": "rounds\\round-bad5d337-ac82-40d8-b3fe-fc52e91bee3d\\images\\image-5d1fe652-d43b-4727-92ae-1ab9137c5861-attempt-15a29f56-aced-4cad-ad8e-526083d65822.png",
+      "sha256": "fc61a5004116b25e62905610f5ad6966701482b5d29105d3fbdec5910fef08c9"
+    },
+    {
+      "id": "image-54cbd22d-2344-43a4-af3d-4ebb1f2e82c7",
+      "path": "rounds\\round-bad5d337-ac82-40d8-b3fe-fc52e91bee3d\\images\\image-54cbd22d-2344-43a4-af3d-4ebb1f2e82c7-attempt-fabfa35b-6929-42d5-a013-fad9dacb20bc.png",
+      "sha256": "51e620309f871f38036856921c27ee7b191a274ea4e92198e968e79d590e27cf"
+    },
+    {
+      "id": "image-954dcbef-0128-4774-b6f1-779c5901277b",
+      "path": "rounds\\round-bad5d337-ac82-40d8-b3fe-fc52e91bee3d\\images\\image-954dcbef-0128-4774-b6f1-779c5901277b-attempt-12019710-b7ac-42b6-9a2f-9f244e54ddcf.png",
+      "sha256": "c880f5e2d8f6abbec48181db0e43fd3b8c375dfdcf81f7dfc9ae4bcb0310e79a"
+    },
+    {
+      "id": "image-ded7bc73-c528-4cea-b69e-ab218c8fe648",
+      "path": "rounds\\round-bad5d337-ac82-40d8-b3fe-fc52e91bee3d\\images\\image-ded7bc73-c528-4cea-b69e-ab218c8fe648-attempt-2a0f5413-e774-4220-95c7-4c975ea7fbbf.png",
+      "sha256": "023bc71b8236d9f0130c62ab6e96f1c940ccd7727defa841077d5ce1e3f9f492"
+    },
+    {
+      "id": "image-c299187a-d26f-4250-a785-ff66181878e0",
+      "path": "rounds\\round-bad5d337-ac82-40d8-b3fe-fc52e91bee3d\\images\\image-c299187a-d26f-4250-a785-ff66181878e0-attempt-b2b5cca0-6da5-4dfe-8a6b-8b23fdd20f80.png",
+      "sha256": "269b91aca40cddd2fb003052a693573cae2ff551f67d5d3a82300454d3fc6c00"
+    },
+    {
+      "id": "image-158a1f5c-e3c9-405d-ba41-b74132bd2e55",
+      "path": "rounds\\round-be83b48f-8b3e-4171-8d17-e02cd84a1dad\\images\\image-158a1f5c-e3c9-405d-ba41-b74132bd2e55-attempt-66293b19-538f-4d3d-934e-cc7f665df806.png",
+      "sha256": "600e6dc43370f79dcd5146e1930e7fdc83b9e5bf1b6b44884516e279c4de3034"
+    },
+    {
+      "id": "image-4674a6b6-026a-4a31-902b-a4367d32b555",
+      "path": "rounds\\round-be83b48f-8b3e-4171-8d17-e02cd84a1dad\\images\\image-4674a6b6-026a-4a31-902b-a4367d32b555-attempt-c918c414-e5df-47b3-8ff4-2bbce65649ad.png",
+      "sha256": "57d66b440aa5e671a61105f4ac2bfa168135546db738d57079cce7625e9e51d4"
+    },
+    {
+      "id": "image-113c303f-97ff-44b4-996f-9c4c78f234de",
+      "path": "rounds\\round-be83b48f-8b3e-4171-8d17-e02cd84a1dad\\images\\image-113c303f-97ff-44b4-996f-9c4c78f234de-attempt-4f4a6a11-42a8-4a41-af22-a94d5bd80643.png",
+      "sha256": "a38fa3d4e2c2a9f50223ac7646df88133d39162549acef4747c4c11ab89cb871"
+    },
+    {
+      "id": "image-0ef264a4-b5ba-4a69-95d0-a2c0963c27ed",
+      "path": "rounds\\round-be83b48f-8b3e-4171-8d17-e02cd84a1dad\\images\\image-0ef264a4-b5ba-4a69-95d0-a2c0963c27ed-attempt-2e092e69-5193-4fac-8832-daf040d1492a.png",
+      "sha256": "fc8dad115a29dbf9651bfa82e44205eb7d7aa79063a65783ff8581de9087b679"
+    },
+    {
+      "id": "image-5d8c6201-c2b2-46e1-b7cd-0839d63ddab6",
+      "path": "rounds\\round-be83b48f-8b3e-4171-8d17-e02cd84a1dad\\images\\image-5d8c6201-c2b2-46e1-b7cd-0839d63ddab6-attempt-b75bcdf0-4edb-4e5c-8930-9cf3cb221419.png",
+      "sha256": "dfce2b6230128643148b74be2179d778fe61aab85c01479ca4dcee52e80c58de"
+    }
+  ],
+  "cycles": [
+    {
+      "number": 1,
+      "status": "EVALUATED",
+      "startedAt": "2026-10-04T17:49:34.286Z",
+      "artifactHash": "876f9ab13d835c68853b010684c00f35c93f8fa2b1221a5840960bfc42fceb8a",
+      "artifactFiles": [
+        {
+          "path": "app.mjs",
+          "sha256": "8e1cf59c8c77dadc718e63c15a42e7135eea12658816aa0105a0a60b9f63b1c6"
+        },
+        {
+          "path": "build.json",
+          "sha256": "531bd909118901e99a4e9bad5d6882cbca2d68af55f480a4eeea3e2ed1449018"
+        },
+        {
+          "path": "data/geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data/land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data/scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data/scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "index.html",
+          "sha256": "2d22b45b59888e192ecfe26b7dab8d815c8cdd5cb01acc8885d9e544c6c47c6f"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "81fe53af9351efd3697dd9054aeeb9f60fdc2b9ac2309ad377f9294fbd3425d4"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "d318d6c69197e9b0eb66dd1d8e6cd7e5c34013a1ca202b0c50ae04d7238a9fb5"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "37183fa590ee46189b1c680aae6aaae9d67b98ba0b91495a87a72c660f89b949"
+        },
+        {
+          "path": "vendor/THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor/three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor/three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "4d431a61fef82894e3044cd3545e1dbc17d68130a2dd022c95c10663b45588b0"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "be9b64fadcd646b90af9d838221eb0cb2605460796265126bd5e6bb1fabdf20c"
+        }
+      ],
+      "evidence": {
+        "captures": {
+          "path": "evaluations/0001/captures.json",
+          "sha256": "8f92c7f1a348c168ffe2e13d886b2bf190fc95a4c6dbf413dc47a0b81b2e3d6a"
+        },
+        "functional": {
+          "path": "evaluations/0001/functional.json",
+          "sha256": "93ef77191645237ecce5ecb2ec3da177c4022a49cafa005a889367f234e8a6bf"
+        },
+        "judge": {
+          "path": "evaluations/0001/judge.json",
+          "sha256": "521add1ea02894401641703c14a3966fe7c930d3a1db406bbf7b4ffabc695622"
+        }
+      },
+      "binding": {
+        "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+        "cycle": 1,
+        "projectRevision": 597,
+        "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+        "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+        "artifactHash": "876f9ab13d835c68853b010684c00f35c93f8fa2b1221a5840960bfc42fceb8a"
+      },
+      "judgePacket": {
+        "path": "evaluations/0001/blind-judge-packet.json",
+        "sha256": "2bde5ca94219e962ed68ac2390d30e4533476ac4310890faebfae27ae01f8088"
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "orbit",
+            "status": "PASS",
+            "measured": 46.71402118229196
+          },
+          {
+            "id": "pan",
+            "status": "PASS",
+            "measured": 8.68407971460379
+          },
+          {
+            "id": "zoom",
+            "status": "PASS",
+            "measured": 0.19721736312181015
+          },
+          {
+            "id": "picking",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "event-contract",
+            "status": "PASS",
+            "measured": 10
+          },
+          {
+            "id": "camera-presets",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "animation",
+            "status": "PASS",
+            "measured": 3735
+          },
+          {
+            "id": "scene-loading",
+            "status": "PASS",
+            "measured": 2
+          },
+          {
+            "id": "real-geometry",
+            "status": "PASS",
+            "measured": 547278
+          },
+          {
+            "id": "motion-displacement",
+            "status": "PASS",
+            "measured": 175.20456206306645
+          },
+          {
+            "id": "keyboard-selection",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "layer-controls",
+            "status": "FAIL",
+            "measured": 0
+          },
+          {
+            "id": "story-chapters",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "state-restoration",
+            "status": "PASS",
+            "measured": 4
+          },
+          {
+            "id": "transition-frames",
+            "status": "PASS",
+            "measured": 70
+          },
+          {
+            "id": "transition-duration",
+            "status": "PASS",
+            "measured": 915.8000000178799
+          },
+          {
+            "id": "reduced-motion",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "responsive-layout",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "text-contrast",
+            "status": "PASS",
+            "measured": 5.4236027254789905
+          },
+          {
+            "id": "native-capture-coverage",
+            "status": "PASS",
+            "measured": 20
+          },
+          {
+            "id": "fixture-truth",
+            "status": "FAIL",
+            "measured": 0
+          },
+          {
+            "id": "input-latency-p95",
+            "status": "FAIL",
+            "measured": 0
+          },
+          {
+            "id": "frame-interval-p95",
+            "status": "PASS",
+            "measured": 16.400000000001455
+          },
+          {
+            "id": "frame-interval-max",
+            "status": "PASS",
+            "measured": 49.80000000000291
+          },
+          {
+            "id": "paused-render-growth",
+            "status": "PASS",
+            "measured": 0
+          },
+          {
+            "id": "disposal",
+            "status": "PASS",
+            "measured": 4
+          }
+        ],
+        "functional": "FAIL",
+        "visual": "FAIL",
+        "score": 69.4,
+        "functionalFailures": 3
+      },
+      "completedAt": "2026-10-04T18:09:58.562Z",
+      "evaluation": {
+        "path": "evaluations/0001/evaluation.json",
+        "sha256": "c3efa5e6d9479548e5d550599565342aa185ed2515833669bcb3de97b2624d58"
+      }
+    },
+    {
+      "number": 2,
+      "status": "EVALUATED",
+      "startedAt": "2026-10-04T18:32:05.350Z",
+      "artifactHash": "ce974caf079c1bfbb0a2ab6d55d8bbfe36c5f21b32d3efd7664b5dea1d915295",
+      "artifactFiles": [
+        {
+          "path": "app.mjs",
+          "sha256": "0d089a95d13f0a1b6c15b1a8677bf10a4651d040f1aed7db409207d5dde09373"
+        },
+        {
+          "path": "build.json",
+          "sha256": "dcc245e014e1c5cfbbb35c1a12b77316b8d8361202a2250b6a57f0ac52dc93cc"
+        },
+        {
+          "path": "data/geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data/land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data/scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data/scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "index.html",
+          "sha256": "f810970f972d3554fc5548935604ec2626b5f26317b4cd641ba26d56ad15206e"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "90e9ab2270107fb4bae3dcfe64dd83189be956227379b7fdf77d421bb17ddfc7"
+        },
+        {
+          "path": "spatial-geometry.mjs",
+          "sha256": "c9d7ea158d701318612edd66f07feab285a7bf0d1e3c9f02ae55045239457d03"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "c98ff28835ca4d807c9bd01e179501692be24434766e680c78f2285a5195297c"
+        },
+        {
+          "path": "unavailable-world.mjs",
+          "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+        },
+        {
+          "path": "vendor/THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor/three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor/three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "a70021b28452f84af307b8fb0b42d63adfd344ce1b2e64a0b1f114d8d31691ed"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "9f74de0d3cc4f021d9e27fae8ace4938373bbb3883710a12e9e7bbec42d5bcad"
+        }
+      ],
+      "evidence": {
+        "captures": {
+          "path": "evaluations/0002/captures.json",
+          "sha256": "89bfdf5d91b39368a092fd88abfb208d0a2124f87bfdd6c359f9f4ff471bbc56"
+        },
+        "functional": {
+          "path": "evaluations/0002/functional.json",
+          "sha256": "674147fad7a9fc198ceb8d72eed367d342edf3c697cd51e522985f2ea236784a"
+        },
+        "judge": {
+          "path": "evaluations/0002/judge.json",
+          "sha256": "9cbba12f44c6a16aa51909b69a9867891e1f54b18b6e62f9c455b93fdcfac618"
+        }
+      },
+      "binding": {
+        "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+        "cycle": 2,
+        "projectRevision": 597,
+        "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+        "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+        "artifactHash": "ce974caf079c1bfbb0a2ab6d55d8bbfe36c5f21b32d3efd7664b5dea1d915295"
+      },
+      "judgePacket": {
+        "path": "evaluations/0002/blind-judge-packet.json",
+        "sha256": "3e6c5ab765c25db509216410869c3e8ba1c049e7bcf01449d7c10de73653b664"
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "orbit",
+            "status": "PASS",
+            "measured": 46.71402118229196
+          },
+          {
+            "id": "pan",
+            "status": "PASS",
+            "measured": 8.68407971460379
+          },
+          {
+            "id": "zoom",
+            "status": "PASS",
+            "measured": 0.19721736312181015
+          },
+          {
+            "id": "picking",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "event-contract",
+            "status": "PASS",
+            "measured": 10
+          },
+          {
+            "id": "camera-presets",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "animation",
+            "status": "PASS",
+            "measured": 4060
+          },
+          {
+            "id": "scene-loading",
+            "status": "PASS",
+            "measured": 2
+          },
+          {
+            "id": "real-geometry",
+            "status": "PASS",
+            "measured": 569434
+          },
+          {
+            "id": "motion-displacement",
+            "status": "PASS",
+            "measured": 133.05427189801966
+          },
+          {
+            "id": "keyboard-selection",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "layer-controls",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "story-chapters",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "state-restoration",
+            "status": "PASS",
+            "measured": 4
+          },
+          {
+            "id": "transition-frames",
+            "status": "PASS",
+            "measured": 25
+          },
+          {
+            "id": "transition-duration",
+            "status": "PASS",
+            "measured": 940.3000000059619
+          },
+          {
+            "id": "reduced-motion",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "responsive-layout",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "text-contrast",
+            "status": "PASS",
+            "measured": 5.4236027254789905
+          },
+          {
+            "id": "native-capture-coverage",
+            "status": "PASS",
+            "measured": 20
+          },
+          {
+            "id": "fixture-truth",
+            "status": "PASS",
+            "measured": 24
+          },
+          {
+            "id": "input-latency-p95",
+            "status": "PASS",
+            "measured": 71.09999999403954
+          },
+          {
+            "id": "frame-interval-p95",
+            "status": "PASS",
+            "measured": 25.19999999999709
+          },
+          {
+            "id": "frame-interval-max",
+            "status": "PASS",
+            "measured": 75
+          },
+          {
+            "id": "paused-render-growth",
+            "status": "PASS",
+            "measured": 0
+          },
+          {
+            "id": "disposal",
+            "status": "PASS",
+            "measured": 4
+          }
+        ],
+        "functional": "PASS",
+        "visual": "FAIL",
+        "score": 81.86666666666666,
+        "functionalFailures": 0
+      },
+      "completedAt": "2026-10-04T19:05:11.893Z",
+      "evaluation": {
+        "path": "evaluations/0002/evaluation.json",
+        "sha256": "56a2f2c24cfeade0ed7350f0ef6550365ed856babd4abf81fc8bb4b0d69f759e"
+      }
+    },
+    {
+      "number": 3,
+      "status": "EVALUATED",
+      "startedAt": "2026-10-04T19:50:08.268Z",
+      "artifactHash": "54e8405f9982d44acdfe03c6384f0842689755f2d643054d90ca8fdd1809d38a",
+      "artifactFiles": [
+        {
+          "path": "app.mjs",
+          "sha256": "a9de5e03759459dbbc0e0590a52e860fafec9e0d7ed4a2deba98e32e03331e2e"
+        },
+        {
+          "path": "build.json",
+          "sha256": "0c17354b1da945efd6415d275bd9faced52d85a9bd10aa2f5b5870044987a5a8"
+        },
+        {
+          "path": "data/geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data/land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data/scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data/scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "data/terrain.bin",
+          "sha256": "10ab5a7074e53bbdd393732ae1b3b9fbf8536831b3d474ca326110a349fbe704"
+        },
+        {
+          "path": "index.html",
+          "sha256": "68009cbbff8dcae834f51fce36b16a1a122faaa1b4a84dc0d4e750b29a56bc59"
+        },
+        {
+          "path": "mesh-topology.mjs",
+          "sha256": "ee78b54f9e225198b66af0da274e9863b2a32fcfa3cddb254ee42a48e293f6ad"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "322a6d29949ca60215672a9cb1875f62f6418240014df7cc18ebc7ec3e9f7795"
+        },
+        {
+          "path": "spatial-geometry.mjs",
+          "sha256": "4d8a9779e1761fdbcb062d317b6f73208a13fe8b0ac5f05512f43b481c1b8672"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "43be5141f41edb007d552898b3cdf1f993a51bb7eddf045e5a71db6c981a5e18"
+        },
+        {
+          "path": "terrain-data.mjs",
+          "sha256": "4897eb290b0a315953e1874223d216c6ff63115f021df6b59c0bc4d768671079"
+        },
+        {
+          "path": "unavailable-world.mjs",
+          "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+        },
+        {
+          "path": "vendor/THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor/three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor/three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "vessel-contract.mjs",
+          "sha256": "89966def5322eb975693756b2293986a6103e994c85ba067b7c1a2d234a5d288"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "3b6b7693fdaa2c305841d9b03dddbef21c4e1bfc2665e06a37a5f6d3df4c5814"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "91d3fdf4e4736f1e4e8be13708dd3eb650e666d04598241eae25a211d8033b8f"
+        }
+      ],
+      "evidence": {
+        "captures": {
+          "path": "evaluations/0003/captures.json",
+          "sha256": "852edd02cca6c5c69154bf9c37d4f857a97edd77e10f83c3aa5d9acc0776142d"
+        },
+        "functional": {
+          "path": "evaluations/0003/functional.json",
+          "sha256": "fd4c7268e266c97252a05ff4c3170559b7971b76e9de2a72b69b6b4d16fc0090"
+        },
+        "judge": {
+          "path": "evaluations/0003/judge.json",
+          "sha256": "c1278f3e46516b399e28f50fb80ce32c30b2e2d252c0306369832b2e9b891a44"
+        }
+      },
+      "binding": {
+        "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+        "cycle": 3,
+        "projectRevision": 597,
+        "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+        "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+        "artifactHash": "54e8405f9982d44acdfe03c6384f0842689755f2d643054d90ca8fdd1809d38a"
+      },
+      "judgePacket": {
+        "path": "evaluations/0003/blind-judge-packet.json",
+        "sha256": "1952c9da2d50b83629d89f95131693060ef3438deb5e2532ae0a7fbfcba2315b"
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "orbit",
+            "status": "PASS",
+            "measured": 46.71402118229196
+          },
+          {
+            "id": "pan",
+            "status": "PASS",
+            "measured": 8.68407971460379
+          },
+          {
+            "id": "zoom",
+            "status": "PASS",
+            "measured": 0.19721736312181015
+          },
+          {
+            "id": "picking",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "event-contract",
+            "status": "PASS",
+            "measured": 10
+          },
+          {
+            "id": "camera-presets",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "animation",
+            "status": "PASS",
+            "measured": 2942
+          },
+          {
+            "id": "scene-loading",
+            "status": "PASS",
+            "measured": 2
+          },
+          {
+            "id": "real-geometry",
+            "status": "PASS",
+            "measured": 262781
+          },
+          {
+            "id": "motion-displacement",
+            "status": "PASS",
+            "measured": 291.9878184817429
+          },
+          {
+            "id": "keyboard-selection",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "layer-controls",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "story-chapters",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "state-restoration",
+            "status": "PASS",
+            "measured": 4
+          },
+          {
+            "id": "transition-frames",
+            "status": "PASS",
+            "measured": 33
+          },
+          {
+            "id": "transition-duration",
+            "status": "PASS",
+            "measured": 913.8000000059601
+          },
+          {
+            "id": "reduced-motion",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "responsive-layout",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "text-contrast",
+            "status": "PASS",
+            "measured": 5.4236027254789905
+          },
+          {
+            "id": "native-capture-coverage",
+            "status": "PASS",
+            "measured": 20
+          },
+          {
+            "id": "fixture-truth",
+            "status": "PASS",
+            "measured": 24
+          },
+          {
+            "id": "input-latency-p95",
+            "status": "PASS",
+            "measured": 58.599999994039536
+          },
+          {
+            "id": "frame-interval-p95",
+            "status": "PASS",
+            "measured": 25.10000000000582
+          },
+          {
+            "id": "frame-interval-max",
+            "status": "PASS",
+            "measured": 150.29999999998836
+          },
+          {
+            "id": "paused-render-growth",
+            "status": "PASS",
+            "measured": 0
+          },
+          {
+            "id": "disposal",
+            "status": "PASS",
+            "measured": 4
+          }
+        ],
+        "functional": "PASS",
+        "visual": "FAIL",
+        "score": 83.93333333333334,
+        "functionalFailures": 0
+      },
+      "completedAt": "2026-10-04T20:28:22.761Z",
+      "evaluation": {
+        "path": "evaluations/0003/evaluation.json",
+        "sha256": "a271de209d2b8f5acc053359b527386ee5202965ecded578307b745ab3029f8e"
+      }
+    },
+    {
+      "number": 4,
+      "status": "EVALUATED",
+      "startedAt": "2026-10-04T21:11:29.739Z",
+      "artifactHash": "a7443a87160fbbaff6403c0cdf85b70fd9192d189d422f617d29105d54a9e002",
+      "artifactFiles": [
+        {
+          "path": "app.mjs",
+          "sha256": "26aef9cccd134e4a118840bc001fa9c1af3daf8cd1260a5e85ec7f96eed77a1a"
+        },
+        {
+          "path": "build.json",
+          "sha256": "ec22b0dfcb92baaa75d9b2a386f53b099f4187acb2e9e096f4059287f591913f"
+        },
+        {
+          "path": "data/geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data/land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data/scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data/scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "data/terrain.bin",
+          "sha256": "2f67836878b422b6521f8e44b6caa3e56f7de05cd85f6ce6e184a7aa2db7c11e"
+        },
+        {
+          "path": "data/waterways-source.json",
+          "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+        },
+        {
+          "path": "data/waterways.json",
+          "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+        },
+        {
+          "path": "index.html",
+          "sha256": "ec55c8513e1191b42b51bd734e6ed5b58883edb8a7d570dffd5777fc20bac48f"
+        },
+        {
+          "path": "mesh-topology.mjs",
+          "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "3e5608088ecfcbc2926c6a0aec12c9b53d05ee5c162e03ab14d5b95aacbbfdc0"
+        },
+        {
+          "path": "spatial-geometry.mjs",
+          "sha256": "4d8a9779e1761fdbcb062d317b6f73208a13fe8b0ac5f05512f43b481c1b8672"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "ba2312afe795769e2190495da8de92cd6bdd84013fc40c0bd21ce4a9ea21a3ec"
+        },
+        {
+          "path": "terrain-data.mjs",
+          "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+        },
+        {
+          "path": "unavailable-world.mjs",
+          "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+        },
+        {
+          "path": "vendor/THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor/three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor/three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "vessel-contract.mjs",
+          "sha256": "89966def5322eb975693756b2293986a6103e994c85ba067b7c1a2d234a5d288"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "3b6b7693fdaa2c305841d9b03dddbef21c4e1bfc2665e06a37a5f6d3df4c5814"
+        },
+        {
+          "path": "waterway-geometry.mjs",
+          "sha256": "d60dfcc9c3c51a7de72d8fa87f58ebbaad4ee122940234b629f69944d031ea59"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "32a6586fc1791f3b10602ba56337bd547e2787df3a42d25bdc1b440ed63ddeb7"
+        }
+      ],
+      "evidence": {
+        "captures": {
+          "path": "evaluations/0004/captures.json",
+          "sha256": "e62354e4527b65795c6cd0a80d855d43c26de1135ff99e41e8b721db14029fea"
+        },
+        "functional": {
+          "path": "evaluations/0004/functional.json",
+          "sha256": "a1c5b722b7a1e7045ed9fda2565ac2028a3cab59be73bc3fa453d3fd8c8193b6"
+        },
+        "judge": {
+          "path": "evaluations/0004/judge.json",
+          "sha256": "98808fad7414a61901ff3bbc64ec6cd51a396bf32943cba5f19fd1bea7478348"
+        }
+      },
+      "binding": {
+        "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+        "cycle": 4,
+        "projectRevision": 597,
+        "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+        "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+        "artifactHash": "a7443a87160fbbaff6403c0cdf85b70fd9192d189d422f617d29105d54a9e002"
+      },
+      "judgePacket": {
+        "path": "evaluations/0004/blind-judge-packet.json",
+        "sha256": "42d5241e7bcb052ceb059cab9ed1bc592950cc7d9dd4036249bd42731a12c333"
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "orbit",
+            "status": "PASS",
+            "measured": 46.71402118229196
+          },
+          {
+            "id": "pan",
+            "status": "PASS",
+            "measured": 8.68407971460379
+          },
+          {
+            "id": "zoom",
+            "status": "PASS",
+            "measured": 0.19721736312181015
+          },
+          {
+            "id": "picking",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "event-contract",
+            "status": "PASS",
+            "measured": 10
+          },
+          {
+            "id": "camera-presets",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "animation",
+            "status": "PASS",
+            "measured": 3170
+          },
+          {
+            "id": "scene-loading",
+            "status": "PASS",
+            "measured": 2
+          },
+          {
+            "id": "real-geometry",
+            "status": "PASS",
+            "measured": 268744
+          },
+          {
+            "id": "motion-displacement",
+            "status": "PASS",
+            "measured": 123.19020480631137
+          },
+          {
+            "id": "keyboard-selection",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "layer-controls",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "story-chapters",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "state-restoration",
+            "status": "PASS",
+            "measured": 4
+          },
+          {
+            "id": "transition-frames",
+            "status": "PASS",
+            "measured": 44
+          },
+          {
+            "id": "transition-duration",
+            "status": "PASS",
+            "measured": 916.4999999940392
+          },
+          {
+            "id": "reduced-motion",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "responsive-layout",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "text-contrast",
+            "status": "PASS",
+            "measured": 5.4236027254789905
+          },
+          {
+            "id": "native-capture-coverage",
+            "status": "PASS",
+            "measured": 20
+          },
+          {
+            "id": "fixture-truth",
+            "status": "PASS",
+            "measured": 24
+          },
+          {
+            "id": "input-latency-p95",
+            "status": "PASS",
+            "measured": 31.5
+          },
+          {
+            "id": "frame-interval-p95",
+            "status": "PASS",
+            "measured": 16.80000000000291
+          },
+          {
+            "id": "frame-interval-max",
+            "status": "PASS",
+            "measured": 33.30000000000291
+          },
+          {
+            "id": "paused-render-growth",
+            "status": "PASS",
+            "measured": 0
+          },
+          {
+            "id": "disposal",
+            "status": "PASS",
+            "measured": 4
+          }
+        ],
+        "functional": "PASS",
+        "visual": "FAIL",
+        "score": 85.6,
+        "functionalFailures": 0
+      },
+      "completedAt": "2026-10-04T21:31:58.813Z",
+      "evaluation": {
+        "path": "evaluations/0004/evaluation.json",
+        "sha256": "a18771949ae83c10dbc0955b658a04c3f6523e708b9326abdab4f8bc38913b5e"
+      }
+    },
+    {
+      "number": 5,
+      "status": "EVALUATED",
+      "startedAt": "2026-10-04T21:56:40.552Z",
+      "artifactHash": "e0cdb48f3816a43c77977ba19d0f344b54549c659be2354e8e69199c0d9f4a09",
+      "artifactFiles": [
+        {
+          "path": "app.mjs",
+          "sha256": "172b4e8a9882e660d4df169a953212c1be089b055f7cf3477238207137523cce"
+        },
+        {
+          "path": "build.json",
+          "sha256": "48759861ac8ea7ddb44e2d589edb8fa2bbbb3cf3f8de9c06fe695cf07636bb36"
+        },
+        {
+          "path": "data/geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data/land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data/scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data/scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "data/terrain.bin",
+          "sha256": "8150d9ff8869985f78aa9c66ad3d687af7ca8469e409d12d449f329601871052"
+        },
+        {
+          "path": "data/waterways-source.json",
+          "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+        },
+        {
+          "path": "data/waterways.json",
+          "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+        },
+        {
+          "path": "index.html",
+          "sha256": "ed05f1949edb7b09e1985bfad57ca0c04b645379d3472d5cf62c87843cf9bcb4"
+        },
+        {
+          "path": "mesh-topology.mjs",
+          "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "002fc7f5adb10038cbd5eb20996ff8cb1a6d7e12813f6c85933f7dfe194aca96"
+        },
+        {
+          "path": "spatial-geometry.mjs",
+          "sha256": "4d8a9779e1761fdbcb062d317b6f73208a13fe8b0ac5f05512f43b481c1b8672"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "e6ac1e68a421b27d89c5c7c962ace237989ee29fd545606bc4720baf9de1922d"
+        },
+        {
+          "path": "terrain-data.mjs",
+          "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+        },
+        {
+          "path": "unavailable-world.mjs",
+          "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+        },
+        {
+          "path": "vendor/labels.mjs",
+          "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+        },
+        {
+          "path": "vendor/THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor/three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor/three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "vessel-contract.mjs",
+          "sha256": "89966def5322eb975693756b2293986a6103e994c85ba067b7c1a2d234a5d288"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "a3ce7d546b2a1e5cb75b7abdfb07097eb0f37ba3a56f8c476c8973ec961b30b7"
+        },
+        {
+          "path": "waterway-geometry.mjs",
+          "sha256": "d60dfcc9c3c51a7de72d8fa87f58ebbaad4ee122940234b629f69944d031ea59"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "245d5c4581a6a6dcc3fb728e97d3c05b8466cdd5131d553fa789346a6721b996"
+        }
+      ],
+      "evidence": {
+        "captures": {
+          "path": "evaluations/0005/captures.json",
+          "sha256": "f75b3504691a40f1203d7c697ede3f19465c43d6563ea3eba9945da9d96d430e"
+        },
+        "functional": {
+          "path": "evaluations/0005/functional.json",
+          "sha256": "36605ab30412c616b173bd0bb438349b40219718f9a2516ebd07726cdde99c00"
+        },
+        "judge": {
+          "path": "evaluations/0005/judge.json",
+          "sha256": "d05f077e236783954dee2dd2eac553827567bc137e4ed31defa36cdcb152b5ff"
+        }
+      },
+      "binding": {
+        "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+        "cycle": 5,
+        "projectRevision": 597,
+        "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+        "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+        "artifactHash": "e0cdb48f3816a43c77977ba19d0f344b54549c659be2354e8e69199c0d9f4a09"
+      },
+      "judgePacket": {
+        "path": "evaluations/0005/blind-judge-packet.json",
+        "sha256": "c9d0f2099afbba792f1a37c2c2967ca4d242d202cb11677ca07d51b3eb009d6a"
+      },
+      "result": {
+        "checks": [
+          {
+            "id": "orbit",
+            "status": "PASS",
+            "measured": 46.71402118229196
+          },
+          {
+            "id": "pan",
+            "status": "PASS",
+            "measured": 8.68407971460379
+          },
+          {
+            "id": "zoom",
+            "status": "PASS",
+            "measured": 0.19721736312181015
+          },
+          {
+            "id": "picking",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "event-contract",
+            "status": "PASS",
+            "measured": 10
+          },
+          {
+            "id": "camera-presets",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "animation",
+            "status": "PASS",
+            "measured": 1164
+          },
+          {
+            "id": "scene-loading",
+            "status": "PASS",
+            "measured": 2
+          },
+          {
+            "id": "real-geometry",
+            "status": "PASS",
+            "measured": 307243
+          },
+          {
+            "id": "motion-displacement",
+            "status": "PASS",
+            "measured": 219.99045242620932
+          },
+          {
+            "id": "keyboard-selection",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "layer-controls",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "story-chapters",
+            "status": "PASS",
+            "measured": 5
+          },
+          {
+            "id": "state-restoration",
+            "status": "PASS",
+            "measured": 4
+          },
+          {
+            "id": "transition-frames",
+            "status": "PASS",
+            "measured": 43
+          },
+          {
+            "id": "transition-duration",
+            "status": "PASS",
+            "measured": 916.2000000059597
+          },
+          {
+            "id": "reduced-motion",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "responsive-layout",
+            "status": "PASS",
+            "measured": 3
+          },
+          {
+            "id": "text-contrast",
+            "status": "PASS",
+            "measured": 5.4236027254789905
+          },
+          {
+            "id": "native-capture-coverage",
+            "status": "PASS",
+            "measured": 20
+          },
+          {
+            "id": "fixture-truth",
+            "status": "PASS",
+            "measured": 24
+          },
+          {
+            "id": "input-latency-p95",
+            "status": "FAIL",
+            "measured": 150.09999999403954
+          },
+          {
+            "id": "frame-interval-p95",
+            "status": "PASS",
+            "measured": 33.30000000000291
+          },
+          {
+            "id": "frame-interval-max",
+            "status": "PASS",
+            "measured": 50.099999999998545
+          },
+          {
+            "id": "paused-render-growth",
+            "status": "PASS",
+            "measured": 0
+          },
+          {
+            "id": "disposal",
+            "status": "PASS",
+            "measured": 4
+          }
+        ],
+        "functional": "FAIL",
+        "visual": "FAIL",
+        "score": 81.86666666666666,
+        "functionalFailures": 1
+      },
+      "completedAt": "2026-10-04T22:31:43.354Z",
+      "evaluation": {
+        "path": "evaluations/0005/evaluation.json",
+        "sha256": "12017444fae08418f6bfb664bb0c1684f784df9d0ebf506e75c394bc03b3d89e"
+      }
+    },
+    {
+      "number": 6,
+      "status": "OPEN",
+      "startedAt": "2026-10-04T22:45:23.548Z",
+      "artifactHash": "31f2ce7dea636b61f20437c74ef670447b69aa553ee21e6b3be23fed1d671ad1",
+      "artifactFiles": [
+        {
+          "path": "app.mjs",
+          "sha256": "aa6182c7d5ca2522fe8936b924ce77d3ebfcca9193f00357edc36fd139981f31"
+        },
+        {
+          "path": "build.json",
+          "sha256": "49c4e57f18afeb33dc14170e3a21604532ba3d91b14785761940657bc7720f5d"
+        },
+        {
+          "path": "data/geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data/land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data/scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data/scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "data/terrain.bin",
+          "sha256": "625e793fe63fdb2255db8d43e52fb0a961343df3a4acfbb9d8d783a91031125a"
+        },
+        {
+          "path": "data/waterways-source.json",
+          "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+        },
+        {
+          "path": "data/waterways.json",
+          "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+        },
+        {
+          "path": "index.html",
+          "sha256": "61108a72f437b4d3e7ce94eb3b52950e281eef732498ce7550fe054e5d91fd18"
+        },
+        {
+          "path": "mesh-topology.mjs",
+          "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "f79f85ff176dd28ce224e9847ee3ee26493533cc722d1d0ab78bedf07e7bb4f0"
+        },
+        {
+          "path": "spatial-geometry.mjs",
+          "sha256": "4d8a9779e1761fdbcb062d317b6f73208a13fe8b0ac5f05512f43b481c1b8672"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "4e0e8353c5222698f687d0395417ec9f0cd7805221b8e5fd972976dab9c52a65"
+        },
+        {
+          "path": "terrain-data.mjs",
+          "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+        },
+        {
+          "path": "unavailable-world.mjs",
+          "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+        },
+        {
+          "path": "vendor/labels.mjs",
+          "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+        },
+        {
+          "path": "vendor/THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor/three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor/three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "vessel-contract.mjs",
+          "sha256": "89966def5322eb975693756b2293986a6103e994c85ba067b7c1a2d234a5d288"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "a3ce7d546b2a1e5cb75b7abdfb07097eb0f37ba3a56f8c476c8973ec961b30b7"
+        },
+        {
+          "path": "waterway-geometry.mjs",
+          "sha256": "d60dfcc9c3c51a7de72d8fa87f58ebbaad4ee122940234b629f69944d031ea59"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "93fe98f9f7b410762f80d981faef0428cb313abbc36445da0b52a8337baa7654"
+        }
+      ],
+      "evidence": {
+        "captures": {
+          "path": "evaluations/0006/captures.json",
+          "sha256": "88d14c764a44f4db421d2dbb0acbf3c6a4859c54d4bb9c36119ba4b25b4f52ff"
+        },
+        "functional": {
+          "path": "evaluations/0006/functional.json",
+          "sha256": "fe922c8f84176ecbdcc25bc3f32f63873c8cf780c8f391aecc15404cdd547e22"
+        }
+      },
+      "binding": {
+        "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+        "cycle": 6,
+        "projectRevision": 597,
+        "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+        "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+        "artifactHash": "31f2ce7dea636b61f20437c74ef670447b69aa553ee21e6b3be23fed1d671ad1"
+      },
+      "judgePacket": {
+        "path": "evaluations/0006/blind-judge-packet.json",
+        "sha256": "46ad25ed10140b67bf0afb7f6373b8671c8617387af9b754b8d50b47a0b45eea"
+      }
+    }
+  ],
+  "noProgress": 2,
+  "bestScore": 83.93333333333334,
+  "bestFunctionalFailures": 0,
+  "checks": {
+    "functional": "NOT_RUN",
+    "visual": "NOT_RUN",
+    "human": "NOT_RUN"
+  },
+  "humanApproval": null,
+  "updatedAt": "2026-10-04T23:31:05.363Z",
+  "journalHash": "5ff1b67bc512fa99792f8725bb278f6201713c90b89eb16f5bb884c1ca00c258"
+}

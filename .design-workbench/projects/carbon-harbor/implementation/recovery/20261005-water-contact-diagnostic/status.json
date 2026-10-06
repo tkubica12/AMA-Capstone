@@ -1,0 +1,188 @@
+{
+  "savedAt": "2026-10-05T15:27:14.217Z",
+  "scope": "Immutable component diagnostic, not a full checkpoint or canonical evaluation",
+  "accepted": false,
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "evidence": [
+    {
+      "name": "overnight-contact-poc-01",
+      "status": "CAPTURED",
+      "variantCount": 4,
+      "scope": "Fixed-geometry material/contact diagnostic, not adopted"
+    },
+    {
+      "name": "overnight-contact-poc-02",
+      "status": "CAPTURED",
+      "variantCount": 4,
+      "scope": "Fixed-geometry material/contact diagnostic, not adopted"
+    },
+    {
+      "name": "overnight-contact-poc-03",
+      "status": "CAPTURED",
+      "variantCount": 4,
+      "scope": "Fixed-geometry material/contact diagnostic, not adopted"
+    }
+  ],
+  "reconstruction": "Use base-deployment plus each variant world.mjs, miniatures.mjs, water-reflection.mjs and the experiment Reflector.js at vendor/Reflector.js. PoC01 shares its root water-reflection.mjs. Original source and frame hashes are retained.",
+  "findings": [
+    "Two fresh image-only critics prefer actual reflected geometry over no local reflection, but neither establishes reference quality.",
+    "Revised focused reflection ties the original reflection visually. Its large-tile gating limits extra scene passes; it is not a visual-quality breakthrough.",
+    "Material-only adjustments do not establish improvement and remain unadopted.",
+    "Lower384reflection target was visibly coarser; focused uses768without downsampling native model canvases.",
+    "All native0-12-0 component repeat comparisons succeeded for all three experiments."
+  ],
+  "profile02": [
+    {
+      "variant": "control",
+      "scenario": "world-reverse-installation",
+      "browser": {
+        "samples": 286,
+        "p50": 16.69999999999891,
+        "p95": 16.899999999999636,
+        "max": 66.80000000000018
+      },
+      "miniature": {
+        "samples": 143,
+        "p50": 33.30000000000109,
+        "p95": 33.5,
+        "max": 83.5
+      },
+      "reflectionRenders": 0,
+      "atlasRenders": 0
+    },
+    {
+      "variant": "control",
+      "scenario": "route-simulation-keyframes",
+      "browser": {
+        "samples": 115,
+        "p50": 49.79999999999927,
+        "p95": 66.79999999999927,
+        "max": 99.90000000000146
+      },
+      "miniature": {
+        "samples": 59,
+        "p50": 83.39999999999964,
+        "p95": 100.20000000000073,
+        "max": 133.3000000000029
+      },
+      "reflectionRenders": 0,
+      "atlasRenders": 116
+    },
+    {
+      "variant": "focused",
+      "scenario": "world-reverse-installation",
+      "browser": {
+        "samples": 278,
+        "p50": 16.699999999999818,
+        "p95": 33.399999999999636,
+        "max": 49.80000000000018
+      },
+      "miniature": {
+        "samples": 150,
+        "p50": 33.30000000000109,
+        "p95": 33.600000000000364,
+        "max": 49.80000000000018
+      },
+      "reflectionRenders": 152,
+      "atlasRenders": 0
+    },
+    {
+      "variant": "focused",
+      "scenario": "route-simulation-keyframes",
+      "browser": {
+        "samples": 117,
+        "p50": 49.69999999999891,
+        "p95": 66.69999999999891,
+        "max": 83.59999999999854
+      },
+      "miniature": {
+        "samples": 60,
+        "p50": 83.29999999999927,
+        "p95": 100.30000000000291,
+        "max": 116.79999999999927
+      },
+      "reflectionRenders": 62,
+      "atlasRenders": 118
+    },
+    {
+      "variant": "focused",
+      "scenario": "world-reverse-installation",
+      "browser": {
+        "samples": 257,
+        "p50": 16.699999999999818,
+        "p95": 33.399999999999636,
+        "max": 50.099999999999454
+      },
+      "miniature": {
+        "samples": 147,
+        "p50": 33.30000000000018,
+        "p95": 33.600000000000364,
+        "max": 50.099999999999454
+      },
+      "reflectionRenders": 149,
+      "atlasRenders": 0
+    },
+    {
+      "variant": "focused",
+      "scenario": "route-simulation-keyframes",
+      "browser": {
+        "samples": 114,
+        "p50": 49.899999999999636,
+        "p95": 66.80000000000109,
+        "max": 100.29999999999927
+      },
+      "miniature": {
+        "samples": 59,
+        "p50": 83.30000000000109,
+        "p95": 116.60000000000036,
+        "max": 116.90000000000146
+      },
+      "reflectionRenders": 62,
+      "atlasRenders": 115
+    },
+    {
+      "variant": "control",
+      "scenario": "world-reverse-installation",
+      "browser": {
+        "samples": 298,
+        "p50": 16.699999999999818,
+        "p95": 16.900000000000546,
+        "max": 33.20000000000073
+      },
+      "miniature": {
+        "samples": 149,
+        "p50": 33.30000000000018,
+        "p95": 33.5,
+        "max": 49.79999999999927
+      },
+      "reflectionRenders": 0,
+      "atlasRenders": 0
+    },
+    {
+      "variant": "control",
+      "scenario": "route-simulation-keyframes",
+      "browser": {
+        "samples": 117,
+        "p50": 33.600000000000364,
+        "p95": 66.80000000000109,
+        "max": 99.89999999999964
+      },
+      "miniature": {
+        "samples": 60,
+        "p50": 83.30000000000109,
+        "p95": 100.20000000000073,
+        "max": 133.3000000000011
+      },
+      "reflectionRenders": 0,
+      "atlasRenders": 119
+    }
+  ],
+  "limitations": [
+    "Profile01 route scenario did not explicitly start atlas simulation. It is inset-only evidence, not a combined moving-atlas benchmark.",
+    "Profile02 explicitly starts atlas simulation and retains actual render counts. Installation browserp95~17ms control versus33ms focused; moving atlas~67ms both, insetp95~100ms with one116msfocused trial.",
+    "Shared-host measurements are observations, not controlled causal proof or a guarantee of comfortable animation.",
+    "Reflected crane stems can look like underwater rods; hard water shadows, uniformly matte materials and toy-like vessel form remain.",
+    "Current adapters target the last experiment; exact earlier substituted modules/reports are retained independently.",
+    "Production integration and full56frame/lifecycle evidence are separate work, not established by this package."
+  ]
+}

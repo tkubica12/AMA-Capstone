@@ -1,0 +1,36 @@
+{
+  "savedAt": "2026-10-06T03:40:31.784Z",
+  "accepted": false,
+  "status": "PASS",
+  "scope": "Publication identity, availability and video decoding, not visual craft or motion approval",
+  "originalCheckpoint": "20261006-stable-preview-tiles",
+  "originalManifestSha256": "f2dce77bd1a51605b9dcf874ffde2f97f6719cb45d175dfe0db0af2eef4eed26",
+  "originalEntriesVerified": 575,
+  "servedFileHashes": 43,
+  "liveView": "presentation-evidence-journey",
+  "visibleModels": 1,
+  "previousCheckpointStillAvailable": true,
+  "video": {
+    "duration": 27.96,
+    "width": 1920,
+    "height": 1080
+  },
+  "decodedFrames": [
+    {
+      "file": "video-8s.png",
+      "time": 8,
+      "sha256": "deb7776bee7ee75c4b14ad47e6c2a0c5f40b8cfa926a05160e310a5b50ad983b"
+    },
+    {
+      "file": "video-15s.png",
+      "time": 15,
+      "sha256": "a33ca10967c40b5b2dbffe4e101ac6fecc31f599ec9620ba29122dc9f3574126"
+    },
+    {
+      "file": "video-25s.png",
+      "time": 25,
+      "sha256": "b404c8b68a5ad41dabc68b0cac90b9f77673029f9990a6bea0eeee47d35a00fe"
+    }
+  ],
+  "limitation": "Retained1080p video decoding at three distinct times does not establish native4K craft, smoothness or human comfort. Original native captures and mixed/adverse moving observations remain bound to the checkpoint."
+}

@@ -37,6 +37,14 @@ async function fixture(t, notify = async () => "message-1") {
             project.feedback.push({ id: `feedback-${project.revision}`, ...input });
             return structuredClone(project);
         },
+        approveMaterialCampaign: async (_id, input) => {
+            calls.push(["materials", input]);
+            if (input.expectedRevision !== project.revision) throw Object.assign(new Error("Stale revision."), { code: "revision_conflict" });
+            project.revision += 1;
+            project.feedback.push({ id: `feedback-${project.revision}`, decision: "approve-materials", ratings: [], ...input });
+            project.phase = "handoff";
+            return structuredClone(project);
+        },
         generateRound: async (_id, input) => { calls.push(["generate", input]); await new Promise((resolve) => setTimeout(resolve, 25)); },
     };
     const provider = { settings: { model: "test", size: "3840x2160", quality: "max" }, preflight: async () => ({ authenticated: true }) };
@@ -116,6 +124,23 @@ test("a failed agent delivery is visible without discarding feedback or resendin
     assert.match(result.notification.error, /Feedback is saved/);
     await app.controller.wakeAgent("test-city", "retry", result.notification.id);
     assert.equal(attempts, 1);
+});
+
+test("campaign material approval is browser-only, fixes provenance and rejects cross-site requests", async (t) => {
+    const app = await fixture(t);
+    const input = { expectedRevision: 1, campaignId: "campaign-1", materialsConfirmed: true,
+        reviewedImages: [], actor: "ai-test", source: "cli" };
+    assert.equal((await app.post("api/approve-materials", input, { Origin: "https://example.com" })).status, 403);
+    assert.equal(app.calls.length, 0);
+    const response = await app.post("api/approve-materials", input);
+    assert.equal(response.status, 200);
+    assert.equal(app.calls[0][1].actor, "human");
+    assert.equal(app.calls[0][1].source, "local-browser");
+    const result = await response.json();
+    assert.equal(result.project.phase, "handoff");
+    assert.deepEqual(result.project.feedback.at(-1).ratings, []);
+    assert.equal(result.notification.status, "sent");
+    assert.equal((await app.post("api/approve-materials", input)).status, 409);
 });
 
 test("generation returns a job and rejects duplicate local starts", async (t) => {

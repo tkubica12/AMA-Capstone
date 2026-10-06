@@ -1,0 +1,83 @@
+{
+  "savedAt": "2026-10-06T02:40:49.733Z",
+  "status": "COMBINED_AND_TORI_NOT_PROMOTED",
+  "accepted": false,
+  "scope": "Supplemental diagnostic. Original canonical run remains CAPPED / ELAPSED_LIMIT. Production remains source10 framed glazing.",
+  "primitiveInputs": "All actual geometry/index/groups/material/shader signatures and ordered Float32 local transforms match when instances are expanded. This boundary does not guarantee identical GPU arithmetic or pixels.",
+  "component": {
+    "variants": [
+      "control",
+      "tori",
+      "shared-metal",
+      "combined"
+    ],
+    "images": 56,
+    "guardedAttemptImages": 28,
+    "nineControlNativeFramesMatchSource10": true,
+    "exactWithinBuildRepeats": true,
+    "distinctFrameDifferences": {
+      "tori": [
+        "installation0:2px/max1",
+        "installation12:7px/max11",
+        "Story0:43px/max16",
+        "Story12:37px/max33"
+      ],
+      "sharedMetal": [
+        "installation0:1px/max1",
+        "installation12:0",
+        "Story0:0",
+        "Story12:1px/max7"
+      ],
+      "combined": [
+        "installation0:3px/max1",
+        "installation12:7px/max11",
+        "Story0:43px/max16",
+        "Story12:38px/max33"
+      ]
+    },
+    "isolatedVesselFramesExact": true,
+    "reconstruction": "Copy base-snapshot; overlay component/<variant>/world.mjs or failed-guard-attempt/<variant>/world.mjs. Verify that variant effective-artifact-files.json. No historical files were overwritten."
+  },
+  "critique": {
+    "mapping": {
+      "A": "combined",
+      "B": "control"
+    },
+    "original": "adapters\\overnight-primitive-blind-01-critique.json",
+    "preference": "B / small / intentfalse / medium confidence",
+    "qualification": "Reported cleaner silo boundaries in control. Whole-screen and vessel appearances tied. Seam-end descriptions are perceptual findings, not proof that geometry changed. Empty regressions array is not equivalence."
+  },
+  "performance": {
+    "trials": 12,
+    "installationDraws": [
+      1282,
+      1149
+    ],
+    "routeDraws": [
+      329,
+      264
+    ],
+    "storyDraws": [
+      579,
+      523
+    ],
+    "correspondingTriangleCountsEqual": true,
+    "finding": "Combined route miniature p50~83.2-83.3ms to66.8ms both candidate trials. Installation variable/adverse: baseline browserp95~50/83.4ms versus83.3/83.3ms. Story browserp50 improves but miniature remains~33.4ms. No stable overall performance, installation parity or comfort claim.",
+    "limitation": "Only combined attempt02 was profiled here. Shared-metal alone and guarded03 cannot inherit these measurements."
+  },
+  "attribution": {
+    "recreatedFrames": 8,
+    "changedPixelsAcrossFourDistinctFrames": 91,
+    "raysPerPixel": 5,
+    "finding": "Most changed pixels localize to silo bands/skin/seams, with some vessel and water hits. CPU hit distributions identical across variants. Reflection paths not fully traced; GPU cause and harmlessness not established."
+  },
+  "retainedFailures": [
+    "Initial adapter call-site assertion expected3calls; actualvessel has2textual calls (one inside14-rung loop). Failed before output/browser launch; original retained.",
+    "Guard03 correctly rejects modified torus geometry, but checker expected no count property on ordinary Mesh. Installed Three Mesh.count is1. Original FAIL retained; subsequent final image/census assertions never ran. No retrospective PASS."
+  ],
+  "decision": "Do not adopt tori/combined. A separate shared-metal-only integration is being tested without changing production; its result is not part of this sealed diagnostic.",
+  "priorPublishedArchiveVerified": {
+    "entries": 493,
+    "packageManifestSha256": "0edbbd6062ab7e5f2d5cd26392d09a44eda266978424bee827109d019b9b7442"
+  }
+}

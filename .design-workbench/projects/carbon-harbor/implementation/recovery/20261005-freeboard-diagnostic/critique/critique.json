@@ -1,0 +1,341 @@
+{
+  "reviewType": "Bounded image-only diagnostic; not software acceptance",
+  "inspectedImages": [
+    "intent-installation.png",
+    "intent-story.png",
+    "A-installation.png",
+    "A-installation-detail.png",
+    "A-installation-later.png",
+    "A-story.png",
+    "A-story-native.png",
+    "A-vessel.png",
+    "A-vessel-later.png",
+    "B-installation.png",
+    "B-installation-detail.png",
+    "B-installation-later.png",
+    "B-story.png",
+    "B-story-native.png",
+    "B-vessel.png",
+    "B-vessel-later.png",
+    "C-installation.png",
+    "C-installation-detail.png",
+    "C-installation-later.png",
+    "C-story.png",
+    "C-story-native.png",
+    "C-vessel.png",
+    "C-vessel-later.png"
+  ],
+  "preferredVariantOrTie": "tie",
+  "overallDelta": "tie",
+  "verdict": {
+    "wholeScreen": "No defensible whole-screen craft winner. All three remain clean illustrative harbor models rather than the materially convincing, large-scale working port of the concepts. The differences are visible but do not resolve the dominant realism gap.",
+    "localSilhouette": "A is my narrow silhouette preference, C second, B third. In A-vessel.png and A-story-native.png, the deeper dark hull gives a clearer mass below the deck machinery than B-vessel.png and B-story-native.png. C-vessel.png and C-story-native.png sit between them. This is a relative balance between hull, bridge and cargo deck, not a reward for size alone. A also exposes more unarticulated sidewall, so the preference is qualified.",
+    "conceptIntentReached": false,
+    "conceptIntentExplanation": "None reaches the concept intent. A-story.png, B-story.png and C-story.png retain the same sparse plant, smooth tan setting, simplified ship construction and dark uniform water. In intent-story.png, the vessel is a substantial foreground industrial subject embedded in a layered harbor with differentiated surfaces, complex structural silhouettes and richly lit water. Likewise, the installation variants do not approach the integrated industrial scale and material hierarchy of intent-installation.png.",
+    "deltaScope": "Tie describes overall craft across this anonymous A/B/C packet, not a historical before-and-after claim."
+  },
+  "rankedVariants": [
+    {
+      "label": "A",
+      "rankingScope": "First for local maritime silhouette only; tied overall",
+      "strengths": [
+        {
+          "claim": "The greater visible hull depth makes the vessel read more as a weight-bearing cargo ship and less as a thin deck carrying a large white cabin. It moves the relative hull-to-superstructure balance toward the concepts.",
+          "evidence": [
+            "A-vessel.png",
+            "B-vessel.png",
+            "C-vessel.png",
+            "A-story-native.png",
+            "intent-story.png"
+          ]
+        },
+        {
+          "claim": "The dark side, gray deck edge and pale bridge have a clear large-form separation. Cargo hatches and cranes remain readable despite the stronger hull mass.",
+          "evidence": [
+            "A-vessel.png",
+            "A-installation-detail.png"
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "claim": "The increased sidewall is still a broad, nearly featureless dark extrusion. The bow shoulder remains visibly faceted and stepped. More side area does not itself create steel construction, believable plating or a convincing change of hull curvature.",
+          "evidence": [
+            "A-story-native.png",
+            "A-vessel.png",
+            "intent-story.png"
+          ]
+        },
+        {
+          "claim": "The local gain does not carry the full scene. The ship still reads as a small model at the edge of a sparse industrial platform; the surrounding visual language remains essentially the same as B and C.",
+          "evidence": [
+            "A-installation.png",
+            "B-installation.png",
+            "C-installation.png",
+            "A-story.png",
+            "B-story.png",
+            "C-story.png"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "C",
+      "rankingScope": "Second for local maritime silhouette only; tied overall",
+      "strengths": [
+        {
+          "claim": "The intermediate hull depth gives more body below the deck than B without presenting as much blank dark side as A. It is a reasonable silhouette compromise, not an independently more finished construction.",
+          "evidence": [
+            "C-vessel.png",
+            "B-vessel.png",
+            "A-vessel.png",
+            "C-story-native.png",
+            "B-story-native.png",
+            "A-story-native.png"
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "claim": "The same pale stacked bridge, brown slab-like hatch covers, simple crane pedestals and continuous gray deck rim dominate the close view. C does not visibly solve the material or cargo-construction weaknesses of either alternative.",
+          "evidence": [
+            "C-story-native.png",
+            "A-story-native.png",
+            "B-story-native.png",
+            "intent-story.png"
+          ]
+        },
+        {
+          "claim": "At full Story scale, the intermediate proportion is not a meaningful change in the screen's level of realism or visual hierarchy.",
+          "evidence": [
+            "C-story.png",
+            "A-story.png",
+            "B-story.png",
+            "intent-story.png"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "rankingScope": "Third for local maritime silhouette only; tied overall",
+      "strengths": [
+        {
+          "claim": "The lower profile leaves the repeated deck bays and crane sequence immediately legible. It also exposes less blank dark hull surface than A.",
+          "evidence": [
+            "B-vessel.png",
+            "A-vessel.png",
+            "B-story-native.png",
+            "A-story-native.png"
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "claim": "The shallow dark hull beneath the broad gray deck and prominent white bridge makes the ship feel more like a small model or deck platform than the heavy merchant vessel suggested by the concepts. A improves that particular relationship; C improves it more mildly.",
+          "evidence": [
+            "B-vessel.png",
+            "A-vessel.png",
+            "C-vessel.png",
+            "B-story-native.png",
+            "intent-story.png"
+          ]
+        },
+        {
+          "claim": "The lower ship does not make the berth read as a more convincing working interface. The bulky repeated fender assemblies, simple slab quay and large unloading pipe still dominate that relationship.",
+          "evidence": [
+            "B-story-native.png",
+            "B-installation-detail.png",
+            "intent-installation.png"
+          ]
+        }
+      ]
+    }
+  ],
+  "comparisonsBySurface": {
+    "installation": {
+      "judgment": "Overall tie, with a modest local hull-mass preference for A.",
+      "observations": [
+        {
+          "claim": "All three communicate a basic bulk-terminal diagram: silos, conveyor, quay, vessel, mooring lines and fenders. That visual chain is useful, but the plant sits on a very clean isolated concrete platform, with large empty areas and a road against almost undifferentiated tan ground. The concept instead communicates a substantial port through interconnected structures and depth, not merely additional object count.",
+          "evidence": [
+            "A-installation.png",
+            "B-installation.png",
+            "C-installation.png",
+            "intent-installation.png"
+          ]
+        },
+        {
+          "claim": "The detail crops show a legible transfer pipe over the cargo area, but its terminal relationship to the hatch arrangement is visually diagrammatic rather than clearly resolved machinery. Brown rectangular covers and the central upright panel are readable shapes, not convincing heavy cargo-handling construction.",
+          "evidence": [
+            "A-installation-detail.png",
+            "B-installation-detail.png",
+            "C-installation-detail.png",
+            "intent-installation.png"
+          ]
+        },
+        {
+          "claim": "The later installation views preserve the same dominant weaknesses: a small vessel, towering regular silo group, oversimplified concrete edge and sparse inland context. The second angle does not reveal a hidden whole-scene craft winner.",
+          "evidence": [
+            "A-installation-later.png",
+            "B-installation-later.png",
+            "C-installation-later.png"
+          ]
+        }
+      ]
+    },
+    "story": {
+      "judgment": "Tie at whole-screen level; reject all as attaining the approved intent.",
+      "observations": [
+        {
+          "claim": "The headline and evidence card are readable in all three, and the plant occupies a distinct right-hand stage. However, broad smooth hills dominate the upper environment while the small ship sits low on the right. In the concept, the harbor and vessel are compelling visual subjects across the screen rather than an illustrative model beside text.",
+          "evidence": [
+            "A-story.png",
+            "B-story.png",
+            "C-story.png",
+            "intent-story.png"
+          ]
+        },
+        {
+          "claim": "A's stronger hull body is clearly visible in its native crop, with C intermediate and B lowest. At full-screen scale the same improvement is much less consequential than the unchanged terrain, lighting, plant scale and water treatment. A successful local crop comparison is not whole-screen success.",
+          "evidence": [
+            "A-story-native.png",
+            "B-story-native.png",
+            "C-story-native.png",
+            "A-story.png",
+            "B-story.png",
+            "C-story.png"
+          ]
+        },
+        {
+          "claim": "Native crops expose persistent construction shorthand: broad faceted hull bands, a largely unmodulated white bridge, simplified blue windows, brown hatch slabs and cylindrical crane bases. None supplies the layered metal, hatch-edge detail, structural differentiation and tonal variation that make the concept feel industrial.",
+          "evidence": [
+            "A-story-native.png",
+            "B-story-native.png",
+            "C-story-native.png",
+            "intent-story.png"
+          ]
+        }
+      ]
+    },
+    "isolatedVessel": {
+      "judgment": "A narrowly preferred, then C, then B; none is concept-level.",
+      "observations": [
+        {
+          "claim": "The most defensible difference is the relative depth of the dark hull below the cargo deck. A carries the strongest body, B the shallowest, C the middle position. My preference is for a clearer hierarchy of hull mass supporting deck equipment, not for a larger bounding box.",
+          "evidence": [
+            "A-vessel.png",
+            "B-vessel.png",
+            "C-vessel.png"
+          ]
+        },
+        {
+          "claim": "The later isolated views make the shared narrow bow, simple slab hatches, regular crane rhythm and blocky accommodation apparent from a second angle. They remain readily identifiable cargo-ship illustrations, but no variant gains the complexity of shape and material response seen on the concept vessels.",
+          "evidence": [
+            "A-vessel-later.png",
+            "B-vessel-later.png",
+            "C-vessel-later.png",
+            "intent-installation.png",
+            "intent-story.png"
+          ]
+        }
+      ]
+    }
+  },
+  "dominantRemainingGaps": [
+    {
+      "gap": "Primary form needs construction, not only freeboard adjustment.",
+      "evidence": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "C-story-native.png",
+        "intent-story.png"
+      ],
+      "observation": "Changing the visible hull depth does not remove the faceted bow shoulder, continuous rim, box-like aft block or undifferentiated sidewall. The concept conveys a more continuous, substantial vessel with subordinate manufactured features."
+    },
+    {
+      "gap": "Material identity is too generic.",
+      "evidence": [
+        "A-installation-detail.png",
+        "B-installation-detail.png",
+        "C-installation-detail.png",
+        "A-story-native.png",
+        "intent-installation.png"
+      ],
+      "observation": "Gray concrete, silo skins, deck structure and ship machinery share a clean, muted rendering. Brown hatch surfaces can read as wooden boards rather than heavy painted steel. The concept differentiates these material families through surface response, seams, localized wear and light."
+    },
+    {
+      "gap": "Industrial scale is suggested by labels and repetition more than by convincing proportion.",
+      "evidence": [
+        "A-installation.png",
+        "B-installation.png",
+        "C-installation.png",
+        "intent-installation.png"
+      ],
+      "observation": "The ship, bulky quay fittings, small utility buildings and very tall regular silo row produce a model-set impression. This is a perceptual scale criticism, not a claim that any dimensions are technically invalid."
+    },
+    {
+      "gap": "Cargo handling is legible as a diagram but not as manufactured equipment.",
+      "evidence": [
+        "A-story-native.png",
+        "B-story-native.png",
+        "C-story-native.png",
+        "intent-story.png"
+      ],
+      "observation": "The repeat of brown rectangles and simple crane assemblies establishes cargo bays, but hatch mechanisms, crane articulation and the receiving arrangement under the large pipe lack convincing visual specificity. More repeated pieces alone would not fix this."
+    },
+    {
+      "gap": "Ship-water-quay integration remains visually weak.",
+      "evidence": [
+        "A-installation-detail.png",
+        "B-installation-detail.png",
+        "C-installation-detail.png",
+        "A-story-native.png",
+        "B-story-native.png",
+        "C-story-native.png",
+        "intent-story.png"
+      ],
+      "observation": "Lines and fenders establish a berth, and reflections establish a water plane. Nevertheless, the thin red waterline and smooth dark water give a cutout-like contact, while broad smeared reflections and hard shadows do not convey the concept's rich rippling surface and convincing shared illumination. No still here establishes whether the apparent clearances or mooring arrangements are engineered correctly."
+    },
+    {
+      "gap": "The larger environment is still the dominant whole-screen realism gap.",
+      "evidence": [
+        "A-story.png",
+        "B-story.png",
+        "C-story.png",
+        "intent-story.png",
+        "intent-installation.png"
+      ],
+      "observation": "Smooth tan landforms, broad empty ground and a sparse standalone plant lack the concepts' layered shoreline, distant industrial context, rocky terrain and atmospheric depth. A local hull improvement cannot overcome this screen-wide mismatch."
+    }
+  ],
+  "retainRecommendation": {
+    "decision": "Do not promote any complete variant as a concept-intent success.",
+    "localDirection": "If one silhouette direction must be retained for further visual work, retain A's stronger hull-to-deck mass relationship, with C as a milder alternative. Do not treat A's larger blank sidewall as finished hull design.",
+    "evidence": [
+      "A-vessel.png",
+      "B-vessel.png",
+      "C-vessel.png",
+      "A-story-native.png",
+      "C-story-native.png"
+    ],
+    "wholeScreenDecision": "No whole-screen replacement is justified by this packet alone. A-story.png, B-story.png and C-story.png are a craft tie below intent-story.png. The installation set likewise remains below intent-installation.png.",
+    "implementationBoundary": "This is a visual recommendation only. No implementation identity, baseline mapping, cost or engineering merit is inferred."
+  },
+  "confidence": {
+    "overallTieAndConceptGap": "High",
+    "localSilhouetteOrder": "Moderate",
+    "rationale": "Hull-depth differences are visible in both the isolated vessels and named native Story crops. The common scene-level deficits are visible across the complete installation and Story images. Camera fitting, perspective and limited image scale make any stronger proportion claim unjustified."
+  },
+  "limitations": [
+    "Read only packet.json and its 23 PNG images for review evidence; no implementation, variant mapping, history, sibling directory or prior critique was inspected.",
+    "All 23 images were actually inspected with view. Some were re-opened individually to verify filename-to-observation attribution after batched viewing.",
+    "The concepts and full Story images are downsampled according to the packet. Installation canvases, isolated vessels and supplied crops preserve original pixels. Native pixel dimensions are not a quality score.",
+    "The installation detail and Story native files are cropped fragments, not whole-screen evidence. Their boundary clipping is not attributed to a full-screen defect.",
+    "Camera fitting may differ with model bounds. Apparent image size is not used as proof of better geometry or accurate physical dimensions.",
+    "Later images are second deterministic still views, not evidence of motion quality, stability, animation or performance.",
+    "No still establishes functionality, engineering validity, true cargo capacity, accessibility, runtime performance or human hands-on approval.",
+    "Concepts are judged for visual intent, mass, material hierarchy and integrated craft, not as literal engineering drawings or requirements to reproduce accidental generated details.",
+    "The preference for A is a limited silhouette judgment. All variants are rejected as reaching the concept intent; this diagnostic does not constitute acceptance."
+  ]
+}

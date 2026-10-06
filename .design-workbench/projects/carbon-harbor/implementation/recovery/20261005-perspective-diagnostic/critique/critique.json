@@ -1,0 +1,148 @@
+{
+  "inspectedImages": [
+    "intent-installation.png",
+    "intent-story.png",
+    "A-story.png",
+    "A-canvas.png",
+    "A-later.png",
+    "A-native.png",
+    "B-story.png",
+    "B-canvas.png",
+    "B-later.png",
+    "B-native.png",
+    "C-story.png",
+    "C-canvas.png",
+    "C-later.png",
+    "C-native.png"
+  ],
+  "preferredVariantOrTie": "B",
+  "overallDelta": "modest",
+  "comparisonBasis": "B has a modest presentation advantage over A and C, not a demonstrated whole-scene realism advance. No baseline or newer variant is identified or inferred. All three fail the concept-level place, scale and material standard.",
+  "rankedVariants": [
+    {
+      "rank": 1,
+      "variant": "B",
+      "strengths": [
+        {
+          "images": ["B-story.png", "A-story.png", "C-story.png"],
+          "observation": "B connects the foreground vessel, quay, silo group and rising land into the most continuous screen-wide setting. The land continues behind the headline instead of the scene sitting mostly below a large empty navy field. This makes the harbor feel less like a separate illustration pasted beside the copy. The advantage is continuity and placement, not simply larger geometry."
+        },
+        {
+          "images": ["B-canvas.png", "B-later.png"],
+          "observation": "Both uncovered views retain readable overlap from ship to berth to silos to terrain. The side building and road extend the scene laterally rather than leaving only the main industrial assembly. The loader provides a clear visual link between plant and vessel."
+        }
+      ],
+      "weaknesses": [
+        {
+          "images": ["B-story.png", "intent-story.png"],
+          "observation": "The enlarged plant remains an orderly object cluster against nearly empty terrain. The reference has a harbor basin, distant shoreline industry, mountain recession and foreground shoreline that establish several different distances. B does not provide that environmental depth."
+        },
+        {
+          "images": ["B-native.png", "intent-installation.png"],
+          "observation": "The close view exposes stepped hull geometry, simple box-like superstructure, repetitive clean silos, slab-like quay and broad smooth material regions. Visible mooring lines, fenders and ladders help contact and recognition, but do not deliver the reference's fine-grained working-port scale or material richness."
+        },
+        {
+          "images": ["B-story.png", "C-story.png"],
+          "observation": "B's more broadside vessel and wide silo facade are easier to read but relatively flattened. C has the stronger local diagonal recession. B is therefore not an unqualified perspective winner."
+        }
+      ],
+      "verdict": "Best provisional Story composition; reject as achievement of the concept's whole-scene realism."
+    },
+    {
+      "rank": 2,
+      "variant": "A",
+      "strengths": [
+        {
+          "images": ["A-story.png", "C-story.png"],
+          "observation": "The dock and ship have a more substantial role alongside the evidence card than in C, while the silhouette remains clear of the main text. The quay angle gives a readable route from the landward structures toward the ship."
+        },
+        {
+          "images": ["A-native.png"],
+          "observation": "The hull, fenders, mooring lines and quay face form a legible berth relationship; the terminal is not merely an unrelated boat and factory."
+        }
+      ],
+      "weaknesses": [
+        {
+          "images": ["A-story.png", "B-story.png"],
+          "observation": "A separates the text-heavy upper field from a lower-right harbor object more strongly than B. It is clean as a layout but less convincing as an interface over a continuous place."
+        },
+        {
+          "images": ["A-canvas.png", "A-later.png", "intent-installation.png"],
+          "observation": "Removing the UI exposes the same limited setting: a single developed pad, one road, bare tan land and open blue water. The alternate still changes the silhouette but does not supply the reference's intermediate industrial layers or distant scale cues."
+        }
+      ],
+      "verdict": "Reasonable middle composition, with no defensible material or believable-scale advantage over B or C."
+    },
+    {
+      "rank": 3,
+      "variant": "C",
+      "strengths": [
+        {
+          "images": ["C-story.png", "C-native.png", "B-story.png"],
+          "observation": "C's bow-to-stern diagonal and angled quay make local foreshortening more apparent than B's broadside presentation. The complete terminal silhouette is easy to separate from the evidence UI."
+        }
+      ],
+      "weaknesses": [
+        {
+          "images": ["C-story.png", "C-canvas.png", "C-later.png"],
+          "observation": "The compact terminal sits against a conspicuously finite, tapering land patch and a large undifferentiated navy field. The visible land termination strengthens the impression of a model on a strip rather than a harbor embedded in a larger coast. Additional blank space supplies no new environmental depth."
+        },
+        {
+          "images": ["C-native.png", "A-native.png", "B-native.png"],
+          "observation": "The stronger angle does not change the shared smooth surfaces, repetitive structure or simplified ship treatment. It is a camera/composition distinction, not evidence of better materials or industrial scale."
+        }
+      ],
+      "verdict": "Useful local perspective, but weakest place integration; do not retain solely for extra breathing room."
+    }
+  ],
+  "dimensionVerdicts": {
+    "integratedDepthAndPerspective": "B narrowly leads scene integration; C leads local diagonal recession. Neither property establishes concept-level environmental depth.",
+    "believableMaritimeIndustrialScale": "Tie below target. All contain recognizable equipment and berth details, but too few varied scale cues and surrounding industrial layers to convincingly convey the reference's large working harbor.",
+    "compositionAndFocalHierarchy": "B narrowly ahead of A, then C. All preserve headline and evidence-card prominence; B gives the harbor the strongest connected supporting role.",
+    "materialCraft": "Tie below target. No reliable material-quality difference is established by the three native crops.",
+    "placeVersusIsolatedModel": "B is least isolated in framing, but all still primarily read as a terminal model on simplified terrain."
+  },
+  "conceptIntentReached": false,
+  "retainRecommendation": {
+    "decision": "Retain B only as a provisional framing reference, not as an accepted realism result.",
+    "reason": "Its improvement is a modest layout/integration advantage. Do not describe the comparison as a meaningful whole-scene realism gain or infer that an implementation should be retained wholesale.",
+    "rejection": "Reject A, B and C as meeting the visual place-making and material standard of intent-story.png and intent-installation.png."
+  },
+  "dominantRemainingGaps": [
+    {
+      "gap": "Environmental depth beyond the hero assembly",
+      "evidence": ["intent-story.png", "intent-installation.png", "A-canvas.png", "B-canvas.png", "C-canvas.png"],
+      "detail": "The concepts establish depth through overlapping foreground, working berth, distributed shore infrastructure and distant terrain. The variants largely jump from one detailed pad to empty land; a road and hills alone do not provide those intermediate distances."
+    },
+    {
+      "gap": "Convincing maritime-industrial scale",
+      "evidence": ["A-native.png", "B-native.png", "C-native.png", "intent-installation.png"],
+      "detail": "Repeated clean structural members, compressed-looking cargo-deck detail and simple ship superstructure suggest a miniature assembly. Varied small operational details and a larger surrounding industrial context are missing. This is a visual impression, not a dimensional or tonnage finding."
+    },
+    {
+      "gap": "Material differentiation and water integration",
+      "evidence": ["A-native.png", "B-native.png", "C-native.png", "intent-story.png"],
+      "detail": "Concrete, silos and ship surfaces remain broad and clean, with limited roughness or wear differentiation. Reflections and cast shadows provide useful contact, but the broad water bands and soft reflected forms lack the reference's finer surface variation. Increasing screen coverage does not resolve this."
+    },
+    {
+      "gap": "A harbor setting rather than an isolated exhibit",
+      "evidence": ["A-later.png", "B-later.png", "C-later.png", "intent-story.png"],
+      "detail": "The second stills preserve the isolated-pad reading. There is no comparably articulated foreground shore, harbor enclosure or distant developed edge to bind the industrial subject into a larger place."
+    }
+  ],
+  "confidence": {
+    "conceptIntentNotReached": "high",
+    "sharedMaterialAndPlaceGaps": "high",
+    "BOverACompositionPreference": "moderate",
+    "AOverCOverallPreference": "moderate",
+    "note": "The modest ordering is less robust than the shared rejection of concept-level realism. Whole-scene realism and material craft do not support a decisive winner."
+  },
+  "limitations": [
+    "Read only the supplied packet and its fourteen PNGs for evidence; all fourteen images were actually viewed. No sources, implementation mappings, history, sibling work or prior judgments were inspected, and no delegation was used.",
+    "Stills prove no performance, motion quality, functionality, geography, engineering correctness or human approval. UI labels are not validation of those properties.",
+    "The second camera-time images establish only another sampled appearance, not behavior between frames.",
+    "Full-screen and uncovered images are resized as described by the packet. Native crops use identical rectangles but show different projected subjects; crop boundaries do not establish screen clipping.",
+    "No baseline/new identity, camera parameters, physical measurements, asset changes or material implementation are inferred.",
+    "Concept images guide composition, depth and visual richness; accidental generated details are not treated as authoritative engineering or geographic requirements."
+  ]
+}

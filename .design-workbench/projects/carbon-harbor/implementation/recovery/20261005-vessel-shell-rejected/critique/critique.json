@@ -1,0 +1,74 @@
+{
+  "inspectedFiles": [
+    "A-overview.png", "A-installation.png", "A-finance.png", "A-story.png", "A-shipment.png", "A-terminal-native.png", "A-ports-native.png", "A-ship-native.png",
+    "B-overview.png", "B-installation.png", "B-finance.png", "B-story.png", "B-shipment.png", "B-terminal-native.png", "B-ports-native.png", "B-ship-native.png",
+    "intent-overview.png", "intent-installation.png", "intent-story.png", "intent-shipment.png"
+  ],
+  "preferredVariantOrTie": "B",
+  "magnitude": "narrow",
+  "confidence": {
+    "level": "high",
+    "qualification": "Clear localized vessel improvement; little evidence of broader scene or interface improvement."
+  },
+  "perSurface": {
+    "overview": {
+      "preferredVariantOrTie": "B", "magnitude": "narrow",
+      "assessment": "The selected-ship preview has a fuller, more convincing hull in B. Geography, route, port presentation and UI hierarchy are effectively unchanged. This is not an atlas-quality improvement."
+    },
+    "installation": {
+      "preferredVariantOrTie": "B", "magnitude": "narrow",
+      "assessment": "B's rounded hull and warmer waterline remain discernible in the integrated terminal view. Silos, conveyors, quay, empty surroundings and lighting otherwise look unchanged; the scene still reads as an isolated demonstration model."
+    },
+    "finance": {
+      "preferredVariantOrTie": "tie", "magnitude": "none",
+      "assessment": "No meaningful visible difference. Both have clear chart hierarchy, readable figures and distinct caution panels. Neither provides evidence of maritime rendering progress here."
+    },
+    "story": {
+      "preferredVariantOrTie": "tie", "magnitude": "none",
+      "assessment": "Headline, source card and missing-evidence state are clear. The inset vessel difference is too small to materially improve the composition. Both retain a crude enlarged coastline, substantial empty background and a dark miniature terminal beside the separate model inset."
+    },
+    "shipment": {
+      "preferredVariantOrTie": "B", "magnitude": "narrow",
+      "assessment": "The ship preview benefits, but map composition and route readability do not materially change. Both crowd Barcelona against the top boundary and obscure much of the origin terminal behind the bottom-center controls."
+    },
+    "terminalNative": {
+      "preferredVariantOrTie": "B", "magnitude": "narrow",
+      "assessment": "The berthed ship looks more volumetric in B. Existing structural detail, quay reflections and conveyor shadows are present in both and should not be counted as improvements."
+    },
+    "portsNative": {
+      "preferredVariantOrTie": "tie", "magnitude": "none",
+      "assessment": "No consequential visible difference. Port models remain small platform-like assemblies against coarse relief. Labels dominate their visual scale; shore contact and port surroundings remain schematic."
+    },
+    "shipNative": {
+      "preferredVariantOrTie": "B", "magnitude": "modest",
+      "assessment": "B replaces A's angular, flat-sided silhouette with a rounded bow, more continuous side shading and clearer layered hull/waterline treatment. This is a genuine craft improvement, although deck fittings, crane forms and superstructure remain simplified."
+    }
+  },
+  "evidence": [
+    "B-ship-native.png shows the strongest improvement: hull curvature and tonal separation convey more displacement and mass than A-ship-native.png.",
+    "The same difference survives in installation and selected-shipment previews, so it is not exclusively a native-component benefit. Its influence on the overall application remains small.",
+    "Reflections, directional shadows, silo ladders and conveyor framing already exist in A; their presence alone does not distinguish B.",
+    "Both overview and shipment captures visibly cut off lower sidebar content. The right panel ends at the compliance-section heading, and the left panel's concluding explanatory text is truncated.",
+    "The approved direction combines maritime forms, environment, water and lighting into a convincing scene. Neither variant yet achieves comparable integration, despite broadly coherent navy/cyan UI styling."
+  ],
+  "severeNewDefectsObserved": {
+    "observed": false,
+    "qualification": "No severe variant-specific regression identified. Shared clipping and occlusion remain; chronology cannot be inferred."
+  },
+  "referenceQualityMet": {"A": false, "B": false},
+  "remainingGaps": [
+    "Terminal environments need stronger contextual composition and believable transitions among yard, shoreline, quay and water—not simply additional small fittings.",
+    "Materials remain comparatively uniform; concrete, painted metal, silos and terrain need better differentiated surface response and contact shading.",
+    "Water has texture and reflections, but vessel and quay contact still lacks the convincing weight and integration of the approved direction.",
+    "Regional relief appears soft and lumpy, with abrupt coastlines and sparse environmental detail; port miniatures do not resolve that larger-scale gap.",
+    "Story needs a stronger integrated maritime focal scene rather than a model inset over an oversized geographic background.",
+    "Protect important map endpoints and sidebar content from fixed overlays and viewport clipping."
+  ],
+  "limitations": [
+    "Inspected only the 20 specified PNGs; no source, reports, mapping or history was read.",
+    "Fullscreen downscaling limits fine-detail judgments; native crops/components informed detail assessment without treating them as fullscreen impact.",
+    "Generated references were treated as visual intent, not engineering drawings or requirements for exact replication.",
+    "Stills cannot establish motion, performance, hidden geometry, interaction, scroll accessibility or software acceptance.",
+    "No assumption was made about which variant is newer."
+  ]
+}

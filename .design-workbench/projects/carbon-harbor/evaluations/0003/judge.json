@@ -1,0 +1,95 @@
+{
+  "binding": {
+    "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+    "cycle": 3,
+    "projectRevision": 597,
+    "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+    "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+    "artifactHash": "54e8405f9982d44acdfe03c6384f0842689755f2d643054d90ca8fdd1809d38a"
+  },
+  "report": {
+    "binding": {
+      "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+      "cycle": 3,
+      "projectRevision": 597,
+      "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+      "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+      "artifactHash": "54e8405f9982d44acdfe03c6384f0842689755f2d643054d90ca8fdd1809d38a"
+    },
+    "packetHash": "1952c9da2d50b83629d89f95131693060ef3438deb5e2532ae0a7fbfcba2315b",
+    "model": "ChatGPT operating through GitHub Copilot; exact backing model identifier and version are not exposed to this judge and are not guessed.",
+    "independentContext": true,
+    "contextPolicy": "references-intent-rubric-captures-tests-only",
+    "verdict": "FAIL",
+    "dimensions": {
+      "composition": 86,
+      "coherence": 83,
+      "craft": 74,
+      "usability": 87,
+      "motion": 81,
+      "truth": 97
+    },
+    "invariants": [
+      {
+        "id": "real-3d",
+        "pass": true,
+        "evidence": "Current evaluations/0003/functional-9.png, functional-14.png and functional-15.png, together with captures-1.png and captures-6.png, show view-dependent terrain and working-port geometry rather than the approved artwork. functional-0.json records raycast triangle hits, five camera presets and rendered triangle counts; functional-1.webm sampled at source PTS 1.44-2.40 and 28.32-29.28 seconds shows changing perspective. This is an evidence judgment, not a source-code audit."
+      },
+      {
+        "id": "approved-language",
+        "pass": true,
+        "evidence": "functional-9.png through functional-28.png retain the navy, cyan and copper family, warm southern terrain, greener northern terrain, working-port miniatures and sharp flat workspaces. Finance, documents and control legitimately omit geography. The family is recognizable, although the spatial execution falls substantially below the premium craft of calibration-0.png."
+      },
+      {
+        "id": "canonical-geography",
+        "pass": false,
+        "evidence": "The five labeled anchors are recognizable in functional-14.png and the reverse/held-out captures-1.png and captures-6.png. However, functional-15.png and functional-25.png show the Sokhna-to-Mediterranean water corridor as disconnected blue slivers separated by tan terrain. Native pixel crops at [1710,650,2650,1500] of functional-15.png and [1650,650,2600,1550] of functional-25.png confirm the breaks and surface seams. The installation/presentation evidence does not preserve the required coherent Gulf-water and Suez/Port Said passage semantics. No AIS position is claimed."
+      },
+      {
+        "id": "synchronized-selection",
+        "pass": true,
+        "evidence": "functional-0.json records three matching pointer raycast and keyboard entity selections, selection retention across three layers, and the held-out Odesa selection. captures-6.png visibly synchronizes the Odesa list selection, scene label, port inspector and linked SHP-034 context. functional-4.png shows keyboard focus on the selected SHP-026 evidence-request preview; functional-5.png and inspectorReachability document keyboard access to the inspector bottom."
+      },
+      {
+        "id": "presentation-relevance",
+        "pass": true,
+        "evidence": "All five native focus views functional-24.png through functional-28.png remove the operational rail, register and permanent inspector, retain one dominant claim and the shared Stakes/Evidence/Value/Control/Decision navigation, and preserve synthetic and authority qualifiers. functional-26.png places comparison assumptions beside the chart; functional-27.png contains exactly five responsibility nodes without a full trace table."
+      },
+      {
+        "id": "financial-truth",
+        "pass": true,
+        "evidence": "functional-11.png and functional-26.png explicitly identify EUR 40m/EUR 34m as a separate supplied annual hypothesis, EUR 6m/15% as potential rather than realised savings, and preserve same portfolio, import period, rule version and 2026 import-quarter price reference. Both retain evidence/adjustment review and absence of a supplied unit price. The sample ledger is explicitly not the annual portfolio or complete landed total."
+      },
+      {
+        "id": "authority-truth",
+        "pass": true,
+        "evidence": "functional-16.png distinguishes extraction/technical checks from accredited verification. functional-17.png retains a blocked actual route and a default route requiring domain review, without an invented result. functional-18.png and functional-27.png retain exact draft v3, missing declarant sign-off, simulated connector and absent receipt. functional-21.png distinguishes denied, partial and unknown states. functional-0.json reports zero business executions and typed view-only intent boundaries."
+      },
+      {
+        "id": "motion-access",
+        "pass": false,
+        "evidence": "Substantial evidence exists: functional-0.json records immediate reduced-motion camera changes, frozen route time under reduced motion, zero paused render growth, 33 or more transition frames and maximum observed transition duration 913.8 ms. Actual render interval p95 is 25.1 ms, maximum 150.3 ms; input latency p95 is 58.6 ms over seven samples. The attached video shows travel, route motion, chapters and return to work. However, the inspected records and video do not establish a mid-transition interruption and its resulting state: preset completions, ordinary orbit/pan, pause and state restoration are not equivalent to an interruption test. This required property is not demonstrated, rather than proven broken. Decoded frames cannot establish comfortable fluid playback."
+      },
+      {
+        "id": "view-coverage",
+        "pass": true,
+        "evidence": "All twenty native inventory PNGs functional-9.png through functional-28.png were visually inspected, including the 2880x1800 accessible view. Their purposes and supplied uncertainty are recognizable. Native route keyframes functional-6.png/functional-23.png are byte-identical at time zero; functional-7.png and functional-8.png supply the later positions. Native spatial supplements captures-27.png through captures-32.png and captures-34.png are byte-identical to inspected inventory views; distinct captures-33.png and captures-35.png were also inspected. Coverage does not excuse the geography, craft and framing findings."
+      }
+    ],
+    "motionLimitationAcknowledged": true,
+    "designChangeRequested": false,
+    "findings": [
+      "BLOCKING SPATIAL REPAIR: In functional-15.png and functional-25.png, the water corridor near Ain Sokhna consists of sharply separated blue strips, with tan land spanning gaps and long visible terrain seams. Repair the water/terrain junction and route representation so the working berth connects coherently to Gulf water and the schematic Suez/Port Said passage remains legible from both canonical and reverse cameras. Keep the supplied anchors and schematic qualification; do not reproduce generated reference geography.",
+      "CRAFT: The native western-port, overview and installation views use very broad nearly uniform tan/green surfaces, isolated rounded relief ridges, gray-looking water at the close angle and conspicuous dark port shadows. At native scale, the Tangier crop [1560,1050,2140,1450] of functional-9.png shows a basic block/cylinder/crane model with a label obscuring its upper detail and coarse shadow edges. The result is coherent prototype geometry, but not the calibrated premium maritime finish. Improve relief articulation, water/material distinction, terrain joins, contact lighting and label placement within the approved family. Photorealism, pixel equality and accidental artwork details are not required.",
+      "FRAMING/USABILITY: functional-10.png and functional-23.png crop the Barcelona endpoint/label at the top; the time-zero simulated vessel is not clearly discoverable beside the origin and camera toolbar. functional-7.png and functional-8.png make subsequent movement visible, but the video samples later lose the moving marker as it approaches the cropped destination. Frame the selected route inside the unobscured scene area, or supply explicit endpoint/off-screen guidance and a small readable simulation progress indication. Preserve the approved camera contract unless a camera adjustment is separately authorized.",
+      "MOTION EVIDENCE REPAIR: Add an actual pointer or keyboard interruption during a running camera transition, with pre-input/in-flight/post-input camera state, selected ID, focus, cancellation latency and no-business-side-effect observations. Also retain a clearly visible complete route cycle including its reset/end behavior. The current 26 functional checks all report PASS; none is waived or relabeled as a numerical failure here. The independent motion-access invariant remains unproven.",
+      "STRENGTHS TO PRESERVE: Flat financial/document/customs workspaces are aligned and readable. The accessible register has conspicuous focus and a keyboard-scrollable inspector. The five focus chapters are genuinely presentation-focused rather than blurred dashboards. Truth and authority qualifiers are unusually consistent, including unknown AIS, conditional annual finance, missing verifier evidence, default-route review, no executed purchase and absent filing receipt. Do not fill unspecified customs values, due dates, prices, factors or timestamps merely to make screens look complete.",
+      "SCORE BASIS: Weighted score is 83.93/100 using the frozen weights, below 90; coherence, craft and motion also fall below the per-dimension floor of 85. Composition and usability receive credit for clear task-specific layouts and equivalent controls; craft and coherence are reduced by the observed spatial defects; motion is limited by framing and missing interruption evidence; truth is strong. FAIL is a software-evidence judgment, not a capstone assessment or a request for aesthetic redesign.",
+      "INSPECTION/IDENTITY: The packet SHA-256 matched exactly. All 88 manifest attachment entries across references, calibration, captures and functional evidence were hashed with no mismatch; PNG dimensions were read from their bytes. All twenty native inventory views, both keyboard attachments, the later native route keyframes, distinct native spatial supplements and reverse/held-out evidence were inspected. Reference-1.png through reference-20.png were inspected through labeled downsampled contact sheets. calibration-1.png was viewed directly; calibration-0.png exceeded the image viewer's 10 MB limit and was inspected through a 1920x1080 derivative of the verified source. Meaningful spatial findings were checked in unscaled native crops. The executable was not opened or rehashed; artifact identity is the packet's exact bound identity, not proof of implementation success.",
+      "MOTION METHOD/LIMITATIONS: Installed ffprobe identified functional-1.webm as 1920x1080 VP8, 35.96 seconds and 899 encoded frames. Installed ffmpeg decoded every twelfth source frame, producing 75 ordered images with actual source PTS labels spanning 0.00-35.52 seconds; all seven contact sheets were inspected. This includes startup, camera movement, illustrative vessel movement, five chapters and return to work. These derivatives are video evidence, not native still replacements. I did not experience real-time playback or hands-on interaction, and infer neither fluid comfort nor human approval. Encoded 25 fps is not application FPS. Performance observations report headless installed Edge, no forced software flag, no video during the timing measurement, and hardware-reported Intel Iris Xe/ANGLE D3D11; that renderer string is not independent hardware attestation.",
+      "COVERAGE LIMITATIONS: The observation JSON contains large raw telemetry arrays; measured summaries, relevant interaction records, timing sample examples, renderer/disposal details, held-out steps and keyboard/keyframe metadata were inspected, not every raw telemetry entry. Standalone responsive-420.png and other responsive screenshots are mentioned in observations but are not copied attachments in this packet; mobile visual usability is therefore not independently established. Not every lower-resolution duplicate capture was separately opened. No source, builder rationale, prior evaluation, other cycle, external research or other judge report was used. This report does not grant software or hands-on acceptance."
+    ],
+    "simulated": false
+  },
+  "attachments": []
+}

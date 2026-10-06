@@ -1,0 +1,50 @@
+  report.checks.atlasGPUResources = await (async () => {
+    const atlasContext = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    try {
+      const atlasPage = await atlasContext.newPage(); observe(atlasPage);
+      await atlasPage.goto(url);
+      await atlasPage.waitForFunction(() => window.cityFramework?.ready, null, { timeout: 60000 });
+      await atlasPage.evaluate(async () => {
+        const { SpatialViewport } = await import('./world.mjs'), original = SpatialViewport.prototype.render;
+        SpatialViewport.prototype.render = function (...args) { window.disposalAtlas = this; return original.apply(this, args); };
+        window.cityFramework.capture({ scenarioId: 'route-simulation-keyframes', selectedId: 'shipment-026', time: 0 });
+      });
+      await atlasPage.waitForFunction(() => !!window.disposalAtlas);
+          const result = await atlasPage.evaluate(() => {
+            const world = window.disposalAtlas, renderer = world.renderer, gl = renderer.getContext(), buffers = new Map();
+            let instances = 0;
+            world.scene.traverse(object => {
+              if (!object.isInstancedMesh) return;
+              instances++; object.frustumCulled = false;
+              for (const key of ['instanceMatrix', 'instanceColor']) {
+                const attribute = object[key]; if (!attribute) continue;
+                const previous = attribute.onUploadCallback;
+                attribute.onUpload(function () {
+                  previous.call(this); buffers.set(gl.getParameter(gl.ARRAY_BUFFER_BINDING), { name: object.name, attribute: key });
+                });
+                attribute.needsUpdate = true;
+              }
+            });
+            renderer.render(world.scene, world.camera);
+            const target = world.sun.shadow.map;
+            const shadowTexture = renderer.properties.get(target.texture).__webglTexture;
+            const before = { buffers: [...buffers.keys()].filter(buffer => gl.isBuffer(buffer)).length, shadowTexture: gl.isTexture(shadowTexture) };
+            window.cityFramework.dispose();
+            const after = { buffers: [...buffers.keys()].filter(buffer => gl.isBuffer(buffer)).length, shadowTexture: gl.isTexture(shadowTexture) };
+            world.dispose(); window.cityFramework.dispose();
+            const repeat = { buffers: [...buffers.keys()].filter(buffer => gl.isBuffer(buffer)).length, shadowTexture: gl.isTexture(shadowTexture) };
+            const result = { instances, trackedBuffers: buffers.size, before, after, repeat, contextLost: gl.isContextLost(),
+              disposed: world.disposed, rendererDisposed: world.metrics.rendererDisposed, listeners: world.metrics.listeners,
+              survivingAttributes: [...buffers.entries()].filter(([buffer]) => gl.isBuffer(buffer)).map(([, value]) => value) };
+            renderer.forceContextLoss();
+            return result;
+          });
+
+      assert.ok(result.before.buffers > 0); assert.equal(result.trackedBuffers, result.instances);
+      assert.equal(result.before.shadowTexture, true); assert.equal(result.contextLost, false);
+      assert.equal(result.disposed, true); assert.equal(result.rendererDisposed, true); assert.equal(result.listeners, 0);
+      assert.equal(result.after.buffers, 0); assert.equal(result.after.shadowTexture, false);
+      assert.deepEqual(result.repeat, result.after);
+      return result;
+    } finally { await atlasContext.close(); }
+  })();

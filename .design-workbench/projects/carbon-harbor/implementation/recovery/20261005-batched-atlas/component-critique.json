@@ -1,0 +1,185 @@
+{
+  "report_type": "Supplemental independent image-only component criticism",
+  "packet": "six-hour-blind-01",
+  "canonical_acceptance_score": false,
+  "rubric_reset": false,
+  "scope": {
+    "actual_images_inspected": [
+      "A-overview.png",
+      "A-story.png",
+      "B-overview.png",
+      "B-story.png",
+      "C-overview.png",
+      "C-story.png",
+      "D-overview.png",
+      "D-story.png",
+      "E-overview.png",
+      "E-story.png",
+      "F-overview.png",
+      "F-story.png",
+      "G-ship.png",
+      "H-ship.png"
+    ],
+    "reference_images_inspected": [
+      "installation-intent.png",
+      "approved-direction-1920.png"
+    ],
+    "oversized_original": {
+      "file": "approved-direction.png",
+      "original_attempt": "The viewer could not render the original because it exceeded its 10 MB limit.",
+      "supplement_resolution": "The supplied approved-direction-1920.png derivative was subsequently inspected. Its aspect-preserving derivation from the original is supplied by the user, not independently verified.",
+      "status": "Missing overview-reference limitation closed through the supplied derivative; full-resolution original remains uninspected."
+    },
+    "other_access": "No source, prior critiques, session history, mapping files, builder notes, browser, or external research was used. A read-only comparison of the actual PNG pixels was used to clarify near-ties and identity.",
+    "inference_limits": [
+      "Stills show dimensional cues, silhouettes, material appearance, composition, and visible information hierarchy; they do not establish the underlying rendering implementation.",
+      "No conclusions about motion quality, speed, human approval, or production capability are drawn.",
+      "Generated visual intent is not treated as a geometrically or semantically consistent ground truth."
+    ]
+  },
+  "original_findings": {
+    "comparison_limitation_at_original_review": "All 14 actual screenshots and installation-intent.png were viewed. approved-direction.png could not be rendered because of the viewer size limit. The installation reference is a close, photograph-like industrial composition; the actuals are regional atlases and text-led story frames. Their detail density is not directly comparable.",
+    "combined_ranking": {
+      "order": "F approximately equal to C, then E approximately equal to B, then A, then D",
+      "groups_best_first": [
+        ["F", "C"],
+        ["E", "B"],
+        ["A"],
+        ["D"]
+      ],
+      "slight_preferences_within_near_ties": [
+        "F over C",
+        "E over B"
+      ],
+      "confidence": "Moderate for the broad ordering, low for within-pair distinctions. The middle ordering is preference-sensitive: prioritizing restrained surfaces over operational emphasis could move E/B upward.",
+      "basis": "Both overview and story were considered; no numerical acceptance score was assigned.",
+      "candidates": {
+        "F": {
+          "overview": "The brighter amber dashed route and more visible port models make the operational subject easiest to find.",
+          "story": "Terrain remains disproportionately dominant over the installation.",
+          "combined": "Best compromise, with only a slight preference over C."
+        },
+        "C": {
+          "overview": "Essentially tied with F in visual effectiveness: the selected route and port presence have the strongest operational hierarchy.",
+          "story": "The harder, near-black shoreline patch beside the installation looks more cut out than in F.",
+          "combined": "Near-tie with F; the story shoreline treatment gives F a small advantage."
+        },
+        "E": {
+          "overview": "Lighter land and gentler shading make the map calmer, with somewhat more landform definition than B. The selected route remains faint.",
+          "story": "The lighter terrain treatment is calmer, but the installation is still small relative to its surroundings.",
+          "combined": "Near-tie with B; modest preference for E's balance of calmness and dimensional definition."
+        },
+        "B": {
+          "overview": "Lighter surfaces and gentler shading are restrained, but relief is slightly flatter than E and the route lacks F/C's hierarchy.",
+          "story": "Gentler shading helps calmness without correcting the installation's subordinate scale.",
+          "combined": "Near-tie with E; preference depends on how strongly restrained surfaces are weighted."
+        },
+        "A": {
+          "overview": "Strong dimensional terrain cues, but the thin route and smaller port presence weaken operational legibility.",
+          "story": "Pixel-identical to F's story image in the read-only PNG comparison.",
+          "combined": "Below F because of overview differences, not an alleged story improvement."
+        },
+        "D": {
+          "overview": "Sharper, knobbly mountain forms look less geographically natural and do not improve route clarity.",
+          "story": "The dark, cliff-like enclosure around the installation looks more artificial.",
+          "combined": "Weakest balance of terrain craft, geographic naturalness, and information hierarchy."
+        }
+      }
+    },
+    "ship_comparison": {
+      "preference": "H slightly over G",
+      "confidence": "Low; framing differences limit attribution to geometry.",
+      "G": "The bow looks leaner and more sharply triangular, approaching a blade-like outline.",
+      "H": "The bow appears fuller and less blade-like.",
+      "shared_strengths": [
+        "Hatch rows, cranes, and aft accommodation make both objects immediately recognizable as cargo vessels.",
+        "Shading and visible top-versus-side surfaces provide clear dimensional cues."
+      ],
+      "shared_gaps": [
+        "Accommodation reads as a simple white box rather than a layered industrial superstructure.",
+        "Crane silhouettes are thin and unbraced.",
+        "Hull/deck transitions lack substantial layering compared with the installation reference's premium industrial craft."
+      ],
+      "conclusion": "H's small bow advantage does not resolve the larger shared craft gaps."
+    },
+    "strongest_remaining_gaps": [
+      {
+        "id": "industrial-subject-hierarchy",
+        "finding": "The industrial subject is visually subordinate.",
+        "pixel_grounding": "In story, the installation occupies roughly 7% of displayed frame width; its label is substantially wider. Large text and surrounding terrain dominate the factory.",
+        "bounded_test": "Change story framing only, enlarging the installation's apparent width about 1.5 to 2 times while preserving text placement.",
+        "check": "Compare at the same output size: the installation should read as a tangible industrial subject without crowding the evidence card or headline."
+      },
+      {
+        "id": "terrain-water-scale-coherence",
+        "finding": "Terrain and water appearance do not maintain a convincing scale relationship with the industrial subject.",
+        "pixel_grounding": "Broad, faceted coastal walls dwarf the plant, while large bright water streaks compete with its fine structural detail.",
+        "bounded_test": "Reduce local coastal-wall relief in one fixed-camera variant, not all regional relief.",
+        "check": "Retain recognizable landform depth while improving the installation's separation and the continuity of the coastal passage. Do not interpret blanket flattening as the goal."
+      },
+      {
+        "id": "route-versus-surface-hierarchy",
+        "finding": "Surface detail outranks selected-route information in most overviews.",
+        "pixel_grounding": "Atlantic sparkle and granular land texture are visually stronger than the selected connection outside F/C.",
+        "bounded_test": "Hold the scene fixed and use F/C's selected-route treatment.",
+        "check": "Check endpoint visibility and route continuity at full-frame viewing size without implying a tracked vessel position."
+      }
+    ],
+    "strengths_to_preserve": [
+      "Restrained navy UI surfaces.",
+      "Clear story typography and evidence-card hierarchy.",
+      "Recognizable continental and Mediterranean silhouettes in the atlas.",
+      "Visible dimensional cues in terrain, silos, cranes, and cargo vessels."
+    ]
+  },
+  "approved_overview_supplement": {
+    "reference": "approved-direction-1920.png",
+    "candidate_images_reread": false,
+    "materially_changes_ranking": false,
+    "ranking_after_supplement": "F approximately equal to C > E approximately equal to B > A > D; retain a slight preference for F.",
+    "materially_changes_top_gap_selection": false,
+    "changes_emphasis": true,
+    "reference_observations": [
+      {
+        "area": "Terrain craft",
+        "observation": "The approved overview contains conspicuous raised terrain, including warm, strongly modeled North African ridges and detailed Mediterranean coastal relief. Numerous smaller ridges, slopes, and shadowed recesses articulate the large forms.",
+        "implication": "The target is not a flat or sterile atlas. The actuals' issue is broad, lumpy or cliff-like form and its scale relationship to industry, not the mere presence of dramatic relief. E/B's calmer treatment should not be mistaken for automatically better reference fidelity."
+      },
+      {
+        "area": "Route hierarchy",
+        "observation": "An orange dashed connection is conspicuous across the Mediterranean, with arrowheads, a schematic-route callout, and an illustrative-vessel position-unknown callout. Barcelona, Port Said, Suez, and Ain Sokhna have prominent visual anchors.",
+        "implication": "This strengthens the original preference for F/C's more legible connection and supports the route-versus-surface gap. It does not require copying every arrow, label, or illustrative vessel."
+      },
+      {
+        "area": "Industrial presence",
+        "observation": "Barcelona and the other ports are large, readable industrial vignettes with cranes, quays, and ships, rather than tiny undifferentiated map marks. A large orange-framed installation inset provides a second scale of industrial detail.",
+        "implication": "The reference confirms that visible industrial identity is central to the direction even at overview scale. The actual story installation's small, shadowed presence remains a leading gap; the original framing-only hypothesis remains appropriate."
+      },
+      {
+        "area": "Materials and lighting",
+        "observation": "Warm rock, pale industrial structures, dark hulls, orange accents, and blue water have distinct visual roles. Fine terrain detail and directional light make the land read as structured relief. The reference is itself textured and visually busy.",
+        "implication": "Quiet executive presentation should come from organized emphasis and restrained interface treatment, not indiscriminate removal of terrain detail or lighting contrast. The actuals still need better coordination of surface scale, industrial readability, and selected-route emphasis."
+      },
+      {
+        "area": "Cargo-ship intent",
+        "observation": "The overview's visible vessels and installation inset reinforce a dark substantial hull, layered pale superstructure, and differentiated cargo-handling equipment.",
+        "implication": "The original G/H conclusion remains unchanged: H has only a small silhouette advantage, and both retain common box-like superstructure and sparse crane/hull articulation gaps."
+      }
+    ],
+    "comparison_limits_after_supplement": [
+      "The supplied derivative is 1920 pixels wide, whereas actual overview/story PNGs are 3840 by 2160; fine-detail judgments are not pixel-for-pixel comparisons.",
+      "The approved overview frames the Mediterranean more tightly and at a different viewing angle than the actuals, which expose more northern Europe. Apparent asset size and relief prominence therefore reflect composition as well as craft.",
+      "The reference combines large illustrative map assets with a close installation inset; the actual story is text-led. Screen-area allocations express intent but are not literal mesh-scale prescriptions.",
+      "The reference's clouds, geographic labels, route arrows, and inset add visual density. Their presence does not establish that every element should be replicated to achieve a quiet executive result.",
+      "Reference geographic or route details are not treated as verified mapping truth.",
+      "No motion, performance, human approval, or production-readiness inference is made."
+    ],
+    "final_top_gaps": [
+      "Industrial subject prominence and premium asset articulation.",
+      "Geographically structured terrain and coherent terrain-water-industry scale, rather than blanket flattening.",
+      "Selected-route hierarchy over surface texture."
+    ],
+    "additional_builder_hypotheses": [],
+    "conclusion": "The newly viewed approved overview reinforces the original ranking and gap selection. It materially clarifies the terrain recommendation: preserve bold dimensional geography, but replace visually blunt or lumpy scale relationships with more coherent forms and an unmistakable industrial and route hierarchy."
+  }
+}

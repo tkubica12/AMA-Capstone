@@ -1,0 +1,284 @@
+{
+  "inspectedFiles": [
+    "A-bow-native.png",
+    "A-installation-native.png",
+    "A-story-context.png",
+    "A-story-foreground-later-native.png",
+    "A-story-foreground-native.png",
+    "A-story-screen.png",
+    "A-vessel-native.png",
+    "B-bow-native.png",
+    "B-installation-native.png",
+    "B-story-context.png",
+    "B-story-foreground-later-native.png",
+    "B-story-foreground-native.png",
+    "B-story-screen.png",
+    "B-vessel-native.png",
+    "C-bow-native.png",
+    "C-installation-native.png",
+    "C-story-context.png",
+    "C-story-foreground-later-native.png",
+    "C-story-foreground-native.png",
+    "C-story-screen.png",
+    "C-vessel-native.png",
+    "intent-installation.png",
+    "intent-overview.png",
+    "intent-shipment.png",
+    "intent-story.png"
+  ],
+  "preferredVariantOrTie": "C",
+  "overallDelta": "small",
+  "conceptIntentReached": false,
+  "findings": [
+    {
+      "aspect": "Primary form and proportion",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "A-vessel-native.png",
+        "B-vessel-native.png",
+        "C-vessel-native.png"
+      ],
+      "observation": "The visible silhouettes, bow extent, three cargo-crane positions, hatch arrangement and stepped bridge mass are effectively the same. I cannot identify a meaningful improvement to geometry or proportion. B and C principally change how the surfaces read under light; smoother apparent curvature is not evidence of a redesigned hull."
+    },
+    {
+      "aspect": "Hull and bow surface continuity",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-bow-native.png",
+        "B-bow-native.png",
+        "C-bow-native.png",
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png"
+      ],
+      "observation": "B and C are effectively tied ahead of A specifically on the dark hull finish. A has conspicuous horizontal bands and polygonal value steps around the bow and along the upper flank. B and C replace those steps with a continuous curved highlight and darker lower side. This is clearly visible in the native bow crops, but it is a local surface improvement, not a transformation of the vessel."
+    },
+    {
+      "aspect": "Preservation of hard deck boundaries",
+      "preferredVariantOrTie": "C",
+      "evidenceFiles": [
+        "A-bow-native.png",
+        "B-bow-native.png",
+        "C-bow-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-later-native.png"
+      ],
+      "observation": "C gives the best balance: its hull has the continuity of B, while the pale raised foredeck retains a more definite top-to-side boundary, like A. B's foredeck front and side read more rounded and padded, weakening the impression of a rigid constructed platform. The native crops make this distinction defensible; it is much less consequential at whole-screen scale."
+    },
+    {
+      "aspect": "Material response rather than mere smoothness",
+      "preferredVariantOrTie": "C",
+      "evidenceFiles": [
+        "A-bow-native.png",
+        "B-bow-native.png",
+        "C-bow-native.png",
+        "C-story-foreground-native.png",
+        "intent-installation.png",
+        "intent-story.png"
+      ],
+      "observation": "C is the least compromised combination, not a convincing steel-material solution. A's dark strips look visibly faceted, while B and C produce a broad, very even highlight on the bow and a rounded-looking red lower rim. That smoother treatment can resemble a molded dark shell with a rubber-like edging. The references communicate a large painted steel body through restrained variation, fine construction detail and richer light-water interaction. Eliminating facets alone does not deliver that quality."
+    },
+    {
+      "aspect": "Bridge, hatches and deck readability",
+      "preferredVariantOrTie": "C",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "A-story-foreground-later-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-later-native.png"
+      ],
+      "observation": "All three clearly separate the white bridge, blue windows, brown hatches, orange-brown cranes and thin railings. C keeps the more definite planar reading of A's white lower bridge and pale deck-side pieces while improving the adjacent hull continuity. B introduces softer corner shading on those pale structures, which makes them feel less crisply assembled. This is a small distinction, not a loss of basic readability in B; the roof, windows, crane layout and cargo arrangement do not show a meaningful redesign."
+    },
+    {
+      "aspect": "Waterline and berth contact",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "C-installation-native.png",
+        "intent-installation.png",
+        "intent-story.png"
+      ],
+      "observation": "Mooring lines, large quay fenders, a narrow strip of water beside the berth and reflections beneath the vessel make the docking relationship readable in every variant. None shows a persuasive improvement in immersion or contact. The red edge remains remarkably continuous, the reflected bridge and quay are broad and smeared, and the crane casts a very dark, sharply legible shape across comparatively plain blue water. The references have a more integrated combination of local ripples, reflected light and dark waterline contact. These stills do not justify claiming an actual collision or floating-geometry defect."
+    },
+    {
+      "aspect": "Fine edges and small fittings",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "C-installation-native.png",
+        "A-vessel-native.png",
+        "B-vessel-native.png",
+        "C-vessel-native.png"
+      ],
+      "observation": "Thin railings, crane lines, ladders and gantry members remain recognizably drawn but show small pixel steps and uneven fine-line weight at native size. I do not see a reliable cross-variant improvement to those edges. The tiny windows and rails still feel like a fairly sparse model rather than the densely but selectively resolved industrial detail of the references. Static edge quality does not establish temporal shimmer."
+    },
+    {
+      "aspect": "Second foreground still",
+      "preferredVariantOrTie": "C",
+      "evidenceFiles": [
+        "A-story-foreground-later-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-later-native.png",
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png"
+      ],
+      "observation": "The later viewpoint supports the same narrow judgment: A retains obvious stacked-looking hull shading, B smooths both hull and some hard-edged pale structures, and C combines a continuous hull with a clearer foredeck edge. I do not see a new variant-specific failure in this second view. The two times support appearance at two sampled poses only, not motion quality."
+    },
+    {
+      "aspect": "Installation and complete vessel inset scale",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "C-installation-native.png",
+        "A-vessel-native.png",
+        "B-vessel-native.png",
+        "C-vessel-native.png",
+        "intent-overview.png",
+        "intent-shipment.png"
+      ],
+      "observation": "The component is coherent and immediately recognizable as a small cargo vessel in all three, both alone and attached to the loading installation. B and C's smoother bow can still be noticed, but at these presentations the overall identity, composition and information hierarchy are effectively tied. C's close-up advantage does not amount to a substantially better inset or installation scene. The reference port vignettes achieve more variation of scale, machinery density and material character without sacrificing recognition."
+    },
+    {
+      "aspect": "Full-screen Story and surrounding context integration",
+      "preferredVariantOrTie": "tie",
+      "evidenceFiles": [
+        "A-story-screen.png",
+        "B-story-screen.png",
+        "C-story-screen.png",
+        "A-story-context.png",
+        "B-story-context.png",
+        "C-story-context.png",
+        "intent-story.png",
+        "intent-installation.png",
+        "intent-overview.png",
+        "intent-shipment.png"
+      ],
+      "observation": "The large left headline, pale source card, three evidence states and unobstructed terminal on the right form a readable composition shared by all three. I see no meaningful variant-specific UI improvement or layout regression. The ship remains a relatively small, dark foreground element under the large silo group, so the native-crop finish difference has little impact on the complete screen. Compared with the approved intent, the broad bare terrain, simple buildings, restrained background depth and uniformly modeled vessel still read as a clean illustrative scene rather than a premium maritime environment. The reference's richer atmosphere and stronger vessel presence are missing; literal duplication of its details is not required."
+    }
+  ],
+  "regressions": [
+    {
+      "variant": "B",
+      "evidenceFiles": [
+        "A-bow-native.png",
+        "B-bow-native.png",
+        "C-bow-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-later-native.png"
+      ],
+      "observation": "Relative to A and C, B rounds the apparent pale foredeck lip and reduces the crisp top-to-side transition. Less angular here is not automatically better: the result reads more padded and less like a rigid marine structure."
+    },
+    {
+      "variant": "B",
+      "evidenceFiles": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-later-native.png"
+      ],
+      "observation": "The softer shading at the white lower-bridge corner and pale deck-side pieces mildly weakens the hard-surface assembly language retained by A and C. The structure stays readable, so this is a small craft regression rather than a major form failure."
+    },
+    {
+      "variant": "B and C",
+      "evidenceFiles": [
+        "A-bow-native.png",
+        "B-bow-native.png",
+        "C-bow-native.png",
+        "A-story-foreground-later-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-later-native.png"
+      ],
+      "observation": "The smoother dark bow and red lower border acquire a more uniformly rounded, molded appearance than A's harder-edged treatment. This is a material-character tradeoff, not evidence that A's visible facet bands are preferable. C still needs to avoid a rubber-sided or toy-like interpretation."
+    }
+  ],
+  "remainingGaps": [
+    {
+      "aspect": "Steel hull construction and primary-form conviction",
+      "evidenceFiles": [
+        "C-bow-native.png",
+        "C-story-foreground-native.png",
+        "C-vessel-native.png",
+        "intent-installation.png",
+        "intent-story.png"
+      ],
+      "observation": "The pale foredeck cap over a thick, very uniform dark body remains a simplified boat form. A more convincing relationship between bow shoulder, deck edge, hull side and waterline is needed, with crisp structural boundaries and selective small fittings rather than indiscriminate rounding or added noise. Nothing in the comparison establishes that the existing proportions have improved."
+    },
+    {
+      "aspect": "Material differentiation",
+      "evidenceFiles": [
+        "C-story-foreground-native.png",
+        "C-story-foreground-later-native.png",
+        "C-installation-native.png",
+        "intent-installation.png",
+        "intent-story.png"
+      ],
+      "observation": "Painted steel, pale superstructure, hatch surfaces, glass and dock concrete need more distinct and restrained light responses. Broadly uniform fills and very clean color blocks keep the vessel model-like. The goal is believable finish and scale, not generalized gloss or weathering everywhere."
+    },
+    {
+      "aspect": "Water and docking integration",
+      "evidenceFiles": [
+        "C-story-foreground-native.png",
+        "C-installation-native.png",
+        "C-vessel-native.png",
+        "intent-installation.png",
+        "intent-story.png"
+      ],
+      "observation": "The largely uniform red perimeter and broad blurry reflections do not yet convey the reference's weight at the waterline. More locally resolved reflected structure, ripple variation and coherent contact darkness would help. Existing fenders and lines already establish the berth relationship; that useful clarity should be retained."
+    },
+    {
+      "aspect": "Detail hierarchy and fine-line finish",
+      "evidenceFiles": [
+        "C-story-foreground-native.png",
+        "C-installation-native.png",
+        "C-vessel-native.png",
+        "intent-overview.png",
+        "intent-shipment.png",
+        "intent-story.png"
+      ],
+      "observation": "Bridge fittings, crane machinery and deck equipment remain sparse and repetitive, while very fine rails and cables have uneven static pixel definition. Premium craft requires a selective hierarchy of larger structural detail and clean small edges, not simply more thin lines."
+    },
+    {
+      "aspect": "Cinematic environment and screen-level payoff",
+      "evidenceFiles": [
+        "A-story-screen.png",
+        "B-story-screen.png",
+        "C-story-screen.png",
+        "C-story-context.png",
+        "intent-story.png",
+        "intent-installation.png"
+      ],
+      "observation": "The scene's large bare landforms, widely spaced generic buildings and limited atmospheric depth still dominate the premium-reference gap. The ship lacks the reference's visual presence within the harbor. The current UI hierarchy is legible, but a local hull finish adjustment cannot by itself deliver the intended maritime richness or cinematic composition."
+    }
+  ],
+  "confidence": "medium",
+  "scopeLimitations": [
+    "All 25 supplied PNGs were individually inspected with view. Each identity was read from its visible filename band, not inferred from tool-response order.",
+    "Only PNGs in the specified labelled comparison folder informed this judgment. No source, mapping, prior critique, history, session store or builder rationale was consulted.",
+    "The 36-pixel identity bands were treated only as comparison metadata and excluded from UI criticism.",
+    "Story screens and context views are disclosed downsampled images. Native foreground, later-foreground, bow, installation and complete vessel-inset images supplied the evidence for fine surface distinctions; no enlarged crop was treated as native evidence.",
+    "The obvious A-versus-B/C hull continuity difference is more certain than the smaller B-versus-C hard-edge distinction. At full-screen scale the variants are effectively tied.",
+    "Still images cannot establish actual topology, shader settings, implementation technique or an underlying geometry change.",
+    "Two foreground times do not establish smooth motion, temporal edge stability, performance or human comfort.",
+    "References express visual intent, not a requirement to copy generated detail or a surveyed vessel. Judgment prioritizes coherent original 3D construction and material response.",
+    "This is a bounded image-only component comparison, not software acceptance, functional validation, human approval or an AMA rubric review. No canonical numeric score is assigned."
+  ],
+  "recommendation": "Prefer C as a small, local finish improvement: it removes A's conspicuous hull facet bands without softening the pale foredeck and bridge boundaries as much as B. Treat B and C as essentially tied on the dark hull alone, and all three as effectively tied at complete-screen scale. Do not describe this as improved vessel geometry, a premium-material solution or fulfillment of the approved concept. Preserve C's hard structural edges while addressing the rounded rubber-like hull/rim impression, steel-material differentiation, waterline integration and larger scene-level craft gaps."
+}

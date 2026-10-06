@@ -1,0 +1,219 @@
+{
+  "inspectedFiles": [
+    "A-overview.png",
+    "A-installation.png",
+    "A-finance.png",
+    "A-story.png",
+    "A-shipment.png",
+    "A-terminal-native.png",
+    "A-ports-native.png",
+    "A-ship-native.png",
+    "B-overview.png",
+    "B-installation.png",
+    "B-finance.png",
+    "B-story.png",
+    "B-shipment.png",
+    "B-terminal-native.png",
+    "B-ports-native.png",
+    "B-ship-native.png",
+    "intent-overview.png",
+    "intent-installation.png",
+    "intent-story.png",
+    "intent-shipment.png"
+  ],
+  "preferredVariantOrTie": "B",
+  "magnitude": "Small overall advantage, concentrated in the terminal's engineered ground plane. The advantage survives the installation screen, but does not amount to a broad improvement in the integrated UI/3D experience.",
+  "confidence": {
+    "level": "High for the visible terminal difference and the substantial ties; moderate-high for the small overall preference.",
+    "rationale": "B visibly gives the warehouse and terminal a more continuous concrete apron and a clearer constructed waterfront edge. This is legible in the installation screen, not merely in the native image. Most other paired surfaces have no meaningful perceptible difference. The additional pale slab also introduces a real compositional tradeoff."
+  },
+  "perSurface": {
+    "overview": {
+      "preferredVariantOrTie": "Tie",
+      "magnitude": "No meaningful visible difference.",
+      "observations": [
+        "Both present the same dominant relief map, narrow orange route, peripheral shipment cards and right-hand ship preview.",
+        "Port silhouettes remain tiny map-scale industrial tokens. The larger terminal apron does not produce an appreciable whole-screen gain here.",
+        "Both remain well short of intent-overview's richer land/water differentiation, geographic annotation and more integrated maritime focal points."
+      ]
+    },
+    "installation": {
+      "preferredVariantOrTie": "B",
+      "magnitude": "Small but visible whole-screen advantage.",
+      "observations": [
+        "B's pale warehouse apron, visible seawall face and connection to the main terminal make the scene read more clearly as one constructed waterfront facility. A's warehouse sits on a dark, flat asphalt rectangle beside the separate raised terminal platform.",
+        "The broad apron silhouette remains visible at the supplied fullscreen reduction, so this particular gain is not dependent on inspecting tiny native details.",
+        "B's larger, relatively empty concrete area pulls attention left and competes with the silo/conveyor/ship group. A retains a more compact industrial focal cluster and stronger asphalt-versus-quay differentiation.",
+        "The surrounding interface, background map and large framed miniature still read as stacked presentation layers rather than the cohesive harbor setting in intent-installation. The terminal changes do not resolve that larger composition gap."
+      ]
+    },
+    "finance": {
+      "preferredVariantOrTie": "Tie",
+      "magnitude": "No meaningful visible difference.",
+      "observations": [
+        "Typography, comparison bars, panel arrangement, warning colors and whitespace are perceptually equivalent.",
+        "This screen has a clear text/chart hierarchy, but it provides no evidence of a maritime or industrial rendering improvement.",
+        "No finance-specific intent image was supplied; a separate reference match for this surface cannot be established."
+      ]
+    },
+    "story": {
+      "preferredVariantOrTie": "Tie",
+      "magnitude": "A local B improvement does not materially change the whole-screen result.",
+      "observations": [
+        "B's engineered apron is visible inside the lower-right installation image, but the large headline, pale evidence card, darkened map and rectangular inset still determine the composition.",
+        "The brighter apron makes the inset's site footprint easier to read while also increasing its empty pale area. This is insufficient to prefer the entire Story composition.",
+        "Both show a second small installation on the background map beside the inset. That scale duplication and the large coarse coastline distract from the intended single, immersive harbor narrative.",
+        "Neither approaches intent-story's integration of document evidence with a substantial foreground vessel, waterfront contact, industrial depth and distant landscape."
+      ]
+    },
+    "shipment": {
+      "preferredVariantOrTie": "Tie",
+      "magnitude": "No meaningful visible difference.",
+      "observations": [
+        "Both retain the same diagonal sea route, rotated relief composition, peripheral endpoint labels, shipment list and small ship preview.",
+        "The maritime subject is still mostly a small preview and oversized port markers against a very large terrain field. No terminal-local advantage changes that balance.",
+        "Compared with intent-shipment, both have weaker geographic annotation and less integrated visual emphasis on the shipment/declaration story. This is a composition observation, not a claim that hidden functionality is missing."
+      ]
+    },
+    "terminal-native": {
+      "preferredVariantOrTie": "B",
+      "magnitude": "Moderate local advantage with a visible compositional cost.",
+      "observations": [
+        "The concrete apron around B's warehouse has joints, a visible waterfront edge, marked service frontage and a clearer relationship to the road and silo platform. These establish industrial ground organization rather than merely adding small decorative detail.",
+        "A separates the dark warehouse yard from the quay more strongly, but its flat yard-to-sand boundary gives less visual explanation of the terminal's engineered footprint.",
+        "B's larger slab makes the terminal's water/structure contact more explicit. It also creates a conspicuous, sparsely occupied pale platform and a stepped outline that reinforce the tabletop-model appearance.",
+        "The silo frame, conveyor, loading structure, narrow berth and vessel remain substantially the same visual assembly. Their existing useful detail should not be credited as a difference.",
+        "Both still have an abruptly straight sand/water boundary, sparse hinterland, simplified surface finishes and dark, hard-edged structural shadows. B improves a local contact problem without reaching the reference's broader harbor coherence."
+      ]
+    },
+    "ports-native": {
+      "preferredVariantOrTie": "Tie",
+      "magnitude": "No meaningful visible difference.",
+      "observations": [
+        "Sines, Tangier and Barcelona retain the same visible labels, relief setting and compact industrial clusters.",
+        "The facilities read as illustrative models placed on the regional coastline rather than engineered harbors integrated into it.",
+        "No credible cross-scale improvement in port/land contact can be established from this pair."
+      ]
+    },
+    "ship-native": {
+      "preferredVariantOrTie": "Tie",
+      "magnitude": "No meaningful visible difference.",
+      "observations": [
+        "Both show the same recognizable bulk-carrier silhouette, orange hatch covers and cranes, pale bridge, dark hull, red waterline stripe and visible reflection.",
+        "These colors provide useful component separation, but the hull/deck forms and largely uniform finishes remain stylized rather than richly materialized.",
+        "Water contact is conveyed by the low hull edge and reflection. There is no visible basis to credit either variant with better hull geometry or a more convincing ship/water relationship."
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "files": [
+        "A-terminal-native.png",
+        "B-terminal-native.png",
+        "A-installation.png",
+        "B-installation.png"
+      ],
+      "finding": "B's distinguishing gain is the engineered warehouse apron and continuous waterfront footprint. Its broad shape survives in the installation composition, whereas most railings and small industrial components are not meaningful differentiators at screen scale.",
+      "qualification": "This supports only a small integrated preference, not an across-the-board visual upgrade."
+    },
+    {
+      "files": [
+        "A-installation.png",
+        "B-installation.png",
+        "A-story.png",
+        "B-story.png"
+      ],
+      "finding": "B's large pale apron is also a relative regression in focal economy: it adds bright empty horizontal area beside the machinery. A's compact dark yard better keeps attention on the vertical silos and loading group.",
+      "qualification": "The cost is visible but not severe enough to outweigh B's clearer site grounding on the installation screen."
+    },
+    {
+      "files": [
+        "A-overview.png",
+        "B-overview.png",
+        "A-finance.png",
+        "B-finance.png",
+        "A-shipment.png",
+        "B-shipment.png",
+        "A-ports-native.png",
+        "B-ports-native.png",
+        "A-ship-native.png",
+        "B-ship-native.png"
+      ],
+      "finding": "These pairs are substantial perceptual ties. Their layout, terrain, route emphasis, port presentation and ship treatment do not show a defensible consequential difference.",
+      "qualification": "Perceptual equivalence is not a claim of byte-identical files."
+    },
+    {
+      "files": [
+        "intent-overview.png",
+        "intent-shipment.png",
+        "A-overview.png",
+        "B-overview.png",
+        "A-shipment.png",
+        "B-shipment.png"
+      ],
+      "finding": "The approved regional intent combines geographic context, nuanced relief, water highlights and maritime objects into a stronger hierarchy. Both candidates instead devote much of the composition to comparatively smooth, sparsely annotated terrain, with small ship previews and thin route marks.",
+      "qualification": "The comparison concerns visual hierarchy and material/depth richness, not exact geography, literal object placement or accidental generated details."
+    },
+    {
+      "files": [
+        "intent-installation.png",
+        "intent-story.png",
+        "A-installation.png",
+        "B-installation.png",
+        "A-story.png",
+        "B-story.png"
+      ],
+      "finding": "The approved harbor intent joins industrial massing, access surfaces, quay, vessel, water and distant terrain into one scene. Both candidates preserve legible UI but isolate a simplified facility in a rectangular view against a second regional map.",
+      "qualification": "More local terminal geometry alone cannot close this integrated-composition gap."
+    }
+  ],
+  "severeNewDefectsObserved": {
+    "observed": false,
+    "details": "No severe variant-specific defect is established by the supplied stills. B's excessive empty slab area is a modest relative compositional regression, not a catastrophic geometry failure. Coarse shore contact, miniature-like context and the Story scale duplication are shared shortcomings.",
+    "chronologyCaveat": "A/B labels do not identify chronology. 'New' cannot be dated from these images; this field records only whether a severe defect distinguishable between the visible variants was observed."
+  },
+  "referenceQualityMet": {
+    "A": false,
+    "B": false
+  },
+  "remainingGaps": [
+    {
+      "priority": "High",
+      "gap": "Integrated harbor composition",
+      "visibleBasis": "Installation and Story still show a framed miniature over a separate oversized map, unlike the intent's coherent foreground-to-background industrial waterfront.",
+      "direction": "Establish one dominant harbor-scale setting and a deliberate relationship between evidence panels, vessel, terminal and geographic context before pursuing more tiny asset detail."
+    },
+    {
+      "priority": "High",
+      "gap": "Believable ground and shoreline transitions",
+      "visibleBasis": "B clarifies one apron edge, but both local scenes retain an abrupt straight sand/water division, sparse site surroundings and a distinctly isolated platform silhouette.",
+      "direction": "Develop convincing transitions between access road, working yard, quay wall and adjacent shoreline. Avoid simply enlarging empty concrete pads."
+    },
+    {
+      "priority": "High",
+      "gap": "Material and contact richness",
+      "visibleBasis": "Concrete, steel and ship components are identifiable by color, but finishes remain comparatively uniform. Water reflection helps contact without supplying the depth, edge variation and surface interplay visible in the approved intent.",
+      "direction": "Strengthen material-specific value/roughness cues and localized contact shading at forms large enough to remain legible in the complete screen."
+    },
+    {
+      "priority": "Medium",
+      "gap": "Regional hierarchy and geographic readability",
+      "visibleBasis": "Overview and shipment devote large areas to smooth terrain while maritime subjects and endpoint context are small or peripheral. The intent uses geographic labels and a stronger sea-route/vessel relationship.",
+      "direction": "Balance terrain, annotations and maritime focal points so the shipment remains the visual subject without reproducing the references' accidental cartographic inconsistencies."
+    },
+    {
+      "priority": "Medium",
+      "gap": "Native detail versus whole-screen payoff",
+      "visibleBasis": "The apron change registers on installation but leaves overview, shipment and the overall Story composition essentially unchanged.",
+      "direction": "Judge subsequent visual changes primarily in their final screen framing. Preserve useful local construction detail, but do not treat isolated crop appeal as a substitute for integrated progress."
+    }
+  ],
+  "limitations": [
+    "This is one independent image-only diagnostic based exclusively on the twenty listed PNGs. No source, mappings, reports, history, adjacent folders, prior judgments or external sources were consulted.",
+    "All twenty supplied images were inspected using batched reads. A-terminal-native, A-installation and A-story were revisited solely to bind the visible apron difference unambiguously to the A label.",
+    "Fullscreen images were treated as aspect-preserving reductions and native images as local evidence. Display size or apparent sharpness was not used as a quality score.",
+    "Generated references were treated as approved visual intent, not survey drawings or requirements to reproduce accidental geometry, text or geographic inconsistencies.",
+    "No chronology, implementation method, triangle count, hidden geometry, interaction behavior, motion fluidity, performance, regulatory correctness or human acceptance is inferred from these stills.",
+    "The referenceQualityMet values describe visible integrated visual quality only. They are not AMA rubric scores, software acceptance results or a requirement for literal photographic reproduction."
+  ]
+}

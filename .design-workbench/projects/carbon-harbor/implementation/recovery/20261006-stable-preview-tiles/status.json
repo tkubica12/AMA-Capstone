@@ -1,0 +1,4327 @@
+{
+  "savedAt": "2026-10-06T03:39:43.159Z",
+  "accepted": false,
+  "status": "RESOURCE_AND_REPRODUCIBILITY_FIX_NOT_VISUAL_ADVANCE",
+  "scope": "Supplemental development checkpoint; canonical run remains CAPPED / ELAPSED_LIMIT; no human approval.",
+  "previousCheckpoint": "20261006-bridge-glazing",
+  "sourceBuild": "overnight-14-stable-tiles-01",
+  "changes": [
+    "Explicit atlas instance-buffer and directional-shadow disposal.",
+    "All-visible stable preview tile packing with dirty-only rendering/copy when paused.",
+    "Per-frame rendered-entry count uses actual cumulative-render delta rather than layout size."
+  ],
+  "integration": {
+    "frozenFrames": 27,
+    "nativeFrames": 29,
+    "totalFrames": 56,
+    "smokeViews": 20,
+    "sourceFilesExact": 22,
+    "rebuiltNonmetadataFilesExact": 42,
+    "focusedTestsPassed": 13,
+    "lifecycle": {
+      "bridgeGlazing": [
+        {
+          "detail": false,
+          "loading": false,
+          "paneCount": 7,
+          "minWallOffset": 0.0014999973773956454,
+          "maxWallOffset": 0.0014999973773956454
+        },
+        {
+          "detail": false,
+          "loading": true,
+          "paneCount": 7,
+          "minWallOffset": 0.0014999973773956454,
+          "maxWallOffset": 0.0014999973773956454
+        },
+        {
+          "detail": true,
+          "loading": false,
+          "paneCount": 15,
+          "minWallOffset": 0.0014999949932098522,
+          "maxWallOffset": 0.0014999973773956454
+        },
+        {
+          "detail": true,
+          "loading": true,
+          "paneCount": 15,
+          "minWallOffset": 0.0014999949932098522,
+          "maxWallOffset": 0.0014999973773956454
+        }
+      ],
+      "hullNormalContinuity": [
+        {
+          "detail": false,
+          "loading": false,
+          "vertices": 1248,
+          "changed": 1248,
+          "maxUnitError": 3.7524109708364506e-8,
+          "minOriginalDot": 0.7714206838895228,
+          "positionsAndUVsExact": true,
+          "separatedWeldPositions": true,
+          "bootstripeDerived": null
+        },
+        {
+          "detail": false,
+          "loading": true,
+          "vertices": 1248,
+          "changed": 1248,
+          "maxUnitError": 3.7524109708364506e-8,
+          "minOriginalDot": 0.7714206838895228,
+          "positionsAndUVsExact": true,
+          "separatedWeldPositions": true,
+          "bootstripeDerived": null
+        },
+        {
+          "detail": true,
+          "loading": false,
+          "vertices": 2088,
+          "changed": 2088,
+          "maxUnitError": 3.598877484911611e-8,
+          "minOriginalDot": 0.8753084725774276,
+          "positionsAndUVsExact": true,
+          "separatedWeldPositions": true,
+          "bootstripeDerived": true
+        },
+        {
+          "detail": true,
+          "loading": true,
+          "vertices": 2088,
+          "changed": 2088,
+          "maxUnitError": 3.598877484911611e-8,
+          "minOriginalDot": 0.8753084725774276,
+          "positionsAndUVsExact": true,
+          "separatedWeldPositions": true,
+          "bootstripeDerived": true
+        }
+      ],
+      "actualPortGeometry": [
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": false,
+          "scale": 0.8,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.09599999999999997,
+          "expectedGap": 0.096,
+          "dischargeHeight": 0.64403,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.05366400178527861,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.135857852635753,
+            0.11707106526244469,
+            0.13378678497250834,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932
+          ],
+          "bollardGaps": [
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886971906,
+            -0.014999986886986116,
+            -0.014999986886986116
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159799,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": false,
+          "scale": 0.8,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.09599999999999997,
+          "expectedGap": 0.096,
+          "dischargeHeight": 0.64403,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.053664001785278664,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.135857852635753,
+            0.11707106526244469,
+            0.13378678497250834,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932,
+            0.14000000178813932
+          ],
+          "bollardGaps": [
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10,
+            1.1920930909070648e-10
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886971906,
+            -0.014999986886986116,
+            -0.014999986886986116
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 2.7755575615628914e-17,
+              "shoreHorizontalError": 4.2449213910113274e-8,
+              "shoreHeight": 0.20699999999999996
+            },
+            {
+              "shipError": 2.7755575615628914e-17,
+              "shoreHorizontalError": 4.244921730229733e-8,
+              "shoreHeight": 0.20699999999999996
+            }
+          ]
+        },
+        {
+          "portId": "port-sines",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159746,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922338827594e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922338827594e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": false,
+          "inset": false,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": true,
+          "inset": false,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-barcelona",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-tangier",
+          "detail": false,
+          "inset": false,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.1358578628895829,
+            0.11707107801023875,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886986116,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-tangier",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.1170710780102423,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-tangier",
+          "detail": true,
+          "inset": false,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.1358578628895829,
+            0.11707107801023875,
+            0.13378680124730324,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886986116,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 1.1102230246251565e-16,
+              "shoreHorizontalError": 4.2449218399768914e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 2.220446049250313e-16,
+              "shoreHorizontalError": 4.244921730229733e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-tangier",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": false,
+          "dischargePresent": false,
+          "finiteGeometry": true,
+          "receivingHoldPresent": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.1170710780102423,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123,
+            -0.014999986886978123
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 4.440892098500626e-16,
+              "shoreHorizontalError": 4.24492232136782e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.24492232136782e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": false,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159807,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801023875,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159807,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801023875,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": false,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159777,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801023875,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 3.552713678800501e-15,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 3.552713678800501e-15,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-odesa",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159777,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801023875,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011,
+            -0.014999986886979011
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 3.552713678800501e-15,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 3.552713678800501e-15,
+              "shoreHorizontalError": 4.244922119333279e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": false,
+          "scale": 0.25,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.029999999999999992,
+          "expectedGap": 0.03,
+          "dischargeHeight": 0.79528,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.016770000557899574,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1358578608685249,
+            0.11707109873748708,
+            0.13378681728913863,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273
+          ],
+          "bollardGaps": [
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8
+          ],
+          "fenderMountGaps": [
+            -0.014999986886986116,
+            -0.014999986886986116,
+            -0.014999986886986116,
+            -0.014999986886986116
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": false,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159799,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886977235,
+            -0.014999986886977235,
+            -0.014999986886977235,
+            -0.014999986886977235
+          ],
+          "mooringEndpoints": []
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": false,
+          "scale": 0.25,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.029999999999999992,
+          "expectedGap": 0.03,
+          "dischargeHeight": 0.79528,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.016770000557899824,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1358578608685249,
+            0.11707109873748708,
+            0.13378681728913863,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273,
+            0.1399999618530273
+          ],
+          "bollardGaps": [
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8,
+            4.005432133191711e-8
+          ],
+          "fenderMountGaps": [
+            -0.014999986886986116,
+            -0.014999986886986116,
+            -0.014999986886986116,
+            -0.014999986886986116
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.2449216204825796e-8,
+              "shoreHeight": 0.207
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922059471222e-8,
+              "shoreHeight": 0.207
+            }
+          ]
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "detail": true,
+          "inset": true,
+          "scale": 1,
+          "bulk": true,
+          "dischargePresent": true,
+          "finiteGeometry": true,
+          "receivingHoldPresent": true,
+          "horizontalError": 0,
+          "verticalGap": 0.1200000000000001,
+          "expectedGap": 0.12,
+          "dischargeHeight": 0.63028,
+          "receivingHit": "receiving-cargo",
+          "receivingDepth": 0.06708000223159738,
+          "deckOccludesOpening": false,
+          "quayJoinHeights": [
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.13585786288958468,
+            0.11707107801024408,
+            0.13378680124730502,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14
+          ],
+          "bollardGaps": [
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9,
+            1.9073486123843963e-9
+          ],
+          "fenderMountGaps": [
+            -0.014999986886977235,
+            -0.014999986886977235,
+            -0.014999986886977235,
+            -0.014999986886977235
+          ],
+          "mooringEndpoints": [
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922338827594e-8,
+              "shoreHeight": 0.20700000000000002
+            },
+            {
+              "shipError": 0,
+              "shoreHorizontalError": 4.244922338827594e-8,
+              "shoreHeight": 0.20700000000000002
+            }
+          ]
+        }
+      ],
+      "actualTerminalGround": [
+        {
+          "portId": "port-sines",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "coastalFoundations": [],
+          "coastalBuildings": [],
+          "coastalRoads": [],
+          "surfaceMeshes": 4,
+          "surfaceInstances": 70,
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-barcelona",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "coastalFoundations": [],
+          "coastalBuildings": [],
+          "coastalRoads": [],
+          "surfaceMeshes": 4,
+          "surfaceInstances": 70,
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-tangier",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "coastalFoundations": [],
+          "coastalBuildings": [],
+          "coastalRoads": [],
+          "surfaceMeshes": 4,
+          "surfaceInstances": 73,
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75,
+            1.6
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-odesa",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "coastalFoundations": [],
+          "coastalBuildings": [],
+          "coastalRoads": [],
+          "surfaceMeshes": 4,
+          "surfaceInstances": 73,
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75,
+            1.6
+          ],
+          "groundMaxZ": -0.5599999985098839
+        },
+        {
+          "portId": "port-ain-sokhna",
+          "finiteGeometry": true,
+          "warehouseSupports": [
+            {
+              "x": -2.415000011920929,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -2.415000011920929,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": -1.084999988079071,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 0.9349999880790711,
+              "z": -1.910000011920929,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -2.7899999880790713,
+              "gap": 0
+            },
+            {
+              "x": 2.2650000119209293,
+              "z": -1.910000011920929,
+              "gap": 0
+            }
+          ],
+          "apronHeights": [
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.15737932690453338,
+            0.19499999284744263,
+            0.19499999284744263,
+            0.19499999284744263
+          ],
+          "accessGaps": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.003000000000000891,
+            0.003000000000000891,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0030000000000000027
+          ],
+          "coastalFoundations": [
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            },
+            {
+              "topGap": 0.0150000014901161,
+              "bottomGap": -0.03000000029802323
+            }
+          ],
+          "coastalBuildings": [
+            8.64267352129744e-9,
+            8.64267352129744e-9,
+            8.64267352129744e-9,
+            8.64267352129744e-9,
+            6.258487728061368e-9,
+            6.258487728061368e-9,
+            6.258487728061368e-9,
+            6.258487728061368e-9,
+            6.258487728061368e-9,
+            6.258487728061368e-9,
+            6.258487728061368e-9,
+            6.258487728061368e-9,
+            -1.1622905693453589e-8,
+            -1.1622905693453589e-8,
+            -1.1622905693453589e-8,
+            -1.1622905693453589e-8,
+            -1.1622905693453589e-8,
+            -1.1622905693453589e-8,
+            -1.1622905693453589e-8,
+            -1.1622905693453589e-8,
+            5.662441238118987e-9,
+            5.662441238118987e-9,
+            5.662441238118987e-9,
+            5.662441238118987e-9
+          ],
+          "coastalRoads": [
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10,
+            8.19563861220729e-10
+          ],
+          "surfaceMeshes": 4,
+          "surfaceInstances": 73,
+          "quayJoinGap": -7.152557379708213e-9,
+          "warehouseCenters": [
+            -1.75,
+            1.6
+          ],
+          "groundMaxZ": -0.5299999713897705
+        }
+      ],
+      "instanceGPUResources": {
+        "before": 463,
+        "after": 0,
+        "counts": [
+          {
+            "portId": "port-sines",
+            "surfaceBuffers": 4
+          },
+          {
+            "portId": "port-barcelona",
+            "surfaceBuffers": 4
+          },
+          {
+            "portId": "port-tangier",
+            "surfaceBuffers": 4
+          },
+          {
+            "portId": "port-odesa",
+            "surfaceBuffers": 4
+          },
+          {
+            "portId": "port-ain-sokhna",
+            "surfaceBuffers": 4
+          }
+        ],
+        "errors": [],
+        "contextLost": false,
+        "repeatDisposeSurvivors": 0
+      },
+      "atlasGPUResources": {
+        "instances": 262,
+        "trackedBuffers": 262,
+        "before": {
+          "buffers": 262,
+          "shadowTexture": true
+        },
+        "after": {
+          "buffers": 0,
+          "shadowTexture": false
+        },
+        "repeat": {
+          "buffers": 0,
+          "shadowTexture": false
+        },
+        "contextLost": false,
+        "disposed": true,
+        "rendererDisposed": true,
+        "listeners": 0,
+        "survivingAttributes": []
+      },
+      "stablePreviewTiles": [
+        {
+          "dpr": 1,
+          "limited": false,
+          "frames": [
+            {
+              "mode": "all",
+              "time": 0,
+              "file": "stable-tiles-dpr1-limitedfalse-0-all.png",
+              "sha256": "2116b1190decbd96de1ce656e9147d13beea4b4818418b572cfa874d6670bfa8",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                287,
+                414
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    78,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    234,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 0,
+              "file": "stable-tiles-dpr1-limitedfalse-0-inspector.png",
+              "sha256": "2116b1190decbd96de1ce656e9147d13beea4b4818418b572cfa874d6670bfa8",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                287,
+                414
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    234,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "all",
+              "time": 12,
+              "file": "stable-tiles-dpr1-limitedfalse-1-all.png",
+              "sha256": "f681e99745bf46ed664251a25cef01078708f28af5542dc914ebc5a60183997c",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.197143460769128,
+                  2.7353061838651955,
+                  3.2486789601964787
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.0417431704673723,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 12
+              },
+              "backing": [
+                287,
+                414
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    78,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    234,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 12,
+              "file": "stable-tiles-dpr1-limitedfalse-1-inspector.png",
+              "sha256": "f681e99745bf46ed664251a25cef01078708f28af5542dc914ebc5a60183997c",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.197143460769128,
+                  2.7353061838651955,
+                  3.2486789601964787
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.0417431704673723,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 12
+              },
+              "backing": [
+                287,
+                414
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    234,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "all",
+              "time": 0,
+              "file": "stable-tiles-dpr1-limitedfalse-2-all.png",
+              "sha256": "2116b1190decbd96de1ce656e9147d13beea4b4818418b572cfa874d6670bfa8",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                287,
+                414
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    78,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    234,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 0,
+              "file": "stable-tiles-dpr1-limitedfalse-2-inspector.png",
+              "sha256": "2116b1190decbd96de1ce656e9147d13beea4b4818418b572cfa874d6670bfa8",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                287,
+                414
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    234,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            }
+          ]
+        },
+        {
+          "dpr": 1,
+          "limited": true,
+          "frames": [
+            {
+              "mode": "all",
+              "time": 0,
+              "file": "stable-tiles-dpr1-limitedtrue-0-all.png",
+              "sha256": "87f8a9761915cb68d780eb43dd2c7c3a5e1b4c877ac5e2567900b828284f736b",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                287,
+                234
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    78,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 0,
+              "file": "stable-tiles-dpr1-limitedtrue-0-inspector.png",
+              "sha256": "87f8a9761915cb68d780eb43dd2c7c3a5e1b4c877ac5e2567900b828284f736b",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                287,
+                234
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "all",
+              "time": 12,
+              "file": "stable-tiles-dpr1-limitedtrue-1-all.png",
+              "sha256": "f915c88bcb56b08531d60e02ea98dc6f30124f9a8b9872cb66e0093bcbf99e64",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.197143460769128,
+                  2.7353061838651955,
+                  3.2486789601964787
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.0417431704673723,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 12
+              },
+              "backing": [
+                287,
+                234
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    78,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 12,
+              "file": "stable-tiles-dpr1-limitedtrue-1-inspector.png",
+              "sha256": "f915c88bcb56b08531d60e02ea98dc6f30124f9a8b9872cb66e0093bcbf99e64",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.197143460769128,
+                  2.7353061838651955,
+                  3.2486789601964787
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.0417431704673723,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 12
+              },
+              "backing": [
+                287,
+                234
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "all",
+              "time": 0,
+              "file": "stable-tiles-dpr1-limitedtrue-2-all.png",
+              "sha256": "87f8a9761915cb68d780eb43dd2c7c3a5e1b4c877ac5e2567900b828284f736b",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                287,
+                234
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    78,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    70,
+                    78
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 0,
+              "file": "stable-tiles-dpr1-limitedtrue-2-inspector.png",
+              "sha256": "87f8a9761915cb68d780eb43dd2c7c3a5e1b4c877ac5e2567900b828284f736b",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                287,
+                234
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    287,
+                    180
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                1579,
+                184,
+                287,
+                180
+              ]
+            }
+          ]
+        },
+        {
+          "dpr": 2,
+          "limited": false,
+          "frames": [
+            {
+              "mode": "all",
+              "time": 0,
+              "file": "stable-tiles-dpr2-limitedfalse-0-all.png",
+              "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                574,
+                828
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    312,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    468,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 0,
+              "file": "stable-tiles-dpr2-limitedfalse-0-inspector.png",
+              "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                574,
+                828
+              ],
+              "calls": [
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    468,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "all",
+              "time": 12,
+              "file": "stable-tiles-dpr2-limitedfalse-1-all.png",
+              "sha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.197143460769128,
+                  2.7353061838651955,
+                  3.2486789601964787
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.0417431704673723,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 12
+              },
+              "backing": [
+                574,
+                828
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    312,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    468,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 12,
+              "file": "stable-tiles-dpr2-limitedfalse-1-inspector.png",
+              "sha256": "65a80ebd2f6b666c7c55cb20cd30e833a0afd424f459c73324ce36a216e505e1",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.197143460769128,
+                  2.7353061838651955,
+                  3.2486789601964787
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.0417431704673723,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 12
+              },
+              "backing": [
+                574,
+                828
+              ],
+              "calls": [
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    468,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "all",
+              "time": 0,
+              "file": "stable-tiles-dpr2-limitedfalse-2-all.png",
+              "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                574,
+                828
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    312,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    468,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 0,
+              "file": "stable-tiles-dpr2-limitedfalse-2-inspector.png",
+              "sha256": "c64023278570400433b8e30a5625253623b0cf1c9590f4a60951e6332c5c8d5d",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                574,
+                828
+              ],
+              "calls": [
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    468,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            }
+          ]
+        },
+        {
+          "dpr": 2,
+          "limited": true,
+          "frames": [
+            {
+              "mode": "all",
+              "time": 0,
+              "file": "stable-tiles-dpr2-limitedtrue-0-all.png",
+              "sha256": "57b6b5221aba2d37039056209ce439056b8d00f5c88f42d09a443deb40831552",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                574,
+                468
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    312,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 0,
+              "file": "stable-tiles-dpr2-limitedtrue-0-inspector.png",
+              "sha256": "57b6b5221aba2d37039056209ce439056b8d00f5c88f42d09a443deb40831552",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                574,
+                468
+              ],
+              "calls": [
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "all",
+              "time": 12,
+              "file": "stable-tiles-dpr2-limitedtrue-1-all.png",
+              "sha256": "0f59d69d358c2c8baabfaca124c88cecd361f51a768451207f3fc183d43f0efe",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.197143460769128,
+                  2.7353061838651955,
+                  3.2486789601964787
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.0417431704673723,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 12
+              },
+              "backing": [
+                574,
+                468
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    312,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 12,
+              "file": "stable-tiles-dpr2-limitedtrue-1-inspector.png",
+              "sha256": "0f59d69d358c2c8baabfaca124c88cecd361f51a768451207f3fc183d43f0efe",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.197143460769128,
+                  2.7353061838651955,
+                  3.2486789601964787
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.0417431704673723,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 12
+              },
+              "backing": [
+                574,
+                468
+              ],
+              "calls": [
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "all",
+              "time": 0,
+              "file": "stable-tiles-dpr2-limitedtrue-2-all.png",
+              "sha256": "57b6b5221aba2d37039056209ce439056b8d00f5c88f42d09a443deb40831552",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                574,
+                468
+              ],
+              "calls": [
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    156,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    312,
+                    140,
+                    156
+                  ]
+                },
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 4,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            },
+            {
+              "mode": "inspector",
+              "time": 0,
+              "file": "stable-tiles-dpr2-limitedtrue-2-inspector.png",
+              "sha256": "57b6b5221aba2d37039056209ce439056b8d00f5c88f42d09a443deb40831552",
+              "camera": {
+                "kind": "vessel",
+                "id": "shipment-026",
+                "framing": "inset",
+                "position": [
+                  -2.9551953360026726,
+                  2.7353061838651955,
+                  2.5269832311185283
+                ],
+                "target": [
+                  0,
+                  0.31005000162720675,
+                  0.18188458013534547
+                ],
+                "zoom": 1.1866122379299444,
+                "fov": 34,
+                "aspect": 1.5944444444444446,
+                "view": null,
+                "time": 0
+              },
+              "backing": [
+                574,
+                468
+              ],
+              "calls": [
+                {
+                  "target": true,
+                  "viewport": [
+                    0,
+                    0,
+                    768,
+                    768
+                  ]
+                },
+                {
+                  "target": false,
+                  "viewport": [
+                    0,
+                    0,
+                    574,
+                    360
+                  ]
+                }
+              ],
+              "reportedCount": 1,
+              "canvasRect": [
+                3158,
+                368,
+                574,
+                360
+              ]
+            }
+          ]
+        }
+      ],
+      "modifiedPlaneGuard": {
+        "error": "Modified surface geometry cannot share an instance batch",
+        "children": 2
+      },
+      "actualWaterReflection": {
+        "largePass": true,
+        "restoredAfterRender": true,
+        "initialShadowReady": true,
+        "waterExcluded": true,
+        "targetSize": [
+          768,
+          768
+        ],
+        "redPixels": 24840,
+        "submergedGreenPixels": 0,
+        "transparentPixels": 564984,
+        "shaderEnabled": 1,
+        "finiteTextureMatrix": true,
+        "smallSkipped": true,
+        "smallShaderDisabled": true,
+        "submergedCameraSkipped": true,
+        "renderFailurePropagated": true,
+        "restoredAfterFailure": true,
+        "usableAfterFailure": true,
+        "targetDisposed": true
+      },
+      "vesselPixelsPresentAfterTransitions": true,
+      "rehearsalRouteAndLayerRestoration": true,
+      "storyResponsive": [
+        {
+          "width": 1440,
+          "height": 900,
+          "sourceAction": {
+            "x": 72,
+            "y": 708.046875,
+            "width": 134.46875,
+            "height": 40.5
+          },
+          "navigation": {
+            "x": 0,
+            "y": 808,
+            "width": 1440,
+            "height": 92
+          }
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "sourceAction": {
+            "x": 64,
+            "y": 526.546875,
+            "width": 134.46875,
+            "height": 40.5
+          },
+          "navigation": {
+            "x": 0,
+            "y": 628,
+            "width": 1280,
+            "height": 92
+          }
+        }
+      ],
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "storySingleLinkedModel": true,
+      "storyMotionPauseAndReducedMotion": true,
+      "storySourceUnobstructed": true,
+      "storyHiddenAtlasSuspended": true,
+      "storySourceNavigation": true,
+      "storyCameraReset": true,
+      "storyRawCanvasRepeat": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    }
+  },
+  "visual": {
+    "original": "critique\\original.json",
+    "mapping": {
+      "A": "candidate14",
+      "B": "source10"
+    },
+    "preferred": "tie",
+    "improvement": "none",
+    "conceptIntentReached": false,
+    "pixels": {
+      "status": "COMPARED",
+      "scope": "Matched integrated source10 versus atlas-disposal-and-stable-tiles14. Raw pixel difference is not a causal GPU explanation or aesthetic judgment.",
+      "baselineReportSha256": "31ca9cb4e5b05c92cf41e5eeea40f8bdd97292fbfb29b2461c4cc6b1af3b53c4",
+      "candidateReportSha256": "42624423706b90c7aed75b919ddeb0daffdf80bb4abbb92f7a0af050aa6f0362",
+      "frames": [
+        {
+          "id": "calibration-world-overview",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "b035428f36f8b7d08c50ddc8a6f8496f7ed53a3d0dcfbee200bf22085d11c623",
+          "candidateSha256": "b035428f36f8b7d08c50ddc8a6f8496f7ed53a3d0dcfbee200bf22085d11c623",
+          "bounds": null
+        },
+        {
+          "id": "calibration-reverse-angle",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "3f8c0a04566134036efc5707a34f52762593907ea9ea904363c271ce4d8001fc",
+          "candidateSha256": "3f8c0a04566134036efc5707a34f52762593907ea9ea904363c271ce4d8001fc",
+          "bounds": null
+        },
+        {
+          "id": "calibration-installation-detail",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "938d2a7faa183b5bc6ccfd4b2f7d8a02186547636dd7801da6f0f216f86c3663",
+          "candidateSha256": "938d2a7faa183b5bc6ccfd4b2f7d8a02186547636dd7801da6f0f216f86c3663",
+          "bounds": null
+        },
+        {
+          "id": "calibration-selected-shipment",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "549a25d5ba29b1907d63c6eac0f57cf18253707f9cc6b81d5d4315bbed99ca30",
+          "candidateSha256": "549a25d5ba29b1907d63c6eac0f57cf18253707f9cc6b81d5d4315bbed99ca30",
+          "bounds": null
+        },
+        {
+          "id": "calibration-route-three",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "e3511b3eedb980359e470c5e3ab6b75c06312f3281990f3978c9312febfb88fe",
+          "candidateSha256": "e3511b3eedb980359e470c5e3ab6b75c06312f3281990f3978c9312febfb88fe",
+          "bounds": null
+        },
+        {
+          "id": "calibration-route-six",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "bb2466f1fdfad2f81651a23f0615b8596ce8ede903c881c968c5a8e123bac252",
+          "candidateSha256": "bb2466f1fdfad2f81651a23f0615b8596ce8ede903c881c968c5a8e123bac252",
+          "bounds": null
+        },
+        {
+          "id": "calibration-held-out",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "7896ec2e7e295da9cb5027cc139b76128254e99ae8442b3bdba40dc3fa890cf2",
+          "candidateSha256": "7896ec2e7e295da9cb5027cc139b76128254e99ae8442b3bdba40dc3fa890cf2",
+          "bounds": null
+        },
+        {
+          "id": "view-world-port-angle",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "0a0073062e5ef0d7f0373de49d666b52c30fe48dab5301ed2a563528b3739eed",
+          "candidateSha256": "0a0073062e5ef0d7f0373de49d666b52c30fe48dab5301ed2a563528b3739eed",
+          "bounds": null
+        },
+        {
+          "id": "view-shipment-tracking-declaration",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "c53e910ae1a70e2ee1d7c0eed9d885fb68255075c46150741cfa338785760d74",
+          "candidateSha256": "c53e910ae1a70e2ee1d7c0eed9d885fb68255075c46150741cfa338785760d74",
+          "bounds": null
+        },
+        {
+          "id": "view-finance-same-portfolio",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "9251ca99a6b8c1664799a18f3586f57c52f5c6a2cd960b0421484313bdcccf3f",
+          "candidateSha256": "9251ca99a6b8c1664799a18f3586f57c52f5c6a2cd960b0421484313bdcccf3f",
+          "bounds": null
+        },
+        {
+          "id": "view-alerts-financial-priority",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "43a709e6f2832100dab1b40061f2c47377bba430969ae257799bdec38ed24b25",
+          "candidateSha256": "43a709e6f2832100dab1b40061f2c47377bba430969ae257799bdec38ed24b25",
+          "bounds": null
+        },
+        {
+          "id": "view-insights-source-and-rule-impact",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "ba43b1982292fa6aad926277bc1daab3217b0bec5b9f30d91c77d3067372c21a",
+          "candidateSha256": "ba43b1982292fa6aad926277bc1daab3217b0bec5b9f30d91c77d3067372c21a",
+          "bounds": null
+        },
+        {
+          "id": "view-world-approved-overview",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "a09275ee8bc3ee5cba8f07db55b7617ebf10e929831b36d0ac983a192ed8a026",
+          "candidateSha256": "a09275ee8bc3ee5cba8f07db55b7617ebf10e929831b36d0ac983a192ed8a026",
+          "bounds": null
+        },
+        {
+          "id": "view-world-reverse-installation",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "6a77b06b1dc481062458be29da6730da815db11fbca3ede8e82f7e8f637641bc",
+          "candidateSha256": "6a77b06b1dc481062458be29da6730da815db11fbca3ede8e82f7e8f637641bc",
+          "bounds": null
+        },
+        {
+          "id": "view-document-provenance-review",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "cc936e4fa9ab8b14b3e3c357c84ab9081465188360fea29b2b73849b924a5789",
+          "candidateSha256": "cc936e4fa9ab8b14b3e3c357c84ab9081465188360fea29b2b73849b924a5789",
+          "bounds": null
+        },
+        {
+          "id": "view-calculation-customs-comparison",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "9c3e07b719ca8ba9319594335ef9ce30b409377fb1c7e5d966b72dcb2d4fd66f",
+          "candidateSha256": "9c3e07b719ca8ba9319594335ef9ce30b409377fb1c7e5d966b72dcb2d4fd66f",
+          "bounds": null
+        },
+        {
+          "id": "view-declaration-audit-gate",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "790017010303aff9d31a3805b0986dd10859f56d5e981b862d5176ac8db9b415",
+          "candidateSha256": "790017010303aff9d31a3805b0986dd10859f56d5e981b862d5176ac8db9b415",
+          "bounds": null
+        },
+        {
+          "id": "view-story-exposure-to-control",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "d69a4c6fdce35b4076d7c948120180debf3687141e7c7896a6fba7285ead57be",
+          "candidateSha256": "d69a4c6fdce35b4076d7c948120180debf3687141e7c7896a6fba7285ead57be",
+          "bounds": null
+        },
+        {
+          "id": "view-technical-process-trace",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "c9bb3724c16281e7ed838913bad0330a4090dc5451ea22a39e87ae1e2192387d",
+          "candidateSha256": "c9bb3724c16281e7ed838913bad0330a4090dc5451ea22a39e87ae1e2192387d",
+          "bounds": null
+        },
+        {
+          "id": "view-states-and-recovery",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "68e90705d7771e9526b29f19d559d40baa77ab5719d818197b097502d8e694f6",
+          "candidateSha256": "68e90705d7771e9526b29f19d559d40baa77ab5719d818197b097502d8e694f6",
+          "bounds": null
+        },
+        {
+          "id": "view-accessible-table-reduced-motion",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "95462a92d8f9e8738840dca6e50522a299514e3f63f87b175c4e170aac9987f7",
+          "candidateSha256": "95462a92d8f9e8738840dca6e50522a299514e3f63f87b175c4e170aac9987f7",
+          "bounds": null
+        },
+        {
+          "id": "view-route-simulation-keyframes",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "7fb1c93e69ba9167a3e8a10a910e691f5f4e317621f046d934d1ad5757248f47",
+          "candidateSha256": "7fb1c93e69ba9167a3e8a10a910e691f5f4e317621f046d934d1ad5757248f47",
+          "bounds": null
+        },
+        {
+          "id": "view-presentation-business-stakes",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "52d7eecce1714b4f5cb4bb802c96bf32baac51698f51bae7146147183669f614",
+          "candidateSha256": "52d7eecce1714b4f5cb4bb802c96bf32baac51698f51bae7146147183669f614",
+          "bounds": null
+        },
+        {
+          "id": "view-presentation-evidence-journey",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "6232623ac60fd33dc631dbfbfda6fc5759efeed63bb4d3425f8a4e5eedbe791a",
+          "candidateSha256": "6232623ac60fd33dc631dbfbfda6fc5759efeed63bb4d3425f8a4e5eedbe791a",
+          "bounds": null
+        },
+        {
+          "id": "view-presentation-cfo-value",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "782595221d0f511344832ca5e269ff6e82d117acf78dea845a1a8c0ad7bd740b",
+          "candidateSha256": "782595221d0f511344832ca5e269ff6e82d117acf78dea845a1a8c0ad7bd740b",
+          "bounds": null
+        },
+        {
+          "id": "view-presentation-cto-control",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "12b40ab080b0360b1ba0b9f20eb945a89f8f38b4564eb05a763a077ccac9e366",
+          "candidateSha256": "12b40ab080b0360b1ba0b9f20eb945a89f8f38b4564eb05a763a077ccac9e366",
+          "bounds": null
+        },
+        {
+          "id": "view-presentation-executive-decision",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "0a7d4f82aaee44d6cad5999d79d5985bc9b63f2ffababfd7a0c92024f1190c08",
+          "candidateSha256": "0a7d4f82aaee44d6cad5999d79d5985bc9b63f2ffababfd7a0c92024f1190c08",
+          "bounds": null
+        },
+        {
+          "id": "native-spatial-world-port-angle",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "ee89020ac931ef61652ef6a01294813a9b1b8f09c880525cb9d9ea0c04491214",
+          "candidateSha256": "ee89020ac931ef61652ef6a01294813a9b1b8f09c880525cb9d9ea0c04491214",
+          "bounds": null
+        },
+        {
+          "id": "native-spatial-shipment-tracking-declaration",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "e00acb783d81249f97c3fe5fd5122e3386e2f063f9b4c5cf0d1573322d25b918",
+          "candidateSha256": "e00acb783d81249f97c3fe5fd5122e3386e2f063f9b4c5cf0d1573322d25b918",
+          "bounds": null
+        },
+        {
+          "id": "native-spatial-world-approved-overview",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "5af4ef902ee8dcd67135e841455a8b5d3b6d9dfdaf36dfdb3ed3a179a3ef13c3",
+          "candidateSha256": "5af4ef902ee8dcd67135e841455a8b5d3b6d9dfdaf36dfdb3ed3a179a3ef13c3",
+          "bounds": null
+        },
+        {
+          "id": "native-spatial-world-reverse-installation",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "f44d90ea9ec6a1c6fd836284bc165789d4ace70f126939382eeecf087b329e1c",
+          "candidateSha256": "f44d90ea9ec6a1c6fd836284bc165789d4ace70f126939382eeecf087b329e1c",
+          "bounds": null
+        },
+        {
+          "id": "native-spatial-story-exposure-to-control",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "a9602697532ab9fd5cf0387cf07bff9f83484642be7067ca1f80bf2a844c8a07",
+          "candidateSha256": "a9602697532ab9fd5cf0387cf07bff9f83484642be7067ca1f80bf2a844c8a07",
+          "bounds": null
+        },
+        {
+          "id": "native-spatial-route-simulation-keyframes",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "04bd25a8f43196cdb0816d263c92662945ecab43df3e71dd4e8db2eacbb41a39",
+          "candidateSha256": "04bd25a8f43196cdb0816d263c92662945ecab43df3e71dd4e8db2eacbb41a39",
+          "bounds": null
+        },
+        {
+          "id": "native-spatial-presentation-business-stakes",
+          "changedPixels": 114,
+          "maxChannel": 1,
+          "baselineSha256": "e463a68ef3f2b4ffd869f85b55e0d4935f2e689a53eea6678cd3e3c31350cde7",
+          "candidateSha256": "c070d015a118fe6dfdeb8cf823106778ad0692e7636aed43cbc1e53cc0955f35",
+          "bounds": [
+            278,
+            612,
+            1559,
+            933
+          ]
+        },
+        {
+          "id": "native-spatial-presentation-evidence-journey",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "0256e7c4bc26fab4179c40086239fea0d4a8835dfddbdfda56382b1ab58fbb7a",
+          "candidateSha256": "0256e7c4bc26fab4179c40086239fea0d4a8835dfddbdfda56382b1ab58fbb7a",
+          "bounds": null
+        },
+        {
+          "id": "native-spatial-presentation-executive-decision",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "15ac4a97b04d32f3079d086ef8d5d5c4f8e8f158a6c797151739b099375b9f3d",
+          "candidateSha256": "15ac4a97b04d32f3079d086ef8d5d5c4f8e8f158a6c797151739b099375b9f3d",
+          "bounds": null
+        },
+        {
+          "id": "native-world-port-angle",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "ee89020ac931ef61652ef6a01294813a9b1b8f09c880525cb9d9ea0c04491214",
+          "candidateSha256": "ee89020ac931ef61652ef6a01294813a9b1b8f09c880525cb9d9ea0c04491214",
+          "bounds": null
+        },
+        {
+          "id": "native-shipment-tracking-declaration",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "e00acb783d81249f97c3fe5fd5122e3386e2f063f9b4c5cf0d1573322d25b918",
+          "candidateSha256": "e00acb783d81249f97c3fe5fd5122e3386e2f063f9b4c5cf0d1573322d25b918",
+          "bounds": null
+        },
+        {
+          "id": "native-finance-same-portfolio",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "3b9eee5e4dc4805dca83ddc3f082451e84e366509b952c2242034af8cc78e992",
+          "candidateSha256": "3b9eee5e4dc4805dca83ddc3f082451e84e366509b952c2242034af8cc78e992",
+          "bounds": null
+        },
+        {
+          "id": "native-alerts-financial-priority",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "b27a1d2a74d995460f7eeb884bf9609b20aba36ae23c5969b7945ae19429c9a9",
+          "candidateSha256": "b27a1d2a74d995460f7eeb884bf9609b20aba36ae23c5969b7945ae19429c9a9",
+          "bounds": null
+        },
+        {
+          "id": "native-insights-source-and-rule-impact",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "625ec200c52a032e94306ba65fa30b121234ab16e242420f1fc9fd6d8ea5007e",
+          "candidateSha256": "625ec200c52a032e94306ba65fa30b121234ab16e242420f1fc9fd6d8ea5007e",
+          "bounds": null
+        },
+        {
+          "id": "native-world-approved-overview",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "5af4ef902ee8dcd67135e841455a8b5d3b6d9dfdaf36dfdb3ed3a179a3ef13c3",
+          "candidateSha256": "5af4ef902ee8dcd67135e841455a8b5d3b6d9dfdaf36dfdb3ed3a179a3ef13c3",
+          "bounds": null
+        },
+        {
+          "id": "native-world-reverse-installation",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "f44d90ea9ec6a1c6fd836284bc165789d4ace70f126939382eeecf087b329e1c",
+          "candidateSha256": "f44d90ea9ec6a1c6fd836284bc165789d4ace70f126939382eeecf087b329e1c",
+          "bounds": null
+        },
+        {
+          "id": "native-document-provenance-review",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "b540ce81c742c13bfc0df43afcb0026db6cb856ae06eb4475300d804b7725a98",
+          "candidateSha256": "b540ce81c742c13bfc0df43afcb0026db6cb856ae06eb4475300d804b7725a98",
+          "bounds": null
+        },
+        {
+          "id": "native-calculation-customs-comparison",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "0898117cb4ebe6fee3b3b62ae532b14aa1748fc5ac9be21e7756f9c51e4a98e5",
+          "candidateSha256": "0898117cb4ebe6fee3b3b62ae532b14aa1748fc5ac9be21e7756f9c51e4a98e5",
+          "bounds": null
+        },
+        {
+          "id": "native-declaration-audit-gate",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "13aa54e361e76a2e63df1aa5824a0b76e0277e1077137976948e6a1fe92b9168",
+          "candidateSha256": "13aa54e361e76a2e63df1aa5824a0b76e0277e1077137976948e6a1fe92b9168",
+          "bounds": null
+        },
+        {
+          "id": "native-story-exposure-to-control",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "a9602697532ab9fd5cf0387cf07bff9f83484642be7067ca1f80bf2a844c8a07",
+          "candidateSha256": "a9602697532ab9fd5cf0387cf07bff9f83484642be7067ca1f80bf2a844c8a07",
+          "bounds": null
+        },
+        {
+          "id": "native-technical-process-trace",
+          "changedPixels": 1,
+          "maxChannel": 1,
+          "baselineSha256": "662ee10b8484444ad02e1be69df40ee2fe3bbda6bd9ede3733902f3496749bf9",
+          "candidateSha256": "b915fa31c43a080cbd93df139979a81ba36911dae4c9138764f0e1b00232988d",
+          "bounds": [
+            94,
+            1211,
+            95,
+            1212
+          ]
+        },
+        {
+          "id": "native-states-and-recovery",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "63387eb37b598b051e277a7ae844f54e4a15b6233effcd84164e5456a237ebd8",
+          "candidateSha256": "63387eb37b598b051e277a7ae844f54e4a15b6233effcd84164e5456a237ebd8",
+          "bounds": null
+        },
+        {
+          "id": "native-accessible-table-reduced-motion",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "e9c5e7f1837c0356f61ae22562119c67616dd198187c17c50d29a3d0f40cfcc6",
+          "candidateSha256": "e9c5e7f1837c0356f61ae22562119c67616dd198187c17c50d29a3d0f40cfcc6",
+          "bounds": null
+        },
+        {
+          "id": "native-route-simulation-keyframes",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "04bd25a8f43196cdb0816d263c92662945ecab43df3e71dd4e8db2eacbb41a39",
+          "candidateSha256": "04bd25a8f43196cdb0816d263c92662945ecab43df3e71dd4e8db2eacbb41a39",
+          "bounds": null
+        },
+        {
+          "id": "native-presentation-business-stakes",
+          "changedPixels": 114,
+          "maxChannel": 1,
+          "baselineSha256": "e463a68ef3f2b4ffd869f85b55e0d4935f2e689a53eea6678cd3e3c31350cde7",
+          "candidateSha256": "c070d015a118fe6dfdeb8cf823106778ad0692e7636aed43cbc1e53cc0955f35",
+          "bounds": [
+            278,
+            612,
+            1559,
+            933
+          ]
+        },
+        {
+          "id": "native-presentation-evidence-journey",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "0256e7c4bc26fab4179c40086239fea0d4a8835dfddbdfda56382b1ab58fbb7a",
+          "candidateSha256": "0256e7c4bc26fab4179c40086239fea0d4a8835dfddbdfda56382b1ab58fbb7a",
+          "bounds": null
+        },
+        {
+          "id": "native-presentation-cfo-value",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "976a6cea43bf715ee69f21351d1c17c870ed3dd653d15f546ff40e418254977a",
+          "candidateSha256": "976a6cea43bf715ee69f21351d1c17c870ed3dd653d15f546ff40e418254977a",
+          "bounds": null
+        },
+        {
+          "id": "native-presentation-cto-control",
+          "changedPixels": 95,
+          "maxChannel": 2,
+          "baselineSha256": "f84d61c2efa406afdbd7a2429976ffcdda5819ce9ac07443c594ce2c64e1fc41",
+          "candidateSha256": "46a0d15dab47e4d4eae8711fd13af76f71c1f7da4a89fc45ea96621251a80794",
+          "bounds": [
+            246,
+            427,
+            1653,
+            749
+          ]
+        },
+        {
+          "id": "native-presentation-executive-decision",
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "baselineSha256": "15ac4a97b04d32f3079d086ef8d5d5c4f8e8f158a6c797151739b099375b9f3d",
+          "candidateSha256": "15ac4a97b04d32f3079d086ef8d5d5c4f8e8f158a6c797151739b099375b9f3d",
+          "bounds": null
+        }
+      ]
+    },
+    "limitation": "Stills do not establish motion comfort; correction is reproducibility/resource ownership, not added visual craft."
+  },
+  "performance": {
+    "original": "profile\\report.json",
+    "trials": [
+      {
+        "variant": "baseline",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 131,
+          "p50": 33.400000000001455,
+          "p95": 50.20000000000073,
+          "max": 66.59999999999854
+        },
+        "miniature": {
+          "samples": 128,
+          "p50": 33.400000000001455,
+          "p95": 50.20000000000073,
+          "max": 66.59999999999854
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "baseline",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 104,
+          "p50": 49.900000000001455,
+          "p95": 83.29999999999927,
+          "max": 116.59999999999854
+        },
+        "miniature": {
+          "samples": 60,
+          "p50": 83.30000000000291,
+          "p95": 116.70000000000073,
+          "max": 117
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "baseline",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 149,
+          "p50": 33.39999999999418,
+          "p95": 50.099999999998545,
+          "max": 50.700000000004366
+        },
+        "miniature": {
+          "samples": 129,
+          "p50": 33.400000000001455,
+          "p95": 50.099999999998545,
+          "max": 50.700000000004366
+        },
+        "activeModels": 1
+      },
+      {
+        "variant": "candidate",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 92,
+          "p50": 50.100000000000364,
+          "p95": 83.5,
+          "max": 100
+        },
+        "miniature": {
+          "samples": 88,
+          "p50": 66.30000000000018,
+          "p95": 83.5,
+          "max": 100
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 96,
+          "p50": 50.099999999998545,
+          "p95": 83.30000000000291,
+          "max": 99.89999999999964
+        },
+        "miniature": {
+          "samples": 60,
+          "p50": 83.29999999999927,
+          "p95": 116.70000000000073,
+          "max": 116.70000000000073
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 195,
+          "p50": 16.899999999997817,
+          "p95": 50,
+          "max": 66.5
+        },
+        "miniature": {
+          "samples": 137,
+          "p50": 33.39999999999782,
+          "p95": 50.20000000000073,
+          "max": 67.19999999999709
+        },
+        "activeModels": 1
+      },
+      {
+        "variant": "candidate",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 102,
+          "p50": 50,
+          "p95": 83.39999999999964,
+          "max": 83.59999999999945
+        },
+        "miniature": {
+          "samples": 94,
+          "p50": 50.099999999999454,
+          "p95": 83.39999999999964,
+          "max": 83.59999999999945
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 103,
+          "p50": 50,
+          "p95": 83.39999999999782,
+          "max": 100.20000000000073
+        },
+        "miniature": {
+          "samples": 65,
+          "p50": 66.79999999999927,
+          "p95": 100.10000000000036,
+          "max": 150
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "candidate",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 195,
+          "p50": 16.799999999999272,
+          "p95": 50.099999999998545,
+          "max": 50.20000000000073
+        },
+        "miniature": {
+          "samples": 134,
+          "p50": 33.39999999999782,
+          "p95": 50.19999999999709,
+          "max": 66.79999999999927
+        },
+        "activeModels": 1
+      },
+      {
+        "variant": "baseline",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 108,
+          "p50": 49.900000000000546,
+          "p95": 83.39999999999964,
+          "max": 100.10000000000036
+        },
+        "miniature": {
+          "samples": 98,
+          "p50": 50,
+          "p95": 83.40000000000146,
+          "max": 100.10000000000036
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "baseline",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 102,
+          "p50": 50,
+          "p95": 83.39999999999782,
+          "max": 133.5
+        },
+        "miniature": {
+          "samples": 63,
+          "p50": 83.20000000000073,
+          "p95": 100.09999999999854,
+          "max": 133.5
+        },
+        "activeModels": 4
+      },
+      {
+        "variant": "baseline",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 181,
+          "p50": 17,
+          "p95": 50.099999999998545,
+          "max": 200
+        },
+        "miniature": {
+          "samples": 132,
+          "p50": 33.39999999999782,
+          "p95": 50.099999999998545,
+          "max": 216.70000000000073
+        },
+        "activeModels": 1
+      }
+    ],
+    "measured": "All four runs show1282installation/329route/579Storydraws and248058/28838/105698triangles. Installation miniaturep50 control33.4/50ms versus candidate66.3/50.1ms; candidate first sample adverse. Route83.3/83.2control versus83.3/66.8candidate; Story33.4both. Original outliers retained.",
+    "qualification": "Independent moving nativeDPR2 ABBA; shared-host/order variance retained. Equal sampled draw counts do not establish equal timing or rule out a regression. No isolated causal timing attribution, stable parity, speedup or comfort claim; adoption is for proven resource/repaint correctness."
+  },
+  "provenance": {
+    "priorDiagnostic": "20261006-atlas-and-tile-diagnostic",
+    "priorDiagnosticManifestSha256": "405c19fa14b783a063a743e3695b423ef809d42e0438873d2a9b0e4fa7b0adc2",
+    "priorDiagnosticEntriesVerified": 382,
+    "artifactManifest": "evidence\\artifact-files.json",
+    "artifactManifestSha256": "4e2a70c7d1e5efe0e22dc092ed785cad4ff19b41053bf7119fb8720121ab2fc3",
+    "corrections": [
+      "Original13DPR1canvasRect metadata defect preserved alongside full corrected rerun.",
+      "Candidate13frame count overcount retained; candidate14adds actual main-render count assertions atDPR1/2, normal/split batches."
+    ],
+    "causality": "Prior diagnostic establishes exact signedRGBA correspondence for7933historicalroute changes with dirty-subset tile phase. Does not resolve older candidate14 or remaining Story text differences."
+  },
+  "remaining": [
+    "Premium4K material/geometry/environment craft and short-Story crowding remain below intent.",
+    "Frozen partial-repaint stability is proven within fixed visible layout/batch limits, not across arbitrary layouts or hardware.",
+    "Historical failures and rejected batching/performance observations remain retained and are not reclassified as success."
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "scope": "Matched lighting-only response experiment; geometry, cameras, UI and inset lighting unchanged",
+  "status": "CAPTURED",
+  "artifact": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\six-hour-12-route-context",
+  "baseWorldHash": "3b1d09a8849a3a7e15210d781ab83faf49a3403deb481e31e98d30b524fda3b4",
+  "variants": [
+    {
+      "id": "control",
+      "sourceSha256": "3b1d09a8849a3a7e15210d781ab83faf49a3403deb481e31e98d30b524fda3b4",
+      "frames": [
+        {
+          "file": "control-world-approved-overview.png",
+          "sha256": "804e20acac00ce3a722cb67d785540e6cefa6a670f32e9e12435a4b209397587",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "trade",
+          "capturedAt": "2026-10-05T11:26:36.103Z"
+        },
+        {
+          "file": "control-route-simulation-keyframes.png",
+          "sha256": "ac7a6d2f61ab0fa8a749845f5148e463163fcb781c38b36f4ce9b46360eca675",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "evidence",
+          "capturedAt": "2026-10-05T11:26:38.312Z"
+        },
+        {
+          "file": "control-world-port-angle.png",
+          "sha256": "784f3a2f72bdf9ce0610278777fcae4ce778399729614055705facef60968264",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "trade",
+          "capturedAt": "2026-10-05T11:26:40.174Z"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "low-fill",
+      "sourceSha256": "f2208e0f29c5c14baf0a7f3a2478ee0b0745d72d0c151830e78c2fc10058d232",
+      "frames": [
+        {
+          "file": "low-fill-world-approved-overview.png",
+          "sha256": "828c40820459822b2299f35c9ba1a7dc1f050925f202459db4211a32aff8c3bf",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "trade",
+          "capturedAt": "2026-10-05T11:26:43.843Z"
+        },
+        {
+          "file": "low-fill-route-simulation-keyframes.png",
+          "sha256": "ddcf826013352a3e649a940a8ab42218edd0df5b5bb246a94ef525ea4ffd7402",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "evidence",
+          "capturedAt": "2026-10-05T11:26:45.703Z"
+        },
+        {
+          "file": "low-fill-world-port-angle.png",
+          "sha256": "dc6fbda81f65786a8a7877a6fdf5f51b1490c76236af981e6bf2d28ea74bef06",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "trade",
+          "capturedAt": "2026-10-05T11:26:47.354Z"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "higher-key",
+      "sourceSha256": "7ea87f89560f8663067186336a2e4ecd68bb97ab44d406c28ddff1dfdc1ef5ae",
+      "frames": [
+        {
+          "file": "higher-key-world-approved-overview.png",
+          "sha256": "074e118c3bad31d2f636ef3553c82d38dbb60966a0a24a586003a4f7f2616d78",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "trade",
+          "capturedAt": "2026-10-05T11:26:50.842Z"
+        },
+        {
+          "file": "higher-key-route-simulation-keyframes.png",
+          "sha256": "ae76655bfd424ccc5f47243494323a968bc2e8933495a5a4937eb1c49eb43356",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "evidence",
+          "capturedAt": "2026-10-05T11:26:52.646Z"
+        },
+        {
+          "file": "higher-key-world-port-angle.png",
+          "sha256": "b09167cc635bbb5626a1c7907965af93a487c02cea99a136b82a831102564f2f",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "trade",
+          "capturedAt": "2026-10-05T11:26:54.270Z"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "grazing-key",
+      "sourceSha256": "d9ed4113cc5acb84a165dc9402b2c1d90a76ad3bb5f46092db2e323f91c698df",
+      "frames": [
+        {
+          "file": "grazing-key-world-approved-overview.png",
+          "sha256": "03f5fda568aec950fbb17753d579e95787289fa97f82cac364b663ef3ec84dfe",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "trade",
+          "capturedAt": "2026-10-05T11:26:57.848Z"
+        },
+        {
+          "file": "grazing-key-route-simulation-keyframes.png",
+          "sha256": "a88d0e37e8094f2cb2758b6069edb7735f51d45bc6bcb24d134820225efc7d38",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "evidence",
+          "capturedAt": "2026-10-05T11:26:59.808Z"
+        },
+        {
+          "file": "grazing-key-world-port-angle.png",
+          "sha256": "ad606196a4d527808875472c140ac22f8e6cc78835a39e360a827bf1837727a3",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "dpr": 2,
+          "time": 0,
+          "layer": "trade",
+          "capturedAt": "2026-10-05T11:27:01.656Z"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

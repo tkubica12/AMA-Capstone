@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Carbon Harbor | Evidence into control</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 5 44 16 24 27 4 16Z M4 25 24 36 44 25 M4 34 24 45 44 34' fill='none' stroke='%23D99858' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div id="app" aria-busy="true">
+    <header id="header">
+      <a class="brand" href="#" aria-label="Carbon Harbor home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 15 24 26 4 15Z M4 24 24 35 44 24 M4 33 24 44 44 33"/></svg><span>CARBON HARBOR<small>Evidence into control</small></span></a>
+      <span class="demo-label">Synthetic demo</span>
+      <div class="segmented"><button data-action="work" aria-pressed="true">Work</button><button data-action="story">Story</button></div>
+      <div class="scope"><small>Portfolio</small>Cement &amp; nitrogen fertilisers</div>
+      <div class="scope"><small>Importer</small>Demo Iberia Imports</div>
+      <div class="scope"><small>Period</small>Annual 2026 / Q2 internal close</div>
+      <form id="entity-search" role="search"><label class="sr-only" for="search-input">Find a shipment, supplier or port</label><input id="search-input" type="search" placeholder="Find shipment or port" maxlength="120"><button type="submit" aria-label="Search synthetic register">Find</button></form>
+      <button class="quiet" data-action="account">Demo account</button>
+      <label class="view-picker"><span class="sr-only">Reference view</span><select id="view-select" aria-label="Reference view"></select></label>
+      <button class="quiet" data-action="motion" aria-pressed="false" title="Toggle reduced motion">Reduce motion</button>
+    </header>
+    <main id="main">
+      <div id="loading" role="status">Preparing the illustrative regional atlas...</div>
+      <div id="spatial"><canvas id="world" aria-label="Interactive regional atlas: drag to orbit, right drag to pan, wheel to zoom" tabindex="0"></canvas><div id="map-labels"><svg id="label-leaders" aria-hidden="true"></svg></div><output id="simulation-progress" aria-label="Illustrative route progress" hidden></output><div class="map-caption">Illustrative relief &amp; port models <span>Made with Natural Earth / canal width schematic</span></div></div>
+      <nav id="navigation" aria-label="Workspaces"></nav>
+      <aside id="register" aria-label="Entity register"></aside>
+      <section id="workspace" aria-label="Workspace"></section>
+      <aside id="inspector" tabindex="0" aria-label="Context inspector, scrollable"></aside>
+      <div id="atlas-controls">
+        <div class="segmented" id="layers"></div>
+        <label><span class="sr-only">Camera preset</span><select id="camera-select" aria-label="Camera preset"></select></label>
+        <button data-action="focus" aria-pressed="false">Expand atlas</button>
+      </div>
+      <section id="story" aria-label="Executive presentation" hidden></section>
+    </main>
+    <footer id="context"></footer>
+    <div id="notification" role="status" aria-live="polite" hidden></div>
+    <dialog id="detail"><button data-action="close-dialog" class="dialog-close" aria-label="Close detail">Close</button><div id="detail-content"></div></dialog>
+  </div>
+  <div id="failure" role="alert" hidden></div>
+</body>
+</html>

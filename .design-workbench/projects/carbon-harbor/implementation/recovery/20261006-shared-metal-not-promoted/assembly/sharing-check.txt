@@ -1,0 +1,40 @@
+  report.checks.vesselPrimitiveSharing = await page.evaluate(async () => {
+    const [THREE, { vessel }] = await Promise.all([import('three'), import('./world.mjs')]);
+    const checks = [];
+    for (const detail of [false, true]) for (const loading of [false, true]) {
+      const model = vessel('#244452', { detail, loading }), silver = [], geometries = new Set(), materials = new Set();
+      model.traverse(object => {
+        if (!object.isMesh) return;
+        geometries.add(object.geometry); materials.add(object.material);
+        if (object.material.color.getHexString() === 'b0c2c4') silver.push(object);
+      });
+      const rungs = silver.find(object => object.geometry.parameters.width === .08);
+      const positions = [];
+      if (rungs) {
+        const matrix = new THREE.Matrix4();
+        for (let index = 0; index < rungs.count; index++) {
+          rungs.getMatrixAt(index, matrix); positions.push(new THREE.Vector3().setFromMatrixPosition(matrix).toArray());
+        }
+      }
+      checks.push({ detail, loading, meshes: silver.length, distinctMaterials: new Set(silver.map(object => object.material)).size,
+        rungsInstanced: !!rungs?.isInstancedMesh, rungCount: rungs?.count ?? 0, positions,
+        material: silver[0] ? { roughness: silver[0].material.roughness, metalness: silver[0].material.metalness } : null });
+      model.traverse(object => { if (object.isInstancedMesh) object.dispose(); });
+      for (const geometry of geometries) geometry.dispose();
+      for (const material of materials) material.dispose();
+    }
+    return checks;
+  });
+  for (const check of report.checks.vesselPrimitiveSharing) {
+    assert.equal(check.meshes, check.detail ? 2 : 0);
+    assert.equal(check.distinctMaterials, check.detail ? 1 : 0);
+    assert.equal(check.rungsInstanced, check.detail);
+    assert.equal(check.rungCount, check.detail ? 14 : 0);
+    if (check.detail) {
+      assert.deepEqual(check.material, { roughness: .38, metalness: .55 });
+      const expected = [];
+      for (const side of [-1, 1]) for (let rung = 0; rung < 7; rung++)
+        expected.push(Array.from(new Float32Array([side * .25, .325 + rung * .034, -.79 + rung * .025])));
+      assert.deepEqual(check.positions, expected);
+    }
+  }

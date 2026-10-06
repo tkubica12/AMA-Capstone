@@ -1,0 +1,109 @@
+{
+  "savedAt": "2026-10-06T01:27:08.576Z",
+  "accepted": false,
+  "status": "CONTROL_PREFERRED_NOT_ADOPTED",
+  "scope": "Supplemental filter-radius comparison, not a canonical cycle or software acceptance",
+  "originalCanonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "productionAndPublishedCheckpointUnchanged": "20261006-hull-normals",
+  "sourceFilesVerifiedUnchanged": 22,
+  "baseFiles": 43,
+  "mapping": {
+    "A": "Ain Sokhna radius .5",
+    "B": "Ain Sokhna radius 0",
+    "C": "control radius 1"
+  },
+  "controls": "Actual geometry including normals, materials, transforms/instances and shadow flags exact. Original light/map/bias/actual PCF algorithm preserved. Camera and geometric roof rays exact. Independent vessel native pixels exact. No real shadows removed.",
+  "captures": {
+    "imagesIncludingObserverPairs": 42,
+    "exactRawRepeats": 9,
+    "observerPixelIdentityPairs": 3,
+    "controlNativeFramesMatchingPrior": 9,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "dpr": 2,
+    "browser": "154.0.4258.62",
+    "launch": {
+      "channel": "msedge",
+      "headless": true
+    },
+    "times": [
+      0,
+      12,
+      0
+    ],
+    "roofCrop": [
+      2994,
+      1309,
+      3235,
+      1440
+    ],
+    "roofCropScaled": false
+  },
+  "originalCritique": "critique\\original.json",
+  "verdict": "C control narrowly preferred / small difference / conceptIntentReached false / medium confidence",
+  "decision": "Keep source09. Narrowing the filter exposes harder stair steps, especially at radius0. Radius1 softens the same underlying pattern but does not solve the roof or broader craft gap. No new improvement is established.",
+  "qualifications": [
+    "All 25 listed images were inspected through view and identified by their visible filename bands, not response order. No listed image was inaccessible.",
+    "Evidence was limited to the supplied packet and its listed images. No code, other directories, mappings, prior reviews, history, browsing or delegation informed the result.",
+    "The roof images were judged as native-size crops, not enlarged images. Their image content is 241 by 131 pixels below the filename band.",
+    "Story screen and context images are explicitly downsampled. They support composition-level comparisons, not a claim of native 4K rendering quality.",
+    "The later foreground images change camera framing/time. They do not establish motion quality, flicker absence, geometry changes, tests, functionality or performance.",
+    "A, B and C are anonymous labels with no assumed chronology, baseline or implementation. Regression entries describe relative visual disadvantages only.",
+    "The C preference is narrow and concerns visible shadow-edge treatment. Overall delta is small, not meaningful; material, form and scene-integration judgments are largely tied.",
+    "Concept intent not reached refers to the coherent maritime visual craft demonstrated by the references, not exact fidelity to inconsistent generated geometry or a software acceptance judgment."
+  ],
+  "remainingGaps": [
+    {
+      "files": [
+        "A-roof-native.png",
+        "B-roof-native.png",
+        "C-roof-native.png"
+      ],
+      "observation": "Shared: regular jagged shadow bands remain a conspicuous artifact on a prominent light surface. Softening their edges does not fully restore a clean reading of the roof plane."
+    },
+    {
+      "files": [
+        "A-story-foreground-native.png",
+        "B-story-foreground-native.png",
+        "C-story-foreground-native.png",
+        "intent-story.png"
+      ],
+      "observation": "Shared: the very dark structural silhouettes on the water and broad, soft reflected patches do not yet combine into the reference's convincing sunlit harbor surface. Water contact is readable, but the ship and berth still feel model-like."
+    },
+    {
+      "files": [
+        "A-installation-native.png",
+        "B-installation-native.png",
+        "C-installation-native.png",
+        "intent-installation.png"
+      ],
+      "observation": "Shared: concrete, pale silos and painted structural pieces have limited differentiation beyond base color and simple shading. The reference has a richer hierarchy of surface variation, local occlusion, highlights and fine industrial detail."
+    },
+    {
+      "files": [
+        "A-story-foreground-later-native.png",
+        "B-story-foreground-later-native.png",
+        "C-story-foreground-later-native.png",
+        "intent-story.png"
+      ],
+      "observation": "Shared: the hull reads as a broad smooth dark shell with a continuous red lower stripe, while the bridge and deck equipment retain an assembled-block character. Legibility is good, but visible surface and edge treatment do not yet convey the reference's large working vessel."
+    },
+    {
+      "files": [
+        "A-story-context.png",
+        "B-story-context.png",
+        "C-story-context.png",
+        "intent-overview.png",
+        "intent-shipment.png",
+        "intent-installation.png",
+        "intent-story.png"
+      ],
+      "observation": "Shared: smooth sparse hills, empty ground and abrupt shoreline planes lack the depth, environmental detail and connected port context that make the intent scenes feel inhabited and geographically grounded. This larger integration gap outweighs the small shadow-edge differences."
+    }
+  ],
+  "fullIntegration": "NOT_RUN: rejected rendering alternatives; no56-frame promotion, moving-performance claim or software acceptance.",
+  "reconstruction": "Copy base-snapshot into a new directory and overlay probe/<variant>/miniatures.mjs; verify the complete43-file effective-artifact-files.json.",
+  "next": "Stop scalar filter/material tuning. Investigate an independently bounded geometry mechanism: existing navigation-bridge panes stand off the cabin walls and read as applied blue blocks. Test coherent inset glazing/frames without altering hull/draft/receiving/contact/camera/light or stacking rejected changes. No visual improvement asserted in advance."
+}

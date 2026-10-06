@@ -1,0 +1,29 @@
+✔ interior legalization repairs a curved skinny strip without relaxing refinement or moving its boundary (8.1737ms)
+✔ clipping propagates shared-edge and sibling-fragment cuts before triangulation (8.1036ms)
+✔ legalization rejects non-convex flips and diagonals that violate the existing height error (0.7433ms)
+✔ pinned height field fixes the diagnosed normals and clips without interior edge breaks or Float32 slivers (78038.9873ms)
+✔ waterway subtraction removes actual mesh coverage, preserves surrounding land and opens a continuous channel (5.7233ms)
+✔ illustrative relief meets water continuously without moving polygon coastlines (6.4135ms)
+✔ precomputed terrain round-trips without copying and rejects corrupt geometry (3.0344ms)
+✔ actual beveled hull is forward-facing, immersed and inside the shared clearance bounds (1304.5136ms)
+✔ adaptive terrain shares edge chains, preserves winding and area, and closes only the original boundary (5.4209ms)
+✔ all pinned polygons including coastline slivers refine with shared topology and bounded relief (58222.0258ms)
+✔ canonical fixture is immutable and twenty views remain available (3.5039ms)
+✔ invalid schema, duplicate anchor and dangling route are rejected (1.0334ms)
+✔ intent schema rejects executable extras, invalid revisions and missing fields (0.6066ms)
+✔ camera interpolation is bounded, continuous and exact at endpoints (11.9061ms)
+✔ every representative berth fits pinned coastline water without changing its geographic anchor (276.2389ms)
+✔ linked transport, installation identity and filter never borrow unrelated evidence (25.8241ms)
+✔ empty selection never implies a default shipment or source authority (1.8238ms)
+✔ miniature surfaces retain entity identity, motion controls and truthful qualifications (2.4216ms)
+✔ Story carries one linked installation detail only in its evidence chapter (1.1745ms)
+✔ preview tiles retain every full-resolution pixel and stable bottom-origin offsets (3.7971ms)
+✔ oversized combined atlases split into bounded batches without lowering resolution (1.5202ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138459.0945

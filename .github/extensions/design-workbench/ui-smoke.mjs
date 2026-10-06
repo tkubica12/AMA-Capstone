@@ -69,6 +69,20 @@ const workbench = {
         }
         return structuredClone(project);
     },
+    approveMaterialCampaign: async (_projectId, input) => {
+        assert.equal(input.expectedRevision, project.revision);
+        assert.equal(input.actor, "human");
+        assert.equal(input.source, "local-browser");
+        assert.equal(input.materialsConfirmed, true);
+        assert.equal(input.reviewedImages.length, 5);
+        assert(input.reviewedImages.every((image) => image.attemptId && image.imageHash));
+        project.feedback.push({ id: "feedback-campaign-mock", ...input, ratings: [],
+            decision: "approve-materials", overall: "Mock browser confirmation only." });
+        project.approvedMaterialIds = input.reviewedImages.map((image) => image.imageId);
+        project.phase = "handoff";
+        project.revision++;
+        return structuredClone(project);
+    },
     openProject: async (input) => {
         createdProject = { ...project, ...input, rounds: [], feedback: [], feedbackDrafts: {}, revision: 1, phase: "exploration" };
         return structuredClone(createdProject);
@@ -336,8 +350,34 @@ try {
     assert.match(await page.locator("#viewer-images img").getAttribute("src"), /api\/attempt\/image-1\/attempt-original/);
     await page.getByRole("button", { name: "Close", exact: true }).click();
     assert.equal(project.feedback.length, 0);
+    assert.equal(await page.locator("#campaign-approval").isVisible(), false);
+    project.aiTestMode = false;
+    project.phase = "materials";
+    project.feedbackDrafts = {};
+    project.materialCampaign.scenarios = project.materialCampaign.scenarios.slice(0, 5);
+    project.rounds[0].kind = "materials";
+    project.rounds[0].agentReview.status = "capped";
+    variants.forEach((variant, index) => Object.assign(variant, {
+        status: "succeeded", imagePath, successfulAttemptId: "attempt-original", sha256: `${index + 1}`.repeat(64),
+    }));
+    project.revision++;
+    await page.getByRole("button", { name: "Reload saved state" }).click();
+    const materialButton = page.getByRole("button", { name: "Approve all 5 material references", exact: true });
+    await page.locator("#campaign-approval").waitFor({ state: "visible" });
+    assert.equal(await page.locator("#campaign-approval").isVisible(), true);
+    assert.equal(await materialButton.isDisabled(), true);
+    await page.locator("#materials-confirmed").check();
+    await page.getByRole("button", { name: "Reload saved state" }).click();
+    assert.equal(await page.locator("#materials-confirmed").isChecked(), true);
+    assert.equal(await materialButton.isEnabled(), true);
+    await materialButton.click();
+    await page.getByRole("status").filter({ hasText: "Complete reference set approved without numeric ratings" }).waitFor();
+    assert.equal(project.phase, "handoff");
+    assert.equal(project.approvedMaterialIds.length, 5);
+    assert.deepEqual(project.feedback.at(-1).ratings, []);
+    assert.equal(await page.locator("#campaign-approval").isVisible(), false);
     assert.deepEqual(errors, []);
-    const report = { status: "PASS", at: new Date().toISOString(), checks: ["five cards", "safe text rendering", "score validation", "comparison", "persisted draft reload", "desktop/side-panel layout", "human feedback notification", "fresh project", "visible calibration and contract-review confirmations", "AI/human contract provenance separation", "AI pilot final-approval rejection", "human checklist and build-bound approval", "optional agent-review visibility and human-rating gate", "original-attempt inspection", "capped failure is not a pass or human score", "explicit review cancellation", "fifteen numbered scenario cards without required ratings", "campaign enlargement binds the saved image"], provider: "mock", liveFoundry: "NOT_RUN", humanApproval: "synthetic test only; no real project was approved" };
+    const report = { status: "PASS", at: new Date().toISOString(), checks: ["five cards", "safe text rendering", "score validation", "comparison", "persisted draft reload", "desktop/side-panel layout", "human feedback notification", "fresh project", "visible calibration and contract-review confirmations", "AI/human contract provenance separation", "AI pilot final-approval rejection", "human checklist and build-bound approval", "optional agent-review visibility and human-rating gate", "original-attempt inspection", "capped failure is not a pass or human score", "explicit review cancellation", "fifteen numbered scenario cards without required ratings", "campaign enlargement binds the saved image", "complete campaign browser approval without fabricated scores", "same-revision refresh preserves human confirmation"], provider: "mock", liveFoundry: "NOT_RUN", humanApproval: "synthetic test only; no real project was approved" };
     await writeFile(join(evidence, "canvas-smoke.json"), JSON.stringify(report, null, 2));
     process.stdout.write(`${JSON.stringify(report)}\n`);
 } finally {

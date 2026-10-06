@@ -1,0 +1,52 @@
+{
+  "inspectedFiles": [
+    "intent-installation.png", "intent-shipment.png",
+    "A-installation-0.png", "A-installation-12.png", "A-shipment-0.png", "A-shipment-12.png", "A-enlarged-ship.png",
+    "B-installation-0.png", "B-installation-12.png", "B-shipment-0.png", "B-shipment-12.png", "B-enlarged-ship.png",
+    "C-installation-0.png", "C-installation-12.png", "C-shipment-0.png", "C-shipment-12.png", "C-enlarged-ship.png"
+  ],
+  "rankings": {
+    "installation": {
+      "order": [["B", "C"], ["A"]], "magnitude": "modest", "confidence": "medium",
+      "reason": "The berthed vessel reads more coherently in B/C; terminal construction is effectively tied."
+    },
+    "shipmentNative": {
+      "order": [["B", "C"], ["A"]], "magnitude": "modest", "confidence": "medium",
+      "reason": "The continuous dark hull side is visibly cleaner at native size. This is a silhouette-level gain, not a meaningful increase in fine craft."
+    },
+    "enlargedDiagnostic": {
+      "order": [["B", "C"], ["A"]], "magnitude": "modest", "confidence": "high",
+      "reason": "B/C remove A's stacked hull shelves, but replace them with an overly uniform, rounded extrusion."
+    }
+  },
+  "overallPreference": {
+    "order": [["B", "C"], ["A"]], "magnitude": "modest", "confidence": "medium",
+    "assessment": "B/C improve primary-volume coherence without resolving the toy-like construction. Neither demonstrates a decisive advantage over the other."
+  },
+  "evidence": {
+    "hullAndBow": "A has conspicuous horizontal terraces and a smaller pale deck perched inside a larger pointed hull. B/C establish one solid side, but their blunt bow and nearly constant-depth wall resemble a shaped block.",
+    "deckAndJoins": "B/C align deck and hull perimeter more cleanly. All retain abrupt railing terminations before the bow and chunky, conspicuously stacked deck fittings.",
+    "accommodation": "The broad roof, tiered white blocks and thick mast remain visually top-heavy in all variants.",
+    "materials": "Dark hull, pale accommodation and ochre hatches separate clearly, but surfaces still resemble uniformly shaded model materials rather than distinct industrial finishes.",
+    "waterAndLight": "Broken reflections establish contact. Hard, legible crane-shadow silhouettes on the water remain conspicuous; differences in shadow strength do not establish a substantial craft improvement."
+  },
+  "regressions": [
+    "B/C lose A's stronger bow taper and replace layered construction with a flat, unprotected-looking foredeck and blunt extruded side.",
+    "The cleaner hull exposes rather than fixes the oversized accommodation and simplified deck equipment."
+  ],
+  "referenceQualityMet": {
+    "A": false, "B": false, "C": false,
+    "reason": "None achieves the references' integrated vessel mass, restrained structural proportions, material richness and convincing water contact."
+  },
+  "nextCorrection": {
+    "action": "Resolve the bow-to-midship hull/deck section as one continuous volume with a tapered waterline, subtle upper flare and a restrained integrated deck edge.",
+    "justification": "This directly addresses both visible failure modes: A's stacked shelves and B/C's rounded block. The primary outline remains readable at native shipment size, unlike additional small fittings."
+  },
+  "limitations": [
+    "Image-only assessment; no source, mappings, history or prior critiques consulted.",
+    "Apparent size and auto-fit framing were not rewarded.",
+    "Enlarged diagnostics are not approved UI framing.",
+    "Generated references were treated as visual intent, not engineering drawings.",
+    "Stills do not prove fluid motion or temporal stability."
+  ]
+}

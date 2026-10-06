@@ -1,0 +1,67 @@
+{
+  "scope": "User-directed supplemental checkpoint; original canonical run remains CAPPED / ELAPSED_LIMIT",
+  "savedAt": "2026-10-05T08:58:55.807Z",
+  "accepted": false,
+  "sourceBuild": "six-hour-04-batch-loss",
+  "changes": [
+    "Bounded folded terrain",
+    "Screen-space trade routes",
+    "Full-size coast-fitting ports",
+    "Native-resolution render-all/copy-all inset tiles",
+    "Persistent explicit preview context-loss handling"
+  ],
+  "evidence": {
+    "frozenFrames": 27,
+    "totalFrames": 56,
+    "smokeViews": 20,
+    "preview": {
+      "realSharedRenderer": true,
+      "timeChangesPixels": true,
+      "deterministicRepeat": true,
+      "pauseFreezesPixelsAndRenders": true,
+      "reducedMotionFreezes": true,
+      "nativeResolutionAfterResize": true,
+      "entityBinding": true,
+      "hiddenViewsStop": true,
+      "offscreenInspectorStops": true,
+      "storyClaimNeverFadesOut": true,
+      "disposal": true,
+      "boundedBatchFallback": true,
+      "contextLossExplicitlyStopsPreviews": true
+    },
+    "performance": [
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 1,
+        "p95": 16.699999999999818,
+        "max": 208.20000000000073
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 1,
+        "p95": 25.199999999999818,
+        "max": 99.70000000000073
+      },
+      {
+        "scenario": "world-reverse-installation",
+        "rendererDpr": 2,
+        "p95": 16.300000000000182,
+        "max": 33.30000000000018
+      },
+      {
+        "scenario": "route-simulation-keyframes",
+        "rendererDpr": 2,
+        "p95": 33.600000000000364,
+        "max": 33.899999999999636
+      }
+    ]
+  },
+  "critique": "component-critique.json concerns explicitly identified anonymized PoC images, not this integrated checkpoint. No integrated visual acceptance claimed.",
+  "retainedFailure": "Smoke originally failed because its page.evaluate did not return the asynchronous capture promise. Exact unmodified artifact passed after adapter repair; failed screenshot retained.",
+  "limitations": [
+    "Terrain and industrial/vessel craft still below approved intent",
+    "Timing varies on shared host",
+    "Moving route plus previews remains slower at DPR2",
+    "No canonical evaluation or hands-on approval"
+  ]
+}

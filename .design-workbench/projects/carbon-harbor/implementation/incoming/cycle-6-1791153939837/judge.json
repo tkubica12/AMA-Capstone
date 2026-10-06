@@ -1,0 +1,85 @@
+{
+  "binding": {
+    "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+    "cycle": 6,
+    "projectRevision": 597,
+    "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+    "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+    "artifactHash": "31f2ce7dea636b61f20437c74ef670447b69aa553ee21e6b3be23fed1d671ad1"
+  },
+  "packetHash": "46ad25ed10140b67bf0afb7f6373b8671c8617387af9b754b8d50b47a0b45eea",
+  "model": "OpenAI; exact runtime model identifier and version are not exposed to this judge",
+  "independentContext": true,
+  "contextPolicy": "references-intent-rubric-captures-tests-only",
+  "verdict": "FAIL",
+  "dimensions": {
+    "composition": 86,
+    "coherence": 90,
+    "craft": 72,
+    "usability": 88,
+    "motion": 86,
+    "truth": 96
+  },
+  "invariants": [
+    {
+      "id": "real-3d",
+      "pass": true,
+      "evidence": "evaluations/0006/captures-0.png, captures-1.png, captures-2.png and captures-6.png show view-dependent terrain, quay and crane parallax. functional-1.webm approximately 25.8-29.8 seconds shows continuous camera travel over the same geometry. The bound functional report records 334101 triangles for real-geometry; functional-0.json contains actual render samples and raycast intersection records. No reference-image backdrop is apparent."
+    },
+    {
+      "id": "approved-language",
+      "pass": true,
+      "evidence": "functional-9.png, functional-14.png and functional-15.png retain navy water/chrome, warm southern and greener northern terrain, cyan controls, copper attention and actual working-port models. functional-11.png, functional-16.png and functional-26.png appropriately use map-free precise workspaces. This passes the family invariant, not the separate premium-craft threshold."
+    },
+    {
+      "id": "canonical-geography",
+      "pass": true,
+      "evidence": "All five observed portModels anchors in functional-0.json match the packet's canonical longitude/latitude pairs exactly. captures-0.png, captures-1.png and captures-6.png retain their relative geography under reversal. functional-15.png and functional-25.png place Sokhna on continuous Gulf water, distinct from the northern Mediterranean outlet. functional-23.png and the video explicitly label simulation, unknown position and no AIS. This is schematic geometry, not navigational validation."
+    },
+    {
+      "id": "synchronized-selection",
+      "pass": true,
+      "evidence": "functional-0.json records three real raycast selections and three matching keyboard entity.select payloads, preserved selection across three layers, and held-out Odesa selection after orbit/pan/zoom. functional-9.png links selected Tangier to SHP-031; captures-6.png links selected Odesa to SHP-034; functional-15.png retains installation-demo-sokhna context. functional-4.png visibly focuses the SHP-026 evidence request without losing the selected register row."
+    },
+    {
+      "id": "presentation-relevance",
+      "pass": true,
+      "evidence": "functional-24.png through functional-28.png suppress the operational rail, register and inspector, retain synthetic context and five chapter controls, and give each chapter one dominant claim. Value is map-free with adjacent assumptions; Control has exactly five responsibilities and no full trace inspector or decorative terminal. Relevant source/installation context remains in Evidence. The work-shell narrative remains separate in functional-19.png."
+    },
+    {
+      "id": "financial-truth",
+      "pass": true,
+      "evidence": "functional-11.png and functional-26.png show EUR 40m versus EUR 34m on a common zero-based scale, EUR 6m/15% potential, separate annual portfolio rather than sample sum, same import period/rule/price reference, eligibility review, unit price not supplied, no purchase-day repricing and no executed purchase. Neither frame claims measured savings or a validated obligation."
+    },
+    {
+      "id": "authority-truth",
+      "pass": true,
+      "evidence": "functional-16.png and functional-17.png preserve missing verifier evidence and pending actual-route calculation; default-route domain review remains separate. functional-18.png and functional-27.png separate finance review from authorised declarant sign-off on draft revision 3 and show no receipt. functional-21.png distinguishes denied, stale, partial and unknown states. Bound typed-event observations reject an invalid payload and retain businessExecutions=0."
+    },
+    {
+      "id": "motion-access",
+      "pass": true,
+      "evidence": "functional-1.webm was inspected across its complete 38.44-second duration with distributed and dense samples, including the final encoded frame, route restart, camera interruption, all Story transitions and work restoration. functional-0.json records 11.5 ms pointerdown cancellation, unchanged post-interruption settled camera, 42-56 actual frames per tested camera transition, immediate reduced-motion camera changes, unchanged reduced-motion route time and zero paused render growth. functional-7.png/functional-8.png show route progression and pause. Comfort remains a human gate."
+    },
+    {
+      "id": "view-coverage",
+      "pass": true,
+      "evidence": "All twenty native views functional-9.png through functional-28.png were inspected, including the 2880x1800 accessible register and nineteen 3840x2160 views. Their recorded hashes, actual PNG dimensions and DPR 2 metadata agree. Seven frozen captures, held-out Odesa/reverse-camera evidence, nine supplemental spatial captures and focused/scroll-bottom accessibility captures were also reviewed. This establishes bounded captured/tested framework coverage, not universal accessibility or production-workflow certification."
+    }
+  ],
+  "motionLimitationAcknowledged": true,
+  "designChangeRequested": false,
+  "findings": [
+    "BLOCKING CRAFT: The 92-point passing calibration establishes substantially richer maritime material and lighting craft than the current result. Compare reference-0.png with functional-9.png, functional-14.png, functional-15.png and functional-25.png. Current terrain has conspicuous regular surface faceting/checkering and broad smooth beige areas; water reads mainly as a flat blue fill or broad repeating bands; shore edges look cut out. Native 1:1 crops confirm that these are not merely thumbnail effects. Refine terrain normals/material variation, shore transitions and restrained water/lighting response while preserving frozen geography, cameras and performance guards. Do not copy accidental concept-image geography or require a photographic backdrop.",
+    "PORT CRAFT / COMPOSITION: The working quays, cranes, silos and berths are real and legible at close inspection, but Tangier and Sokhna read as similar compact model kits, with weak integration into their surrounding terrain. In functional-15.png and functional-25.png the selected installation is a small isolated cluster amid a large plain surface. Improve local material differentiation, contact treatment and subordinate regional identity within the approved footprint; retain the useful source excerpt and quiet presentation hierarchy rather than restoring unrelated dashboard chrome.",
+    "USABILITY / PRESENTATION POLISH: Operational text, source anchors, chart labels and explicit statuses are generally clear. Story headlines in functional-24.png through functional-28.png use very thin strokes while essential qualifiers are much smaller. Test projection-distance legibility and consider modestly stronger headline weight and qualifier hierarchy without removing qualifications. functional-4.png demonstrates a distinct keyboard focus ring; functional-5.png and its scrollTop=499 observation demonstrate that the long inspector bottom is reachable, not permanently clipped.",
+    "MOTION POLISH: Dense video samples around 33.0 and 34.4 seconds reveal brief nearly empty content stages between chapters. Keep a minimal continuous chapter/claim context or use a less empty handoff, without adding distracting motion. Camera travel remains bounded and continuous in the inspected samples, and the route restart is explicitly labelled rather than passed off as AIS. Automated rapid chapter stepping does not validate audience reading dwell or human comfort.",
+    "HARDWARE EVIDENCE: All 26 bound functional checks report PASS; no functional failure was waived. Recomputing 218 intervals from 219 raw render samples reproduces p95 16.8 ms, maximum 49.9 ms and mean 16.8202 ms. This is one approximately four-second normal-launch, no-video, headless Edge observation reporting Intel Iris Xe through ANGLE/D3D11, not independent hardware attestation or a broad performance campaign. The observation session reports rendererPixelRatio=1; native DPR 2 screenshots do not establish equivalent 4K runtime performance.",
+    "LATENCY SCOPE: The reported 31 ms input p95 covers seven layer-control clicks. Across all 51 available UI latency entries, the independently computed p95 is approximately 54.8 ms and maximum 104.7 ms, the latter entering Story. Do not advertise 31 ms as universal interaction latency. No replacement threshold is introduced. The exported packet provides check outcomes and measurements but not numeric comparator definitions for every functional guard; authoritative guard evaluation remains the parent's responsibility.",
+    "MOTION COVERAGE / LIMITS: The bound VP8 video is 1920x1080, 38.44 seconds, with encoded cadence 25 fps. Inspected distributed samples span the full recording, with 5 Hz dense inspection over startup/canal travel and approximately 21-38.4 seconds, plus encoded-frame-cadence crops over approximately 23.2-25.7 seconds around loop restart and the final frame at 38.4 seconds. Loading, route travel, restart, camera travel/interruption, Stakes/Evidence/Value/Control/Decision and restoration were observed. Sampling is not continuous human playback, encoded cadence is not application FPS, and raw test clocks are not exact video timestamps. Focus/inspection return additionally relies on the bound input/restoration logs and accessibility images.",
+    "IDENTITY / COVERAGE: Packet SHA-256 matches 46ad25ed10140b67bf0afb7f6373b8671c8617387af9b754b8d50b47a0b45eea. All 88 distinct attachment paths were confined to the selected project and verified against their actual byte hashes: 21 references, two calibration copies, 36 capture attachments and 29 functional attachments. Nested report/observation bindings agree exactly. Native view dimensions and their hashes were separately checked. References were inspected through bounded local display derivatives where file-size limits prevented direct display; material details were also inspected at native pixel scale. No application source, builder rationale, previous evaluation, session history or external information was used.",
+    "RETAIN TRUTH: The current implementation avoids the insufficient 62-point anchor's fabricated calculation result and official-looking rule authority, omits its unrelated bright terminal from Control, and makes missing evidence and exact-revision sign-off explicit. Preserve these strengths during visual repair. Unprovided customs values, owners, dates or rule factors must remain unprovided rather than being invented to make a workspace look fuller.",
+    "EXPLICIT LIMITS / DECISION: The weighted result is 85.6/100 with the frozen 3:3:3:2:2:2 weights, below the required 90; craft 72 is below the required per-dimension 85. No frozen invariant failure was identified within the inspected evidence. Numeric functional PASS is reported evidence, not a rerun by this judge. Mobile overflow observations exist, but corresponding mobile screenshots are not hash-bound attachments here; no complete mobile or assistive-technology certification is claimed. Exact runtime model/version metadata is unavailable and has not been fabricated. These are implementation-quality repairs within the approved design, not a requested substantive design change. This FAIL report neither seals the loop nor grants software approval; genuine human hands-on approval remains mandatory."
+  ],
+  "simulated": false
+}

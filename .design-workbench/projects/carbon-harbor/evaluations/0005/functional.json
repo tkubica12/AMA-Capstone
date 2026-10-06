@@ -1,0 +1,333 @@
+{
+  "binding": {
+    "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+    "cycle": 5,
+    "projectRevision": 597,
+    "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+    "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+    "artifactHash": "e0cdb48f3816a43c77977ba19d0f344b54549c659be2354e8e69199c0d9f4a09"
+  },
+  "report": {
+    "binding": {
+      "runId": "48800438-6e68-4c84-9375-1a56a1a5af88",
+      "cycle": 5,
+      "projectRevision": 597,
+      "inputHash": "5bc34af8d8847dc82cfa9567279ad16b78dd07bb7cf1c644c2998a65c669b8d1",
+      "acceptanceHash": "429a4dfe1ef1d97452291a8c5228992c8e6a262d8836db55851e6679a697a492",
+      "artifactHash": "e0cdb48f3816a43c77977ba19d0f344b54549c659be2354e8e69199c0d9f4a09"
+    },
+    "heldOutScenarioIds": [
+      "held-out-reverse-port-path"
+    ],
+    "checks": [
+      {
+        "id": "orbit",
+        "measured": 46.71402118229196,
+        "status": "PASS"
+      },
+      {
+        "id": "pan",
+        "measured": 8.68407971460379,
+        "status": "PASS"
+      },
+      {
+        "id": "zoom",
+        "measured": 0.19721736312181015,
+        "status": "PASS"
+      },
+      {
+        "id": "picking",
+        "measured": 3,
+        "status": "PASS"
+      },
+      {
+        "id": "event-contract",
+        "measured": 10,
+        "status": "PASS"
+      },
+      {
+        "id": "camera-presets",
+        "measured": 5,
+        "status": "PASS"
+      },
+      {
+        "id": "animation",
+        "measured": 1164,
+        "status": "PASS"
+      },
+      {
+        "id": "scene-loading",
+        "measured": 2,
+        "status": "PASS"
+      },
+      {
+        "id": "real-geometry",
+        "measured": 307243,
+        "status": "PASS"
+      },
+      {
+        "id": "motion-displacement",
+        "measured": 219.99045242620932,
+        "status": "PASS"
+      },
+      {
+        "id": "keyboard-selection",
+        "measured": 3,
+        "status": "PASS"
+      },
+      {
+        "id": "layer-controls",
+        "measured": 3,
+        "status": "PASS"
+      },
+      {
+        "id": "story-chapters",
+        "measured": 5,
+        "status": "PASS"
+      },
+      {
+        "id": "state-restoration",
+        "measured": 4,
+        "status": "PASS"
+      },
+      {
+        "id": "transition-frames",
+        "measured": 43,
+        "status": "PASS"
+      },
+      {
+        "id": "transition-duration",
+        "measured": 916.2000000059597,
+        "status": "PASS"
+      },
+      {
+        "id": "reduced-motion",
+        "measured": 3,
+        "status": "PASS"
+      },
+      {
+        "id": "responsive-layout",
+        "measured": 3,
+        "status": "PASS"
+      },
+      {
+        "id": "text-contrast",
+        "measured": 5.4236027254789905,
+        "status": "PASS"
+      },
+      {
+        "id": "native-capture-coverage",
+        "measured": 20,
+        "status": "PASS"
+      },
+      {
+        "id": "fixture-truth",
+        "measured": 24,
+        "status": "PASS"
+      },
+      {
+        "id": "input-latency-p95",
+        "measured": 150.09999999403954,
+        "status": "FAIL"
+      },
+      {
+        "id": "frame-interval-p95",
+        "measured": 33.30000000000291,
+        "status": "PASS"
+      },
+      {
+        "id": "frame-interval-max",
+        "measured": 50.099999999998545,
+        "status": "PASS"
+      },
+      {
+        "id": "paused-render-growth",
+        "measured": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "disposal",
+        "measured": 4,
+        "status": "PASS"
+      }
+    ],
+    "evidenceFiles": [
+      "implementation/incoming/cycle-5-1791151000999/observations.json",
+      "implementation/incoming/cycle-5-1791151000999/motion-story.webm",
+      "implementation/incoming/cycle-5-1791151000999/motion-before.png",
+      "implementation/incoming/cycle-5-1791151000999/motion-after.png",
+      "implementation/incoming/cycle-5-1791151000999/native-accessible-focused-next-step.png",
+      "implementation/incoming/cycle-5-1791151000999/native-inspector-keyboard-bottom.png",
+      "implementation/incoming/cycle-5-1791151000999/native-route-sim-start.png",
+      "implementation/incoming/cycle-5-1791151000999/native-route-sim-middle.png",
+      "implementation/incoming/cycle-5-1791151000999/native-route-sim-paused.png",
+      "implementation/incoming/cycle-5-1791151000999/native-world-port-angle.png",
+      "implementation/incoming/cycle-5-1791151000999/native-shipment-tracking-declaration.png",
+      "implementation/incoming/cycle-5-1791151000999/native-finance-same-portfolio.png",
+      "implementation/incoming/cycle-5-1791151000999/native-alerts-financial-priority.png",
+      "implementation/incoming/cycle-5-1791151000999/native-insights-source-and-rule-impact.png",
+      "implementation/incoming/cycle-5-1791151000999/native-world-approved-overview.png",
+      "implementation/incoming/cycle-5-1791151000999/native-world-reverse-installation.png",
+      "implementation/incoming/cycle-5-1791151000999/native-document-provenance-review.png",
+      "implementation/incoming/cycle-5-1791151000999/native-calculation-customs-comparison.png",
+      "implementation/incoming/cycle-5-1791151000999/native-declaration-audit-gate.png",
+      "implementation/incoming/cycle-5-1791151000999/native-story-exposure-to-control.png",
+      "implementation/incoming/cycle-5-1791151000999/native-technical-process-trace.png",
+      "implementation/incoming/cycle-5-1791151000999/native-states-and-recovery.png",
+      "implementation/incoming/cycle-5-1791151000999/native-accessible-table-reduced-motion.png",
+      "implementation/incoming/cycle-5-1791151000999/native-route-simulation-keyframes.png",
+      "implementation/incoming/cycle-5-1791151000999/native-presentation-business-stakes.png",
+      "implementation/incoming/cycle-5-1791151000999/native-presentation-evidence-journey.png",
+      "implementation/incoming/cycle-5-1791151000999/native-presentation-cfo-value.png",
+      "implementation/incoming/cycle-5-1791151000999/native-presentation-cto-control.png",
+      "implementation/incoming/cycle-5-1791151000999/native-presentation-executive-decision.png"
+    ]
+  },
+  "attachments": [
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/observations.json",
+      "path": "evaluations/0005/functional-0.json",
+      "sha256": "82c6a674a869f5a5d2b0c1f3ed3c3c95e144d1b9b9be68b6ba34bb5ab1c7f42a"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/motion-story.webm",
+      "path": "evaluations/0005/functional-1.webm",
+      "sha256": "f9caa806e4b284912fed436ec113146e5a54e495dd2c4598911194efec857df7"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/motion-before.png",
+      "path": "evaluations/0005/functional-2.png",
+      "sha256": "bee12473ac3ab4c84b80c274d59b8770754834bb4bd30db534d192c45630fa49"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/motion-after.png",
+      "path": "evaluations/0005/functional-3.png",
+      "sha256": "bac065a4eb801318e8ec0ef7a822309eb047ff59a96986ac18b5c201aa150acc"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-accessible-focused-next-step.png",
+      "path": "evaluations/0005/functional-4.png",
+      "sha256": "3fc66330082a29d500453050915fbebb2c578e30b5ad6129315a3ef075a439f7"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-inspector-keyboard-bottom.png",
+      "path": "evaluations/0005/functional-5.png",
+      "sha256": "1490706e3f7e3be944905b9f1344096058c5cb7e6e22b2bef468d5f2bf82a9de"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-route-sim-start.png",
+      "path": "evaluations/0005/functional-6.png",
+      "sha256": "0e1fccbe1573859b69f8b9105e787637e74a8892d4f94bdaaec85f1df2e20102"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-route-sim-middle.png",
+      "path": "evaluations/0005/functional-7.png",
+      "sha256": "0439b666b82fefe63f1b52f6b206f7c7e0d224690ba53a2a126072b2b7822eca"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-route-sim-paused.png",
+      "path": "evaluations/0005/functional-8.png",
+      "sha256": "4057d0d39012a80165d8dd7e0a39748b3101a17de44174591e5251f6ee949f8c"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-world-port-angle.png",
+      "path": "evaluations/0005/functional-9.png",
+      "sha256": "d6a9a0d15c38b1894a7dde3cf717f8a27d870c5863da291a10687a86fb8ab966"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-shipment-tracking-declaration.png",
+      "path": "evaluations/0005/functional-10.png",
+      "sha256": "f4494c7e4ad3ec1a9e5405fc2a18b10bc5458becdbe188b7212683e36b7210f8"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-finance-same-portfolio.png",
+      "path": "evaluations/0005/functional-11.png",
+      "sha256": "3b9eee5e4dc4805dca83ddc3f082451e84e366509b952c2242034af8cc78e992"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-alerts-financial-priority.png",
+      "path": "evaluations/0005/functional-12.png",
+      "sha256": "b27a1d2a74d995460f7eeb884bf9609b20aba36ae23c5969b7945ae19429c9a9"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-insights-source-and-rule-impact.png",
+      "path": "evaluations/0005/functional-13.png",
+      "sha256": "625ec200c52a032e94306ba65fa30b121234ab16e242420f1fc9fd6d8ea5007e"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-world-approved-overview.png",
+      "path": "evaluations/0005/functional-14.png",
+      "sha256": "75d182db0ae600741f98c1b2f5d05bc6ce4c9f89a2f7bcc1d456e574e2aff63b"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-world-reverse-installation.png",
+      "path": "evaluations/0005/functional-15.png",
+      "sha256": "527a2b150740f35c3cd706c9c888de61532f9b66070b9c1e9cd1efd5c8300673"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-document-provenance-review.png",
+      "path": "evaluations/0005/functional-16.png",
+      "sha256": "b540ce81c742c13bfc0df43afcb0026db6cb856ae06eb4475300d804b7725a98"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-calculation-customs-comparison.png",
+      "path": "evaluations/0005/functional-17.png",
+      "sha256": "0898117cb4ebe6fee3b3b62ae532b14aa1748fc5ac9be21e7756f9c51e4a98e5"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-declaration-audit-gate.png",
+      "path": "evaluations/0005/functional-18.png",
+      "sha256": "13aa54e361e76a2e63df1aa5824a0b76e0277e1077137976948e6a1fe92b9168"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-story-exposure-to-control.png",
+      "path": "evaluations/0005/functional-19.png",
+      "sha256": "5e751e31728bff7aa1abc76d3c2b9e1a0cb9bd9c3bd6ad6ca607a5cb4b1e93ac"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-technical-process-trace.png",
+      "path": "evaluations/0005/functional-20.png",
+      "sha256": "662ee10b8484444ad02e1be69df40ee2fe3bbda6bd9ede3733902f3496749bf9"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-states-and-recovery.png",
+      "path": "evaluations/0005/functional-21.png",
+      "sha256": "63387eb37b598b051e277a7ae844f54e4a15b6233effcd84164e5456a237ebd8"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-accessible-table-reduced-motion.png",
+      "path": "evaluations/0005/functional-22.png",
+      "sha256": "21f9b4509f78834e971047e98f388c904d9a608c0b0bb1d90a991137bf02e379"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-route-simulation-keyframes.png",
+      "path": "evaluations/0005/functional-23.png",
+      "sha256": "0e1fccbe1573859b69f8b9105e787637e74a8892d4f94bdaaec85f1df2e20102"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-presentation-business-stakes.png",
+      "path": "evaluations/0005/functional-24.png",
+      "sha256": "d8096409bc1d145126743c2d46b78502ffc548a9a3fbde88793f641be17e8877"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-presentation-evidence-journey.png",
+      "path": "evaluations/0005/functional-25.png",
+      "sha256": "553faf18d203e7abc79de79c2fb07bf88da4b2f3e404bd60c3ad6e532a848696"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-presentation-cfo-value.png",
+      "path": "evaluations/0005/functional-26.png",
+      "sha256": "578a1edb732501a03592a42705677526cc505601c406cb4f3f00f59d596c0d01"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-presentation-cto-control.png",
+      "path": "evaluations/0005/functional-27.png",
+      "sha256": "0245625d18c72ca6c2f883a74a7b8e2926e7963a76c9472b942c70c788e942b2"
+    },
+    {
+      "source": "implementation/incoming/cycle-5-1791151000999/native-presentation-executive-decision.png",
+      "path": "evaluations/0005/functional-28.png",
+      "sha256": "ad01883e9530a633ed267f7cf181dbfd2f717356e823f8245335763b385be277"
+    }
+  ]
+}

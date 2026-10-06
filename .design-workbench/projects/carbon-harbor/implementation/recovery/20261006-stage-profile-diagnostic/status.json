@@ -1,0 +1,178 @@
+{
+  "scope": "Supplemental render-stage measurement, observer-effect assessment and sampled pixel noninterference; no production optimization or approval",
+  "savedAt": "2026-10-05T22:34:30.045Z",
+  "accepted": false,
+  "productionChanged": false,
+  "publishedCheckpointUnchanged": "20261005-receiving-hold",
+  "canonicalStatus": "CAPPED / ELAPSED_LIMIT",
+  "productionSourceChecks": [
+    {
+      "file": "app.mjs",
+      "sha256": "211b18ccb22e597f1925a71ce674470a9083284a33b48073de8369635a9abc09"
+    },
+    {
+      "file": "berth-detail.mjs",
+      "sha256": "9765bcf1072264e50d65b3b1eb4c095e7d23f4951a7c21ef84108dba9eb692dc"
+    },
+    {
+      "file": "elevation-grid.json",
+      "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+    },
+    {
+      "file": "elevation-regional-grid.json",
+      "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+    },
+    {
+      "file": "elevation.mjs",
+      "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+    },
+    {
+      "file": "index.html",
+      "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+    },
+    {
+      "file": "mesh-topology.mjs",
+      "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+    },
+    {
+      "file": "miniatures.mjs",
+      "sha256": "3b7ee448925cac409e96495b96ce055d378cb2f49b40d25ee347704b34a5a8b9"
+    },
+    {
+      "file": "model.mjs",
+      "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+    },
+    {
+      "file": "motion.mjs",
+      "sha256": "dc3bcd30fe8597639f8386f633e5727d7a1287458b7b1b3f3d38805efc7ad3ea"
+    },
+    {
+      "file": "preview-layout.mjs",
+      "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+    },
+    {
+      "file": "spatial-geometry.mjs",
+      "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+    },
+    {
+      "file": "styles.css",
+      "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+    },
+    {
+      "file": "terminal-ground.mjs",
+      "sha256": "bbef589e34043646aa0ad0e018b125808ae39c49ded13219ed1d5ca4487d7d4a"
+    },
+    {
+      "file": "terrain-data.mjs",
+      "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+    },
+    {
+      "file": "unavailable-world.mjs",
+      "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+    },
+    {
+      "file": "vessel-contract.mjs",
+      "sha256": "9635729379b9bf3af501bc885ed06c23e06beb66afa348dff00646adddda7f0d"
+    },
+    {
+      "file": "views.mjs",
+      "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+    },
+    {
+      "file": "water-reflection.mjs",
+      "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+    },
+    {
+      "file": "waterway-geometry.mjs",
+      "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+    },
+    {
+      "file": "world.mjs",
+      "sha256": "d8044c21e861eeb7c1c5d8844d3e546105cfb7b38d4fc0ed85da147cb945df1f"
+    }
+  ],
+  "effectiveArtifactManifests": [
+    {
+      "file": "performance\\01\\control\\effective-artifact-files.json",
+      "sha256": "973dbfb3825200e00a8f64b6484fa9df0ca63e4a82e1ddab9cfd600ab5cfdaff"
+    },
+    {
+      "file": "performance\\01\\candidate\\effective-artifact-files.json",
+      "sha256": "84ea2f04a85b1354c551147960effc23df46101ba50f319cd6c051b5c5149ce6"
+    },
+    {
+      "file": "performance\\01\\control-timed\\effective-artifact-files.json",
+      "sha256": "d50e0f4d8700c661756414475bab83e1d68b885c60b75cea74e91280af160421"
+    },
+    {
+      "file": "performance\\01\\candidate-timed\\effective-artifact-files.json",
+      "sha256": "8ebb2abe326df9c075fbf5da9a6bba63f75790baddad8f4060fe5504c577665f"
+    },
+    {
+      "file": "performance\\02\\control\\effective-artifact-files.json",
+      "sha256": "973dbfb3825200e00a8f64b6484fa9df0ca63e4a82e1ddab9cfd600ab5cfdaff"
+    },
+    {
+      "file": "performance\\02\\candidate\\effective-artifact-files.json",
+      "sha256": "84ea2f04a85b1354c551147960effc23df46101ba50f319cd6c051b5c5149ce6"
+    },
+    {
+      "file": "performance\\02\\control-timed\\effective-artifact-files.json",
+      "sha256": "f48b5a8be5facb6a808206ec6494d381f7a16c1db028a1a0eda135e0fc258368"
+    },
+    {
+      "file": "performance\\02\\candidate-timed\\effective-artifact-files.json",
+      "sha256": "f78d15a41d07538e6b3a375941244ad1c606ac43d6d47249eb9da76bb4af8436"
+    }
+  ],
+  "evidence": {
+    "profiles": 2,
+    "movingTrials": 48,
+    "rawNativeFrames": 54,
+    "fullPageFrames": 18,
+    "exactRawRepeats": 18,
+    "instrumentedVersusUninstrumentedNativeComparisons": 36,
+    "candidateNativeComparisonsWithHistorical": 27,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 2,
+    "gpuExtension": "EXT_disjoint_timer_query_webgl2 available on normal Edge path; second session explicitly disables queries, not an unsupported result",
+    "queryDisposal": [
+      {
+        "created": 2220,
+        "deleted": 2220,
+        "pending": 0
+      },
+      {
+        "created": 2464,
+        "deleted": 2464,
+        "pending": 0
+      },
+      {
+        "created": 2320,
+        "deleted": 2320,
+        "pending": 0
+      },
+      {
+        "created": 2118,
+        "deleted": 2118,
+        "pending": 0
+      }
+    ],
+    "queryBacklogSkips": 0,
+    "disjointPolls": 0,
+    "freshVisualCritic": "NOT_RUN: all sampled raw observer images match their uninstrumented controls exactly",
+    "fullFrozenCycle": "NOT_RUN: instrumentation-only diagnostic, not integrated implementation"
+  },
+  "finding": "Host-observed scene submission is substantial even in140x156 native card previews. These each report216-311drawcalls and roughly5-12ms host submission in observed trials, yet GPU elapsed is about0.39-0.65ms. Large Story main-pass GPU is14.03-14.65ms source07 versus16.40-16.52ms coastal; reflectionGPU0.58-0.62 versus0.76-0.89ms. Immediate UIcopy CPU is0.23-0.27ms in Story. Submission measurements include traversal, GL commands, driver waits and scheduling; neither pure-CPU attribution nor free compositor/copy GPU work is established.",
+  "observerEffect": "GPU-probed installation browserp95 control66.7/83.3ms versus uninstrumented49.9/66.7, candidate83.5/99.9 versus66.9/83.4. CPU-only repetition still shows large scene submission and variable cadence: instrumentedcontrol66.6/49.8 vs baseline50/66.7; candidate83.5/83.7 vs baseline66.8/83.2. Order/shared-host variation prevents subtraction into a reliable causal overhead. Do not present instrumented latency as ordinary performance.",
+  "nextHypothesis": "Investigate unchanged flat terminal surfaces rather than reducing quality/resolution or blindly tightening shadows: terminalGround submits55identical flat centerline dashes plus flat parking/joint markings separately per preview. Existing batchDetails excludes PlaneGeometry to avoid confusing modified graded planes. A bounded extension could preselect only unnamed, unmodified one-segment planes with identical attributes/material/shadow state, preserve named supports and all graded planes, and reuse the batching helper. Capture native output and actual support/disposal checks, quantify any changed pixels, then run uninstrumented moving ABBA. Exact-sample failure is not visual approval; any non-equivalent optimization requires fresh image-only criticism before integration. No such optimization is implemented here.",
+  "reconstruction": "Copy base-deployment then overlay sources listed in performance/<01-or-02>/report.json variants.<id>.sources from the corresponding variant folder. Eight effective inventories hash every deployable byte. Observer captures specify exact profile/variant and original report hash. Original adapters are retained in each output; failed CRLF preflight is retained separately.",
+  "limitations": [
+    "No model/material/camera/shadow changes relative to bound input in this diagnostic. No optimization, publish, staging, commit or push.",
+    "Atlas/compositor/cross-context2D GPU cost not measured. Per-stage GL queries cannot attribute it.",
+    "No canonical run reset or threshold change. Earlier performance and pixel discrepancies remain retained."
+  ]
+}
