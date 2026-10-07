@@ -1,0 +1,249 @@
+{
+  "createdAt": "2026-10-07T17:59:47.697580+00:00",
+  "timezone": "CEST (UTC+02)",
+  "qualification": "User progress comparison, not blind approval. Top row resized for overview; bottom row unscaled original-pixel crop. Original source images remain unchanged.",
+  "oneHourCaveat": "No capture exists at exactly one hour before this request; show the last complete bundle available then, with actual capture timestamp.",
+  "nowCaveat": "Newest frame is an isolated water candidate, not the union of in-flight source edits.",
+  "sources": [
+    {
+      "label": "About 8 hours ago",
+      "note": "Retained connected-infrastructure build",
+      "source": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\implementation\\recovery\\20261007-connected-infrastructure-local\\connected-infrastructure-06\\diagnostic\\candidate\\presentation-evidence-journey.png",
+      "sha256": "3efee4901452a3746d3ff156e364504f993d48d54f27955d59ae6f11f7a957c8",
+      "captureCompletedAt": "2026-10-07T09:45:43.649Z",
+      "hoursAgoAtBoardCreation": 8.23445793888889,
+      "diagnosticStatus": "FAIL",
+      "frame": {
+        "scenarioId": "presentation-evidence-journey",
+        "selectedId": "shipment-026",
+        "time": 0
+      },
+      "cameras": [
+        {
+          "kind": "port",
+          "id": "port-ain-sokhna",
+          "framing": "harbor",
+          "position": [
+            -4.731188311653366,
+            4.0087918627581605,
+            8.433024706028348
+          ],
+          "target": [
+            0,
+            0.9514999906532468,
+            0.7162605860829354
+          ],
+          "zoom": 1.0600504729927689,
+          "fitZoom": 1.0600504729927689,
+          "zoomFactor": 1,
+          "fov": 34,
+          "aspect": 1.94331983805668,
+          "view": {
+            "enabled": true,
+            "fullWidth": 3840,
+            "fullHeight": 1976,
+            "offsetX": -729.6,
+            "offsetY": -98.80000000000001,
+            "width": 3840,
+            "height": 1976
+          },
+          "time": 0
+        }
+      ],
+      "overview": {
+        "sourceRect": [
+          0,
+          0,
+          3840,
+          2160
+        ],
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "detail": {
+        "sourceRect": [
+          2100,
+          770,
+          3380,
+          1670
+        ],
+        "size": [
+          1280,
+          900
+        ],
+        "pixelSha256": "01140ddc29fa4ecaa891ec5464eaa7323307f7a6616430bb17362db9c5d74a5b"
+      }
+    },
+    {
+      "label": "State available 1 hour ago",
+      "note": "Last complete bundle; captured earlier, not at the one-hour mark",
+      "source": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\site-composition-04\\diagnostic\\candidate\\presentation-evidence-journey.png",
+      "sha256": "c7b2c7e011d996e5237bba4484d0a16f8f8dbe76b7ff64ad8d4cf81f7402f650",
+      "captureCompletedAt": "2026-10-07T14:07:09.937Z",
+      "hoursAgoAtBoardCreation": 3.8771557166666666,
+      "diagnosticStatus": "PASS",
+      "frame": {
+        "scenarioId": "presentation-evidence-journey",
+        "selectedId": "shipment-026",
+        "time": 0,
+        "camera": {
+          "position": [
+            43,
+            15,
+            21
+          ],
+          "target": [
+            34,
+            0,
+            12
+          ],
+          "zoom": 2
+        }
+      },
+      "cameras": [
+        {
+          "kind": "port",
+          "id": "port-ain-sokhna",
+          "framing": "harbor",
+          "position": [
+            -4.731188311653366,
+            4.0087918627581605,
+            8.433024706028348
+          ],
+          "target": [
+            0,
+            0.9514999906532468,
+            0.7162605860829354
+          ],
+          "zoom": 1.0600504729927689,
+          "fitZoom": 1.0600504729927689,
+          "zoomFactor": 1,
+          "fov": 34,
+          "aspect": 1.94331983805668,
+          "view": {
+            "enabled": true,
+            "fullWidth": 3840,
+            "fullHeight": 1976,
+            "offsetX": -729.6,
+            "offsetY": -98.80000000000001,
+            "width": 3840,
+            "height": 1976
+          },
+          "time": 0
+        }
+      ],
+      "overview": {
+        "sourceRect": [
+          0,
+          0,
+          3840,
+          2160
+        ],
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "detail": {
+        "sourceRect": [
+          2100,
+          770,
+          3380,
+          1670
+        ],
+        "size": [
+          1280,
+          900
+        ],
+        "pixelSha256": "3749fcb97a7ee3eeedf2270a908a3757fd832307fa5e8c3de3b37aa9566c9c9d"
+      }
+    },
+    {
+      "label": "Now: isolated water experiment",
+      "note": "Water-only repair over retained03; other new builders not included",
+      "source": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\clarity-water-01\\diagnostic\\candidate\\presentation-evidence-journey.png",
+      "sha256": "3c5bb6f778ee9f27b9dd785be181135e4c98f9721267186b778fcfce1b15b951",
+      "captureCompletedAt": "2026-10-07T17:58:27.275Z",
+      "hoursAgoAtBoardCreation": 0.022339605555555555,
+      "diagnosticStatus": "PASS",
+      "frame": {
+        "scenarioId": "presentation-evidence-journey",
+        "selectedId": "shipment-026",
+        "time": 0,
+        "camera": {
+          "position": [
+            43,
+            15,
+            21
+          ],
+          "target": [
+            34,
+            0,
+            12
+          ],
+          "zoom": 2
+        }
+      },
+      "cameras": [
+        {
+          "kind": "port",
+          "id": "port-ain-sokhna",
+          "framing": "harbor",
+          "position": [
+            -4.731188311653366,
+            4.0087918627581605,
+            8.433024706028348
+          ],
+          "target": [
+            0,
+            0.9514999906532468,
+            0.7162605860829354
+          ],
+          "zoom": 1.0600504729927689,
+          "fitZoom": 1.0600504729927689,
+          "zoomFactor": 1,
+          "fov": 34,
+          "aspect": 1.94331983805668,
+          "view": {
+            "enabled": true,
+            "fullWidth": 3840,
+            "fullHeight": 1976,
+            "offsetX": -729.6,
+            "offsetY": -98.80000000000001,
+            "width": 3840,
+            "height": 1976
+          },
+          "time": 0
+        }
+      ],
+      "overview": {
+        "sourceRect": [
+          0,
+          0,
+          3840,
+          2160
+        ],
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "detail": {
+        "sourceRect": [
+          2100,
+          770,
+          3380,
+          1670
+        ],
+        "size": [
+          1280,
+          900
+        ],
+        "pixelSha256": "3089270021d25338143ef64b4a30ca71dda3a3898e7a5c3b91212f2825bd7d54"
+      }
+    }
+  ],
+  "boardSha256": "d2da203cf844e0111487dbe11ee06b2aa4bfd6e3c9b19a38de23f87af46bcc28"
+}

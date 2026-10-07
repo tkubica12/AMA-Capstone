@@ -1,0 +1,79 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-apron-fixture-front.png",
+    "A-road-fixture-reverse.png",
+    "A-presentation-evidence-journey.png",
+    "A-presentation-evidence-journey-native.png",
+    "A-world-reverse-installation.png",
+    "B-apron-fixture-front.png",
+    "B-road-fixture-reverse.png",
+    "B-presentation-evidence-journey.png",
+    "B-presentation-evidence-journey-native.png",
+    "B-world-reverse-installation.png",
+    "intent-1.png",
+    "intent-2.png"
+  ],
+  "missingFiles": [],
+  "preferred": "B",
+  "assetReadiness": "needs-repair",
+  "useScaleImprovement": true,
+  "materialVisualRegression": true,
+  "confidence": "high",
+  "perFrameFindings": [
+    {
+      "ids": [
+        "A-apron-fixture-front.png",
+        "B-apron-fixture-front.png"
+      ],
+      "finding": "A is an undifferentiated pale bar directly meeting a plain pole, with no readable mounting assembly or foot. B adds convincing base plates, fasteners and collars. However, its paired heads are disproportionately broad, thick radiator-like boxes; oversized top ribs reinforce toy-like construction. The cross-arm is present, but individual head attachment and optical surfaces remain poorly resolved in this view."
+    },
+    {
+      "ids": [
+        "A-road-fixture-reverse.png",
+        "B-road-fixture-reverse.png"
+      ],
+      "finding": "B's curved arm, receiving socket, pole transition and bolted foot establish a more credible manufactured assembly than A's direct bar-on-pole construction. This is the stronger B family member. Its housing still reads heavy and slab-like, with coarse cooling ribs. Dark housing, arm and pole have restrained colors but limited material differentiation; this rear view does not establish lens quality."
+    },
+    {
+      "ids": [
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "At native size, B's slimmer poles and explicit feet provide useful support/contact improvements; these are not magnification-only gains. Nevertheless, the right apron fixture and foreground-left paired fixture become conspicuous twin dark pads. Their excessive head width survives at use scale, so increased visibility is not wholly increased plausibility. This localized proportion and silhouette regression drives materialVisualRegression=true."
+    },
+    {
+      "ids": [
+        "A-presentation-evidence-journey.png",
+        "B-presentation-evidence-journey.png"
+      ],
+      "finding": "Both preserve the headline, evidence card and industrial scene hierarchy. B introduces clearer fixture assemblies without transforming the screen, which is appropriate for this scope. Its paired heads and broader rectangular shadows add visual weight around the office and quay. Fine ribs and fasteners do not independently earn credit in these downsampled frames."
+    },
+    {
+      "ids": [
+        "A-world-reverse-installation.png",
+        "B-world-reverse-installation.png"
+      ],
+      "finding": "The installation remains legible and the surrounding interface appears unchanged. B's roadside foot and offset head read more purposefully than A's plain T silhouette. Paired apron heads remain relatively bulky even in the smaller installation viewport. No global palette regression is evident; the concern is local fixture mass."
+    },
+    {
+      "ids": [
+        "intent-1.png",
+        "intent-2.png"
+      ],
+      "finding": "The references establish layered industrial construction, subordinate small equipment and restrained material hierarchy. B moves toward that intent through assembly and grounding, not through added head count. Its oversized radiator-like tops remain less convincing than the references' integrated industrial detail. Literal geometry or photographic scene density is not required."
+    }
+  ],
+  "remainingAssetGaps": [
+    "Reduce paired-head span and housing thickness relative to poles and neighboring buildings; preserve distinct single-road and apron functions.",
+    "Refine housing edges and cooling ribs into restrained manufactured forms rather than stacked rectangular blocks.",
+    "Make individual head-to-arm connections and optical-versus-housing separation readable where exposed; do not rely on dark slots or additional microdetail."
+  ],
+  "broaderSceneGaps": [
+    "Broad simplified terrain and buildings, plus visibly patterned shadow/contact edges, remain separate scene-quality limitations; lamps need not solve them.",
+    "The packet reports an unresolved Story full-screen repeat failure for both variants. These stills neither diagnose nor clear that integration blocker.",
+    "Motion stability, comfort and human approval cannot be established from these images."
+  ],
+  "verdict": "Prefer B as the repair direction, not a ready reusable family. Its support and grounding improve at native application size, but oversized paired heads introduce a significant local silhouette regression. Retain the mounting improvements, repair head proportions and construction, and preserve all integration guards.",
+  "notSceneOrMotionOrHumanApproval": true
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "MIXED_LOCAL_GAINS_NEEDS_REPAIR_NOT_PUBLISHED",
+  "recordedAt": "2026-10-07T08:18:39.583Z",
+  "canonicalRun": "CAPPED/ELAPSED_LIMIT - unchanged",
+  "latestPublished": "20261006-preview-camera-motion",
+  "diagnostic": {
+    "status": "FAIL",
+    "frames": 48,
+    "failures": [
+      "candidate/presentation-evidence-journey repeat mismatch"
+    ],
+    "control": {
+      "report": "C:\\Users\\tokubica\\.copilot\\session-state\\8732db78-731a-4321-94fd-3dee64537b69\\files\\site-hierarchy-02\\diagnostic-retry\\diagnostic.json",
+      "sha256": "c1d825fe302b31b237be86efc548116c392e9814aad7fb304c6b7d7255db2936",
+      "startedAt": "2026-10-07T07:44:52.397Z",
+      "adapterSha256": "c1c3dc67ea8b85cadd3fd865a277611a7c9e855188b23b1538c158e7daa99c44",
+      "qualification": "Untouched earlier control frames; complete inventory, camera/profile, policy, image bytes and exact repeats reverified. Not newly captured."
+    },
+    "originalPartialAttemptsRetained": true
+  },
+  "review": {
+    "preferred": "B",
+    "variant": "candidate",
+    "readiness": "needs-repair",
+    "useScaleImprovement": true,
+    "materialVisualRegression": true,
+    "confidence": "medium"
+  },
+  "interpretation": "Useful container/tank gains, including native tank detail. Mixed building articulation and regressed atlas terrain prevent a clean milestone. No approval or publication.",
+  "artifactFilesVerified": 52,
+  "adapterQualification": "Capture reports retain adapter hashes. These older diagnostic directories did not retain exact adapter source bytes; do not claim otherwise. Future runs copy the adapter at startup.",
+  "retention": "Exact available originals, partial failures, frozen artifact, mappings and critique retained locally. One native screenshot in partial Git index; not off-machine backup or human approval."
+}

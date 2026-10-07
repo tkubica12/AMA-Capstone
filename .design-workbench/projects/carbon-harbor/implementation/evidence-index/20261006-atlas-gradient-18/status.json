@@ -1,0 +1,34 @@
+{
+  "savedAt": "2026-10-06T09:43:41.109Z",
+  "accepted": false,
+  "productionChanged": false,
+  "status": "DIAGNOSTIC_REJECTED_NOT_ADOPTED",
+  "canonical": "CAPPED/ELAPSED_LIMIT; no acceptance, calibration or canonical run change",
+  "previousCheckpoint": "20261006-atlas-rock-surfaces",
+  "previousManifestSha256": "da26bf46d306981c5569899614c7887a28e05e1c66f61593fee2eca4cc30fa56",
+  "hypothesis": "Differentiating exposure and screen-space filter masks inside a pseudo-height signal adds mask-boundary gradients and nested derivative behavior. Differentiate only the physical micro-height field and apply exposure/filter strength afterward. This may reduce bright crest outlining and preserve exposed-rock separation without changing pigment, geometry or detail amplitude.",
+  "change": "Only three explicit micro-height, gradient and cache-key expressions in world.mjs; inverse transformation recovers original source17 bytes.",
+  "guards": "20native4Kcaptures;555actualgeometry-bearingobjects identical; main/insetcameraidentity; exactwithin-build0/12/0repeatpixels; evidenceharborunchanged; browserHTTPerrors0. All44filesotherthanworld identical.",
+  "review": {
+    "mapping": {
+      "A": "source17",
+      "B": "candidate18"
+    },
+    "coverage": "Fresh independent12image review including3fullpairs/2nativepairs/2intent images. No previous scores or builder rationale supplied.",
+    "preferred": "B",
+    "improvement": "small",
+    "applicationScaleImprovement": false,
+    "conceptIntentReached": false,
+    "preferredHasMaterialVisualRegression": true,
+    "verdict": "B is a marginal material-treatment preference, not a meaningful whole-application upgrade. Some pale ridge shoulders in the route and angle views read slightly less hard-edged, but the dominant impression remains the same: smooth ochre/green land carrying grey, often vertically ribbed relief. The overview is effectively a tie. B does not establish a useful new level of rock/soil craft or geographic readability, and neither alternative reaches the intent references' differentiated, fractured terrain. The small preference carries a minor local loss of ridge crispness.",
+    "original": "adapters\\atlas-gradient-18-critique.json"
+  },
+  "notRun": [
+    "Full56/20/preview integration",
+    "Moving-camera visual observation",
+    "Separate nativeDPR2 performance",
+    "Production adoption",
+    "Human approval"
+  ],
+  "policy": "Complete immutable local archive; only inventory, status, contract, original critique and capture report copied into Git evidence-index. No diagnostic PNG or rejected snapshot added to Git."
+}

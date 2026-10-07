@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-10-06T05:18:43.977Z",
+  "variants": [
+    {
+      "id": "original",
+      "moduleSha256": "bfff895285522a917d0e5fe152da888fa474da03261db43212aa75e183427ce0",
+      "states": [
+        {
+          "loading": false,
+          "freshConstructionExact": true,
+          "sharedGeometry": 4,
+          "sharedMaterials": 0,
+          "secondResourceDisposals": 4
+        },
+        {
+          "loading": true,
+          "freshConstructionExact": true,
+          "sharedGeometry": 4,
+          "sharedMaterials": 0,
+          "secondResourceDisposals": 4
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "moduleSha256": "a728ca99b34ebae0e8fb810874db2515889b7a04debb13e49fbafc9efb252d77",
+      "states": [
+        {
+          "loading": false,
+          "freshConstructionExact": true,
+          "sharedGeometry": 0,
+          "sharedMaterials": 0,
+          "secondResourceDisposals": 0
+        },
+        {
+          "loading": true,
+          "freshConstructionExact": true,
+          "sharedGeometry": 0,
+          "sharedMaterials": 0,
+          "secondResourceDisposals": 0
+        }
+      ],
+      "missingInputThrows": true,
+      "coarseNoOp": true
+    }
+  ],
+  "errors": [],
+  "completedAt": "2026-10-06T05:18:44.287Z"
+}

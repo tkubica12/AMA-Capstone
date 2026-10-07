@@ -1,0 +1,284 @@
+{
+  "savedAt": "2026-10-06T05:19:33.448Z",
+  "status": "VISUAL_PREFERENCE_ESTABLISHED_PERFORMANCE_INCOMPLETE_NOT_PROMOTED",
+  "accepted": false,
+  "productionChanged": false,
+  "originalPackage": "20261006-hero-asset-comparison-01",
+  "originalPackageManifestSha256": "a4ac0983ada5d1f3b7c0f3057502aa4f6fa5c667c7262b500ebb21e19c954ec7",
+  "originalEntriesVerified": 317,
+  "reviewer": {
+    "agent": "edb24361-3c7e-4abf-b5fc-3db7db597e48",
+    "model": "claude-opus-5.5",
+    "inspectedImages": 26,
+    "original": "original-critique.json",
+    "anonymousMapping": {
+      "A": "sonnet",
+      "B": "control",
+      "C": "sol"
+    },
+    "ranking": [
+      "Sonnet5.5",
+      "Sol6.1Medium",
+      "source14"
+    ],
+    "conceptIntentReached": false,
+    "scopedFinding": "Both alternatives show meaningful primary-form improvements across angles and application-scale crops. Sonnet preferred for curved hull, paint separation and hatch construction; Sol remains more prism-like. This is one task-specific observation, not a model leaderboard.",
+    "unresolved": "Preferred variant still has oversized crane machinery, insufficient forecastle edge detail and noisy house shading. All remain far below concept realism; material/water-contact/composition gaps remain."
+  },
+  "performance": {
+    "status": "FAIL",
+    "completedObservations": 15,
+    "plannedObservations": 18,
+    "failure": "Final control navigation exceeded30second load timeout; no final control measurements exist.",
+    "qualification": "All original15observations, renderer metadata and full failure retained. Not a completed balanced comparison; no speedup/parity/comfort conclusion.",
+    "samples": [
+      {
+        "variant": "control",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 442,
+          "p50": 8.400000000001455,
+          "p95": 16.80000000000291,
+          "max": 66.69999999999891
+        },
+        "miniature": {
+          "samples": 149,
+          "p50": 33.29999999999927,
+          "p95": 33.5,
+          "max": 66.69999999999891
+        }
+      },
+      {
+        "variant": "control",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 107,
+          "p50": 49.89999999999782,
+          "p95": 50.5,
+          "max": 99.89999999999782
+        },
+        "miniature": {
+          "samples": 53,
+          "p50": 91.70000000000073,
+          "p95": 100.29999999999927,
+          "max": 108.5
+        }
+      },
+      {
+        "variant": "control",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 487,
+          "p50": 8.399999999997817,
+          "p95": 16.700000000004366,
+          "max": 24.900000000001455
+        },
+        "miniature": {
+          "samples": 145,
+          "p50": 33.30000000000291,
+          "p95": 41.70000000000073,
+          "max": 41.900000000001455
+        }
+      },
+      {
+        "variant": "sol",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 306,
+          "p50": 8.600000000000364,
+          "p95": 25.100000000000364,
+          "max": 41.599999999999454
+        },
+        "miniature": {
+          "samples": 151,
+          "p50": 33.30000000000018,
+          "p95": 33.5,
+          "max": 41.599999999999454
+        }
+      },
+      {
+        "variant": "sol",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 99,
+          "p50": 50,
+          "p95": 58.599999999998545,
+          "max": 66.80000000000109
+        },
+        "miniature": {
+          "samples": 49,
+          "p50": 100,
+          "p95": 116.60000000000036,
+          "max": 116.79999999999927
+        }
+      },
+      {
+        "variant": "sol",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 370,
+          "p50": 16.5,
+          "p95": 25,
+          "max": 33.400000000001455
+        },
+        "miniature": {
+          "samples": 128,
+          "p50": 41.5,
+          "p95": 50.10000000000218,
+          "max": 58.29999999999927
+        }
+      },
+      {
+        "variant": "sonnet",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 312,
+          "p50": 8.5,
+          "p95": 33.30000000000018,
+          "max": 41.69999999999982
+        },
+        "miniature": {
+          "samples": 149,
+          "p50": 33.30000000000109,
+          "p95": 33.5,
+          "max": 41.69999999999982
+        }
+      },
+      {
+        "variant": "sonnet",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 109,
+          "p50": 49.79999999999927,
+          "p95": 50.20000000000073,
+          "max": 58.30000000000109
+        },
+        "miniature": {
+          "samples": 54,
+          "p50": 91.70000000000073,
+          "p95": 100.09999999999854,
+          "max": 108.30000000000109
+        }
+      },
+      {
+        "variant": "sonnet",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 515,
+          "p50": 8.399999999997817,
+          "p95": 16.700000000000728,
+          "max": 17
+        },
+        "miniature": {
+          "samples": 147,
+          "p50": 33.29999999999927,
+          "p95": 41.60000000000218,
+          "max": 42
+        }
+      },
+      {
+        "variant": "sonnet",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 391,
+          "p50": 8.400000000000546,
+          "p95": 25,
+          "max": 108.30000000000109
+        },
+        "miniature": {
+          "samples": 147,
+          "p50": 33.30000000000018,
+          "p95": 33.5,
+          "max": 108.30000000000109
+        }
+      },
+      {
+        "variant": "sonnet",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 90,
+          "p50": 58.29999999999927,
+          "p95": 66.70000000000073,
+          "max": 124.90000000000146
+        },
+        "miniature": {
+          "samples": 46,
+          "p50": 108.39999999999964,
+          "p95": 116.89999999999964,
+          "max": 124.90000000000146
+        }
+      },
+      {
+        "variant": "sonnet",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 467,
+          "p50": 8.400000000001455,
+          "p95": 16.799999999999272,
+          "max": 25.200000000000728
+        },
+        "miniature": {
+          "samples": 139,
+          "p50": 33.400000000001455,
+          "p95": 41.79999999999927,
+          "max": 50.10000000000218
+        }
+      },
+      {
+        "variant": "sol",
+        "scenario": "world-reverse-installation",
+        "browser": {
+          "samples": 133,
+          "p50": 33.400000000001455,
+          "p95": 50,
+          "max": 241.90000000000146
+        },
+        "miniature": {
+          "samples": 123,
+          "p50": 33.400000000001455,
+          "p95": 50,
+          "max": 241.90000000000146
+        }
+      },
+      {
+        "variant": "sol",
+        "scenario": "route-simulation-keyframes",
+        "browser": {
+          "samples": 86,
+          "p50": 50.200000000004366,
+          "p95": 66.69999999999709,
+          "max": 524.9000000000015
+        },
+        "miniature": {
+          "samples": 45,
+          "p50": 108.30000000000291,
+          "p95": 124.90000000000146,
+          "max": 524.9000000000015
+        }
+      },
+      {
+        "variant": "sol",
+        "scenario": "presentation-evidence-journey",
+        "browser": {
+          "samples": 146,
+          "p50": 41.599999999998545,
+          "p95": 50,
+          "max": 50.19999999999709
+        },
+        "miniature": {
+          "samples": 125,
+          "p50": 41.60000000000582,
+          "p95": 50.099999999998545,
+          "max": 58.599999999998545
+        }
+      }
+    ]
+  },
+  "strategy": [
+    "Select the preferred coherent hull/paint/hatch construction as the next experimental base, not as a published result.",
+    "Parent director performs a short targeted crane/forecastle repair rather than another broad same-brief swarm. Original candidate remains immutable.",
+    "Keep independent fresh cross-vendor image criticism and application-scale checks; per-model token costs unknown.",
+    "Both48minute initial implementations missed25minute target. More workers are not presumed faster; shorten future delegated scope and require earlier concrete handoff.",
+    "One successful representation change does not establish reference parity or eliminate full integration and human approval gates."
+  ]
+}

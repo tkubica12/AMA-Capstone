@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "status": "PAUSED_ELAPSED_LIMIT_WITH_INTERRUPTED_DIAGNOSTIC",
+  "recordedAt": "2026-10-06T21:40:08.706Z",
+  "workstreamHardStop": "2026-10-06T20:40:49.177Z",
+  "qualification": "Recovery and preservation only after elapsed limit; no new build, capture, visual review or acceptance run. Originals untouched. User resume does not erase elapsed wall-clock history.",
+  "canonicalRun": {
+    "id": "48800438-6e68-4c84-9375-1a56a1a5af88",
+    "status": "CAPPED",
+    "reason": "ELAPSED_LIMIT"
+  },
+  "latestPublished": "20261006-preview-camera-motion",
+  "firstDiagnostic": {
+    "status": "FAIL",
+    "frames": 20,
+    "failures": [
+      "control/presentation-evidence-journey repeat mismatch",
+      "candidate/presentation-evidence-journey repeat mismatch"
+    ]
+  },
+  "firstCritique": {
+    "preferred": "B",
+    "preferredVariant": "candidate",
+    "assetReadiness": "needs-repair",
+    "useScaleImprovement": true,
+    "materialVisualRegression": true
+  },
+  "repair": {
+    "build": "industrial-lighting-22/artifact-03",
+    "artifactFiles": 45,
+    "actualFilesVerified": true,
+    "survivingControlFrames": 10,
+    "survivingCandidateFrames": 0,
+    "finalDiagnosticReportPresent": false,
+    "status": "INTERRUPTED_INCOMPLETE_NOT_QUALIFIED",
+    "processCompletion": "No surviving shell handle or matching diagnostic process at recovery; cause of interruption not established.",
+    "timestampQualification": "Control frame mtimes are around17:25CEST; candidate inventory mtime23:00CEST is after hard stop. No candidate pixels or completed cycle claimed."
+  },
+  "completedInfrastructure": "Hierarchy guide, declaration DAG validator, shared asset capture/packet adapters, reusable owner-scoped fixtures in three builders. Prior console outcomes96sharedtests/4geometrytests passed; console outcomes are not reconstructed test reports.",
+  "pending": [
+    "Check repaired heads at native use scale and silo clearances",
+    "Resolve Story glyph-edge repeat mismatch without tolerance changes",
+    "Full integrated publication guards",
+    "Projected-size atlas LOD",
+    "Distinct port compositions",
+    "Geographic/material terrain hierarchy"
+  ],
+  "retention": "Complete local recovery archive; curated Git index contains reports/manifests only, zero images. Neither remote backup nor human approval."
+}

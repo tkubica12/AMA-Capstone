@@ -17,6 +17,9 @@ for (const relative of (await readdir(artifact, { recursive: true, withFileTypes
   files.push({ path: relative, sha256: createHash('sha256').update(await readFile(path.join(artifact, relative))).digest('hex') });
 }
 const report = { status: 'RUNNING', scope: 'Supplemental recovery checks, not canonical acceptance', artifact, files, errors: [], checks: {}, performance: [] };
+const adapterBytes = await readFile(fileURLToPath(import.meta.url));
+report.adapterSha256 = createHash('sha256').update(adapterBytes).digest('hex');
+await writeFile(path.join(output, 'preview-adapter.mjs'), adapterBytes);
 await writeFile(path.join(output, 'artifact-files.json'), JSON.stringify(files, null, 2));
 const server = await startServer({ root: artifact, port: 0 });
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
@@ -28,6 +31,22 @@ function observe(page) {
 }
 const frame = (scenarioId, selectedId, time = 0) => ({ scenarioId, selectedId, time });
 const pixels = async selector => page.locator(selector).evaluate(canvas => canvas.toDataURL());
+const assertPreviewCameraMotion = async expectedTime => {
+  const cameras = await page.evaluate(() => window.cityFramework.getState().miniatures.cameras);
+  assert.ok(cameras.length > 0);
+  for (const camera of cameras) {
+    const harbor = camera.framing === 'harbor', phase = expectedTime * .18;
+    const expectedTheta = (harbor ? -.55 : -.9) + Math.sin(phase) * (harbor ? .12 : .28);
+    const actualTheta = Math.atan2(camera.position[0] - camera.target[0], camera.position[2] - camera.target[2]);
+    assert.equal(camera.time, expectedTime);
+    assert.ok(Math.abs(actualTheta - expectedTheta) < 1e-12, 'Actual camera must use the faster bounded orbit');
+    assert.equal(camera.zoomFactor, 1 - .0125 * (1 - Math.cos(phase)));
+    assert.ok(camera.zoomFactor >= .975 && camera.zoomFactor <= 1);
+    assert.ok(camera.fitZoom > 0 && camera.zoom <= camera.fitZoom, 'Zoom must never exceed the complete-model fit');
+    assert.equal(camera.zoom, camera.fitZoom * camera.zoomFactor);
+  }
+  return cameras;
+};
 const assertVesselPresence = async () => {
   const fractions = await page.locator('canvas[data-model-kind=vessel]').evaluateAll(canvases => canvases.filter(canvas => canvas.getClientRects().length).map(canvas => {
     const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
@@ -102,12 +121,84 @@ try {
       } ,'recessed-frames');
 
   report.checks.hullNormalContinuity = await page.evaluate(async () => {
+    const inspectLoftedHull = function inspectLoftedHull(THREE, group) {
+  const names = ['hero-hull-underwater', 'hero-hull-boot-topping', 'hero-hull-topsides'];
+  const bands = names.map(name => {
+    const mesh = group.getObjectByName(name);
+    if (!mesh?.isMesh || !mesh.geometry.index) throw new Error(`Missing indexed hull band: ${name}`);
+    return mesh;
+  });
+  let vertices = 0, triangles = 0, maxUnitError = 0, minOutwardDot = Infinity, minNormalOutwardDot = Infinity, downwardCapFaces = 0;
+  const sections = [];
+  for (const [band, mesh] of bands.entries()) {
+    const geometry = mesh.geometry, position = geometry.attributes.position, normal = geometry.attributes.normal;
+    if (!normal || normal.count !== position.count) throw new Error(`Incomplete hull normals: ${mesh.name}`);
+    let minY = Infinity, maxY = -Infinity;
+    for (let i = 0; i < position.count; i++) {
+      const p = new THREE.Vector3().fromBufferAttribute(position, i), n = new THREE.Vector3().fromBufferAttribute(normal, i);
+      if (![...p.toArray(), ...n.toArray()].every(Number.isFinite)) throw new Error(`Nonfinite hull vertex: ${mesh.name}`);
+      maxUnitError = Math.max(maxUnitError, Math.abs(n.length() - 1));
+      minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); vertices++;
+    }
+    for (let i = 0; i < position.count; i++) {
+      const p = new THREE.Vector3().fromBufferAttribute(position, i), n = new THREE.Vector3().fromBufferAttribute(normal, i);
+      if (band === 0 && Math.abs(p.y - minY) < 1e-7 && n.y < -.999999) continue;
+      const dot = n.dot(new THREE.Vector3(p.x, 0, p.z - .2).normalize());
+      if (dot <= 0) throw new Error(`Inward hull normal: ${mesh.name}`);
+      minNormalOutwardDot = Math.min(minNormalOutwardDot, dot);
+    }
+    const boundary = height => new Set(Array.from({ length: position.count }, (_, i) => i)
+      .filter(i => Math.abs(position.getY(i) - height) < 1e-7)
+      .map(i => `${position.getX(i)},${position.getZ(i)}`));
+    sections.push({ minY, maxY, bottom: boundary(minY), top: boundary(maxY) });
+    for (let i = 0; i < geometry.index.count; i += 3) {
+      const indices = [0, 1, 2].map(offset => geometry.index.getX(i + offset));
+      if (indices.some(index => !Number.isInteger(index) || index < 0 || index >= position.count))
+        throw new Error(`Invalid hull triangle: ${mesh.name}`);
+      const [a, b, c] = indices.map(index => new THREE.Vector3().fromBufferAttribute(position, index));
+      const face = b.clone().sub(a).cross(c.clone().sub(a));
+      if (face.lengthSq() < 1e-20) throw new Error(`Degenerate hull triangle: ${mesh.name}`);
+      face.normalize(); triangles++;
+      const center = a.clone().add(b).add(c).divideScalar(3);
+      if (band === 0 && [a.y, b.y, c.y].every(y => Math.abs(y - minY) < 1e-7)) {
+        if (face.y > -.999999) throw new Error('Keel cap must face downward');
+        downwardCapFaces++;
+      } else {
+        const outward = new THREE.Vector3(center.x, 0, center.z - .2).normalize();
+        const dot = face.dot(outward);
+        if (dot <= 0) throw new Error(`Inward hull face: ${mesh.name}`);
+        minOutwardDot = Math.min(minOutwardDot, dot);
+      }
+    }
+  }
+  for (let i = 0; i < sections.length - 1; i++) {
+    const a = sections[i], b = sections[i + 1];
+    if (Math.abs(a.maxY - b.minY) > 1e-7 || a.top.size !== b.bottom.size ||
+      [...a.top].some(key => !b.bottom.has(key))) throw new Error('Hull paint bands have a geometric seam gap');
+  }
+  if (maxUnitError >= 1e-6 || !downwardCapFaces) throw new Error('Invalid loft normals or missing keel cap');
+  if (!(sections[0].minY < .14 && sections.at(-1).maxY > .14)) throw new Error('Hull does not straddle actual local waterline');
+  return { representation: 'lofted-three-band-hull', bands: bands.length, vertices, triangles,
+    maxUnitError, minOutwardDot, minNormalOutwardDot, downwardCapFaces, seamGaps: 0,
+    bandHeights: sections.map(({ minY, maxY }) => [minY, maxY]) };
+};
     const [THREE, { vessel }, { vesselOutline, VESSEL_BEVEL }] = await Promise.all([
       import('three'), import('./world.mjs'), import('./vessel-contract.mjs'),
     ]);
     const checks = [];
     for (const detail of [false, true]) for (const loading of [false, true]) {
       const model = vessel('#244452', { detail, loading }), group = model.children[0];
+      if (detail) {
+        checks.push({ detail, loading, ...inspectLoftedHull(THREE, group) });
+        const geometries = new Set(), materials = new Set();
+        model.traverse(object => {
+          if (object.isInstancedMesh) object.dispose();
+          if (object.geometry) geometries.add(object.geometry);
+          if (object.material) (Array.isArray(object.material) ? object.material : [object.material]).forEach(mat => materials.add(mat));
+        });
+        geometries.forEach(geometry => geometry.dispose()); materials.forEach(material => material.dispose());
+        continue;
+      }
       const hull = group.children.find(object => object.geometry?.parameters?.options?.depth === .22 && object.material.color.getHexString() === '244452');
       if (!hull) throw new Error('Actual hull mesh was not found');
       const reference = new THREE.ExtrudeGeometry(new THREE.Shape(vesselOutline().map(point => new THREE.Vector2(...point))),
@@ -155,6 +246,13 @@ try {
     return checks;
   });
   for (const check of report.checks.hullNormalContinuity) {
+    if (check.detail) {
+      assert.equal(check.representation, 'lofted-three-band-hull');
+      assert.equal(check.bands, 3); assert.equal(check.seamGaps, 0);
+      assert.ok(check.downwardCapFaces > 0);
+      assert.ok(check.maxUnitError < .000001 && check.minOutwardDot > 0 && check.minNormalOutwardDot > 0);
+      continue;
+    }
     assert.ok(check.changed > check.vertices * .1);
     assert.ok(check.maxUnitError < .000001);
     assert.ok(check.minOriginalDot > .4999);
@@ -163,6 +261,7 @@ try {
   assert.equal(initial.miniatures.contexts, 1);
   assert.ok(initial.miniatures.triangles > 1000, 'Preview must render actual model geometry');
   const modelChecks = await page.evaluate(async () => {
+    const { vesselWorkingFrame } = await import('./vessel-contract.mjs');
     const [{ portModel }, { portPlacement }, THREE, source, land] = await Promise.all([
       import('./world.mjs'), import('./spatial-geometry.mjs'), import('three'),
       fetch('./data/scene.json').then(response => response.json()), fetch('./data/land.json').then(response => response.json()),
@@ -174,10 +273,12 @@ try {
       const model = portModel(port, placement, { detail }); model.updateMatrixWorld(true);
       const discharge = model.getObjectByName('bulk-discharge');
       const bulk = ['port-ain-sokhna', 'port-sines', 'port-odesa'].includes(port.id);
-      const result = { portId: port.id, detail, inset, scale: placement.scale, bulk, dischargePresent: Boolean(discharge), finiteGeometry: true };
+      const result = { portId: port.id, detail, inset, scale: placement.scale, bulk, dischargePresent: Boolean(discharge), finiteGeometry: true, workingFrame: vesselWorkingFrame(detail) };
+      result.siteComposition = model.userData.siteComposition;
+      result.siteConsumers = model.children.filter(object => object.userData.sitePortId === port.id).length;
       result.receivingHoldPresent = Boolean(model.getObjectByName('receiving-hold'));
       if (discharge) {
-        const hatch = model.userData.berth.children[0].localToWorld(new THREE.Vector3(0, .364, -.03));
+        const hatch = model.userData.berth.children[0].localToWorld(new THREE.Vector3(...vesselWorkingFrame(detail).receivingHatch));
         const outlet = discharge.localToWorld(new THREE.Vector3(0, -discharge.geometry.parameters.height / 2, 0));
         result.horizontalError = Math.hypot(outlet.x - hatch.x, outlet.z - hatch.z);
         result.verticalGap = outlet.y - hatch.y; result.expectedGap = .12 * placement.scale;
@@ -190,13 +291,25 @@ try {
       }
       const workingQuay = model.getObjectByName('working-quay'), mainQuay = model.getObjectByName('main-quay');
       const hardware = model.getObjectByName('berth-contact-assembly');
-      const parts = name => hardware.children.filter(object => object.name === name).flatMap(object =>
-        Array.from({ length: object.isInstancedMesh ? object.count : 1 }, (_, index) => {
-          const matrix = new THREE.Matrix4();
-          if (object.isInstancedMesh) object.getMatrixAt(index, matrix);
-          matrix.premultiply(object.matrix);
-          return { geometry: object.geometry, position: new THREE.Vector3().setFromMatrixPosition(matrix) };
-        }));
+      const parts = name => {
+        const result = [], inverse = model.matrixWorld.clone().invert();
+        hardware.traverse(object => {
+          if (!object.isMesh) return;
+          for (let index = 0; index < (object.isInstancedMesh ? object.count : 1); index++) {
+            const part = object.userData.parts?.[index];
+            const named = name === 'bollard-base' ? part?.id?.startsWith('bollard-') && part.role === 'base'
+              : part?.id?.startsWith('fender-') && part.role === 'wall-mount';
+            if (object.name !== name && !named) continue;
+            const matrix = new THREE.Matrix4();
+            if (object.isInstancedMesh) object.getMatrixAt(index, matrix);
+            matrix.premultiply(object.matrixWorld).premultiply(inverse);
+            object.geometry.computeBoundingBox();
+            const bounds = object.geometry.boundingBox.clone().applyMatrix4(matrix);
+            result.push({ bounds, position: bounds.getCenter(new THREE.Vector3()) });
+          }
+        });
+        return result;
+      };
       const bases = parts('bollard-base');
       const surface = (x, z) => {
         const origin = model.localToWorld(new THREE.Vector3(x, 10, z));
@@ -205,23 +318,24 @@ try {
       };
       result.quayJoinHeights = Array.from({ length: 21 }, (_, index) => surface(0, .8 + index * .02));
       result.bollardGaps = bases.map(base =>
-        base.position.y - base.geometry.parameters.height / 2 - surface(base.position.x, base.position.z));
+        base.bounds.min.y - surface(base.position.x, base.position.z));
       result.fenderMountGaps = parts('fender-wall-base').map(base => {
         const origin = model.localToWorld(new THREE.Vector3(base.position.x, base.position.y, 2));
         const direction = new THREE.Vector3(0, 0, -1).transformDirection(model.matrixWorld);
         const hit = new THREE.Raycaster(origin, direction).intersectObject(workingQuay)[0];
-        return hit ? base.position.z - base.geometry.parameters.depth / 2 - model.worldToLocal(hit.point).z : null;
+        return hit ? base.bounds.min.z - model.worldToLocal(hit.point).z : null;
       });
       result.mooringEndpoints = hardware.children.filter(object => object.name.startsWith('mooring-line-')).map(line => {
         const actualStart = line.localToWorld(line.geometry.parameters.path.getPoint(0));
         const expectedStart = model.userData.berth.children[0].localToWorld(new THREE.Vector3(...line.userData.endpoints.local));
         const actualEnd = model.worldToLocal(line.localToWorld(line.geometry.parameters.path.getPoint(1)));
-        return { shipError: actualStart.distanceTo(expectedStart),
+        return { local: line.userData.endpoints.local, shipError: actualStart.distanceTo(expectedStart),
           shoreHorizontalError: Math.min(...bases.map(base => Math.hypot(base.position.x - actualEnd.x, base.position.z - actualEnd.z))),
           shoreHeight: actualEnd.y };
       });
       const geometries = new Set(), materials = new Set();
       model.traverse(object => {
+        if (object.isInstancedMesh) object.dispose();
         if (object.geometry) {
           geometries.add(object.geometry);
           if (!object.geometry.attributes.position.array.every(Number.isFinite)) result.finiteGeometry = false;
@@ -237,6 +351,17 @@ try {
   });
   assert.equal(modelChecks.length, 20);
   for (const check of modelChecks) {
+    assert.equal(check.siteConsumers, 1, `${check.portId} must consume exactly one complete site composition`);
+    assert.equal(check.siteComposition.portId, check.portId);
+    assert.equal(check.siteComposition.kind, check.bulk ? 'bulk' : 'container');
+    assert.equal(check.siteComposition.illustrative, true);
+    assert.ok(check.siteComposition.identity.length > 0);
+    const rise = check.detail ? .13 : 0;
+    assert.equal(check.workingFrame.rise, rise);
+    assert.ok(Math.abs(check.workingFrame.deckY - (.298 + rise)) < 1e-9);
+    assert.ok(Math.abs(check.workingFrame.mooringY - (.35 + rise)) < 1e-9);
+    assert.equal(check.workingFrame.receivingHatch[0], 0); assert.equal(check.workingFrame.receivingHatch[2], -.03);
+    assert.ok(Math.abs(check.workingFrame.receivingHatch[1] - (.364 + rise)) < 1e-9);
     assert.equal(check.finiteGeometry, true, `${check.portId} must have finite actual geometry and normals`);
     assert.equal(check.dischargePresent, check.bulk, `${check.portId} must retain its terminal type`);
     assert.equal(check.receivingHoldPresent, check.bulk, `${check.portId} must use an open hold only for its representative bulk-loading configuration`);
@@ -247,6 +372,8 @@ try {
     for (const gap of check.fenderMountGaps) assert.ok(Number.isFinite(gap) && gap >= -.02 && gap <= 0, `${check.portId} fender mount must attach to the actual quay face`);
     assert.equal(check.mooringEndpoints.length, check.detail ? 2 : 0);
     for (const line of check.mooringEndpoints) {
+      assert.ok(Math.abs(line.local[1] - (.35 + rise)) < 1e-9);
+      assert.equal(Math.abs(line.local[0]), .255); assert.ok([.83, -.76].includes(line.local[2]));
       assert.ok(line.shipError < 1e-7, `${check.portId} mooring curve must use the actual vessel transform`);
       assert.ok(line.shoreHorizontalError < 1e-7 && Math.abs(line.shoreHeight - .207) < 1e-7, `${check.portId} mooring curve must terminate at a quay bollard`);
     }
@@ -261,6 +388,7 @@ try {
   }
   report.checks.actualPortGeometry = modelChecks;
   const groundChecks = await page.evaluate(async () => {
+    const { createTerminalGroundSampler } = await import('./terminal-ground-sampler.mjs');
     const [THREE, { terminalGround }, { portModel }, { portPlacement }, source, land] = await Promise.all([
       import('three'), import('./terminal-ground.mjs'), import('./world.mjs'), import('./spatial-geometry.mjs'),
       fetch('./data/scene.json').then(response => response.json()), fetch('./data/land.json').then(response => response.json()),
@@ -273,7 +401,8 @@ try {
       ground.updateMatrixWorld(true); model.updateMatrixWorld(true);
       const apron = ground.getObjectByName('graded-terminal-apron'), road = ground.getObjectByName('terminal-access-road');
       const result = { portId: port.id, finiteGeometry: true, warehouseSupports: [], apronHeights: [], accessGaps: [],
-        coastalFoundations: [], coastalBuildings: [], coastalRoads: [], surfaceMeshes: 0, surfaceInstances: 0 };
+        coastalFoundations: [], coastalBuildings: [], coastalEquipment: [], coastalEquipmentFamilies: [],
+        secondaryEquipment: [], secondaryEquipmentFamilies: [], coastalRoads: [], surfaceMeshes: 0, surfaceInstances: 0 };
       const district = ground.getObjectByName('representative-coastal-district'), inland = ground.getObjectByName('terminal-inland');
       const surfaces = ground.getObjectByName('terminal-surface-markings');
       surfaces?.traverse(object => {
@@ -281,16 +410,46 @@ try {
         if (object.isInstancedMesh) result.surfaceInstances += object.count;
       });
       if (district) {
+        const descendants = []; district.traverse(object => descendants.push(object));
         const pads = district.children.filter(object => object.name === 'district-foundation');
+        const padFor = object => {
+          for (let owner = object; owner && owner !== district; owner = owner.parent) {
+            if (Number.isInteger(owner.userData.lot)) {
+              const pad = pads.find(item => item.userData.lot === owner.userData.lot);
+              if (pad) return pad;
+            }
+            const pier = owner.getObjectByName('district-secondary-quay');
+            if (pier?.isMesh) return pier;
+          }
+          throw new Error(`Missing district foundation for ${object.name}`);
+        };
         for (const pad of pads) {
           const box = new THREE.Box3().setFromObject(pad);
           for (const x of [box.min.x + .01, box.max.x - .01]) for (const z of [box.min.z + .01, box.max.z - .01])
             result.coastalFoundations.push({ topGap: box.max.y - height(inland, x, z), bottomGap: box.min.y - height(inland, x, z) });
         }
-        for (const building of district.children.filter(object => ['district-building', 'district-tank'].includes(object.name))) {
-          const box = new THREE.Box3().setFromObject(building), pad = pads.find(object => object.userData.lot === building.userData.lot);
+        for (const building of descendants.filter(object => ['district-building', 'district-tank'].includes(object.name))) {
+          const box = new THREE.Box3().setFromObject(building), pad = padFor(building);
           for (const x of [box.min.x + .01, box.max.x - .01]) for (const z of [box.min.z + .01, box.max.z - .01])
             result.coastalBuildings.push(box.min.y - height(pad, x, z));
+        }
+        for (const tanks of district.children.filter(object => object.userData.assetFamily === 'storage-tanks-v1')) {
+          const pad = pads.find(object => object.userData.lot === tanks.userData.lot);
+          for (const mesh of tanks.children) for (let index = 0; index < mesh.count; index++) {
+            if (mesh.userData.parts[index].role !== 'footing') continue;
+            const matrix = new THREE.Matrix4(); mesh.getMatrixAt(index, matrix); matrix.premultiply(mesh.matrixWorld);
+            mesh.geometry.computeBoundingBox();
+            const box = mesh.geometry.boundingBox.clone().applyMatrix4(matrix);
+            for (const x of [box.min.x + .01, box.max.x - .01]) for (const z of [box.min.z + .01, box.max.z - .01])
+              result.coastalBuildings.push(box.min.y - height(pad, x, z));
+          }
+        }
+        for (const equipment of descendants.filter(object => ['pipe-gallery-v1', 'utility-skids-v1'].includes(object.userData.assetFamily))) {
+          const box = new THREE.Box3().setFromObject(equipment), pad = padFor(equipment);
+          const secondary = pad.name === 'district-secondary-quay';
+          (secondary ? result.secondaryEquipmentFamilies : result.coastalEquipmentFamilies).push(equipment.userData.assetFamily);
+          for (const x of [box.min.x + .001, box.max.x - .001]) for (const z of [box.min.z + .001, box.max.z - .001])
+            (secondary ? result.secondaryEquipment : result.coastalEquipment).push(box.min.y - height(pad, x, z));
         }
         for (const road of district.children.filter(object => object.name === 'district-access-road')) {
           const box = new THREE.Box3().setFromObject(road);
@@ -299,6 +458,59 @@ try {
             result.coastalRoads.push(box.min.y - height(inland, road.position.x, z));
           }
         }
+      }
+      {
+        const landscape = ground.getObjectByName('terminal-landscape-bands');
+        if (!landscape) throw new Error(`Missing landscape for ${port.id}`);
+        const heightAt = createTerminalGroundSampler(inland.geometry), edges = new Map();
+        const grounding = { meshes: 0, triangles: 0, vertices: 0, boundaryVertices: 0, exclusionHits: 0,
+          maxContactError: 0, maxRecordedRiseError: 0, minVertexGap: Infinity, maxVertexGap: -Infinity, minTriangleGap: Infinity,
+          minX: Infinity, maxX: -Infinity, minZ: Infinity, maxZ: -Infinity, clearance: landscape.userData.clearance };
+        const inverse = ground.matrixWorld.clone().invert();
+        landscape.traverse(mesh => {
+          if (!mesh.isMesh) return;
+          grounding.meshes++;
+          const position = mesh.geometry.attributes.position, rise = mesh.geometry.attributes.terrainRise;
+          if (!rise) throw new Error('Landscape must expose actual terrain rise');
+          const transform = new THREE.Matrix4().multiplyMatrices(inverse, mesh.matrixWorld), vertices = [];
+          for (let index = 0; index < position.count; index++) {
+            const p = new THREE.Vector3().fromBufferAttribute(position, index).applyMatrix4(transform);
+            const gap = p.y - heightAt(p.x, p.z);
+            vertices.push(p); grounding.vertices++;
+            grounding.minX = Math.min(grounding.minX, p.x); grounding.maxX = Math.max(grounding.maxX, p.x);
+            grounding.minZ = Math.min(grounding.minZ, p.z); grounding.maxZ = Math.max(grounding.maxZ, p.z);
+            grounding.minVertexGap = Math.min(grounding.minVertexGap, gap); grounding.maxVertexGap = Math.max(grounding.maxVertexGap, gap);
+            grounding.maxRecordedRiseError = Math.max(grounding.maxRecordedRiseError, Math.abs(gap - rise.getX(index)));
+            for (const rect of ground.userData.landscapeGrounding.excludedRects) {
+              if (p.x > rect.min[0] - .2 + .00002 && p.x < rect.max[0] + .2 - .00002 &&
+                  p.z > rect.min[1] - .2 + .00002 && p.z < rect.max[1] + .2 - .00002) grounding.exclusionHits++;
+            }
+          }
+          const indices = mesh.geometry.index?.array ?? vertices.map((_, index) => index);
+          for (let index = 0; index < indices.length; index += 3) {
+            const points = [vertices[indices[index]], vertices[indices[index + 1]], vertices[indices[index + 2]]];
+            grounding.triangles++;
+            const samples = [new THREE.Vector3().addVectors(points[0], points[1]).add(points[2]).multiplyScalar(1 / 3)];
+            for (let side = 0; side < 3; side++) {
+              const a = points[side], b = points[(side + 1) % 3];
+              const keys = [a.toArray().join(','), b.toArray().join(',')].sort(), key = keys.join('|');
+              const edge = edges.get(key);
+              if (edge) edge.count++;
+              else edges.set(key, { count: 1, points: [a, b] });
+              samples.push(new THREE.Vector3().addVectors(a, b).multiplyScalar(.5));
+            }
+            for (const p of samples) grounding.minTriangleGap = Math.min(grounding.minTriangleGap, p.y - heightAt(p.x, p.z));
+          }
+        });
+        for (const edge of edges.values()) {
+          if (edge.count > 2) throw new Error('Landscape contains a non-manifold edge');
+          if (edge.count !== 1) continue;
+          for (const p of edge.points) {
+            grounding.boundaryVertices++;
+            grounding.maxContactError = Math.max(grounding.maxContactError, Math.abs(p.y - heightAt(p.x, p.z)));
+          }
+        }
+        result.landscapeGrounding = grounding;
       }
       for (const object of ground.children.filter(item => item.name === 'landside-warehouse')) {
         const bounds = new THREE.Box3().setFromObject(object);
@@ -330,14 +542,31 @@ try {
     }
     return checks;
   });
+  report.checks.actualTerminalGround = groundChecks;
   assert.equal(groundChecks.length, 5);
   for (const check of groundChecks) {
-    assert.equal(check.surfaceMeshes, 4);
-    assert.equal(check.surfaceInstances, ['port-sines', 'port-barcelona'].includes(check.portId) ? 70 : 73);
+    assert.equal(check.surfaceMeshes, 3);
+    assert.equal(check.surfaceInstances, ['port-sines', 'port-barcelona'].includes(check.portId) ? 15 : 18);
+    const landscape = check.landscapeGrounding;
+    assert.ok(landscape.meshes > 0 && landscape.meshes <= 8);
+    assert.ok(landscape.triangles > 0 && landscape.triangles <= 12000);
+    assert.ok(landscape.boundaryVertices > 0);
+    assert.equal(landscape.clearance, .2); assert.equal(landscape.exclusionHits, 0);
+    assert.ok(landscape.minX >= -19.00002 && landscape.maxX <= 19.00002 && landscape.minZ >= -24.00002 && landscape.maxZ <= -4.39998);
+    assert.ok(landscape.maxContactError <= .00002, `${check.portId} landscape boundaries must meet rendered terrain`);
+    assert.ok(landscape.maxRecordedRiseError <= .00002);
+    assert.ok(landscape.minVertexGap >= -.00002 && landscape.maxVertexGap <= .22002);
+    assert.ok(landscape.minTriangleGap >= -.00402, `${check.portId} landscape faces must follow terrain within the declared fit tolerance`);
     if (check.portId === 'port-ain-sokhna') {
       assert.equal(check.coastalFoundations.length, 12); assert.equal(check.coastalBuildings.length, 24); assert.equal(check.coastalRoads.length, 39);
       for (const value of check.coastalFoundations) assert.ok(value.topGap > .01 && value.topGap < .02 && value.bottomGap < 0);
       for (const value of check.coastalBuildings) assert.ok(Math.abs(value) < 1e-6);
+      assert.deepEqual(check.coastalEquipmentFamilies.sort(), ['pipe-gallery-v1', 'utility-skids-v1', 'utility-skids-v1']);
+      assert.equal(check.coastalEquipment.length, 12);
+      for (const gap of check.coastalEquipment) assert.ok(Number.isFinite(gap) && Math.abs(gap) < 1e-6);
+      assert.deepEqual(check.secondaryEquipmentFamilies, ['utility-skids-v1']);
+      assert.equal(check.secondaryEquipment.length, 4);
+      for (const gap of check.secondaryEquipment) assert.ok(Number.isFinite(gap) && Math.abs(gap) < 1e-6);
       for (const value of check.coastalRoads) assert.ok(Math.abs(value) < 1e-6);
     } else assert.equal(check.coastalFoundations.length, 0);
     assert.equal(check.finiteGeometry, true);
@@ -348,7 +577,6 @@ try {
     assert.ok(Number.isFinite(check.quayJoinGap) && Math.abs(check.quayJoinGap) < 1e-6, `${check.portId} apron must meet actual main quay height`);
     assert.ok(check.groundMaxZ < -.5, `${check.portId} context must not extend into the working berth`);
   }
-  report.checks.actualTerminalGround = groundChecks;
   const instanceResources = await page.evaluate(async () => {
     const [{ MiniatureViews }, { portPlacement }, source, land] = await Promise.all([
       import('./miniatures.mjs'), import('./spatial-geometry.mjs'),
@@ -382,7 +610,7 @@ try {
   });
   assert.deepEqual(instanceResources.errors, []); assert.equal(instanceResources.contextLost, false);
   assert.ok(instanceResources.before >= 20); assert.equal(instanceResources.after, 0); assert.equal(instanceResources.repeatDisposeSurvivors, 0);
-  assert.equal(instanceResources.counts.length, 5); assert.ok(instanceResources.counts.every(value => value.surfaceBuffers === 4));
+  assert.equal(instanceResources.counts.length, 5); assert.ok(instanceResources.counts.every(value => value.surfaceBuffers === 3));
   report.checks.instanceGPUResources = instanceResources;
   report.checks.atlasGPUResources = await (async () => {
     const atlasContext = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -398,12 +626,13 @@ try {
       await atlasPage.waitForFunction(() => !!window.disposalAtlas);
           const result = await atlasPage.evaluate(() => {
             const world = window.disposalAtlas, renderer = world.renderer, gl = renderer.getContext(), buffers = new Map();
-            let instances = 0;
+            let instances = 0, attributes = 0;
             world.scene.traverse(object => {
               if (!object.isInstancedMesh) return;
               instances++; object.frustumCulled = false;
               for (const key of ['instanceMatrix', 'instanceColor']) {
                 const attribute = object[key]; if (!attribute) continue;
+                attributes++;
                 const previous = attribute.onUploadCallback;
                 attribute.onUpload(function () {
                   previous.call(this); buffers.set(gl.getParameter(gl.ARRAY_BUFFER_BINDING), { name: object.name, attribute: key });
@@ -419,14 +648,15 @@ try {
             const after = { buffers: [...buffers.keys()].filter(buffer => gl.isBuffer(buffer)).length, shadowTexture: gl.isTexture(shadowTexture) };
             world.dispose(); window.cityFramework.dispose();
             const repeat = { buffers: [...buffers.keys()].filter(buffer => gl.isBuffer(buffer)).length, shadowTexture: gl.isTexture(shadowTexture) };
-            const result = { instances, trackedBuffers: buffers.size, before, after, repeat, contextLost: gl.isContextLost(),
+            const result = { instances, attributes, trackedBuffers: buffers.size, before, after, repeat, contextLost: gl.isContextLost(),
               disposed: world.disposed, rendererDisposed: world.metrics.rendererDisposed, listeners: world.metrics.listeners,
               survivingAttributes: [...buffers.entries()].filter(([buffer]) => gl.isBuffer(buffer)).map(([, value]) => value) };
             renderer.forceContextLoss();
             return result;
           });
 
-      assert.ok(result.before.buffers > 0); assert.equal(result.trackedBuffers, result.instances);
+      report.checks.atlasGPUResources = result;
+      assert.ok(result.before.buffers > 0); assert.equal(result.trackedBuffers, result.attributes);
       assert.equal(result.before.shadowTexture, true); assert.equal(result.contextLost, false);
       assert.equal(result.disposed, true); assert.equal(result.rendererDisposed, true); assert.equal(result.listeners, 0);
       assert.equal(result.after.buffers, 0); assert.equal(result.after.shadowTexture, false);
@@ -520,9 +750,11 @@ try {
     const camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
     camera.position.set(3, 3, 4); camera.lookAt(0, 0, 0); camera.updateMatrixWorld(true);
     let shader;
-    const compile = water.material.onBeforeCompile;
-    water.material.onBeforeCompile = value => { shader = value; compile(value); };
     const reflection = waterReflection(water), target = new THREE.WebGLRenderTarget(128, 96);
+    const compile = water.material.onBeforeCompile;
+    water.material.onBeforeCompile = (value, activeRenderer) => {
+      compile.call(water.material, value, activeRenderer); shader = value;
+    };
     const render = renderer.render.bind(renderer);
     let reflectionTarget, calls = 0, waterExcluded = true;
     renderer.render = (scene, camera) => {
@@ -585,9 +817,11 @@ try {
   const preview = '#inspector canvas[data-model-kind=vessel]';
   await capture(frame('shipment-tracking-declaration', 'shipment-026', 0), 'shipment');
   const atZero = await pixels(preview);
+  report.checks.previewCameraMotion = { insetZero: await assertPreviewCameraMotion(0) };
   await page.locator(preview).screenshot({ path: path.join(output, 'ship-closeup.png') });
   await assertVesselPresence();
   await capture(frame('shipment-tracking-declaration', 'shipment-026', 12), 'shipment-orbit');
+  report.checks.previewCameraMotion.insetLater = await assertPreviewCameraMotion(12);
   assert.notEqual(await pixels(preview), atZero, 'Different camera times must change actual model pixels');
   await capture(frame('shipment-tracking-declaration', 'shipment-026', 0), 'shipment-repeat');
   assert.equal(await pixels(preview), atZero, 'Frozen camera time must reproduce model pixels');
@@ -689,8 +923,13 @@ try {
   });
   assert.equal(sourceUnobstructed, true, 'The background scene must never intercept or cover source content');
   const storyStartPixels = await pixels(storyPreview);
+  report.checks.previewCameraMotion.harborZero = await assertPreviewCameraMotion(0);
   await capture(frame('presentation-evidence-journey', 'shipment-026', 12), 'story-evidence-later');
+  report.checks.previewCameraMotion.harborLater = await assertPreviewCameraMotion(12);
   assert.notEqual(await pixels(storyPreview), storyStartPixels);
+  await capture(frame('presentation-evidence-journey', 'shipment-026', Math.PI / .18), 'story-evidence-wide');
+  report.checks.previewCameraMotion.harborWide = await assertPreviewCameraMotion(Math.PI / .18);
+  assert.ok(report.checks.previewCameraMotion.harborWide.every(camera => camera.zoomFactor === .975));
   await capture(frame('presentation-evidence-journey', 'shipment-026'), 'story-evidence-repeat');
   assert.equal(await pixels(storyPreview), storyStartPixels, 'Actual 3D canvas must repeat exactly at time zero');
   const hiddenAtlasRenders = (await page.evaluate(() => window.cityFramework.getState())).renderCount;

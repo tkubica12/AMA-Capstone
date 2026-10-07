@@ -1,0 +1,220 @@
+{
+  "status": "CAPTURED_PHYSICAL_GUARDS_PASS_AWAITING_INDEPENDENT_VISUAL_REVIEW",
+  "savedAt": "2026-10-06T04:59:41.340Z",
+  "accepted": false,
+  "productionChanged": false,
+  "scope": "Supplemental same-brief implementation experiment. Original canonical run remains CAPPED / ELAPSED_LIMIT.",
+  "baseline": {
+    "checkpoint": "20261006-stable-preview-tiles",
+    "commit": "16434ce174adec5111085e20f2187f74c5871bf3",
+    "packageManifestSha256": "f2dce77bd1a51605b9dcf874ffde2f97f6719cb45d175dfe0db0af2eef4eed26"
+  },
+  "provenance": "Each deployable artifact has an actual complete file manifest. Inherited build.json describes the baseline, not the injected candidate; artifact-files.json is the authoritative identity for each rendered variant.",
+  "mapping": {
+    "A": "sonnet",
+    "B": "control",
+    "C": "sol"
+  },
+  "captures": {
+    "comparisonImages": 39,
+    "initialControlImages": 13,
+    "componentPixels": [
+      1920,
+      1440
+    ],
+    "applicationPixels": [
+      3840,
+      2160
+    ],
+    "comparison": "comparison\\report.json",
+    "physical": "physical\\report.json",
+    "cropCheck": "crop-check\\report.json",
+    "initialControl": "initial-control\\report.json"
+  },
+  "observed": [
+    "All three variants loaded and rendered without captured browser errors.",
+    "Detailed/coarse finite attributes, normals, indices, footprint and upper bound guards passed.",
+    "Original coarse model signatures and final scale/lift identical.",
+    "Receiving and named glazing geometry/attachments identical; material signatures retained but not required identical because detailed paint changes are allowed.",
+    "Closed/loading frozen0/12/0 repeat pixels exact within each variant.",
+    "Actual mooring-point nearest triangle distance and symmetric waterline-section ray guards passed for both states and every variant.",
+    "Parent inspected baseline native route/installation/Story crops; each contains the intended ship without a missed-subject crop."
+  ],
+  "guardClarification": "Before the full comparison, the receiving/glazing equality guard was limited to geometry and transforms, excluding material signatures. The brief allows material changes. The original executed initial-control adapter remains untouched; the full comparison retains its exact executed adapter.",
+  "costs": [
+    {
+      "id": "control",
+      "frames": [
+        {
+          "file": "component-closed-quarter-0.png",
+          "draws": 66,
+          "triangles": 5768
+        },
+        {
+          "file": "component-closed-quarter-12.png",
+          "draws": 66,
+          "triangles": 5768
+        },
+        {
+          "file": "component-closed-quarter-repeat.png",
+          "draws": 66,
+          "triangles": 5768
+        },
+        {
+          "file": "component-closed-beam.png",
+          "draws": 66,
+          "triangles": 5768
+        },
+        {
+          "file": "component-closed-aft.png",
+          "draws": 66,
+          "triangles": 5768
+        },
+        {
+          "file": "component-loading-quarter-0.png",
+          "draws": 75,
+          "triangles": 6508
+        },
+        {
+          "file": "component-loading-quarter-12.png",
+          "draws": 75,
+          "triangles": 6508
+        },
+        {
+          "file": "component-loading-quarter-repeat.png",
+          "draws": 75,
+          "triangles": 6508
+        },
+        {
+          "file": "component-loading-beam.png",
+          "draws": 75,
+          "triangles": 6508
+        },
+        {
+          "file": "component-loading-aft.png",
+          "draws": 75,
+          "triangles": 6508
+        }
+      ]
+    },
+    {
+      "id": "sol",
+      "frames": [
+        {
+          "file": "component-closed-quarter-0.png",
+          "draws": 82,
+          "triangles": 6090
+        },
+        {
+          "file": "component-closed-quarter-12.png",
+          "draws": 82,
+          "triangles": 6090
+        },
+        {
+          "file": "component-closed-quarter-repeat.png",
+          "draws": 82,
+          "triangles": 6090
+        },
+        {
+          "file": "component-closed-beam.png",
+          "draws": 82,
+          "triangles": 6090
+        },
+        {
+          "file": "component-closed-aft.png",
+          "draws": 82,
+          "triangles": 6090
+        },
+        {
+          "file": "component-loading-quarter-0.png",
+          "draws": 91,
+          "triangles": 6830
+        },
+        {
+          "file": "component-loading-quarter-12.png",
+          "draws": 91,
+          "triangles": 6830
+        },
+        {
+          "file": "component-loading-quarter-repeat.png",
+          "draws": 91,
+          "triangles": 6830
+        },
+        {
+          "file": "component-loading-beam.png",
+          "draws": 91,
+          "triangles": 6830
+        },
+        {
+          "file": "component-loading-aft.png",
+          "draws": 91,
+          "triangles": 6830
+        }
+      ]
+    },
+    {
+      "id": "sonnet",
+      "frames": [
+        {
+          "file": "component-closed-quarter-0.png",
+          "draws": 40,
+          "triangles": 7392
+        },
+        {
+          "file": "component-closed-quarter-12.png",
+          "draws": 40,
+          "triangles": 7392
+        },
+        {
+          "file": "component-closed-quarter-repeat.png",
+          "draws": 40,
+          "triangles": 7392
+        },
+        {
+          "file": "component-closed-beam.png",
+          "draws": 40,
+          "triangles": 7392
+        },
+        {
+          "file": "component-closed-aft.png",
+          "draws": 40,
+          "triangles": 7392
+        },
+        {
+          "file": "component-loading-quarter-0.png",
+          "draws": 51,
+          "triangles": 8016
+        },
+        {
+          "file": "component-loading-quarter-12.png",
+          "draws": 51,
+          "triangles": 8016
+        },
+        {
+          "file": "component-loading-quarter-repeat.png",
+          "draws": 51,
+          "triangles": 8016
+        },
+        {
+          "file": "component-loading-beam.png",
+          "draws": 51,
+          "triangles": 8016
+        },
+        {
+          "file": "component-loading-aft.png",
+          "draws": 51,
+          "triangles": 8016
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Both workers exceeded the25minute initial attempt target; explicit failed timing outcomes retained in builder reports.",
+    "One attempt per model is not a general model ranking. Actual token cost not measured.",
+    "Per-render call/triangle counts are not moving frame times, whole-frame GPU cost or comfort evidence.",
+    "Physical checks are bounded observations, not complete fabrication/watertightness certification.",
+    "Fresh Opus5.5 reviewer is in progress. Its eventual original result will be sealed separately, never backfilled into this archive.",
+    "Full56frames/20views, integrated lifecycle/disposal, motion and promotion/source proof remain NOT_RUN for candidates.",
+    "No candidate promotion, reference parity, human approval or completion claimed."
+  ]
+}

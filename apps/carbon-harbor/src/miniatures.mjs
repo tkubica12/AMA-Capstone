@@ -4,6 +4,8 @@ import { WATER_LEVEL, VESSEL_DRAFT } from './vessel-contract.mjs';
 import { terminalGround } from './terminal-ground.mjs';
 import { packPreviewTiles } from './preview-layout.mjs';
 import { waterReflection } from './water-reflection.mjs';
+import { previewCameraMotion } from './motion.mjs';
+import { portPreviewEnvelope } from './preview-envelope.mjs';
 
 function release(scene) {
   const geometries = new Set(), materials = new Set();
@@ -81,7 +83,9 @@ export class MiniatureViews {
       scene.add(terminalGround(id));
     } else throw new Error(`Unknown miniature kind ${kind}`);
     const water = ocean(); scene.add(model, water); scene.updateMatrixWorld(true);
-    const bounds = new THREE.Box3().setFromObject(model), sphere = bounds.getBoundingSphere(new THREE.Sphere());
+    const actualBounds = new THREE.Box3().setFromObject(model);
+    const bounds = kind === 'port' ? portPreviewEnvelope(THREE, id, actualBounds) : actualBounds;
+    const sphere = bounds.getBoundingSphere(new THREE.Sphere());
     const corners = [];
     for (const x of [bounds.min.x, bounds.max.x]) for (const y of [bounds.min.y, bounds.max.y]) for (const z of [bounds.min.z, bounds.max.z]) corners.push(new THREE.Vector3(x, y, z));
     const entry = { scene, model, water, sun, target: sphere.center, radius: sphere.radius, corners, camera: new THREE.PerspectiveCamera(34, 1, .05, 500) };
@@ -161,17 +165,18 @@ export class MiniatureViews {
           const fov = THREE.MathUtils.degToRad(rig.camera.fov);
           const halfAngle = Math.atan(Math.tan(fov / 2) * Math.min(1, rig.camera.aspect));
           const distance = rig.radius / Math.sin(halfAngle) * 1.04;
-          const theta = harbor ? -.55 + Math.sin(this.time * .14) * .12 : -.9 + Math.sin(this.time * .14) * .28;
+          const { theta, zoomFactor } = previewCameraMotion(this.time, harbor);
           const elevation = harbor ? .32 : .54, horizontal = harbor ? Math.sqrt(1 - elevation ** 2) : .84;
           rig.camera.position.copy(rig.target).add(new THREE.Vector3(Math.sin(theta) * distance * horizontal, distance * elevation, Math.cos(theta) * distance * horizontal));
           rig.camera.lookAt(rig.target); rig.camera.updateMatrixWorld();
           const projected = rig.corners.map(corner => corner.clone().project(rig.camera));
           const xExtent = Math.max(...projected.map(point => Math.abs(point.x))), yExtent = Math.max(...projected.map(point => Math.abs(point.y)));
-          rig.camera.zoom = harbor ? Math.min(2.4, .55 / xExtent, .82 / yExtent) : Math.min(2, .87 / Math.max(xExtent, yExtent));
+          const fitZoom = harbor ? Math.min(2.4, .55 / xExtent, .82 / yExtent) : Math.min(2, .87 / Math.max(xExtent, yExtent));
+          rig.camera.zoom = fitZoom * zoomFactor;
           if (harbor) rig.camera.setViewOffset(width, height, -width * .19, -height * .05, width, height);
           else rig.camera.updateProjectionMatrix();
           entry.camera = { kind: canvas.dataset.modelKind, id: canvas.dataset.modelId, framing: harbor ? 'harbor' : 'inset',
-            position: rig.camera.position.toArray(), target: rig.target.toArray(), zoom: rig.camera.zoom, fov: rig.camera.fov,
+            position: rig.camera.position.toArray(), target: rig.target.toArray(), zoom: rig.camera.zoom, fitZoom, zoomFactor, fov: rig.camera.fov,
             aspect: rig.camera.aspect, view: rig.camera.view?.enabled ? { ...rig.camera.view } : null, time: this.time };
           rig.water.userData.time.value = this.time;
           this.renderer.setViewport(0, y, width, height); this.renderer.setScissor(0, y, width, height);

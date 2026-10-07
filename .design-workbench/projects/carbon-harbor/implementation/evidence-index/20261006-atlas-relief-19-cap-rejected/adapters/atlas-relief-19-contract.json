@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2026-10-06T09:52:00Z",
+  "scope": "One supplemental structural terrain diagnostic; no canonical acceptance change",
+  "baseline": "20261006-atlas-rock-surfaces",
+  "baselineArtifactManifestSha256": "0249e729d820383ba9bc4dbaa48ffc830ec1104f14a14afb91ddf452df3c1e48",
+  "hypothesis": "The dominant molded/ribbed terrain remains after the mask-gradient ablation. Recover intermediate-scale geographic landform variation by reducing Gaussian smoothing of the SAME retained regional DEM tiles, not by adding uniform shader grain or invented geological detail.",
+  "allowed": ["Regional derived grid Gaussian sigma0.0375degrees radius0.15degrees instead of0.0625/0.2", "Corresponding honest provenance metadata", "Regenerated terrain binary and build metadata"],
+  "unchanged": ["All runtime code including source17 material and motion/relief functions", "Same308retainedzoom7Terrariumtiles and0.05degree nearest-pixel sampling", "Samebasegrid and1degree regional edge blend", "Existing1.2maximumedge/.018height-error/500000perpolygonvertex limits", "Strict600000precliptriangleceiling plus600000postclipterraintriangleceiling", "Heightbelow2worldunits,coast taper andportfoundationflattening", "NaturalEarthcoastpolygons,waterwaydata/clipping/picking", "All entityplacements,cameras,lights,vessels,water,UI andfunctional thresholds"],
+  "preflight": ["Verify all308tilehashes from pinned0010578d466f434215d4821431089b6a7d00ff1d354f7dde19a5166100b693ae manifest", "Reproduce every original651321smoothedgridvalue before producing the newgrid", "Regenerate with exact existing terrain pipeline", "Reject on triangle/height/topology boundary/foundation failure; no automatic parameter backoff or cap change", "Retain originalfailedbuild/report if any"],
+  "diagnostic": {
+    "candidateCount": 1,
+    "css": [1920, 1080],
+    "dpr": 2,
+    "pixels": [3840, 2160],
+    "scenarios": ["world-approved-overview", "route-simulation-keyframes", "world-port-angle"],
+    "times": [0, 12, 0],
+    "untouchedControl": "Evidence harbor, all nonterrain geometry and entity transforms stay identical; atlas terrain geometry and its derivative shading are intentionally changed.",
+    "decision": "A fresh image-only critic must see an application-scale structural/material gain without distracting ruggedness, geometry/readability regressions or merely extra noise. Component success still requires full56/20/preview, moving-camera inspection and separate nativeDPR2 profiling before promotion."
+  },
+  "limits": {
+    "preflightStop": "2026-10-06T10:25:00Z",
+    "diagnosticStop": "2026-10-06T11:00:00Z",
+    "allWorkStop": "2026-10-07T07:00:00Z"
+  },
+  "retention": "All raw originals local-only; only inventory/reports/failures in Git unless promoted. No remote fetch or package install.",
+  "acceptance": "Illustrative modified DEM, not surveyed geography or engineering/navigation accuracy; AI-only, reference4K intent and human approval remain unmet."
+}

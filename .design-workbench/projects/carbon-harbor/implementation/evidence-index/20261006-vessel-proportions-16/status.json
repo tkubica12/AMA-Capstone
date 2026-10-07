@@ -1,0 +1,66 @@
+{
+  "savedAt": "2026-10-06T06:50:59.901Z",
+  "accepted": false,
+  "status": "COMPONENT_REVIEWED_NOT_INTEGRATED",
+  "scope": "New explicit supplemental proportion hypothesis. Canonical run still CAPPED; no acceptance/calibration change.",
+  "previousCheckpoint": "20261006-hero-vessel",
+  "previousManifestSha256": "f058ae233ec1df5181e4dd3fdc6b87af522ee07d80692ca93efce4f374857513",
+  "previousEntriesVerified": 319,
+  "hypothesis": "Detailed dry-deck rise exactly.13 and coherent.72 accommodation compression; waterline, underwater hull, envelope and coarse model unchanged.",
+  "tested": {
+    "variants": 2,
+    "originalImages": 26,
+    "componentPixels": [
+      1920,
+      1440
+    ],
+    "appPixels": [
+      3840,
+      2160
+    ],
+    "exactFrozenRepeats": 4,
+    "realPortConfigurations": 40,
+    "actualMooringFittingsPerState": 4,
+    "bothLoadingStates": true,
+    "invariants": [
+      "Coarse complete census exact.",
+      "Receiving assembly actual vertices move only by prescribed.13, with unchanged materials.",
+      "Glazing geometry and actual instance transforms relative to original bridge remain coherent.",
+      "Underwater/boot meshes exact; outward finite unit hull normals, nondegenerate faces, exact seams and closed keel.",
+      "Actual fixed-height mooring points meet bitt geometry; real port curves use those prescribed local points and actual vessel transforms.",
+      "Waterline cross-sections exactly retained; all20actualport configurations pervariant retain outlet alignment, open aperture, recessed cargo, quay/fender/bollard support."
+    ]
+  },
+  "visual": {
+    "original": "critique\\original.json",
+    "mapping": {
+      "A": "candidate16",
+      "B": "source15"
+    },
+    "preferred": "A",
+    "improvement": "small",
+    "applicationScaleImprovement": true,
+    "conceptIntentReached": false,
+    "preferredHasMaterialVisualRegression": false
+  },
+  "builder": {
+    "model": "claude-sonnet-5.5",
+    "start": "2026-10-06T06:22:37Z",
+    "end": "2026-10-06T06:32:15.2255662Z",
+    "withinTimeBox": true,
+    "scope": "One coherent bounded build, no worker GPU jobs;47CPU checks are builder evidence, separately supplemented by parent actual component/port tests.",
+    "failedAttempts": "cpu-check.mjs initial run: 4 failures were test-harness false positives (top-cap faces in outward test, float32 tolerance 1e-9, port stub missing position, expectation of 4 mooring lines); fixed in the test only, runtime unchanged.",
+    "limitation": "This shorter task is not controlled against the earlier broad same-brief model experiment. No universal model-speed or token-cost ranking."
+  },
+  "reviewer": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "high",
+    "fresh": true,
+    "packetImages": 21
+  },
+  "retentionCorrection": "First retainer stopped before staging:22inspectedFiles versus21expected. Reviewer truthfully included packet.json plus all21PNGs. Retry requires the exact21PNG filename set, not total inspected resource count. Original critic and first retainer preserved unchanged.",
+  "fullIntegration": "NOT_RUN",
+  "movingPerformance": "NOT_RUN",
+  "productionChanged": false,
+  "limitation": "Native component construction and physical checks do not establish complete-view quality, motion comfort, performance parity or human acceptance. Source15 remains live."
+}

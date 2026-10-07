@@ -1,0 +1,2550 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-10-07T05:24:00.974Z",
+  "variants": [
+    {
+      "id": "control",
+      "files": [
+        {
+          "path": "app.mjs",
+          "sha256": "211b18ccb22e597f1925a71ce674470a9083284a33b48073de8369635a9abc09"
+        },
+        {
+          "path": "berth-detail.mjs",
+          "sha256": "68cec7e986245451a7c93ebb804203cd407e2bd60dd24d3c078b5b2461705850"
+        },
+        {
+          "path": "build.json",
+          "sha256": "ce353abbacef5c633ddc8326c85798696c5470ef7c1bb96ddf944d465c742924"
+        },
+        {
+          "path": "coastal-district.mjs",
+          "sha256": "a5b61bc545f8b2d27228798cd058dc87979f28d11770b3e4d900d8ff8f19f5c4"
+        },
+        {
+          "path": "data\\elevation-regional-source.json",
+          "sha256": "59a912e95b42c8de44472b6c3273d73ede3a9fe95de2211ef93687564f9a51cc"
+        },
+        {
+          "path": "data\\elevation-source.json",
+          "sha256": "1d74296877b98474642ab6a5f16962832b0ed969ecec09400479d67499d0046f"
+        },
+        {
+          "path": "data\\geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data\\land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data\\scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data\\scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "data\\terrain.bin",
+          "sha256": "1fd6e43cfd5713b4f160ce92678a8750f57a99fe56735b775e459ae64764cbe9"
+        },
+        {
+          "path": "data\\waterways-source.json",
+          "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+        },
+        {
+          "path": "data\\waterways.json",
+          "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+        },
+        {
+          "path": "elevation-grid.json",
+          "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+        },
+        {
+          "path": "elevation-regional-grid.json",
+          "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+        },
+        {
+          "path": "elevation.mjs",
+          "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+        },
+        {
+          "path": "facade-fixtures.mjs",
+          "sha256": "3a3256cecb7a2f6cf00695dfa53d57c1a7e5bdba263aa16befe490f8cafc1451"
+        },
+        {
+          "path": "hero-vessel.mjs",
+          "sha256": "37ed5990aef8552ec13f272599912d2b04afc3c2240514d5539b4c55266840c7"
+        },
+        {
+          "path": "index.html",
+          "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+        },
+        {
+          "path": "industrial-fixtures.mjs",
+          "sha256": "5b3e1ba4e78b960b4020eb415e5b56386cada0a6fa68865e30909394c5a513e6"
+        },
+        {
+          "path": "mesh-topology.mjs",
+          "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+        },
+        {
+          "path": "miniatures.mjs",
+          "sha256": "7fbe9c64971e5ec6ba1c5d21dfbe1803c9852971b6784808d8ba362d9663df2c"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "95bc4c7d41c04e83848d4e8380809c35740175a74ce38757127e6a7dfc0e15a0"
+        },
+        {
+          "path": "preview-layout.mjs",
+          "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+        },
+        {
+          "path": "roof-fixtures.mjs",
+          "sha256": "1d4340ed061d29aa90696a827803ff13a369cb347faa8a378896600705084c1f"
+        },
+        {
+          "path": "spatial-geometry.mjs",
+          "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+        },
+        {
+          "path": "terminal-ground.mjs",
+          "sha256": "e22a2bfd4c3feb18e8b29f60186efacbb779c8394701620e45dc39436a4a5ecd"
+        },
+        {
+          "path": "terrain-data.mjs",
+          "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+        },
+        {
+          "path": "unavailable-world.mjs",
+          "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+        },
+        {
+          "path": "vendor\\BufferGeometryUtils.js",
+          "sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595"
+        },
+        {
+          "path": "vendor\\Reflector.js",
+          "sha256": "57836df976f02a474b2dcfbb6609bca8bde0ccc6e77159ad8e418fa11c065d3b"
+        },
+        {
+          "path": "vendor\\THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor\\labels.mjs",
+          "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+        },
+        {
+          "path": "vendor\\lines\\Line2.js",
+          "sha256": "69dd2120d4df14208796acf199f80a64d37e042cfa65dc2b98286694b2954194"
+        },
+        {
+          "path": "vendor\\lines\\LineGeometry.js",
+          "sha256": "b7ec6b0011e3b09dc72e17cfd8e8945295cb2bc8c8aa9aa19e47119680bdad7e"
+        },
+        {
+          "path": "vendor\\lines\\LineMaterial.js",
+          "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+        },
+        {
+          "path": "vendor\\lines\\LineSegments2.js",
+          "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+        },
+        {
+          "path": "vendor\\lines\\LineSegmentsGeometry.js",
+          "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+        },
+        {
+          "path": "vendor\\three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor\\three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "vessel-contract.mjs",
+          "sha256": "d3f7f36d93a8fc066c71346bc4728e69fd4f8a9538365e0c37f9ab08d483dd10"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+        },
+        {
+          "path": "water-reflection.mjs",
+          "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+        },
+        {
+          "path": "waterway-geometry.mjs",
+          "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "c968bc8bd0291cb7022cb1b2deff24062413e64269a2d6bcc00da2e4d865a29c"
+        }
+      ],
+      "frames": [
+        {
+          "file": "world-approved-overview.png",
+          "sha256": "5d3e4474d6847ec6b73acb2c05926908b9437ccdcfc1c1d4f4caded4ef6f83a2",
+          "pixelSha256": "1fa359bfcaceace1d988449164cd15ffe2acfe71986625158b9041c90f4f38cc",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9230282530347753,
+                2.6974336437005206,
+                2.4943386678753883
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 1.1903908378498955,
+              "fitZoom": 1.1903908378498955,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": null,
+          "triangles": 612199
+        },
+        {
+          "file": "world-approved-overview-repeat.png",
+          "sha256": "5d3e4474d6847ec6b73acb2c05926908b9437ccdcfc1c1d4f4caded4ef6f83a2",
+          "pixelSha256": "1fa359bfcaceace1d988449164cd15ffe2acfe71986625158b9041c90f4f38cc",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9230282530347753,
+                2.6974336437005206,
+                2.4943386678753883
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 1.1903908378498955,
+              "fitZoom": 1.1903908378498955,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": null,
+          "triangles": 612199
+        },
+        {
+          "file": "world-port-angle.png",
+          "sha256": "4bba2c684fe5476874bdbf6cc137e1802469c31be09687362dfca5ddcdc990e1",
+          "pixelSha256": "9cc1ee78e2246052bf6dc308ea4bd1f8fce87182fdb14c86f59af54b7d6e6a5f",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-sines",
+              "framing": "inset",
+              "position": [
+                -7.882446957254518,
+                7.420430481083358,
+                6.428885399607596
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.17376056887209423
+              ],
+              "zoom": 0.953864499460873,
+              "fitZoom": 0.953864499460873,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-barcelona",
+              "framing": "inset",
+              "position": [
+                -7.742364356866664,
+                7.150218166989683,
+                6.317722691277077
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.17376056887209423
+              ],
+              "zoom": 0.9430118285505483,
+              "fitZoom": 0.9430118285505483,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.9601425111566995,
+                6.5082679229304246,
+                6.134489668235696
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9370581235725907,
+              "fitZoom": 0.9370581235725907,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.111539062786005,
+                6.787765318744275,
+                6.257130574666431
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6137605884671212
+              ],
+              "zoom": 0.9516785451385628,
+              "fitZoom": 0.9516785451385628,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.298893763978122,
+                5.965597327672514,
+                5.609754965902842
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9788552415025571,
+              "fitZoom": 0.9788552415025571,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": null,
+          "triangles": 574825
+        },
+        {
+          "file": "world-port-angle-repeat.png",
+          "sha256": "4bba2c684fe5476874bdbf6cc137e1802469c31be09687362dfca5ddcdc990e1",
+          "pixelSha256": "9cc1ee78e2246052bf6dc308ea4bd1f8fce87182fdb14c86f59af54b7d6e6a5f",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-sines",
+              "framing": "inset",
+              "position": [
+                -7.882446957254518,
+                7.420430481083358,
+                6.428885399607596
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.17376056887209423
+              ],
+              "zoom": 0.953864499460873,
+              "fitZoom": 0.953864499460873,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-barcelona",
+              "framing": "inset",
+              "position": [
+                -7.742364356866664,
+                7.150218166989683,
+                6.317722691277077
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.17376056887209423
+              ],
+              "zoom": 0.9430118285505483,
+              "fitZoom": 0.9430118285505483,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.9601425111566995,
+                6.5082679229304246,
+                6.134489668235696
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9370581235725907,
+              "fitZoom": 0.9370581235725907,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.111539062786005,
+                6.787765318744275,
+                6.257130574666431
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6137605884671212
+              ],
+              "zoom": 0.9516785451385628,
+              "fitZoom": 0.9516785451385628,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.298893763978122,
+                5.965597327672514,
+                5.609754965902842
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9788552415025571,
+              "fitZoom": 0.9788552415025571,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": null,
+          "triangles": 574825
+        },
+        {
+          "file": "world-reverse-installation.png",
+          "sha256": "201a531b62dacfffdfead28a8e1059ab6d010b4f111a3f066186ae316a60fc4a",
+          "pixelSha256": "98d42cf51a857fdc276a6d164b6a93550d6420fd629db9268432dfd35196f920",
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.946453037163088,
+                6.652283274845056,
+                6.228626367156453
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.7162605860829354
+              ],
+              "zoom": 0.9532639620126954,
+              "fitZoom": 0.9532639620126954,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.9601425111566995,
+                6.5082679229304246,
+                6.134489668235696
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9370581235725907,
+              "fitZoom": 0.9370581235725907,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.111539062786005,
+                6.787765318744275,
+                6.257130574666431
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6137605884671212
+              ],
+              "zoom": 0.9516785451385628,
+              "fitZoom": 0.9516785451385628,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.286504859263559,
+                6.110680024830289,
+                5.704923733067836
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.7162605860829354
+              ],
+              "zoom": 0.951780231437078,
+              "fitZoom": 0.951780231437078,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": null,
+          "triangles": 545097
+        },
+        {
+          "file": "world-reverse-installation-repeat.png",
+          "sha256": "201a531b62dacfffdfead28a8e1059ab6d010b4f111a3f066186ae316a60fc4a",
+          "pixelSha256": "98d42cf51a857fdc276a6d164b6a93550d6420fd629db9268432dfd35196f920",
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.946453037163088,
+                6.652283274845056,
+                6.228626367156453
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.7162605860829354
+              ],
+              "zoom": 0.9532639620126954,
+              "fitZoom": 0.9532639620126954,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.9601425111566995,
+                6.5082679229304246,
+                6.134489668235696
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9370581235725907,
+              "fitZoom": 0.9370581235725907,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.111539062786005,
+                6.787765318744275,
+                6.257130574666431
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6137605884671212
+              ],
+              "zoom": 0.9516785451385628,
+              "fitZoom": 0.9516785451385628,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.286504859263559,
+                6.110680024830289,
+                5.704923733067836
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.7162605860829354
+              ],
+              "zoom": 0.951780231437078,
+              "fitZoom": 0.951780231437078,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": null,
+          "triangles": 545097
+        },
+        {
+          "file": "route-simulation-keyframes.png",
+          "sha256": "d0f442daf8158f296d16e2bc7e503fdd887b08b6a845e0f51d1ccc45b9160546",
+          "pixelSha256": "a6e7e9b685a9da98849114fef1884ca6d8ded0cc6f5b0df8bb0647d1ad069251",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9230282530347753,
+                2.6974336437005206,
+                2.4943386678753883
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 1.1903908378498955,
+              "fitZoom": 1.1903908378498955,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": null,
+          "triangles": 619839
+        },
+        {
+          "file": "route-simulation-keyframes-repeat.png",
+          "sha256": "d0f442daf8158f296d16e2bc7e503fdd887b08b6a845e0f51d1ccc45b9160546",
+          "pixelSha256": "a6e7e9b685a9da98849114fef1884ca6d8ded0cc6f5b0df8bb0647d1ad069251",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9230282530347753,
+                2.6974336437005206,
+                2.4943386678753883
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 1.1903908378498955,
+              "fitZoom": 1.1903908378498955,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": null,
+          "triangles": 619839
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "candidate",
+      "files": [
+        {
+          "path": "app.mjs",
+          "sha256": "3e1b117e05bfb097b991c617530c9ac57910f8fa03a7207d3e8b367c4f83e9b6"
+        },
+        {
+          "path": "berth-detail.mjs",
+          "sha256": "68cec7e986245451a7c93ebb804203cd407e2bd60dd24d3c078b5b2461705850"
+        },
+        {
+          "path": "build.json",
+          "sha256": "486979b91e632ee2c34e426326a24008762c921a5d25998f7963ef9dc84f9cc1"
+        },
+        {
+          "path": "coastal-district.mjs",
+          "sha256": "a5b61bc545f8b2d27228798cd058dc87979f28d11770b3e4d900d8ff8f19f5c4"
+        },
+        {
+          "path": "data\\elevation-regional-source.json",
+          "sha256": "59a912e95b42c8de44472b6c3273d73ede3a9fe95de2211ef93687564f9a51cc"
+        },
+        {
+          "path": "data\\elevation-source.json",
+          "sha256": "1d74296877b98474642ab6a5f16962832b0ed969ecec09400479d67499d0046f"
+        },
+        {
+          "path": "data\\geography-source.json",
+          "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+        },
+        {
+          "path": "data\\land.json",
+          "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+        },
+        {
+          "path": "data\\scenarios.json",
+          "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+        },
+        {
+          "path": "data\\scene.json",
+          "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+        },
+        {
+          "path": "data\\terrain.bin",
+          "sha256": "1fd6e43cfd5713b4f160ce92678a8750f57a99fe56735b775e459ae64764cbe9"
+        },
+        {
+          "path": "data\\waterways-source.json",
+          "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+        },
+        {
+          "path": "data\\waterways.json",
+          "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+        },
+        {
+          "path": "elevation-grid.json",
+          "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+        },
+        {
+          "path": "elevation-regional-grid.json",
+          "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+        },
+        {
+          "path": "elevation.mjs",
+          "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+        },
+        {
+          "path": "facade-fixtures.mjs",
+          "sha256": "3a3256cecb7a2f6cf00695dfa53d57c1a7e5bdba263aa16befe490f8cafc1451"
+        },
+        {
+          "path": "hero-vessel.mjs",
+          "sha256": "37ed5990aef8552ec13f272599912d2b04afc3c2240514d5539b4c55266840c7"
+        },
+        {
+          "path": "index.html",
+          "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+        },
+        {
+          "path": "industrial-fixtures.mjs",
+          "sha256": "5b3e1ba4e78b960b4020eb415e5b56386cada0a6fa68865e30909394c5a513e6"
+        },
+        {
+          "path": "mesh-topology.mjs",
+          "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+        },
+        {
+          "path": "miniatures.mjs",
+          "sha256": "7fbe9c64971e5ec6ba1c5d21dfbe1803c9852971b6784808d8ba362d9663df2c"
+        },
+        {
+          "path": "model.mjs",
+          "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+        },
+        {
+          "path": "motion.mjs",
+          "sha256": "95bc4c7d41c04e83848d4e8380809c35740175a74ce38757127e6a7dfc0e15a0"
+        },
+        {
+          "path": "preview-layout.mjs",
+          "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+        },
+        {
+          "path": "roof-fixtures.mjs",
+          "sha256": "1d4340ed061d29aa90696a827803ff13a369cb347faa8a378896600705084c1f"
+        },
+        {
+          "path": "screen-detail.mjs",
+          "sha256": "3316112d43a69878cb2e35cc0c5f1d4e68a4d5cc2bfd5475547af57295e581b7"
+        },
+        {
+          "path": "spatial-geometry.mjs",
+          "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+        },
+        {
+          "path": "terminal-ground.mjs",
+          "sha256": "e22a2bfd4c3feb18e8b29f60186efacbb779c8394701620e45dc39436a4a5ecd"
+        },
+        {
+          "path": "terrain-data.mjs",
+          "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+        },
+        {
+          "path": "unavailable-world.mjs",
+          "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+        },
+        {
+          "path": "vendor\\BufferGeometryUtils.js",
+          "sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595"
+        },
+        {
+          "path": "vendor\\Reflector.js",
+          "sha256": "57836df976f02a474b2dcfbb6609bca8bde0ccc6e77159ad8e418fa11c065d3b"
+        },
+        {
+          "path": "vendor\\THREE-LICENSE.txt",
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor\\labels.mjs",
+          "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+        },
+        {
+          "path": "vendor\\lines\\Line2.js",
+          "sha256": "69dd2120d4df14208796acf199f80a64d37e042cfa65dc2b98286694b2954194"
+        },
+        {
+          "path": "vendor\\lines\\LineGeometry.js",
+          "sha256": "b7ec6b0011e3b09dc72e17cfd8e8945295cb2bc8c8aa9aa19e47119680bdad7e"
+        },
+        {
+          "path": "vendor\\lines\\LineMaterial.js",
+          "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+        },
+        {
+          "path": "vendor\\lines\\LineSegments2.js",
+          "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+        },
+        {
+          "path": "vendor\\lines\\LineSegmentsGeometry.js",
+          "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+        },
+        {
+          "path": "vendor\\three.core.js",
+          "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+        },
+        {
+          "path": "vendor\\three.module.js",
+          "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+        },
+        {
+          "path": "vessel-contract.mjs",
+          "sha256": "d3f7f36d93a8fc066c71346bc4728e69fd4f8a9538365e0c37f9ab08d483dd10"
+        },
+        {
+          "path": "views.mjs",
+          "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+        },
+        {
+          "path": "water-reflection.mjs",
+          "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+        },
+        {
+          "path": "waterway-geometry.mjs",
+          "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+        },
+        {
+          "path": "world.mjs",
+          "sha256": "1e2e83b6b3c8923f6e4aa1cc92cc39a093aef7475a39f5c14ab816cd30fa65fc"
+        }
+      ],
+      "frames": [
+        {
+          "file": "world-approved-overview.png",
+          "sha256": "5d3e4474d6847ec6b73acb2c05926908b9437ccdcfc1c1d4f4caded4ef6f83a2",
+          "pixelSha256": "1fa359bfcaceace1d988449164cd15ffe2acfe71986625158b9041c90f4f38cc",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9230282530347753,
+                2.6974336437005206,
+                2.4943386678753883
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 1.1903908378498955,
+              "fitZoom": 1.1903908378498955,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": {
+            "allocations": 0,
+            "switches": 0,
+            "ports": [
+              {
+                "id": "port-sines",
+                "pixels": 125.61421991054692,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-barcelona",
+                "pixels": 110.96201652642307,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-tangier",
+                "pixels": 143.3889230156803,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-odesa",
+                "pixels": 95.3728497193351,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-ain-sokhna",
+                "pixels": 32.84947489659336,
+                "tier": "coarse"
+              }
+            ]
+          },
+          "triangles": 612199
+        },
+        {
+          "file": "world-approved-overview-repeat.png",
+          "sha256": "5d3e4474d6847ec6b73acb2c05926908b9437ccdcfc1c1d4f4caded4ef6f83a2",
+          "pixelSha256": "1fa359bfcaceace1d988449164cd15ffe2acfe71986625158b9041c90f4f38cc",
+          "camera": {
+            "position": [
+              8,
+              68,
+              66
+            ],
+            "target": [
+              3,
+              0,
+              -1
+            ],
+            "zoom": 1
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9230282530347753,
+                2.6974336437005206,
+                2.4943386678753883
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 1.1903908378498955,
+              "fitZoom": 1.1903908378498955,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": {
+            "allocations": 0,
+            "switches": 0,
+            "ports": [
+              {
+                "id": "port-sines",
+                "pixels": 125.61421991054692,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-barcelona",
+                "pixels": 110.96201652642307,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-tangier",
+                "pixels": 143.3889230156803,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-odesa",
+                "pixels": 95.3728497193351,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-ain-sokhna",
+                "pixels": 32.84947489659336,
+                "tier": "coarse"
+              }
+            ]
+          },
+          "triangles": 612199
+        },
+        {
+          "file": "world-port-angle.png",
+          "sha256": "c5a82866a6d2640edbc94fe30693a237b7e7f6e5dd25425e19dfe4686caccd39",
+          "pixelSha256": "cbac1b33583957af581d391df304251d816ca23c7c7bc5dc2e1ed67e58d6392c",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-sines",
+              "framing": "inset",
+              "position": [
+                -7.882446957254518,
+                7.420430481083358,
+                6.428885399607596
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.17376056887209423
+              ],
+              "zoom": 0.953864499460873,
+              "fitZoom": 0.953864499460873,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-barcelona",
+              "framing": "inset",
+              "position": [
+                -7.742364356866664,
+                7.150218166989683,
+                6.317722691277077
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.17376056887209423
+              ],
+              "zoom": 0.9430118285505483,
+              "fitZoom": 0.9430118285505483,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.9601425111566995,
+                6.5082679229304246,
+                6.134489668235696
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9370581235725907,
+              "fitZoom": 0.9370581235725907,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.111539062786005,
+                6.787765318744275,
+                6.257130574666431
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6137605884671212
+              ],
+              "zoom": 0.9516785451385628,
+              "fitZoom": 0.9516785451385628,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.298893763978122,
+                5.965597327672514,
+                5.609754965902842
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9788552415025571,
+              "fitZoom": 0.9788552415025571,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": {
+            "allocations": 3,
+            "switches": 3,
+            "ports": [
+              {
+                "id": "port-sines",
+                "pixels": 337.5023398222423,
+                "tier": "detail"
+              },
+              {
+                "id": "port-barcelona",
+                "pixels": 376.92164328871064,
+                "tier": "detail"
+              },
+              {
+                "id": "port-tangier",
+                "pixels": 418.4906117363912,
+                "tier": "detail"
+              },
+              {
+                "id": "port-odesa",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-ain-sokhna",
+                "pixels": 0,
+                "tier": "coarse"
+              }
+            ]
+          },
+          "triangles": 627081
+        },
+        {
+          "file": "world-port-angle-repeat.png",
+          "sha256": "c5a82866a6d2640edbc94fe30693a237b7e7f6e5dd25425e19dfe4686caccd39",
+          "pixelSha256": "cbac1b33583957af581d391df304251d816ca23c7c7bc5dc2e1ed67e58d6392c",
+          "camera": {
+            "position": [
+              -42,
+              33,
+              22
+            ],
+            "target": [
+              -39,
+              0,
+              -2
+            ],
+            "zoom": 1.5
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-sines",
+              "framing": "inset",
+              "position": [
+                -7.882446957254518,
+                7.420430481083358,
+                6.428885399607596
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.17376056887209423
+              ],
+              "zoom": 0.953864499460873,
+              "fitZoom": 0.953864499460873,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-barcelona",
+              "framing": "inset",
+              "position": [
+                -7.742364356866664,
+                7.150218166989683,
+                6.317722691277077
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.17376056887209423
+              ],
+              "zoom": 0.9430118285505483,
+              "fitZoom": 0.9430118285505483,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.9601425111566995,
+                6.5082679229304246,
+                6.134489668235696
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9370581235725907,
+              "fitZoom": 0.9370581235725907,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.111539062786005,
+                6.787765318744275,
+                6.257130574666431
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6137605884671212
+              ],
+              "zoom": 0.9516785451385628,
+              "fitZoom": 0.9516785451385628,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.298893763978122,
+                5.965597327672514,
+                5.609754965902842
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9788552415025571,
+              "fitZoom": 0.9788552415025571,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": {
+            "allocations": 3,
+            "switches": 3,
+            "ports": [
+              {
+                "id": "port-sines",
+                "pixels": 337.5023398222423,
+                "tier": "detail"
+              },
+              {
+                "id": "port-barcelona",
+                "pixels": 376.92164328871064,
+                "tier": "detail"
+              },
+              {
+                "id": "port-tangier",
+                "pixels": 418.4906117363912,
+                "tier": "detail"
+              },
+              {
+                "id": "port-odesa",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-ain-sokhna",
+                "pixels": 0,
+                "tier": "coarse"
+              }
+            ]
+          },
+          "triangles": 627081
+        },
+        {
+          "file": "world-reverse-installation.png",
+          "sha256": "201a531b62dacfffdfead28a8e1059ab6d010b4f111a3f066186ae316a60fc4a",
+          "pixelSha256": "98d42cf51a857fdc276a6d164b6a93550d6420fd629db9268432dfd35196f920",
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.946453037163088,
+                6.652283274845056,
+                6.228626367156453
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.7162605860829354
+              ],
+              "zoom": 0.9532639620126954,
+              "fitZoom": 0.9532639620126954,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.9601425111566995,
+                6.5082679229304246,
+                6.134489668235696
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9370581235725907,
+              "fitZoom": 0.9370581235725907,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.111539062786005,
+                6.787765318744275,
+                6.257130574666431
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6137605884671212
+              ],
+              "zoom": 0.9516785451385628,
+              "fitZoom": 0.9516785451385628,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.286504859263559,
+                6.110680024830289,
+                5.704923733067836
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.7162605860829354
+              ],
+              "zoom": 0.951780231437078,
+              "fitZoom": 0.951780231437078,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": {
+            "allocations": 4,
+            "switches": 7,
+            "ports": [
+              {
+                "id": "port-sines",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-barcelona",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-tangier",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-odesa",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-ain-sokhna",
+                "pixels": 341.17653565420403,
+                "tier": "detail"
+              }
+            ]
+          },
+          "triangles": 574825
+        },
+        {
+          "file": "world-reverse-installation-repeat.png",
+          "sha256": "201a531b62dacfffdfead28a8e1059ab6d010b4f111a3f066186ae316a60fc4a",
+          "pixelSha256": "98d42cf51a857fdc276a6d164b6a93550d6420fd629db9268432dfd35196f920",
+          "camera": {
+            "position": [
+              43,
+              15,
+              21
+            ],
+            "target": [
+              34,
+              0,
+              12
+            ],
+            "zoom": 2
+          },
+          "miniatureCameras": [
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.946453037163088,
+                6.652283274845056,
+                6.228626367156453
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.7162605860829354
+              ],
+              "zoom": 0.9532639620126954,
+              "fitZoom": 0.9532639620126954,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-tangier",
+              "framing": "inset",
+              "position": [
+                -6.9601425111566995,
+                6.5082679229304246,
+                6.134489668235696
+              ],
+              "target": [
+                0,
+                0.7962500238791108,
+                0.6112605893611909
+              ],
+              "zoom": 0.9370581235725907,
+              "fitZoom": 0.9370581235725907,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-odesa",
+              "framing": "inset",
+              "position": [
+                -7.111539062786005,
+                6.787765318744275,
+                6.257130574666431
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.6137605884671212
+              ],
+              "zoom": 0.9516785451385628,
+              "fitZoom": 0.9516785451385628,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "port",
+              "id": "port-ain-sokhna",
+              "framing": "inset",
+              "position": [
+                -6.286504859263559,
+                6.110680024830289,
+                5.704923733067836
+              ],
+              "target": [
+                0,
+                0.9514999906532468,
+                0.7162605860829354
+              ],
+              "zoom": 0.951780231437078,
+              "fitZoom": 0.951780231437078,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 2.058435438265787,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": {
+            "allocations": 4,
+            "switches": 7,
+            "ports": [
+              {
+                "id": "port-sines",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-barcelona",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-tangier",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-odesa",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-ain-sokhna",
+                "pixels": 341.17653565420403,
+                "tier": "detail"
+              }
+            ]
+          },
+          "triangles": 574825
+        },
+        {
+          "file": "route-simulation-keyframes.png",
+          "sha256": "d0f442daf8158f296d16e2bc7e503fdd887b08b6a845e0f51d1ccc45b9160546",
+          "pixelSha256": "a6e7e9b685a9da98849114fef1884ca6d8ded0cc6f5b0df8bb0647d1ad069251",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9230282530347753,
+                2.6974336437005206,
+                2.4943386678753883
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 1.1903908378498955,
+              "fitZoom": 1.1903908378498955,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": {
+            "allocations": 4,
+            "switches": 8,
+            "ports": [
+              {
+                "id": "port-sines",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-barcelona",
+                "pixels": 198.7200192564083,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-tangier",
+                "pixels": 203.48129888738828,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-odesa",
+                "pixels": 227.5221048216506,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-ain-sokhna",
+                "pixels": 84.3202256202359,
+                "tier": "coarse"
+              }
+            ]
+          },
+          "triangles": 619839
+        },
+        {
+          "file": "route-simulation-keyframes-repeat.png",
+          "sha256": "d0f442daf8158f296d16e2bc7e503fdd887b08b6a845e0f51d1ccc45b9160546",
+          "pixelSha256": "a6e7e9b685a9da98849114fef1884ca6d8ded0cc6f5b0df8bb0647d1ad069251",
+          "camera": {
+            "position": [
+              48,
+              45,
+              34
+            ],
+            "target": [
+              20,
+              0,
+              1
+            ],
+            "zoom": 1.25
+          },
+          "miniatureCameras": [
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-031",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-034",
+              "framing": "inset",
+              "position": [
+                -3.2298835267878165,
+                2.949262225268511,
+                2.737844022583583
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 0.9566560841901829,
+              "fitZoom": 0.9566560841901829,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 0.8974358974358975,
+              "view": null,
+              "time": 0
+            },
+            {
+              "kind": "vessel",
+              "id": "shipment-026",
+              "framing": "inset",
+              "position": [
+                -2.9230282530347753,
+                2.6974336437005206,
+                2.4943386678753883
+              ],
+              "target": [
+                0,
+                0.2985761958818883,
+                0.17476624250411987
+              ],
+              "zoom": 1.1903908378498955,
+              "fitZoom": 1.1903908378498955,
+              "zoomFactor": 1,
+              "fov": 34,
+              "aspect": 1.5944444444444446,
+              "view": null,
+              "time": 0
+            }
+          ],
+          "portDetail": {
+            "allocations": 4,
+            "switches": 8,
+            "ports": [
+              {
+                "id": "port-sines",
+                "pixels": 0,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-barcelona",
+                "pixels": 198.7200192564083,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-tangier",
+                "pixels": 203.48129888738828,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-odesa",
+                "pixels": 227.5221048216506,
+                "tier": "coarse"
+              },
+              {
+                "id": "port-ain-sokhna",
+                "pixels": 84.3202256202359,
+                "tier": "coarse"
+              }
+            ]
+          },
+          "triangles": 619839
+        }
+      ],
+      "errors": [],
+      "behavior": {
+        "checks": [
+          {
+            "id": "port-sines",
+            "stableAnchor": true,
+            "stableVessel": true,
+            "stableTransfer": true,
+            "stableHardware": true,
+            "pick": "port-sines",
+            "cacheReused": true
+          },
+          {
+            "id": "port-barcelona",
+            "stableAnchor": true,
+            "stableVessel": true,
+            "stableTransfer": true,
+            "stableHardware": true,
+            "pick": "port-barcelona",
+            "cacheReused": true
+          },
+          {
+            "id": "port-tangier",
+            "stableAnchor": true,
+            "stableVessel": true,
+            "stableTransfer": true,
+            "stableHardware": true,
+            "pick": "port-tangier",
+            "cacheReused": true
+          },
+          {
+            "id": "port-odesa",
+            "stableAnchor": true,
+            "stableVessel": true,
+            "stableTransfer": true,
+            "stableHardware": true,
+            "pick": "port-odesa",
+            "cacheReused": true
+          },
+          {
+            "id": "port-ain-sokhna",
+            "stableAnchor": true,
+            "stableVessel": true,
+            "stableTransfer": true,
+            "stableHardware": true,
+            "pick": "port-ain-sokhna",
+            "cacheReused": true
+          }
+        ],
+        "allocations": 5,
+        "switches": 55,
+        "disposal": {
+          "geometry": 1072,
+          "material": 216,
+          "instance": 586
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "adapterSha256": "5da882937ecebf9ff2c6114b3d209993a630e500db529d51ec7ecf707ae0f9f0",
+  "qualification": "Supplemental atlas detail candidate only; frozen cameras/time/nativeDPR2. Exact repeated screenshots and unchanged overview required. No waiver of existing Story or integrated acceptance failures.",
+  "completedAt": "2026-10-07T05:25:33.081Z"
+}

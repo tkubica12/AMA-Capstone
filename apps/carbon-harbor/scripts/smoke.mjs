@@ -133,6 +133,8 @@ try {
   assert.equal(expandedPointer, 'world', 'Expanded atlas must keep its central canvas input region unobstructed');
   await page.screenshot({ path: path.join(output, 'route-expanded-controls.png') });
   await page.locator('#world').focus();
+  const expandedBox = await page.locator('#world').boundingBox();
+  await page.mouse.move(expandedBox.x + expandedBox.width / 2, expandedBox.y + expandedBox.height * .42);
   const expandedBefore = await page.evaluate(() => {
     const state = window.cityFramework.getState();
     return { selectedId: state.selectedId, businessExecutions: state.businessExecutions };
@@ -142,8 +144,8 @@ try {
     const state = window.cityFramework.getState();
     return state.cameraTransition && performance.now() - state.cameraTransition.started > 80;
   });
-  const expandedBox = await page.locator('#world').boundingBox();
-  await page.mouse.move(expandedBox.x + expandedBox.width / 2, expandedBox.y + expandedBox.height * .42);
+
+
   await page.mouse.down(); await page.mouse.move(expandedBox.x + expandedBox.width / 2 + 70, expandedBox.y + expandedBox.height * .42 + 12, { steps: 3 }); await page.mouse.up();
   const expandedAfter = await page.evaluate(() => {
     const state = window.cityFramework.getState();
@@ -161,6 +163,8 @@ try {
   await page.screenshot({ path: path.join(output, 'first-world.png') });
   await page.evaluate(() => window.cityFramework.pause());
   await page.locator('#world').focus();
+  const canvasBox = await page.locator('#world').boundingBox();
+  await page.mouse.move(canvasBox.x + canvasBox.width / 2, canvasBox.y + canvasBox.height * .42);
   const beforeInterrupt = await page.evaluate(() => window.cityFramework.getState());
   await page.locator('#camera-select').selectOption('reverse-network');
   await page.waitForFunction(() => {
@@ -168,8 +172,8 @@ try {
     return state.cameraTransition && performance.now() - state.cameraTransition.started > 80;
   }, null, { timeout: 1500 });
   const inFlight = await page.evaluate(() => window.cityFramework.getState());
-  const canvasBox = await page.locator('#world').boundingBox();
-  await page.mouse.move(canvasBox.x + canvasBox.width / 2, canvasBox.y + canvasBox.height * .42);
+
+
   await page.mouse.down(); await page.mouse.move(canvasBox.x + canvasBox.width / 2 + 70, canvasBox.y + canvasBox.height * .42 + 12, { steps: 3 }); await page.mouse.up();
   const cancelled = await page.evaluate(() => window.cityFramework.getState());
   await page.waitForTimeout(250); const settled = await page.evaluate(() => window.cityFramework.getState());

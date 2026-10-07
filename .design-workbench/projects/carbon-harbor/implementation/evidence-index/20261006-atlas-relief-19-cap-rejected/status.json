@@ -1,0 +1,40 @@
+{
+  "savedAt": "2026-10-06T09:55:36.994Z",
+  "status": "CPU_PREFLIGHT_REJECTED_GEOMETRY_BUDGET",
+  "accepted": false,
+  "productionChanged": false,
+  "baseline": "20261006-atlas-rock-surfaces",
+  "hypothesis": "Reduce smoothing of exactly the same regional DEM source to restore intermediate-scale landforms without shader-only texture noise.",
+  "derivation": {
+    "originalGridValueMismatches": 0,
+    "verifiedTiles": 308,
+    "sourceManifestSha256": "0010578d466f434215d4821431089b6a7d00ff1d354f7dde19a5166100b693ae",
+    "originalGridSha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2",
+    "derivedGridSha256": "c1b3d35b433991aa5783bf146a1f544aa111a9c5b67badd6adc65780c2db76e1",
+    "changedSamples": 450709,
+    "maximumAbsoluteMetreChange": 679
+  },
+  "rejection": {
+    "measuredPreclipTriangles": 752040,
+    "requiredStrictUpperBound": 600000,
+    "excessTriangles": 152040,
+    "refinementLimitsUnchanged": true,
+    "action": "Stop this one-candidate hypothesis. No smoothing backoff, geometry-cap increase or error-tolerance relaxation."
+  },
+  "payloadWarning": "failed-preflight/candidate is an incomplete assembly: new grid plus old terrain binary because the build stopped before clipping/output. It MUST NOT be served or treated as a deployable candidate. The actual over-budget preclip mesh is separately retained in candidate-preclip-terrain.bin.",
+  "originalTiles": {
+    "location": "recovery\\20261005-regional-relief\\experiments\\regional-data",
+    "manifest": "source-data\\original-provenance.json",
+    "verification": "Every referenced tile hash and original grid verified in the retained historical archive. Tiles are linked, not recopied."
+  },
+  "notRun": [
+    "Clipping and final candidate binary",
+    "Visual capture",
+    "Independent image review",
+    "Full integration",
+    "Moving performance",
+    "Production adoption"
+  ],
+  "preparedOnly": "atlas-relief-19-capture.mjs is an unexecuted guarded adapter, not capture evidence.",
+  "canonical": "CAPPED/ELAPSED_LIMIT remains terminal. No acceptance or human approval claim."
+}

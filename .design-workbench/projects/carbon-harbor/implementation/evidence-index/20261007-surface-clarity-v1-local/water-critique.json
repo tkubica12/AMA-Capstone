@@ -1,0 +1,200 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-presentation-evidence-journey.png",
+    "A-world-approved-overview.png",
+    "A-world-reverse-installation.png",
+    "A-world-port-angle.png",
+    "B-presentation-evidence-journey.png",
+    "B-world-approved-overview.png",
+    "B-world-reverse-installation.png",
+    "B-world-port-angle.png",
+    "intent-1.png",
+    "intent-2.png"
+  ],
+  "missingFiles": [],
+  "preferred": "A",
+  "assetReadiness": "needs-repair",
+  "comparisonBasis": {
+    "subjectVariant": "A",
+    "referenceVariant": "B"
+  },
+  "useScaleImprovement": true,
+  "materialVisualRegression": true,
+  "confidence": "medium",
+  "perFrameFindings": [
+    {
+      "ids": [
+        "A-presentation-evidence-journey.png",
+        "B-presentation-evidence-journey.png"
+      ],
+      "finding": "A has a useful close-view gain: immediately below the projecting quay, the reflected silo bodies, ladder-like verticals and quay edges are more separated and recognizable. B turns these into softer, darker patches. A also separates the dark vessel hull from the adjacent water more clearly. B's right-side open water has broader streaks, while A has a calmer field around the vessel. The text and foreground industrial silhouettes remain readable in both. Prefer A here; this does not establish temporal stability of its sharper reflected edges."
+    },
+    {
+      "ids": [
+        "A-world-approved-overview.png",
+        "B-world-approved-overview.png"
+      ],
+      "finding": "Mixed at regional scale. A reduces the conspicuous repeated diagonal water texture seen in B, leaving a quieter field under the dashed Mediterranean route. However, A also introduces a broad pale gray-blue wash along the exposed western ocean beside the left panel, contrasting with the much flatter blue central sea; B keeps that region more consistently dark blue. The wash is a surface-coherence regression, not evidence that the route becomes unreadable. The orange route and geographic labels remain readable in both. Port construction and close reflections cannot be approved from the tiny regional models. Overall regional preference is a tie."
+    },
+    {
+      "ids": [
+        "A-world-reverse-installation.png",
+        "B-world-reverse-installation.png"
+      ],
+      "finding": "A improves the native installation inspector: the reflection below the front-left projecting quay is more structured, the ship's dark hull separates better from the brighter blue water, and the open water is less smeared than B. A simultaneously produces a conspicuous bright, broken highlight across the exposed background-water strip above and behind the translucent installation heading; B is substantially more subdued there. This is a visible surface/hierarchy regression within the same supplied context, even though the heading remains readable. Prefer A for the installation inspector, but retain the background regression as a repair blocker."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png"
+      ],
+      "finding": "A's regional sea is quieter and less densely streaked than B's repeated diagonal texture, particularly west of Iberia and around the Tangier-to-Sines route. The route dashes, port silhouettes and vessel outlines remain readable in both. A's small right-hand inspector offers somewhat more distinct reflection traces beneath the quay, but these are too small to make this the decisive sharp-close-reflection evidence. Prefer A for regional visual hierarchy; no additional A-over-B regression is evident in the readable portions of this context."
+    },
+    {
+      "ids": [
+        "intent-1.png"
+      ],
+      "finding": "The intent anchor combines legible vessel/quay massing with fine, varied water texture and localized reflections. It supports coherent craft and a clear object-to-water relationship, not a requirement to reproduce its geography or every depicted construction detail. Both candidates remain visibly simpler, and the anchor does not prove anything about hidden candidate geometry."
+    },
+    {
+      "ids": [
+        "intent-2.png"
+      ],
+      "finding": "The intent anchor preserves the story hierarchy while retaining readable water, vessel and dock relationships. A's clearer close reflected structure is directionally helpful, but neither A's bright background glare nor B's smeared close reflections should be accepted merely because this anchor contains textured water. The anchor is not surveyed truth or evidence of either candidate's motion quality."
+    }
+  ],
+  "remainingAssetGaps": [
+    "Preserve A's recognizable close reflections while reducing its bright background-water glare in A-world-reverse-installation.png; the close inspector gain does not cancel the simultaneous surrounding-surface regression.",
+    "Reconcile the broad pale western-ocean wash with the flatter central water in A-world-approved-overview.png without restoring B's dense repeated regional texture.",
+    "A still has large smooth water areas, and its sharper reflections include visibly hard, broken edges. Their still-image appearance is observable, but their temporal behavior is untested.",
+    "Small port inspectors, thumbnails and regional models do not establish fine reflected construction, railings, rigging, ladders or submerged detail. Those unreadable portions are not approved."
+  ],
+  "broaderSceneGaps": [
+    "This packet contains four native context pairs and two intent anchors. Its neutralGeometryPairs list is empty, so no neutral-geometry comparison was available or performed.",
+    "Terrain silhouettes, relief, installation arrangement and visible UI framing appear similar in the paired images, but still inspection does not establish scene or lighting equality.",
+    "The packet's reported diagnostic PASS, matching camera metadata and exact-repeat results are qualifications supplied by the packet, not independently reverified results and not substitutes for the remaining integration gates.",
+    "The full 112 primary frames and any required neutral supplements remain outside this selected review. Omitted views and families are not approved.",
+    "No motion, shimmer-free rendering, performance, comfort, functionality or human acceptance is established by these stills."
+  ],
+  "verdict": "Prefer A over B as the close-water direction, not as an approved result. Every gain/regression boolean in this review uses subject A versus reference B, including when a context preference is a tie. A provides useful sharper reflections in A-presentation-evidence-journey.png and A-world-reverse-installation.png. It also has a material surface regression in the bright background-water strip of A-world-reverse-installation.png and a broad pale western-ocean wash in A-world-approved-overview.png. The required conjunction of close reflection improvement and no supplied-context regression is therefore not satisfied. Retain both findings: useScaleImprovement is true and materialVisualRegression is true. Repair and recheck the regional/background surfaces rather than averaging these regressions away.",
+  "notSceneOrMotionOrHumanApproval": true,
+  "nativeContextFindings": [
+    {
+      "scenarioId": "presentation-evidence-journey",
+      "ids": [
+        "A-presentation-evidence-journey.png",
+        "B-presentation-evidence-journey.png"
+      ],
+      "visibleFamilies": [
+        "foreground water and near-quay reflections",
+        "quay and berth massing",
+        "moored vessel hull, bridge and deck masses",
+        "silos, tanks and conveyor silhouettes",
+        "warehouse, road and visible mountain backdrop",
+        "story text, source exhibit and evidence-state UI"
+      ],
+      "occludedOrUnreadableFamilies": [
+        "scene portions under the dark left story overlay and exhibit panels",
+        "rear or internal industrial construction",
+        "fine vessel rigging and small fittings",
+        "any regional route not visible in this story framing"
+      ],
+      "nativeVisibility": "sufficient",
+      "terrainLandformFindings": "The visible tan mountain backdrop and shore silhouettes show no obvious A-over-B change at the supplied use scale. This is not proof of geometry or lighting equality.",
+      "waterFindings": "A resolves more distinct silo and quay reflection structure immediately beneath the front of the installation. B is softer and darker there, with more conspicuous broad streaks on the right. A's brighter water improves the hull-to-water boundary without visibly obscuring the near-quay objects.",
+      "objectLegibilityFindings": "The vessel bridge, hull outline, deck masses, silo bodies and conveyor silhouette remain distinguishable in both; A's adjacent water gives the dark hull a clearer boundary. No route-readability judgment is possible for a route that is not shown.",
+      "preferred": "A",
+      "useScaleImprovement": true,
+      "materialVisualRegression": false,
+      "finding": "A-over-B close reflection improvement is visible at the supplied story scale. No material A-over-B regression is evident in the exposed portions of this frame; masked portions remain unapproved."
+    },
+    {
+      "scenarioId": "world-approved-overview",
+      "ids": [
+        "A-world-approved-overview.png",
+        "B-world-approved-overview.png"
+      ],
+      "visibleFamilies": [
+        "regional landform and coastline silhouettes",
+        "regional sea surface",
+        "orange Mediterranean shipment route and visible secondary route segment",
+        "port-model silhouettes and labels",
+        "selected vessel inspector and shipment cards"
+      ],
+      "occludedOrUnreadableFamilies": [
+        "fine construction and reflections of regional port models",
+        "map areas covered by shipment and inspector panels",
+        "subpixel vessel and industrial fittings in thumbnails",
+        "off-screen or panel-covered route continuation"
+      ],
+      "nativeVisibility": "sufficient",
+      "terrainLandformFindings": "Broad relief, coasts and land colors appear consistent in visible areas. Regional models are too small for construction approval.",
+      "waterFindings": "A is quieter across the central sea than B's more textured surface, but A has a conspicuous pale wash along the exposed left/western ocean. That broad tonal band weakens water-surface coherence relative to B. This context does not supply decisive close-reflection evidence.",
+      "objectLegibilityFindings": "The orange dashed route and its endpoints remain distinguishable in both, and the selected vessel remains recognizable in the right inspector. The surface-coherence regression should not be inflated into a claim that routes or vessel identity are unreadable.",
+      "preferred": "tie",
+      "useScaleImprovement": false,
+      "materialVisualRegression": true,
+      "finding": "Mixed A-over-B result: less regional texture competition, but a worse broad western-ocean tonal wash. The latter remains a regression despite a tie in contextual preference."
+    },
+    {
+      "scenarioId": "world-reverse-installation",
+      "ids": [
+        "A-world-reverse-installation.png",
+        "B-world-reverse-installation.png"
+      ],
+      "visibleFamilies": [
+        "native installation inspector water and near-quay reflection",
+        "moored vessel, quay, silos, conveyors, warehouse and tanks",
+        "shoreline and access road inside the inspector",
+        "exposed surrounding regional water and land",
+        "installation heading and evidence-state panels"
+      ],
+      "occludedOrUnreadableFamilies": [
+        "regional map and route beneath the large installation panel",
+        "off-screen destination",
+        "rear industrial construction and fine vessel fittings",
+        "fine detail in left installation thumbnails"
+      ],
+      "nativeVisibility": "sufficient",
+      "terrainLandformFindings": "The inspector's shore shape, flat tan site and road arrangement appear similar. Most of the surrounding regional landform is covered and is not approved.",
+      "waterFindings": "Inside the inspector, A has a more distinct reflection under the projecting quay and clearer separation between the dark vessel and the water. Outside the inspector, A has a much brighter broken glare strip at the top of the regional water, including behind the translucent heading panel. B is calmer and darker in that exposed background.",
+      "objectLegibilityFindings": "Main installation and vessel masses remain readable in both, with better hull separation in A. The bright background in A competes with the panel hierarchy but does not make the heading unreadable. The mostly covered regional route cannot be approved.",
+      "preferred": "A",
+      "useScaleImprovement": true,
+      "materialVisualRegression": true,
+      "finding": "Keep the mixed finding within this single context: A improves useful local reflected structure while regressing the surrounding water's visual hierarchy. A is the preferred repair direction, not a regression-free candidate."
+    },
+    {
+      "scenarioId": "world-port-angle",
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png"
+      ],
+      "visibleFamilies": [
+        "Iberian and North African landform silhouettes",
+        "regional sea and strait",
+        "Tangier-to-Sines route dashes and endpoint labels",
+        "port, crane, tank and vessel silhouettes",
+        "Tangier native inspector",
+        "port-list thumbnails"
+      ],
+      "occludedOrUnreadableFamilies": [
+        "regional geometry behind the left list and right inspector",
+        "fine crane rigging and vessel fittings in regional models",
+        "fine reflected structure in small thumbnails",
+        "off-screen ports and routes"
+      ],
+      "nativeVisibility": "sufficient",
+      "terrainLandformFindings": "Visible coasts and relief retain comparable silhouettes and separation in A and B. No landform gain or regression is apparent at the supplied scale.",
+      "waterFindings": "A suppresses the dense repeated diagonal texture visible over B's regional sea and leaves a quieter water field around the route and ports. The small inspector shows some more distinct under-quay traces in A, but this is supporting rather than decisive close-reflection evidence.",
+      "objectLegibilityFindings": "The dashed route, labels and main vessel/port masses remain readable in both. A's quieter surrounding water helps their hierarchy; no A-over-B loss of readable vessel outline or route continuity is apparent in exposed portions.",
+      "preferred": "A",
+      "useScaleImprovement": false,
+      "materialVisualRegression": false,
+      "finding": "Prefer A's calmer regional surface, with no additional visible A-over-B regression here. The reflection-specific improvement flag stays false because this context alone does not clearly demonstrate a useful close-reflection gain at its small inspector scale."
+    }
+  ],
+  "occludedOrUnreadableFamiliesNotApproved": true,
+  "omittedFamiliesNotApproved": true
+}

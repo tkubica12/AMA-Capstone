@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "surface-clarity-v1",
+  "status": "CAPPED_NO_MEANINGFUL_IMPROVEMENT",
+  "stoppedAt": "2026-10-07T18:38:00Z",
+  "stopReason": "Three nonqualifying focused comparisons: rejected water, incomplete terrain evidence after unchanged retry, incomplete port capture with screenshot timeout and cleanup failure. Do not integrate or restart this pilot. Independent new physical-detail scope remains separately authorized.",
+  "authorization": {
+    "userMessage": "start this goal loop and also work on others we discussed to increase level of details in our 3D models framework",
+    "at": "2026-10-07T17:26:33.536Z",
+    "scope": "Explicit new pilot after approved materially revised proposal; also outstanding object-hierarchy work. Not permission to restart historical capped runs."
+  },
+  "startedAt": "2026-10-07T17:26:33.536Z",
+  "stopAt": "2026-10-07T19:26:33.536Z",
+  "latestUserAuthorization": {
+    "recordedAt": "2026-10-07T17:51:29.815Z",
+    "message": "Show be where we are in level of details with some screens and compare to this 1 and 8 hours ago so I can see it. Also I think there is more to do on details, increase paralelization, run more agents working on stuff. you can work without interuption until tommorow 7am",
+    "overallDeadline": "2026-10-08T05:00:00Z",
+    "overallDeadlineLocal": "2026-10-08 07:00 CEST",
+    "interpretation": "Increase independent building concurrency to six; retain current surface pilot clock and comparison caps. Additional object-library work is separately bounded under this explicit authorization, never a restart of historical runs."
+  },
+  "interruption": "Initial inspect calls interrupted; first successful resumption17:41Z. Waiting counts; clock is not moved.",
+  "lineage": {
+    "canonicalRun": "48800438-6e68-4c84-9375-1a56a1a5af88",
+    "canonicalStatus": "CAPPED_ELAPSED_LIMIT_UNCHANGED",
+    "priorBatch": "site-composition-batch-01-contract.json",
+    "priorOutcome": "PAUSED_NO_MEANINGFUL_IMPROVEMENT",
+    "priorComparisons": 3,
+    "priorConsecutiveNonImprovement": 3,
+    "priorStopAt": "2026-10-07T16:49:57.6357022Z"
+  },
+  "control": ".design-workbench\\projects\\carbon-harbor\\implementation\\recovery\\20261007-site-composition-03-local\\site-composition-03\\artifact",
+  "controlQualification": "Retained03 is a declared technical comparison control, not an accepted release.04 and all rejected evidence remain intact. Stage isolated family changes over this fixed control; do not revert user-owned source.",
+  "limits": {
+    "focusedComparisons": 3,
+    "integratedComparisons": 1,
+    "freshReviews": 4,
+    "concurrentBuilders": 6,
+    "gpuJobs": 1,
+    "consecutiveNonImprovement": 3,
+    "builderStopAt": "2026-10-07T18:15:00Z",
+    "reserveFinalMinutes": 20
+  },
+  "counts": {"focusedComparisons": 3, "integratedComparisons": 0, "freshReviews": 2, "consecutiveNonImprovement": 3},
+  "reviewInterruption": "At18:24Z original water critic handle dea9818f was unavailable ('No agent found'), with no critique.json delivered. Count original launch; allocate one bounded replacement from the existing four-review cap, not a reset. Final integrated review may be blocked by exhausted remaining slots.",
+  "comparisons": [
+    {"id":"clarity-water-01","status":"NEEDS_REPAIR_NOT_QUALIFIED","artifact":"clarity-water-01\\artifact","contract":"clarity-water-01\\capture-contract.json","frozenAt":"2026-10-07T17:51:29.815Z","frames":112,"failures":[],"lostCriticAgentId":"dea9818f-1680-4068-8fef-c316b16be27f","criticAgentId":"a8e5afa6-a053-4de0-8c28-67f68aeb1870","review":"critique-recovery.json","evaluation":"evaluation.json"},
+    {"id":"clarity-terrain-01","status":"BLOCKED_REPEATED_BROWSER_CLEANUP_TIMEOUT","artifact":"clarity-terrain-01\\artifact","contract":"clarity-terrain-01\\capture-contract.json","frozenAt":"2026-10-07T17:57:38.460Z","shellId":"clarity-terrain-retry",
+     "originalFailure":"Control56primary+8neutral frames complete without page/operation error; browser.close timed out after context.close. Original diagnostic retained, cleanup not proven. No orphan headless browser at18:22:54Z.",
+     "retry":"One fresh paired capture in diagnostic-retry with unchanged artifact/adapter/contract/thresholds; earlier retry tool calls interrupted before launch. Same timeout after56control+8neutral frames; no further blind retry. Missing paired candidate/cleanup evidence is non-improvement."},
+    {"id":"clarity-objects-01","status":"INCOMPLETE_CAPTURE_NOT_QUALIFIED","artifact":"clarity-objects-01\\artifact","contract":"clarity-objects-01\\capture-contract.json","frozenAt":"2026-10-07T18:02:29.363Z","shellId":"clarity-objects-capture","failure":"81frames:56control+25candidate. Primary Story screenshot timeout20seconds followed by browser.close timeout15seconds; both errors retained. No complete blind packet or visual approval."}
+  ],
+  "stages": ["freeze-and-diagnose", "isolated-family-proof", "integrate-proven-gains", "human-review"],
+  "families": {
+    "water": {
+      "owns": ["src\\water-surface.mjs", "src\\water-reflection.mjs", "tests\\water-surface.test.mjs"],
+      "api": "waterSurfaceMaterial(THREE,noiseGLSL,{surfaceScale=1,time}); same plane/clock/level owned by world",
+      "objective": "Separate near/far behavior through continuous derivative filtering; keep clear close reflections without repeated stripe fields, shimmer or route/vessel contrast loss.",
+      "bounds": "Existing768target/192activation/singlepass/state restore; <=5reflection samples; <=3noise fields plus existing reflection allowance, no textures/deps/postFX/extra lights/geometry displacement."
+    },
+    "landform": {
+      "owns": ["src\\terminal-landform.mjs", "src\\terminal-ground-material.mjs", "tests\\terminal-landform.test.mjs", "tests\\terminal-ground-material.test.mjs"],
+      "api": "terminalLandform(THREE,{dry,noise,districtShore,districtGrade}) and terminalGroundMaterial",
+      "objective": "Author coherent local ridge spines, foothills and valleys; preserve control silhouette usefulness. Diagnose actual geometry under neutral material before judging finished materials.",
+      "bounds": "Same21600triangles/topology/XZ/shoreline/seawardheights and exactdistrictgrade, pregrade .11..1.85. Actualsampler/all12outcrops and existing12000tri/.22rise/.004facefit/.00002boundary limits. No geographic atlas edits."
+    },
+    "regional": {
+      "owns": ["src\\atlas-terrain-material.mjs", "tests\\atlas-terrain-material.test.mjs"],
+      "objective": "Calm plains, readable existing rock/soil structure without painted stripes or new noise clutter.",
+      "bounds": "One material, same geographicvertices/elevations, <=4two-octaveFBMs, no resources/uniforms/renderpasses/textures added."
+    },
+    "objects": {
+      "queued": false,
+      "owns": ["src\\port-profile-tangier.mjs", "src\\port-profile-ain-sokhna.mjs", "tests\\port-profile-tangier.test.mjs", "tests\\port-profile-ain-sokhna.test.mjs"],
+      "objective": "Repair Tangier cargo/gantry visual crowding and AinSokhna disconnected three-silo mass through bounded connected site composition, not subpixel bolts.",
+      "bounds": "Existingv2API,13..17containers/threeSokhnasilos,allfixedroads/lamps/berths/sockets/cameras/budgets unchanged. Actual bulk/container/envelope tests required. No shared consumer changes without coordinator decision."
+    }
+  },
+  "evaluation": {
+    "C01": "Water isolated: sharper useful close reflection in at least one native close context, no regional striping/shimmer/route or object readability regression in all four established contexts; stills plus actual moving evidence.",
+    "C02": "Terrain isolated: connected native-readable local ridge/valley silhouette and coherent regional material hierarchy; neutral shape then finished native views. At least one local form and one regional material gap closes without regression.",
+    "objectGate": "Third focused packet: native Tangier spacing and AinSokhna unifiedmassing improve without materialregression; otherthreeport layouts byte-identical. Tiny fittings unapproved.",
+    "C03": "Integrated: >=2of4nativecontexts improve with no materialregression in any reviewed surface/object/UI; full112matched original frames/exactcameras/repeats,preview contacts/motion/resources,smoke20,snapshots56. Include changedport native pairs in final reviewer packet.",
+    "C04": "User hands-on approval of exact limitedsurfacecandidate; AI-only result is at most AWAITING_HUMAN_APPROVAL, never canonical DONE.",
+    "review": "Fresh image-only contexts; external neutral padding, originalpixels/hashes/directionmapping retained. Freeze exact frame selection and identities before each capture. No averaging away regressions.",
+    "noProgress": "Count at completed family/integrated comparison; missing/invalid required evidence is not improvement. A useful gain must close frozen gaps without any new must-have regression."
+  },
+  "constraints": [
+    "Original three-builder cap increased to six by latest explicit user request. One coordinator integrates and owns adapters/GPU.",
+    "No restarting oldbatch, changing oldcaps, overwriting archives, staging/commits/push/deps/rootREADME/behind-the-build.",
+    "Only demonstrated isolated gains may enter final integrated candidate. Rejected changes remain source/library candidates, not approved releases.",
+    "Every30min originalrepresentativeimage and one sentence if actualnewprogress; timer never dispatch gate. No idle image cycling.",
+    "At limits stop newconstruction/captures, preserve partialevidence and clear timer. No silent extension."
+  ],
+  "checks": {"C01": "FAIL", "C02": "BLOCKED", "objectGate": "BLOCKED", "C03": "BLOCKED", "C04": "NOT_RUN"},
+  "workers": [
+    {"agentId":"69f57654-598c-486a-bedd-a100f4f752b3","family":"water","status":"DELIVERED_CPU_VERIFIED_VISUAL_NOT_RUN","tests":23},
+    {"agentId":"95cedb6a-f352-4409-8a95-ce90723e0160","family":"landform","status":"DELIVERED_CPU_VERIFIED_VISUAL_NOT_RUN","tests":23},
+    {"agentId":"8be3cf72-2b18-42f4-9af7-ace82f412394","family":"regional","status":"DELIVERED_CPU_VERIFIED_VISUAL_NOT_RUN","tests":21},
+    {"agentId":"e667f9ed-bf4f-4dc3-b23a-c2f99a564c98","family":"objects","status":"DELIVERED_CPU_VERIFIED_VISUAL_NOT_RUN","tests":67}
+  ],
+  "next": "Preserve partial evidence. Surface/port pilot is stopped, not complete. Address owned GPU teardown in the independent physical construction diagnostic; do not disguise surface retries as that new scope."
+}

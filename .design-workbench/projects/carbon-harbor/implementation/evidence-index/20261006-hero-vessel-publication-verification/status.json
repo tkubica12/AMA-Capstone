@@ -1,0 +1,37 @@
+{
+  "savedAt": "2026-10-06T06:15:56.346Z",
+  "accepted": false,
+  "status": "PASS",
+  "scope": "Publication identity, actual rendering, availability and video decoding, not craft or motion approval.",
+  "originalCheckpoint": "20261006-hero-vessel",
+  "originalManifestSha256": "f058ae233ec1df5181e4dd3fdc6b87af522ee07d80692ca93efce4f374857513",
+  "originalEntriesVerified": 319,
+  "servedFileHashes": 44,
+  "liveView": "presentation-evidence-journey",
+  "visibleModels": 1,
+  "previousCheckpointStillAvailable": true,
+  "video": {
+    "duration": 25.24,
+    "width": 1920,
+    "height": 1080
+  },
+  "decodedFrames": [
+    {
+      "file": "video-8s.png",
+      "time": 8,
+      "sha256": "6927e175460ec7fcfc01d05d49d9031d5bccc716fb7f1eac733fa8945fe5af4d"
+    },
+    {
+      "file": "video-15s.png",
+      "time": 15,
+      "sha256": "52deca8b68d108afe5a6ce8d2305c4d0540b7349dd3f2743e4f9c88beaa5f424"
+    },
+    {
+      "file": "video-25s.png",
+      "time": 25,
+      "sha256": "044f7ac6a7d695b21b7e36fb62395fbaf2b78800bd2ec9373caff8e643758cb3"
+    }
+  ],
+  "failure": "First check failed before any served file: ECONNREFUSED127.0.0.1:50750. Existing gallery was unavailable. Original report/adapter retained; owned read-only preview-history server restored on same loopback port, readiness checked, full new02verification completed. No checkpoint bytes changed.",
+  "limitation": "Three decoded1080p times do not establish native4K craft, smoothness or human comfort. Mixed/adverse moving observations and original failed profiles remain in their own checkpoints."
+}

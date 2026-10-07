@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { validateScene, validateIntent, initialState, entityContext, scenarioForWorkspace } from '../src/model.mjs';
-import { interpolatePose, relief } from '../src/motion.mjs';
+import { interpolatePose, previewCameraMotion, relief } from '../src/motion.mjs';
 import { portPlacement, portPoint, portRelief, containsLand } from '../src/spatial-geometry.mjs';
 import { renderRegister, renderInspector, renderContext, renderStory, renderStoryInstallation, renderWorkspace } from '../src/views.mjs';
 
@@ -52,6 +52,30 @@ test('camera interpolation is bounded, continuous and exact at endpoints', () =>
     assert.deepEqual(interpolatePose(a, b, 0), a); assert.deepEqual(interpolatePose(a, b, 1), b);
   }
   for (const lat of [25, 32, 45, 49]) for (const lon of [-12, 8, 34, 43]) assert.ok(relief(lon, lat) >= 0 && relief(lon, lat) <= 2);
+});
+test('preview orbit is faster but retains its arc and gently zooms only out from the safe fit', () => {
+  const period = 2 * Math.PI / .18;
+  for (const harbor of [false, true]) {
+    const center = harbor ? -.55 : -.9, amplitude = harbor ? .12 : .28;
+    assert.deepEqual(previewCameraMotion(0, harbor), { theta: center, zoomFactor: 1 });
+    assert.equal(previewCameraMotion(period / 2, harbor).zoomFactor, .975);
+    assert.ok(Math.abs(previewCameraMotion(period, harbor).theta - center) < 1e-12);
+    assert.equal(previewCameraMotion(period, harbor).zoomFactor, 1);
+    let previous = previewCameraMotion(0, harbor);
+    for (let step = 1; step <= 7200; step++) {
+      const time = step / 60, motion = previewCameraMotion(time, harbor);
+      assert.ok(motion.theta >= center - amplitude && motion.theta <= center + amplitude);
+      assert.ok(motion.zoomFactor >= .975 && motion.zoomFactor <= 1);
+      assert.ok(Math.abs(motion.theta - previous.theta) <= amplitude * .18 / 60 + 1e-12);
+      assert.ok(Math.abs(motion.zoomFactor - previous.zoomFactor) <= .0125 * .18 / 60 + 1e-12);
+      assert.deepEqual(previewCameraMotion(time, harbor), motion);
+      previous = motion;
+    }
+    const oldInitialSpeed = amplitude * .14;
+    const newInitialSpeed = (previewCameraMotion(.0001, harbor).theta - center) / .0001;
+    assert.ok(newInitialSpeed > oldInitialSpeed * 1.28 && newInitialSpeed < oldInitialSpeed * 1.29);
+  }
+  for (const invalid of [-1, NaN, Infinity, '12']) assert.throws(() => previewCameraMotion(invalid), RangeError);
 });
 test('every representative berth fits pinned coastline water without changing its geographic anchor', async () => {
   const land = JSON.parse(await readFile(new URL('../data/land.json', import.meta.url)));

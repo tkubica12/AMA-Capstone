@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "status": "SUPPLEMENTAL_UNPUBLISHED_EVIDENCE",
+  "recordedAt": "2026-10-07T09:54:29.231Z",
+  "canonicalRun": "CAPPED/ELAPSED_LIMIT - unchanged",
+  "latestPublished": "20261006-preview-camera-motion",
+  "observations": [
+    {
+      "folder": "site-hierarchy-05",
+      "artifactFilesVerified": 62,
+      "diagnostic": {
+        "status": "PASS",
+        "frames": 56,
+        "failures": []
+      },
+      "smoke": {
+        "result": "PASS",
+        "views": 20
+      },
+      "preview": {
+        "status": "PASS",
+        "errors": []
+      },
+      "captures": {
+        "status": "CAPTURED",
+        "frames": 56,
+        "errors": []
+      },
+      "review": {
+        "preferred": "A",
+        "mappedPreferred": "candidate",
+        "readiness": "needs-repair",
+        "comparisonBasis": null,
+        "qualification": "Original booleans explicitly describe B relative to A; preserved critique-direction.json clarifies each dimension for preferred A relative to B. Do not mechanically invert original flags."
+      }
+    },
+    {
+      "folder": "connected-infrastructure-06",
+      "artifactFilesVerified": 63,
+      "diagnostic": {
+        "status": "FAIL",
+        "frames": 56,
+        "failures": [
+          "candidate/presentation-evidence-journey repeat mismatch"
+        ]
+      },
+      "smoke": {
+        "result": "PASS",
+        "views": 20
+      },
+      "preview": {
+        "status": "PASS",
+        "errors": []
+      },
+      "captures": {
+        "status": "CAPTURED",
+        "frames": 56,
+        "errors": []
+      },
+      "review": {
+        "preferred": "A",
+        "mappedPreferred": "candidate",
+        "readiness": "needs-repair",
+        "comparisonBasis": {
+          "subjectVariant": "A",
+          "referenceVariant": "B"
+        },
+        "qualification": "Read booleans in the explicitly declared comparison direction; failed technical guards remain failed."
+      }
+    }
+  ],
+  "dependency": "site-hierarchy-05 control artifact is frozen04 retained in 20261007-expanded-hierarchy-mixed. The connected06 control artifact is included here as site-hierarchy-05/artifact.",
+  "qualification": "Original judgments, direction clarification, failures, artifacts, exact capture adapters and all original images retained. Current packet adapter corresponds to connected06, not the earlier focused05 schema. No canonical, complete functional-path, whole-scene, performance or human approval.",
+  "retention": "Raw originals local and ignored. This incremental Git index contains reports/manifests only, no additional test images or videos. Existing five curated native images remain. Not staged, committed, pushed or backed up off-machine."
+}

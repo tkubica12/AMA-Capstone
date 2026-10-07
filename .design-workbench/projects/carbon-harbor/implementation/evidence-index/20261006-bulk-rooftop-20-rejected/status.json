@@ -1,0 +1,41 @@
+{
+  "savedAt": "2026-10-06T12:20:40.657Z",
+  "status": "REJECTED_NO_APPLICATION_SCALE_GAIN_AND_REPEAT_GUARD_FAILURE",
+  "accepted": false,
+  "productionChanged": false,
+  "canonical": "CAPPED/ELAPSED_LIMIT",
+  "previousCheckpoint": "20261006-atlas-rock-surfaces",
+  "hypothesis": "A connected, stepped rooftop process silhouette (elevator casing, enclosed distribution conveyor, transfer headhouse, filtration and supported access) will make the existing silo battery read as a working industrial installation rather than four bare cylinders and a thin catwalk.",
+  "runtimeChange": "One additive original3D rooftop process group in bulk ports. Original meshes/materials/loading/mooring geometry unchanged at both detail levels.",
+  "review": {
+    "mapping": {
+      "A": "candidate20",
+      "B": "source17"
+    },
+    "coverage": "Fresh independent12PNG focused comparison",
+    "preferred": "A",
+    "improvement": "small local",
+    "applicationScaleImprovement": false,
+    "preferredHasMaterialVisualRegression": false,
+    "conceptIntentReached": false,
+    "verdict": "A wins narrowly for small local industrial-form and native-detail gains, not because it contains more objects: its aligned upper gallery and associated housings give the silo bank a more purposeful silhouette than B's bare walkway. The extra mass is still blocky and locally crowded, but no material visual regression is demonstrated in the inspected views. There is no meaningful whole-application improvement, and neither variant reaches the premium maritime/industrial intent. All twelve images were inspected using their visible filename IDs; no baseline or candidate identity is inferred."
+  },
+  "decision": "Do not integrate. More purposeful rooftop form is only a small local gain; blunt forms, simplified silo shading, sparse environment and application composition remain dominant. The repeat guard also remains failed.",
+  "pause": {
+    "consecutiveNonPromotedCandidatesSinceSource17": [
+      "18",
+      "19",
+      "20"
+    ],
+    "status": "PAUSED_NO_MEANINGFUL_PROGRESS",
+    "reason": "Three successive attempts have not produced qualifying application-scale improvement. Pause further candidate construction; do not reset counts by renaming the target or silently relax acceptance."
+  },
+  "notRun": [
+    "Full56/20/preview integration",
+    "Separate nativeDPR2 moving profile",
+    "Clearance certification for new walkways",
+    "Production adoption",
+    "Human approval"
+  ],
+  "retention": "Full local original archive. Git receives compact index/status/summary/contract/original critique only, not full census, builds or PNGs. This is not an off-machine backup."
+}

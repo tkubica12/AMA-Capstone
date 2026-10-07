@@ -1,4 +1,12 @@
 export const eased = t => t * t * (3 - 2 * t);
+export function previewCameraMotion(time, harbor = false) {
+  if (!Number.isFinite(time) || time < 0) throw new RangeError('Preview camera time must be finite and nonnegative');
+  const phase = time * .18;
+  return {
+    theta: (harbor ? -.55 : -.9) + Math.sin(phase) * (harbor ? .12 : .28),
+    zoomFactor: 1 - .0125 * (1 - Math.cos(phase)),
+  };
+}
 export function interpolatePose(from, to, progress) {
   const t = eased(Math.max(0, Math.min(1, progress)));
   if (t === 0) return structuredClone(from);

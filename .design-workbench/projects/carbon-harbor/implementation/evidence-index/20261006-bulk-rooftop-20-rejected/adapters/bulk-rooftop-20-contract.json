@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "One supplemental industrial-rooftop diagnostic; canonical run stays capped",
+  "baseline": "20261006-atlas-rock-surfaces",
+  "baselineArtifactManifestSha256": "0249e729d820383ba9bc4dbaa48ffc830ec1104f14a14afb91ddf452df3c1e48",
+  "hypothesis": "A connected, stepped rooftop process silhouette (elevator casing, enclosed distribution conveyor, transfer headhouse, filtration and supported access) will make the existing silo battery read as a working industrial installation rather than four bare cylinders and a thin catwalk.",
+  "allowed": ["One additive bulk-rooftop-process group in each existing bulk terminal", "Shared original metal/pale/copper/dark materials and world geometry helpers", "Detailed and coarse representations with the same primary process silhouette"],
+  "unchanged": ["All existing mesh positions, attributes, transforms and materials outside the new assembly", "Silo shells, caps, original gallery, original under-silo collection and shiploading path", "Vessel, receiving hatch, loading outlet, mooring, quay, roads and background terrain", "Light, sun/shadow settings, water, application UI, scenario and camera algorithms", "All canonical test thresholds and original scene/data files"],
+  "bounds": {
+    "localAssembly": {"min": [-1.25, 0.14, -0.83], "max": [1.15, 2.31, -0.14]},
+    "maximumAddedTrianglesPerDetailedPort": 6000,
+    "maximumAddedGeometryDrawObjectsPerDetailedPort": 32,
+    "cameraQualification": "New upper silhouette may expand model Y bounds. Existing automatic miniature framing must remain unmodified; record its resulting camera differences, not pretend equal cameras. Main atlas poses must remain exact. X/Z model bounds unchanged. Fixed-camera component view uses one shared predeclared pose for both variants."
+  },
+  "diagnostic": {
+    "variants": ["source17 exact control", "one additive rooftop candidate20"],
+    "css": [1920, 1080],
+    "dpr": 2,
+    "nativePixels": [3840, 2160],
+    "scenarios": ["world-reverse-installation", "presentation-evidence-journey"],
+    "times": [0, 12, 0],
+    "controls": ["world-approved-overview", "finance-same-portfolio"],
+    "componentCamera": {"position": [-4.8, 3.4, 6.4], "target": [0, 1.1, 0], "fov": 34},
+    "checks": ["44-file complete cloned artifacts, only world.mjs differs", "Inverse insertion restores exact source17", "Actual nonassembly model geometry census exact at both detail levels for all ports", "Actual loading/mooring contract equal", "New geometry finite and bounded, both detail levels retain process connections", "Within-variant repeat native pixels exact", "No browser/HTTP errors", "Finance pixels exact", "Separate immutable original images and neutral outside-content labels"],
+    "critic": "Fresh focused independent context sees neutral original/app/native component frames and approved intent only, never code/hypothesis or previous scores."
+  },
+  "decision": "Promote only after a fresh critic finds application-scale improvement without material regression, followed by full integration56/20/preview/heldout checks and separate moving-DPR2 observation. A local ornament gain or tie is not enough. Reject collisions, disconnected process geometry, noisy rooftop clutter, or loss of primary silo/vessel legibility.",
+  "limits": {"candidateCount": 1, "diagnosticStop": "2026-10-06T14:00:00Z", "noNewExperiments": "2026-10-07T06:40:00Z", "allWorkStop": "2026-10-07T07:00:00Z", "nonImprovementStop": 3},
+  "retention": "Preserve all original diagnostic bytes locally. Git gets compact partial-index reports only unless adopted as a new curated milestone. No commit/push or external archive.",
+  "acceptance": "AI-only supplemental evidence; not reference4K quality or human approval."
+}

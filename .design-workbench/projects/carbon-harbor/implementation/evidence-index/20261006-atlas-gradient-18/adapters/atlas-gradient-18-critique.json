@@ -1,0 +1,82 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-overview.png",
+    "B-overview.png",
+    "A-route.png",
+    "B-route.png",
+    "A-angle.png",
+    "B-angle.png",
+    "A-overview-native.png",
+    "B-overview-native.png",
+    "A-route-native.png",
+    "B-route-native.png",
+    "intent-overview.png",
+    "intent-shipment.png"
+  ],
+  "missingFiles": [],
+  "preferred": "B",
+  "improvement": "small",
+  "applicationScaleImprovement": false,
+  "conceptIntentReached": false,
+  "preferredHasMaterialVisualRegression": true,
+  "verdict": "B is a marginal material-treatment preference, not a meaningful whole-application upgrade. Some pale ridge shoulders in the route and angle views read slightly less hard-edged, but the dominant impression remains the same: smooth ochre/green land carrying grey, often vertically ribbed relief. The overview is effectively a tie. B does not establish a useful new level of rock/soil craft or geographic readability, and neither alternative reaches the intent references' differentiated, fractured terrain. The small preference carries a minor local loss of ridge crispness.",
+  "observations": [
+    {
+      "files": ["A-overview.png", "B-overview.png"],
+      "scale": "whole application",
+      "observation": "No persuasive terrain improvement is visible at overview scale. Both present the same broad green northern land, ochre southern land, grey mountain belts and dark blue sea. The orange dashed route remains prominent and port labels are readable. Surface treatment does not materially change the hierarchy or ease of following the route."
+    },
+    {
+      "files": ["A-overview-native.png", "B-overview-native.png"],
+      "scale": "unscaled native crop",
+      "observation": "These overview crops show no visual material difference; packet.json also lists matching unlabelled hashes. Both expose the same smooth, softly mottled plains and repeated steep grey faces in the Alps and other mountain belts. The grey-versus-ochre/green distinction supplies useful coarse rock/soil separation, but fine surface character is weak."
+    },
+    {
+      "files": ["A-route.png", "B-route.png"],
+      "scale": "whole application",
+      "observation": "B's ridge transitions are only subtly different, not a new application-scale material impression. The route, islands and opposing coasts are equally easy to distinguish. Both still read as stylized raised relief with rounded hills and conspicuously pale ridge tops rather than richly differentiated rock and soil."
+    },
+    {
+      "files": ["A-route-native.png", "B-route-native.png"],
+      "scale": "unscaled native crop",
+      "observation": "A slight preference for B comes from some pale ridge shoulders around Greece and western Turkey appearing less sharply edged. This is a small local transition refinement, not additional meaningful terrain detail. Both retain pale crest tracing and repetitive vertical grooves on grey faces, particularly along the lower-right mountain fronts. Those marks can read as fluting or outlining rather than distinct geological structure."
+    },
+    {
+      "files": ["A-angle.png", "B-angle.png"],
+      "scale": "whole application, closer oblique view",
+      "observation": "The closer angle makes the shared material weakness especially apparent: Iberian plains are broad and soft, exposed grey faces resemble continuous ribbed walls, and pale shoulders separate them from the soil. B slightly softens some transitions, including the foreground North African ridges, but also makes parts of those edges less crisp. Neither treatment materially changes the molded-relief impression. Sea/land separation and the visible port relationships remain legible."
+    },
+    {
+      "files": ["intent-overview.png", "intent-shipment.png"],
+      "scale": "whole-application material-craft reference",
+      "observation": "The references show angular rock masses, broken slopes, small-scale surface variation and broad smoother soil areas together. Material variation follows visible forms rather than relying predominantly on a light rim above a grey face. Their terrain has a stronger hierarchy of large masses, intermediate fractures and restrained fine detail. This is a craft comparison, not a demand to copy the references' layout, terrain positions, density or geographical assertions."
+    },
+    {
+      "files": ["A-overview.png", "B-overview.png", "A-route.png", "B-route.png", "A-angle.png", "B-angle.png"],
+      "scale": "whole application",
+      "observation": "Neither alternative introduces an obvious screen-wide terrain-noise problem, and neither loses the main route against the landscape. The unresolved distraction is instead the repeated grey-wall/pale-crest vocabulary within mountain areas. A calmer transition alone does not supply the structural variety visible in the intent."
+    }
+  ],
+  "regressions": [
+    {
+      "files": ["A-angle.png", "B-angle.png", "A-route-native.png", "B-route-native.png"],
+      "severity": "minor",
+      "observation": "B's small reduction in hard ridge edging also slightly weakens local ridge-lip definition. Some shoulders look softer rather than more convincingly rocky. This is a localized material-quality tradeoff, not a demonstrated route-readability failure."
+    }
+  ],
+  "remainingGaps": [
+    "Rock/soil separation is mostly a broad grey-face versus ochre/green-surface distinction; the materials still share an overly smooth, molded appearance.",
+    "Pale crest tracing and repeated vertical ribbing remain visible. They should not be counted as useful geological detail merely because they add contrast.",
+    "Large smooth plains and repetitive mountain treatment lack the intent's intermediate-scale broken slopes and varied rock masses. Adding uniform grain would not by itself close that gap.",
+    "No meaningful whole-application gain is established by these comparisons. The overview is a tie and the route/angle differences are small."
+  ],
+  "limitations": [
+    "Inspected packet.json and all 12 supplied PNGs with view; image identities were taken from the visible filename bands.",
+    "No source, mapping, control/candidate folders, other reports, prior critiques, Git history or conversation history were inspected.",
+    "Whole views and intent references are downsampled; native crops cover only the specified rectangles. There is no native angle crop in this packet.",
+    "The preference is narrow and low-confidence because the differences are subtle; it should not be interpreted as a broad quality win.",
+    "Stills cannot establish motion stability, temporal aliasing, performance, geographic truth or functionality.",
+    "No chronology or builder rationale is inferred from A/B labels or from visible differences."
+  ]
+}

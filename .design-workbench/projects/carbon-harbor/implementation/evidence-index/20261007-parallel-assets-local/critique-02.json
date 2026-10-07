@@ -1,0 +1,99 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-apron-fixture-front.png",
+    "A-road-fixture-reverse.png",
+    "A-presentation-evidence-journey.png",
+    "A-presentation-evidence-journey-native.png",
+    "A-world-reverse-installation.png",
+    "A-office-assembly.png",
+    "A-warehouse-assembly.png",
+    "B-apron-fixture-front.png",
+    "B-road-fixture-reverse.png",
+    "B-presentation-evidence-journey.png",
+    "B-presentation-evidence-journey-native.png",
+    "B-world-reverse-installation.png",
+    "B-office-assembly.png",
+    "B-warehouse-assembly.png",
+    "intent-1.png",
+    "intent-2.png"
+  ],
+  "missingFiles": [],
+  "preferred": "B",
+  "assetReadiness": "qualified-local-candidate",
+  "useScaleImprovement": true,
+  "materialVisualRegression": false,
+  "confidence": "medium",
+  "perFrameFindings": [
+    {
+      "ids": [
+        "A-apron-fixture-front.png",
+        "B-apron-fixture-front.png"
+      ],
+      "finding": "B replaces A's pale rectangular cap on an undifferentiated pole with two shallow housings, a visible supporting crossarm, collars and a bolted foot. The foot gives a substantially more convincing contact with the apron. Roof equipment and framed glazing also stop reading as placeholder blocks and black rectangles. B's broad twin heads and chunky support elbows remain somewhat heavy in this magnified view, but their edges and connections provide a manufactured construction logic absent from A. Fine top details alone would not justify preference."
+    },
+    {
+      "ids": [
+        "A-road-fixture-reverse.png",
+        "B-road-fixture-reverse.png"
+      ],
+      "finding": "B's slimmer pole, projecting bent arm, flattened head and anchored base communicate a roadside luminaire much better than A's white brick on a thick post. The silhouette improvement is more important than the small fasteners. The magnified B arm-to-pole transition is not fully resolved: a short upright stub remains beside the angled arm, and the segmented elbow reads as intersecting pieces rather than one clean manufactured joint. This is the clearest targeted construction repair. Both variants retain the surrounding plain building and coarse ground-contact shadows; those are not new B regressions."
+    },
+    {
+      "ids": [
+        "A-office-assembly.png",
+        "B-office-assembly.png"
+      ],
+      "finding": "B has a useful hierarchy of pale wall, lighter glazed panes, dark window frames and a distinct framed door. Its louvered rooftop box and capped circular vent have recognizable functions and seated bases, unlike A's two featureless cubes. Equipment quantity remains restrained. Glass still looks uniformly flat rather than convincingly reflective, and the pale block beside the door remains an awkward, poorly integrated threshold/access detail in both variants. The foreground B lamp support is visually chunky at this magnification."
+    },
+    {
+      "ids": [
+        "A-warehouse-assembly.png",
+        "B-warehouse-assembly.png"
+      ],
+      "finding": "B's framed, horizontally segmented shutters identify loading doors instead of A's nearly black flat squares. Two different low rooftop fittings replace anonymous slabs without filling the roof with clutter. Their mounting layers make roof contact legible. Most shutter-line and handle detail is a close-view benefit, not proof of native-scale usefulness. The very plain shell and uneven-looking shadow/contact along the wall foot remain shared limitations rather than reasons to prefer A."
+    },
+    {
+      "ids": [
+        "A-presentation-evidence-journey.png",
+        "B-presentation-evidence-journey.png"
+      ],
+      "finding": "B retains the visible presentation hierarchy and does not crowd the text, vessel or silo group. The office windows, warehouse doors, smaller differentiated rooftop forms and recognizable lamp silhouettes provide a modest local gain even in this downsampled composition. It is not a whole-screen transformation and does not need to be. Darker B housings are less conspicuous than A's pale caps, but that reads as restraint rather than a material loss of clarity. The packet explicitly reports exact-pixel repeat failures for both presentation captures; this comparison neither resolves those failures nor establishes scene or lighting equality."
+    },
+    {
+      "ids": [
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "At the supplied original-pixel use scale, B's right-hand apron light retains its twin-head separation, supporting bar, slender shaft and seated foot. The left office visibly gains framed panes, a distinct door and differentiated rooftop vent silhouettes. These improvements survive outside the magnified component views, so the preference is not based only on tiny bolts or louvers. B's twin head is fairly broad but remains secondary to the conveyor and ship, and its larger two-part shadow is consistent with the visible changed silhouette rather than obvious new clutter. Some joints, lens surfaces and fine grille detail cannot be judged confidently at this scale."
+    },
+    {
+      "ids": [
+        "A-world-reverse-installation.png",
+        "B-world-reverse-installation.png"
+      ],
+      "finding": "In this smaller embedded view, B's warehouse fronts and office windows look less like empty black cutouts; the rooftop silhouettes and lamp feet also remain distinguishable on inspection. Most fine manufacturing detail disappears, so this frame supports only a modest local improvement. The facility remains readable, and I see no material compositional regression. Neither variant's small assets bridge the larger gap between the simplified installation and the richness of the intent imagery."
+    },
+    {
+      "ids": [
+        "intent-1.png",
+        "intent-2.png"
+      ],
+      "finding": "The intent images establish layered industrial construction, nuanced material separation, convincing contact and a premium harbor setting. They do not supply a literal lamp design or require copying their geometry. B moves the fittings toward that functional, assembled character while remaining restrained. Both application variants still have much broader simplification in terrain, water, buildings and industrial structure; those shared scene gaps are separate from B's useful asset-family gain."
+    }
+  ],
+  "remainingAssetGaps": [
+    "Highest-leverage construction repair: clean up the road light's arm-to-pole transition visible in B-road-fixture-reverse.png. Remove the visually unexplained upright stub and make the connection read as a deliberate socket or continuous bend.",
+    "Refine, rather than elaborate, the apron light: reduce the visual bulk of the support elbows and review twin-head width relative to the shaft. Preserve the useful separated-head silhouette at native scale; do not add detail solely for magnified inspection.",
+    "Keep rooftop curbs and lamp feet clearly seated. Resolve the pale, offset door-access block and the warehouse wall-foot contact, which remain awkward in both variants.",
+    "Give glass, painted housings and door panels slightly more differentiated surface response without making the fittings brighter or busier. The current B geometry does more of the work than its material finish.",
+    "Evidence gate remains unresolved: packet.json reports diagnostic FAIL and exact-pixel repeat failures for A/presentation-evidence-journey.png and B/presentation-evidence-journey.png. The visual-candidate designation does not waive those failures or authorize a readiness pass."
+  ],
+  "broaderSceneGaps": [
+    "Both application variants retain broad smooth tan terrain, simple shoreline edges and visibly repetitive water bands compared with the intent imagery's richer harbor setting.",
+    "The industrial scene still mixes detailed ladders and railings with very plain building shells, large simple support members and sparsely articulated background tanks. Small fitting improvements cannot resolve that scene-wide inconsistency.",
+    "Coarse or uneven-looking contact shadows occur around ground-level structures, and the scene's materials remain relatively uniform. These are shared visible limitations, not established B regressions, and still images do not establish their cause."
+  ],
+  "verdict": "Prefer B as a qualified local visual candidate: recognizable supported lights, seated fittings and readable facade components deliver real but bounded improvement at the supplied native use scale. No material visual regression is apparent in the supplied stills. The road-light joint and heavy apron-light supports are the highest-leverage asset repairs. This is not a passed acceptance gate: the packet's diagnostic FAIL and both presentation repeat failures remain in force. No scene, lighting-equality, motion or human approval is claimed.",
+  "notSceneOrMotionOrHumanApproval": true
+}

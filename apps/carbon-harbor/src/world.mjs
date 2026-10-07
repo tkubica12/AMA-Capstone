@@ -1,3 +1,4 @@
+import { refineHeroVessel } from './hero-vessel.mjs';
 import { toCreasedNormals } from './vendor/BufferGeometryUtils.js';
 import * as THREE from 'three';
 import { Line2 } from './vendor/lines/Line2.js';
@@ -5,9 +6,18 @@ import { LineGeometry } from './vendor/lines/LineGeometry.js';
 import { LineMaterial } from './vendor/lines/LineMaterial.js';
 import { interpolatePose } from './motion.mjs';
 import { portPlacement } from './spatial-geometry.mjs';
-import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_BEVEL, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, VESSEL_RECEIVING_HATCH, vesselOutline } from './vessel-contract.mjs';
+import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_BEVEL, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, vesselWorkingFrame, vesselOutline } from './vessel-contract.mjs';
 import { entityContext } from './model.mjs';
 import { berthDetail } from './berth-detail.mjs';
+import { industrialLights } from './industrial-fixtures.mjs';
+import { projectedBoundsPixels, screenDetailTier } from './screen-detail.mjs';
+import { atlasTerrainMaterial } from './atlas-terrain-material.mjs';
+import { portLandmarks } from './port-landmarks.mjs';
+import { conveyorGalleries } from './conveyor-gallery.mjs';
+import { portProfile } from './port-profiles.mjs';
+import { bulkTerminalSite } from './bulk-terminal-site.mjs';
+import { containerTerminalSite } from './container-terminal-site.mjs';
+import { waterSurfaceMaterial } from './water-surface.mjs';
 
 const vector = values => new THREE.Vector3(...values);
 const pointToWorld = ([lon, lat], y = .25) => new THREE.Vector3(2 * (lon - 15), y, -2 * (lat - 36));
@@ -89,31 +99,17 @@ export function batchDetails(group, { named = false, geometryTypes = ['BoxGeomet
     batch.computeBoundingBox(); batch.computeBoundingSphere(); group.add(batch);
   }
 }
-function warehouse(group, x, height, wall, roof, dark) {
-  beveledBox(group, [.42, height, .67], [x, .14 + height / 2, -.48], wall);
-  const profile = new THREE.Shape();
-  profile.moveTo(-.23, 0); profile.lineTo(0, .12); profile.lineTo(.23, 0); profile.closePath();
-  const geometry = new THREE.ExtrudeGeometry(profile, { depth: .71, bevelEnabled: false });
-  geometry.translate(0, 0, -.355);
-  const cover = new THREE.Mesh(geometry, roof); cover.position.set(x, .14 + height, -.48);
-  cover.castShadow = true; cover.receiveShadow = true; group.add(cover);
-  box(group, [.14, .23, .015], [x, .255, -.136], dark);
-  for (const side of [-1, 1]) box(group, [.07, .065, .018], [x + side * .14, .41, -.136], dark);
-  for (const side of [-1, 1]) for (let panel = 0; panel < 6; panel++) {
-    box(group, [.012, height - .06, .018], [x + side * .213, .14 + height / 2, -.74 + panel * .1], roof);
-  }
-}
 function receivingDeck(group, detail, { deck, copper }) {
   const shape = new THREE.Shape();
   shape.moveTo(-.27, -.745); shape.lineTo(.27, -.745); shape.lineTo(.27, .705); shape.lineTo(-.27, .705); shape.closePath();
-  const opening = new THREE.Path(), z = VESSEL_RECEIVING_HATCH[2];
+  const frame = vesselWorkingFrame(detail), opening = new THREE.Path(), z = frame.receivingHatch[2];
   opening.moveTo(-.19, z - .077); opening.lineTo(-.19, z + .077); opening.lineTo(.19, z + .077); opening.lineTo(.19, z - .077); opening.closePath();
   shape.holes.push(opening);
   const geometry = new THREE.ExtrudeGeometry(shape, { depth: .052, bevelEnabled: true, bevelSize: .004, bevelThickness: .004, bevelSegments: 2 });
-  geometry.rotateX(-Math.PI / 2); geometry.rotateY(Math.PI); geometry.translate(0, .254, 0);
+  geometry.rotateX(-Math.PI / 2); geometry.rotateY(Math.PI); geometry.translate(0, .254 + frame.rise, 0);
   const slab = new THREE.Mesh(geometry, deck); slab.name = 'working-deck';
   slab.castShadow = true; slab.receiveShadow = true; group.add(slab);
-  const hold = new THREE.Group(); hold.position.z = z; hold.name = 'receiving-hold'; group.add(hold);
+  const hold = new THREE.Group(); hold.position.set(0, frame.rise, z); hold.name = 'receiving-hold'; group.add(hold);
   const coaming = material('#4b6066', { roughness: .7, metalness: .28 });
   for (const side of [-1, 1]) {
     box(hold, [.02, .06, .19], [side * .2, .334, 0], coaming);
@@ -261,93 +257,28 @@ export function vessel(color = '#244452', { detail = true, loading = false } = {
   cylinder(group, .047, .035, [.12, .79, -.68], dark, 12);
   box(group, [.16, .013, .013], [0, 1.08, -.65], paleMetal());
   }
+  refineHeroVessel(group, { detail, loading });
   batchDetails(group);
   group.scale.fromArray(VESSEL_MODEL_SCALE); group.position.y = VESSEL_MODEL_LIFT;
   const model = new THREE.Group(); model.add(group); return model;
 }
 const paleMetal = () => material('#b0c2c4', { roughness: .38, metalness: .55 });
-function bulkTerminal(group, placement, { pale, metal, copper, dark }, detail) {
-  const rail = (from, to) => {
-    beam(group, from, to, .008, metal);
-    const a = vector(from), b = vector(to), count = Math.ceil(a.distanceTo(b) / .18);
-    for (let step = 0; step <= count; step++) {
-      const p = a.clone().lerp(b, step / count);
-      beam(group, [p.x, p.y - .12, p.z], p.toArray(), .005, metal);
-    }
-  };
-  const conveyor = (from, to, width = .11) => {
-    const start = vector(from), end = vector(to), forward = end.clone().sub(start).normalize();
-    const side = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize().multiplyScalar(width);
-    beam(group, from, to, .036, dark);
-    for (const sign of [-1, 1]) {
-      const a = start.clone().addScaledVector(side, sign), b = end.clone().addScaledVector(side, sign);
-      beam(group, a.toArray(), b.toArray(), .012, metal);
-      a.y += .1; b.y += .1;
-      beam(group, a.toArray(), b.toArray(), .009, copper);
-      for (let step = 0; step < 10; step++) {
-        const p = a.clone().lerp(b, step / 10), q = a.clone().lerp(b, (step + 1) / 10);
-        q.y -= .1; beam(group, p.toArray(), q.toArray(), .005, metal);
-      }
-    }
-  };
-  for (const x of [-.92, -.39, .14, .67]) {
-    const radius = .225, z = -.48, height = 1.19;
-    for (const dx of [-.17, .17]) for (const dz of [-.17, .17]) {
-      box(group, [.055, .32, .055], [x + dx, .31, z + dz], metal);
-      if (detail) box(group, [.1, .022, .1], [x + dx, .164, z + dz], pale);
-    }
-    const hopper = new THREE.Mesh(new THREE.CylinderGeometry(radius, .07, .26, detail ? 48 : 16), pale);
-    hopper.position.set(x, .45, z); hopper.castShadow = true; hopper.receiveShadow = true; group.add(hopper);
-    cylinder(group, radius, height, [x, .58 + height / 2, z], pale, detail ? 64 : 20).receiveShadow = true;
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(radius, .085, detail ? 48 : 16), pale);
-    cap.position.set(x, .58 + height + .0425, z); cap.castShadow = true; cap.receiveShadow = true; group.add(cap);
-    for (const y of [.61, .92, 1.25, .55 + height]) {
-      const band = new THREE.Mesh(new THREE.TorusGeometry(radius + .0015, .004, 4, detail ? 48 : 16), metal);
-      band.rotation.x = Math.PI / 2; band.position.set(x, y, z); group.add(band);
-    }
-    beam(group, [x, .34, z], [x, .34, -.02], .045, metal);
-    if (detail) {
-      cylinder(group, .035, .16, [x + .09, .72 + height, z], metal, 12);
-      for (const dx of [-.047, .047]) box(group, [.009, height + .28, .01], [x + dx, .59 + height / 2, z + .231], metal);
-      for (let step = 0; step < 24; step++) box(group, [.1, .007, .012], [x, .37 + step * .064, z + .231], metal);
-      for (let seam = 0; seam < 12; seam++) {
-        const theta = seam / 12 * Math.PI * 2;
-        cylinder(group, .0018, height - .018, [x + Math.sin(theta) * (radius + .0008), .58 + height / 2, z + Math.cos(theta) * (radius + .0008)], metal, 4);
-      }
-    }
-  }
-  box(group, [2.34, .035, .22], [-.125, 1.87, -.48], metal);
-  for (const z of [-.61, -.35]) rail([-1.3, 2.02, z], [1.05, 2.02, z]);
-  for (const x of [-1.3, 1.05]) {
-    rail([x, 2.02, -.61], [x, 2.02, -.35]);
-    for (const z of [-.62, -.34]) box(group, [.018, 1.72, .018], [x, 1.01, z], metal);
-  }
-  beveledBox(group, [.68, .4, .52], [-1.3, .36, .26], pale);
-  box(group, [.72, .045, .57], [-1.3, .582, .26], metal);
-  for (let index = 0; index < 4; index++) box(group, [.095, .075, .006], [-1.54 + index * .16, .46, .524], dark);
-  box(group, [.12, .25, .007], [-1.42, .29, .527], metal);
-  beveledBox(group, [.52, .29, .61], [1.31, .305, -.38], pale);
-  box(group, [.56, .035, .65], [1.31, .468, -.38], metal);
-  for (let index = 0; index < 3; index++) box(group, [.074, .06, .006], [1.16 + index * .15, .38, -.071], dark);
-  for (const x of [1.14, 1.31, 1.48]) {
-    cylinder(group, .068, .64, [x, .81, -.38], metal, detail ? 24 : 12);
-    cylinder(group, .074, .027, [x, 1.14, -.38], pale, detail ? 24 : 12);
-    beam(group, [x, 1.16, -.38], [x, 1.16, -.04], .014, metal);
-    beam(group, [x, 1.16, -.04], [.99, 1.16, -.04], .014, metal);
-  }
-  conveyor([-1.02, .36, -.02], [.8, .36, -.02], .075);
-  conveyor([.8, .36, -.02], [.8, 1.44, .37], .085);
+function bulkLoader(group, placement, { pale, metal, copper, dark }, detail, vesselDetail = detail) {
   for (const x of [.66, .94]) for (const z of [.17, .49]) {
     beam(group, [x, .15, z], [x, 1.49, z], .019, metal);
     beam(group, [.66, .24, z], [.94, 1.35, z], .008, copper);
   }
   cylinder(group, .17, .13, [.8, 1.49, .34], metal, detail ? 32 : 12);
-  const hatch = vector(VESSEL_RECEIVING_HATCH).multiply(vector(VESSEL_MODEL_SCALE));
+  const hatch = vector(vesselWorkingFrame(vesselDetail).receivingHatch).multiply(vector(VESSEL_MODEL_SCALE));
   hatch.y += VESSEL_MODEL_LIFT;
   hatch.applyAxisAngle(new THREE.Vector3(0, 1, 0), placement.boatRotation);
   hatch.add(new THREE.Vector3(placement.berth[0], (WATER_LEVEL - VESSEL_DRAFT * placement.scale - .055) / placement.scale, placement.berth[1]));
   const outletBottom = hatch.y + .12, outletTop = .87, end = [hatch.x, outletTop, hatch.z];
-  conveyor([.8, 1.56, .34], end, .085);
+  group.add(conveyorGalleries(THREE, [
+    { from: [-1.02, .36, -.02], to: [.8, .36, -.02], width: .075 },
+    { from: [.8, .36, -.02], to: [.8, 1.44, .37], width: .085 },
+    { from: [.8, 1.56, .34], to: end, width: .085 },
+  ], { detail }));
   beam(group, [.8, 1.56, .34], [.8, 1.96, .35], .014, metal);
   beam(group, [.8, 1.96, .35], [hatch.x, .96, hatch.z], .005, dark);
   const discharge = cylinder(group, .026, outletTop - outletBottom, [hatch.x, (outletBottom + outletTop) / 2, hatch.z], metal, detail ? 24 : 12);
@@ -357,29 +288,20 @@ function bulkTerminal(group, placement, { pale, metal, copper, dark }, detail) {
   }
   group.userData.bulkTransfer = { hatch: hatch.toArray(), outlet: [hatch.x, outletBottom, hatch.z], boomEnd: end };
   if (detail) {
-    const roof = weatheredMaterial('#aaa998', { roughness: .72, strength: .09 });
-    for (const x of [-1.39, -1.16]) box(group, [.11, .07, .13], [x, .635, .22], roof);
     for (const z of [.13, .65]) box(group, [2.1, .008, .017], [-.09, .154, z], copper);
     for (let i = 0; i < 9; i++) box(group, [.08, .007, .014], [-.94 + i * .23, .156, .4], pale);
-    for (const x of [-1.63, 1.6]) {
-      cylinder(group, .012, .72, [x, .51, .65], metal, 8);
-      box(group, [.11, .02, .035], [x, .88, .65], pale);
-    }
-    for (const x of [-1.31, 1.04]) for (let level = 0; level < 6; level++) {
-      const y = .23 + level * .27;
-      beam(group, [x, y, -.62], [x, y + .27, -.34], .006, metal);
-      beam(group, [x, y, -.34], [x, y + .27, -.62], .006, metal);
-    }
-    for (let tread = 0; tread < 45; tread++) box(group, [.008, .009, .22], [-1.27 + tread * .051, 1.892, -.48], pale);
   }
 }
-export function portModel(port, placement, { detail = true } = {}) {
+export function portModel(port, placement, { detail = true, vesselDetail = detail } = {}) {
+  const profile = portProfile(port.id), isBulk = profile.kind === 'bulk';
   const surface = detail ? weatheredMaterial : (color, { scale, strength, ...properties } = {}) => material(color, properties);
   const group = new THREE.Group(), stone = surface('#9b9686', { roughness: .9, scale: 35, strength: .12 }), pale = surface('#b6b8b1', { roughness: .62, strength: .1 }),
-    metal = surface('#536b76', { roughness: .37, metalness: .6 }), copper = surface('#b18046', { roughness: .4, metalness: .45 }), dark = material('#263f4a', { roughness: .48 });
+    metal = isBulk || detail ? surface('#536b76', { roughness: .37, metalness: .6 }) : null,
+    copper = surface('#b18046', { roughness: .4, metalness: .45 }), dark = material('#263f4a', { roughness: .48 });
   group.position.set(...port.position); group.position.y = .055;
   group.rotation.y = placement.rotation;
   group.userData.entityId = port.id;
+  group.userData.siteComposition = { portId: profile.portId, kind: profile.kind, identity: profile.identity, illustrative: true };
   const scale = placement.scale;
   group.scale.setScalar(scale);
   const top = .055 + .14 * scale, bottom = -.18;
@@ -389,74 +311,27 @@ export function portModel(port, placement, { detail = true } = {}) {
   box(group, [3.2, .006, .15], [0, .145, -.11], dark);
   for (let lane = 0; lane < 10; lane++) box(group, [.14, .004, .014], [-1.42 + lane * .31, .151, -.11], pale);
   box(group, [3.35, .012, .035], [0, .153, .8], copper);
-  const isBulk = ['port-ain-sokhna', 'port-sines', 'port-odesa'].includes(port.id);
-  if (isBulk) bulkTerminal(group, placement, { pale, metal, copper, dark }, detail);
-  else {
-  for (let i = 0; i < 5; i++) {
-    const x = -1.35 + i * .61;
-    warehouse(group, x, .44 + i % 2 * .16, pale, metal, dark);
-  }
-  for (let i = 0; i < 3; i++) {
-    const x = -.75 + i * .54;
-    cylinder(group, .19, .92, [x, .6, -.93], pale);
-    cylinder(group, .205, .05, [x, 1.08, -.93], metal);
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(.195, .12, 20), pale);
-    cap.position.set(x, 1.165, -.93); cap.castShadow = true; group.add(cap);
-    for (const y of [.4, .68, .95]) {
-      const band = new THREE.Mesh(new THREE.TorusGeometry(.193, .007, 4, 20), metal);
-      band.rotation.x = Math.PI / 2; band.position.set(x, y, -.93); group.add(band);
-    }
-  }
-  for (let i = 0; i < 2; i++) {
-    const x = -.95 + i * 1.9;
-    for (const z of [.2, .5]) {
-      for (const side of [-1, 1]) beam(group, [x + side * .28, .15, z], [x + side * .18, 1.46, z], .028, copper);
-      beam(group, [x - .28, .15, z], [x + .18, 1.46, z], .012, metal);
-      box(group, [.62, .08, .08], [x, 1.45, z], copper);
-    }
-    for (const y of [1.46, 1.7]) box(group, [.045, .035, 1.65], [x, y, .69], copper);
-    for (let section = 0; section < 6; section++) {
-      const z = -.13 + section * .275;
-      beam(group, [x, 1.46, z], [x, 1.7, z + .275], .011, copper);
-      beam(group, [x, 1.7, z], [x, 1.46, z + .275], .011, copper);
-    }
-    box(group, [.16, .18, .15], [x + .17, 1.36, .2], pale);
-    box(group, [.035, .1, .1], [x + .255, 1.38, .2], dark);
-    box(group, [.026, .46, .026], [x, 1.21, 1.35], metal);
-    box(group, [.2, .08, .2], [x, .93, 1.35], metal);
-  }
-  const containerCount = ['port-tangier', 'port-barcelona'].includes(port.id) ? 18 : 6;
-  for (let i = 0; i < containerCount; i++) {
-    const x = -1.3 + i % 6 * .44, y = .25 + Math.floor(i / 6) * .16;
-    box(group, [.23, .16, .36], [x, y, .05], i % 3 ? metal : copper);
-    for (const dx of [-.07, 0, .07]) box(group, [.012, .13, .008], [x + dx, y, .234], dark);
-  }
-  }
-  const berth = vessel(undefined, { detail, loading: isBulk });
+  const site = isBulk ? bulkTerminalSite(THREE, profile, {
+    detail, materialFactory: ({ color, ...properties }) => surface(color, properties),
+  }) : containerTerminalSite(THREE, profile, { detail });
+  site.userData.sitePortId = port.id; group.add(site);
+  if (isBulk) bulkLoader(group, placement, { pale, metal, copper, dark }, detail, vesselDetail);
+  const berth = vessel(undefined, { detail: vesselDetail, loading: isBulk });
   berth.position.set(placement.berth[0], (WATER_LEVEL - VESSEL_DRAFT * scale - group.position.y) / scale, placement.berth[1]);
   berth.rotation.y = placement.boatRotation; group.add(berth);
-  if (port.id === 'port-sines' || port.id === 'port-barcelona') {
-    box(group, [1.25, .13, .7], [1, .19, -1.65], stone);
-    for (const z of [-1.95, -1.35]) {
-      box(group, [1.25, .23, .1], [1, .36, z], pale);
-      for (let i = 0; i < 7; i++) box(group, [.09, .08, .12], [.47 + i * .18, .51, z], pale);
-    }
-    for (const x of [.4, 1.6]) box(group, [.1, .23, .7], [x, .36, -1.65], pale);
-  } else if (['port-tangier', 'port-odesa'].includes(port.id)) {
-    cylinder(group, .12, 1.1, [1.45, .67, -.95], pale);
-    cylinder(group, .18, .12, [1.45, 1.26, -.95], dark);
-    cylinder(group, .08, .18, [1.45, 1.4, -.95], pale);
-  }
+  if (['port-sines', 'port-barcelona', 'port-tangier', 'port-odesa'].includes(port.id))
+    group.add(portLandmarks(THREE, port.id, { detail }));
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.65, .033, 8, 48), new THREE.MeshBasicMaterial({ color: '#55b8f0' }));
   ring.rotation.x = -Math.PI / 2; ring.position.set(0, .21, 0); group.add(ring);
   group.userData.ring = ring;
   group.userData.berth = berth;
-  batchDetails(berthDetail(group, berth, detail), { named: true });
+  batchDetails(berthDetail(group, berth, vesselDetail), { named: true });
   if (detail) {
-  for (const x of [-1.52, -.55, .55, 1.52]) {
-    cylinder(group, .016, .55, [x, .43, -.84], metal, 8);
-    box(group, [.12, .025, .07], [x, .71, -.84], pale);
-  }
+  const lighting = [-1.52, -.55, .55, 1.52].map(x => ({
+    kind: 'road', position: [x, .14, -.84], height: .5825, rotation: isBulk ? (x < 0 ? Math.PI / 2 : -Math.PI / 2) : 0,
+  }));
+  if (isBulk) for (const x of [-1.63, 1.6]) lighting.push({ kind: 'apron', position: [x, .14, .65], height: .75, rotation: Math.PI });
+  group.add(industrialLights(THREE, lighting));
   for (let joint = 0; joint < 14; joint++) box(group, [.007, .004, .44], [-1.48 + joint * .225, .142, 1.25], dark);
   for (const x of [-1.7, 1.7]) {
     for (let section = 0; section < 9; section++) cylinder(group, .006, .19, [x, .24, -.78 + section * .17], metal, 6);
@@ -471,29 +346,7 @@ function terrain(data) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geometry.setIndex(new THREE.BufferAttribute(indices, 1)); geometry.computeVertexNormals();
-  const mat = material('#ffffff', { roughness: .92, envMapIntensity: .18 });
-  mat.onBeforeCompile = shader => {
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 atlasPosition;')
-      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\natlasPosition = (modelMatrix * vec4(position, 1.)).xyz;');
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 atlasPosition;\n${SURFACE_NOISE}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-        vec2 p = atlasPosition.xz;
-        float macro = surfaceFbm(p * .21);
-        float strata = 1. - abs(2. * surfaceFbm(p * 1.4 + vec2(macro * 3.)) - 1.);
-        float vegetation = smoothstep(33., 47., -p.y * .5 + 36.);
-        vec3 earth = mix(vec3(.29, .17, .073), vec3(.065, .10, .037), vegetation);
-        vec3 sediment = mix(vec3(.45, .31, .155), vec3(.19, .25, .095), vegetation);
-        diffuseColor.rgb = mix(earth, sediment, smoothstep(.15, .85, macro));
-        diffuseColor.rgb *= .92 + .10 * strata;
-        float rock = smoothstep(.3, 1.3, atlasPosition.y);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.30, .26, .185) * (.92 + .10 * strata), rock * .65);`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        vec2 uv = atlasPosition.xz * 3.7;
-        vec2 slope = surfaceGradient(uv);
-        float detailFade = 1. - smoothstep(.1, .8, length(fwidth(uv)));
-        normal = normalize(normal + mat3(viewMatrix) * vec3(-slope.x, 0., -slope.y) * .065 * detailFade);`);
-  };
-  mat.customProgramCacheKey = () => 'carbon-harbor-terrain-pigment-v7';
+  const mat = atlasTerrainMaterial(THREE, SURFACE_NOISE);
   const mesh = new THREE.Mesh(geometry, mat);
   mesh.receiveShadow = true;
   const coastGeometry = new THREE.BufferGeometry();
@@ -501,7 +354,7 @@ function terrain(data) {
   const coast = new THREE.Mesh(coastGeometry, material('#7c755f', { side: THREE.DoubleSide })); coast.receiveShadow = true;
   const group = new THREE.Group(); group.add(mesh, coast); return group;
 }
-const SURFACE_NOISE = `
+export const SURFACE_NOISE = `
 float surfaceHash(vec2 p) {
   vec3 q = fract(vec3(p.xyx) * .1031);
   q += dot(q, q.yzx + 33.33);
@@ -541,26 +394,8 @@ vec2 surfaceGradient(vec2 p) {
 }`;
 export function ocean(surfaceScale = 1) {
   const geometry = new THREE.PlaneGeometry(420, 300); geometry.rotateX(-Math.PI / 2);
-  const time = { value: 0 }, mat = new THREE.MeshPhysicalMaterial({ color: '#063b5c', roughness: surfaceScale > 1 ? .51 : .43, metalness: .03, ior: 1.333,
-    specularIntensity: surfaceScale > 1 ? .18 : .32, envMapIntensity: .3, emissive: '#032538', emissiveIntensity: .12 });
-  mat.onBeforeCompile = shader => {
-    shader.uniforms.waterTime = time;
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 waterPosition;')
-      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nwaterPosition = (modelMatrix * vec4(position, 1.)).xyz;');
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nuniform float waterTime; varying vec3 waterPosition;\n${SURFACE_NOISE}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-        float current = surfaceFbm(waterPosition.xz * .1);
-        diffuseColor.rgb *= .8 + .35 * current;`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        vec2 uv = waterPosition.xz * vec2(2.8, 5.2) * ${surfaceScale.toFixed(1)} + vec2(waterTime * .065, waterTime * -.04);
-        vec2 slope = surfaceGradient(uv);
-        float detailFade = 1. - smoothstep(.3, 1.5, length(fwidth(uv)));
-        vec2 broadUv = waterPosition.xz * vec2(1.3, 2.2) + vec2(waterTime * -.02, waterTime * .016);
-        vec2 broadSlope = surfaceGradient(broadUv);
-        vec2 combined = slope * ${surfaceScale > 1 ? '.20' : '.24'} * detailFade + broadSlope * ${surfaceScale > 1 ? '.065' : '0.'};
-        normal = normalize(normal + mat3(viewMatrix) * vec3(-combined.x, 0., -combined.y));`);
-  };
-  mat.customProgramCacheKey = () => `carbon-harbor-water-v12-${surfaceScale}`;
+  const time = { value: 0 };
+  const mat = waterSurfaceMaterial(THREE, SURFACE_NOISE, { surfaceScale, time });
   const mesh = new THREE.Mesh(geometry, mat);
   mesh.position.y = WATER_LEVEL; mesh.receiveShadow = true; mesh.userData.time = time; return mesh;
 }
@@ -606,6 +441,7 @@ export class SpatialViewport {
     this.routes = new THREE.Group(); this.scene.add(this.routes); this.curves = new Map();
     this.scene.updateMatrixWorld(true);
     this.portBounds = this.ports.map(port => new THREE.Box3().setFromObject(port));
+    this.portLevels = this.ports.map(coarse => ({ coarse, detail: null, tier: 'coarse' }));
     const lookup = id => {
       const port = this.ports.find(port => port.userData.entityId === id);
       return port ? port.userData.berth.getWorldPosition(new THREE.Vector3()).toArray() : source.routeWaypoints.find(point => point.id === id)?.position;
@@ -643,7 +479,8 @@ export class SpatialViewport {
     this.halo.rotation.x = Math.PI / 2; this.halo.position.y = .36; this.ship.add(this.halo);
     this.ship.visible = false;
     this.metrics = { renderCount: 0, intervals: [], renders: [], raycasts: [], inputs: [], transitions: [], interruptions: [], listeners: 0,
-      rendererDisposed: false, geometryDisposed: 0, materialDisposed: 0, rafActive: false, portModels: placements };
+      rendererDisposed: false, geometryDisposed: 0, materialDisposed: 0, rafActive: false, portModels: placements,
+      portDetail: { allocations: 0, switches: 0, ports: [] } };
     const gl = this.renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
     this.backend = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
     this.listeners = []; this.paused = true; this.visible = true; this.disposed = false; this.time = 0;
@@ -745,7 +582,8 @@ export class SpatialViewport {
   }
   setSelection(id) {
     const { shipment } = entityContext(this.source, id), route = this.source.routes.find(item => item.id === shipment?.routeId);
-    for (const port of this.ports) port.userData.ring.material.color.set(port.userData.entityId === id || id?.startsWith('installation-') && port.userData.entityId === route?.from ? '#d99858' : '#55b8f0');
+    for (const levels of this.portLevels) for (const port of [levels.coarse, levels.detail].filter(Boolean))
+      port.userData.ring.material.color.set(port.userData.entityId === id || id?.startsWith('installation-') && port.userData.entityId === route?.from ? '#d99858' : '#55b8f0');
     for (const route of this.routes.children) {
       const selected = !shipment || route.userData.routeId === shipment.routeId;
       route.material.color.set(selected ? '#d99858' : '#55b8f0');
@@ -773,6 +611,27 @@ export class SpatialViewport {
     if (this.disposed || !this.visible || this.raf) return;
     this.raf = requestAnimationFrame(now => this.render(now)); this.metrics.rafActive = true;
   }
+  updatePortDetail(reset = false) {
+    if (!this.visible) return;
+    this.camera.updateMatrixWorld();
+    const width = this.canvas.width, height = this.canvas.height;
+    if (!width || !height) return;
+    this.metrics.portDetail.ports = this.portLevels.map((levels, index) => {
+      const pixels = projectedBoundsPixels(THREE, this.portBounds[index], this.camera, width, height);
+      const tier = screenDetailTier(pixels, reset ? 'coarse' : levels.tier);
+      if (tier !== levels.tier) {
+        if (tier === 'detail' && !levels.detail) {
+          levels.detail = portModel(this.source.ports[index], this.metrics.portModels[index], { detail: true, vesselDetail: false });
+          levels.detail.userData.ring.material.color.copy(levels.coarse.userData.ring.material.color);
+          this.scene.add(levels.detail); this.metrics.portDetail.allocations++;
+        }
+        levels.coarse.visible = tier === 'coarse';
+        if (levels.detail) levels.detail.visible = tier === 'detail';
+        this.ports[index] = levels[tier]; levels.tier = tier; this.metrics.portDetail.switches++;
+      }
+      return { id: this.source.ports[index].id, pixels, tier };
+    });
+  }
   render(now) {
     this.raf = null; this.metrics.rafActive = false;
     if (this.disposed || !this.visible) return;
@@ -787,6 +646,7 @@ export class SpatialViewport {
         this.transition = null;
       }
     }
+    this.updatePortDetail();
     this.sea.userData.time.value = this.time;
     if (this.ship.visible) {
       const curve = this.simulationCurve, progress = this.time / 22 % 1;

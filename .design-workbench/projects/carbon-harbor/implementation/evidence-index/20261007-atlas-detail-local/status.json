@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_ATLAS_DETAIL_CANDIDATE_NOT_PUBLISHED",
+  "recordedAt": "2026-10-07T07:52:38.212Z",
+  "canonicalRun": "CAPPED/ELAPSED_LIMIT - unchanged",
+  "latestPublished": "20261006-preview-camera-motion",
+  "diagnostic": {
+    "status": "PASS",
+    "frames": 16
+  },
+  "review": {
+    "preferred": "A",
+    "variant": "candidate",
+    "readiness": "qualified-local-candidate",
+    "useScaleImprovement": true,
+    "materialVisualRegression": false,
+    "confidence": "medium"
+  },
+  "smoke": {
+    "originalFailureRetained": true
+  },
+  "preview": {
+    "status": "PASS"
+  },
+  "captures": {
+    "status": "CAPTURED",
+    "frames": 56
+  },
+  "artifactFilesVerified": 48,
+  "retention": "Exact original local bytes and failures retained. Curated partial Git index contains one native frame and compact reports. No off-machine backup, publication, whole-scene or human approval."
+}

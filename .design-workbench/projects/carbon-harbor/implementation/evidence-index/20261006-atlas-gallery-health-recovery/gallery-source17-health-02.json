@@ -1,0 +1,53 @@
+{
+  "status": "FAIL",
+  "checkedAt": "2026-10-06T11:32:13.060Z",
+  "files": [
+    {
+      "path": "app.mjs",
+      "sha256": "211b18ccb22e597f1925a71ce674470a9083284a33b48073de8369635a9abc09"
+    },
+    {
+      "path": "berth-detail.mjs",
+      "sha256": "68cec7e986245451a7c93ebb804203cd407e2bd60dd24d3c078b5b2461705850"
+    },
+    {
+      "path": "build.json",
+      "sha256": "f1e93123eb45fa767f0a2e050499e7fc4e6f833a064818baa21c1fef21895e46"
+    },
+    {
+      "path": "coastal-district.mjs",
+      "sha256": "c5149ad18ba5902b96349cc283052b9f553330837863f4fff273a5d835a1ae5b"
+    },
+    {
+      "path": "data\\elevation-regional-source.json",
+      "sha256": "59a912e95b42c8de44472b6c3273d73ede3a9fe95de2211ef93687564f9a51cc"
+    },
+    {
+      "path": "data\\elevation-source.json",
+      "sha256": "1d74296877b98474642ab6a5f16962832b0ed969ecec09400479d67499d0046f"
+    },
+    {
+      "path": "data\\geography-source.json",
+      "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+    },
+    {
+      "path": "data\\land.json",
+      "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+    },
+    {
+      "path": "data\\scenarios.json",
+      "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+    },
+    {
+      "path": "data\\scene.json",
+      "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+    },
+    {
+      "path": "data\\terrain.bin",
+      "sha256": "1fd6e43cfd5713b4f160ce92678a8750f57a99fe56735b775e459ae64764cbe9"
+    }
+  ],
+  "scope": "Current HTTP availability and exact served source17 bytes; no fresh visual or performance judgment",
+  "failure": "TimeoutError: The operation was aborted due to timeout",
+  "completedAt": "2026-10-06T11:33:13.269Z"
+}

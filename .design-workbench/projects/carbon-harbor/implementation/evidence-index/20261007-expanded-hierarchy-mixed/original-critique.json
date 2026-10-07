@@ -1,0 +1,186 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-tangier-buildings.png",
+    "A-barcelona-buildings.png",
+    "A-cargo-assembly.png",
+    "A-storage-assembly.png",
+    "A-world-port-angle.png",
+    "A-world-port-angle-native.png",
+    "A-presentation-evidence-journey-native.png",
+    "A-quay-assembly.png",
+    "A-district-assembly.png",
+    "B-tangier-buildings.png",
+    "B-barcelona-buildings.png",
+    "B-cargo-assembly.png",
+    "B-storage-assembly.png",
+    "B-world-port-angle.png",
+    "B-world-port-angle-native.png",
+    "B-presentation-evidence-journey-native.png",
+    "B-quay-assembly.png",
+    "B-district-assembly.png",
+    "intent-1.png",
+    "intent-2.png"
+  ],
+  "missingFiles": [],
+  "preferred": "A",
+  "assetReadiness": "needs-repair",
+  "useScaleImprovement": true,
+  "materialVisualRegression": true,
+  "confidence": "medium",
+  "perFrameFindings": [
+    {
+      "ids": [
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png",
+        "A-barcelona-buildings.png",
+        "B-barcelona-buildings.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "Port-building silhouettes: qualified advantage to A, not a demonstrated region-wide architectural distinction. A's Tangier tower has a square shaft, stepped footing and legible lantern enclosure rather than B's simple cylindrical post and dark disk. Barcelona retains stepped, windowed warehouse masses in both variants, distinct from Tangier's tower-adjacent shed but largely shared industrial vocabulary remains. A's stronger tower construction survives in the native Tangier view as a small architectural silhouette. The native world crop does not provide a comparable Barcelona close view; the magnified building frames are not sufficient to certify both ports' distinctiveness at every application scale. Visible footings and wall-to-apron contact are generally convincing; no new building flotation is apparent."
+    },
+    {
+      "ids": [
+        "A-cargo-assembly.png",
+        "B-cargo-assembly.png",
+        "A-quay-assembly.png",
+        "B-quay-assembly.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "Cargo-container construction: essentially a tie for the containers themselves. Both show aligned stacked corner edges, divided doors, small locking-hardware cues and ribbed roofs. A's improved surrounding crane should not be counted as newly improved container construction. Neither view demonstrates a loaded spreader engaging container corners, and the stacks still form unusually regular narrow columns. At native world size, stack shape and alternating ochre/dark groups survive; door fittings mostly do not. No clear container-specific regression is visible."
+    },
+    {
+      "ids": [
+        "A-storage-assembly.png",
+        "B-storage-assembly.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Coastal storage-tank craft/contact: tank shells, ladders, shallow roofs, cap details and circular bases are substantially a tie. Both sit credibly on a defined slab without an obvious floating gap. A clearly improves the foreground service element from a rectangular bar to a round pipe with collars and support saddles; that difference remains readable in the native presentation crop. However, the visible pipe ends terminate beside the tanks without visible tank branches, so this is improved component craft, not demonstrated connected storage infrastructure. The access strip still reads as a thin plate crossing onto a very thin slab."
+    },
+    {
+      "ids": [
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png",
+        "A-barcelona-buildings.png",
+        "B-barcelona-buildings.png",
+        "A-cargo-assembly.png",
+        "B-cargo-assembly.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "Cranes and port silos: A wins locally and at native world scale. Cranes gain visibly volumetric box trusses, joined lower frames, ladders, more convincing cabins, base bogies and a multi-cable open spreader frame instead of B's thin poles and suspended solid block. The heavier structural silhouette is readable even when individual rungs disappear. Port silos gain small roof caps, cleaner rim definition and base collars, a modest improvement rather than a different facility. Dense crane framing partly obscures containers in the magnified cargo frame, but I do not see enough loss of native legibility to call that a material regression. These stills do not establish lifting mechanics or wheel-to-rail operation."
+    },
+    {
+      "ids": [
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Presentation-scale bulk silos and loading apparatus: mostly a tie. Both already show tall hopper-bottom vessels, ladders, an overhead walkway, base supports and foreground pipe runs. The large angled loader remains a set of simple beams/tubes in both. Do not transfer the strong container-gantry improvement from the other frames to this different apparatus. Small quay fitting changes are visible, but the major bulk-terminal machinery is not demonstrably more complete."
+    },
+    {
+      "ids": [
+        "A-quay-assembly.png",
+        "B-quay-assembly.png",
+        "A-cargo-assembly.png",
+        "B-cargo-assembly.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Quay fittings/contact: slight A advantage. Rounded mooring heads read more like purpose-made fittings than B's rectangular T blocks, while retaining clear mounting plates. Crane bases now visibly meet the apron through bogies rather than bare poles. Quay ladders, edge railings, slab divisions and the visible mooring line remain coherent in both. Rounded heads remain distinguishable in the native presentation crop, although much smaller than the principal assets. The quay face is still a relatively blank vertical slab, and the views do not comprehensively expose fender contact along the ship."
+    },
+    {
+      "ids": [
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png",
+        "A-barcelona-buildings.png",
+        "B-barcelona-buildings.png",
+        "A-world-port-angle.png",
+        "B-world-port-angle.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "Landmarks: mixed. Tangier's A tower is substantially more architectural and better grounded, with its lantern and stepped base visible rather than implied. Barcelona's foreground A form replaces B's strongly crenellated outline with a low polygonal parapet and broad pale interior. That can look less toy-like, but it removes a particularly legible silhouette cue and makes the cropped object more generic. I count this as a local recognition regression, not an unconditional landmark improvement. The Barcelona component is partly cut off, and its whole-application rendition is small; geographic authenticity and a complete landmark construction cannot be established here."
+    },
+    {
+      "ids": [
+        "A-district-assembly.png",
+        "B-district-assembly.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "District warehouse shells/services: mixed, with a material-readability regression in A. A has clearer roof-plane edging and a small grounded service cabinet at the right of the magnified warehouse. However, B's roof surface variation and vertically articulated side cladding become much flatter, more uniformly colored planes in A. That loss of a constructed sheet-material impression remains visible on the warehouse at native presentation scale; the roof is cleaner but also more diagrammatic. The five door/window bays remain legible in both. The cabinet is a local detail gain, not evidence of connected services, and no associated warehouse pipe network is visible."
+    },
+    {
+      "ids": [
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Coastal armor: A has a small but real use-scale visual gain. The curved shore at right shows an angular, uneven lower edge and discrete light/dark facet-like faces instead of B's continuous smooth extruded bank. This reads as more than flat color variation because the water-facing contour itself is broken. It is still a narrow, highly regular band rather than a convincing broad accumulation of differently sized interlocking rocks. The still supports visible faceted armor appearance, not a claim about unseen mesh construction or coastal engineering."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "Regional terrain soil/rock/material hierarchy: modest A advantage at whole-composition and native scales. A confines darker gray rock more clearly to steep faces and leaves broader ochre/olive surfaces readable as land cover. B's wide pale bands look more like a continuous white coating around many ridges. A's darker faces help separate the layers, but some vertical streaking looks stretched and the intervening slopes remain soft. This is a material-appearance judgment only: the packet fixes terrain geometry/geography, so neither increased relief nor new mountains is credited. Visible relief exists in both; color differentiation alone is not new faceted geometry."
+    },
+    {
+      "ids": [
+        "A-storage-assembly.png",
+        "B-storage-assembly.png",
+        "A-district-assembly.png",
+        "B-district-assembly.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Terminal inland soil/rock: unresolved and locally regressed in surface character despite A's better regional hierarchy. A adds a clearer gray rocky-looking face behind the warehouse, but broad tan areas become very smooth, soft bands and the terminal foreground becomes nearly uniform. B's fine ground variation at least reads as a granular soil surface. A is less noisy but closer to smooth molded sand than the intent's articulated industrial coastal ground. This loss survives the native presentation crop. The gray area is not sufficient evidence of actual new rock facets, and neither version supplies a convincing intermediate-scale transition from industrial apron to varied inland ground."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png",
+        "intent-1.png",
+        "intent-2.png"
+      ],
+      "finding": "Use-scale and intent synthesis: A's joined gantry silhouettes, Tangier tower, regional rock/soil separation, storage pipe and shoreline edge changes survive where their corresponding assets are visible. Tiny container hardware and many magnified details do not carry equivalent weight in the whole application. The regional map remains readable, but ports still appear as isolated enlarged model slabs, while the terminal crop retains broad empty tan ground and simple shells. Both remain materially simpler and less connected than the premium industrial miniature intent. Intent is used for craft, material differentiation and coherent assembly, not literal lamps, surveyed geometry or a demand to reproduce every pictured object."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Binding comparison qualifications: all twenty images were inspected by their visible external-padding filename IDs. I accept the packet's PASS diagnostic, equal recorded application camera metadata, matched fixed component cameras and production lighting, and passing recorded exact-pixel repeat pairs. Those are supplied qualifications, not independently rerun tests and not a claim of A/B pixel equality. B is explicitly untouched earlier control imagery with inventory, camera/profile, policy, image bytes and exact repeats reverified; it is not a fresh capture. Downsampled application frames support composition, while the designated native crops support intended-use pixel-scale judgments. Neither metadata equality nor exact repeats establishes full scene/lighting equality, integration acceptance, motion quality, performance or human approval."
+    }
+  ],
+  "remainingAssetGaps": [
+    "Container construction is essentially unchanged; crane improvement must not substitute for evidence of engaged container lifting or a more connected cargo operation.",
+    "Storage pipe craft improves, but visible branches into the tanks are absent and the pipe still reads as a separate straight service prop.",
+    "Barcelona's reduced crenellated silhouette weakens an existing recognition cue; its partial component framing and lack of a comparable native close view limit a positive landmark verdict.",
+    "Warehouse roof and side-wall material articulation are weaker in A even though roof edging and the service cabinet improve.",
+    "Terminal inland soil loses useful fine surface character in A without gaining a convincing middle scale of rock/soil differentiation.",
+    "The improved coastal armor is still a thin, regular faceted strip rather than a richly grounded rocky edge.",
+    "Bulk-terminal loading machinery, tall silos and principal pipe arrangement show no defensible new improvement in the presentation-native pair."
+  ],
+  "broaderSceneGaps": [
+    "Industrial pads and enlarged port models remain abrupt, isolated assemblies against broad simple terrain rather than fully integrated coastal places.",
+    "The intent's hierarchy of connected structures, varied ground, meaningful service routes and convincing shore transitions remains stronger than either candidate.",
+    "Some regional rock faces retain stretched vertical material streaks and soft surrounding land surfaces; geographic and relief changes are explicitly outside this comparison.",
+    "A full comparable native Barcelona view is unavailable in this packet, limiting claims about two-port differentiation at intended use scale.",
+    "This diagnostic does not establish full scene or lighting equality, fresh capture of B, integration gates, motion, runtime performance or human approval."
+  ],
+  "verdict": "Prefer A as the stronger local direction, but needs-repair rather than unqualified asset readiness. Its crane construction, Tangier tower, pipe craft, coastal edge and regional material hierarchy produce visible use-scale gains. Containers and several bulk-terminal assets are ties. The loss of warehouse material articulation and terminal soil character, plus Barcelona's weaker landmark silhouette cue, are meaningful local regressions and are not offset merely by more geometry elsewhere. This is an independent still-image diagnostic under the packet's exact-repeat and inherited-control qualifications, not integrated acceptance.",
+  "notSceneOrMotionOrHumanApproval": true
+}

@@ -1,0 +1,86 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-installation.png",
+    "A-story.png",
+    "A-story-angle.png",
+    "A-component.png",
+    "A-component-native.png",
+    "B-installation.png",
+    "B-story.png",
+    "B-story-angle.png",
+    "B-component.png",
+    "B-component-native.png",
+    "intent-installation.png",
+    "intent-story.png"
+  ],
+  "missingFiles": [],
+  "preferred": "A",
+  "improvement": "small local",
+  "applicationScaleImprovement": false,
+  "preferredHasMaterialVisualRegression": false,
+  "conceptIntentReached": false,
+  "confidence": "medium",
+  "perFrameFindings": [
+    {
+      "ids": [
+        "A-component.png",
+        "B-component.png"
+      ],
+      "finding": "In the disclosed matched component camera and lighting, A has a more purposeful upper silhouette: a conveyor-like enclosed horizontal gallery, a central enclosure and an end housing articulate the otherwise repetitive silo bank. Their alignment with the silo row makes this more than arbitrary object accumulation. B preserves a cleaner, airier catwalk but reads as a less developed industrial assembly. A's gain is confined to the upper structure; the ship, loading structure, quay, empty surroundings and overall miniature character remain essentially the same. A does not visibly overwhelm the primary silo forms, but its blunt rectangular housings are still schematic rather than premium industrial craft."
+    },
+    {
+      "ids": [
+        "A-component-native.png",
+        "B-component-native.png"
+      ],
+      "finding": "These native crops supply the strongest evidence for a small local preference for A. The gallery's dark rectangular panels, rooftop block-and-cylinder unit, repeated vertical connections and projecting end housing provide readable secondary-scale information. B instead exposes a largely empty, evenly repeated walkway. Both retain coarse walkway slats, very uniform rails and ladders, hard-edged boxes, broad low-information surfaces and conspicuous faceted or streaky shading on the silos. A's central enclosure visually crowds the walkway and overlaps railing lines in projection; the image does not establish a physical collision or adequate passage clearance. No definite new interpenetration is visible. The new detail is useful at native resolution, but it is not a substantial improvement in surface finish, material differentiation or convincing fabrication detail."
+    },
+    {
+      "ids": [
+        "A-installation.png",
+        "B-installation.png"
+      ],
+      "finding": "At this downsampled application scale, A's upper gallery registers mostly as an extra dark horizontal cap. It gives the silo bank slightly more identity but does not materially improve the screen's composition or realism. Both show a relatively small facility in a broad sand-and-water viewport surrounded by dense panels and a separate map background. The partly obscured destination label near the central card's upper edge is a shared visual collision, not an A/B differentiator. The application's automatic fitting is not camera-matched, so differences in miniature placement, apparent size or shoreline crop are not credited as geometry or material improvements. Neither variant makes the installation feel like the substantial, integrated maritime environment of the intent."
+    },
+    {
+      "ids": [
+        "A-story.png",
+        "B-story.png"
+      ],
+      "finding": "Both retain a clear text-left, installation-right hierarchy and keep the principal model away from the headline and evidence card. A's roof assembly makes the silo bank less bare and suggests more process infrastructure, while B has simpler negative space above the silos. This is a visible but localized silhouette distinction, not a new level of application quality. Broad smooth tan terrain, sparse repeated background tanks and buildings, muted grey materials and the compact ship-and-quay arrangement continue to dominate the impression of a constructed miniature. Apparent framing changes are qualified by automatic fitting; these full-screen views do not independently demonstrate native 4K detail quality."
+    },
+    {
+      "ids": [
+        "A-story-angle.png",
+        "B-story-angle.png"
+      ],
+      "finding": "The second static angle preserves A's modest industrial-form advantage: the horizontal gallery remains legible rather than disappearing into a single frontal view. It also shows the cost of that choice, with more stacked horizontal edges around the upper walkway. B is visually cleaner but still comparatively skeletal. The loading structure remains a dense convergence of slender dark and ochre members in both, and shadowed ship and water regions have limited separation. There is no unmistakable new collision in A at this displayed scale. This pair is another still viewpoint, not evidence of smooth camera motion, stable detail, animation quality or functional behavior."
+    },
+    {
+      "ids": [
+        "intent-installation.png"
+      ],
+      "finding": "As art direction rather than a reconstruction target, this reference establishes a much stronger standard of connected industrial massing, varied structural scale, sunlit material separation and a port embedded in a larger landscape. The vessel, loading infrastructure and silo complex have substantial visual presence within the application. A approaches that intent only in the idea of a more articulated silo roof; neither A nor B approaches its overall depth, credible surface character or integration of the hero environment with the surrounding interface. Matching the exact object count, layout or generated details is not required."
+    },
+    {
+      "ids": [
+        "intent-story.png"
+      ],
+      "finding": "The reference's premium maritime character comes from a commanding vessel, layered connected plant structures, differentiated sunlit and shaded materials, textured water and a detailed distant landscape, not simply additional rooftop objects. Its large-scale visual hierarchy makes the industrial environment support the narrative. Both reviewed variants preserve a readable story layout but replace that environmental depth with a sparse diorama and broad low-detail terrain. A's additional upper assembly does not close this gap; the intent remains unreached without requiring a pixel-perfect or physically surveyed reconstruction."
+    }
+  ],
+  "remainingGaps": [
+    "Industrial connections need clearer visual logic: A's gallery and housings suggest a process, but their inlet, outlet, mounting and access relationships remain schematic. Preserve useful silhouette articulation without filling the roof with unrelated objects.",
+    "Native-resolution finish remains underdeveloped. Broad surfaces, coarse slatted decking, uniform structural members and blunt enclosure edges need credible scale and selective fabrication detail rather than greater object count.",
+    "Silos, housings and surrounding buildings have weak material differentiation and conspicuous simplified shading. More convincing tonal transitions, restrained surface variation and readable contact relationships are needed for premium craft.",
+    "The environment still reads as a sparse miniature: broad smooth terrain, repeated background primitives and limited port depth weaken realism more than the roof difference improves it.",
+    "Application composition is not meaningfully improved. The installation view remains dominated by nested panels and empty viewport area; the story view retains a readable hierarchy but lacks the intent's environmental presence and material richness.",
+    "No definite new geometric collision is established, but A's enclosure-to-walkway clearances are visually ambiguous and the shared loading structure remains locally congested. Stills cannot certify physical clearances.",
+    "Application cameras are automatically fitted rather than fixed matches. Only the component pairs provide the disclosed matched camera and lighting comparison; downsampled application screens cannot establish full-screen native 4K quality.",
+    "The packet discloses a retained failed full-screen-repeat guard in both variants, affecting a few hundred headline-region pixels with a maximum 2/255 channel difference. This review neither independently measures nor dismisses that failure.",
+    "These twelve stills provide no functional, motion, temporal-stability or human-approval evidence. No acceptance is awarded."
+  ],
+  "verdict": "A wins narrowly for small local industrial-form and native-detail gains, not because it contains more objects: its aligned upper gallery and associated housings give the silo bank a more purposeful silhouette than B's bare walkway. The extra mass is still blocky and locally crowded, but no material visual regression is demonstrated in the inspected views. There is no meaningful whole-application improvement, and neither variant reaches the premium maritime/industrial intent. All twelve images were inspected using their visible filename IDs; no baseline or candidate identity is inferred.",
+  "motionLimitationAcknowledged": true
+}

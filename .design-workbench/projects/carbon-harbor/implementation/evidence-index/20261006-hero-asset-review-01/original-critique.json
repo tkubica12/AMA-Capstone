@@ -1,0 +1,100 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-closed-quarter-0.png", "A-closed-aft.png", "A-loading-quarter-0.png", "A-loading-beam.png", "A-route-native.png", "A-installation-native.png", "A-story-native.png", "A-installation.png",
+    "B-closed-quarter-0.png", "B-closed-aft.png", "B-loading-quarter-0.png", "B-loading-beam.png", "B-route-native.png", "B-installation-native.png", "B-story-native.png", "B-installation.png",
+    "C-closed-quarter-0.png", "C-closed-aft.png", "C-loading-quarter-0.png", "C-loading-beam.png", "C-route-native.png", "C-installation-native.png", "C-story-native.png", "C-installation.png",
+    "intent-installation.png", "intent-shipment.png"
+  ],
+  "preferred": "A",
+  "ranking": [["A"], ["C"], ["B"]],
+  "conceptIntentReached": false,
+  "observations": [
+    {
+      "variant": "A",
+      "gains": [
+        { "images": ["A-closed-quarter-0.png", "A-closed-aft.png", "A-loading-beam.png"], "finding": "Hull reads as a shaped steel ship: raked, flared bow with sheer, rounded cruiser stern, dark topsides with a rub-rail/sheer-strake band and a separate red boot-topping stripe at the waterline. This is the only variant whose hull is not a plain slab or prism." },
+        { "images": ["A-closed-quarter-0.png", "A-loading-quarter-0.png", "A-route-native.png"], "finding": "Hatch construction is legible: raised grey coamings carry red, rib-panelled hatch covers. Yellow pedestal deck cranes with slender jibs and wires sit between the hatches. The black hull, red covers, yellow cranes and white aft house give the clearest material and paint separation. Of the three, it is closest to the palette and crane layout in intent-installation.png." },
+        { "images": ["A-closed-aft.png", "A-loading-beam.png", "A-story-native.png"], "finding": "The superstructure is stepped into three tiers with deck overhangs, a bridge window band, a bridge wing, a banded funnel and a mast, so it reads as a constructed accommodation block rather than a single box." },
+        { "images": ["A-route-native.png", "A-installation-native.png", "A-story-native.png", "A-installation.png"], "finding": "The gain survives at application scale. In the route and Story crops the red hatch rhythm, yellow cranes, stepped white house and shaped bow remain readable, and even the downsampled full installation view keeps the ship's red/yellow/white identity." }
+      ],
+      "regressions": [
+        { "images": ["A-closed-quarter-0.png", "A-loading-beam.png", "A-installation-native.png"], "finding": "The crane pedestals are oversized, chunky yellow boxes that look toy-like next to the hull. Their scale competes with the hatches, and in installation-native the cranes plus the loader spout add clutter." },
+        { "images": ["A-closed-aft.png", "A-story-native.png"], "finding": "The white superstructure shows blotchy speckle and dappled noise rather than clean painted steel, which is most visible in the closed-aft view and under loader shadow in Story." },
+        { "images": ["A-closed-quarter-0.png", "A-loading-beam.png"], "finding": "The forecastle is a large, empty, flat grey plate with no bulwark or rail. The red hatch-cover ribbing is saturated and regular enough to read as a brick or toy pattern." }
+      ],
+      "applicationScaleGain": true
+    },
+    {
+      "variant": "B",
+      "gains": [
+        { "images": ["B-closed-quarter-0.png", "B-loading-beam.png"], "finding": "Derrick masts with booms and wires, lifeboats, side catwalk rails and a bridge-wing platform add secondary maritime cues." }
+      ],
+      "regressions": [
+        { "images": ["B-closed-quarter-0.png", "B-loading-beam.png", "B-story-native.png"], "finding": "The hull is a low, bluntly rounded pontoon with a thick red bottom flange. The deck reads as a separate grey slab set on top, and the bow has no rake or flare, so the overall impression is a slab with blocks stacked on it." },
+        { "images": ["B-closed-aft.png", "B-loading-beam.png"], "finding": "The stern is a wide, flat rectangular platform that extends well aft of the superstructure, with a heavy red skirt. It reads as a barge or raft, not a ship's stern." },
+        { "images": ["B-closed-aft.png", "B-story-native.png", "B-installation-native.png"], "finding": "The superstructure shading is smeared and blotchy, and its lower window rows read as dashes. Material separation between house, deck and hull is weak, with grey dominating." },
+        { "images": ["B-route-native.png"], "finding": "At route scale, the reflections of the tall masts appear as dark vertical posts under the hull and read like stilts." }
+      ],
+      "applicationScaleGain": false
+    },
+    {
+      "variant": "C",
+      "gains": [
+        { "images": ["C-closed-quarter-0.png", "C-closed-aft.png", "C-loading-beam.png"], "finding": "Compared with B, the bow is sharper with visible sheer, and the transom stern is crisp and sits under the superstructure. Thin perimeter railings at the bow and stern add credible fine edges, and the superstructure is cleaner, with more window openings." },
+        { "images": ["C-story-native.png", "C-route-native.png"], "finding": "The improvement over B survives at application scale: the railed bow and squared hull read as a ship rather than a pontoon in the Story and route crops." }
+      ],
+      "regressions": [
+        { "images": ["C-loading-beam.png", "C-story-native.png", "C-closed-aft.png"], "finding": "The hull is a tall, flat-sided black prism with a vertical bow plate. It has no rub rail or strake, only a hairline red boot-topping, and almost no paint separation, so the topsides read as a dark slab." },
+        { "images": ["C-closed-quarter-0.png", "C-loading-quarter-0.png"], "finding": "Plain tan hatch slabs and brown masts give muted material contrast. The grey deck, rails and catwalks merge into fussy linework, and the deck is less legible than A's." },
+        { "images": ["C-route-native.png"], "finding": "As in B, the mast reflections read as stilts below the hull at route scale." }
+      ],
+      "applicationScaleGain": true
+    }
+  ],
+  "pairwise": [
+    {
+      "preferred": "A",
+      "pair": ["A", "B"],
+      "meaningfulImprovement": true,
+      "multipleAngles": true,
+      "applicationScale": true,
+      "evidence": ["A-closed-quarter-0.png", "B-closed-quarter-0.png", "A-closed-aft.png", "B-closed-aft.png", "A-loading-beam.png", "B-loading-beam.png", "A-story-native.png", "B-story-native.png", "A-route-native.png", "B-route-native.png"],
+      "reason": "A has a shaped bow and stern, a strake and boot-topping band, coamed and ribbed hatches, and clear paint zones. B is a rounded pontoon with a slab stern platform and smeared house shading. The difference holds in the quarter, aft and beam views and in the route and Story crops."
+    },
+    {
+      "preferred": "A",
+      "pair": ["A", "C"],
+      "meaningfulImprovement": true,
+      "multipleAngles": true,
+      "applicationScale": true,
+      "evidence": ["A-closed-quarter-0.png", "C-closed-quarter-0.png", "A-loading-beam.png", "C-loading-beam.png", "A-closed-aft.png", "C-closed-aft.png", "A-story-native.png", "C-story-native.png", "A-route-native.png", "C-route-native.png"],
+      "reason": "C's railings and cleaner house are real fine-edge gains, but its hull is a flat-sided dark prism. A's hull curvature, strake and stripe, hatch construction and red/yellow/white material separation convey a painted-steel cargo ship more convincingly, and this persists in the route and Story crops. A's chunky crane boxes and house speckle are its main costs."
+    },
+    {
+      "preferred": "C",
+      "pair": ["B", "C"],
+      "meaningfulImprovement": true,
+      "multipleAngles": true,
+      "applicationScale": true,
+      "evidence": ["B-closed-quarter-0.png", "C-closed-quarter-0.png", "B-closed-aft.png", "C-closed-aft.png", "B-loading-beam.png", "C-loading-beam.png", "B-story-native.png", "C-story-native.png"],
+      "reason": "B and C share the same topside. C replaces B's blunt pontoon bow and overhanging slab stern with a raked, railed bow and a proper transom, and its house shading is cleaner. Both still share weak paint separation and the stilt-like mast reflections."
+    }
+  ],
+  "blockers": [
+    "None of the variants approaches the high-detail, realistic intent in intent-installation.png. All are flat, untextured primitives with no plating seams, weathering, rust streaks, draft marks or hull-name lettering (A-closed-quarter-0.png, C-loading-beam.png).",
+    "There is no waterline contact cue: no wet band, foam or bow wave where the hull meets the water. The hulls sit on a mirror-like surface supported only by a reflection (A-loading-beam.png, B-loading-beam.png, C-loading-beam.png).",
+    "A's crane pedestals are oversized solid yellow blocks, unlike the lattice or tapered cranes in the concept (A-closed-quarter-0.png, A-installation-native.png).",
+    "Superstructure surfaces show speckled or blotchy shading noise in A-closed-aft.png, B-closed-aft.png and B-story-native.png.",
+    "At full application scale the vessel is roughly a 150px-wide subject (A-installation.png, B-installation.png, C-installation.png), so most construction differences collapse to colour identity there.",
+    "In B and C, the mast reflections read as stilts below the hull at route scale (B-route-native.png, C-route-native.png)."
+  ],
+  "nextMostUsefulChange": "Keep A's hull form, strake and boot-topping, coamed hatches and paint zoning. Replace the box crane pedestals with slimmer, tapered housings, add a forecastle bulwark or railing, add a waterline contact band or subtle foam, and give the hull, hatches and house restrained plating and weathering variation without raising clutter. Then recheck at the route and Story scales.",
+  "limitations": [
+    "Judged from stills only. They cannot establish performance, motion comfort, functional safety or human acceptance.",
+    "The concept images use different framing, lighting and scale. Only transferable intent was compared: hull form, paint scheme, crane and hatch construction, superstructure placement.",
+    "The full application and reference images are downsampled, and the vessel is very small in the full installation views. Component frames and native crops were the main evidence.",
+    "In the installation-native and Story crops, the loader spout and its shadow overlap the vessel's deck and house, which partly masks hatch and superstructure detail. The Story crop also includes a 'Camera paused' badge, but it does not overlap the vessel.",
+    "Loading-state frames show covers stacked open, but the holds read only as dark recesses, so cargo-state realism could not be assessed."
+  ]
+}

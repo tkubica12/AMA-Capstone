@@ -1,0 +1,207 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-presentation-evidence-journey.png",
+    "A-world-approved-overview.png",
+    "A-world-reverse-installation.png",
+    "A-world-port-angle.png",
+    "B-presentation-evidence-journey.png",
+    "B-world-approved-overview.png",
+    "B-world-reverse-installation.png",
+    "B-world-port-angle.png",
+    "intent-1.png",
+    "intent-2.png"
+  ],
+  "missingFiles": [],
+  "preferred": "A",
+  "assetReadiness": "needs-repair",
+  "comparisonBasis": {
+    "subjectVariant": "A",
+    "referenceVariant": "B"
+  },
+  "useScaleImprovement": true,
+  "materialVisualRegression": true,
+  "confidence": "medium",
+  "perFrameFindings": [
+    {
+      "ids": ["A-presentation-evidence-journey.png"],
+      "finding": "The exposed terrain above and behind the silo installation has overlapping hills, a varied crest and broad intervening depressions. This gives a more legible large-form backdrop than B's low, nearly level plateau. It still looks like softly modeled tan material, rather than a clearly differentiated rock-and-soil system. The near-water reflections below the quay and silos are soft, pale smears. The vessel, conveyor and silo silhouettes remain readable to the right of the narrative overlay."
+    },
+    {
+      "ids": ["B-presentation-evidence-journey.png"],
+      "finding": "The backdrop is flatter and its isolated angular outcrops have a weak relationship to the broad surrounding landform. Water at the top of the image has conspicuous closely spaced parallel lines. In the foreground, the brighter blue water and more defined broken vertical reflections separate the installation from the water more clearly than A, although some reflected edges look rigid. These are mixed differences, not a uniform loss to A."
+    },
+    {
+      "ids": ["A-world-approved-overview.png"],
+      "finding": "Dark, restrained water leaves the dashed shipment route, coastlines and labels visually dominant. Regional mountain chains are distinguishable, but the green lowlands and foreground tan plains have pervasive soft mottling that weakens their separation from meaningful relief. Tiny port assemblies read as landmark clusters, not inspectable complete ports."
+    },
+    {
+      "ids": ["B-world-approved-overview.png"],
+      "finding": "Broad plains are calmer and the mountain chains stand apart from them more clearly than in A. The sea, however, is covered by strongly regular diagonal striping, with a particularly bright field beside and behind the left shipment panel. This behaves visually like an applied pattern at regional map scale and competes with the geographic and route hierarchy. The vessel in the right-hand inset has clear gross separation from its brighter water."
+    },
+    {
+      "ids": ["A-world-reverse-installation.png"],
+      "finding": "The large central installation panel and side panels obscure most of the regional background. Within the inset, the quay, silo group, conveyor and vessel can be distinguished, but the dark water has subdued structure and blurred pale reflections below the quay. Exposed background water is comparatively quiet. The panel does not expose enough surrounding local landform to evaluate a ridge-and-valley system."
+    },
+    {
+      "ids": ["B-world-reverse-installation.png"],
+      "finding": "Within the central inset, brighter water and more defined reflected structures give the quay edge and dark vessel a clearer setting than A. The inset water is still rather broad and smooth away from the installation. The narrow exposed background strip above the panel has a bright, regular water pattern that is more distracting than A. Most regional landform remains hidden, and the small cut-off outcrop at the inset's top edge cannot establish grounded rock construction."
+    },
+    {
+      "ids": ["A-world-port-angle.png"],
+      "finding": "Fine, subdued water structure supports the route across the strait without becoming the primary graphic. The visible port blocks, vessels, cranes and tanks remain distinguishable as miniatures. Regional relief is still rounded and softened, with pale rock-like ribbons along slopes and crests; a detailed geological material hierarchy is not established."
+    },
+    {
+      "ids": ["B-world-port-angle.png"],
+      "finding": "Large, regular diagonal water bands extend across the open sea and strait. Their scale and contrast are conspicuous beside the miniature ports and make the water read more like a patterned surface than A. The major terrain forms and readable object arrangement are broadly comparable to A; I cannot establish an independent fitting or conveyor construction change from this view."
+    },
+    {
+      "ids": ["intent-1.png"],
+      "finding": "The anchor communicates a hierarchy of mountainous background, flatter developed ground, connected industrial structures, quay, vessel and textured water. Large silhouettes remain intelligible despite substantial UI occlusion. Its useful quality target is coherent form and material scale, not copying the apparent location, photographic density or individual generated fittings."
+    },
+    {
+      "ids": ["intent-2.png"],
+      "finding": "The anchor separates the foreground vessel and quay from smaller distant industrial structures and a continuous mountain backdrop. Water has varied small-scale structure rather than a single dominant stripe field. Narrative panels preserve an exposed industrial focal area. These are composition and craft references only; the anchor does not validate geographic accuracy or make unseen construction a requirement."
+    }
+  ],
+  "remainingAssetGaps": [
+    "A-presentation-evidence-journey.png: preserve the readable hill silhouette while developing more coherent slope-to-valley relationships and clearer rock/soil separation. Broad folds and isolated angular outcrops do not yet establish convincingly grounded geology.",
+    "A-world-approved-overview.png versus B-world-approved-overview.png: A's pervasive soft lowland and desert mottling is a regression in regional surface hierarchy. B's calmer plains are useful evidence that less texture can make the major relief easier to read.",
+    "A-presentation-evidence-journey.png and A-world-reverse-installation.png: quay and silo reflections lose definition relative to B. Repairing this should not reintroduce B's dominant regional stripe field or turn reflections into hard linework.",
+    "Both world-port-angle images retain rounded terrain and pale crest/slope bands. These support broad relief recognition but do not clearly resolve rock exposures, soil transitions or believable surface grain at this use scale.",
+    "No approval is given to tiny quay fittings, fenders, individual mooring hardware, cable or railing joints, conveyor mechanical internals, vessel microdetails, outcrop contact seams, or fine terrain grain that cannot be resolved in the full-frame views. Readable silhouettes are not evidence of those hidden or subscale details."
+  ],
+  "broaderSceneGaps": [
+    "The reverse-installation panels hide most regional terrain; the story overlay hides the left-hand installation and ground; the world side panels hide further geographic and object context. Those obscured families remain unapproved.",
+    "Regional port models function as enlarged map miniatures beside geographic coastlines. Both variants retain readable labels and an explicit illustrative-model framing, but neither image establishes surveyed geometry, accurate geographic relief, real-world object scale or improved geographic accuracy.",
+    "Dedicated native port inspectors, magnified complete-port construction and the omitted diagnostic/component frames are outside this review. Thumbnails embedded in these images do not substitute for those omitted inspections.",
+    "All ten supplied image files were inspected with the image-view tool. Claims concern visible full-frame forms and native-use readability; no enlarged microdetail inspection, image transformation or independent pixel-equality measurement was performed.",
+    "The packet's technical qualifications were read, not independently revalidated. This visual preference cannot waive technical guards and provides no evidence of animation, shimmer-free movement, performance, comfort, human approval or whole-scene acceptance."
+  ],
+  "verdict": "Prefer A overall for the much less intrusive regional water in A-world-approved-overview.png and A-world-port-angle.png, and for the more articulated large local landform in A-presentation-evidence-journey.png. A nevertheless regresses relative to B in the quietness of regional plains and in close-view reflection definition. B is locally preferable inside the reverse-installation inset, whose surrounding terrain is largely occluded. The packet's no-material-regression condition is therefore not met: this is needs-repair, not a clean meaningful-improvement acceptance. Every gain and regression boolean compares subject A against reference B, including the context whose preference is B. This is a supplemental local still-image diagnosis only.",
+  "notSceneOrMotionOrHumanApproval": true,
+  "nativeContextFindings": [
+    {
+      "scenarioId": "presentation-evidence-journey",
+      "ids": [
+        "A-presentation-evidence-journey.png",
+        "B-presentation-evidence-journey.png"
+      ],
+      "visibleFamilies": [
+        "Exposed local hill silhouettes and broad slopes behind the installation",
+        "Angular outcrop silhouettes",
+        "Near-quay water and coarse reflections",
+        "Silos, storage tanks, warehouse, conveyor and shiploader silhouettes",
+        "Quay edge, repeated bollard-like fittings and access ladders at gross shape level",
+        "Vessel hull, superstructure and deck cargo grouping",
+        "Narrative, source exhibit and evidence-status UI"
+      ],
+      "occludedOrUnreadableFamilies": [
+        "Installation and terrain behind the left narrative gradient and source exhibit",
+        "Terrain beneath the top-right installation label",
+        "Fine rock contact seams and surface grain",
+        "Individual fitting joints, vessel rigging connections and conveyor internals"
+      ],
+      "nativeVisibility": "sufficient",
+      "terrainLandformFindings": "A has an appreciably more varied hill silhouette and broad overlapping slopes above the silos; B presents a flatter plateau with isolated facets. This is a use-scale large-form gain for A, not proof of erosion detail or geographic accuracy. Neither resolves a strong rock/soil hierarchy: tan slopes remain smooth and mottled, and the angular outcrops are weakly integrated into the surrounding surface.",
+      "waterFindings": "A avoids the strong parallel far-water lines visible across the top of B. Close to the berth, however, A's pale reflections are more blurred and less structurally readable than B's broken vertical reflections. B is not wholly better water: its rigid reflection fragments and far-water regularity are separate concerns. A's quieter pattern and loss of near-object reflection clarity coexist.",
+      "objectLegibilityFindings": "The silo cylinders, ladders at silhouette level, conveyor run, shiploader frame, quay fittings as repeated forms and vessel composition remain readable in both. I see no defensible gross object-geometry regression. A's darker water and softer reflected structures provide less separation around some dark berth elements. Tiny construction details and areas under the narrative overlay are not approved.",
+      "preferred": "A",
+      "useScaleImprovement": true,
+      "materialVisualRegression": true,
+      "finding": "With A as subject and B as reference, the more articulated backdrop and less line-dominated distant water are gains, while close reflection definition is a regression. The main source/evidence story remains legible in both. A is preferred narrowly for composition, not accepted without repair."
+    },
+    {
+      "scenarioId": "world-approved-overview",
+      "ids": [
+        "A-world-approved-overview.png",
+        "B-world-approved-overview.png"
+      ],
+      "visibleFamilies": [
+        "Regional coastline and land/water silhouette",
+        "Large mountain chains, green plains and tan desert plains",
+        "Open-sea pattern and brightness hierarchy",
+        "Shipment route and geographic labels",
+        "Port landmark silhouettes",
+        "Selected-vessel inset at gross form level"
+      ],
+      "occludedOrUnreadableFamilies": [
+        "Geography and objects behind left and right panels",
+        "Complete construction of the small regional port landmarks",
+        "Quay fittings and conveyors within those landmarks",
+        "Fine rock/soil boundaries and true terrain material grain",
+        "Vessel fittings in the small shipment cards"
+      ],
+      "nativeVisibility": "sufficient",
+      "terrainLandformFindings": "Major relief chains are recognizable in both. B's broad green and tan surfaces are smoother and better separated from those chains. A adds a pervasive soft mottling across plains, especially the large foreground desert and northern green region, that looks more like undirected surface noise than additional useful landform. This is a regional surface-hierarchy regression for A even though the macro mountain arrangement remains readable.",
+      "waterFindings": "A's dark, fine water texture is a clear native-use improvement over B's repeated diagonal lines across the Mediterranean and bright patterned Atlantic margin. In B those lines compete with the dashed transport route and coastline. A better reserves contrast for the geographic/UI task. The closer vessel inset is brighter and more easily separated from water in B; that local benefit does not redeem B's regional water scale.",
+      "objectLegibilityFindings": "Port landmarks remain recognizable as small industrial groups, and route labels remain readable in both. Their internal fittings are too small to judge. The selected-vessel inset supports comparison of hull and deck grouping only; no new physical fitting detail is established. No gross object displacement or UI-layout damage is visible.",
+      "preferred": "A",
+      "useScaleImprovement": true,
+      "materialVisualRegression": true,
+      "finding": "A improves the regional water and route hierarchy but regresses the separation of broad plains from meaningful relief. Both flags intentionally remain true in the A-relative-to-B direction. Preference for A is driven by the large area and visual salience of the water problem, not by an assertion that all terrain is better."
+    },
+    {
+      "scenarioId": "world-reverse-installation",
+      "ids": [
+        "A-world-reverse-installation.png",
+        "B-world-reverse-installation.png"
+      ],
+      "visibleFamilies": [
+        "Central inset quay, silo group, storage tanks, warehouse and road",
+        "Central inset conveyor and shiploader at gross construction level",
+        "Central inset vessel silhouette and deck grouping",
+        "Inset water, shoreline edge and coarse reflections",
+        "Narrow exposed portions of regional water and terrain",
+        "Supplier/evidence UI"
+      ],
+      "occludedOrUnreadableFamilies": [
+        "Most regional terrain behind the central and side panels",
+        "Complete local ridge/valley system outside the inset",
+        "Outcrop bases cut off at the top of the inset",
+        "Quay fitting connections, individual mooring hardware and conveyor internals",
+        "Tiny left-hand installation-card details"
+      ],
+      "nativeVisibility": "insufficient-native-visibility",
+      "terrainLandformFindings": "The inset mainly shows a developed flat tan site, not enough surrounding landform to judge coherent ridges, valleys or grounded outcrops. Most regional terrain is behind UI, with only disconnected border fragments exposed. No whole-context terrain gain can be established for either variant from this frame.",
+      "waterFindings": "B gives the inset a brighter blue water field and more defined quay reflections. A's reflections are softened into pale patches and its darker water provides less separation from the dark vessel and berth shadow. A is quieter in the narrow regional-water strip above the panel, where B has a conspicuous bright pattern, but that limited strip does not establish a sufficient whole-context surface gain for A.",
+      "objectLegibilityFindings": "The same gross silos, conveyor, quay layout and vessel grouping are legible in both. B's brighter inset water makes the dark vessel's setting easier to distinguish. There is no reliable evidence of a structural object regression, and unresolved tiny fittings remain unapproved in both variants.",
+      "preferred": "B",
+      "useScaleImprovement": false,
+      "materialVisualRegression": true,
+      "finding": "B is preferred only for the visible inset water and reflection clarity. The comparison basis remains A relative to B: A has no sufficiently established whole-context gain and does have a local reflection/readability regression. Insufficient regional-landform visibility prevents this preference from approving the full reverse-installation context."
+    },
+    {
+      "scenarioId": "world-port-angle",
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png"
+      ],
+      "visibleFamilies": [
+        "Regional relief of the exposed peninsula and opposite coast",
+        "Broad pale rock-like bands and tan/green ground",
+        "Open water and strait",
+        "Port miniature blocks, crane frames, silos/tanks and vessel silhouettes",
+        "Origin/destination labels and dashed route",
+        "Selected-port inset at composition level"
+      ],
+      "occludedOrUnreadableFamilies": [
+        "Terrain and coastline beneath the side panels and bottom controls",
+        "Fine rock/soil transitions and outcrop contact seams",
+        "Individual quay fitting construction",
+        "Conveyor and crane joints, cables and vessel microdetails",
+        "Full port construction represented only in the small inset and cards"
+      ],
+      "nativeVisibility": "sufficient",
+      "terrainLandformFindings": "Both variants show broadly similar connected regional relief, but the slopes remain rounded and smooth, with pale bands that can read as applied crest highlighting rather than distinct rock exposures. No clear native-use terrain improvement or material terrain regression is established for A in this pair. This is not geological or geographic validation.",
+      "waterFindings": "A has finer, less obtrusive water structure. B's large, regularly spaced diagonal bands dominate the open sea and strait and feel poorly scaled beside the ports. Removing that dominance is a clear use-scale gain for A: the route and port groups become the stronger signals without needing extra object contrast.",
+      "objectLegibilityFindings": "The exposed port footprints, tanks, cranes and vessel shapes remain separable in both, with no visible gross damage. The quieter water in A helps the dark vessel and port silhouettes hold attention against the background. This does not establish individual fittings or mechanical construction in the map miniatures or small right-hand inset.",
+      "preferred": "A",
+      "useScaleImprovement": true,
+      "materialVisualRegression": false,
+      "finding": "A improves water scale and geographic/UI hierarchy relative to B with no additional material regression defensibly visible in this pair. Shared soft terrain and unresolved small-object detail remain gaps; the false regression flag is not approval of unreadable families."
+    }
+  ],
+  "occludedOrUnreadableFamiliesNotApproved": true,
+  "omittedFamiliesNotApproved": true
+}

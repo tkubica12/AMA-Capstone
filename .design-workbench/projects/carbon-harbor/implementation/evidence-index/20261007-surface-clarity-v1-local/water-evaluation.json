@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-07T18:32:12.768Z",
+  "status": "NEEDS_REPAIR_NOT_QUALIFIED",
+  "reviewFile": "critique-recovery.json",
+  "critiqueSha256": "a5b39786a39bac6d79b743dd0c7612b21fd433f544d3aa47e1d1aabee3d82fce",
+  "mappingSha256": "f7605b7d1c00f87f8693681397bbf6bb5aececdc91fa39f4221e0d75b87fd849",
+  "mapping": {
+    "A": "candidate",
+    "B": "control"
+  },
+  "comparisonDirection": "candidate relative to control",
+  "preferred": "candidate",
+  "readiness": "needs-repair",
+  "inspected": 10,
+  "missing": 0,
+  "technical": {
+    "status": "PASS",
+    "failures": [],
+    "frames": 112
+  },
+  "visualQualified": false,
+  "meaningfulImprovement": false,
+  "originalVerdict": "Prefer A over B as the close-water direction, not as an approved result. Every gain/regression boolean in this review uses subject A versus reference B, including when a context preference is a tie. A provides useful sharper reflections in A-presentation-evidence-journey.png and A-world-reverse-installation.png. It also has a material surface regression in the bright background-water strip of A-world-reverse-installation.png and a broad pale western-ocean wash in A-world-approved-overview.png. The required conjunction of close reflection improvement and no supplied-context regression is therefore not satisfied. Retain both findings: useScaleImprovement is true and materialVisualRegression is true. Repair and recheck the regional/background surfaces rather than averaging these regressions away.",
+  "qualification": "Supplemental frozen still-image review only. Original direction and mixed flags retained, never mechanically inverted. Moving/functional/held-out/human gates are separate; no canonical or publication approval."
+}

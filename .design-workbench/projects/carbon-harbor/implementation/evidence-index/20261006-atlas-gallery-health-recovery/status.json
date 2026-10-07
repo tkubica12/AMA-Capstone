@@ -1,0 +1,28 @@
+{
+  "savedAt": "2026-10-06T11:56:08.932Z",
+  "status": "HTTP_AVAILABILITY_AND_EXACT_BYTES_RESTORED",
+  "accepted": false,
+  "originalFailure": "At11:59CEST50750HEADrefused. DetachedstarttooltimedoutwaitingPID; neverthelessitsNodeprocess laterlistened. Terminalduplicate start correctlyfailedEADDRINUSE; no duplicate listener retained.",
+  "owner": {
+    "pid": 3720,
+    "observedBy": "netstat then specific Win32_Process inspection in harbor-gallery-service terminal",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "command": "The exact agent-launched --input-type=module script importing preview-history.mjs and startHistoryPreview({port:50750})",
+    "qualification": "Tool start did not return a usable detached handle; actual process ownership independently identified. Keep this read-only service running."
+  },
+  "originalVerification": {
+    "status": "FAIL",
+    "exactFiles": 11,
+    "failure": "TimeoutError: The operation was aborted due to timeout"
+  },
+  "retry": {
+    "status": "PASS",
+    "exactFiles": 44,
+    "checkedAt": "2026-10-06T11:46:06.864Z",
+    "completedAt": "2026-10-06T11:48:40.385Z",
+    "previous16Available": true,
+    "globalHttpDeadlineMs": 300000
+  },
+  "scope": "Original60s timeout retained; fresh300s health-only retry passed44servedhashes and old16HEAD. No rendering-performance threshold changed. No new screenshots, visual judgment, benchmark, human approval or code promotion.",
+  "artifactManifestSha256": "0249e729d820383ba9bc4dbaa48ffc830ec1104f14a14afb91ddf452df3c1e48"
+}

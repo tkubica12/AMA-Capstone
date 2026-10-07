@@ -1,0 +1,251 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-closed-quarter-0.png",
+    "A-closed-aft.png",
+    "A-loading-quarter-0.png",
+    "A-loading-beam.png",
+    "A-route-native.png",
+    "A-installation-native.png",
+    "A-story-native.png",
+    "A-installation.png",
+    "B-closed-quarter-0.png",
+    "B-closed-aft.png",
+    "B-loading-quarter-0.png",
+    "B-loading-beam.png",
+    "B-route-native.png",
+    "B-installation-native.png",
+    "B-story-native.png",
+    "B-installation.png",
+    "C-closed-quarter-0.png",
+    "C-closed-aft.png",
+    "C-loading-quarter-0.png",
+    "C-loading-beam.png",
+    "C-route-native.png",
+    "C-installation-native.png",
+    "C-story-native.png",
+    "C-installation.png",
+    "intent-installation.png",
+    "intent-shipment.png"
+  ],
+  "preferred": "A",
+  "ranking": [
+    [
+      "A"
+    ],
+    [
+      "B"
+    ],
+    [
+      "C"
+    ]
+  ],
+  "conceptIntentReached": false,
+  "observations": [
+    {
+      "variant": "A",
+      "gains": [
+        {
+          "images": [
+            "A-closed-quarter-0.png",
+            "A-loading-beam.png",
+            "A-closed-aft.png"
+          ],
+          "finding": "Raked, flared bow with forecastle step, sheer line, rounded cruiser-style stern, dark hull with black rub band and red boot-top read as a constructed steel hull; aft white accommodation block, banded funnel and mast give a coherent cargo-ship silhouette."
+        },
+        {
+          "images": [
+            "A-closed-quarter-0.png",
+            "A-closed-aft.png",
+            "A-loading-beam.png",
+            "A-story-native.png",
+            "A-installation-native.png"
+          ],
+          "finding": "Thin forecastle guard rails and tapered yellow crane pedestals add plausible fine-scale edge detail without bulk; rails remain faintly legible at native story/installation crop."
+        },
+        {
+          "images": [
+            "A-closed-quarter-0.png",
+            "A-route-native.png",
+            "intent-installation.png"
+          ],
+          "finding": "Red ribbed hatch covers on raised coamings with yellow deck cranes match the concept's dark-hull/red-hatch/yellow-crane palette and separate cleanly from grey deck paint."
+        }
+      ],
+      "regressions": [
+        {
+          "images": [
+            "A-closed-quarter-0.png",
+            "A-loading-beam.png"
+          ],
+          "finding": "No material regression versus B; shared limitations remain: flat untextured paint, toy-like proportion (short hull vs large superstructure), oversized bridge windows, uniform black window holes."
+        }
+      ],
+      "applicationScaleGain": false
+    },
+    {
+      "variant": "B",
+      "gains": [
+        {
+          "images": [
+            "B-closed-quarter-0.png",
+            "B-loading-beam.png",
+            "B-closed-aft.png"
+          ],
+          "finding": "Same hull, superstructure, hatch and palette quality as A; boxy yellow crane houses give a heavier machinery read."
+        }
+      ],
+      "regressions": [
+        {
+          "images": [
+            "B-closed-quarter-0.png",
+            "B-loading-quarter-0.png",
+            "B-loading-beam.png",
+            "B-story-native.png"
+          ],
+          "finding": "Forecastle guard rails absent, leaving bow edge bare; crane pedestals are oversized square yellow blocks that read as clumsy primitives rather than slewing crane housings and add visual bulk."
+        }
+      ],
+      "applicationScaleGain": false
+    },
+    {
+      "variant": "C",
+      "gains": [
+        {
+          "images": [
+            "C-closed-quarter-0.png",
+            "C-loading-beam.png",
+            "C-story-native.png"
+          ],
+          "finding": "Smoothly rounded bow shoulders, continuous side railings along the weather deck, tall kingpost derricks with booms and stays, and side-hung lifeboats give a classic general-cargo vocabulary with more rigging detail."
+        }
+      ],
+      "regressions": [
+        {
+          "images": [
+            "C-closed-aft.png",
+            "C-loading-beam.png",
+            "C-story-native.png"
+          ],
+          "finding": "Hull is low, wide and slab-sided with a flat square transom and a deck that extends as a bare slab aft of the superstructure, reading as a barge/pontoon rather than a shaped ship stern; very low freeboard and missing sheer."
+        },
+        {
+          "images": [
+            "C-closed-quarter-0.png",
+            "C-closed-aft.png",
+            "C-loading-beam.png"
+          ],
+          "finding": "Tall thin black pole funnel next to a short brown-capped stub reads as mismatched mast/funnel; brown/wood-orange derricks, hatch tops and lifeboats collapse into one material family and weaken painted-steel separation."
+        },
+        {
+          "images": [
+            "C-route-native.png",
+            "C-loading-beam.png",
+            "C-closed-quarter-0.png"
+          ],
+          "finding": "Mast reflections render as long dark vertical sticks below the hull, a visible artifact at native route scale."
+        },
+        {
+          "images": [
+            "C-installation.png",
+            "C-installation-native.png",
+            "intent-installation.png"
+          ],
+          "finding": "Loses the concept's red hatch / yellow crane signature; at full application scale the vessel reads as a pale grey low form with little colour accent."
+        }
+      ],
+      "applicationScaleGain": false
+    }
+  ],
+  "pairwise": [
+    {
+      "preferred": "A",
+      "pair": [
+        "A",
+        "B"
+      ],
+      "meaningfulImprovement": true,
+      "improvementMagnitude": "small",
+      "multipleAngles": true,
+      "applicationScale": false,
+      "materialVisualRegression": false,
+      "evidence": [
+        "A-closed-quarter-0.png",
+        "B-closed-quarter-0.png",
+        "A-loading-beam.png",
+        "B-loading-beam.png",
+        "A-closed-aft.png",
+        "B-closed-aft.png",
+        "A-route-native.png",
+        "B-route-native.png",
+        "A-installation.png",
+        "B-installation.png"
+      ],
+      "reason": "Hull, superstructure, hatches and palette are identical; A adds forecastle rails and slimmer tapered crane pedestals, visible across quarter, aft and beam, while B's block pedestals look clumsy. At route/installation native crops the difference is marginal and at the full installation view indistinguishable. Local detail change, not a representation advance."
+    },
+    {
+      "preferred": "A",
+      "pair": [
+        "A",
+        "C"
+      ],
+      "meaningfulImprovement": true,
+      "improvementMagnitude": "substantial",
+      "multipleAngles": true,
+      "applicationScale": true,
+      "materialVisualRegression": true,
+      "evidence": [
+        "A-closed-aft.png",
+        "C-closed-aft.png",
+        "A-loading-beam.png",
+        "C-loading-beam.png",
+        "A-story-native.png",
+        "C-story-native.png",
+        "A-route-native.png",
+        "C-route-native.png",
+        "A-installation.png",
+        "C-installation.png",
+        "intent-installation.png"
+      ],
+      "reason": "A's shaped bow/stern, sheer, boot-top banding and red-hatch/yellow-crane separation read as a constructed cargo ship and match concept palette; C's barge-like flat transom, low freeboard, mismatched funnel and brown monochrome materials regress primary form, and its mast reflection artifacts and pale palette persist at route and installation scale. C's derricks and rails are richer local detail but do not offset hull regression."
+    },
+    {
+      "preferred": "B",
+      "pair": [
+        "B",
+        "C"
+      ],
+      "meaningfulImprovement": true,
+      "improvementMagnitude": "substantial",
+      "multipleAngles": true,
+      "applicationScale": true,
+      "materialVisualRegression": true,
+      "evidence": [
+        "B-closed-aft.png",
+        "C-closed-aft.png",
+        "B-loading-beam.png",
+        "C-loading-beam.png",
+        "B-story-native.png",
+        "C-story-native.png",
+        "B-route-native.png",
+        "C-route-native.png"
+      ],
+      "reason": "Same reasoning as A vs C: B keeps ship-shaped hull and concept palette; C regresses stern/hull form and material separation. B's blocky pedestals are a minor local weakness relative to C's primary-form regression."
+    }
+  ],
+  "blockers": [
+    "All variants: flat uniform paint with no weathering, plate seams, rust streaks or hull lettering; concept ship (intent-installation.png) shows textured hull, name, draft marks and denser deck gear.",
+    "A/B: proportions remain toy-like - superstructure tall and wide relative to a short hull; bridge windows oversized and accommodation windows are uniform black squares (A-loading-beam.png, A-closed-quarter-0.png).",
+    "A/B: hatch covers are flat ribbed red slabs; one open hold with loose timber pieces reads as debris rather than cargo operations (A-loading-quarter-0.png, A-story-native.png).",
+    "At full application scale the vessel occupies a tiny region and is indistinguishable between A and B (A-installation.png, B-installation.png); concept hero ship is much larger and reads as a bulk carrier at a glance.",
+    "C: barge-like square stern and low freeboard (C-closed-aft.png, C-loading-beam.png) and mast reflection sticks (C-route-native.png)."
+  ],
+  "nextMostUsefulChange": "Keep A's hull and palette, and lengthen the hull relative to the superstructure while adding painted-steel surface cues (plate seams, subtle weathering/streaks, hull name and draft marks) and replacing the loose timber in the open hold with a believable cargo/hatch state, verified at the native story and route crops.",
+  "limitations": [
+    "Concept images are AI-style illustrative renders with different camera, lighting and scale; comparison to concept intent is qualitative.",
+    "Full application images are downsampled 1920x1080; the ship is too small there to separate A from B.",
+    "Only one quarter, one aft and one beam angle per state; underside, bow-on and close stern-on views not supplied.",
+    "Stills cannot establish motion comfort, performance, physical safety or human acceptance.",
+    "No source, mapping or prior reviews consulted; labels treated as anonymous."
+  ]
+}

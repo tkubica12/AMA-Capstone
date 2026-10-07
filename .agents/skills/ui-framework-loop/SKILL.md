@@ -71,6 +71,27 @@ adapter template, not permission to adopt its thresholds.
 
 ## Execute the loop
 
+### Build a kit, then judge an integrated milestone
+
+A scenegraph is not a reusable asset kit. Follow
+[asset hierarchy](references/asset-hierarchy.md): small crafted assets → connected
+assemblies → distinctive site compositions, with anchored geographic/material layers.
+Use useful depth rather than a two-level ceiling: surface finish/shared geometry,
+attached fittings, connected equipment/buildings, district/site composition, and
+regional scene. Explicitly requested higher concurrency can fill independent
+family slots with frozen consumer contracts; keep one integration owner and GPU
+queue, and never generate busywork merely to maintain an agent count.
+Freeze layer-specific diagnostic criteria before each attempt; measure projected
+pixels before adding detail and keep one owner for a coherent geometry/material/light
+family. Asset and assembly gates assess local usefulness and integration safety;
+only a bundled integrated milestone judges whole-screen gain against **all** frozen
+functional, held-out, native, moving and human checks. A library candidate is not
+production/canonical acceptance. Preserve rejected judgments; never reset a capped run.
+Use selective fresh blind packets and stable adapters, not swarms or repeated generated
+scripts. Track accepted usable improvements per incremental measured cost, with missing
+telemetry explicit. See the reference for the bounded, newly authorized architecture
+scope and unchanged historical outcomes.
+
 ### Diagnose components before polishing whole screens
 
 Inventory every meaningful reference surface before building: world geometry, inset
@@ -203,7 +224,7 @@ node $runner cancel --workspace . --project my-city
 
 ## Shared verification tools
 
-`tools/ui-framework-tools` retains neutral curve/scenario/label helpers, timing
+`tools/ui-framework-tools` retains neutral asset-contract/curve/scenario/label helpers, timing
 summaries, artifact-identity checks, lifecycle verification and an explicit-root
 loopback server. Its pinned `three` and `@playwright/test` dependencies use the
 approved Microsoft npm feed and installed Edge (no browser download).

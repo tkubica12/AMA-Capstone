@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "checkNames": [
+    "bridgeGlazing",
+    "hullNormalContinuity",
+    "actualPortGeometry",
+    "actualTerminalGround",
+    "instanceGPUResources",
+    "atlasGPUResources",
+    "stablePreviewTiles",
+    "modifiedPlaneGuard",
+    "actualWaterReflection",
+    "previewCameraMotion",
+    "vesselPixelsPresentAfterTransitions",
+    "rehearsalRouteAndLayerRestoration",
+    "storyResponsive",
+    "realSharedRenderer",
+    "timeChangesPixels",
+    "deterministicRepeat",
+    "pauseFreezesPixelsAndRenders",
+    "reducedMotionFreezes",
+    "nativeResolutionAfterResize",
+    "entityBinding",
+    "hiddenViewsStop",
+    "offscreenInspectorStops",
+    "storyClaimNeverFadesOut",
+    "storySingleLinkedModel",
+    "storyMotionPauseAndReducedMotion",
+    "storySourceUnobstructed",
+    "storyHiddenAtlasSuspended",
+    "storySourceNavigation",
+    "storyCameraReset",
+    "storyRawCanvasRepeat",
+    "disposal",
+    "boundedBatchFallback",
+    "contextLossExplicitlyStopsPreviews"
+  ],
+  "performance": [
+    {
+      "scenario": "world-reverse-installation",
+      "rendererDpr": 1,
+      "requestAnimationFrame": {
+        "p95": 33.19999999999982,
+        "max": 41.600000000000364
+      },
+      "actualPreviewRenderIntervals": {
+        "count": 104,
+        "p95": 33.5,
+        "max": 41.69999999999982
+      },
+      "actualAtlasRenderIntervals": null
+    },
+    {
+      "scenario": "route-simulation-keyframes",
+      "rendererDpr": 1,
+      "requestAnimationFrame": {
+        "p95": 33.399999999999636,
+        "max": 41.80000000000018
+      },
+      "actualPreviewRenderIntervals": {
+        "count": 46,
+        "p95": 91.60000000000036,
+        "max": 91.80000000000018
+      },
+      "actualAtlasRenderIntervals": {
+        "count": 174,
+        "p95": 33.399999999999636,
+        "max": 41.80000000000018
+      }
+    },
+    {
+      "scenario": "presentation-evidence-journey",
+      "rendererDpr": 1,
+      "requestAnimationFrame": {
+        "p95": 25.100000000000364,
+        "max": 41.599999999999454
+      },
+      "actualPreviewRenderIntervals": {
+        "count": 104,
+        "p95": 33.600000000000364,
+        "max": 41.599999999999454
+      },
+      "actualAtlasRenderIntervals": null
+    },
+    {
+      "scenario": "world-reverse-installation",
+      "rendererDpr": 2,
+      "requestAnimationFrame": {
+        "p95": 41.600000000000364,
+        "max": 100
+      },
+      "actualPreviewRenderIntervals": {
+        "count": 98,
+        "p95": 50,
+        "max": 100
+      },
+      "actualAtlasRenderIntervals": null
+    },
+    {
+      "scenario": "route-simulation-keyframes",
+      "rendererDpr": 2,
+      "requestAnimationFrame": {
+        "p95": 50,
+        "max": 83.30000000000018
+      },
+      "actualPreviewRenderIntervals": {
+        "count": 46,
+        "p95": 100.10000000000036,
+        "max": 124.69999999999982
+      },
+      "actualAtlasRenderIntervals": {
+        "count": 99,
+        "p95": 50,
+        "max": 83.30000000000018
+      }
+    },
+    {
+      "scenario": "presentation-evidence-journey",
+      "rendererDpr": 2,
+      "requestAnimationFrame": {
+        "p95": 33.399999999999636,
+        "max": 41.69999999999982
+      },
+      "actualPreviewRenderIntervals": {
+        "count": 103,
+        "p95": 33.600000000000364,
+        "max": 41.69999999999982
+      },
+      "actualAtlasRenderIntervals": null
+    }
+  ],
+  "source": "site-hierarchy-04/preview/preview-check.json",
+  "qualification": "Derived summary of original retained records. RAF and actual application-render intervals are separate. No frozen performance-gate evaluation or motion-comfort claim."
+}

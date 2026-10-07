@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_ASSET_CANDIDATE_NOT_PUBLISHED",
+  "recordedAt": "2026-10-07T04:42:21.526Z",
+  "contract": "parallel-assets-20261007-contract.json",
+  "canonicalRun": "CAPPED/ELAPSED_LIMIT - unchanged",
+  "latestPublished": "20261006-preview-camera-motion",
+  "diagnostics": [
+    {
+      "id": "diagnostic-01",
+      "status": "FAIL",
+      "frames": 40,
+      "failures": [
+        "AssertionError [ERR_ASSERTION]: Camera fit/clock must not change\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      aspect: 0.8974358974358975,\n+     fitZoom: 0.9532639620126954,\n-     fitZoom: 0.952291128963734,\n      fov: 34,\n      framing: 'inset',\n      id: 'port-ain-sokhna',\n      kind: 'port',\n      position: [\n+       -6.946453037163088,\n+       6.652283274845056,\n+       6.228626367156453\n-       -7.033916573697219,\n-       6.7240624496818455,\n-       6.243255651855916\n      ],\n      target: [\n        0,\n        0.9514999906532468,\n+       0.7162605860829354\n-       0.6614830809713901\n      ],\n      time: 0,\n      view: null,\n+     zoom: 0.9532639620126954,\n-     zoom: 0.952291128963734,\n      zoomFactor: 1\n    },\n    {\n      aspect: 0.8974358974358975,\n      fitZoom: 0.9370581235725907,\n...\n      aspect: 2.058435438265787,\n+     fitZoom: 0.951780231437078,\n-     fitZoom: 0.9547607800103003,\n      fov: 34,\n      framing: 'inset',\n      id: 'port-ain-sokhna',\n      kind: 'port',\n      position: [\n+       -6.286504859263559,\n+       6.110680024830289,\n+       5.704923733067836\n-       -6.365658917383377,\n-       6.1756398149550185,\n-       5.71295902163365\n      ],\n      target: [\n        0,\n        0.9514999906532468,\n+       0.7162605860829354\n-       0.6614830809713901\n      ],\n      time: 0,\n      view: null,\n+     zoom: 0.951780231437078,\n-     zoom: 0.9547607800103003,\n      zoomFactor: 1\n    }\n  ]\n\n    at file:///D:/AMA-Capstone/apps/carbon-harbor/scripts/asset-diagnostic.mjs:199:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      ]
+    },
+    {
+      "id": "diagnostic-02",
+      "status": "FAIL",
+      "frames": 40,
+      "failures": [
+        "control/presentation-evidence-journey repeat mismatch",
+        "candidate/presentation-evidence-journey repeat mismatch"
+      ]
+    }
+  ],
+  "localVisualReview": {
+    "preferred": "B",
+    "variant": "candidate",
+    "readiness": "qualified-local-candidate",
+    "useScaleImprovement": true,
+    "materialVisualRegression": false,
+    "confidence": "medium"
+  },
+  "rasterInvestigation": {
+    "status": "STOPPED_AFTER_THREE_UNSUCCESSFUL_BOUNDED_PROBES",
+    "findings": "Screenshot-only, opaque display canvas, verified headline/Story compositor layers, geometricPrecision and integer font-size did not remove first-pair differences. No production typography or rendering workaround adopted.",
+    "qualifications": "Probe02 was incomplete after CSP rejected inline style. Probe03/04 used external styles under unchanged CSP and asserted their computed styles. Original probe02 spatial stride error corrected in a separate retained report. Probe04 first control also has broad low-amplitude differences, so not all observed failures are headline-only. Cause remains unresolved."
+  },
+  "artifactFilesVerified": 47,
+  "publication": "Blocked. No full integrated, held-out or moving acceptance result claimed for this bundle.",
+  "retention": "All original files preserved locally with exact inventories. Curated Git evidence has one representative native image plus reports. Not an off-machine backup, scene pass or human approval."
+}

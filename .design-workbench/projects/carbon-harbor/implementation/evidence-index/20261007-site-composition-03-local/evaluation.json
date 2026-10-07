@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "NEEDS_REPAIR_NOT_QUALIFIED",
+  "diagnosticOrdinal": 2,
+  "critiqueSha256": "a1611e80d03f3b00a53809c9a1f91fc0da2666bc8f7c6870f497acd5c12d5d30",
+  "mappingSha256": "e0e2735a0bc984639309b63b06c7d817a2e146cc2bda08f4919cbcb7565243d2",
+  "mapping": {"A": "control", "B": "candidate"},
+  "rawJudgmentDirection": "B relative to A: candidate relative to control",
+  "rawPreferred": "tie",
+  "mappedPreferred": "tie",
+  "rawReadiness": "needs-repair",
+  "coverage": {"inspected": 26, "missing": 0},
+  "technical": {
+    "pairedComparison": "PASS112originals",
+    "preview": "PASS",
+    "smoke": "PASS20views",
+    "snapshots": "CAPTURED56",
+    "identity": "Frozen78-file candidate matches comparison, preview and capture inventories; archive writer independently verifies identities."
+  },
+  "meaningfulImprovement": false,
+  "clearlyImprovedNonregressingNativePorts": ["port-sines", "port-odesa"],
+  "nativeTies": ["port-barcelona"],
+  "candidateLosses": [
+    "Tangier: taller cargo crowds the shed and visually merges with gantry supports; geometric collision is not alleged.",
+    "Ain Sokhna: three separated silos improve distinction but weaken unified industrial mass at native scale.",
+    "Story: focal installation loses substantial continuous mass despite an improved, quieter hillside."
+  ],
+  "retainedLocalGains": [
+    "Sines stepped bank improves native volume legibility.",
+    "Odesa compact cluster improves native depth and site identity.",
+    "Bulk layouts are more distinguishable through actual footprint and silhouette.",
+    "Story hillside removes applied-looking pale ribbons."
+  ],
+  "interpretation": "The original two-native-port gain requirement is met, but its simultaneous no-material-regression requirement fails. All technical checks already passed in the control, so there is no reduction in required failures. Mixed useful gains do not reset the no-progress counter. The new surface-family criterion does not replace or reinterpret this frozen port-composition judgment.",
+  "consecutiveNonImprovementAfter": 2,
+  "unchangedBounds": {
+    "batchStop": "2026-10-07T16:49:57.6357022Z",
+    "maxStartedDiagnostics": 25,
+    "maxConsecutiveNonImprovement": 3
+  },
+  "nextScopeDecision": "Continue already authorized surface-family work within the same batch and clock. This artifact is a technical comparison baseline, not an accepted release. Preserve unresolved Tangier and Ain Sokhna regressions; next non-improving comparison requires a pause rather than another attempt or a renamed batch.",
+  "qualification": "No publication, canonical, whole-scene, motion, performance, comfort or human approval. Occluded and omitted families remain unapproved. Raw independent judgment retained unchanged."
+}

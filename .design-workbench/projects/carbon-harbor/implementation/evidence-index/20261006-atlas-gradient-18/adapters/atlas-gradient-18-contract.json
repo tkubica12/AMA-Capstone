@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2026-10-06T09:35:00Z",
+  "scope": "One supplemental normal-construction diagnostic, not a canonical run or acceptance change",
+  "baseline": "20261006-atlas-rock-surfaces",
+  "baselineArtifactManifestSha256": "0249e729d820383ba9bc4dbaa48ffc830ec1104f14a14afb91ddf452df3c1e48",
+  "hypothesis": "Differentiating exposure and screen-space filter masks inside a pseudo-height signal adds mask-boundary gradients and nested derivative behavior. Differentiate only the physical micro-height field and apply exposure/filter strength afterward. This may reduce bright crest outlining and preserve exposed-rock separation without changing pigment, geometry or detail amplitude.",
+  "allowed": ["Only atlas terrain micro-height/gradient shader expressions in world.mjs", "Unique shader cache key"],
+  "unchanged": ["All actual geographic and miniature geometry/attributes/indices/transforms", "DEM, terrain binary, coasts, waterways, foundations", "All pigment and exposure formulas, noise fields and amplitudes", "All cameras, lighting, water, vessels and UI", "All existing functional and motion thresholds"],
+  "diagnostic": {
+    "variants": ["exact source17 control", "one mask-excluded gradient candidate18"],
+    "css": [1920, 1080],
+    "dpr": 2,
+    "pixels": [3840, 2160],
+    "scenarios": ["world-approved-overview", "route-simulation-keyframes", "world-port-angle"],
+    "times": [0, 12, 0],
+    "untouchedControl": "presentation-evidence-journey harbor must remain pixel-identical; this does not apply to other Story chapters containing the atlas",
+    "checks": ["All44artifact files exceptworld.mjs identical", "Allworld.mjs bytes outside the three specified expressions identical", "Actual main/inset cameras and555geometry-bearing object records equal", "Within-build repeat pixels exact", "No browser or HTTP errors", "Retain original4K frames and hash-bound neutral-label full/native packet"]
+  },
+  "decision": "Fresh independent image critic must prefer the candidate at application scale without material regression. A tie, mere smoother/less detailed appearance, lost rock separation or new streaking rejects promotion. Stills cannot establish motion stability. Full56/20/preview, actual moving-camera observation and separate nativeDPR2 profile remain required before adoption.",
+  "limits": {
+    "candidateCount": 1,
+    "diagnosticStop": "2026-10-06T10:20:00Z",
+    "noNewExperiments": "2026-10-07T06:40:00Z",
+    "allWorkStop": "2026-10-07T07:00:00Z",
+    "nonImprovementStop": 3
+  },
+  "retention": "All diagnostic originals and failures local-only; curate manifests/reports for Git. No change to actual test coverage.",
+  "acceptance": "AI-only evidence. Native4K resolution is not proof of reference4K quality or human approval."
+}

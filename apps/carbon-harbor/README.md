@@ -23,7 +23,7 @@ CEO/CFO/CTO chapters, context inspection and restoration of the previous work st
 Arrow keys navigate Story; Space pauses and Escape exits. Reduced motion disables
 camera travel and illustrative route movement.
 Shipment cards, selected ship/port inspectors and the installation close-up render
-real geometry with a slow camera orbit. **Pause camera** controls these illustrative
+real geometry with a gentle camera orbit and subtle zoom out/in. **Pause camera** controls these illustrative
 previews independently of transport rehearsal; reduced motion freezes them too.
 They never imply a known ship likeness, live AIS position or surveyed installation.
 The Evidence Story chapter uses one full-background harbor scene on desktop, using
@@ -62,6 +62,12 @@ water normals; small thumbnails skip that extra pass without reducing model or
 canvas resolution. Reflections share the preview clock, pause and lifecycle, and
 restore renderer state before the next tile. They improve local water contact but
 cost an additional scene render; this is not a claim of reference-quality water.
+The current `water-surface.mjs` candidate combines filtered swell and capillary
+normals through the same caller-owned clock. Its reflection shader samples once
+instead of blending five displaced samples, without adding another pass or changing
+the target size. This targets sharper reflected forms, not measured speed or
+approved water quality; compiled shaders, native motion and visual review remain
+separate requirements.
 Visible inset scenes are rendered into separate full-resolution scissored tiles
 before their pixels are copied to the UI. Combined atlases that exceed the device's
 renderbuffer/texture/viewport limits split into batches; an oversized individual
@@ -76,8 +82,301 @@ and DPR2 with normal and forced split batches, and compare reported frame counts
 with actual render calls. This guarantees the tested fixed-layout behavior, not
 pixel identity across different visible layouts, devices or shadow implementations.
 These disposal/reproducibility repairs are not a visual-quality or frame-rate gain.
-Inset cameras follow a bounded slow arc rather than an unlimited spin. Framing fits
-the complete model bounds. `terminal-ground.mjs` gives port/installation previews
+Inset cameras follow a bounded arc rather than an unlimited spin. The user-directed
+motion adjustment increases the orbit rate from 0.14 to 0.18 radians per preview-clock
+second (about 29%), without expanding its angle range. A smooth synchronized zoom
+cycle pulls back by at most 2.5% from the complete-model fit and returns; it never
+pushes closer than that fit. Time zero retains the previous pose. Pause, reduced
+motion and hidden/offscreen suspension govern both effects through the same clock.
+The reported camera metadata includes the safe fit and zoom multiplier.
+`preview-envelope.mjs` retains the measured pre-expansion port framing envelope.
+Nested instance matrices and slightly smaller replacement landmarks no longer
+change the production camera fit. Actual geometry must remain inside that authored
+envelope, with a one-millionth-unit allowance only for construction precision;
+camera metadata and image comparisons are still exact. An out-of-envelope model
+fails explicitly rather than silently clipping or changing the framing contract.
+`industrial-fixtures.mjs` starts the reusable asset hierarchy with road-arm and
+paired apron lights: grounded footplates, tapered columns, supported brackets,
+shaped housings and downward lenses. Each assembly owns its resources and shares
+primitive geometry through local instance batches; the Three.js module is passed
+explicitly so this factory has no circular dependency on the world builder.
+Quay, landside and district builders consume the same family. Its coarse and
+detailed geometry tiers are tested, but the regional atlas still uses its existing
+coarse port model without these lamps at regional scale.
+The versioned unit-height declaration is consumed by the shared asset-contract
+validator and checked against actual road/apron geometry. Its 32-pixel LOD split is
+a proposed authoring policy, not an active or approved selection threshold.
+An unpublished atlas candidate uses `screen-detail.mjs` to select terminal detail at
+256 drawing-buffer pixels and return to coarse below 192, using stable model bounds
+and the actual camera, viewport and DPR. It lazily caches at most one alternate per
+port; overview ports stay coarse. Both atlas tiers retain the same coarse vessel,
+loading outlet and berth hardware, avoiding a deck-height change during a zoom.
+Preview defaults remain detailed. Picking and selection address the active tier,
+while disposal releases both cached tiers. Deterministic capture resets hysteresis
+for its requested pose without discarding cached resources; ordinary interaction
+keeps the hysteresis band. This policy is experimental, not an approved threshold,
+site-composition improvement or whole-scene acceptance.
+`scripts\atlas-footprint.mjs` records projected port/fixture sizes using actual
+application cameras and native drawing-buffer dimensions; these geometric bounds
+do not claim to count visible pixels through panels or terrain. `atlas-detail-check.mjs`
+compares paired native frames and checks real tier allocation, picking, geographic
+anchors, vessel/transfer geometry, cache reuse and exactly-once disposal.
+The first atlas-detail candidate passed these guards and received a favorable
+native-scale local review; it remains supplemental and unpublished.
+
+Four independent authoring scopes feed the next site-hierarchy candidate:
+`port-buildings.mjs` replaces repeated Tangier/Barcelona warehouses with distinct
+connected stepped sheds and a sawtooth hall, using the shared facade family;
+`atlas-terrain-material.mjs` separates anchored region, soil, rock and filtered
+finish without changing elevation or coastline. Its bump calculation differentiates
+unmasked height fields, then applies exposure and pixel filtering to avoid deriving
+normals from mask boundaries. These colors suggest climate/material context, not
+surveyed land cover. The latest material candidate adds antialiased, slope-following
+rock/soil contacts and broader face structure rather than extra noise octaves;
+geographic vertices and elevation data remain unchanged. Native and moving evidence
+is still required for this material revision.
+`cargo-containers.mjs` supplies stacked corner-supported frames,
+closed corrugated sheets and paired doors; `storage-tanks.mjs` supplies seated caps,
+base chimes, ladders and pipe connections for the background coastal tanks. Their
+owning assemblies instance repeated parts locally and expose attachment metadata.
+That earlier candidate left foreground bulk silos and vessel/transfer geometry unchanged.
+Independent construction does not mean
+concurrent GPU capture or acceptance: source deliveries still need actual native
+renders, contact guards and a fresh review.
+The expanded authoring contract uses five useful levels: surface finish/shared
+geometry, attached fittings, connected equipment/buildings, distinct port districts,
+and the anchored regional scene. Separate family owners can build in parallel;
+one coordinator integrates their fixed bounds and sockets and serializes GPU checks.
+Current additional work covers cranes, silos, quay hardware, pipes, service skids,
+landmarks, warehouse shells, coastal revetments and terminal inland materials.
+These are implementation workstreams, not ten accepted improvements; each still
+needs consumer integration and intended-use-scale evidence.
+The expanded families now feed the actual port/district builders. Cranes, silos,
+quay hardware and landmarks replace their old primitive loops; warehouses, service
+skids, supported pipes and a connected faceted revetment compose the coastal district.
+The inland material is separate from regional atlas terrain. The expanded frozen
+candidate passed its 56-frame local comparison and preview/motion/lifecycle checks,
+including all actual instance-matrix and instance-color buffers. A fresh review
+found useful native gains but identified warehouse/soil material and Barcelona
+recognition regressions. The next frozen repair restores warehouse cladding and
+the existing weathered finish through an owned-material callback, supported low
+Barcelona crenellations, and restrained terminal grain. It has its own 20-view
+smoke, preview/motion/lifecycle evidence and 56-frame frozen/native inventory.
+A new independent review confirms useful warehouse and machinery gains but still
+flags regional rock streaking and distant Tangier contrast. These mixed unpublished
+results do not establish canonical, full-scene, performance or human acceptance;
+the two reviews disagree about the unchanged regional material's net benefit.
+The next connected-infrastructure candidate adds flush running strips under the
+unchanged crane wheels and optional `pipeGallery` tank connections derived from the
+same storage-tank fixtures and an explicit gallery-local foundation footprint.
+`conveyor-gallery.mjs` replaces the three bulk-terminal conveyor runs with joined
+belt/trough assemblies inside their original envelopes; the receiving hatch,
+support tower, pivot, cable and named discharge remain unchanged. These are
+independently owned factories composed by the site builders, not flow or lifting
+simulation. Native comparison determines their usefulness, not triangle counts.
+The current gallery candidate adds continuously supported shoulder covers around
+an open central feed slot and separates steel from rubber. The three-run set adds
+72 triangles in either tier without changing its three draws, bounds or sockets;
+the revised finish has not yet passed native visual review.
+The connected bundle's independent comparison found native gains in the tank
+connections and conveyor/loading construction without a demonstrated material
+regression; the running-strip gain was mainly visible in magnification. Its smoke
+and preview checks passed and the full frozen/native inventory was retained, but
+the paired Story capture failed exact repeatability. That original failure remains
+blocking: a favorable local review does not promote this unpublished bundle.
+
+The separately authorized site-composition candidate adds `port-profiles.mjs`, a
+validated immutable registry for all five ports. Original illustrative identities
+are expressed through geometry as well as color: stepped Sines, denser paired Odesa,
+lower open Ain Sokhna, Barcelona's ordered transit yard and Tangier's asymmetric
+low stacks. `bulk-terminal-site.mjs` owns height-aware silos, galleries and attached
+office fittings; `container-terminal-site.mjs` composes the existing building,
+silo, crane and container families. Building palette overrides retain the original
+default factory output. `world.mjs` still owns the fixed quays, vessel placement,
+loader/hatch/discharge interfaces and geographic anchors; profile data cannot move
+them or enlarge the retained camera envelopes.
+
+After the first native review, the user authorized bounded layout controls rather
+than height/color-only recipes. Schema version 2 adds actual silo center groups
+and attached office shifts for bulk sites, and freight-column centers and crane
+spacing for container yards. The strict plain-data validator checks counts,
+footprint spacing, bounds and deep immutability before geometry allocation.
+Version 1 remains an explicit compatibility path; malformed version 2 data never
+silently falls back to the old layout. These controls do not move geography, quay
+outlines, vessel placement or the fixed bulk collector/loading endpoints. The
+repair comparison uses the immediate rejected composition artifact as control,
+with unchanged native cameras, evidence coverage and acceptance requirements;
+implementation progress alone is not native visual qualification.
+The current recipes use a descending staggered Sines line, a compact Odesa
+two-row group, an open three-silo Ain Sokhna bank, and two cargo yards with
+different bank spacing and crane rhythm. Grouped bulk feeders route around
+front hoppers into the unchanged collector; galleries and ladders follow real
+support/contact paths. Actual fixed-light solid checks caught and corrected
+an Odesa collision that the old rear-Z-only check could not detect. Both
+geometry tiers keep the original bounds, draw/triangle limits and explicit
+version 1 behavior. Restored freight stacks cost more than the rejected
+nine-container recipes; the unchanged site triangle limit still applies.
+
+`warehouse-courts.mjs`, `tank-terminal-court.mjs` and `secondary-quay.mjs` compose
+connected local courts and service infrastructure without replacing their existing
+foundations or tank/manifold interfaces. `terminal-service-network.mjs` owns the
+existing long road and graded central access, preserving their named surfaces and
+the original apron facets. `terminal-landscape-bands.mjs` adds subordinate local
+context, not new geographic relief. Its height callback comes from
+`terminal-ground-sampler.mjs`, which samples the actual rendered indexed triangles
+rather than approximating them with the analytic noise function. Explicit road,
+apron and district-lot exclusions keep these bands outside working surfaces.
+The new integration checks traverse nested court assemblies, retain their original
+contact checks and verify landscape boundary contact, clearance and terrain-fit
+limits. The removed road-dash batch is replaced by the network's own geometry;
+remaining surface/GPU-buffer inventory checks reflect that replacement, not a
+waived disposal requirement. Source/factory checks are not native visual approval:
+this new composition bundle remains unpublished and under evaluation.
+The latest repair replaces continuous pale hill ribbons with twelve separated,
+irregular grounded outcrops, adds seated loading surrounds/thresholds within
+the warehouse courts, and connects low tank-court drain corners and service
+mouths. Existing facade counts, lot/roof limits and tank/pipe exclusions remain
+unchanged. The second native comparison preferred Sines and Odesa's new layouts
+and the quieter hillside, but found Tangier's cargo congested and Ain Sokhna's
+industrial mass too sparse. This mixed result remains unqualified and does not
+reclassify the rejected first comparison.
+`terminal-landform.mjs` now owns the illustrative local backdrop: connected ridges,
+foothills and erosion cuts on the same 21,600-triangle grid. Shoreline coordinates,
+seaward heights and district grading remain unchanged; this does not alter the
+regional geographic dataset. Its actual indexed mesh still supplies the outcrop
+sampler. Both climates and geometry tiers retain all twelve outcrops within the
+existing grounding and geometry limits. The paired local material retains four
+filtered noise evaluations. These new surfaces require separate native, moving
+and independent visual evidence before any claim of improvement.
+The frozen surface bundle now has passing compiled-reflection, motion, contact and
+resource checks, twenty-view smoke coverage, 56 snapshots and a complete matched
+112-frame comparison. The first reflection probe observed an intermediate shader
+copy rather than the renderer's final shader; its failure is retained alongside
+the corrected observer's passing report for the unchanged artifact. Fresh visual
+review preferred the control: sharper candidate reflections and calmer regional
+plains did not offset conspicuous water striping and a flatter Story backdrop.
+This is the third consecutive nonqualifying comparison, so this batch is paused
+without resetting its counters. Earlier port-composition regressions also remain
+unresolved. All original artifacts and judgments are retained; neither this
+candidate nor the pause represents a new accepted or published version.
+
+A separately authorized, bounded surface-clarity pilot now tests water, terrain
+and the two unresolved port layouts independently against the retained third
+composition control. Only independently demonstrated gains may enter its final
+bundle. It does not reset the earlier pause or the canonical elapsed cap.
+That pilot has now stopped after three nonqualifying comparisons. Its isolated
+water has clearer close reflections but a fresh review still found distracting
+background glare. Terrain and port repairs lack complete paired evidence after
+browser cleanup and screenshot failures; their CPU checks are not visual approval.
+All partial captures and the original rejection are retained. Separately authorized
+physical construction work continues without importing these unqualified surfaces.
+The first physical construction candidate trades four subpixel crane marks for
+connected header shoes, replaces isolated vessel posts with bridge-wing supports,
+seats lifeboat cradles on the existing deck, and closes warehouse gables against
+the existing roof. It preserves the detailed resource budgets and coarse tiers.
+The silo module is unchanged. These are small construction repairs, not a claim
+of improved whole-scene detail; fresh native and moving evidence remains required.
+
+The October 7 interim source checkpoint is a development snapshot, not an accepted
+release. Its current-source preview includes unqualified surface and port experiments;
+the isolated physical candidate described above does not. Both headless and normal
+headed diagnostic attempts stalled in the unchanged control before native captures,
+so no visual gain is claimed for the latest construction repairs. Historical
+preview artifacts and rejected judgments remain unchanged.
+
+`facade-fixtures.mjs` and `roof-fixtures.mjs` add independent owner-scoped families
+for framed windows, personnel/sectional doors, ventilation housings and capped
+exhausts. The coordinator integrates their wall/roof sockets into detailed port,
+landside and district assemblies; the coarse atlas remains unchanged. A shared
+facade batch replaces repeated plain rectangles rather than overlaying duplicate
+doors. Flat roof pads are used only on the flat office/warehouse roofs, not pitched
+roofs. A fresh paired review found useful native-scale improvement without a material
+visual regression; they remain unpublished local candidates because integrated
+Story repeatability is unresolved.
+This is an asset candidate, not evidence of whole-scene reference quality or approval.
+The trusted `scripts\asset-diagnostic.mjs` adapter compares complete control/candidate
+builds using fixed component cameras and native application views, records exact
+artifact identities and repeat failures, and refuses to overwrite output.
+Set absolute `FRAMEWORK_DIAGNOSTIC_CONTROL`, `FRAMEWORK_ARTIFACT_ROOT` and
+`FRAMEWORK_OUTPUT` paths plus `FRAMEWORK_DIAGNOSTIC_PROFILE=industrial-lighting`.
+The `industrial-kit` profile adds office/warehouse assembly views. It prospectively
+retains two fixed raster pre-roll captures per application view before comparing
+the exact repeated pair; there is no adaptive matching, mask or pixel tolerance.
+Earlier headline-edge repeat failures remain retained, not reclassified as passing.
+The second integrated kit capture still failed both Story repeats, so the fixed
+pre-roll is not a demonstrated cure. `diagnostic-packet.py` derives its camera and
+repeat qualifications from the actual paired records, including failed diagnostics;
+it does not carry forward assumptions from an earlier attempt.
+The `port-compositions` profile (`port-compositions-v2` capture plan) compares all
+five complete ports and native inspectors, retaining four native context scenarios
+and their fixed pre-roll/exact-repeat pairs: 112 originals across both variants.
+It requires `FRAMEWORK_DIAGNOSTIC_CONTRACT` to identify the prospectively frozen
+artifact, adapter, camera and intent-anchor contract. Run the packet adapter with
+`--profile port-compositions` and both declared `--reference` paths to derive
+26 neutrally labelled images: ten complete-port views, ten unscaled inspector crops,
+four full native Story/overview frames and two intent anchors. Context images keep
+all original pixels, adding labels only outside their content. The local usefulness
+guard requires native composition/recognition gains in at least two ports without
+a material regression in any reviewed port or visible context; color-only changes
+and unreadable or omitted families do not qualify. Neither this packet nor a passing
+repeat check establishes whole-scene, motion or human approval.
+The separately declared `--focus surface-hierarchy` packet is for water and terrain
+work: it keeps eight full native Story, overview, reverse-installation and western
+context images plus two original-size intent anchors. Its selection and local
+improvement criterion must be present in the capture contract before rendering.
+All 112 diagnostic originals remain required; this focus cannot approve omitted
+port components or unreadable fittings. Both application and reference images
+retain their original pixels and receive labels only in external padding. Surface
+usefulness requires gains in at least two reviewed contexts without material
+regression in terrain, water, object legibility or geographic/UI coherence, and
+cannot replace a previous port-composition verdict or any technical/human gate.
+The `--focus clarity` selection additionally requires an exact `clarityReview`
+from the adapter's frozen `CLARITY_REVIEWS`. Water retains the same four native
+contexts; terrain adds two paired neutral-material geometry diagnostics, each
+with fixed cameras, retained pre-rolls and exact repeats. Neutral views are
+diagnostics, not native-use proof, and require fresh captures for both variants.
+The objects selection includes Tangier and Ain Sokhna components and unscaled
+native inspectors. The integrated selection combines all four native contexts
+with those two inspectors. Every selection preserves the full 112-frame primary
+comparison and original-size anchors; omitted and unreadable families stay
+unapproved. A focused preference never replaces moving checks or human approval.
+The separate `construction` selection adds both complete-port pairs to those
+four contexts and two native inspectors: 18 images including anchors. Its asset
+criterion requires a visible connected-construction gain in at least one reviewed
+crane, vessel-support or warehouse family without another reviewed regression.
+Each family receives a separate finding; this does not weaken a surface or
+integrated criterion. Primary capture and cleanup errors are both retained when
+teardown also fails. A frozen `browserMode` may select the installed Edge's normal
+headed path for a paired diagnostic; headless remains the default. Both variants
+must use the same mode, which is disclosed in the review packet. No cross-mode
+pixel equality or performance equivalence is implied. Explicit component context
+loss did not resolve the headless hangs and was not retained as a workaround.
+The first composition comparison passed its technical checks but failed this
+visual guard: the independent review preferred the retained control's native cargo
+legibility and landscape coherence. Shorter bulk silhouettes and clearer component
+supports were mixed gains, not five distinct sites. The new candidate remains
+unqualified; fixed recipe footprints are an explicit limitation, not a reason to
+weaken the recognition requirement.
+For a prospectively scoped regional/landmark repair, `--focus regional-identity`
+selects eight images from a complete `hierarchy-assemblies` diagnostic when supplied
+the two intent anchors: paired Tangier components, world compositions and native
+regional crops. It explicitly does not judge omitted families. Compare with the
+immediate preceding artifact and verify the allowed changed files, rather than
+repeatedly crediting old gains against an increasingly outdated baseline.
+Each completed frame writes a new durable checkpoint; operations have explicit
+timeouts and the diagnostic has an eight-minute wall-clock deadline. Cleanup has
+its own bounded allowance so expiration does not skip closing the owned browser.
+The adapter closes its explicit context before the browser and journals the primary
+operation error before cleanup, preventing cleanup trouble from erasing the cause.
+Component and application captures use separate owned contexts. A bounded recovery
+can set `FRAMEWORK_DIAGNOSTIC_CONTROL_REPORT` to reuse a complete unchanged control:
+the adapter checks its artifact inventory, fixed profile/cameras, raster policy,
+image/pixel hashes, repeats and browser version. It retains the original report and
+labels inherited images in the fresh critic packet; they are never called new captures.
+The magnified component images do not replace intended-use-scale or integrated
+checks. Useful asset-level improvements can accumulate before a scene milestone;
+they cannot waive the frozen acceptance or hands-on boundary.
+`terminal-ground.mjs` gives port/installation previews
 a continuous concrete apron at quay level, a graded road connection, retaining
 waterfront edges and supported landside buildings. Asphalt, concrete and subdued
 inland terrain have distinct materials; this representative setting does not alter
@@ -107,7 +406,8 @@ remain unchanged. Its wider static shadow volume preserves the original
 world-space texel density using a 4096-square map, with a correspondingly adjusted
 depth bias. This increases shadow memory, not a claim of cheap or photorealistic
 coastal detail. Regional geography and separate vessel previews are unchanged.
-Flat, unmodified pavement markings share four instance batches per terminal.
+Remaining flat, unmodified pavement markings share three instance batches per
+terminal; road-network markings are now batched by their own factory.
 Named geometry, graded surfaces and local-space weathered materials are excluded;
 the plane batching guard compares actual attribute/index values before sharing
 geometry. Preview disposal explicitly releases instance buffers before shared
@@ -162,27 +462,50 @@ Ships sit at their draft rather than at route-line height; repeated industrial p
 are instanced. Shared vessel proportions preserve draft with explicit vertical
 compensation; clearance checks use the transformed real hull and retain conservative
 bounds, including the thin waterline paint band. Deck, cabin and hull use distinct
-materials rather than a single pale finish. Hull and waterline normals are smoothed
-across nearby faces with a 60-degree crease limit; their positions, UVs and silhouette
-remain unchanged. A disposable enlarged geometry avoids the utility's coarse weld
-grid at this model scale; only its resulting normals are retained. The separate
-foredeck is not smoothed. Browser checks cover both detail tiers and loading states,
-finite unit normals, unchanged positions/UVs and non-collapsing weld buckets.
-Supplemental native-image review found a small hull-shading gain, not convincing
-painted steel or reference-quality geometry; moving-performance parity remains open.
+materials rather than a single pale finish. The coarse atlas hull keeps its original
+positions/UVs and 60-degree crease-limited smoothed normals. A disposable enlarged
+geometry avoids the utility's coarse weld grid at this model scale.
+Detailed vessels use `hero-vessel.mjs`: a longitudinally lofted hull with a closed
+keel and separate antifouling, boot-topping and topside paint bands, a rub strake,
+deck plating, ribbed hatch covers, stepped accommodation and tapered deck cranes.
+The forecastle has supported guard rails. `vesselWorkingFrame(detail)` raises the
+detailed dry deck, receiving hold and mooring fittings together by 0.13 local units;
+the discharge outlet follows the same receiving target. Coarse coordinates, draft,
+outer transforms, underwater hull and waterline stay unchanged. Detailed
+accommodation is compressed vertically to 0.72 of its former height above the deck,
+with bridge, roof and named glazing transformed coherently. Repeated
+fittings are instanced, with geometry owned per vessel rather than shared across
+independently disposed models. Missing required baseline assemblies fail explicitly.
+Browser checks retain the original coarse normal regression and separately verify
+detailed finite unit outward normals, triangle winding, exact band junctions,
+downward keel closure and waterline straddling. The separate foredeck is not smoothed.
+Independent component and integrated reviews prefer the construction and paint
+separation, but the whole-screen gain is small and reference intent remains unmet.
+The proportion refinement also earns a small Story-scale gain across responsive
+sizes; installation remains largely tied and compressed windows lose some separation.
+Surface detail, water contact and cargo appearance remain illustrative.
+Frozen main/port/Story cameras are unchanged, but standalone ship thumbnails derive
+their fit from geometry bounds, so their recorded poses change slightly.
 Navigation panes sit inside actual extruded frame and gasket apertures rather than
 standing off the bridge walls. Three shared instance batches hold seven front panes
 in the coarse tier and fifteen front/side panes in close-up. These remain opaque
-illustrative glazing, not transparent cabin interiors. Existing materials, cabin,
-roof, hull and loading geometry are unchanged. Browser checks cover both detail
+illustrative glazing, not transparent cabin interiors. The detailed vessel retains
+the original bridge geometry and frame/gasket/pane attachments under the shared
+vertical transform. Browser checks cover both detail
 tiers and loading states, pane counts, attachment depth, clear frame apertures and
 placement within the cabin's flat faces. Independent component and integrated
 reviews found only a small local framing gain; oblique outlines can still stipple.
 Moving measurements retain adverse installation cadence and host/order variation.
 CPU-stage attribution overlaps between variants and does not establish parity or
 isolate a causal penalty; the small added draw cost is not described as free.
-Close-up vessels include stepped accommodation, hatch coamings, braced cargo
-booms and deck fittings. Water uses continuous fragment normals and the standard lighting/shadow
+Separate native-DPR2 observations show fewer submitted draws but more triangles.
+Route-preview cadence has adverse samples; neither speedup nor performance parity
+is established. The original failed three-variant profile remains retained alongside
+the completed fresh-process comparison.
+The subsequent proportion-only comparison leaves draw totals unchanged and adds a
+small number of triangles. Its short-window cadence and tails are mixed; no sustained
+parity or speedup is claimed.
+Water uses continuous fragment normals and the standard lighting/shadow
 pipeline. Picking rejects terrain-occluded or submerged entity triangles.
 Geometric checks do not replace visual review.
 Selected trade routes use the pinned Three.js wide-line implementation at 3.5 CSS
@@ -223,6 +546,16 @@ detail grid only after validating its pinned hash and all 308 original tile hash
 it also works offline and refuses to overwrite outputs. Original tiles and derivation
 adapters are retained with the supplemental development evidence.
 Restrained pigment contrast separates surface coloration from the actual relief.
+The atlas terrain shader uses actual mesh slope and elevation to distinguish exposed
+rock faces from soil and vegetation-toned ground. Coherent surface pigment and
+derivative-filtered tangent normal detail alter shading, not geographic geometry,
+coastlines, foundations or elevation data. The same treatment appears behind Story
+chapters that retain the atlas; the evidence-harbor illustration stays unchanged.
+An independent overview/route comparison found a moderate application-scale material
+separation gain, not reference-quality completion. Fine vertical face striations,
+bright crest rims and broad smooth lowlands remain limitations. Native-DPR2 moving
+observations retain order effects and outliers; no speedup, sustained parity or
+artifact-free temporal rendering is claimed.
 The atlas water combines fine ripples with a low-amplitude larger scale so distant
 water does not disappear into a uniform fill. Lower atlas specularity keeps glare
 from obscuring route endpoints; miniature water retains its local scale and finish.
@@ -262,6 +595,22 @@ not measured savings or an aggregate of the sample shipments.
 
 ## Verification and immutable history
 
+New supplemental recovery packages are preserved in full locally but ignored by
+Git. Existing tracked history and the canonical evidence remain unchanged.
+`implementation\evidence-index\` under the Carbon Harbor design-workbench project
+retains archive inventories, SHA-256 identities and selected original reports,
+including failures. `implementation\milestones\` retains 3-5 representative
+full-screen renders per promoted milestone with their original capture metadata.
+Keep native image bytes, not recompressed substitutes; add videos only for selected
+milestones. Current implementation source remains versioned in this application.
+
+These curated records are explicitly partial evidence, not complete deployable
+archives or substitutes for full capture and review. A fresh clone cannot open
+new local-only recovery builds or resolve every file in their inventories without
+the original archive. Do not force-add full recovery directories or delete originals
+to save Git space. Local retention is not an off-machine backup; any external
+archive destination or remote history cleanup requires a separate decision.
+
 The original acceptance run is **CAPPED**, not passed. Subsequent user-directed
 recovery staging is supplemental development, not a resumed cycle or fresh approval.
 Always set a new explicit build root to preserve its frozen deployment. The default
@@ -290,6 +639,11 @@ preview observations retain browser RAF intervals and actual preview/atlas rende
 counts, both for the installation and for a route with the atlas and insets moving
 together. These short observations are not a sustained benchmark or proof of visual
 acceptance.
+
+Camera-interruption smoke checks resolve canvas bounds and position the pointer
+before starting the timed transition. Real pointer input, the in-flight check and
+the original 900ms cancellation limit remain unchanged; a late test gesture must
+not be mistaken for input-response latency.
 
 The browser checks also ray-test the coastal foundations, buildings and road
 connections, check all five terminals' surface batches, and reject a modified

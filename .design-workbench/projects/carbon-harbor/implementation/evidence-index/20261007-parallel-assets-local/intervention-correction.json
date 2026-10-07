@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "earlierReport": "story-repeat-probe-01/probe.json",
+  "qualification": "Earlier headline-layer case recorded computed transform none in every frame despite requesting translateZ(0). It did not exercise the intended compositor intervention. The later probe-02 explicitly failed on the same-origin server's inline-style CSP. These observations invalidate the earlier claimed negative compositor test, not its screenshot hashes or exact-repeat failures.",
+  "newMethod": "Probe-03 serves explicit external stylesheets in a separate copied test artifact under unchanged CSP and verifies computed transform before capture. No browser-security override, inline-style bypass, acceptance mask or tolerance.",
+  "spatialMetricsCorrection": "Probe-02 pixel hashes/equality are valid; its spatial difference loop incorrectly assumed RGBA for RGB PNG. Separate spatial-metrics-correction.json retains correct Pillow analysis: all actual differences are within the headline. The original report and script remain unchanged."
+}

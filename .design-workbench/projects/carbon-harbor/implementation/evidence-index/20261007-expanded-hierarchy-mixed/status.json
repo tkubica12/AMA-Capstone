@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "status": "MIXED_NATIVE_GAINS_NOT_PUBLISHED",
+  "recordedAt": "2026-10-07T09:02:05.885Z",
+  "canonicalRun": "CAPPED/ELAPSED_LIMIT - unchanged",
+  "latestPublished": "20261006-preview-camera-motion",
+  "retained": "Original expanded camera failure, framing correction, first preview adapter failure/retry, both fresh critiques, neutral mappings, exact adapter bytes, repaired artifact and its complete supplemental evidence.",
+  "repaired": {
+    "diagnostic": {
+      "status": "PASS",
+      "frames": 56,
+      "failures": []
+    },
+    "smoke": {
+      "result": "PASS",
+      "views": 20
+    },
+    "preview": {
+      "status": "PASS",
+      "errors": []
+    },
+    "captureInventory": {
+      "status": "CAPTURED",
+      "frames": 56
+    },
+    "review": {
+      "preferred": "A",
+      "variant": "candidate",
+      "readiness": "needs-repair",
+      "useScaleImprovement": true,
+      "materialVisualRegression": true
+    }
+  },
+  "interpretation": "Native crane, warehouse, pipe, bollard and coastal-facing gains; regional rock streaking and distant Tangier contrast still need repair. Review disagreement about unchanged regional v2 material remains explicit in the retained judgments.",
+  "remainingGates": "Supplemental smoke/preview/captures are not canonical evaluation, complete frozen functional-path acceptance, full-scene visual acceptance, performance acceptance or human approval.",
+  "controlDependency": "Exact control artifact is retained in 20261007-site-hierarchy-mixed/site-hierarchy-02/artifact and its full identity was reverified. All comparison image bytes are also retained here.",
+  "artifactFilesVerified": 62,
+  "retention": "Full originals local and ignored; two native unpublished images plus compact reports/manifests in partial Git index. No staging/commit/push or off-machine backup."
+}

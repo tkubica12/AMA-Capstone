@@ -1,0 +1,155 @@
+{
+  "savedAt": "2026-10-06T09:12:03.021Z",
+  "status": "PASS",
+  "accepted": false,
+  "checkpoint": "20261006-atlas-rock-surfaces",
+  "packageManifestSha256": "da26bf46d306981c5569899614c7887a28e05e1c66f61593fee2eca4cc30fa56",
+  "entriesVerified": 227,
+  "scope": "44servedfilehashes, actual live atlas and inset rendering, prior16availability and3distinctdecodedretained1080pvideo frames. Not craft, fluidity, shimmer-free motion or human approval.",
+  "live": {
+    "view": "world-approved-overview",
+    "miniatures": {
+      "renders": 8,
+      "reflectionRenders": 0,
+      "contexts": 1,
+      "triangles": 10740,
+      "disposed": false,
+      "frames": [
+        {
+          "at": 12145.1,
+          "time": 0,
+          "count": 4
+        },
+        {
+          "at": 14411.8,
+          "time": 0.1,
+          "count": 4
+        }
+      ],
+      "errors": [],
+      "targetFps": 30,
+      "backingSize": [
+        287,
+        414
+      ],
+      "batches": 1,
+      "available": true,
+      "time": 0.1,
+      "paused": false,
+      "reduced": false,
+      "rafActive": true,
+      "visible": 4,
+      "cameras": [
+        {
+          "kind": "vessel",
+          "id": "shipment-026",
+          "framing": "inset",
+          "position": [
+            -3.219811801638435,
+            2.949262225268511,
+            2.7504850286650284
+          ],
+          "target": [
+            0,
+            0.2985761958818883,
+            0.17476624250411987
+          ],
+          "zoom": 0.9576023670377997,
+          "fov": 34,
+          "aspect": 0.8974358974358975,
+          "view": null,
+          "time": 0.1
+        },
+        {
+          "kind": "vessel",
+          "id": "shipment-031",
+          "framing": "inset",
+          "position": [
+            -3.219811801638435,
+            2.949262225268511,
+            2.7504850286650284
+          ],
+          "target": [
+            0,
+            0.2985761958818883,
+            0.17476624250411987
+          ],
+          "zoom": 0.9576023670377997,
+          "fov": 34,
+          "aspect": 0.8974358974358975,
+          "view": null,
+          "time": 0.1
+        },
+        {
+          "kind": "vessel",
+          "id": "shipment-034",
+          "framing": "inset",
+          "position": [
+            -3.219811801638435,
+            2.949262225268511,
+            2.7504850286650284
+          ],
+          "target": [
+            0,
+            0.2985761958818883,
+            0.17476624250411987
+          ],
+          "zoom": 0.9576023670377997,
+          "fov": 34,
+          "aspect": 0.8974358974358975,
+          "view": null,
+          "time": 0.1
+        },
+        {
+          "kind": "vessel",
+          "id": "shipment-026",
+          "framing": "inset",
+          "position": [
+            -2.9139133927234746,
+            2.6974336437005206,
+            2.5057787144332275
+          ],
+          "target": [
+            0,
+            0.2985761958818883,
+            0.17476624250411987
+          ],
+          "zoom": 1.1876088014990336,
+          "fov": 34,
+          "aspect": 1.5944444444444446,
+          "view": null,
+          "time": 0.1
+        }
+      ],
+      "models": [
+        "vessel:shipment-026",
+        "vessel:shipment-031",
+        "vessel:shipment-034"
+      ]
+    },
+    "atlasRenders": 1
+  },
+  "video": {
+    "duration": 28.28,
+    "width": 1920,
+    "height": 1080
+  },
+  "decodedFrames": [
+    {
+      "file": "video-8s.png",
+      "time": 8,
+      "sha256": "00b419d420290f73982311d2fb7d8ce626a90b0c4bec8a34b3f3bd2531561e38"
+    },
+    {
+      "file": "video-15s.png",
+      "time": 15,
+      "sha256": "29b90901378df648fa031c5368de92dcc54089ecf4c87b5c02609e735ccac16c"
+    },
+    {
+      "file": "video-25s.png",
+      "time": 25,
+      "sha256": "3d0d5d757afed844d035f8b545cb07aff1cbd9a242f6442ee61daf92c14fce74"
+    }
+  ],
+  "priorAvailable": true
+}

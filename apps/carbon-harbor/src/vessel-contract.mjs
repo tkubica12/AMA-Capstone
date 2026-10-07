@@ -4,7 +4,14 @@ export const VESSEL_BEVEL = .055;
 export const VESSEL_MODEL_SCALE = [.7, .78, 1];
 export const VESSEL_MODEL_LIFT = VESSEL_DRAFT * (1 - VESSEL_MODEL_SCALE[1]);
 export const VESSEL_BOOTSTRIPE_Y = .12;
-export const VESSEL_RECEIVING_HATCH = [0, .364, -.03];
+// Shared ship-local working frame. Only the detailed model raises its dry deck; x/z positions are never changed.
+export const VESSEL_DETAIL_DECK_RISE = .13;
+const workingFrame = rise => Object.freeze({
+  rise, deckY: .298 + rise, receivingHatch: Object.freeze([0, .364 + rise, -.03]), mooringY: .35 + rise
+});
+const COARSE_FRAME = workingFrame(0), DETAILED_FRAME = workingFrame(VESSEL_DETAIL_DECK_RISE);
+export const vesselWorkingFrame = detail => detail ? DETAILED_FRAME : COARSE_FRAME;
+export const VESSEL_RECEIVING_HATCH = [...COARSE_FRAME.receivingHatch];
 export const VESSEL_BOUNDS = { left: -.43, right: .43, stern: -1, bow: 1.35 };
 
 export function vesselOutline() {

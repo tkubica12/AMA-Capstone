@@ -1,0 +1,70 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-world-port-angle.png",
+    "A-world-port-angle-native.png",
+    "B-world-port-angle.png",
+    "B-world-port-angle-native.png",
+    "intent-1.png",
+    "intent-2.png"
+  ],
+  "missingFiles": [],
+  "preferred": "A",
+  "assetReadiness": "qualified-local-candidate",
+  "useScaleImprovement": true,
+  "materialVisualRegression": false,
+  "confidence": "medium",
+  "perFrameFindings": [
+    {
+      "ids": [
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "A has a modest, defensible native-scale construction gain. On the lower-right port, transverse quay lines break the broad concrete strip into readable sections, and the thin rail with repeated uprights along the near edge makes the boundary read as assembled infrastructure. B retains the major cranes, sheds, silos and bollards but leaves that apron substantially more blank. A's additions follow surfaces and edges rather than scattering unrelated dots. Crane silhouettes, vessel-to-quay proportions and major material colors remain visually comparable; no material or scale regression is apparent in this pair."
+    },
+    {
+      "ids": [
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "At the upper-left port, A's repeated members along the elevated gallery and its finer platform-edge treatment suggest a supported access structure more convincingly than B's smoother dark strip and bare slab edges. This is the least robust part of the improvement: the narrow gallery also becomes a dense ladder-like pattern, and individual members approach tiny-mark territory. The useful gain is the organized structural rhythm, not the number of strokes."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png"
+      ],
+      "finding": "In the full application compositions, the actual map ports remain similarly sized and similarly subordinate to the terrain and UI. A's segmented quays give a slightly more finished working-port impression, including the upper-right map port, but the difference is small after downsampling. The added detail does not visibly overwhelm the orange route or principal port silhouettes. The large right-hand inspector is not evidence for this preference; the native map crops supply the stronger construction comparison."
+    },
+    {
+      "ids": [
+        "intent-1.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "The intent image conveys industrial credibility through connected conveyors, supported silos, articulated quay edges and a clear relationship between ship and terminal. A moves slightly closer through structural edge and gallery articulation. Neither map variant reproduces the intent's integrated terminal layout or richer material separation. Those are directional comparisons, not a demand to copy close-up photographic detail into a continental map."
+    },
+    {
+      "ids": [
+        "intent-2.png",
+        "A-world-port-angle.png",
+        "B-world-port-angle.png"
+      ],
+      "finding": "The intent image has stronger depth, material nuance and shore-to-industry continuity. Both application views instead present compact rectangular port modules against broad, simplified relief. A's local construction improvement does not resolve that broader stylistic separation, and adding still more tiny lines would not resolve it."
+    }
+  ],
+  "remainingAssetGaps": [
+    "The tall gallery's closely spaced dark members are near the native-scale readability limit. Preserve its coherent access-structure silhouette rather than treating further member count as progress.",
+    "The terminals still read as compact sets of repeated sheds, cylinders and cranes on rectangular slabs. More legible connections between storage, handling equipment and berth would contribute more than decorative surface marks.",
+    "Concrete, dark roofs and metal structures remain relatively flat and strongly shadowed. A adds construction articulation, not a substantial improvement in material richness.",
+    "Port modules retain abrupt landward edges and limited visible connection to inland infrastructure; local edge detailing does not by itself ground the terminal."
+  ],
+  "broaderSceneGaps": [
+    "The broad, softly lumpy relief and sharply simplified coastline remain visually separate from the more precise industrial modules. This is shared scene context, not an A-specific regression.",
+    "Ports and their long, dark shadows occupy conspicuously large footprints relative to the geographic landforms. No additional enlargement is evident in A, but the diagrammatic geographic scale remains a broader limitation.",
+    "The supplied intent images emphasize integrated industrial environments and nuanced depth; neither map composition establishes that overall level of finish.",
+    "These stills cannot establish geographic accuracy, alternate-angle robustness, temporal aliasing, motion quality, performance or viewing comfort."
+  ],
+  "verdict": "Prefer A as a qualified local candidate, with medium confidence. Its quay segmentation, edge rails and elevated-gallery articulation provide a restrained construction gain at native map scale without an evident material, footprint or clutter regression. The whole-page gain is subtle, and the densest gallery strokes are marginal. This is not whole-scene acceptance or evidence of motion quality, comfort or human approval.",
+  "notSceneOrMotionOrHumanApproval": true
+}

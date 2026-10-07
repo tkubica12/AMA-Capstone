@@ -1,0 +1,37 @@
+{
+  "savedAt": "2026-10-06T08:03:34.145Z",
+  "accepted": false,
+  "status": "PASS",
+  "scope": "Publication identity/rendering/availability/video decoding, not craft or motion approval.",
+  "originalCheckpoint": "20261006-vessel-working-frame",
+  "originalManifestSha256": "4563a637aea646929c845e38b47c5d40ddc5fac5d92f4a80bb8109480991ce32",
+  "originalEntriesVerified": 285,
+  "servedFileHashes": 44,
+  "failure": "First publication failed before serving any file: ECONNREFUSED127.0.0.1:50750. Gallery restored with explicit detached lifetime. Original failure and adapters retained; new02verification, no checkpoint rewriting.",
+  "liveView": "presentation-evidence-journey",
+  "visibleModels": 1,
+  "previousCheckpointStillAvailable": true,
+  "video": {
+    "duration": 27.44,
+    "width": 1920,
+    "height": 1080
+  },
+  "decodedFrames": [
+    {
+      "file": "video-8s.png",
+      "time": 8,
+      "sha256": "4133692b5c44a98dd9c78e3dc2a000b52fd88f130fe9c1d34cb2360f8c3f11b0"
+    },
+    {
+      "file": "video-15s.png",
+      "time": 15,
+      "sha256": "e7cad137cc1b3c6955aeaba5fa5ff5ce8249f9ea23a5b89c652488fcb1f35746"
+    },
+    {
+      "file": "video-25s.png",
+      "time": 25,
+      "sha256": "26c4bd0d31ad4b031a5dc81f31c3f9d7f4239644cd3158699cd9adc69f89535d"
+    }
+  ],
+  "limitation": "Three decoded1080p times do not establish native4K craft, smoothness or human comfort. Original Opus review failed; replacement independent review is a narrower16-image subset and director separately reviewed10images nonblind."
+}

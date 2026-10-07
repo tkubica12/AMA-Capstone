@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "status": "SUPPLEMENTAL_UNPUBLISHED_EVIDENCE",
+  "recordedAt": "2026-10-07T14:12:57.116Z",
+  "canonicalRun": "CAPPED/ELAPSED_LIMIT - unchanged",
+  "latestPublished": "20261006-preview-camera-motion",
+  "artifactFilesVerified": 80,
+  "preview": {
+    "folder": "preview-compiled-shader",
+    "status": "PASS",
+    "adapterSha256": "3c0fba72df0beeeaa39b0a5d3d5b910674cbdb2a2ef8b30f18c50bbe38b47271"
+  },
+  "worldSections": {
+    "unchangedVesselMaterialPrefixCharacters": 15631,
+    "terrainWaterRuntimeSuffixUnchanged": false
+  },
+  "comparison": {
+    "status": "PASS",
+    "frames": 112,
+    "failures": []
+  },
+  "review": {
+    "status": "REVIEWED",
+    "images": 10,
+    "preferred": "A",
+    "mappedPreferred": "control",
+    "comparisonBasis": {
+      "subjectVariant": "A",
+      "referenceVariant": "B"
+    },
+    "readiness": "needs-repair"
+  },
+  "evaluation": {
+    "schemaVersion": 1,
+    "status": "NEEDS_REPAIR_NOT_QUALIFIED",
+    "diagnosticOrdinal": 3,
+    "critiqueSha256": "91d669a55f768db327dab5df5da09398526bed7823c6dcea3e78b3bddbb77ccd",
+    "mappingSha256": "e0e2735a0bc984639309b63b06c7d817a2e146cc2bda08f4919cbcb7565243d2",
+    "mapping": {
+      "A": "control",
+      "B": "candidate"
+    },
+    "rawJudgmentDirection": "A relative to B: control relative to candidate",
+    "rawPreferred": "A",
+    "mappedPreferred": "control",
+    "rawReadiness": "needs-repair",
+    "coverage": {
+      "inspected": 10,
+      "missing": 0
+    },
+    "technical": {
+      "pairedComparison": "PASS112originals",
+      "preview": "PASS",
+      "previewDirectory": "preview-compiled-shader",
+      "smoke": "PASS20views",
+      "snapshots": "CAPTURED56",
+      "identity": "80 candidate files and78 control files match exact frozen identities across preview, diagnostic and capture evidence.",
+      "retainedFailure": "Original preview probe observed an intermediate shader copy. Final-compiled-shader observation fixed the probe without changing the artifact or numeric assertions; both reports retained."
+    },
+    "meaningfulImprovement": false,
+    "clearlyImprovedNonregressingNativeContexts": [],
+    "retainedCandidateLocalGains": [
+      "Sharper near-quay and silo reflections in Story and the central reverse-installation inset.",
+      "Calmer regional plains distinguish the major relief better in the overview."
+    ],
+    "candidateLosses": [
+      "Regular diagonal water striping dominates regional overview/strait views and competes with routes, coastlines and port miniatures.",
+      "Parallel far-water lines are conspicuous in Story.",
+      "Story backdrop reads as a flatter plateau with isolated angular outcrops compared with the control's overlapping hills."
+    ],
+    "limitedCandidatePreference": {
+      "scenarioId": "world-reverse-installation",
+      "scope": "Visible inset water/reflection clarity only",
+      "qualification": "Most surrounding terrain is obscured; the critic labels whole-context visibility insufficient. This does not establish broad landform or complete-context approval."
+    },
+    "interpretation": "Use explicit A/control-relative-to-B/candidate direction and original frame findings, not mechanical inversion of mixed boolean flags. Candidate reflection and regional-plain gains are retained, but conspicuous water-pattern and Story-landform regressions violate the frozen no-regression guard. Required technical failures were already zero for the control. Neither source completion nor local gains justify resetting the counter.",
+    "consecutiveNonImprovementAfter": 3,
+    "batchDisposition": "PAUSED_NO_MEANINGFUL_IMPROVEMENT",
+    "unchangedBounds": {
+      "batchStop": "2026-10-07T16:49:57.6357022Z",
+      "maxStartedDiagnostics": 25,
+      "maxConsecutiveNonImprovement": 3
+    },
+    "nextScopeDecision": "Stop candidate construction and comparisons; clear the reporting automation. A materially revised, approved approach is required before further work, not another shader tweak, renamed batch or counter reset. Preserve all rejected and useful local evidence.",
+    "qualification": "Unpublished supplemental evidence only. No canonical, whole-scene, motion, performance, comfort or human approval. Original independent critique and previous outcomes remain unchanged."
+  },
+  "dependency": "Control artifact remains separately archived at .design-workbench\\projects\\carbon-harbor\\implementation\\recovery\\20261007-site-composition-03-local\\site-composition-03\\artifact.",
+  "qualification": "Original site-composition-04 artifact, all available technical evidence, raw blind judgment, mapping and evaluation retained separately. Prior failed and rejected evidence remains in its original archives, never reclassified; no canonical, complete-path, whole-scene, performance or human approval.",
+  "retention": "Raw originals are local and ignored. This small Git index adds reports/manifests only; no test PNGs or videos. Existing curated native images remain unchanged. Nothing staged, committed, pushed or backed up off-machine."
+}

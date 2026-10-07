@@ -1,0 +1,492 @@
+{
+  "status": "CURATED_PARTIAL_EVIDENCE",
+  "savedAt": "2026-10-06T09:24:27.302Z",
+  "policy": "Full new supplemental recovery archives are local-only. Git retains source in apps/carbon-harbor, selected milestone renders, archive identities, inventories and selected original reports including failures. Prior tracked history and canonical evidence are unchanged.",
+  "backup": "Local retention is not an off-machine backup. No external destination, remote deletion, force-push or history rewrite has been performed.",
+  "archives": [
+    {
+      "name": "20261006-atlas-rock-publication",
+      "originalLocation": "recovery\\20261006-atlas-rock-publication",
+      "originalEntries": 7,
+      "packageManifestSha256": "a886b6566ecf29b099ca15309fda8e663c42a7b8bb638e7e2866ec44aef6875a",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "a886b6566ecf29b099ca15309fda8e663c42a7b8bb638e7e2866ec44aef6875a",
+          "bytes": 955
+        },
+        {
+          "path": "status.json",
+          "sha256": "ff4acabd5186038480704768ad2ed5a3c6a74e7d318b802864a73b6f5dea5f0c",
+          "bytes": 3854
+        },
+        {
+          "path": "verification\\report.json",
+          "sha256": "f3d32ac279d2ed96db9a382369112c50c15a8bb36c10d2dfea1ac849c3f343c1",
+          "bytes": 9641
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-atlas-rock-surfaces",
+      "originalLocation": "recovery\\20261006-atlas-rock-surfaces",
+      "originalEntries": 227,
+      "packageManifestSha256": "da26bf46d306981c5569899614c7887a28e05e1c66f61593fee2eca4cc30fa56",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "da26bf46d306981c5569899614c7887a28e05e1c66f61593fee2eca4cc30fa56",
+          "bytes": 32599
+        },
+        {
+          "path": "adapters\\atlas-17-cross-capture-failure.json",
+          "sha256": "fb79109dc01174675330de64de1aa5f78de3b08cdd6a30fdd9eeb295412cd319",
+          "bytes": 915
+        },
+        {
+          "path": "adapters\\atlas-17-source-proof.json",
+          "sha256": "c2eee393b7db837816bbb83b0ea51997b34977a2718c099a7a424e33ee5cfb93",
+          "bytes": 3682
+        },
+        {
+          "path": "adapters\\atlas-surface-17-director.json",
+          "sha256": "292fd451a2a346d2794cd685a3b3aaf39f12847fe6703a19ecafacddb23de763",
+          "bytes": 1306
+        },
+        {
+          "path": "adapters\\atlas-surface-17-focused-critique.json",
+          "sha256": "dd2264b5a6c6fa1370278c0de555e5c14f569d8762102036ace569dfde63b80d",
+          "bytes": 6462
+        },
+        {
+          "path": "captures\\captures.json",
+          "sha256": "09a1f1a1b08accdb144e071f51c3c03433a882198eef4ff4da52299301944b09",
+          "bytes": 129147
+        },
+        {
+          "path": "evidence\\preview-check.json",
+          "sha256": "c8660657d566b9bfc747b478cddc1f6789314699a8e5169be0a42fb2e5f4d265",
+          "bytes": 213891
+        },
+        {
+          "path": "profile\\report.json",
+          "sha256": "14027c5ca9d6876e83e911a0527911b55577624adebe24cc1885836b97b68cb8",
+          "bytes": 289757
+        },
+        {
+          "path": "smoke\\smoke.json",
+          "sha256": "bb256869967cb991783ee8d3dbf3c62bedd716891b07b1ab71949e717c960cc3",
+          "bytes": 425
+        },
+        {
+          "path": "status.json",
+          "sha256": "9f314165c45a495d01d9d03133d08055ba815c6daa0098202fe29ca8145f558e",
+          "bytes": 119716
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-atlas-surface-17",
+      "originalLocation": "recovery\\20261006-atlas-surface-17",
+      "originalEntries": 149,
+      "packageManifestSha256": "7ade9a6c59dcdadb3853622ce50a7a51ed6754041f09d6480aeff881471c018e",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "7ade9a6c59dcdadb3853622ce50a7a51ed6754041f09d6480aeff881471c018e",
+          "bytes": 22261
+        },
+        {
+          "path": "adapters\\atlas-surface-17-director.json",
+          "sha256": "292fd451a2a346d2794cd685a3b3aaf39f12847fe6703a19ecafacddb23de763",
+          "bytes": 1306
+        },
+        {
+          "path": "adapters\\atlas-surface-17-focused-critique.json",
+          "sha256": "dd2264b5a6c6fa1370278c0de555e5c14f569d8762102036ace569dfde63b80d",
+          "bytes": 6462
+        },
+        {
+          "path": "adapters\\atlas-surface-17-review-failure.json",
+          "sha256": "9341dca45b4495968879294a97e90091261a6fd35fe26d68fb017be4bce8c8eb",
+          "bytes": 807
+        },
+        {
+          "path": "diagnostic\\captures\\report.json",
+          "sha256": "705011882f7b451df6bd2db9d4f1e3e710db8f4fdb3a17945cf6839a93c1bb64",
+          "bytes": 1347992
+        },
+        {
+          "path": "status.json",
+          "sha256": "b73297a2eef6f83ef524f50329be9b763096a730455ca1e070074e178c6de450",
+          "bytes": 3773
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-hero-asset-comparison-01",
+      "originalLocation": "recovery\\20261006-hero-asset-comparison-01",
+      "originalEntries": 317,
+      "packageManifestSha256": "a4ac0983ada5d1f3b7c0f3057502aa4f6fa5c667c7262b500ebb21e19c954ec7",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "a4ac0983ada5d1f3b7c0f3057502aa4f6fa5c667c7262b500ebb21e19c954ec7",
+          "bytes": 48474
+        },
+        {
+          "path": "comparison\\control\\report.json",
+          "sha256": "457703a13a1b9ca9d399858a6d36433c331e3d5a1344ce819110970d489a865b",
+          "bytes": 395149
+        },
+        {
+          "path": "comparison\\report.json",
+          "sha256": "ce427fbb43d12fb40e58f70632e46c7f3837663b17c2a491f9fdc0650ab3cfa7",
+          "bytes": 1332946
+        },
+        {
+          "path": "comparison\\sol\\report.json",
+          "sha256": "f4c6b88744158563ce552fe353c4b1b77e8bd33cafd63c1cbc0fb8a4343e5838",
+          "bytes": 423155
+        },
+        {
+          "path": "comparison\\sonnet\\report.json",
+          "sha256": "a08bb74378117615f0bb9a4f330ccfef139e3e2ec5e328e1ecf12e12d5cb0184",
+          "bytes": 338967
+        },
+        {
+          "path": "crop-check\\report.json",
+          "sha256": "73c0452bc374366c76fb723b1b0c88269f21249133dcf0b30ee174d67305f095",
+          "bytes": 999
+        },
+        {
+          "path": "initial-control-physical\\report.json",
+          "sha256": "7bb741cbe65e83151402e8c9c5e59bf76e9ce33880fcf10a2fee8656d7daa947",
+          "bytes": 13804
+        },
+        {
+          "path": "initial-control\\control\\report.json",
+          "sha256": "d0dc66391d21375dc7af3c9d13ab7cdbd3b902e69fd0b8532420a882b5c21017",
+          "bytes": 395226
+        },
+        {
+          "path": "initial-control\\report.json",
+          "sha256": "c2a7c79a1fc49ea3c2ed77386f41ac45103fc853e2d564499e0dfaf9e6483345",
+          "bytes": 458275
+        },
+        {
+          "path": "physical\\report.json",
+          "sha256": "a85acb4cb1dedf81ede63f81b0b6f90f606ffcdf74168b8402fb67e34c67ef18",
+          "bytes": 42480
+        },
+        {
+          "path": "status.json",
+          "sha256": "d2a1da888acd269b4a3fffba72a6b1cf6d87883c721cca1be8a8dfb280b0274c",
+          "bytes": 7012
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-hero-asset-review-01",
+      "originalLocation": "recovery\\20261006-hero-asset-review-01",
+      "originalEntries": 6,
+      "packageManifestSha256": "ffd1fa9f41a7fde48205b76d69c52f7d9f3c7ba2a179324bcd15ae238461fed5",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "ffd1fa9f41a7fde48205b76d69c52f7d9f3c7ba2a179324bcd15ae238461fed5",
+          "bytes": 832
+        },
+        {
+          "path": "incomplete-moving-profile\\report.json",
+          "sha256": "abc03be389467d06bb5564e0f2024c566aef437f00e73e64a325987ed3771c4b",
+          "bytes": 347513
+        },
+        {
+          "path": "original-critique.json",
+          "sha256": "6e92d076069cee871bd337e07066c0a2e9cbd65c126cdd02db0748a8010d16d5",
+          "bytes": 10808
+        },
+        {
+          "path": "status.json",
+          "sha256": "5acc0f12371dd3373eb15ff62a4d74a1a1c9ae890d3752741f8aac31100ef256",
+          "bytes": 8597
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-hero-director-repair-02",
+      "originalLocation": "recovery\\20261006-hero-director-repair-02",
+      "originalEntries": 252,
+      "packageManifestSha256": "e9887ce429d95f19db8ea66b91e1e0b99515461827f73146ee15503f76517b6e",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "e9887ce429d95f19db8ea66b91e1e0b99515461827f73146ee15503f76517b6e",
+          "bytes": 38384
+        },
+        {
+          "path": "adapters\\hero-asset-blind-02-critique.json",
+          "sha256": "5a3ac6a36c70a8c858a44df7dd2a464e1191a1f767b7e607b1c6409dce9c10a8",
+          "bytes": 10462
+        },
+        {
+          "path": "comparison\\control\\report.json",
+          "sha256": "b221b2c1b78a97265edc62ecc7e19a842c7aa93a5b52f01dcab2e8d3f3b977a6",
+          "bytes": 395219
+        },
+        {
+          "path": "comparison\\original\\report.json",
+          "sha256": "f3c3d10a4d7dc4395e481b29ee94dea80411d586430b8bedcda9262834bec05b",
+          "bytes": 338946
+        },
+        {
+          "path": "comparison\\repair\\report.json",
+          "sha256": "cd925ce6bb769e4913f86661af53d7baa13062e14d12b003104e94e2b942f9ed",
+          "bytes": 341409
+        },
+        {
+          "path": "comparison\\report.json",
+          "sha256": "ccb68408a09be0cc26aa6446ff09e573465a33b70e409268ed754b75932c9efb",
+          "bytes": 1239217
+        },
+        {
+          "path": "loft-contract\\report.json",
+          "sha256": "72aefe3de1965ab97346c2a9cbd130e35aac807efce3e4428df903cb05d6061c",
+          "bytes": 1493
+        },
+        {
+          "path": "ownership\\report.json",
+          "sha256": "78af975673dce647995c33f0592291081ffd26e5bf03f4ec45d7ee55cc02085b",
+          "bytes": 1279
+        },
+        {
+          "path": "physical\\report.json",
+          "sha256": "374a5413d6fa3fb9552623f00ce837acfe878ff82af4540900d32c4d06987fb6",
+          "bytes": 42784
+        },
+        {
+          "path": "status.json",
+          "sha256": "0211264e6ae72fdbce5c73e8dcee2026e3b7e71bed2fa607061d151599e8d99e",
+          "bytes": 2022
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-hero-vessel-publication-verification",
+      "originalLocation": "recovery\\20261006-hero-vessel-publication-verification",
+      "originalEntries": 10,
+      "packageManifestSha256": "130e37a792a0dc83ede208bac5dbac34e3fe95e4da53ef179644524efedeb030",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "130e37a792a0dc83ede208bac5dbac34e3fe95e4da53ef179644524efedeb030",
+          "bytes": 1381
+        },
+        {
+          "path": "original-failure\\report.json",
+          "sha256": "74e4f1633f7718a0779e0638647c9298d5712d8973bb83736865d8705ed36245",
+          "bytes": 366
+        },
+        {
+          "path": "status.json",
+          "sha256": "b372954809c09d4c6ae3f1a391d227dbe03bba3e2bf4d4e25392e8d1d96478cc",
+          "bytes": 1567
+        },
+        {
+          "path": "verification\\report.json",
+          "sha256": "be56e824993fb72d6c734a24365f1f80ff9ba19c4d6369d391f89693b55a516f",
+          "bytes": 8175
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-hero-vessel",
+      "originalLocation": "recovery\\20261006-hero-vessel",
+      "originalEntries": 319,
+      "packageManifestSha256": "f058ae233ec1df5181e4dd3fdc6b87af522ee07d80692ca93efce4f374857513",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "f058ae233ec1df5181e4dd3fdc6b87af522ee07d80692ca93efce4f374857513",
+          "bytes": 46412
+        },
+        {
+          "path": "adapters\\hero-15-source-proof.json",
+          "sha256": "f27be0fb4086bb5ef31d69ec1e4ea9aa56c603682e407a4b8f412829b0325fc4",
+          "bytes": 3667
+        },
+        {
+          "path": "captures\\captures.json",
+          "sha256": "dbc9318a635615fd284740b1987a8fedc7d574b87d5c1d650d3ffcd690bac497",
+          "bytes": 129181
+        },
+        {
+          "path": "evidence\\preview-check.json",
+          "sha256": "7d8cdc6d64bc9f1e23745c2fa0e958637ac9808399fe9836746e1ea6be0915f7",
+          "bytes": 208946
+        },
+        {
+          "path": "hull-negative-controls\\report.json",
+          "sha256": "72aefe3de1965ab97346c2a9cbd130e35aac807efce3e4428df903cb05d6061c",
+          "bytes": 1493
+        },
+        {
+          "path": "ownership\\report.json",
+          "sha256": "78af975673dce647995c33f0592291081ffd26e5bf03f4ec45d7ee55cc02085b",
+          "bytes": 1279
+        },
+        {
+          "path": "profile\\report.json",
+          "sha256": "630edd28542ed8aac78ec1219a460143951946a9fb23a1ed9e7efdee3442c97b",
+          "bytes": 283571
+        },
+        {
+          "path": "smoke-baseline-control\\smoke.json",
+          "sha256": "bb256869967cb991783ee8d3dbf3c62bedd716891b07b1ab71949e717c960cc3",
+          "bytes": 425
+        },
+        {
+          "path": "smoke-original-failure\\smoke-failure.json",
+          "sha256": "d027db113e98459eac0074a053689e6e6fb491cc770a264e1f582802ed6dadfc",
+          "bytes": 147765
+        },
+        {
+          "path": "smoke\\smoke.json",
+          "sha256": "bb256869967cb991783ee8d3dbf3c62bedd716891b07b1ab71949e717c960cc3",
+          "bytes": 425
+        },
+        {
+          "path": "status.json",
+          "sha256": "25a02732b672bb9210f757f18c05d5b04cb6dcfd0a0259ee76b215b2298feede",
+          "bytes": 112514
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-vessel-proportions-16",
+      "originalLocation": "recovery\\20261006-vessel-proportions-16",
+      "originalEntries": 191,
+      "packageManifestSha256": "8ad26bd0bcf1b9514419cebbe285c5a9194948091f2dcb26587d152abd2d1337",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "8ad26bd0bcf1b9514419cebbe285c5a9194948091f2dcb26587d152abd2d1337",
+          "bytes": 29290
+        },
+        {
+          "path": "comparison\\candidate\\report.json",
+          "sha256": "d404b6ec6a9ac79bf902b968fb8b19ce02559dc043885e634db5ca50eebece50",
+          "bytes": 647399
+        },
+        {
+          "path": "comparison\\control\\report.json",
+          "sha256": "bd1e2b3ac8d7a0d17f4651ffb1682aa6840eb70b0b88131dc85ea7cbb067b600",
+          "bytes": 640586
+        },
+        {
+          "path": "comparison\\report.json",
+          "sha256": "6985d9f16008353d2e3359bcadf3e05ad72286f1108f0668b41cf1cb8b55adb0",
+          "bytes": 1472130
+        },
+        {
+          "path": "physical\\report.json",
+          "sha256": "e76dc6c0ad227002cfe3749f658af00f0384bd0c658cb0682e2b2c74c11111d6",
+          "bytes": 96141
+        },
+        {
+          "path": "status.json",
+          "sha256": "5613768072c2da9ce617775f464be2a655673616b1c7f9f7453c9187a1616099",
+          "bytes": 3339
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-vessel-working-frame-publication",
+      "originalLocation": "recovery\\20261006-vessel-working-frame-publication",
+      "originalEntries": 11,
+      "packageManifestSha256": "dab76ad605e91e4b477bb6b7664af1477c7d8b62205ce169b772285e8b7e495c",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "dab76ad605e91e4b477bb6b7664af1477c7d8b62205ce169b772285e8b7e495c",
+          "bytes": 1540
+        },
+        {
+          "path": "original-failure\\report.json",
+          "sha256": "c63fa8faf3b19cb8a1e5d526a2cfa57a445802ca0f325a9fc3c67ef96206e586",
+          "bytes": 384
+        },
+        {
+          "path": "status.json",
+          "sha256": "3ac19268b3ea6818f9bf3984c47fc4a8ed83947221907c84cf2796c19f1837a1",
+          "bytes": 1527
+        },
+        {
+          "path": "verification\\report.json",
+          "sha256": "7d57fcf07ae0d17f1b850343c6861dc7fb59f502098db523ea44b31c9410765d",
+          "bytes": 8193
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    },
+    {
+      "name": "20261006-vessel-working-frame",
+      "originalLocation": "recovery\\20261006-vessel-working-frame",
+      "originalEntries": 285,
+      "packageManifestSha256": "4563a637aea646929c845e38b47c5d40ddc5fac5d92f4a80bb8109480991ce32",
+      "retainedOriginalRecords": [
+        {
+          "path": "package-files.json",
+          "sha256": "4563a637aea646929c845e38b47c5d40ddc5fac5d92f4a80bb8109480991ce32",
+          "bytes": 41164
+        },
+        {
+          "path": "adapters\\hero-16-source-proof.json",
+          "sha256": "00519e13857b7fc5a17d2a63584e7b535c3ccd7c552ab680efcb57acb5f8f351",
+          "bytes": 3749
+        },
+        {
+          "path": "captures\\captures.json",
+          "sha256": "11213ce668b2ff75a1ec152ab953ecac84cbcfc001ff53c7554575eb01a7924e",
+          "bytes": 129167
+        },
+        {
+          "path": "critique\\original-opus-failure.json",
+          "sha256": "d86ba3efa0754911023dae1e3810ac5b7e8a431d8060b8404ab13864e426d2c6",
+          "bytes": 951
+        },
+        {
+          "path": "evidence\\preview-check.json",
+          "sha256": "db325a2cb500e48737b9df124857c9ef9e8c19742aa20bcd1fe342a5cf01ec75",
+          "bytes": 240943
+        },
+        {
+          "path": "profile\\report.json",
+          "sha256": "ab0df47e890665b9b6657880dd7c8d5b098f8d029aae6c02cc7a93b980f44c11",
+          "bytes": 337719
+        },
+        {
+          "path": "smoke\\smoke.json",
+          "sha256": "bb256869967cb991783ee8d3dbf3c62bedd716891b07b1ab71949e717c960cc3",
+          "bytes": 425
+        },
+        {
+          "path": "status.json",
+          "sha256": "f4bb10459ec5d5bde0804a7f20f2985ee71f3fa48d3834dd45ff6398bcc171e8",
+          "bytes": 121240
+        }
+      ],
+      "scope": "Partial Git evidence index. Inventory paths resolve inside the original local recovery archive, not this index. The original archive was verified and remains unchanged."
+    }
+  ]
+}

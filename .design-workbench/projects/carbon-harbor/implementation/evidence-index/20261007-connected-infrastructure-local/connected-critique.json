@@ -1,0 +1,185 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-tangier-buildings.png",
+    "A-barcelona-buildings.png",
+    "A-cargo-assembly.png",
+    "A-storage-assembly.png",
+    "A-world-port-angle.png",
+    "A-world-port-angle-native.png",
+    "A-presentation-evidence-journey-native.png",
+    "A-quay-assembly.png",
+    "A-district-assembly.png",
+    "B-tangier-buildings.png",
+    "B-barcelona-buildings.png",
+    "B-cargo-assembly.png",
+    "B-storage-assembly.png",
+    "B-world-port-angle.png",
+    "B-world-port-angle-native.png",
+    "B-presentation-evidence-journey-native.png",
+    "B-quay-assembly.png",
+    "B-district-assembly.png",
+    "intent-1.png",
+    "intent-2.png"
+  ],
+  "missingFiles": [],
+  "preferred": "A",
+  "assetReadiness": "needs-repair",
+  "comparisonBasis": {
+    "subjectVariant": "A",
+    "referenceVariant": "B"
+  },
+  "useScaleImprovement": true,
+  "materialVisualRegression": false,
+  "confidence": "medium",
+  "perFrameFindings": [
+    {
+      "ids": [
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png",
+        "A-barcelona-buildings.png",
+        "B-barcelona-buildings.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png",
+        "A-world-port-angle.png",
+        "B-world-port-angle.png"
+      ],
+      "finding": "Port-building silhouettes: A versus B is a tie. Tangier has a tall square lighthouse-like landmark and Barcelona a low crenellated oval enclosure, so there is a shape distinction beyond color. However, the working buildings behind those landmarks largely repeat box shells, cranes and three cylindrical silos. Their roofs, supports and contact look comparable in A and B. At native world scale the Tangier tower remains a small vertical accent, while the ordinary industrial buildings merge into a common port vocabulary. The Barcelona landmark is too small in the whole application view to establish strong regional building recognition. No A-relative native improvement or regression is demonstrated for this family."
+    },
+    {
+      "ids": [
+        "A-cargo-assembly.png",
+        "B-cargo-assembly.png",
+        "A-quay-assembly.png",
+        "B-quay-assembly.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "Cargo-container construction: tie. Both variants show aligned three-high stacks with framed corners, roof corrugations and door hardware; the layers meet rather than reading as floating cubes. Crane legs heavily occlude some stack faces, but that is shared. The added rail strips in A belong to the crane assembly, not evidence of improved container joints. At native world scale stack blocks and ochre-versus-dark grouping survive, while hinges and corrugations mostly do not. No supported A-relative container gain or regression."
+    },
+    {
+      "ids": [
+        "A-storage-assembly.png",
+        "B-storage-assembly.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Coastal storage tanks: A is better than B in visible connected construction. A adds branch connections between the tank area and the foreground header, with raised supports; B's foreground pipe reads as an isolated straight piece. Tank cylinders, shallow roofs, ladders, ring bases and slab contact otherwise tie. The branching pipework remains visible between the tanks and roadside header in the native presentation crop, so this is a small actual-size gain, not solely a magnification gain. The open-ended header and sparse junction treatment still limit the impression of a complete process installation. No tank-shell or ground-contact regression is visible in A. This native observation remains subject to the declared A presentation repeat failure."
+    },
+    {
+      "ids": [
+        "A-cargo-assembly.png",
+        "B-cargo-assembly.png",
+        "A-quay-assembly.png",
+        "B-quay-assembly.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "Cranes and silos: mixed scale result, favoring A. In magnified cargo/quay views A gives the crane wheel assemblies visible parallel tracks, making their support/contact more intelligible than B's wheels on an undifferentiated apron. Those thin tracks do not provide a confidently separable gain at native world scale. The native presentation does show a stronger A gain: the inclined loading assembly has a continuous dark belt/channel with readable crosswise detail, and the low horizontal assembly at the silo feet reads as a braced connected structure rather than mostly parallel rods. The main silo cylinders, hopper supports, ladders and elevated walkway remain comparable. A's added structure is denser but still reads as machinery rather than unrelated clutter; no clear family regression is established. The A presentation exact-repeat failure prevents treating this as qualified repeatable evidence."
+    },
+    {
+      "ids": [
+        "A-quay-assembly.png",
+        "B-quay-assembly.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "Quay fittings/contact: tie apart from the crane tracks assessed separately. Both variants have bollards on bases, quay-edge ladders, railings, paving divisions and visible mooring lines. The native presentation preserves a believable berth relationship among vessel, edge, ladders and bollards. Fine mounting connections are not uniformly resolvable, and the quay wall remains a comparatively plain concrete block. No A-relative native fitting/contact improvement or regression is visible; the crane-track gain must not be counted again as a wholesale quay improvement."
+    },
+    {
+      "ids": [
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png",
+        "A-barcelona-buildings.png",
+        "B-barcelona-buildings.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png",
+        "A-world-port-angle.png",
+        "B-world-port-angle.png"
+      ],
+      "finding": "Landmarks: A versus B is a tie. The Tangier shaft has a stepped base, supported gallery and roofed lantern; the Barcelona enclosure has a continuous low base and crenellated rim. These are coherent, contrasting magnified silhouettes, not merely recolors, and neither variant visibly improves their construction. At native world scale the Tangier landmark is only a small identifying accent and Barcelona's crenellations are not reliably readable in the whole view. Native recognition of specific regional landmarks is therefore insufficiently demonstrated. No relative regression is identified."
+    },
+    {
+      "ids": [
+        "A-district-assembly.png",
+        "B-district-assembly.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "District warehouse shells/services/pipes: warehouse and immediate services tie. Both magnified views have the same broad pitched roof, overhang, wall ribs, five loading doors, high windows, paved apron, small service cabinet and pole fittings. Walls appear seated on the apron, but this remains an isolated generic shed rather than a visibly interconnected service district. Native presentation retains the roof and bay rhythm; smaller cabinet/contact details are absent or insufficiently visible. No warehouse-specific A gain or regression is supported. A's tank manifold is a separate storage connection gain and does not establish new warehouse service connectivity."
+    },
+    {
+      "ids": [
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png",
+        "intent-1.png",
+        "intent-2.png"
+      ],
+      "finding": "Coastal armor: tie, with a shared craft gap. The native presentation shoreline at right has a narrow faceted dark retaining/armor strip. It is more than simple flat color because small angular faces and edge relief are visible, but the regular repeating band does not read as a convincing accumulation of individually seated armor rocks with varied size, depth and contact. Neither A nor B demonstrates improvement here. The intent images provide a richer rocky shore/material target, not literal geometry to reconstruct. No A-relative regression is visible."
+    },
+    {
+      "ids": [
+        "A-storage-assembly.png",
+        "B-storage-assembly.png",
+        "A-district-assembly.png",
+        "B-district-assembly.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Terminal inland soil/rock: tie. Broad tan land, pale slabs and dark road remain distinguishable at native presentation size, but the inland slopes look softly mottled and broadly smooth rather than articulated into soil, exposed rock and localized rubble. Small tonal variation is not evidence of rocky construction. Slab-to-soil boundaries are abrupt and sparse; the yard remains much emptier and less materially developed than the industrial structures. There is no visible A-relative native improvement or regression in this family."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Terrain soil/rock/material hierarchy across scales: tie. Both world views separate blue sea, olive/tan land and gray ridge faces; shaded relief and some polygonal facets are present, but much of the surface has a soft, blended appearance. No distinguishable A-versus-B material hierarchy change is demonstrated. This is not evidence of new mountains or changed geography. The native terminal view is materially flatter than the world relief view, with extensive tan surfaces and only a thin rocky shore band. A's local mechanical improvements do not repair this shared terrain limitation."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png",
+        "intent-1.png",
+        "intent-2.png"
+      ],
+      "finding": "Whole composition and intended-use readability: the world compositions are effectively tied to visual inspection; labels and silhouettes dominate, not the connection details. A's localized native presentation gains are the tank branches and more intelligible loading/belt structure. Both variants retain substantial distance from the intent's premium industrial material craft and coherent connected density, particularly the broad blank ground and regular coastal strip. This is a style comparison only, not a demand for photographic duplication or additional decorative clutter. No demonstrated A-relative material visual regression offsets those gains."
+    },
+    {
+      "ids": [
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Binding technical qualification: packet.json reports diagnostic status FAIL and an exact pixel repeat failure for A/presentation-evidence-journey.png, with other recorded pairs passing. I did not inspect an unlisted repeat image or independently reproduce that diagnostic. A is preferred on visible local construction only; neither that preference nor the visible native gain waives the reported failure. Equal recorded application camera metadata does not establish scene/lighting equality, motion quality or integrated acceptance."
+    }
+  ],
+  "remainingAssetGaps": [
+    "Resolve the reported A presentation exact-repeat failure and obtain passing repeat evidence before calling the preferred result a qualified local candidate.",
+    "Strengthen distinctive working-building silhouettes beyond the shared cranes/silos and separate landmark props; current native evidence does not establish an A-relative improvement.",
+    "Preserve the readable A tank branches and loading structure while clarifying exposed pipe terminations and junctions; do not mistake visible connectivity for validated engineering.",
+    "Crane rail/contact differences are convincing in magnification but are not demonstrated as a meaningful native world-scale gain.",
+    "Warehouse service connectivity remains sparse and unchanged; doors, ribs and a detached cabinet do not establish a connected district.",
+    "Coastal armor needs clearer volumetric, seated rock grouping rather than a narrow regular faceted ribbon.",
+    "Terminal inland soil and rock need stronger material separation and believable transitions around the slabs without merely adding flat color patches or decorative clutter."
+  ],
+  "broaderSceneGaps": [
+    "The packet is a local assembly and terrain diagnosis, not integrated acceptance; its declared diagnostic FAIL remains binding.",
+    "The strongest native A-versus-B differences occur in the presentation crop affected by the reported repeat failure, so their presence in this supplied image is not proof of stable repeatable output.",
+    "Whole-world composition provides little visible separation between A and B, and several family-level contact details are below reliable reading size there.",
+    "The shared softly blended terrain and plain terminal ground still fall short of the supplied industrial miniature material intent.",
+    "No motion quality, performance, geography change, full scene/lighting equality or human acceptance can be inferred from these stills."
+  ],
+  "verdict": "Prefer A over B for a limited visible native-scale gain in connected tank pipework and loading/conveyor construction; crane track/contact clarity is principally a magnified gain. Buildings, containers, landmarks, quay fittings, warehouse services, coastal armor and terrain do not show a defensible A-relative native improvement. No material visual regression of A relative to B is established; shared shortcomings are not relative regressions. Readiness is needs-repair because the declared diagnostic FAIL and A presentation exact-repeat failure remain binding, alongside unresolved material and connectivity gaps. No chronology is assumed.",
+  "notSceneOrMotionOrHumanApproval": true
+}

@@ -1,0 +1,68 @@
+{
+  "savedAt": "2026-10-06T08:43:27.124Z",
+  "accepted": false,
+  "status": "DIAGNOSTIC_PREFERRED_INTEGRATION_PENDING",
+  "canonical": "CAPPED/ELAPSED_LIMIT; no acceptance/calibration change",
+  "previousCheckpoint": "20261006-vessel-working-frame",
+  "previousManifestSha256": "4563a637aea646929c845e38b47c5d40ddc5fac5d92f4a80bb8109480991ce32",
+  "snapshot": "Both original44filedeployments under diagnostic/control and diagnostic/candidate. Not a published/adopted full checkpoint.",
+  "change": "Only atlas terrain material in world.mjs. Slope-conditioned rock/soil appearance and tangent surface-normal relief; no terrain or geographic geometry modification.",
+  "images": 20,
+  "nativePixels": [
+    3840,
+    2160
+  ],
+  "diagnosticViews": 3,
+  "timeSequence": [
+    0,
+    12,
+    0
+  ],
+  "guards": "555actualscene mesh/instance census records exactly equal. All44deploymentfiles exceptworld.mjs identical; bytes before/afterterrainfunction unchanged. Actual main/inset cameras equal; repeatpixels exact and untouchedStorycrossvariantpixels exact; errors0.",
+  "review": {
+    "mapping": {
+      "A": "candidate17",
+      "B": "source16"
+    },
+    "preferred": "A",
+    "improvement": "moderate",
+    "applicationScaleImprovement": true,
+    "conceptIntentReached": false,
+    "preferredHasMaterialVisualRegression": false,
+    "coverage": "OriginalSonnet12imagereviewfailed213s/0turns/networktimeout. FreshGPT6.1SolMedium10image review coversoverview/routefull/nativeplus2intent; directoranglepairnonblind. Originalfailure preserved; not a completed12imageindependentreview.",
+    "original": "adapters\\atlas-surface-17-focused-critique.json",
+    "regressions": [
+      {
+        "files": [
+          "A-overview-native.png",
+          "A-route-native.png"
+        ],
+        "severity": "minor localized artifact risk",
+        "observation": "Repeated vertical face striations and bright crest rims are more conspicuous in A than the smoother faces in B. Some crests could be mistaken for surface contour markings. This is a qualification to the preference, not an observed material-level regression that outweighs the separation gain."
+      },
+      {
+        "files": [
+          "A-overview.png",
+          "B-overview.png",
+          "A-route.png",
+          "B-route.png"
+        ],
+        "severity": "no substantial geography-readability regression observed",
+        "observation": "The principal coastlines, islands, sea corridor and route remain legible in both candidates. No distracting whole-screen field of new noise or dominant streaking is apparent in A. B's additional ground grain is not, by itself, a readability or material-separation improvement."
+      }
+    ],
+    "remaining": [
+      "Neither candidate fully combines convincing exposed rock, distinct soil/vegetation and artifact-free detail at both scales.",
+      "A's exposed faces need less uniform parallel ribbing and less continuous bright crest outlining; irregular local fracture and color variation would be more convincing than simply adding texture everywhere.",
+      "A's broad flat areas remain smooth and softly mottled. Green hue indicates vegetation territory, but not a strongly differentiated vegetation material; ochre ground likewise conveys aridity more than specific soil structure.",
+      "Any refinement should preserve A's already visible whole-screen rock separation and current clear land/sea boundaries rather than trade those for fine-grain crop detail."
+    ]
+  },
+  "notRunAtThisCheckpoint": [
+    "Full56/20/preview integration",
+    "Separate movingDPR2 comparison",
+    "Productionadoption",
+    "Humanhands-onapproval"
+  ],
+  "provenance": "Prepared conditional integration/profile scripts retained as adapters, not evidence they executed."
+}

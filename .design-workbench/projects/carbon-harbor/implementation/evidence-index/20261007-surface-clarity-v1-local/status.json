@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-07T18:42:29.625Z",
+  "status": "CAPPED_NO_MEANINGFUL_IMPROVEMENT",
+  "canonicalRun": "CAPPED_ELAPSED_LIMIT_UNCHANGED",
+  "latestPublished": "20261006-preview-camera-motion",
+  "checks": {
+    "C01": "FAIL",
+    "C02": "BLOCKED",
+    "objectGate": "BLOCKED",
+    "C03": "BLOCKED",
+    "C04": "NOT_RUN"
+  },
+  "counts": {
+    "focusedComparisons": 3,
+    "integratedComparisons": 0,
+    "freshReviews": 2,
+    "consecutiveNonImprovement": 3
+  },
+  "comparisons": [
+    {
+      "id": "clarity-water-01",
+      "status": "NEEDS_REPAIR_NOT_QUALIFIED",
+      "artifact": "clarity-water-01\\artifact",
+      "contract": "clarity-water-01\\capture-contract.json",
+      "frozenAt": "2026-10-07T17:51:29.815Z",
+      "frames": 112,
+      "failures": [],
+      "lostCriticAgentId": "dea9818f-1680-4068-8fef-c316b16be27f",
+      "criticAgentId": "a8e5afa6-a053-4de0-8c28-67f68aeb1870",
+      "review": "critique-recovery.json",
+      "evaluation": "evaluation.json"
+    },
+    {
+      "id": "clarity-terrain-01",
+      "status": "BLOCKED_REPEATED_BROWSER_CLEANUP_TIMEOUT",
+      "artifact": "clarity-terrain-01\\artifact",
+      "contract": "clarity-terrain-01\\capture-contract.json",
+      "frozenAt": "2026-10-07T17:57:38.460Z",
+      "shellId": "clarity-terrain-retry",
+      "originalFailure": "Control56primary+8neutral frames complete without page/operation error; browser.close timed out after context.close. Original diagnostic retained, cleanup not proven. No orphan headless browser at18:22:54Z.",
+      "retry": "One fresh paired capture in diagnostic-retry with unchanged artifact/adapter/contract/thresholds; earlier retry tool calls interrupted before launch. Same timeout after56control+8neutral frames; no further blind retry. Missing paired candidate/cleanup evidence is non-improvement."
+    },
+    {
+      "id": "clarity-objects-01",
+      "status": "INCOMPLETE_CAPTURE_NOT_QUALIFIED",
+      "artifact": "clarity-objects-01\\artifact",
+      "contract": "clarity-objects-01\\capture-contract.json",
+      "frozenAt": "2026-10-07T18:02:29.363Z",
+      "shellId": "clarity-objects-capture",
+      "failure": "81frames:56control+25candidate. Primary Story screenshot timeout20seconds followed by browser.close timeout15seconds; both errors retained. No complete blind packet or visual approval."
+    }
+  ],
+  "qualification": "Partial supplemental evidence, not visual, integrated, motion or human approval. The rejected water judgment and both incomplete terrain captures plus incomplete object capture remain original. Nothing staged, committed, pushed or backed up off-machine."
+}

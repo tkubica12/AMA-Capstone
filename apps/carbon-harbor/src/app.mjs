@@ -432,6 +432,7 @@ async function start() {
       if (frame.camera) world.setPose(frame.camera, false);
       miniatures.capture(frame.time);
       world.setSelection(state.selectedId); render({ resetTime: true });
+      world.updatePortDetail?.(true);
       for (const selector of ['#register', '#inspector', '#workspace', '#story']) $(selector).scrollTop = 0;
       return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     },

@@ -1,0 +1,111 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-tangier-buildings.png",
+    "A-barcelona-buildings.png",
+    "A-cargo-assembly.png",
+    "A-storage-assembly.png",
+    "A-world-port-angle.png",
+    "A-world-port-angle-native.png",
+    "A-presentation-evidence-journey-native.png",
+    "B-tangier-buildings.png",
+    "B-barcelona-buildings.png",
+    "B-cargo-assembly.png",
+    "B-storage-assembly.png",
+    "B-world-port-angle.png",
+    "B-world-port-angle-native.png",
+    "B-presentation-evidence-journey-native.png",
+    "intent-1.png",
+    "intent-2.png"
+  ],
+  "missingFiles": [],
+  "preferred": "B",
+  "assetReadiness": "needs-repair",
+  "useScaleImprovement": true,
+  "materialVisualRegression": true,
+  "confidence": "medium",
+  "perFrameFindings": [
+    {
+      "ids": [
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png",
+        "A-barcelona-buildings.png",
+        "B-barcelona-buildings.png"
+      ],
+      "finding": "DIMENSION 1 — Port-building silhouettes: B improves differentiation of the building assemblies themselves, not merely their colors. A repeats essentially the same dark pitched-roof, vertically ribbed sheds in both locations; its lighthouse and foreground crenellated structure do more of the identifying work. B Tangier has a low, long flat-roof mass, whereas B Barcelona has a taller windowed upper volume and lower attached wings. The broad roof planes meet substantial walls and read as supported buildings in these views; I do not see a clear new floating-building defect. However, B's large blank walls and roofs lose A's finer shed rhythm and industrial articulation. This is a mixed building result: better between-port massing differentiation, coarser individual building craft. The images do not substantiate geographic authenticity."
+    },
+    {
+      "ids": [
+        "A-cargo-assembly.png",
+        "B-cargo-assembly.png"
+      ],
+      "finding": "DIMENSION 2 — Connected cargo-container construction: B is decisively better in the magnified pair. Horizontal frames separate the three stacked units, the corners align through the stack, roof ribs meet perimeter edges, and door divisions and small fittings make each unit read as a container. A instead resembles a tall extruded block with repeated vertical slots, with weak evidence of separate connected boxes. B's visible stacks sit together without obvious inter-unit air gaps. Its end details remain simplified and the dark stacks lose some separation in shadow, but I see no regression in this dimension. This is visual plausibility, not verification of engineering connections."
+    },
+    {
+      "ids": [
+        "A-storage-assembly.png",
+        "B-storage-assembly.png"
+      ],
+      "finding": "DIMENSION 3 — Coastal tank craft and contact: B is substantially better. Full-width shallow roofs, small vent caps, continuous dark rim lines, ladders and circular base rings produce a coherent fabricated-tank reading. A's small dark pyramids on otherwise flat cylinder tops and streaky, largely unarticulated walls look more provisional. B's bases visibly mediate between tank and pad, improving contact without an obvious new hover gap. The smooth walls and repeated identical fittings are still basic, but this is a positive change independent of the terrain."
+    },
+    {
+      "ids": [
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png"
+      ],
+      "finding": "Tank improvement survives actual application size: the four background tanks in B retain readable ladders, rim lines, flatter vent profiles and clear footing rings without magnification. A's pointed caps and plain cylinder-to-pad junctions remain visibly less convincing at the same scale. The improvement is not just an attractive isolated close-up. However, the packet reports an exact-repeat failure for B/presentation-evidence-journey.png, so this is a judgement of the supplied still only, not repeat-stable evidence or an acceptance pass. Other visible image differences, including water/shadow appearance, are not evidence that the scenes or lighting were equal."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "DIMENSION 4 — Terrain soil/rock/material hierarchy: mixed, with a meaningful material-craft regression in B. B makes the cool grey rock versus warm soil/olive inland color separation broader and more conspicuous, and removes some of A's conspicuous vertical streaking. But the native crop shows larger smooth, softly blended grey-and-cream patches, chalky ridge margins and waxy-looking slopes with less fine material definition. A's striated faces are imperfect, yet read as more textured rock rather than rounded painted masses. B's soft material transitions dominate the unchanged relief at both native and composition scales. I prefer A for terrain surface craft, while recognizing B's clearer coarse color separation. This is an appearance judgement, not a claim of changed terrain geometry, new mountains or improved geographic accuracy."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png",
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png",
+        "A-barcelona-buildings.png",
+        "B-barcelona-buildings.png",
+        "A-cargo-assembly.png",
+        "B-cargo-assembly.png"
+      ],
+      "finding": "Use-scale building and cargo check: B's stacked colored cargo units and altered Tangier roof outline remain distinguishable in the native world crop, but the tiny hinges, fittings and most corrugation do not carry the image. Tangier's long pale roof now reads as a relatively undifferentiated slab crossed by crane shadows, losing A's readily segmented dark gables and facade rhythm. This is a local readability/craft cost even though B improves port-to-port massing in the magnified components. Barcelona is only small in the whole-world view and is not comparably resolved in the supplied native world crop, so strong actual-size Barcelona-versus-Tangier recognition is not established. The terrain change is visually much larger than these asset changes and cannot count as evidence that the buildings or their contact improved."
+    },
+    {
+      "ids": [
+        "intent-1.png",
+        "intent-2.png",
+        "A-presentation-evidence-journey-native.png",
+        "B-presentation-evidence-journey-native.png",
+        "A-world-port-angle.png",
+        "B-world-port-angle.png"
+      ],
+      "finding": "Art-direction comparison: the intent images combine readable large industrial masses with fine connected structural detail, differentiated surfaces and convincing quay/water contact. B's storage assembly moves toward that built-object quality, but neither option reaches the same material richness or layered industrial density. The broad world terrain in particular remains much more synthetic, with B trading texture for smoother color patches. The intents are direction references only: they do not justify requiring their literal geometry, mountain forms, lamp designs or surveyed-site fidelity."
+    }
+  ],
+  "remainingAssetGaps": [
+    "Port buildings need both distinct large-scale silhouettes and convincing smaller-scale industrial articulation; B improves the former in the component pair but loses some of A's roof/facade rhythm, especially on Tangier's long blank roof.",
+    "Actual-size Barcelona-versus-Tangier recognition remains insufficiently demonstrated by these application views. The native world crop primarily resolves Tangier; the small whole-view Barcelona model cannot validate its finer differentiation.",
+    "B's container construction is a clear component gain, but the smallest construction cues should not be credited as surviving the world view. Large unit boundaries and stack silhouettes do most of the useful work there.",
+    "B's storage bases and ladders improve craft/contact at native size, but the smooth repeated tanks still have a simplified material finish. Operational pipe connections or containment completeness are not established by the visible assembly.",
+    "B's terrain needs repair before a no-regression result: retain legible soil/rock separation without the smooth chalky borders and waxy, low-definition appearance evident in the native world crop."
+  ],
+  "broaderSceneGaps": [
+    "The packet's diagnostic status is FAIL. B/presentation-evidence-journey.png has an exact pixel repeat failure; preference for its tank appearance cannot waive that failure. Other recorded pairs passing does not cure this failed pair.",
+    "A consists of untouched earlier control images whose inventory, camera/profile, policy, bytes and exact repeats were reverified according to the packet. They are not fresh captures, and this review does not independently verify that provenance.",
+    "Recorded application camera metadata is equal between variants according to the packet. The magnified component cameras and production lighting are described as matched. None of this establishes whole-scene or lighting equality from the stills.",
+    "The whole-world views are composition evidence, not native-pixel evidence. Fine-detail claims above are restricted to what is visible in the supplied native crops or explicitly identified as magnified-only.",
+    "The intent's premium miniature material/contact quality is not yet achieved consistently across assets and terrain. This is a visual gap, not a demand for surveyed geometry or new geography.",
+    "No supplied still can establish camera motion quality, comfort, runtime performance, functional interaction, integrated acceptance or human approval."
+  ],
+  "verdict": "Mixed result: prefer B for the asset assembly direction, especially believable separate container units and grounded, fabricated storage tanks. The tank gain visibly survives application scale, subject to the binding repeat failure. Building silhouettes differentiate better in magnified comparisons but lose some industrial articulation, and B's smoother terrain is a material-craft regression despite stronger coarse color separation. Needs repair; not a clean across-dimension improvement, not repeat-stable integrated evidence and not scene, motion or human acceptance.",
+  "notSceneOrMotionOrHumanApproval": true
+}

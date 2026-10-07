@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { refineTriangulation, boundaryEdges } from '../src/mesh-topology.mjs';
 import { encodeTerrain, decodeTerrain, coastDistanceField, buildTerrainData } from '../src/terrain-data.mjs';
-import { vesselOutline, VESSEL_BEVEL, VESSEL_BOUNDS, VESSEL_DRAFT, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, WATER_LEVEL, clearsQuays } from '../src/vessel-contract.mjs';
+import { vesselOutline, VESSEL_BEVEL, VESSEL_BOUNDS, VESSEL_DRAFT, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, VESSEL_DETAIL_DECK_RISE, VESSEL_RECEIVING_HATCH, vesselWorkingFrame, WATER_LEVEL, clearsQuays } from '../src/vessel-contract.mjs';
 import { portPlacement, portPoint, portRelief, containsLand } from '../src/spatial-geometry.mjs';
 import { subtractWaterways, waterwayMasks, waterwayShoreFactor } from '../src/waterway-geometry.mjs';
 
@@ -192,6 +192,25 @@ test('precomputed terrain round-trips without copying and rejects corrupt geomet
   assert.throws(() => decodeTerrain(invalidVertex), /vertex/);
   const invalidIndex = buffer.slice(0); new Uint32Array(invalidIndex, 32 + data.positions.byteLength)[0] = 10;
   assert.throws(() => decodeTerrain(invalidIndex), /topology/);
+});
+test('detailed working frame moves deck, receiving and mooring together without changing coarse compatibility', () => {
+  const coarse = vesselWorkingFrame(false), detailed = vesselWorkingFrame(true);
+  assert.equal(VESSEL_DETAIL_DECK_RISE, .13);
+  assert.deepEqual(coarse, { rise: 0, deckY: .298, receivingHatch: [0, .364, -.03], mooringY: .35 });
+  assert.equal(detailed.rise, .13);
+  assert.ok(Math.abs(detailed.deckY - .428) < 1e-12);
+  assert.ok(Math.abs(detailed.mooringY - .48) < 1e-12);
+  assert.ok(Math.abs(detailed.receivingHatch[1] - .494) < 1e-12);
+  assert.equal(detailed.receivingHatch[0], 0); assert.equal(detailed.receivingHatch[2], -.03);
+  for (const detail of [false, true]) {
+    const frame = vesselWorkingFrame(detail);
+    assert.equal(vesselWorkingFrame(detail), frame);
+    assert.ok(Object.isFrozen(frame)); assert.ok(Object.isFrozen(frame.receivingHatch));
+    assert.throws(() => { frame.deckY = 1; }, TypeError);
+    assert.throws(() => { frame.receivingHatch[1] = 1; }, TypeError);
+  }
+  assert.deepEqual(VESSEL_RECEIVING_HATCH, coarse.receivingHatch);
+  assert.notEqual(VESSEL_RECEIVING_HATCH, coarse.receivingHatch);
 });
 test('actual beveled hull is forward-facing, immersed and inside the shared clearance bounds', async () => {
   const shape = new THREE.Shape(vesselOutline().map(point => new THREE.Vector2(...point)));

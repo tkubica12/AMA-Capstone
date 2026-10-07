@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "status": "NEEDS_REPAIR_NOT_QUALIFIED",
+  "diagnosticOrdinal": 1,
+  "critiqueSha256": "010627963e21766451334b5c687d2ddfbf4e50a1c224bcc53d8504c9f2ea4d39",
+  "mappingSha256": "e0e2735a0bc984639309b63b06c7d817a2e146cc2bda08f4919cbcb7565243d2",
+  "mapping": {"A":"control","B":"candidate"},
+  "rawJudgmentDirection": "A relative to B: the control relative to the candidate",
+  "rawPreferred": "A",
+  "mappedPreferred": "control",
+  "rawReadiness": "needs-repair",
+  "coverage": {"inspected":26,"missing":0},
+  "technical": {
+    "pairedComparison":"PASS112originals",
+    "preview":"PASS",
+    "smoke":"PASS20views",
+    "snapshots":"CAPTURED56",
+    "identity":"Frozen78-file candidate exactly matches comparison, preview and capture inventories."
+  },
+  "meaningfulImprovement": false,
+  "clearlyImprovedNonregressingNativePorts": [],
+  "candidateComponentOnlyPreferences": ["port-sines","port-odesa"],
+  "mixedCandidateNativeGain": {
+    "portId":"port-ain-sokhna",
+    "gain":"Shorter bank exposes a rear roof and gives a useful silhouette distinction.",
+    "tradeoff":"The critic still prefers the control's clearer pale industrial focal mass; candidate framing reads cage-like at native size."
+  },
+  "candidateLosses": [
+    "Barcelona and Tangier lose native freight-stack height/rhythm and merge into the shed/apron.",
+    "Story hill bands are conspicuous applied-looking pale ribbons rather than integrated landform.",
+    "Height/rhythm changes alone do not make five unmistakable site compositions."
+  ],
+  "interpretation": "This evaluation uses the original findings and explicit direction, not mechanical inversion of mixed boolean flags. Sines/Odesa preferences are component-led, not demonstrated native gains. Ain Sokhna has a genuine mixed gain, not an unqualified improved port. The frozen at-least-two-native-ports/no-regression guard is not met.",
+  "consecutiveNonImprovementAfter": 1,
+  "unchangedBounds": {
+    "batchStop":"2026-10-07T16:49:57.6357022Z",
+    "maxStartedDiagnostics":25,
+    "maxConsecutiveNonImprovement":3
+  },
+  "nextScopeDecision": "Repair low-stack and hill-ribbon regressions. The frozen profile API fixes silo/yard/crane positions; distinct site-plan changes require a prospective scope decision before implementation, not a silent change to that contract.",
+  "qualification": "No publication, canonical, whole-scene, motion or human approval. Original failures and the original independent judgment remain unchanged."
+}

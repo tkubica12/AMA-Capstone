@@ -1,0 +1,81 @@
+{
+  "status": "REVIEWED",
+  "inspectedFiles": [
+    "A-tangier-buildings.png",
+    "A-world-port-angle.png",
+    "A-world-port-angle-native.png",
+    "B-tangier-buildings.png",
+    "B-world-port-angle.png",
+    "B-world-port-angle-native.png",
+    "intent-1.png",
+    "intent-2.png"
+  ],
+  "missingFiles": [],
+  "preferred": "A",
+  "assetReadiness": "needs-repair",
+  "useScaleImprovement": false,
+  "materialVisualRegression": true,
+  "confidence": "medium",
+  "perFrameFindings": [
+    {
+      "ids": [
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "Regional materials: both retain an understandable olive-to-ochre ground palette and gray exposed faces, with warmer ground on the lower landmass. B makes surface variation and exposed-rock contrast more apparent, but the steep faces acquire conspicuously repeated vertical streaks, particularly on the lower foreground ridge and the eastern faces of the upper landmass. Their curtain-like appearance does not convincingly continue the softer ground character above them. Pale streaked ridge caps further separate those surface treatments. A is softer and sometimes clay-like, but its faces are less visibly patterned in this artificial way. This is a material-believability regression in B, not evidence of changed relief or geometry."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png"
+      ],
+      "finding": "At composition scale, the regional color hierarchy remains readable in both. B's darker, striped cliff bands survive the downsampling and give the foreground ridge a more segmented, ribbed appearance. This offers stronger rock identification but not a clear premium-material gain: the cliff treatment attracts attention without resolving the soft, generalized soil-to-rock transitions. A's relative advantage is continuity, not simply lower detail or a quieter image. Neither establishes the convincing ground and weathered rock character of the intent."
+    },
+    {
+      "ids": [
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png"
+      ],
+      "finding": "Magnified landmark: the square tower, projecting upper platform, dark railing and roofed lantern are legible in both. A presents a cooler pale tower face; B presents a warmer cream face. B's warmth distinguishes that face from the adjacent cool-gray silos, a modest component-scale benefit, but also brings it closer to the quay's beige family. The largely plain shaft still has a simplified material character in both. The visible construction supports a lighthouse-like reading here; this magnification alone cannot establish useful recognition at native size."
+    },
+    {
+      "ids": [
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png",
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png"
+      ],
+      "finding": "Native landmark: the small tower at the lower-right end of Tangier's quay remains visible beneath the line of three silos, but its lantern and railing compress into a small dark cap. Neither variant makes it an unmistakable regional landmark independent of the port context. B's warmer face does not produce a dependable recognition improvement at this scale and tends toward the surrounding quay/ground palette; A's cooler face offers slightly cleaner local separation. That difference is small, so the landmark dimension is effectively tied with a weak separation advantage to A, rather than a strong claim that A solves recognition."
+    },
+    {
+      "ids": [
+        "A-world-port-angle.png",
+        "B-world-port-angle.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png"
+      ],
+      "finding": "The full composition confirms the native-scale limitation: cranes and silos identify the working-port cluster much more readily than the tower identifies Tangier's local landmark. Both retain a detectable tower, but the warm/cool face difference seen in the magnified component does not translate into an obvious landmark cue in the composition. This comparison supports no demonstrated B-over-A use-scale gain."
+    },
+    {
+      "ids": [
+        "intent-1.png",
+        "intent-2.png",
+        "A-world-port-angle-native.png",
+        "B-world-port-angle-native.png",
+        "A-tangier-buildings.png",
+        "B-tangier-buildings.png"
+      ],
+      "finding": "The intent establishes differentiated, believable industrial and terrain materials with irregular rocky structure and controlled tonal separation. It does not justify demanding literal reconstruction or copying detail density. Against that target, B's vertical rock streaks are not automatically valuable detail, and A's smooth terrain is not automatically refined. The intents do not provide a matching Tangier lighthouse view, so confidence in specific landmark identity is limited; the defensible comparison is recognition and separation of the visible tower within these port views."
+    }
+  ],
+  "remainingAssetGaps": [
+    "Regional material hierarchy needs a more convincing relationship between broad soil surfaces, pale ridge transitions and exposed faces. Preserve the useful geographic palette without the repeated vertical striping visible in B or the overly soft, clay-like character visible in A.",
+    "Tangier's tower needs clearer material/value separation from quay and nearby industrial forms at native size. The component-scale cream-versus-gray distinction is insufficient evidence of a recognition gain.",
+    "The tower's plain surface treatment remains simplified against the premium-material intent; increasing detail alone would not address its native-scale recognition gap."
+  ],
+  "broaderSceneGaps": [
+    "No broader scene or omitted-family judgment is made. This packet supports only the two declared local dimensions, not integrated acceptance."
+  ],
+  "verdict": "Prefer A narrowly as the more coherent regional-material option; local readiness remains needs-repair. Results are mixed: B strengthens exposed-rock signaling and gives the magnified tower a warmer distinction from the silos, but its steep-face striping is less believable, and the landmark change provides no dependable native-scale recognition improvement. The landmark comparison is effectively tied. For clarity, useScaleImprovement=false and materialVisualRegression=true describe B relative to A, not an assumed implementation chronology. The preferred A also retains material and landmark gaps. These stills establish no geometry change, motion quality, performance, integrated acceptance or human approval.",
+  "notSceneOrMotionOrHumanApproval": true
+}

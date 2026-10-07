@@ -1,0 +1,1199 @@
+{
+  "schemaVersion": 1,
+  "profile": "port-compositions",
+  "plan": {
+    "schemaVersion": 1,
+    "profile": "port-compositions",
+    "version": "port-compositions-v2",
+    "baselineArtifact": ".design-workbench\\projects\\carbon-harbor\\implementation\\recovery\\20261007-site-composition-02-local\\site-composition-02\\artifact",
+    "time": 0,
+    "viewport": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 2
+    },
+    "componentPrerolls": 2,
+    "applicationPrerolls": 2,
+    "candidateSokhnaContacts": {
+      "facadeBatchCounts": [
+        6,
+        8,
+        10,
+        10
+      ],
+      "roofBatchCounts": [
+        2,
+        4
+      ],
+      "maximumGap": 0.003,
+      "maximumDrawsPerBatch": 8
+    },
+    "components": [
+      {
+        "id": "port-composition-sines",
+        "portId": "port-sines",
+        "viewport": [
+          1600,
+          1000
+        ],
+        "position": [
+          -7,
+          6,
+          9
+        ],
+        "target": [
+          0,
+          0.95,
+          0.18
+        ],
+        "fov": 38,
+        "near": 0.05,
+        "far": 500,
+        "zoom": 1,
+        "envelope": {
+          "min": [
+            -1.7999999523162842,
+            -0.18,
+            -2.0100000463426113
+          ],
+          "max": [
+            1.7999999523162842,
+            2.0829999813064934,
+            2.3575211840868
+          ]
+        }
+      },
+      {
+        "id": "port-composition-barcelona",
+        "portId": "port-barcelona",
+        "viewport": [
+          1600,
+          1000
+        ],
+        "position": [
+          -7,
+          6,
+          9
+        ],
+        "target": [
+          0,
+          0.95,
+          0.18
+        ],
+        "fov": 38,
+        "near": 0.05,
+        "far": 500,
+        "zoom": 1,
+        "envelope": {
+          "min": [
+            -1.7999999523162842,
+            -0.18,
+            -2.0100000463426113
+          ],
+          "max": [
+            1.7999999523162842,
+            1.7725000477582216,
+            2.3575211840868
+          ]
+        }
+      },
+      {
+        "id": "port-composition-tangier",
+        "portId": "port-tangier",
+        "viewport": [
+          1600,
+          1000
+        ],
+        "position": [
+          -7,
+          6,
+          9
+        ],
+        "target": [
+          0,
+          0.95,
+          0.18
+        ],
+        "fov": 38,
+        "near": 0.05,
+        "far": 500,
+        "zoom": 1,
+        "envelope": {
+          "min": [
+            -1.7999999523162842,
+            -0.18,
+            -1.135000005364418
+          ],
+          "max": [
+            1.7999999523162842,
+            1.7725000477582216,
+            2.3575211840868
+          ]
+        }
+      },
+      {
+        "id": "port-composition-odesa",
+        "portId": "port-odesa",
+        "viewport": [
+          1600,
+          1000
+        ],
+        "position": [
+          -7,
+          6,
+          9
+        ],
+        "target": [
+          0,
+          0.95,
+          0.18
+        ],
+        "fov": 38,
+        "near": 0.05,
+        "far": 500,
+        "zoom": 1,
+        "envelope": {
+          "min": [
+            -1.7999999523162842,
+            -0.18,
+            -1.1300000071525573
+          ],
+          "max": [
+            1.7999999523162842,
+            2.0829999813064934,
+            2.3575211840868
+          ]
+        }
+      },
+      {
+        "id": "port-composition-ain-sokhna",
+        "portId": "port-ain-sokhna",
+        "viewport": [
+          1600,
+          1000
+        ],
+        "position": [
+          -7,
+          6,
+          9
+        ],
+        "target": [
+          0,
+          0.95,
+          0.18
+        ],
+        "fov": 38,
+        "near": 0.05,
+        "far": 500,
+        "zoom": 1,
+        "envelope": {
+          "min": [
+            -1.7999999523162842,
+            -0.18,
+            -0.925000011920929
+          ],
+          "max": [
+            1.7999999523162842,
+            2.0829999813064934,
+            2.3575211840868
+          ]
+        }
+      }
+    ],
+    "native": [
+      {
+        "id": "native-port-sines",
+        "scenarioId": "world-port-angle",
+        "selectedId": "port-sines",
+        "time": 0,
+        "camera": {
+          "position": [
+            -42,
+            33,
+            22
+          ],
+          "target": [
+            -39,
+            0,
+            -2
+          ],
+          "zoom": 1.5
+        },
+        "selector": "#inspector canvas[data-model-kind=\"port\"][data-model-id=\"port-sines\"]",
+        "crop": [
+          3112,
+          168,
+          3808,
+          1904
+        ],
+        "canvasPixels": [
+          574,
+          360
+        ]
+      },
+      {
+        "id": "native-port-barcelona",
+        "scenarioId": "world-port-angle",
+        "selectedId": "port-barcelona",
+        "time": 0,
+        "camera": {
+          "position": [
+            -42,
+            33,
+            22
+          ],
+          "target": [
+            -39,
+            0,
+            -2
+          ],
+          "zoom": 1.5
+        },
+        "selector": "#inspector canvas[data-model-kind=\"port\"][data-model-id=\"port-barcelona\"]",
+        "crop": [
+          3112,
+          168,
+          3808,
+          1904
+        ],
+        "canvasPixels": [
+          574,
+          360
+        ]
+      },
+      {
+        "id": "native-port-tangier",
+        "scenarioId": "world-port-angle",
+        "selectedId": "port-tangier",
+        "time": 0,
+        "camera": {
+          "position": [
+            -42,
+            33,
+            22
+          ],
+          "target": [
+            -39,
+            0,
+            -2
+          ],
+          "zoom": 1.5
+        },
+        "selector": "#inspector canvas[data-model-kind=\"port\"][data-model-id=\"port-tangier\"]",
+        "crop": [
+          3112,
+          168,
+          3808,
+          1904
+        ],
+        "canvasPixels": [
+          574,
+          360
+        ]
+      },
+      {
+        "id": "native-port-odesa",
+        "scenarioId": "world-port-angle",
+        "selectedId": "port-odesa",
+        "time": 0,
+        "camera": {
+          "position": [
+            -42,
+            33,
+            22
+          ],
+          "target": [
+            -39,
+            0,
+            -2
+          ],
+          "zoom": 1.5
+        },
+        "selector": "#inspector canvas[data-model-kind=\"port\"][data-model-id=\"port-odesa\"]",
+        "crop": [
+          3112,
+          168,
+          3808,
+          1904
+        ],
+        "canvasPixels": [
+          574,
+          360
+        ]
+      },
+      {
+        "id": "native-port-ain-sokhna",
+        "scenarioId": "world-port-angle",
+        "selectedId": "port-ain-sokhna",
+        "time": 0,
+        "camera": {
+          "position": [
+            -42,
+            33,
+            22
+          ],
+          "target": [
+            -39,
+            0,
+            -2
+          ],
+          "zoom": 1.5
+        },
+        "selector": "#inspector canvas[data-model-kind=\"port\"][data-model-id=\"port-ain-sokhna\"]",
+        "crop": [
+          3112,
+          168,
+          3808,
+          1904
+        ],
+        "canvasPixels": [
+          574,
+          360
+        ]
+      }
+    ],
+    "context": [
+      {
+        "id": "world-reverse-installation",
+        "scenarioId": "world-reverse-installation",
+        "selectedId": "installation-demo-sokhna",
+        "time": 0,
+        "camera": {
+          "position": [
+            43,
+            15,
+            21
+          ],
+          "target": [
+            34,
+            0,
+            12
+          ],
+          "zoom": 2
+        }
+      },
+      {
+        "id": "presentation-evidence-journey",
+        "scenarioId": "presentation-evidence-journey",
+        "selectedId": "shipment-026",
+        "time": 0,
+        "camera": {
+          "position": [
+            43,
+            15,
+            21
+          ],
+          "target": [
+            34,
+            0,
+            12
+          ],
+          "zoom": 2
+        }
+      },
+      {
+        "id": "world-approved-overview",
+        "scenarioId": "world-approved-overview",
+        "selectedId": "shipment-026",
+        "time": 0,
+        "camera": {
+          "position": [
+            8,
+            68,
+            66
+          ],
+          "target": [
+            3,
+            0,
+            -1
+          ],
+          "zoom": 1
+        }
+      },
+      {
+        "id": "world-port-angle",
+        "scenarioId": "world-port-angle",
+        "selectedId": "port-tangier",
+        "time": 0,
+        "camera": {
+          "position": [
+            -42,
+            33,
+            22
+          ],
+          "target": [
+            -39,
+            0,
+            -2
+          ],
+          "zoom": 1.5
+        }
+      }
+    ],
+    "packetContextIds": [
+      "presentation-evidence-journey",
+      "world-approved-overview"
+    ],
+    "packet": {
+      "components": 10,
+      "nativeCrops": 10,
+      "nativeContexts": 4,
+      "intentAnchors": 2,
+      "total": 26
+    },
+    "qualification": "Prospective diagnostic only. Exact repeats include Story; no historical failure is waived. Native crops are unscaled original application pixels. All five ports required; omitted families, integrated acceptance, motion and human approval remain unjudged."
+  },
+  "adapterSha256": "f435c974f4db494638d54a124778f9704204585a2fa134bd9213cf2f503d85d9",
+  "packetAdapterSha256": "30605504a6523ce19d618068767b8e41d4e1687bdbe613ad96b44b3c37c2d08b",
+  "controlFiles": [
+    {
+      "path": "app.mjs",
+      "sha256": "3e1b117e05bfb097b991c617530c9ac57910f8fa03a7207d3e8b367c4f83e9b6"
+    },
+    {
+      "path": "atlas-terrain-material.mjs",
+      "sha256": "a3fc37c756f4e14c1fc65ea7b0be29a4bfd385e69e50a8e5edd91124a4ac2c75"
+    },
+    {
+      "path": "berth-detail.mjs",
+      "sha256": "5c78804a5c4547d88d2c974654744a53202454260a5fc78aa06676db6b8b3f93"
+    },
+    {
+      "path": "build.json",
+      "sha256": "9322325ce153bf1a15e14dfd1646d54be17084681b5e3378d0a134f06bf3d302"
+    },
+    {
+      "path": "bulk-terminal-site.mjs",
+      "sha256": "5f56992b53bcd63e7aea3845797d74085f1c580f4a9005878c8ec7ace36332c7"
+    },
+    {
+      "path": "cargo-containers.mjs",
+      "sha256": "1b023aa8b42c8767d46171bcace4840d1fe87b23a72e0968d1574e6f07c934c3"
+    },
+    {
+      "path": "coastal-district.mjs",
+      "sha256": "ce388ca0421b61d3f3e7a56f43f03e863b7817a9b1d6c518c7cec100f5b7a31a"
+    },
+    {
+      "path": "coastal-revetment.mjs",
+      "sha256": "702d6f4538c48545f1771816730b8bf42e220a69ff10556eb525b1d1a59b9b31"
+    },
+    {
+      "path": "container-cranes.mjs",
+      "sha256": "b116acdda7ced65ed86abf1aa16a4e307f77497e78fb0ef55de908502f9b14d8"
+    },
+    {
+      "path": "container-terminal-site.mjs",
+      "sha256": "504de4e213fc324d4081cbfaff42c6060859b5ed2db1982be256ee75244fe856"
+    },
+    {
+      "path": "conveyor-gallery.mjs",
+      "sha256": "1466ec8f47602e3c11b953fd57af4fc9ffce83b70c9f71d1824df2b6c689b1d5"
+    },
+    {
+      "path": "data\\elevation-regional-source.json",
+      "sha256": "59a912e95b42c8de44472b6c3273d73ede3a9fe95de2211ef93687564f9a51cc"
+    },
+    {
+      "path": "data\\elevation-source.json",
+      "sha256": "1d74296877b98474642ab6a5f16962832b0ed969ecec09400479d67499d0046f"
+    },
+    {
+      "path": "data\\geography-source.json",
+      "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+    },
+    {
+      "path": "data\\land.json",
+      "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+    },
+    {
+      "path": "data\\scenarios.json",
+      "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+    },
+    {
+      "path": "data\\scene.json",
+      "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+    },
+    {
+      "path": "data\\terrain.bin",
+      "sha256": "1fd6e43cfd5713b4f160ce92678a8750f57a99fe56735b775e459ae64764cbe9"
+    },
+    {
+      "path": "data\\waterways-source.json",
+      "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+    },
+    {
+      "path": "data\\waterways.json",
+      "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+    },
+    {
+      "path": "elevation-grid.json",
+      "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+    },
+    {
+      "path": "elevation-regional-grid.json",
+      "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+    },
+    {
+      "path": "elevation.mjs",
+      "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+    },
+    {
+      "path": "facade-fixtures.mjs",
+      "sha256": "3a3256cecb7a2f6cf00695dfa53d57c1a7e5bdba263aa16befe490f8cafc1451"
+    },
+    {
+      "path": "harbor-silos.mjs",
+      "sha256": "0780415b12ef092d2cc5d59701f321ae7fc74da6c4b5e74abea04426a107094f"
+    },
+    {
+      "path": "hero-vessel.mjs",
+      "sha256": "37ed5990aef8552ec13f272599912d2b04afc3c2240514d5539b4c55266840c7"
+    },
+    {
+      "path": "index.html",
+      "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+    },
+    {
+      "path": "industrial-fixtures.mjs",
+      "sha256": "5b3e1ba4e78b960b4020eb415e5b56386cada0a6fa68865e30909394c5a513e6"
+    },
+    {
+      "path": "landside-buildings.mjs",
+      "sha256": "6b4ce83023f43837d19b6586c1d5f861c79b254ead2990705f3cfccc84412827"
+    },
+    {
+      "path": "mesh-topology.mjs",
+      "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+    },
+    {
+      "path": "miniatures.mjs",
+      "sha256": "75c3fb86a1aac595bdd2ec7d6701fb47613e849ce2212933f625e0dae012945a"
+    },
+    {
+      "path": "model.mjs",
+      "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+    },
+    {
+      "path": "motion.mjs",
+      "sha256": "95bc4c7d41c04e83848d4e8380809c35740175a74ce38757127e6a7dfc0e15a0"
+    },
+    {
+      "path": "pipe-gallery.mjs",
+      "sha256": "55294cdaea776d8dbcd1ee49e091c746fba994af57763f5aeececd151b4c6ef4"
+    },
+    {
+      "path": "port-buildings.mjs",
+      "sha256": "35a7a151bbea81d3c2e1cadc6c50c4346f0a14266f133bea2f881e50a67a1386"
+    },
+    {
+      "path": "port-landmarks.mjs",
+      "sha256": "359c85fa8280057c161f98d93caf7c163aa74e1ca4a2d7593a90ee13dcabda0c"
+    },
+    {
+      "path": "port-profile-ain-sokhna.mjs",
+      "sha256": "8fce9538eed7f5ad648c036719a19f017cc12acae1fcfa71eb4e5511261221cc"
+    },
+    {
+      "path": "port-profile-barcelona.mjs",
+      "sha256": "078ce4a07e21c823bade26dca6e397dd66872bfea4155546f7ab5ef8cd34c035"
+    },
+    {
+      "path": "port-profile-contract.mjs",
+      "sha256": "675c559efdbb52fd522535bb91e25559196bcbea32e20e38489d867faf639062"
+    },
+    {
+      "path": "port-profile-odesa.mjs",
+      "sha256": "bc6c54c96b4182f5de4afd33aaf3389892e0c46464ec2115ba341b41175df89f"
+    },
+    {
+      "path": "port-profile-sines.mjs",
+      "sha256": "f1a2b07dc7d9091eb6a5b7983dbcb483fd7645541877216bd8d477324ab2bc8f"
+    },
+    {
+      "path": "port-profile-tangier.mjs",
+      "sha256": "f123aebc0942f7b18cd0ae7642898eaf535768fe2c1f2926bf320a1c8969f2df"
+    },
+    {
+      "path": "port-profiles.mjs",
+      "sha256": "ac9ff67495d58d3917221c3dde7a8e890284afbf34ca18ff4e3a8e487ee13321"
+    },
+    {
+      "path": "preview-envelope.mjs",
+      "sha256": "bd05c15c3031e8e9f645bfe738b8cd95048a25f2a8f853d2c6db6052db307382"
+    },
+    {
+      "path": "preview-layout.mjs",
+      "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+    },
+    {
+      "path": "quay-hardware.mjs",
+      "sha256": "4aa945f9e1b03ed206e283e79d659afc1e9a841fc90aad9df8f5835de2d31378"
+    },
+    {
+      "path": "roof-fixtures.mjs",
+      "sha256": "1d4340ed061d29aa90696a827803ff13a369cb347faa8a378896600705084c1f"
+    },
+    {
+      "path": "screen-detail.mjs",
+      "sha256": "3316112d43a69878cb2e35cc0c5f1d4e68a4d5cc2bfd5475547af57295e581b7"
+    },
+    {
+      "path": "secondary-quay.mjs",
+      "sha256": "b9968482089f040a9e4ceeb6521b0f3879e44afb658e7b89099f0a89850a09f8"
+    },
+    {
+      "path": "spatial-geometry.mjs",
+      "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+    },
+    {
+      "path": "storage-tanks.mjs",
+      "sha256": "1edbcc43663d204da4c4506ec2935b9afafbe998e2f6d6df2def388601cc1f51"
+    },
+    {
+      "path": "styles.css",
+      "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+    },
+    {
+      "path": "tank-terminal-court.mjs",
+      "sha256": "555b3bd052c26fb16dbe8165cf3f045521dd81c759720db56ff5483010d64a2a"
+    },
+    {
+      "path": "terminal-ground-material.mjs",
+      "sha256": "6eb00aa5df94dd6cd6719934b1ef56943dcbd3142734e3345d86411c0e9950f7"
+    },
+    {
+      "path": "terminal-ground-sampler.mjs",
+      "sha256": "1a348ecb6acf71afd8c590380e2cbe8cc1a0ea1b2c365a0b1561308644a078a6"
+    },
+    {
+      "path": "terminal-ground.mjs",
+      "sha256": "6afcc3f35e7be9b32f7daff068b8f3bf3659d831aea34beb746b9a8498393cb7"
+    },
+    {
+      "path": "terminal-landscape-bands.mjs",
+      "sha256": "e562a05736124689c6dbd835adf21ca2eb4929519d4f4b780f4f881448344c9f"
+    },
+    {
+      "path": "terminal-service-network.mjs",
+      "sha256": "e18d5d2115ebdfe65a692fe4b4cfc0480f32af46ba61b9546571ab0bbe4135de"
+    },
+    {
+      "path": "terrain-data.mjs",
+      "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+    },
+    {
+      "path": "unavailable-world.mjs",
+      "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+    },
+    {
+      "path": "utility-skids.mjs",
+      "sha256": "6091f2492cc4025db5061f93a8fce3dc15991cff825635928c6f29580ab0293e"
+    },
+    {
+      "path": "vendor\\BufferGeometryUtils.js",
+      "sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595"
+    },
+    {
+      "path": "vendor\\Reflector.js",
+      "sha256": "57836df976f02a474b2dcfbb6609bca8bde0ccc6e77159ad8e418fa11c065d3b"
+    },
+    {
+      "path": "vendor\\THREE-LICENSE.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "vendor\\labels.mjs",
+      "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+    },
+    {
+      "path": "vendor\\lines\\Line2.js",
+      "sha256": "69dd2120d4df14208796acf199f80a64d37e042cfa65dc2b98286694b2954194"
+    },
+    {
+      "path": "vendor\\lines\\LineGeometry.js",
+      "sha256": "b7ec6b0011e3b09dc72e17cfd8e8945295cb2bc8c8aa9aa19e47119680bdad7e"
+    },
+    {
+      "path": "vendor\\lines\\LineMaterial.js",
+      "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+    },
+    {
+      "path": "vendor\\lines\\LineSegments2.js",
+      "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+    },
+    {
+      "path": "vendor\\lines\\LineSegmentsGeometry.js",
+      "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+    },
+    {
+      "path": "vendor\\three.core.js",
+      "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+    },
+    {
+      "path": "vendor\\three.module.js",
+      "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+    },
+    {
+      "path": "vessel-contract.mjs",
+      "sha256": "d3f7f36d93a8fc066c71346bc4728e69fd4f8a9538365e0c37f9ab08d483dd10"
+    },
+    {
+      "path": "views.mjs",
+      "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+    },
+    {
+      "path": "warehouse-courts.mjs",
+      "sha256": "058f45fa3e93643afac5e257df2a2f4448b6457bab56339f0bb9fded1974a1fe"
+    },
+    {
+      "path": "water-reflection.mjs",
+      "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+    },
+    {
+      "path": "waterway-geometry.mjs",
+      "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+    },
+    {
+      "path": "world.mjs",
+      "sha256": "c7246ef0eb822a24c76e8ea9772463f6eec11c09f778142e146b2f20145e2219"
+    }
+  ],
+  "candidateFiles": [
+    {
+      "path": "app.mjs",
+      "sha256": "3e1b117e05bfb097b991c617530c9ac57910f8fa03a7207d3e8b367c4f83e9b6"
+    },
+    {
+      "path": "atlas-terrain-material.mjs",
+      "sha256": "a3fc37c756f4e14c1fc65ea7b0be29a4bfd385e69e50a8e5edd91124a4ac2c75"
+    },
+    {
+      "path": "berth-detail.mjs",
+      "sha256": "5c78804a5c4547d88d2c974654744a53202454260a5fc78aa06676db6b8b3f93"
+    },
+    {
+      "path": "build.json",
+      "sha256": "e9a09d41acf6cc6b193dfebd5de6b8ebff72e9cf2e009626b9c639ca20cdce5c"
+    },
+    {
+      "path": "bulk-terminal-site.mjs",
+      "sha256": "2fa5766d2e9d4830315c2f32ea2c8f4cd2517f9885bd5fa5ce65f217d4735aa3"
+    },
+    {
+      "path": "cargo-containers.mjs",
+      "sha256": "1b023aa8b42c8767d46171bcace4840d1fe87b23a72e0968d1574e6f07c934c3"
+    },
+    {
+      "path": "coastal-district.mjs",
+      "sha256": "ce388ca0421b61d3f3e7a56f43f03e863b7817a9b1d6c518c7cec100f5b7a31a"
+    },
+    {
+      "path": "coastal-revetment.mjs",
+      "sha256": "702d6f4538c48545f1771816730b8bf42e220a69ff10556eb525b1d1a59b9b31"
+    },
+    {
+      "path": "container-cranes.mjs",
+      "sha256": "b116acdda7ced65ed86abf1aa16a4e307f77497e78fb0ef55de908502f9b14d8"
+    },
+    {
+      "path": "container-terminal-site.mjs",
+      "sha256": "5ba5363814fecf1102dc27b5b8ec41558ee677aa4ae7513d3e5a0e4bbe7e66a1"
+    },
+    {
+      "path": "conveyor-gallery.mjs",
+      "sha256": "1466ec8f47602e3c11b953fd57af4fc9ffce83b70c9f71d1824df2b6c689b1d5"
+    },
+    {
+      "path": "data\\elevation-regional-source.json",
+      "sha256": "59a912e95b42c8de44472b6c3273d73ede3a9fe95de2211ef93687564f9a51cc"
+    },
+    {
+      "path": "data\\elevation-source.json",
+      "sha256": "1d74296877b98474642ab6a5f16962832b0ed969ecec09400479d67499d0046f"
+    },
+    {
+      "path": "data\\geography-source.json",
+      "sha256": "8a27bcb677b8e6424c33c31ad2af8b63748f52ab9479ff08961c7b94d536b59c"
+    },
+    {
+      "path": "data\\land.json",
+      "sha256": "11dc7a3513523d392d06af12949c93debc010b6cc53ae02ceab77a3a98aada25"
+    },
+    {
+      "path": "data\\scenarios.json",
+      "sha256": "caa0c6a6df95ae8b9591d66156851795343fce7e6f17635747ff1c10e31520b3"
+    },
+    {
+      "path": "data\\scene.json",
+      "sha256": "42deea90d5cf622a57110dc7bb72e8d625a2bb1bc3a75949dd5cbb22f870d98a"
+    },
+    {
+      "path": "data\\terrain.bin",
+      "sha256": "1fd6e43cfd5713b4f160ce92678a8750f57a99fe56735b775e459ae64764cbe9"
+    },
+    {
+      "path": "data\\waterways-source.json",
+      "sha256": "6b94ea51060e09566fc6b255bc8979ae8e3ab1ccb516b8b1e50265ba0591d272"
+    },
+    {
+      "path": "data\\waterways.json",
+      "sha256": "1971951119acf1c0b61b548d39abf4387bdf09045f1f944dc90897d18a609eea"
+    },
+    {
+      "path": "elevation-grid.json",
+      "sha256": "4b85f9f7e6e35a7640eb821894a436efcd9203b4c424429b00024700acfd7eec"
+    },
+    {
+      "path": "elevation-regional-grid.json",
+      "sha256": "10cec72006b5defb1acf75437bc51cd8474d193785a657cf5880215ac6a771c2"
+    },
+    {
+      "path": "elevation.mjs",
+      "sha256": "55ddd81cc86b3193007b955d93f95815db60b8032cf1d3b3c9e7f745299816ca"
+    },
+    {
+      "path": "facade-fixtures.mjs",
+      "sha256": "3a3256cecb7a2f6cf00695dfa53d57c1a7e5bdba263aa16befe490f8cafc1451"
+    },
+    {
+      "path": "harbor-silos.mjs",
+      "sha256": "0780415b12ef092d2cc5d59701f321ae7fc74da6c4b5e74abea04426a107094f"
+    },
+    {
+      "path": "hero-vessel.mjs",
+      "sha256": "37ed5990aef8552ec13f272599912d2b04afc3c2240514d5539b4c55266840c7"
+    },
+    {
+      "path": "index.html",
+      "sha256": "fe7088ebf7826f08056cbf81b92c4d6ff6feb4cfcec34b51b4ed922df7bbc8db"
+    },
+    {
+      "path": "industrial-fixtures.mjs",
+      "sha256": "5b3e1ba4e78b960b4020eb415e5b56386cada0a6fa68865e30909394c5a513e6"
+    },
+    {
+      "path": "landside-buildings.mjs",
+      "sha256": "6b4ce83023f43837d19b6586c1d5f861c79b254ead2990705f3cfccc84412827"
+    },
+    {
+      "path": "mesh-topology.mjs",
+      "sha256": "22086a38f74a6545adacb3063469cb4509a6169df03632be273ebfd9c4a547d3"
+    },
+    {
+      "path": "miniatures.mjs",
+      "sha256": "75c3fb86a1aac595bdd2ec7d6701fb47613e849ce2212933f625e0dae012945a"
+    },
+    {
+      "path": "model.mjs",
+      "sha256": "849a862d68d262392b78c5048c2975f2e333f4e6b9a387b6be19e4b257dffc40"
+    },
+    {
+      "path": "motion.mjs",
+      "sha256": "95bc4c7d41c04e83848d4e8380809c35740175a74ce38757127e6a7dfc0e15a0"
+    },
+    {
+      "path": "pipe-gallery.mjs",
+      "sha256": "55294cdaea776d8dbcd1ee49e091c746fba994af57763f5aeececd151b4c6ef4"
+    },
+    {
+      "path": "port-buildings.mjs",
+      "sha256": "35a7a151bbea81d3c2e1cadc6c50c4346f0a14266f133bea2f881e50a67a1386"
+    },
+    {
+      "path": "port-landmarks.mjs",
+      "sha256": "359c85fa8280057c161f98d93caf7c163aa74e1ca4a2d7593a90ee13dcabda0c"
+    },
+    {
+      "path": "port-profile-ain-sokhna.mjs",
+      "sha256": "d87ce7ae3973ed816636fcc79cc151d809e13f3f972d7b59c6cc54acdf7e2550"
+    },
+    {
+      "path": "port-profile-barcelona.mjs",
+      "sha256": "cfb7eaf3cebf99932190374ec60404e055c3be925b918086525d1c5e7aa347e1"
+    },
+    {
+      "path": "port-profile-contract.mjs",
+      "sha256": "12a378d51be674fb864aac8cf64c3c7d66e36adf89b9ede232ad80c3f1f98ef6"
+    },
+    {
+      "path": "port-profile-odesa.mjs",
+      "sha256": "efd1bfc487f8dd130836d30280f85a7ce8aff80e6fa4725dc60bbeb8dffa1fee"
+    },
+    {
+      "path": "port-profile-sines.mjs",
+      "sha256": "76163e38873a8bf676648b412a3dfd0920855984c7f4325edb4e8cc40a78d95c"
+    },
+    {
+      "path": "port-profile-tangier.mjs",
+      "sha256": "e1bbd1de20ce0ab5ee7f7f2d8dad02e93027d96322f25cb528b9a7f3471eb0eb"
+    },
+    {
+      "path": "port-profiles.mjs",
+      "sha256": "ac9ff67495d58d3917221c3dde7a8e890284afbf34ca18ff4e3a8e487ee13321"
+    },
+    {
+      "path": "preview-envelope.mjs",
+      "sha256": "bd05c15c3031e8e9f645bfe738b8cd95048a25f2a8f853d2c6db6052db307382"
+    },
+    {
+      "path": "preview-layout.mjs",
+      "sha256": "3b18838dd5866fa58b5320c89e76cb4f4517da12f40784e629f7a4a02e62fb0d"
+    },
+    {
+      "path": "quay-hardware.mjs",
+      "sha256": "4aa945f9e1b03ed206e283e79d659afc1e9a841fc90aad9df8f5835de2d31378"
+    },
+    {
+      "path": "roof-fixtures.mjs",
+      "sha256": "1d4340ed061d29aa90696a827803ff13a369cb347faa8a378896600705084c1f"
+    },
+    {
+      "path": "screen-detail.mjs",
+      "sha256": "3316112d43a69878cb2e35cc0c5f1d4e68a4d5cc2bfd5475547af57295e581b7"
+    },
+    {
+      "path": "secondary-quay.mjs",
+      "sha256": "b9968482089f040a9e4ceeb6521b0f3879e44afb658e7b89099f0a89850a09f8"
+    },
+    {
+      "path": "spatial-geometry.mjs",
+      "sha256": "34da4085a8c7ffa4f59119fb593c43514c60c003e03f9982f3df5ae484c95aee"
+    },
+    {
+      "path": "storage-tanks.mjs",
+      "sha256": "1edbcc43663d204da4c4506ec2935b9afafbe998e2f6d6df2def388601cc1f51"
+    },
+    {
+      "path": "styles.css",
+      "sha256": "17d876fd535edb250fa3931481cdab37319aa451bcca9a10df227c4fe9bbbd68"
+    },
+    {
+      "path": "tank-terminal-court.mjs",
+      "sha256": "8b5c45241cdbaa46bc3cd7be09defcc3ca120feb39e75ae18d4b52efb7053df1"
+    },
+    {
+      "path": "terminal-ground-material.mjs",
+      "sha256": "6eb00aa5df94dd6cd6719934b1ef56943dcbd3142734e3345d86411c0e9950f7"
+    },
+    {
+      "path": "terminal-ground-sampler.mjs",
+      "sha256": "1a348ecb6acf71afd8c590380e2cbe8cc1a0ea1b2c365a0b1561308644a078a6"
+    },
+    {
+      "path": "terminal-ground.mjs",
+      "sha256": "6afcc3f35e7be9b32f7daff068b8f3bf3659d831aea34beb746b9a8498393cb7"
+    },
+    {
+      "path": "terminal-landscape-bands.mjs",
+      "sha256": "1f35d312ed00c656bc5f8e1bbd498d20187451d9f7f5a7918ea59b4ef4eec732"
+    },
+    {
+      "path": "terminal-service-network.mjs",
+      "sha256": "e18d5d2115ebdfe65a692fe4b4cfc0480f32af46ba61b9546571ab0bbe4135de"
+    },
+    {
+      "path": "terrain-data.mjs",
+      "sha256": "56d3ead352b39a48e392f9152b26e316eb7ddea065eb8b7f7b71ee3304943846"
+    },
+    {
+      "path": "unavailable-world.mjs",
+      "sha256": "11cf8914136a62d5746197791aec89f66281986cd09eb31cf3aa5d9b9f11f254"
+    },
+    {
+      "path": "utility-skids.mjs",
+      "sha256": "6091f2492cc4025db5061f93a8fce3dc15991cff825635928c6f29580ab0293e"
+    },
+    {
+      "path": "vendor\\BufferGeometryUtils.js",
+      "sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595"
+    },
+    {
+      "path": "vendor\\Reflector.js",
+      "sha256": "57836df976f02a474b2dcfbb6609bca8bde0ccc6e77159ad8e418fa11c065d3b"
+    },
+    {
+      "path": "vendor\\THREE-LICENSE.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "vendor\\labels.mjs",
+      "sha256": "4eb19d43f71639c9f959966ea6d56c1f65eba84166f363efaf97aa1e1bffc2b2"
+    },
+    {
+      "path": "vendor\\lines\\Line2.js",
+      "sha256": "69dd2120d4df14208796acf199f80a64d37e042cfa65dc2b98286694b2954194"
+    },
+    {
+      "path": "vendor\\lines\\LineGeometry.js",
+      "sha256": "b7ec6b0011e3b09dc72e17cfd8e8945295cb2bc8c8aa9aa19e47119680bdad7e"
+    },
+    {
+      "path": "vendor\\lines\\LineMaterial.js",
+      "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+    },
+    {
+      "path": "vendor\\lines\\LineSegments2.js",
+      "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+    },
+    {
+      "path": "vendor\\lines\\LineSegmentsGeometry.js",
+      "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+    },
+    {
+      "path": "vendor\\three.core.js",
+      "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+    },
+    {
+      "path": "vendor\\three.module.js",
+      "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+    },
+    {
+      "path": "vessel-contract.mjs",
+      "sha256": "d3f7f36d93a8fc066c71346bc4728e69fd4f8a9538365e0c37f9ab08d483dd10"
+    },
+    {
+      "path": "views.mjs",
+      "sha256": "a913bf47b0cdfc26bf2fe61477ba2b9df7111891ed94b2224e8fca318328ad51"
+    },
+    {
+      "path": "warehouse-courts.mjs",
+      "sha256": "3de77dae9d2245ab1fdd969689047e0a27ceea6cd0a0d6ae22b3f7ea4abb5166"
+    },
+    {
+      "path": "water-reflection.mjs",
+      "sha256": "262da6fdc46ac034b33a895dd8599a5f6a9e7ea6e74bf403a281c851941960dd"
+    },
+    {
+      "path": "waterway-geometry.mjs",
+      "sha256": "6bddc1721712893dde9dd3ef4d2f7280ad4049ef2b25afeed37a807f58646a01"
+    },
+    {
+      "path": "world.mjs",
+      "sha256": "c7246ef0eb822a24c76e8ea9772463f6eec11c09f778142e146b2f20145e2219"
+    }
+  ],
+  "nativeInspectorCameras": {
+    "port-sines": {
+      "kind": "port",
+      "id": "port-sines",
+      "framing": "inset",
+      "position": [
+        -7.133574622121841,
+        6.805849360721883,
+        5.834616898475703
+      ],
+      "target": [
+        0,
+        0.9514999906532468,
+        0.17376056887209423
+      ],
+      "zoom": 0.9897343704073162,
+      "fitZoom": 0.9897343704073162,
+      "zoomFactor": 1,
+      "fov": 34,
+      "aspect": 1.5944444444444446,
+      "view": null,
+      "time": 0
+    },
+    "port-barcelona": {
+      "kind": "port",
+      "id": "port-barcelona",
+      "framing": "inset",
+      "position": [
+        -7.0068005773935145,
+        6.546559051172785,
+        5.7340152097649275
+      ],
+      "target": [
+        0,
+        0.7962500238791108,
+        0.17376056887209423
+      ],
+      "zoom": 1.013787040471063,
+      "fitZoom": 1.013787040471063,
+      "zoomFactor": 1,
+      "fov": 34,
+      "aspect": 1.5944444444444446,
+      "view": null,
+      "time": 0
+    },
+    "port-tangier": {
+      "kind": "port",
+      "id": "port-tangier",
+      "framing": "inset",
+      "position": [
+        -6.298893763978122,
+        5.965597327672514,
+        5.609754965902842
+      ],
+      "target": [
+        0,
+        0.7962500238791108,
+        0.6112605893611909
+      ],
+      "zoom": 0.9788552415025571,
+      "fitZoom": 0.9788552415025571,
+      "zoomFactor": 1,
+      "fov": 34,
+      "aspect": 1.5944444444444446,
+      "view": null,
+      "time": 0
+    },
+    "port-odesa": {
+      "kind": "port",
+      "id": "port-odesa",
+      "framing": "inset",
+      "position": [
+        -6.435906877347139,
+        6.233290589208801,
+        5.720981878392205
+      ],
+      "target": [
+        0,
+        0.9514999906532468,
+        0.6137605884671212
+      ],
+      "zoom": 0.957544658044539,
+      "fitZoom": 0.957544658044539,
+      "zoomFactor": 1,
+      "fov": 34,
+      "aspect": 1.5944444444444446,
+      "view": null,
+      "time": 0
+    },
+    "port-ain-sokhna": {
+      "kind": "port",
+      "id": "port-ain-sokhna",
+      "framing": "inset",
+      "position": [
+        -6.286504859263559,
+        6.110680024830289,
+        5.704923733067836
+      ],
+      "target": [
+        0,
+        0.9514999906532468,
+        0.7162605860829354
+      ],
+      "zoom": 0.951780231437078,
+      "fitZoom": 0.951780231437078,
+      "zoomFactor": 1,
+      "fov": 34,
+      "aspect": 1.5944444444444446,
+      "view": null,
+      "time": 0
+    }
+  },
+  "intentAnchors": [
+    {
+      "path": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-5d5e5d9d-9b78-44d2-a3cc-1968d3940561\\images\\image-bb41b6c9-88f2-49a3-8d0c-c64e07eb9f89-attempt-68833f64-f2b1-47a2-902f-7d8f373de861.png",
+      "sha256": "2649ab55a8b8407bff63ab273b821785d10130253b8f0375fbc66c23f21a26fe"
+    },
+    {
+      "path": "D:\\AMA-Capstone\\.design-workbench\\projects\\carbon-harbor\\rounds\\round-be83b48f-8b3e-4171-8d17-e02cd84a1dad\\images\\image-4674a6b6-026a-4a31-902b-a4367d32b555-attempt-c918c414-e5df-47b3-8ff4-2bbce65649ad.png",
+      "sha256": "57d66b440aa5e671a61105f4ac2bfa168135546db738d57079cce7625e9e51d4"
+    }
+  ],
+  "frozenAt": "2026-10-07T13:25:56.001Z"
+}
