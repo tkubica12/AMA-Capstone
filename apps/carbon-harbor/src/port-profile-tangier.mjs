@@ -1,11 +1,11 @@
-// Illustrative composition, not surveyed Tangier architecture. Four staggered
-// western columns face an eastern pair across a clear operational aisle.
-// Keep the outer freight below shed eaves; only the western gantry bay rises.
+// Illustrative compact terminal, not surveyed Tangier architecture. One western
+// gantry and four freight columns leave an open eastern apron by the lighthouse.
+// The second high column occupies the old eastern gantry bay, now without a crane.
 export const PORT_PROFILE = Object.freeze({
-  schemaVersion: 2,
+  schemaVersion: 3,
   portId: 'port-tangier',
   kind: 'container',
-  identity: 'Illustrative stepped loading sheds behind asymmetric freight banks and closely paired cranes',
+  identity: 'Illustrative compact stepped loading sheds, one western gantry and an open eastern apron',
   palette: Object.freeze({
     wall: '#b5b2a4',
     roof: '#6b7b7c',
@@ -13,22 +13,19 @@ export const PORT_PROFILE = Object.freeze({
     accent: '#957d60',
   }),
   container: Object.freeze({
-    // The rear row descends toward the unchanged eastern lighthouse.
-    siloHeights: Object.freeze([.84, .72, .66]),
-    stackHeights: Object.freeze([2, 3, 2, 2, 2, 2]),
-    stackColors: Object.freeze(['#426f7c', '#b07a49', '#426f7c', '#c3bba4', '#b07a49', '#c3bba4']),
+    siloHeights: Object.freeze([.84, .66]),
+    stackHeights: Object.freeze([2, 3, 2, 3]),
+    stackColors: Object.freeze(['#426f7c', '#b07a49', '#426f7c', '#c3bba4']),
     buildingId: 'port-tangier',
     layout: Object.freeze({
       stacks: Object.freeze([
         Object.freeze([-1.30, .14]),
         Object.freeze([-.80, .16]),
         Object.freeze([-.35, .14]),
-        Object.freeze([-.02, .16]),
         Object.freeze([.65, .14]),
-        Object.freeze([1.10, .16]),
       ]),
       // Columns clear the reused gantry feet, inclined legs and running strips.
-      craneXs: Object.freeze([-.80, .65]),
+      craneXs: Object.freeze([-.80]),
     }),
   }),
 });

@@ -31,14 +31,22 @@ export function buildTerrainData(polygons, placements, triangulate, shorelineFac
   const distanceToCoast = coastDistanceField(polygons);
   for (const polygon of polygons) {
     const base = triangulate(polygon);
-    const refined = refineTriangulation(base.points, base.indices, ([x, north]) =>
-      portRelief(x / 2 + 15, north / 2 + 36, placements) * eased(Math.min(1, distanceToCoast([x, north]) / .75)) * shorelineFactor(x, -north));
+    const refined = refineTriangulation(base.points, base.indices, ([x, north]) => {
+      const height = portRelief(x / 2 + 15, north / 2 + 36, placements);
+      // A fixed 42km ramp erased coastal ranges and rounded every headland alike.
+      // Low plains keep a broad beach; actual high relief can reach a steep coast.
+      const coastalWidth = .4 + .35 * Math.exp(-height * 4);
+      return height * eased(Math.min(1, distanceToCoast([x, north]) / coastalWidth)) * shorelineFactor(x, -north);
+    });
     const offset = positions.length / 3;
     refined.vertices.forEach(([x, north], index) => positions.push(x, refined.heights[index], -north));
     for (const index of refined.indices) indices.push(index + offset);
     for (const [a, b] of refined.boundaries) {
       const [ax, an] = refined.vertices[a], [bx, bn] = refined.vertices[b], ay = refined.heights[a], by = refined.heights[b];
-      coast.push(ax, ay, -an, bx, by, -bn, ax, WATER_LEVEL, -an, bx, by, -bn, bx, WATER_LEVEL, -bn, ax, WATER_LEVEL, -an);
+      // The coast ramp already meets the sea. Do not allocate zero-area skirts
+      // (or sub-precision slivers) whose normals cannot represent a real face.
+      if (ay > WATER_LEVEL + 1e-8) coast.push(ax, ay, -an, bx, by, -bn, ax, WATER_LEVEL, -an);
+      if (by > WATER_LEVEL + 1e-8) coast.push(bx, by, -bn, bx, WATER_LEVEL, -bn, ax, WATER_LEVEL, -an);
     }
   }
   return { positions: new Float32Array(positions), indices: new Uint32Array(indices), coast: new Float32Array(coast) };

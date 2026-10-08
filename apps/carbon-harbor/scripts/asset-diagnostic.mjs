@@ -8,6 +8,17 @@ import { startServer } from '../../../tools/ui-framework-tools/scripts/server.mj
 import { decodePng } from './png.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+export const DIAGNOSTIC_BROWSER_LIFECYCLE = 'fresh-browser-per-phase';
+export async function closeDiagnosticBrowser(context, browser, close = operation => operation()) {
+  const errors = [];
+  try { await close(() => context?.close()); } catch (error) { errors.push(error); }
+  try { await close(() => browser?.close()); } catch (error) { errors.push(error); }
+  if (errors.length === 1) throw errors[0];
+  if (errors.length > 1) throw new AggregateError(errors, 'Context and browser cleanup both failed');
+  const cleanup = { contextClosed: !context || context.pages().length === 0, browserClosed: !browser?.isConnected() };
+  assert.ok(Object.values(cleanup).every(value => value === true), 'Owned browser cleanup incomplete');
+  return cleanup;
+}
 const freeze = value => {
   if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); }
   return value;
@@ -73,6 +84,7 @@ export const PORT_COMPOSITION_USAGE = freeze({
     candidateFiles: 'Sorted complete [{path: artifact-relative Windows path, sha256}] inventory',
     nativeInspectorCameras: 'Explicit numeric results of portCompositionNativeCameras(THREE), persisted BEFORE rendering',
     intentAnchors: 'Ordered two existing [{path: absolute image path, sha256}] references',
+    browserLifecycle: DIAGNOSTIC_BROWSER_LIFECYCLE,
   },
   prerequisites: [
     'Freeze all inventory, camera, selection, crop and reference bytes before the parent GPU queue starts; this module grants no run approval.',
@@ -150,6 +162,7 @@ export function portCompositionNativeCameras(THREE) {
 export function validatePortCompositionContract(contract, THREE) {
   assert.equal(contract.schemaVersion, 1);
   assert.equal(contract.profile, 'port-compositions');
+  assert.equal(contract.browserLifecycle, DIAGNOSTIC_BROWSER_LIFECYCLE, 'Freeze the browser lifecycle explicitly');
   if (contract.browserMode !== undefined) assert.ok(['headless', 'headed'].includes(contract.browserMode), 'Unknown browser mode');
   assert.deepEqual(contract.plan, PORT_COMPOSITION_PLAN, 'Parent must freeze the exact prospective camera/selection/crop plan');
   assert.ok(contract.frozenAt && Number.isFinite(Date.parse(contract.frozenAt)) && Date.parse(contract.frozenAt) <= Date.now());
@@ -203,6 +216,9 @@ export function validatePortCompositionLighting(assemblies) {
 export function validatePortCompositionEvidence(record, nativeCameras, requireRepeats = true) {
   assert.deepEqual(record.errors, []);
   assert.ok(!record.operationError);
+  assert.deepEqual(record.componentCleanup, { contextClosed: true, browserClosed: true }, 'Component browser must close before application capture');
+  assert.ok(typeof record.browserVersion === 'string' && record.browserVersion.length > 0);
+  assert.equal(record.applicationBrowserVersion, record.browserVersion, 'Component and application browser versions differ');
   validatePortCompositionLighting(record.lighting);
   assert.deepEqual(record.portCompositions.map(entry => entry.portId), PORT_COMPOSITION_PLAN.components.map(view => view.portId));
   for (const entry of record.portCompositions) {
@@ -419,7 +435,7 @@ await mkdir(output, { recursive: false });
 const adapterBytes = await readFile(fileURLToPath(import.meta.url));
 await writeFile(path.join(output, 'adapter.mjs'), adapterBytes, { flag: 'wx' });
 const report = { schemaVersion: 1, status: 'RUNNING', profile, startedAt: new Date().toISOString(),
-  adapterSha256: hash(adapterBytes), variants: [], failures: [],
+  adapterSha256: hash(adapterBytes), browserLifecycle: DIAGNOSTIC_BROWSER_LIFECYCLE, variants: [], failures: [],
   rasterReadiness: { retainedPrerollFramesPerScenario: profile !== 'industrial-lighting' ? 2 : 0,
     qualification: 'The kit diagnostic prospectively uses two fixed retained raster pre-roll captures before the exact repeated pair. No adaptive matching, pixel mask or tolerance; historical first-pair failures remain unchanged.' },
   qualification: 'Asset diagnostic only, not scene/human acceptance. Fixed1600x1000 component framing is magnified; native3840x2160 application frames establish actual use scale. Same production model/light/render path, not a proxy model.' };
@@ -477,6 +493,7 @@ try {
         assert.deepEqual(previous.portCompositionPlan, PORT_COMPOSITION_PLAN);
         assert.deepEqual(previous.nativeInspectorCameras, report.nativeInspectorCameras);
         assert.equal(previous.browserMode ?? 'headless', report.browserMode, 'Inherited browser mode changed');
+        assert.equal(previous.browserLifecycle, report.browserLifecycle, 'Inherited browser lifecycle changed');
         assert.equal(inherited.cleanupComplete, true, 'Inherited cleanup was not verified');
         assert.equal(previous.portCompositionGuardsComplete, true, 'Inherited guards incomplete');
         validatePortCompositionEvidence(inherited, report.nativeInspectorCameras);
@@ -523,10 +540,15 @@ try {
     const server = await startServer({ root: artifact, port: 0 });
     let browser, context;
     try {
-      browser = await bounded(() => chromium.launch({ channel: 'msedge', headless: frozenContract?.browserMode !== 'headed', timeout: 30000 })); record.browserVersion = browser.version();
-      if (id === 'candidate' && controlReport) assert.equal(record.browserVersion, report.variants[0].browserVersion, 'Inherited control browser changed');
-      if (portProfile && id === 'candidate') assert.equal(record.browserVersion, report.variants[0].browserVersion, 'Matched browser required');
-      context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
+      const openBrowser = async () => {
+        browser = await bounded(() => chromium.launch({ channel: 'msedge', headless: frozenContract?.browserMode !== 'headed', timeout: 30000 }));
+        record.browserVersion ??= browser.version();
+        assert.equal(browser.version(), record.browserVersion, 'Component and application browser versions differ');
+        if (id === 'candidate' && controlReport) assert.equal(record.browserVersion, report.variants[0].browserVersion, 'Inherited control browser changed');
+        if (portProfile && id === 'candidate') assert.equal(record.browserVersion, report.variants[0].browserVersion, 'Matched browser required');
+        context = await bounded(() => browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 }));
+      };
+      await openBrowser();
       let page;
       const preparePage = async () => {
         page = await context.newPage();
@@ -714,12 +736,16 @@ try {
         }
       }
       await evaluate(() => window.assetProbe.dispose());
-      await persist(`${id}:closing-component-context`);
-      await bounded(() => context.close(), 15000);
-      context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
+      await persist(`${id}:closing-component-browser`);
+      record.componentCleanup = await closeDiagnosticBrowser(context, browser, operation => bounded(operation, 15000, true));
+      context = null; browser = null;
+      await persist(`${id}:component-browser-closed`);
+      await openBrowser();
+      record.applicationBrowserVersion = browser.version();
       await preparePage();
       await persist(`${id}:starting-application-context`);
       await page.goto(url); await page.waitForFunction(() => window.cityFramework?.ready, null, { timeout: 60000 });
+      await persist(`${id}:application-ready`);
       const applicationMetadata = async view => {
         const state = await evaluate(() => window.cityFramework.getState());
         assert.equal(state.time, 0); assert.equal(state.selectedId, view.selectedId); assert.deepEqual(state.miniatures.errors, []);
@@ -746,7 +772,10 @@ try {
       for (const view of applicationViews) {
         const { id: frameId, scenarioId, selectedId } = view;
         const frame = portProfile ? portCompositionFrame(view) : { scenarioId, selectedId, time: 0 }, images = [];
-        await evaluate(async frame => { await document.fonts.ready; await window.cityFramework.capture(frame); }, frame);
+        await persist(`${id}:${frameId}:fonts`);
+        await evaluate(() => document.fonts.ready.then(() => document.fonts.status));
+        await persist(`${id}:${frameId}:capture-api`);
+        await evaluate(frame => window.cityFramework.capture(frame), frame);
         await page.waitForTimeout(700);
         for (let preroll = 0; preroll < report.rasterReadiness.retainedPrerollFramesPerScenario; preroll++) {
           await evaluate(frame => window.cityFramework.capture(frame), frame);
@@ -770,11 +799,10 @@ try {
       throw error;
     } finally {
       await persist(`${id}:closing-owned-resources`);
+      let browserCleanup;
       try {
-        try {
-          await bounded(() => context?.close(), 15000, true);
-          await persist(`${id}:context-closed`);
-        } finally { await bounded(() => browser?.close(), 15000, true); }
+        browserCleanup = await closeDiagnosticBrowser(context, browser, operation => bounded(operation, 15000, true));
+        await persist(`${id}:browser-closed`);
       }
       catch (error) {
         record.cleanupError = error.stack;
@@ -787,7 +815,7 @@ try {
         await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
       }
       if (portProfile) {
-        record.cleanup = { contextClosed: !context || context.pages().length === 0, browserClosed: !browser?.isConnected(), serverClosed: !server.listening };
+        record.cleanup = { ...browserCleanup, serverClosed: !server.listening };
         assert.ok(Object.values(record.cleanup).every(value => value === true), 'Owned resource cleanup incomplete');
         record.cleanupComplete = true;
       }

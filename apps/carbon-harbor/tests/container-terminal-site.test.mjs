@@ -70,9 +70,9 @@ const V2_PROFILES = [V2_TANGIER, V2_BARCELONA,
   revised(profile => { profile.container.stackHeights = [3, 3, 3, 2, 3, 3]; }, V2_BARCELONA)];
 const LIVE_PROFILES = [LIVE_TANGIER, LIVE_BARCELONA];
 const ALL_PROFILES = [...PROFILES, ...V2_PROFILES, ...LIVE_PROFILES];
-const stackPosition = (profile, index) => profile.schemaVersion === 2
+const stackPosition = (profile, index) => profile.schemaVersion >= 2
   ? profile.container.layout.stacks[index] : [-1.3 + index * .44, .05];
-const craneXs = profile => profile.schemaVersion === 2 ? profile.container.layout.craneXs : [-.95, .95];
+const craneXs = profile => profile.schemaVersion >= 2 ? profile.container.layout.craneXs : [-.95, .95];
 
 function actualInstances(group) {
   group.updateMatrixWorld(true);
@@ -145,7 +145,7 @@ function siteClearances(group) {
   const cargo = child(group, 'cargo-containers'), cranes = child(group, 'container-cranes');
   const cargoParts = actualInstances(cargo), craneParts = actualInstances(cranes);
   const buildings = actualInstances(child(group, 'port-buildings'));
-  const silos = fixtureBoxes(child(group, 'harbor-silos'), 3);
+  const silos = fixtureBoxes(child(group, 'harbor-silos'), group.userData.fixtures.silos.length);
   const columns = group.userData.columns.map(column =>
     union(cargoParts.filter(part => column.fixtureIndices.includes(part.fixtureIndex))));
   const minimum = { stackGap: Infinity, stackRail: Infinity, stackCrane: Infinity,
@@ -177,8 +177,9 @@ function siteClearances(group) {
     for (const [silo, bounds] of silos.entries())
       check('craneSilo', bounds, part.bounds, `crane ${part.id} / silo ${silo}`, undefined, part);
   }
-  check('craneCrane', union(craneParts.filter(part => part.fixtureIndex === 0)),
-    union(craneParts.filter(part => part.fixtureIndex === 1)), 'crane 0 / crane 1');
+  if (group.userData.fixtures.cranes.length === 2)
+    check('craneCrane', union(craneParts.filter(part => part.fixtureIndex === 0)),
+      union(craneParts.filter(part => part.fixtureIndex === 1)), 'crane 0 / crane 1');
   return minimum;
 }
 
@@ -230,18 +231,20 @@ test('frozen v1 controls preserve their original exact family identity, geometry
 });
 
 for (const [label, profiles] of [['independent fixtures', V2_PROFILES], ['live recipes', LIVE_PROFILES]]) {
-  test(`v2 ${label} retain real site clearance, authored positions, freight counts, envelope and factory costs`, t => {
+  test(`v2/v3 ${label} retain real site clearance, authored positions, freight counts, envelope and factory costs`, t => {
     for (const profile of profiles) for (const detail of [false, true]) {
-      if (profile.schemaVersion !== 2) {
+      if (profile.schemaVersion < 2) {
         t.diagnostic(`${profile.portId}: v2 live recipe not yet published; independent v2 fixtures are mandatory`);
         continue;
       }
       const before = JSON.stringify(profile), group = containerTerminalSite(THREE, profile, { detail });
       const cargo = child(group, 'cargo-containers'), cranes = child(group, 'container-cranes');
       const count = profile.container.stackHeights.reduce((sum, height) => sum + height, 0);
-      assert.ok(count >= 13 && count <= 17, `${profile.portId}: freight count ${count} outside repair target`);
+      if (profile.schemaVersion === 2)
+        assert.ok(count >= 13 && count <= 17, `${profile.portId}: freight count ${count} outside v2 repair target`);
+      else assert.equal(count, 10, 'Authorized compact Tangier recipe removes equipment, not supporting contacts');
       assert.equal(cargo.userData.fixtures.length, count);
-      assert.equal(group.userData.profile.schemaVersion, 2);
+      assert.equal(group.userData.profile.schemaVersion, profile.schemaVersion);
       assert.deepEqual(group.userData.columns.map(({ position }) => [position[0], position[2]]),
         profile.container.layout.stacks);
       assert.deepEqual(group.userData.fixtures.cranes.map(({ position }) => position[0]), profile.container.layout.craneXs);
@@ -259,15 +262,20 @@ for (const [label, profiles] of [['independent fixtures', V2_PROFILES], ['live r
       const referenceProfile = revised(value => {
         value.schemaVersion = 1;
         delete value.container.layout;
+        value.container.siloHeights = [.84, .72, .66];
         value.container.stackHeights = [3, 1, 3, 2, 1, 3];
+        value.container.stackColors = Array(6).fill('#426f7c');
       }, profile);
       const reference = containerTerminalSite(THREE, referenceProfile, { detail });
       const referenceCost = costs(reference);
       assert.equal(measured.drawObjects, referenceCost.drawObjects);
-      assert.equal(measured.triangles - referenceCost.triangles, (count - 13) * (detail ? 1092 : 516));
+      if (profile.schemaVersion === 2)
+        assert.equal(measured.triangles - referenceCost.triangles, (count - 13) * (detail ? 1092 : 516));
+      else assert.ok(measured.triangles < referenceCost.triangles - 4000, 'Fewer real cargo/silo/crane instances lower resource cost');
       assert.ok(measured.triangles < 35000);
       const contacts = {
-        groundedStackCorners: 6 * 4, stackedCornerPairs: (count - 6) * 4,
+        groundedStackCorners: profile.container.stackHeights.length * 4,
+        stackedCornerPairs: (count - profile.container.stackHeights.length) * 4,
         craneFeetOnRunningStrips: cranes.userData.attachments.reduce((sum, attachment) => sum + attachment.feet.length, 0),
       };
       t.diagnostic(JSON.stringify({ label, portId: profile.portId, detail, count,
@@ -305,11 +313,11 @@ test('schema-valid facade, rail and crane-foot collision probes remain visible, 
   }
 });
 
-test('silos retain actual grounded radii/anchors and consume all three profile heights, never envelope-only metadata', () => {
+test('silos retain actual grounded radii/anchors and consume every authored height, never envelope-only metadata', () => {
   for (const profile of ALL_PROFILES) for (const detail of [false, true]) {
     const group = containerTerminalSite(THREE, profile, { detail }), silos = child(group, 'harbor-silos');
-    const actual = fixtureBoxes(silos, 3);
-    for (let index = 0; index < 3; index++) {
+    const actual = fixtureBoxes(silos, profile.container.siloHeights.length);
+    for (let index = 0; index < profile.container.siloHeights.length; index++) {
       const x = -.75 + index * .54, height = profile.container.siloHeights[index];
       const expected = { position: [x, .14, -.93], radius: .205, height };
       assert.deepEqual(silos.userData.fixtures[index], expected);
@@ -335,7 +343,7 @@ test('each real container box has its specified column color/count/footprint and
     const group = containerTerminalSite(THREE, profile, { detail }), cargo = child(group, 'cargo-containers');
     const count = profile.container.stackHeights.reduce((sum, value) => sum + value, 0);
     assert.equal(cargo.userData.fixtures.length, count);
-    assert.equal(group.userData.columns.length, 6);
+    assert.equal(group.userData.columns.length, profile.container.stackHeights.length);
     const instances = actualInstances(cargo), boxes = fixtureBoxes(cargo, count), columnBounds = [];
     for (const [index, column] of group.userData.columns.entries()) {
       assert.equal(column.columnIndex, index); assert.equal(column.stackHeight, profile.container.stackHeights[index]);
@@ -552,7 +560,7 @@ test('invalid shared profiles, options and constructors reject before any THREE 
     revised(profile => { profile.container.stackColors.pop(); }),
     revised(profile => { profile.container.buildingId = 'port-barcelona'; }),
     revised(profile => { profile.schemaVersion = 2; }),
-    revised(profile => { profile.schemaVersion = 3; }, V2_TANGIER),
+    revised(profile => { profile.schemaVersion = 4; }, V2_TANGIER),
     revised(profile => { delete profile.container.layout; }, V2_TANGIER),
     revised(profile => { profile.container.layout.extra = 1; }, V2_TANGIER),
     revised(profile => { profile.container.layout.stacks.pop(); }, V2_TANGIER),

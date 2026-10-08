@@ -11,7 +11,9 @@ const GROUND = .14, CONTAINER_WIDTH = .23, CONTAINER_HEIGHT = .16, CONTAINER_DEP
  * Version 1 retains world.portModel's exact crane/column positions. Version 2
  * consumes authored stack centers and crane X positions without adjustment;
  * crane rails, feet and sockets follow the same reused fixture transform.
- * Auxiliary silo anchors/radii and building geometry remain unchanged. Quays,
+ * Version 3 permits four/six columns, one/two cranes and one/three auxiliary silos
+ * within the same physical safety envelope. No normalization restores removed
+ * equipment. Auxiliary silo anchors/radii and building geometry stay unchanged. Quays,
  * berths, loading, landmarks, geography and whole-port metadata remain caller-owned.
  * Each call owns its child resources; dispose all InstancedMeshes plus deduplicated
  * geometries/materials through the scene owner's traversal.
@@ -30,7 +32,7 @@ export function containerTerminalSite(THREE, profile, options = {}) {
     throw new TypeError('Container terminal site requires THREE constructors');
 
   const { container, palette } = profile;
-  const layout = profile.schemaVersion === 2 ? container.layout : null;
+  const layout = profile.schemaVersion >= 2 ? container.layout : null;
   const silos = container.siloHeights.map((height, index) => ({
     position: [-.75 + index * .54, GROUND, -.93], radius: .205, height,
   }));

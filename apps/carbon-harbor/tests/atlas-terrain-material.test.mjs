@@ -116,6 +116,38 @@ test('cache identity is stable, versioned, and distinguishes supplied noise sour
   for (const material of [a, b, changed]) material.dispose();
 });
 
+test('optional measured relief owns one mipmapped texture and releases it exactly once', () => {
+  const grid = { schemaVersion: 1, bounds: [10, 20, 11, 21], width: 2, height: 2,
+    stepDegrees: 1, rowOrder: 'south-to-north', units: 'metres', values: [0, 100, 200, 300] };
+  const a = atlasTerrainMaterial(THREE, noiseGLSL, grid);
+  const b = atlasTerrainMaterial(THREE, noiseGLSL, grid);
+  const legacy = atlasTerrainMaterial(THREE, noiseGLSL);
+  const first = standardShader(), second = standardShader();
+  a.onBeforeCompile(first); b.onBeforeCompile(second);
+  const ta = first.uniforms.atlasReliefMap.value, tb = second.uniforms.atlasReliefMap.value;
+  assert.notEqual(ta, tb); assert.notEqual(ta.image.data, tb.image.data);
+  assert.deepEqual(ta.image.data, tb.image.data);
+  assert.equal(ta.generateMipmaps, true); assert.equal(ta.minFilter, THREE.LinearMipmapLinearFilter);
+  assert.equal(ta.magFilter, THREE.LinearFilter); assert.equal(ta.flipY, false);
+  assert.deepEqual(first.uniforms.atlasReliefBounds.value.toArray(), grid.bounds);
+  assert.deepEqual(first.uniforms.atlasReliefSize.value.toArray(), [2, 2]);
+  assert.notEqual(a.customProgramCacheKey(), legacy.customProgramCacheKey());
+  assert.equal(a.customProgramCacheKey(), b.customProgramCacheKey());
+  assert.equal((first.fragmentShader.match(/texture2D\(atlasReliefMap/g) ?? []).length, 1);
+  assert.match(first.fragmentShader, /normal = normalize\(mat3\(viewMatrix\) \* atlasSurfaceNormal\)/);
+  assert.match(first.fragmentShader, /atlasReliefUv \* \(atlasReliefSize - 1\.\) \+ \.5/);
+  assert.doesNotMatch(first.vertexShader, /atlasReliefMap|displacementMap/);
+  const events = [];
+  ta.addEventListener('dispose', () => events.push('a'));
+  tb.addEventListener('dispose', () => events.push('b'));
+  a.dispose(); a.dispose(); assert.deepEqual(events, ['a']);
+  assert.throws(() => a.onBeforeCompile(standardShader()), /disposed/);
+  b.onBeforeCompile(standardShader()); b.dispose(); legacy.dispose();
+  assert.deepEqual(events, ['a', 'b']);
+  assert.throws(() => atlasTerrainMaterial(THREE, noiseGLSL, { ...grid, width: 0 }), /grid/);
+  assert.throws(() => transformAtlasTerrainShader(standardShader(), noiseGLSL, 'true'), /boolean/);
+});
+
 test('invalid shared-noise input fails before material allocation or shader changes', () => {
   let allocations = 0;
   const fakeThree = { MeshStandardMaterial: class { constructor() { allocations++; } } };
@@ -271,8 +303,6 @@ test('installed MeshStandard chunks provide all normal variables used by the inj
   assert.match(THREE.ShaderChunk.common, /vec3 transformNormalByInverseViewMatrix/);
   assert.match(THREE.ShaderChunk.normal_fragment_begin, /vec3 normal/);
   assert.match(shader.fragmentShader, /varying vec3 vViewPosition;/);
-  assert.ok(transformed.fragmentShader.indexOf('vec2 atlasHeightDifferential')
-    < transformed.fragmentShader.indexOf('#include <normal_fragment_maps>'));
   assert.match(transformed.vertexShader, /modelMatrix \* vec4\(transformed, 1\.\)/);
   assert.match(transformed.vertexShader, /transformNormalByInverseViewMatrix\(transformedNormal, viewMatrix\)/);
   assert.match(transformed.fragmentShader, /normalize\(atlasWorldNormal\)\.y/);
@@ -280,51 +310,32 @@ test('installed MeshStandard chunks provide all normal variables used by the inj
   assert.doesNotMatch(transformed.vertexShader, /(?:transformed|gl_Position)\s*[+*-/]?=/);
 });
 
-test('fixed four-sample hierarchy filters contributions and introduces no textures or loops', () => {
+test('landform-first finish halves noise work and leaves real geometric normals unchanged', () => {
   const shader = standardShader();
   const transformed = transformAtlasTerrainShader(shader, noiseGLSL);
   const [common, color, normal] = additions(shader.fragmentShader, transformed.fragmentShader,
     ['common', 'color_fragment', 'normal_fragment_maps']);
   const owned = (common.replace(noiseGLSL, '') + color + normal)
     .replace(/\/\*[\s\S]*?\*\/|\/\/[^\n\r]*/g, '');
-  assert.equal((owned.match(/\bsurfaceFbm\s*\(/g) ?? []).length, 4);
+  assert.equal((owned.match(/\bsurfaceFbm\s*\(/g) ?? []).length, 2);
   assert.doesNotMatch(owned,
     /\b(?:for|while|do|texture|texture2D|textureLod|sampler2D|samplerCube|uniform|discard)\b|#define/);
-  assert.equal((owned.match(/\bif\s*\(/g) ?? []).length, 1);
+  assert.equal((owned.match(/\bif\s*\(/g) ?? []).length, 0);
+  assert.equal(normal, '', 'Terrain geometry, not invented shader relief, owns all normals.');
+  assert.doesNotMatch(owned, /\bdFd[xy]\b|(?:^|\n)\s*normal\s*=/);
   assert.match(common, /length\(fwidth\(p\)\) \* 2\.03/);
   assert.ok(color.indexOf('atlasTerrainFilter') < color.indexOf('surfaceFbm'));
-  for (const layer of ['Region', 'Soil', 'Stone', 'Finish']) {
+  for (const layer of ['Region', 'Soil']) {
     assert.match(color, new RegExp(`float atlas${layer}Filter = atlasTerrainFilter`));
   }
   assert.match(color, /mix\(\.5, atlasRegionNoise, atlasRegionFilter\)/);
   assert.match(color, /mix\(\.5, atlasSoilNoise, atlasSoilFilter\)/);
-  assert.match(color, /mix\(\.5, atlasStoneNoise, atlasStoneFilter\)/);
-  assert.match(color, /mix\(\.5, atlasFinishNoise, atlasFinishFilter\)/);
-  assert.match(color, /\(atlasStonePatch - \.5\) \* atlasFinishContrast/);
+  assert.match(color, /atlasAlbedo \* atlasFinishGain/);
   assert.doesNotMatch(color, /cameraPosition|vViewPosition|directionalLights|gl_FragCoord/);
   assert.match(color, /vec3 atlasAlbedo = mix\(atlasSoil, atlasStone, atlasRockExposure\)/);
 });
 
-test('bump differentiates raw fields, never exposure or footprint fades', () => {
-  const shader = standardShader();
-  const transformed = transformAtlasTerrainShader(shader, noiseGLSL);
-  const [, color, normal] = additions(shader.fragmentShader, transformed.fragmentShader,
-    ['common', 'color_fragment', 'normal_fragment_maps']);
-  assert.match(color, /float atlasStoneHeight = atlasStoneNoise \* \.009;/);
-  assert.match(color, /float atlasFinishHeight = atlasFinishNoise \* \.009;/);
-  const differentiated = [...(color + normal).matchAll(/\bdFd[xy]\(([^()]*)\)/g)].map(match => match[1]);
-  assert.deepEqual(differentiated, [
-    'atlasStoneHeight', 'atlasStoneHeight', 'atlasFinishHeight', 'atlasFinishHeight',
-    '-vViewPosition', '-vViewPosition'
-  ]);
-  assert.match(color, /atlasStoneDifferential \* atlasStoneFilter \* atlasStoneWeight/);
-  assert.match(color, /atlasFinishDifferential \* atlasFinishFilter \* \(1\. - atlasStoneWeight\)/);
-  assert.match(normal, /min\(1\., abs\(atlasDet\) \* \.16 \/ max\(length\(atlasGradient\), 1e-10\)\)/);
-  assert.match(normal, /if \(abs\(atlasDet\) > 1e-10\)/);
-  assert.ok(normal.indexOf('dFdy(-vViewPosition)') < normal.indexOf('if ('));
-});
-
-test('filter, exposure, and perturbation formulas remain bounded across extreme inputs', () => {
+test('filter and real-slope exposure remain continuous and bounded across extreme inputs', () => {
   const transformed = transformAtlasTerrainShader(standardShader(), noiseGLSL);
   const filterMatch = transformed.fragmentShader.match(/1\. - smoothstep\((\.35), (1\.1), length\(fwidth\(p\)\) \* (2\.03)\)/);
   assert.ok(filterMatch);
@@ -336,206 +347,120 @@ test('filter, exposure, and perturbation formulas remain bounded across extreme 
     if (footprint >= high / octave) assert.equal(fade, 0);
     previous = fade;
   }
-  assert.match(transformed.fragmentShader,
-    /clamp\(1\. - \(1\. - atlasSlopeExposure\) \* \(1\. - atlasUplandExposure\), 0\., \.86\)/);
   for (const height of [-5, 0, .025, .1, .42, .48, 1, 1.55, 2, 20]) {
     for (const slope of [0, .008, .02, .15, .5, 1]) {
       for (const region of [0, .25, .5, .75, 1]) {
         const inputs = {
-          atlasWorldPosition: { y: height }, atlasSlope: slope, atlasRegion: region,
-          atlasSoilPatch: region, atlasSoilNoise: region, atlasSoilFilter: 1, fwidth: () => 0
+          atlasWorldPosition: { y: height }, atlasSlope: slope, fwidth: () => region
         };
-        inputs.atlasContactOffset = scalarFormula(transformed.fragmentShader, 'atlasContactOffset', inputs);
         inputs.atlasContactWidth = scalarFormula(transformed.fragmentShader, 'atlasContactWidth', inputs);
         inputs.atlasUpland = scalarFormula(transformed.fragmentShader, 'atlasUpland', inputs);
         inputs.atlasSlopeExposure = scalarFormula(transformed.fragmentShader, 'atlasSlopeExposure', inputs);
-        inputs.atlasUplandExposure = scalarFormula(transformed.fragmentShader, 'atlasUplandExposure', inputs);
         const exposure = scalarFormula(transformed.fragmentShader, 'atlasRockExposure', inputs);
-        assert.ok(Number.isFinite(exposure) && exposure >= 0 && exposure <= .86);
-        if (height <= 0 || slope === 0) assert.equal(exposure, 0);
+        assert.ok(Number.isFinite(exposure) && exposure >= 0 && exposure <= .82);
+        if (height <= .035 || slope === 0 && region === 0) assert.equal(exposure, 0);
       }
     }
   }
-  const limiter = transformed.fragmentShader.match(/atlasGradient \*= ([^;]+);/)?.[1];
-  assert.ok(limiter);
-  for (const det of [-1e8, -1, -1e-9, 0, 1e-12, 1e-9, 1, 1e8]) {
-    for (const magnitude of [0, 1e-15, .001, 1, 1e8]) {
-      const limited = magnitude * scalarExpression(limiter, {
-        atlasDet: det, atlasGradient: [magnitude, 0, 0]
-      });
-      assert.ok(Number.isFinite(limited));
-      assert.ok(limited <= Math.abs(det) * .16 + 1e-15);
+});
+
+test('both finish bands filter their actual world coordinates and vanish to a stable mean', () => {
+  const source = transformAtlasTerrainShader(standardShader(), noiseGLSL).fragmentShader;
+  for (const [layer, scale, field] of [['Region', .08, 'atlasRegion'], ['Soil', .5, 'atlasSoilPatch']]) {
+    assert.ok(source.includes(`atlas${layer}Filter = atlasTerrainFilter(atlasP * ${String(scale).slice(1)})`));
+    assert.ok(source.includes(`surfaceFbm(atlasP * ${String(scale).slice(1)}`));
+    for (const noise of [0, .2, .5, .8, 1]) {
+      const inputs = { [`atlas${layer}Noise`]: noise, [`atlas${layer}Filter`]: 0 };
+      assert.equal(scalarFormula(source, field, inputs), .5);
+      inputs[`atlas${layer}Filter`] = 1;
+      assert.equal(scalarFormula(source, field, inputs), noise);
     }
   }
 });
 
-test('complementary projections bound cliff conditioning and filter the actual coordinates', t => {
+test('regional rock stays muted and finish has less than 3.3 percent contrast', () => {
   const source = transformAtlasTerrainShader(standardShader(), noiseGLSL).fragmentShader;
-  const projections = [];
-  for (const layer of ['Stone', 'Finish']) {
-    const projection = source.match(new RegExp(
-      `vec2 atlas${layer}P = mat2\\(([^)]+)\\) \\* atlasWorldPosition\\.([xyz]{2});`
-    ));
-    assert.ok(projection);
-    const matrix = projection[1].split(',').map(Number);
-    const axes = [...projection[2]].map(axis => 'xyz'.indexOf(axis));
-    const project = position => {
-      const [a, b] = axes.map(axis => position[axis]);
-      return [matrix[0] * a + matrix[2] * b, matrix[1] * a + matrix[3] * b];
-    };
-    projections.push(project);
-    assert.equal(Math.hypot(...project([0, 1, 0])), 1);
-    const sampleScale = source.match(new RegExp(`surfaceFbm\\(atlas${layer}P \\* ([\\d.]+)`))?.[1];
-    assert.equal(Number(sampleScale), 3,
-      'Both face projections use the same resolvable mid-scale band, without directional scale bias.');
-    assert.ok(source.includes(`atlas${layer}Filter = atlasTerrainFilter(atlas${layer}P * ${sampleScale})`));
-  }
-  const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
-  let worstVertical = 0, worstSteep = 0;
-  for (let inclination = 60; inclination <= 90; inclination += 5) {
-    const tilt = inclination * Math.PI / 180;
-    for (let angle = 0; angle < 360; angle++) {
-      const heading = angle * Math.PI / 180;
-      const nx = Math.sin(tilt) * Math.cos(heading), nz = Math.sin(tilt) * Math.sin(heading);
-      const weight = scalarFormula(source, 'atlasStoneWeight',
-        { atlasProjectionWeights: { x: nx * nx, y: nz * nz } });
-      const horizontal = [-Math.sin(heading), 0, Math.cos(heading)];
-      const vertical = [Math.cos(tilt) * Math.cos(heading), -Math.sin(tilt),
-        Math.cos(tilt) * Math.sin(heading)];
-      const gram = projections.map(project => {
-        const h = project(horizontal), v = project(vertical);
-        return [dot(h, h), dot(h, v), dot(v, v)];
-      });
-      const [a, b, c] = gram[0].map((value, index) => value * weight + gram[1][index] * (1 - weight));
-      const spread = Math.hypot(a - c, 2 * b);
-      const condition = Math.sqrt((a + c + spread) / (a + c - spread));
-      assert.ok(Number.isFinite(condition) && condition <= 2);
-      worstSteep = Math.max(worstSteep, condition);
-      if (inclination === 90) worstVertical = Math.max(worstVertical, condition);
-    }
-  }
-  assert.ok(worstVertical <= Math.SQRT2 + 1e-12);
-  const edgeOnWeight = scalarFormula(source, 'atlasStoneWeight', { atlasProjectionWeights: { x: 0, y: 1 } });
-  assert.ok(edgeOnWeight < .02);
-  t.diagnostic(`2520 cliff orientations: worst weighted coordinate condition ${worstSteep.toFixed(4)}; vertical ${worstVertical.toFixed(4)}; edge-on weight ${(edgeOnWeight * 100).toFixed(3)}%. Not a rendered-noise or visual-quality metric.`);
-});
-
-test('restrained rock palette and graded finish contrast stay within material bounds', () => {
-  const source = transformAtlasTerrainShader(standardShader(), noiseGLSL).fragmentShader;
-  const rock = source.match(/vec3 atlasStone = mix\(vec3\(([^)]+)\), vec3\(([^)]+)\), atlasStonePatch\)/);
+  const rock = source.match(/vec3 atlasStone = mix\(vec3\(([^)]+)\), vec3\(([^)]+)\), atlasOlive\)/);
   assert.ok(rock);
   for (const endpoint of rock.slice(1)) {
     const channels = endpoint.split(',').map(Number);
-    assert.ok(channels.every(value => value >= .26 && value <= .37), 'Lift dark rock without pale cream endpoints.');
-    assert.ok(channels[1] >= channels[0] && channels[0] >= channels[2]);
+    assert.ok(channels.every(value => value >= .265 && value <= .325), 'Controlled grey separation, below the old .365 pale endpoint.');
+    assert.ok(Math.max(...channels) - Math.min(...channels) < .1);
   }
-  const soilContrast = scalarFormula(source, 'atlasFinishContrast', { atlasRockExposure: 0 });
-  const rockContrast = scalarFormula(source, 'atlasFinishContrast', { atlasRockExposure: .86 });
-  assert.ok(soilContrast < rockContrast && soilContrast >= 0 && rockContrast <= .10);
-  for (const exposure of [0, .25, .5, .86]) {
-    const contrast = scalarFormula(source, 'atlasFinishContrast', { atlasRockExposure: exposure });
-    for (const noise of [0, .5, 1]) {
-      for (const fade of [0, .25, 1]) {
-        const gain = 1 + (noise - .5) * contrast * fade;
-        assert.ok(gain >= .95 && gain <= 1.05, 'Finish is bounded modulation, not dark freckles.');
-        if (fade === 0) assert.equal(gain, 1);
-      }
+  for (const atlasRegion of [0, .25, .5, 1]) {
+    for (const atlasSoilPatch of [0, .25, .5, 1]) {
+      const gain = scalarFormula(source, 'atlasFinishGain', { atlasRegion, atlasSoilPatch });
+      assert.ok(gain >= .9674 && gain <= 1.0326);
+      if (atlasRegion === .5 && atlasSoilPatch === .5) assert.equal(gain, 1);
     }
   }
 });
 
-test('actual differential formula vanishes when filtered and cannot create mask-border normals', () => {
+test('major range faces regain rock separation without painting flat summit caps or broad plains', () => {
   const source = transformAtlasTerrainShader(standardShader(), noiseGLSL).fragmentShader;
-  for (const exposure of [0, .2, .5, .86]) {
-    const inputs = {
-      atlasRockExposure: exposure,
-      atlasStoneWeight: .5,
-      atlasStoneDifferential: 0,
-      atlasFinishDifferential: 0,
-      atlasStoneFilter: 1,
-      atlasFinishFilter: 1
-    };
-    assert.equal(scalarFormula(source, 'atlasHeightDifferential', inputs), 0,
-      'Changing exposure with a constant height field produces no bump.');
-    inputs.atlasStoneDifferential = .2;
-    inputs.atlasFinishDifferential = .1;
-    inputs.atlasStoneFilter = 0;
-    inputs.atlasFinishFilter = 0;
-    assert.equal(scalarFormula(source, 'atlasHeightDifferential', inputs), 0);
-    inputs.atlasStoneFilter = 1;
-    inputs.atlasFinishFilter = 1;
-    const near = scalarFormula(source, 'atlasHeightDifferential', inputs);
-    assert.ok(Number.isFinite(near) && near >= 0 && near <= .3);
-    inputs.atlasStoneFilter = .5;
-    inputs.atlasFinishFilter = .5;
-    assert.equal(scalarFormula(source, 'atlasHeightDifferential', inputs), near * .5);
+  const exposure = (height, slope) => {
+    const inputs = { atlasWorldPosition: { y: height }, atlasSlope: slope, fwidth: () => 0 };
+    for (const name of ['atlasUpland', 'atlasContactWidth', 'atlasSlopeExposure', 'atlasRockExposure']) {
+      inputs[name] = scalarFormula(source, name, inputs);
+    }
+    return inputs.atlasRockExposure;
+  };
+  assert.equal(exposure(1.8, 0), 0, 'High flat plateaus do not get snow-like caps.');
+  assert.equal(exposure(.035, .7), 0, 'Flat low shore is not a grey contour stripe.');
+  assert.ok(exposure(.65, .35) > .55, 'Intermediate range faces remain materially legible.');
+  assert.ok(exposure(1.2, .4) > .75, 'High measured range faces do not disappear into soil.');
+  assert.ok(exposure(1.2, .1) < .11, 'Shoulders still transition through soil rather than a binary band.');
+  const stone = source.match(/vec3 atlasStone = mix\(vec3\(([^)]+)\), vec3\(([^)]+)\), atlasOlive\)/)
+    .slice(1).map(value => value.split(',').map(Number));
+  const soil = ['atlasDrySoil', 'atlasOliveSoil'].map(name =>
+    source.match(new RegExp(`vec3 ${name} = vec3\\(([^)]+)\\)`))[1].split(',').map(Number));
+  for (let region = 0; region < 2; region++) {
+    const difference = Math.hypot(...stone[region].map((value, index) => value - soil[region][index]));
+    assert.ok(difference > .16 && difference < .28, 'Rock/soil distinction has a controlled nonzero palette separation.');
   }
 });
 
-test('projection blending cannot differentiate mask boundaries or restore filtered fields', () => {
+test('geographic context is smooth, bounded and not moved by random field values', () => {
   const source = transformAtlasTerrainShader(standardShader(), noiseGLSL).fragmentShader;
-  for (const weight of [0, .02, .25, .5, .75, .98, 1]) {
-    const inputs = {
-      atlasStoneWeight: weight,
-      atlasStoneNoise: 1,
-      atlasFinishNoise: 0,
-      atlasStoneFilter: 0,
-      atlasFinishFilter: 0,
-      atlasRockExposure: .86,
-      atlasStoneDifferential: 0,
-      atlasFinishDifferential: 0
-    };
-    assert.equal(scalarFormula(source, 'atlasStonePatch', inputs), .5);
-    assert.equal(scalarFormula(source, 'atlasHeightDifferential', inputs), 0);
-    inputs.atlasStoneFilter = 1;
-    inputs.atlasFinishFilter = 1;
-    assert.equal(scalarFormula(source, 'atlasStonePatch', inputs), weight);
-    assert.equal(scalarFormula(source, 'atlasHeightDifferential', inputs), 0,
-      'Weight changes cannot generate normals when raw heights are constant.');
+  for (const atlasLongitude of [-30, -8, 0, 15, 45]) {
+    let previous = 0;
+    for (let atlasLatitude = 0; atlasLatitude <= 72; atlasLatitude += .05) {
+      const inputs = { atlasLongitude, atlasLatitude };
+      inputs.atlasAtlantic = scalarFormula(source, 'atlasAtlantic', inputs);
+      const olive = scalarFormula(source, 'atlasOlive', inputs);
+      assert.ok(olive >= previous && olive <= 1 && olive - previous < .01);
+      previous = olive;
+    }
   }
+  assert.doesNotMatch(source.match(/float atlasOlive = [^;]+;/)[0], /Noise|Region|Patch/);
 });
 
-test('slope contacts use filtered soil retention with raw-input antialiasing, never cap height alone', () => {
+test('slope contacts antialias raw normals and never create a height-only pale cap', () => {
   const source = transformAtlasTerrainShader(standardShader(), noiseGLSL).fragmentShader;
   const footprints = [...source.replace(noiseGLSL, '').matchAll(/\bfwidth\(([^()]*)\)/g)]
     .map(match => match[1]);
-  assert.deepEqual(footprints, ['p', 'atlasSlope', 'atlasSoilNoise'],
+  assert.deepEqual(footprints, ['p', 'atlasSlope'],
     'No derivative of a footprint, mask, filtered field, or blend weight is introduced.');
   for (const height of [-5, 0, .04, .055, .3, .5, 1.55, 20]) {
-    for (const noise of [0, .25, .5, .75, 1]) {
-      for (const fade of [0, .25, 1]) {
         for (const footprint of [0, .005, .05, .5, 2]) {
           let previous = 0;
           for (const slope of [0, .008, .025, .05, .075, .1, .125, .16, .22, .28, .32, 1]) {
             const inputs = {
               atlasWorldPosition: { y: height }, atlasSlope: slope,
-              atlasSoilNoise: noise, atlasSoilFilter: fade, fwidth: () => footprint
+              fwidth: () => footprint
             };
-            for (const name of ['atlasSoilPatch', 'atlasContactOffset', 'atlasContactWidth',
-              'atlasUpland', 'atlasSlopeExposure', 'atlasUplandExposure', 'atlasRockExposure']) {
+            for (const name of ['atlasContactWidth', 'atlasUpland', 'atlasSlopeExposure', 'atlasRockExposure']) {
               inputs[name] = scalarFormula(source, name, inputs);
               assert.ok(Number.isFinite(inputs[name]), `${name} is finite`);
             }
-            assert.ok(inputs.atlasContactWidth >= .10);
-            assert.ok(Math.abs(inputs.atlasContactOffset) <= .014);
-            assert.ok(inputs.atlasRockExposure >= 0 && inputs.atlasRockExposure <= .86);
+            assert.equal(inputs.atlasContactWidth, footprint);
+            assert.ok(inputs.atlasRockExposure >= 0 && inputs.atlasRockExposure <= .82);
             assert.ok(inputs.atlasRockExposure >= previous - 1e-12,
               'Existing slope, not elevation or random mottling, orders material exposure.');
-            if (height <= .055 || slope === 0) assert.equal(inputs.atlasRockExposure, 0);
-            if (fade === 0) {
-              assert.equal(inputs.atlasContactOffset, 0, 'A filtered-away field cannot move a contact.');
-              assert.equal(inputs.atlasContactWidth, .10 + footprint,
-                'Filtered-away soil cannot broaden a contact through its raw noise derivative.');
-            }
-            if (height >= .5 && footprint === 0) {
-              if (slope <= .05) assert.equal(inputs.atlasSlopeExposure, 0);
-              if (slope >= .32) assert.equal(inputs.atlasSlopeExposure, 1);
-            }
+            if (height <= .035 || slope === 0 && footprint === 0) assert.equal(inputs.atlasRockExposure, 0);
             previous = inputs.atlasRockExposure;
           }
         }
-      }
-    }
   }
 });
 
@@ -545,7 +470,6 @@ test('contact antialiasing broadens unresolved material boundaries instead of ad
     atlasWorldPosition: { y: 1 }, atlasSlope: .17,
     atlasSoilNoise: .5, atlasSoilFilter: 1, atlasSoilPatch: .5
   };
-  inputs.atlasContactOffset = scalarFormula(source, 'atlasContactOffset', inputs);
   let previousDistance = 1;
   for (const footprint of [0, .001, .005, .02, .1, .5, 2]) {
     inputs.fwidth = () => footprint;
@@ -559,13 +483,11 @@ test('contact antialiasing broadens unresolved material boundaries instead of ad
 
 test('resolved rock exposure grades across hillsides without a narrow shoulder band', () => {
   const source = transformAtlasTerrainShader(standardShader(), noiseGLSL).fragmentShader;
-  const exposureAt = (slope, height, noise, fade) => {
+  const exposureAt = (slope, height) => {
     const inputs = {
-      atlasWorldPosition: { y: height }, atlasSlope: slope,
-      atlasSoilNoise: noise, atlasSoilFilter: fade, fwidth: () => 0
+      atlasWorldPosition: { y: height }, atlasSlope: slope, fwidth: () => 0
     };
-    for (const name of ['atlasSoilPatch', 'atlasContactOffset', 'atlasContactWidth',
-      'atlasUpland', 'atlasSlopeExposure', 'atlasUplandExposure', 'atlasRockExposure']) {
+    for (const name of ['atlasContactWidth', 'atlasUpland', 'atlasSlopeExposure', 'atlasRockExposure']) {
       inputs[name] = scalarFormula(source, name, inputs);
     }
     return inputs;
@@ -580,13 +502,12 @@ test('resolved rock exposure grades across hillsides without a narrow shoulder b
           const exposure = result.atlasRockExposure;
           assert.ok(exposure >= previous - 1e-12 && exposure - previous <= .0421,
             'A .005 slope step cannot create a narrow high-contrast rock collar.');
-          if (slope <= .05) assert.equal(exposure, 0,
+          if (slope <= .035) assert.equal(exposure, 0,
             'Elevation alone cannot tint flat or gently rolling uplands as rock.');
-          if (slope <= .1) assert.ok(exposure <= .09,
+          if (slope <= .1) assert.ok(exposure <= .11,
             'Shoulders remain soil-dominant across the entire retained noise range.');
-          if (slope >= .32 && height >= .5) assert.equal(exposure, .86,
-            'Steep existing faces retain the original maximum rock exposure.');
-          if (result.atlasSlopeExposure === 0) assert.equal(result.atlasUplandExposure, 0);
+          if (slope >= .32 && height >= 1.5) assert.equal(exposure, .82,
+            'Even steep faces retain some soil-family color, without a pale cliff coat.');
           previous = exposure;
         }
       }
@@ -602,58 +523,57 @@ test('resolved rock exposure grades across hillsides without a narrow shoulder b
 
 test('broad soil colors keep their mean and climate palette without high-amplitude cloudy variation', () => {
   const source = transformAtlasTerrainShader(standardShader(), noiseGLSL).fragmentShader;
-  assert.equal(scalarFormula(source, 'atlasSoilTone', { atlasSoilPatch: .5 }), .5);
   for (const name of ['atlasDrySoil', 'atlasOliveSoil']) {
-    const palette = source.match(new RegExp(
-      `vec3 ${name} = mix\\(vec3\\(([^)]+)\\), vec3\\(([^)]+)\\), atlasSoilTone\\);`
-    ));
-    assert.ok(palette, `${name} uses the restrained soil field, not raw noise.`);
-    const [low, high] = palette.slice(1).map(text => text.split(',').map(Number));
+    const palette = source.match(new RegExp(`vec3 ${name} = vec3\\(([^)]+)\\);`));
+    assert.ok(palette, `${name} is a stable geographic palette, not a cloud field.`);
+    const mean = palette[1].split(',').map(Number);
     const colors = [];
     for (const noise of [0, .25, .5, .75, 1]) {
       for (const fade of [0, .5, 1]) {
         const patch = scalarFormula(source, 'atlasSoilPatch', { atlasSoilNoise: noise, atlasSoilFilter: fade });
-        const tone = scalarFormula(source, 'atlasSoilTone', { atlasSoilPatch: patch });
-        assert.ok(tone >= .42 && tone <= .58);
-        const color = low.map((value, channel) => value + (high[channel] - value) * tone);
+        const gain = scalarFormula(source, 'atlasFinishGain', { atlasSoilPatch: patch, atlasRegion: .5 });
+        const color = mean.map(value => value * gain);
         assert.ok(color.every(value => Number.isFinite(value) && value >= .052 && value <= .42));
-        if (fade === 0) assert.deepEqual(color, low.map((value, channel) => (value + high[channel]) / 2));
+        if (fade === 0) assert.deepEqual(color, mean);
         colors.push(color);
       }
     }
     for (let channel = 0; channel < 3; channel++) {
       const values = colors.map(color => color[channel]);
-      assert.ok(Math.max(...values) - Math.min(...values) <= (high[channel] - low[channel]) * .160000001,
-        'Broad-field amplitude shrinks; palette endpoints and mean are not brightened.');
+      assert.ok(Math.max(...values) - Math.min(...values) <= mean[channel] * .025000001,
+        'Broad-field amplitude is restrained to 2.5 percent of the mean.');
     }
   }
 });
 
-test('the actual grazing-angle limiter keeps perturbed normals finite and in the original hemisphere', () => {
+test('grazing-angle shader code cannot perturb normals or create synthetic cliff geometry', () => {
   const source = transformAtlasTerrainShader(standardShader(), noiseGLSL).fragmentShader;
-  const limiter = source.match(/atlasGradient \*= ([^;]+);/)?.[1];
-  assert.ok(limiter);
-  for (const scale of [1e-8, 1e-4, .1, 1, 1e4]) {
-    for (const tilt of [0, .01, .8, Math.PI / 2 - .000001]) {
-      for (const handedness of [-1, 1]) {
-        for (const differential of [[0, 0], [.001, -.002], [-1e4, 1e4]]) {
-          const normal = new THREE.Vector3(0, 0, 1);
-          const dx = new THREE.Vector3(scale, 0, 0);
-          const dy = new THREE.Vector3(0, scale * Math.cos(tilt) * handedness, scale * Math.sin(tilt));
-          const r1 = dy.clone().cross(normal), r2 = normal.clone().cross(dx);
-          const det = dx.dot(r1);
-          const gradient = r1.multiplyScalar(differential[0]).add(r2.multiplyScalar(differential[1]))
-            .multiplyScalar(Math.sign(det));
-          gradient.multiplyScalar(scalarExpression(limiter, { atlasDet: det, atlasGradient: gradient.toArray() }));
-          const perturbed = Math.abs(det) > 1e-10
-            ? normal.clone().multiplyScalar(Math.abs(det)).sub(gradient).normalize()
-            : normal.clone();
-          assert.ok(perturbed.toArray().every(Number.isFinite));
-          assert.ok(Math.abs(perturbed.length() - 1) < 1e-12);
-          assert.ok(perturbed.dot(normal) >= 1 / Math.sqrt(1 + .16 ** 2) - 1e-12);
-          if (Math.abs(det) <= 1e-10) assert.deepEqual(perturbed.toArray(), normal.toArray());
-        }
-      }
-    }
-  }
+  const original = standardShader(), transformed = transformAtlasTerrainShader(original, noiseGLSL);
+  const [, , normal] = additions(original.fragmentShader, transformed.fragmentShader,
+    ['common', 'color_fragment', 'normal_fragment_maps']);
+  assert.equal(normal, '');
+  assert.doesNotMatch(source.replace(noiseGLSL, ''), /\bdFdx\b|\bdFdy\b|atlasGradient|atlasHeight/);
+});
+
+test('illustrative detail texture binds caller-owned map, bounds and strength without a relief grid', () => {
+  const texture = new THREE.Texture(), bounds = [-30, 0, 60, 72];
+  let disposed = 0; texture.addEventListener('dispose', () => disposed++);
+  const material = atlasTerrainMaterial(THREE, noiseGLSL, undefined, { texture, bounds });
+  assert.match(material.customProgramCacheKey(), /:false:true:/);
+  const shader = standardShader();
+  material.onBeforeCompile(shader);
+  assert.equal(shader.uniforms.atlasDetailMap.value, texture);
+  assert.deepEqual(shader.uniforms.atlasDetailBounds.value.toArray(), bounds);
+  assert.equal(shader.uniforms.atlasDetailStrength, material.userData.detailStrength);
+  assert.match(shader.fragmentShader, /uniform sampler2D atlasDetailMap;/);
+  assert.match(shader.fragmentShader, /normal = normalize\(mat3\(viewMatrix\) \* atlasSurfaceNormal\);/);
+  assert.doesNotMatch(shader.fragmentShader, /atlasReliefMap/);
+  material.dispose();
+  assert.equal(disposed, 0, 'The caller disposes the shared detail texture.');
+  assert.throws(() => atlasTerrainMaterial(THREE, noiseGLSL, undefined, { texture, bounds: [0, 0, 1] }), /Terrain detail/);
+  assert.throws(() => atlasTerrainMaterial(THREE, noiseGLSL, {}, { texture, bounds }), /Terrain detail/);
+  assert.throws(() => transformAtlasTerrainShader(standardShader(), noiseGLSL, true, true), /either/);
+  assert.throws(() => transformAtlasTerrainShader(standardShader(), noiseGLSL, false, 1), /boolean/);
+  const withoutGradient = noiseGLSL.replace(/vec2 surfaceGradient\(vec2 p\) \{/, 'vec2 otherGradient(vec2 p) {');
+  assert.throws(() => transformAtlasTerrainShader(standardShader(), withoutGradient, false, true), /surfaceGradient/);
 });

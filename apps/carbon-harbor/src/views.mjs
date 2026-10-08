@@ -18,8 +18,8 @@ const fact = (label, text) => `<div class="fact"><dt>${label}</dt><dd>${text}</d
 const card = (title, content, className = '') => `<section class="card ${className}"><h2>${title}</h2>${content}</section>`;
 const header = (eyebrow, title, description, action = '') => `<div class="workspace-header"><div class="eyebrow">${eyebrow}</div><div class="title-row"><h1>${title}</h1>${action}</div><p>${description}</p></div>`;
 const notice = (title, text) => `<div class="notice"><strong>${title}</strong><p>${text}</p></div>`;
-export function modelPreview(kind, id, label, compact = false, controls = true) {
-  return `<span class="model-preview${compact ? ' compact' : ''}" data-model-preview><canvas data-model-kind="${kind}" data-model-id="${escape(id)}" role="img" aria-label="${escape(label)} / live representative 3D model"></canvas><span class="preview-caption"><span data-preview-status>Loading real 3D</span>${compact || !controls ? '' : button('Pause camera', 'preview-motion', 'aria-pressed="false"')}</span>${compact ? '' : '<span class="preview-qualification">Illustrative model / not live tracking or a surveyed site</span>'}</span>`;
+export function modelPreview(kind, id, label, compact = false) {
+  return `<span class="model-preview${compact ? ' compact' : ''}" data-model-preview><canvas data-model-kind="${kind}" data-model-id="${escape(id)}"${compact && kind === 'vessel' ? ' data-model-framing="icon"' : ''} role="img" aria-label="${escape(label)} / live representative 3D model"></canvas><span class="preview-caption"><span data-preview-status>Loading real 3D</span></span>${compact ? '' : '<span class="preview-qualification">Illustrative model / not live tracking or a surveyed site</span>'}</span>`;
 }
 export function renderStoryInstallation(scene, state) {
   if (state.mode !== 'story' || state.chapter !== 'evidence') return '';
@@ -28,7 +28,7 @@ export function renderStoryInstallation(scene, state) {
   if (shipment?.id !== 'shipment-026') return '';
   const route = scene.routes.find(route => route.id === shipment.routeId);
   if (!route) throw new Error('Evidence illustration requires its linked route');
-  return `<div class="story-harbor-label"><small>Linked supplier installation / illustrative detail</small><strong>${escape(shipment.supplier)}</strong><span>${escape(shipment.displayId)} / retained source v1 / p.2</span><small>Representative geometry / not a surveyed site</small></div>${modelPreview('port', route.from, shipment.supplier, false, false)}`;
+  return `<div class="story-harbor-label"><small>Linked supplier installation / illustrative detail</small><strong>${escape(shipment.supplier)}</strong><span>${escape(shipment.displayId)} / retained source v1 / p.2</span><small>Representative geometry / not a surveyed site</small></div>${modelPreview('port', route.from, shipment.supplier)}`;
 }
 export function sourcePage(field = 'mass') {
   const active = id => field === id ? ' class="source-highlight"' : '';
@@ -63,7 +63,7 @@ export function renderRegister(scene, state) {
     const id = ship ? scene.routes.find(route => route.id === ship.routeId).from : item.id;
     return modelPreview(portMode || installationMode ? 'port' : 'vessel', id, item.title, true);
   };
-  return `<div class="panel-heading"><h3>${installationMode ? 'Installations' : portMode ? 'Ports' : 'Shipments'}</h3><span class="count">${items.length}</span></div>${filter}${items.length ? items.map(item => `<button class="entity-card ${state.selectedId === item.id ? 'active' : ''}" data-select="${item.id}" aria-pressed="${state.selectedId === item.id}">${preview(item)}<strong>${escape(item.title)}</strong><small>${escape(item.detail)}</small><small>${escape(item.sub)}</small>${tag(item.status)}</button>`).join('') : '<p class="qualifier">No supplied shipment matches this transport filter.</p>'}<div class="register-note muted">Synthetic snapshot<br>03 Apr 2026, 12:00 UTC<br><br>Positions are unknown. No AIS source is connected. Models are illustrative.</div><div class="inspector-actions">${button(portMode || installationMode ? 'Shipment register' : 'Port register', 'register-mode')}${button('Pause camera', 'preview-motion', 'aria-pressed="false"')}</div>`;
+  return `<div class="panel-heading"><h3>${installationMode ? 'Installations' : portMode ? 'Ports' : 'Shipments'}</h3><span class="count">${items.length}</span></div>${filter}${items.length ? items.map(item => `<button class="entity-card ${state.selectedId === item.id ? 'active' : ''}" data-select="${item.id}" aria-pressed="${state.selectedId === item.id}">${preview(item)}<strong>${escape(item.title)}</strong><small>${escape(item.detail)}</small><small>${escape(item.sub)}</small>${tag(item.status)}</button>`).join('') : '<p class="qualifier">No supplied shipment matches this transport filter.</p>'}<div class="register-note muted">Synthetic snapshot<br>03 Apr 2026, 12:00 UTC<br><br>Positions are unknown. No AIS source is connected. Models are illustrative.</div><div class="inspector-actions">${button(portMode || installationMode ? 'Shipment register' : 'Port register', 'register-mode')}</div>`;
 }
 export function renderInspector(scene, state) {
   const html = inspectorContent(scene, state);

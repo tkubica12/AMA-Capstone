@@ -1,9 +1,10 @@
 export const eased = t => t * t * (3 - 2 * t);
-export function previewCameraMotion(time, harbor = false) {
+export function previewCameraMotion(time, harbor = false, baseTheta = harbor ? -.55 : -.9) {
   if (!Number.isFinite(time) || time < 0) throw new RangeError('Preview camera time must be finite and nonnegative');
-  const phase = time * .18;
+  if (!Number.isFinite(baseTheta) || Math.abs(baseTheta) > Math.PI) throw new RangeError('Preview camera base angle must be finite and within one turn');
+  const phase = time * .36;
   return {
-    theta: (harbor ? -.55 : -.9) + Math.sin(phase) * (harbor ? .12 : .28),
+    theta: baseTheta + Math.sin(phase) * (harbor ? .12 : .28),
     zoomFactor: 1 - .0125 * (1 - Math.cos(phase)),
   };
 }
@@ -43,11 +44,11 @@ export function relief(lon, lat) {
     const blend = eased(Math.min(1, lon - west, east - lon, lat - south, north - lat));
     height += (regionalElevationAt(lon, lat) - height) * blend;
   }
-  return .035 + 1.965 * Math.tanh(Math.max(0, height) * .00065 / 1.965);
+  return elevationHeight(height);
 }
 import elevation from './elevation-grid.json' with { type: 'json' };
 import regionalElevation from './elevation-regional-grid.json' with { type: 'json' };
-import { createElevationSampler } from './elevation.mjs';
+import { createElevationSampler, createGeneralizedElevationSampler, elevationHeight } from './elevation.mjs';
 
 const elevationAt = createElevationSampler(elevation);
-const regionalElevationAt = createElevationSampler(regionalElevation);
+const regionalElevationAt = createGeneralizedElevationSampler(regionalElevation);

@@ -22,6 +22,7 @@ export function portLandmarks(THREE, portId, options = {}) {
   const group = new THREE.Group(); group.name = `port-landmarks-${portId}`;
   const parts = [], contacts = [], fixtures = [], fixtureContacts = [], batches = new Map();
   const palette = {
+    rock: { color: '#858371', roughness: .97 },
     stone: { color: portId === 'port-barcelona' ? '#998d73' : '#a7a395', roughness: .94 },
     wall: { color: portId === 'port-tangier' ? '#e4e4d8' : '#d0cfc1', roughness: .88 },
     metal: { color: '#45585d', roughness: .68, metalness: .25 },
@@ -81,34 +82,38 @@ export function portLandmarks(THREE, portId, options = {}) {
   let siteProfile, groundY;
   if (portId === 'port-sines') {
     groundY = .125;
-    siteProfile = { form: 'low-courtyard-curtain-walls', illustrative: true,
-      description: 'Subordinate Sines castle context: low courtyard walls, squat corner shoulders and restrained crenellations; not a tall keep.' };
-    box('terrace', 'grounded-terrace', 'stone', 1, -1.65, 1.3, .7, groundY, .235);
+    siteProfile = { form: 'low-courtyard-on-coastal-terrace', illustrative: true,
+      description: 'Subordinate Sines castle context on a sloping coastal rock terrace: low courtyard walls, squat shoulders and restrained crenellations; not a tall keep or surveyed placement.' };
+    const rise = .40;
+    add('coastal-rock-terrace', 'connected-coastal-rock', 'rock', groundY, groundY + rise,
+      rectangle(1, -1.55, 1.5, .9), rectangle(1, -1.65, 1.3, .7));
+    box('terrace', 'grounded-terrace', 'stone', 1, -1.65, 1.3, .7, groundY + rise, .235 + rise);
+    contact('coastal-rock-terrace', 'terrace', [1, groundY + rise, -1.65]);
     for (const [id, x, z, width, depth] of [
       ['front-curtain', 1, -1.36, 1.04, .08], ['rear-curtain', 1, -1.94, 1.04, .08],
       ['west-curtain', .40, -1.65, .10, .42], ['east-curtain', 1.60, -1.65, .10, .42],
     ]) {
-      box(id, 'curtain-wall', 'wall', x, z, width, depth, .235, .475);
-      contact('terrace', id, [x, .235, z]);
+      box(id, 'curtain-wall', 'wall', x, z, width, depth, .235 + rise, .475 + rise);
+      contact('terrace', id, [x, .235 + rise, z]);
       if (id.includes('curtain') && width > 1) for (let i = 0; i < 5; i++) {
         const px = .64 + i * .18, merlon = `${id}-merlon-${i}`;
-        box(merlon, 'low-crenellation', 'wall', px, z, .075, depth, .475, .55);
-        contact(id, merlon, [px, .475, z]);
+        box(merlon, 'low-crenellation', 'wall', px, z, .075, depth, .475 + rise, .55 + rise);
+        contact(id, merlon, [px, .475 + rise, z]);
       }
     }
     for (const x of [.44, 1.56]) for (const z of [-1.91, -1.39]) {
       const id = `corner-${x}-${z}`;
-      box(id, 'squat-corner-shoulder', 'stone', x, z, .18, .18, .235, .50);
-      contact('terrace', id, [x, .235, z]);
-      box(`${id}-coping`, 'corner-coping', 'wall', x, z, .18, .18, .50, .53);
-      contact(id, `${id}-coping`, [x, .50, z]);
+      box(id, 'squat-corner-shoulder', 'stone', x, z, .18, .18, .235 + rise, .50 + rise);
+      contact('terrace', id, [x, .235 + rise, z]);
+      box(`${id}-coping`, 'corner-coping', 'wall', x, z, .18, .18, .50 + rise, .53 + rise);
+      contact(id, `${id}-coping`, [x, .50 + rise, z]);
     }
-    door('front-curtain', 1, .235, -1.32, .14, .19);
+    door('front-curtain', 1, .235 + rise, -1.32, .14, .19);
     if (detail) for (const x of [.69, 1.31]) {
       const id = `front-buttress-${x}`;
-      box(id, 'buttress', 'stone', x, -1.32, .055, .035, .235, .43, 'detail');
-      contact('terrace', id, [x, .235, -1.33]);
-      contact('front-curtain', id, [x, .43, -1.32], 'wall-mount');
+      box(id, 'buttress', 'stone', x, -1.32, .055, .035, .235 + rise, .43 + rise, 'detail');
+      contact('terrace', id, [x, .235 + rise, -1.33]);
+      contact('front-curtain', id, [x, .43 + rise, -1.32], 'wall-mount');
     }
   } else if (portId === 'port-barcelona') {
     groundY = .125;
@@ -152,7 +157,7 @@ export function portLandmarks(THREE, portId, options = {}) {
       contact('terrace', id, [1.36, .125, back], 'embedded-foundation');
     }
   } else {
-    const tangier = portId === 'port-tangier', x = 1.45, z = -.95;
+    const tangier = portId === 'port-tangier', x = tangier ? 1.45 : 1.38, z = tangier ? -.95 : .30;
     groundY = .12;
     siteProfile = { form: tangier ? 'square-masonry-lighthouse' : 'tapered-round-lighthouse', illustrative: true,
       description: tangier

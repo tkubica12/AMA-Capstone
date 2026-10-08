@@ -160,3 +160,43 @@ test('nested v2 layout data cannot contain accessors, holes or unapproved settin
   }
   assert.equal(reads, 0);
 });
+
+function compactProfile() {
+  const profile = layoutProfile('container');
+  profile.schemaVersion = 3;
+  profile.container.siloHeights = [.84, .66];
+  profile.container.stackHeights = [2, 3, 2, 3];
+  profile.container.stackColors = ['#426f7c', '#b07a49', '#426f7c', '#c3bba4'];
+  profile.container.layout = { stacks: [[-1.30, .14], [-.80, .16], [-.35, .14], [.65, .14]], craneXs: [-.80] };
+  return profile;
+}
+test('explicit v3 supports fewer real equipment instances without relaxing footprint/contact ranges', () => {
+  const profile = freeze(compactProfile());
+  assert.equal(validatePortProfile(profile), profile);
+  const full = layoutProfile('container'); full.schemaVersion = 3;
+  assert.equal(validatePortProfile(freeze(full)), full);
+  for (const change of [
+    p => { p.container.siloHeights = []; },
+    p => { p.container.siloHeights = [.7, .7, .7, .7]; },
+    p => { p.container.stackHeights.pop(); p.container.stackColors.pop(); p.container.layout.stacks.pop(); },
+    p => { p.container.stackHeights.push(2); },
+    p => { p.container.stackColors.pop(); },
+    p => { p.container.layout.craneXs = []; },
+    p => { p.container.layout.craneXs = [-1, 0, 1]; },
+    p => { p.container.layout.craneXs = [-.80, .40]; },
+    p => { p.container.layout.stacks[0][0] = -1.301; },
+    p => { p.container.layout.stacks[0][1] = .161; },
+    p => { p.container.layout.stacks[0] = [-.79, .16]; },
+    p => { p.container.siloHeights[0] = 1.086; },
+    p => { p.container.stackHeights[0] = 4; },
+    p => { p.container.stackHeights[0] = 2.5; },
+    p => { p.container.buildingId = 'port-barcelona'; },
+  ]) {
+    const invalid = compactProfile(); change(invalid);
+    assert.throws(() => validatePortProfile(freeze(invalid)));
+  }
+  const bulk = layoutProfile('bulk'); bulk.schemaVersion = 3;
+  assert.throws(() => validatePortProfile(freeze(bulk)), /version/);
+  const old = compactProfile(); old.schemaVersion = 2;
+  assert.throws(() => validatePortProfile(freeze(old)), /array/);
+});

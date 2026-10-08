@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { vesselWorkingFrame } from './vessel-contract.mjs';
+import { vesselWorkingFrame, vesselProfile, vesselProfileContract } from './vessel-contract.mjs';
 
 // Original lofted-hull / deck-equipment refinement for the cargo vessel.
 // +z bow, -z stern, +y up. Called on the unscaled vessel-local group before batchDetails().
@@ -320,4 +320,222 @@ function mergeGeometries(list) {
   merged.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   merged.setIndex(indices); merged.computeVertexNormals();
   return merged;
+}
+
+/**
+ * Opt-in profiles decorate a completed, detailed world.vessel() model, before scene placement.
+ * Unprofiled/coarse factory behavior is untouched. The inner group remains the attachment frame.
+ */
+export function applyVesselProfile(model, profileId) {
+  const profile = vesselProfile(profileId), contract = vesselProfileContract(profile.id);
+  if (model.userData.vesselProfile) {
+    if (model.userData.vesselProfile.profileId !== profile.id) throw new Error('A vessel profile cannot be replaced in place');
+    return model;
+  }
+  const group = model.children[0];
+  if (!group?.userData.heroVessel)
+    throw new Error('Vessel illustration profiles require a complete detailed vessel; omit profile for the coarse factory');
+  const required = [
+    'hero-hatch-coamings', 'hero-hatch-covers', 'hero-hatch-stiffeners', 'hero-hatch-cleats',
+    'hero-crane-pedestals', 'hero-crane-houses', 'hero-crane-booms', 'hero-crane-wires', 'hero-crane-blocks',
+    'hero-main-deck-plating', 'hero-cabin-lower',
+  ];
+  const parts = new Map(required.map(name => [name, group.getObjectByName(name)]));
+  if ([...parts.values()].some(part => !part)) throw new Error('Vessel profile requires the complete unprofiled deck equipment');
+  const hold = group.getObjectByName('receiving-hold'), loading = Boolean(hold);
+  const workingDeck = group.getObjectByName('working-deck');
+  if (loading && !workingDeck) throw new Error('Loading vessel profile requires the working deck aperture');
+  const coamings = [], lids = [], ribs = [], cleats = [];
+  for (const { z, length, coamingHeight = .055 } of profile.hatches) {
+    if (loading && z === FRAME.receivingHatch[2]) continue;
+    const end = length / 2 - .008, lidOffset = length / 4 - .003, lidLength = length / 2 - .014;
+    for (const side of [-1, 1]) {
+      coamings.push(box(side * .208, DECK_Y + coamingHeight / 2, z, .016, coamingHeight, length),
+        box(0, DECK_Y + coamingHeight / 2, z + side * end, .4, coamingHeight, .016));
+      lids.push(box(0, DECK_Y + coamingHeight + .008, z + side * lidOffset, .4, .02, lidLength));
+      for (const x of [-.11, .11])
+        ribs.push(box(x, DECK_Y + coamingHeight + .022, z + side * lidOffset, .018, .008, lidLength - .012));
+      for (const x of [-.18, .18]) cleats.push(box(x, DECK_Y + coamingHeight + .019, z + side * (length / 2 - .01), .02, .014, .01));
+    }
+  }
+  const pedestals = [], houses = [], booms = [], wires = [], blocks = [];
+  for (const [side, z] of profile.cranes) {
+    const x = side * .3, pivot = [x, .445 + RISE, z], tip = [x - side * .235, .6 + RISE, z];
+    const beneath = profile.hatches.filter(hatch => Math.abs(z - hatch.z) <= hatch.length / 2);
+    const hookY = Math.max(.385 + RISE, ...beneath.map(hatch => DECK_Y + (hatch.coamingHeight ?? .055) + .018 + .025));
+    pedestals.push(rod([x, DECK_Y, z], [x, .4 + RISE, z], .072));
+    houses.push(box(x, .423 + RISE, z, .055, .046, .073));
+    booms.push(rod(pivot, tip, .02));
+    wires.push(rod(tip, [tip[0], hookY + .01, z], .0035), rod(tip, [x + side * .03, .49 + RISE, z], .004));
+    blocks.push(box(tip[0], hookY, z, .022, .02, .018));
+  }
+  const replacements = [
+    ['hero-hatch-coamings', coamings], ['hero-hatch-covers', lids], ['hero-hatch-stiffeners', ribs], ['hero-hatch-cleats', cleats],
+    ['hero-crane-pedestals', pedestals], ['hero-crane-houses', houses], ['hero-crane-booms', booms],
+    ['hero-crane-wires', wires], ['hero-crane-blocks', blocks],
+  ];
+  for (const [name, matrices] of replacements) {
+    const part = parts.get(name);
+    if (!part.isInstancedMesh || matrices.length > part.instanceMatrix.count)
+      throw new Error(`Vessel profile exceeds the retained instance allocation: ${name}`);
+  }
+  const removedGeometries = new Set();
+  for (const [name, matrices] of replacements) {
+    let part = parts.get(name);
+    if (!matrices.length) {
+      part.removeFromParent(); part.dispose(); removedGeometries.add(part.geometry);
+      continue;
+    }
+    if (matrices.length < part.instanceMatrix.count) {
+      const smaller = new THREE.InstancedMesh(part.geometry, part.material, matrices.length);
+      smaller.name = name; smaller.castShadow = part.castShadow; smaller.receiveShadow = part.receiveShadow;
+      part.removeFromParent(); part.dispose(); group.add(smaller); part = smaller; parts.set(name, part);
+    }
+    part.count = matrices.length;
+    matrices.forEach((matrix, index) => part.setMatrixAt(index, matrix));
+    part.instanceMatrix.needsUpdate = true; part.computeBoundingBox(); part.computeBoundingSphere();
+  }
+  // The legacy closed model has a central deck cutout. Named profiles close it under the
+  // coamings with a bearing plate; loading models already own a deck with a true hold aperture.
+  if (!loading) {
+    const plate = new THREE.Mesh(parts.get('hero-hatch-coamings').geometry, parts.get('hero-main-deck-plating').material);
+    plate.name = 'hero-profile-working-deck'; plate.scale.set(.528, .016, 1.438); plate.position.set(0, DECK_Y - .008, -.02);
+    plate.castShadow = true; plate.receiveShadow = true; group.add(plate);
+  } else if (contract.loading.receivingLengthScale !== 1) {
+    const shape = new THREE.Shape(), opening = new THREE.Path(), aperture = contract.loading.clearApertureLocal;
+    shape.moveTo(-.27, -.745); shape.lineTo(.27, -.745); shape.lineTo(.27, .705); shape.lineTo(-.27, .705); shape.closePath();
+    opening.moveTo(aperture.x[0], aperture.z[0]); opening.lineTo(aperture.x[0], aperture.z[1]);
+    opening.lineTo(aperture.x[1], aperture.z[1]); opening.lineTo(aperture.x[1], aperture.z[0]); opening.closePath();
+    shape.holes.push(opening);
+    const geometry = new THREE.ExtrudeGeometry(shape, { depth: .052, bevelEnabled: true, bevelSize: .004, bevelThickness: .004, bevelSegments: 2 });
+    geometry.rotateX(-Math.PI / 2); geometry.rotateY(Math.PI); geometry.translate(0, .254 + RISE, 0);
+    removedGeometries.add(workingDeck.geometry); workingDeck.geometry = geometry;
+    hold.scale.z = contract.loading.receivingLengthScale;
+  }
+  const cabin = parts.get('hero-cabin-lower');
+  cabin.geometry.computeBoundingBox();
+  cabin.position.y -= cabin.position.y + cabin.geometry.boundingBox.min.y - DECK_Y;
+  refineProfileStructure(group, profile, removedGeometries);
+  const retainedGeometries = new Set();
+  group.traverse(object => { if (object.geometry) retainedGeometries.add(object.geometry); });
+  for (const geometry of removedGeometries) if (!retainedGeometries.has(geometry)) geometry.dispose();
+  group.scale.fromArray(contract.modelScale); group.position.y = contract.modelLift;
+  model.userData.vesselProfile = {
+    profileId: profile.id, illustrative: true, qualification: contract.qualification,
+    hatchCount: profile.hatches.length, closedHatchCount: profile.hatches.length - Number(loading),
+    craneCount: profile.cranes.length, loading,
+    accommodationTiers: profile.structure.accommodationTiers, funnels: profile.structure.funnels, mast: profile.structure.mast,
+  };
+  return model;
+}
+
+function refineProfileStructure(group, profile, removedGeometries) {
+  const structure = profile.structure;
+  const batch = (name, matrices) => {
+    const original = group.getObjectByName(name);
+    let result = original;
+    if (!original.isInstancedMesh || original.instanceMatrix.count !== matrices.length) {
+      result = new THREE.InstancedMesh(original.geometry, original.material, matrices.length);
+      result.name = name; result.castShadow = original.castShadow; result.receiveShadow = original.receiveShadow;
+      original.removeFromParent(); if (original.isInstancedMesh) original.dispose(); group.add(result);
+    }
+    result.count = matrices.length;
+    matrices.forEach((matrix, index) => result.setMatrixAt(index, matrix));
+    result.instanceMatrix.needsUpdate = true; result.computeBoundingBox(); result.computeBoundingSphere();
+    return result;
+  };
+  const deform = point => {
+    const result = point.clone();
+    if (point.z > .95) {
+      const t = Math.min(1, (point.z - .95) / .36);
+      result.x *= 1 + (structure.bowBeam - 1) * t;
+      result.z = .95 + (point.z - .95) * structure.bowRun;
+    } else if (point.z < -.82) result.z = -.82 + (point.z + .82) * structure.sternRun;
+    return result;
+  };
+  const forecastle = group.children.find(object => object.isMesh && !object.name &&
+    object.geometry.type === 'ExtrudeGeometry' && object.geometry.parameters.options.depth === .055);
+  const bridge = group.children.find(object => object.isMesh && !object.name &&
+    object.geometry.type === 'ExtrudeGeometry' && object.position.y > DECK_Y + .2);
+  const roof = group.children.find(object => object.isMesh && !object.name &&
+    object.geometry.type === 'BoxGeometry' && object.geometry.parameters.width === .51);
+  if (!forecastle || !bridge || !roof) throw new Error('Profile structure requires the retained forecastle, bridge and roof');
+  if (structure.bowRun !== 1 || structure.sternRun !== 1) {
+    const shell = group.children.filter(object => object.isMesh &&
+      (object.name.startsWith('hero-hull-') || object.name.startsWith('hero-bulwark-') || object.name === 'hero-main-deck-plating'));
+    for (const object of [...shell, forecastle]) {
+      const geometry = object.geometry, positions = geometry.attributes.position;
+      for (let vertex = 0; vertex < positions.count; vertex++) {
+        const point = deform(new THREE.Vector3().fromBufferAttribute(positions, vertex));
+        positions.setXYZ(vertex, point.x, point.y, point.z);
+      }
+      positions.needsUpdate = true; geometry.computeVertexNormals(); geometry.computeBoundingBox(); geometry.computeBoundingSphere();
+    }
+    for (const name of ['hero-forecastle-rails', 'hero-windlass-drums', 'hero-hawse-pipes']) {
+      const object = group.getObjectByName(name), matrices = [];
+      for (let index = 0; index < object.count; index++) {
+        const matrix = new THREE.Matrix4(); object.getMatrixAt(index, matrix);
+        const start = deform(new THREE.Vector3(0, -.5, 0).applyMatrix4(matrix));
+        const end = deform(new THREE.Vector3(0, .5, 0).applyMatrix4(matrix));
+        const diameter = new THREE.Vector3().setFromMatrixScale(matrix).x;
+        matrices.push(rod(start.toArray(), end.toArray(), diameter));
+      }
+      batch(name, matrices);
+    }
+  }
+  const roofY = ORIGINAL_ROOF_TOP + ROOF_SHIFT;
+  if (structure.funnels === 'twin-oval') {
+    const height = .23, base = roofY - .002, xs = [-.105, .105], z = -.678;
+    batch('hero-funnel', xs.map(x => place([x, base + height / 2, z], [1.05, height / .15, 1.2])));
+    batch('hero-funnel-band', xs.map(x => place([x, base + height * .72, z], [1.05, 1, 1.2])));
+    batch('hero-funnel-cap', xs.map(x => place([x, base + height + .004, z], [1.05, 1, 1.2])));
+  } else if (structure.funnels === 'offset-box') {
+    const unitBox = group.getObjectByName('hero-hatch-coamings').geometry, base = roofY - .002, height = .3;
+    const shapes = [
+      ['hero-funnel', [.105, height, .12], [.11, base + height / 2, -.67]],
+      ['hero-funnel-band', [.109, .032, .124], [.11, base + height * .72, -.67]],
+      ['hero-funnel-cap', [.116, .014, .13], [.11, base + height + .007, -.67]],
+    ];
+    for (const [name, size, position] of shapes) {
+      const object = group.getObjectByName(name);
+      removedGeometries.add(object.geometry); object.geometry = unitBox;
+      object.rotation.set(0, 0, 0); object.scale.fromArray(size); object.position.fromArray(position);
+    }
+    const middle = group.getObjectByName('hero-cabin-middle');
+    middle.removeFromParent(); removedGeometries.add(middle.geometry);
+    const lower = group.getObjectByName('hero-cabin-lower');
+    lower.geometry.computeBoundingBox();
+    const heightToBridge = accY(.595) - DECK_Y;
+    lower.scale.y = heightToBridge / (lower.geometry.boundingBox.max.y - lower.geometry.boundingBox.min.y);
+    lower.position.y = DECK_Y - lower.geometry.boundingBox.min.y * lower.scale.y;
+    batch('hero-cabin-windows', [
+      box(0, .54, -.383, .38, .045, .008),
+      box(-.24, .54, -.59, .008, .045, .3), box(.24, .54, -.59, .008, .045, .3),
+    ]);
+  }
+  if (structure.mast === 'fore-and-aft') {
+    forecastle.geometry.computeBoundingBox();
+    const foreY = forecastle.geometry.boundingBox.max.y + forecastle.position.y;
+    batch('hero-mast', [rod([0, roofY, -.52], [0, 1.07, -.52], .036), rod([0, foreY, .8], [0, .91, .82], .045)]);
+    batch('hero-mast-fittings', [
+      box(0, .97, -.52, .16, .012, .012), box(0, 1.07, -.52, .14, .014, .02),
+      box(0, .83, .816, .2, .012, .014), box(0, .91, .82, .13, .014, .02),
+    ]);
+  } else if (structure.mast === 'portal') {
+    batch('hero-mast', [-1, 1].map(side => rod([side * .14, roofY, -.49], [side * .045, 1.065, -.49], .045)));
+    batch('hero-mast-fittings', [
+      box(0, roofY + .03, -.49, .285, .02, .022),
+      box(0, 1.065, -.49, .21, .02, .03), box(0, 1.092, -.49, .13, .035, .055),
+    ]);
+  } else {
+    batch('hero-mast', [rod([-.075, roofY, -.49], [-.075, roofY + .21, -.49], .055)]);
+    batch('hero-mast-fittings', [box(-.075, roofY + .21, -.49, .22, .035, .055)]);
+  }
+  const accommodation = new THREE.Group(); accommodation.name = 'hero-profile-accommodation';
+  const names = ['hero-cabin-lower', 'hero-cabin-middle', 'hero-cabin-decks-and-rails', 'hero-cabin-windows',
+    'navigation-glazing', 'hero-funnel', 'hero-funnel-band', 'hero-funnel-cap', 'hero-mast', 'hero-mast-fittings'];
+  accommodation.add(bridge, roof, ...names.map(name => group.getObjectByName(name)).filter(Boolean));
+  const [sx, sy, sz] = structure.accommodationScale;
+  accommodation.scale.set(sx, sy, sz); accommodation.position.set(0, DECK_Y * (1 - sy), -.59 * (1 - sz));
+  group.add(accommodation);
 }

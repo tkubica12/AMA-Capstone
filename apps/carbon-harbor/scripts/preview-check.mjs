@@ -22,9 +22,18 @@ report.adapterSha256 = createHash('sha256').update(adapterBytes).digest('hex');
 await writeFile(path.join(output, 'preview-adapter.mjs'), adapterBytes);
 await writeFile(path.join(output, 'artifact-files.json'), JSON.stringify(files, null, 2));
 const server = await startServer({ root: artifact, port: 0 });
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+let browser = await chromium.launch({ channel: 'msedge', headless: true });
 const url = `http://127.0.0.1:${server.address().port}`;
 let page;
+async function bounded(operation, label, milliseconds = 30000) {
+  let timer;
+  try {
+    return await Promise.race([operation(), new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`Preview check timed out: ${label}`)), milliseconds);
+    })]);
+  } finally { clearTimeout(timer); }
+}
+const checkpoint = () => writeFile(path.join(output, 'checkpoint.json'), JSON.stringify(report, null, 2) + '\n');
 function observe(page) {
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') report.errors.push(message.text()); });
@@ -35,8 +44,11 @@ const assertPreviewCameraMotion = async expectedTime => {
   const cameras = await page.evaluate(() => window.cityFramework.getState().miniatures.cameras);
   assert.ok(cameras.length > 0);
   for (const camera of cameras) {
-    const harbor = camera.framing === 'harbor', phase = expectedTime * .18;
-    const expectedTheta = (harbor ? -.55 : -.9) + Math.sin(phase) * (harbor ? .12 : .28);
+    const harbor = camera.framing === 'harbor', phase = expectedTime * .36;
+    const iconAngles = { 'shipment-026': -.9, 'shipment-031': .95, 'shipment-034': -1.35 };
+    const baseTheta = harbor ? -.55 : camera.framing === 'icon' ? iconAngles[camera.id] : -.9;
+    assert.equal(camera.baseTheta, baseTheta);
+    const expectedTheta = baseTheta + Math.sin(phase) * (harbor ? .12 : .28);
     const actualTheta = Math.atan2(camera.position[0] - camera.target[0], camera.position[2] - camera.target[2]);
     assert.equal(camera.time, expectedTime);
     assert.ok(Math.abs(actualTheta - expectedTheta) < 1e-12, 'Actual camera must use the faster bounded orbit');
@@ -262,6 +274,7 @@ try {
   assert.ok(initial.miniatures.triangles > 1000, 'Preview must render actual model geometry');
   const modelChecks = await page.evaluate(async () => {
     const { vesselWorkingFrame } = await import('./vessel-contract.mjs');
+    const { portSpatialProfile } = await import('./port-profiles.mjs');
     const [{ portModel }, { portPlacement }, THREE, source, land] = await Promise.all([
       import('./world.mjs'), import('./spatial-geometry.mjs'), import('three'),
       fetch('./data/scene.json').then(response => response.json()), fetch('./data/land.json').then(response => response.json()),
@@ -273,7 +286,8 @@ try {
       const model = portModel(port, placement, { detail }); model.updateMatrixWorld(true);
       const discharge = model.getObjectByName('bulk-discharge');
       const bulk = ['port-ain-sokhna', 'port-sines', 'port-odesa'].includes(port.id);
-      const result = { portId: port.id, detail, inset, scale: placement.scale, bulk, dischargePresent: Boolean(discharge), finiteGeometry: true, workingFrame: vesselWorkingFrame(detail) };
+      const result = { portId: port.id, detail, inset, scale: model.scale.x, expectedScale: placement.scale * portSpatialProfile(port.id).localScale,
+        bulk, dischargePresent: Boolean(discharge), finiteGeometry: true, workingFrame: vesselWorkingFrame(detail) };
       result.siteComposition = model.userData.siteComposition;
       result.siteConsumers = model.children.filter(object => object.userData.sitePortId === port.id).length;
       result.receivingHoldPresent = Boolean(model.getObjectByName('receiving-hold'));
@@ -281,7 +295,7 @@ try {
         const hatch = model.userData.berth.children[0].localToWorld(new THREE.Vector3(...vesselWorkingFrame(detail).receivingHatch));
         const outlet = discharge.localToWorld(new THREE.Vector3(0, -discharge.geometry.parameters.height / 2, 0));
         result.horizontalError = Math.hypot(outlet.x - hatch.x, outlet.z - hatch.z);
-        result.verticalGap = outlet.y - hatch.y; result.expectedGap = .12 * placement.scale;
+        result.verticalGap = outlet.y - hatch.y; result.expectedGap = .12 * result.scale;
         result.dischargeHeight = discharge.geometry.parameters.height;
         const ray = new THREE.Raycaster(outlet, new THREE.Vector3(0, -1, 0));
         const hit = ray.intersectObject(model.userData.berth, true)[0];
@@ -351,6 +365,7 @@ try {
   });
   assert.equal(modelChecks.length, 20);
   for (const check of modelChecks) {
+    assert.ok(Math.abs(check.scale - check.expectedScale) < 1e-12, `${check.portId} must apply its whole-site scale once`);
     assert.equal(check.siteConsumers, 1, `${check.portId} must consume exactly one complete site composition`);
     assert.equal(check.siteComposition.portId, check.portId);
     assert.equal(check.siteComposition.kind, check.bulk ? 'bulk' : 'container');
@@ -389,6 +404,8 @@ try {
   report.checks.actualPortGeometry = modelChecks;
   const groundChecks = await page.evaluate(async () => {
     const { createTerminalGroundSampler } = await import('./terminal-ground-sampler.mjs');
+    const { portSpatialProfile } = await import('./port-profiles.mjs');
+    const { vesselFootprint, WATER_LEVEL } = await import('./vessel-contract.mjs');
     const [THREE, { terminalGround }, { portModel }, { portPlacement }, source, land] = await Promise.all([
       import('three'), import('./terminal-ground.mjs'), import('./world.mjs'), import('./spatial-geometry.mjs'),
       fetch('./data/scene.json').then(response => response.json()), fetch('./data/land.json').then(response => response.json()),
@@ -398,12 +415,28 @@ try {
     for (const port of source.ports) {
       const ground = terminalGround(port.id), placement = { ...portPlacement(port, land.polygons), scale: 1, rotation: 0 };
       const model = portModel({ ...port, position: [0, 0, 0] }, placement);
+      const spatial = portSpatialProfile(port.id), scale = spatial.localScale;
+      ground.scale.setScalar(scale); ground.position.y = .055 * (1 - scale);
       ground.updateMatrixWorld(true); model.updateMatrixWorld(true);
-      const apron = ground.getObjectByName('graded-terminal-apron'), road = ground.getObjectByName('terminal-access-road');
-      const result = { portId: port.id, finiteGeometry: true, warehouseSupports: [], apronHeights: [], accessGaps: [],
+      const localHeight = (mesh, x, z) => (height(mesh, x * scale, z * scale) - ground.position.y) / scale;
+      const easternCourt = port.id === 'port-odesa';
+      const apron = ground.getObjectByName('graded-terminal-apron'), road = ground.getObjectByName(easternCourt ? 'odesa-inland-access' : 'terminal-access-road');
+      const result = { portId: port.id, spatial, finiteGeometry: true, warehouseSupports: [], apronHeights: [], accessGaps: [],
         coastalFoundations: [], coastalBuildings: [], coastalEquipment: [], coastalEquipmentFamilies: [],
         secondaryEquipment: [], secondaryEquipmentFamilies: [], coastalRoads: [], surfaceMeshes: 0, surfaceInstances: 0 };
       const district = ground.getObjectByName('representative-coastal-district'), inland = ground.getObjectByName('terminal-inland');
+      if (port.id === 'port-ain-sokhna') {
+        result.integratedRelief = {
+          family: inland.geometry.userData.assetFamily,
+          vertices: inland.geometry.attributes.position.count,
+          triangles: inland.geometry.index.count / 3,
+          ranges: [[-15, -12.4, -28], [-5, -11.4, -27], [5, -11.8, -26], [15, -14.2, -26]]
+            .map(([x, nearZ, farZ]) => ({
+              x, primary: localHeight(inland, x, nearZ),
+              rear: localHeight(inland, x, farZ), valley: localHeight(inland, x, -21),
+            })),
+        };
+      }
       const surfaces = ground.getObjectByName('terminal-surface-markings');
       surfaces?.traverse(object => {
         if (object.isMesh) result.surfaceMeshes++;
@@ -455,7 +488,7 @@ try {
           const box = new THREE.Box3().setFromObject(road);
           for (let index = 0; index <= 12; index++) {
             const z = THREE.MathUtils.lerp(box.min.z + .001, box.max.z - .001, index / 12);
-            result.coastalRoads.push(box.min.y - height(inland, road.position.x, z));
+            result.coastalRoads.push(box.min.y - height(inland, road.getWorldPosition(new THREE.Vector3()).x, z));
           }
         }
       }
@@ -518,15 +551,22 @@ try {
           result.warehouseSupports.push({ x, z, gap: bounds.min.y - height(apron, x, z) });
         }
       }
-      for (const x of [-3, -1, 0, 1, 3]) for (const z of [-3.2, -2.8, -1.2, -.8]) result.apronHeights.push(height(apron, x, z));
+      for (const x of easternCourt ? [-.6, 0, 1, 2, 3] : [-3, -1, 0, 1, 3])
+        for (const z of [-3.2, -2.8, -1.2, -.8]) result.apronHeights.push(localHeight(apron, x, z));
       for (let i = 0; i <= 30; i++) {
         const z = -3.3 + i * 2.5 / 30;
-        result.accessGaps.push(height(road, 0, z) - height(apron, 0, z));
+        result.accessGaps.push(localHeight(road, 0, z) - localHeight(apron, 0, z));
       }
-      result.quayJoinGap = height(apron, 1.6, -.8) - height(model.children[0], 1.6, -.8);
+      result.quayJoinGap = height(apron, 1.6 * scale, -.8 * scale) - height(model.children[0], 1.6 * scale, -.8 * scale);
       const warehouseCenters = ground.children.filter(item => item.name === 'landside-warehouse').map(mesh => mesh.position.x);
       result.warehouseCenters = warehouseCenters;
       result.groundMaxZ = new THREE.Box3().setFromObject(ground).max.z;
+      // Remote headlands may project farther seaward without entering the working berth.
+      result.berthWaterProbes = vesselFootprint(placement.boatRotation, placement.berth).map(([x, z]) => {
+        const origin = model.localToWorld(new THREE.Vector3(x, 10, z));
+        const hits = new THREE.Raycaster(origin, new THREE.Vector3(0, -1, 0)).intersectObject(ground, true);
+        return { x: origin.x, z: origin.z, aboveWaterHits: hits.filter(hit => hit.point.y >= WATER_LEVEL).length };
+      });
       const geometries = new Set(), materials = new Set();
       for (const tree of [ground, model]) tree.traverse(object => {
         if (object.isInstancedMesh) object.dispose();
@@ -545,18 +585,32 @@ try {
   report.checks.actualTerminalGround = groundChecks;
   assert.equal(groundChecks.length, 5);
   for (const check of groundChecks) {
-    assert.equal(check.surfaceMeshes, 3);
-    assert.equal(check.surfaceInstances, ['port-sines', 'port-barcelona'].includes(check.portId) ? 15 : 18);
+    assert.equal(check.surfaceMeshes, check.portId === 'port-odesa' ? 4 : 3);
+    assert.equal(check.surfaceInstances, (check.portId === 'port-odesa' ? 19 : 12) + 3 * check.spatial.warehouses.length);
     const landscape = check.landscapeGrounding;
-    assert.ok(landscape.meshes > 0 && landscape.meshes <= 8);
-    assert.ok(landscape.triangles > 0 && landscape.triangles <= 12000);
-    assert.ok(landscape.boundaryVertices > 0);
     assert.equal(landscape.clearance, .2); assert.equal(landscape.exclusionHits, 0);
-    assert.ok(landscape.minX >= -19.00002 && landscape.maxX <= 19.00002 && landscape.minZ >= -24.00002 && landscape.maxZ <= -4.39998);
-    assert.ok(landscape.maxContactError <= .00002, `${check.portId} landscape boundaries must meet rendered terrain`);
-    assert.ok(landscape.maxRecordedRiseError <= .00002);
-    assert.ok(landscape.minVertexGap >= -.00002 && landscape.maxVertexGap <= .22002);
-    assert.ok(landscape.minTriangleGap >= -.00402, `${check.portId} landscape faces must follow terrain within the declared fit tolerance`);
+    if (check.portId === 'port-ain-sokhna') {
+      assert.equal(landscape.meshes, 0, 'Connected Sokhna ranges must not regain detached outcrop patches');
+      assert.equal(landscape.triangles, 0);
+      const relief = check.integratedRelief;
+      assert.equal(relief.family, 'terminal-landform');
+      assert.equal(relief.vertices, 11011); assert.equal(relief.triangles, 21600);
+      assert.equal(relief.ranges.length, 4);
+      for (const range of relief.ranges) {
+        assert.ok([range.primary, range.rear, range.valley].every(Number.isFinite));
+        assert.ok(range.primary > .95 && range.rear > .8, 'Actual terrain must retain both connected mountain ranges');
+        assert.ok(range.primary - range.valley > .35, 'Actual terrain must retain the broad separating valley');
+      }
+    } else {
+      assert.ok(landscape.meshes > 0 && landscape.meshes <= 8);
+      assert.ok(landscape.triangles > 0 && landscape.triangles <= 12000);
+      assert.ok(landscape.boundaryVertices > 0);
+      assert.ok(landscape.minX >= -19.00002 && landscape.maxX <= 19.00002 && landscape.minZ >= -24.00002 && landscape.maxZ <= -4.39998);
+      assert.ok(landscape.maxContactError <= .00002, `${check.portId} landscape boundaries must meet rendered terrain`);
+      assert.ok(landscape.maxRecordedRiseError <= .00002);
+      assert.ok(landscape.minVertexGap >= -.00002 && landscape.maxVertexGap <= .22002);
+      assert.ok(landscape.minTriangleGap >= -.00402, `${check.portId} landscape faces must follow terrain within the declared fit tolerance`);
+    }
     if (check.portId === 'port-ain-sokhna') {
       assert.equal(check.coastalFoundations.length, 12); assert.equal(check.coastalBuildings.length, 24); assert.equal(check.coastalRoads.length, 39);
       for (const value of check.coastalFoundations) assert.ok(value.topGap > .01 && value.topGap < .02 && value.bottomGap < 0);
@@ -570,12 +624,13 @@ try {
       for (const value of check.coastalRoads) assert.ok(Math.abs(value) < 1e-6);
     } else assert.equal(check.coastalFoundations.length, 0);
     assert.equal(check.finiteGeometry, true);
-    assert.deepEqual(check.warehouseCenters, ['port-sines', 'port-barcelona'].includes(check.portId) ? [-1.75] : [-1.75, 1.6]);
+    assert.deepEqual(check.warehouseCenters, check.spatial.warehouses.map(warehouse => warehouse.x));
     for (const support of check.warehouseSupports) assert.ok(Number.isFinite(support.gap) && Math.abs(support.gap) < 1e-6, `${check.portId} warehouse corner must meet the actual apron`);
     for (const height of check.apronHeights) assert.ok(Number.isFinite(height) && height >= .119 && height <= .196);
     for (const gap of check.accessGaps) assert.ok(Number.isFinite(gap) && gap >= -.001 && gap < .009, `${check.portId} access pavement must follow actual apron grade`);
     assert.ok(Number.isFinite(check.quayJoinGap) && Math.abs(check.quayJoinGap) < 1e-6, `${check.portId} apron must meet actual main quay height`);
-    assert.ok(check.groundMaxZ < -.5, `${check.portId} context must not extend into the working berth`);
+    assert.equal(check.berthWaterProbes.length, 91);
+    assert.ok(check.berthWaterProbes.every(probe => probe.aboveWaterHits === 0), `${check.portId} context must leave the complete conservative vessel footprint on water`);
   }
   const instanceResources = await page.evaluate(async () => {
     const [{ MiniatureViews }, { portPlacement }, source, land] = await Promise.all([
@@ -610,7 +665,8 @@ try {
   });
   assert.deepEqual(instanceResources.errors, []); assert.equal(instanceResources.contextLost, false);
   assert.ok(instanceResources.before >= 20); assert.equal(instanceResources.after, 0); assert.equal(instanceResources.repeatDisposeSurvivors, 0);
-  assert.equal(instanceResources.counts.length, 5); assert.ok(instanceResources.counts.every(value => value.surfaceBuffers === 3));
+  assert.equal(instanceResources.counts.length, 5);
+  assert.ok(instanceResources.counts.every(value => value.surfaceBuffers === (value.portId === 'port-odesa' ? 4 : 3)));
   report.checks.instanceGPUResources = instanceResources;
   report.checks.atlasGPUResources = await (async () => {
     const atlasContext = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -818,6 +874,10 @@ try {
   await capture(frame('shipment-tracking-declaration', 'shipment-026', 0), 'shipment');
   const atZero = await pixels(preview);
   report.checks.previewCameraMotion = { insetZero: await assertPreviewCameraMotion(0) };
+  const iconCameras = report.checks.previewCameraMotion.insetZero.filter(camera => camera.framing === 'icon');
+  assert.equal(iconCameras.length, 3);
+  assert.equal(new Set(iconCameras.map(camera => camera.baseTheta)).size, 3);
+  assert.ok(report.checks.previewCameraMotion.insetZero.some(camera => camera.kind === 'vessel' && camera.framing === 'inset' && camera.baseTheta === -.9));
   await page.locator(preview).screenshot({ path: path.join(output, 'ship-closeup.png') });
   await assertVesselPresence();
   await capture(frame('shipment-tracking-declaration', 'shipment-026', 12), 'shipment-orbit');
@@ -825,18 +885,31 @@ try {
   assert.notEqual(await pixels(preview), atZero, 'Different camera times must change actual model pixels');
   await capture(frame('shipment-tracking-declaration', 'shipment-026', 0), 'shipment-repeat');
   assert.equal(await pixels(preview), atZero, 'Frozen camera time must reproduce model pixels');
-  await page.locator('#inspector [data-action=preview-motion]').click();
+  report.checks.vesselInspectorCommonPose = [];
+  for (const id of ['shipment-026', 'shipment-031', 'shipment-034']) {
+    await capture(frame('shipment-tracking-declaration', id, 0), `common-inspector-${id}`);
+    const cameras = await assertPreviewCameraMotion(0);
+    const inspector = cameras.find(camera => camera.kind === 'vessel' && camera.framing === 'inset');
+    assert.equal(inspector.id, id);
+    const pose = { position: inspector.position, target: inspector.target, baseTheta: inspector.baseTheta,
+      fov: inspector.fov, aspect: inspector.aspect, zoom: inspector.zoom, fitZoom: inspector.fitZoom };
+    if (report.checks.vesselInspectorCommonPose.length) assert.deepEqual(pose, report.checks.vesselInspectorCommonPose[0].pose,
+      'Inspector viewpoints must expose structural differences rather than differently fitted copies');
+    report.checks.vesselInspectorCommonPose.push({ id, pose });
+  }
+  assert.equal(await page.locator('[data-action=preview-motion]').count(), 0, 'Camera pause controls were removed');
+  await page.locator('#view-select').selectOption('shipment-tracking-declaration');
   const moving = await pixels(preview);
   await page.waitForTimeout(650);
   assert.notEqual(await pixels(preview), moving, 'Default model motion must really render');
-  await page.locator('#inspector [data-action=preview-motion]').click();
+  await page.locator('[data-action=motion]').click();
   await page.waitForTimeout(100);
   const pausedPixels = await pixels(preview), paused = await page.evaluate(() => window.cityFramework.getState().miniatures);
   await page.waitForTimeout(250);
   assert.equal(await pixels(preview), pausedPixels);
   assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).renders, paused.renders);
   assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).reflectionRenders, paused.reflectionRenders);
-  await page.locator('#inspector [data-action=preview-motion]').click();
+  await page.locator('[data-action=motion]').click();
   await page.locator('#inspector').evaluate(element => { element.scrollTop = element.scrollHeight; });
   await page.waitForTimeout(150);
   const offscreenPixels = await pixels(preview);
@@ -848,7 +921,7 @@ try {
   await page.waitForTimeout(250);
   assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).renders, reduced.renders);
   assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).reflectionRenders, reduced.reflectionRenders);
-  assert.equal(await page.locator('#inspector [data-action=preview-motion]').isDisabled(), true);
+  assert.equal((await page.evaluate(() => window.cityFramework.getState())).reducedMotion, true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.waitForTimeout(200);
@@ -868,7 +941,7 @@ try {
   await capture(frame('world-reverse-installation', 'installation-demo-sokhna'), 'installation');
   const installationPixelsBeforeStory = await pixels('#workspace canvas');
   await page.locator('#workspace canvas').screenshot({ path: path.join(output, 'port-closeup.png') });
-  await page.locator('#workspace [data-action=preview-motion]').click();
+  await page.locator('#view-select').selectOption('world-reverse-installation');
   await page.locator('[data-action=focus]').click(); await page.waitForTimeout(150);
   const hidden = await page.evaluate(() => window.cityFramework.getState().miniatures);
   await page.waitForTimeout(250);
@@ -927,8 +1000,8 @@ try {
   await capture(frame('presentation-evidence-journey', 'shipment-026', 12), 'story-evidence-later');
   report.checks.previewCameraMotion.harborLater = await assertPreviewCameraMotion(12);
   assert.notEqual(await pixels(storyPreview), storyStartPixels);
-  await capture(frame('presentation-evidence-journey', 'shipment-026', Math.PI / .18), 'story-evidence-wide');
-  report.checks.previewCameraMotion.harborWide = await assertPreviewCameraMotion(Math.PI / .18);
+  await capture(frame('presentation-evidence-journey', 'shipment-026', Math.PI / .36), 'story-evidence-wide');
+  report.checks.previewCameraMotion.harborWide = await assertPreviewCameraMotion(Math.PI / .36);
   assert.ok(report.checks.previewCameraMotion.harborWide.every(camera => camera.zoomFactor === .975));
   await capture(frame('presentation-evidence-journey', 'shipment-026'), 'story-evidence-repeat');
   assert.equal(await pixels(storyPreview), storyStartPixels, 'Actual 3D canvas must repeat exactly at time zero');
@@ -973,8 +1046,10 @@ try {
   await page.locator('#context [data-action=exit-story]').click();
   await capture(frame('world-reverse-installation', 'installation-demo-sokhna'), 'installation-after-story');
   assert.equal(await pixels('#workspace canvas'), installationPixelsBeforeStory, 'Cached port cameras must reset Story framing for ordinary installation previews');
-  assert.ok((await page.evaluate(() => window.cityFramework.getState().miniatures)).cameras.every(camera => camera.framing === 'inset' && camera.view === null));
-  report.checks = { ...report.checks, realSharedRenderer: true, timeChangesPixels: true, deterministicRepeat: true, pauseFreezesPixelsAndRenders: true,
+  assert.ok((await page.evaluate(() => window.cityFramework.getState().miniatures)).cameras.every(camera => camera.view === null &&
+    (camera.framing === 'inset' || camera.kind === 'vessel' && camera.framing === 'icon')));
+  report.checks = { ...report.checks, realSharedRenderer: true, timeChangesPixels: true, deterministicRepeat: true, reducedMotionControlFreezesPixelsAndRenders: true,
+    redundantCameraPauseControlsAbsent: true,
     reducedMotionFreezes: true, nativeResolutionAfterResize: true, entityBinding: true, hiddenViewsStop: true, offscreenInspectorStops: true, storyClaimNeverFadesOut: true,
     storySingleLinkedModel: true, storyMotionPauseAndReducedMotion: true, storySourceUnobstructed: true,
     storyHiddenAtlasSuspended: true, storySourceNavigation: true, storyCameraReset: true, storyRawCanvasRepeat: true };
@@ -1026,14 +1101,17 @@ try {
     assert.ok((await page.locator('#inspector').innerText()).includes('3D preview failed / text context retained'), 'UI refresh must not relabel a lost renderer as working');
     await page.locator('#register [data-select=shipment-031]').click();
     assert.ok((await page.locator('#inspector').innerText()).includes('3D preview failed / text context retained'), 'New preview surfaces must retain the failure');
-    assert.equal(await page.locator('#inspector [data-action=preview-motion]').isDisabled(), true);
+    assert.equal(await page.locator('[data-action=preview-motion]').count(), 0);
     assert.equal((await page.evaluate(() => window.cityFramework.getState().miniatures)).renders, lost.renders);
     await page.evaluate(() => window.cityFramework.dispose());
     report.checks.boundedBatchFallback = true; report.checks.contextLossExplicitlyStopsPreviews = true;
     report.expectedContextLossErrors = expectedErrors;
-  } finally { await boundedContext.close(); }
+  } finally { await bounded(() => boundedContext.close(), 'context-loss context cleanup'); }
+  await checkpoint();
+  await bounded(() => browser.close(), 'functional browser cleanup');
 
   for (const dpr of [1, 2]) for (const scenario of ['world-reverse-installation', 'route-simulation-keyframes', 'presentation-evidence-journey']) {
+    browser = await chromium.launch({ channel: 'msedge', headless: true });
     const perfContext = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: dpr });
     page = await perfContext.newPage(); observe(page);
     await page.goto(url); await page.waitForFunction(() => window.cityFramework?.ready);
@@ -1041,7 +1119,7 @@ try {
     if (scenario === 'route-simulation-keyframes') await page.locator('#context [data-action=simulation]').click();
     if (scenario === 'presentation-evidence-journey') await page.locator('#context [data-action=pause]').click();
     await page.waitForTimeout(1500);
-    const observation = await page.evaluate(async () => {
+    const observation = await bounded(() => page.evaluate(async () => {
       const before = window.cityFramework.getState(), intervals = [], start = performance.now();
       let last;
       await new Promise(resolve => {
@@ -1056,17 +1134,20 @@ try {
         viewport: [innerWidth, innerHeight], intervals, previewFrames: after.miniatures.frames.filter(frame => frame.at >= start),
         previewRenders: after.miniatures.renders - before.miniatures.renders, visiblePreviews: after.miniatures.visible,
         atlasRenders: after.worldMetrics.renders.filter(frame => frame.at >= start), errors: after.miniatures.errors };
-    });
+    }), `moving workload ${scenario} DPR${dpr}`);
     observation.scenario = scenario;
     const ordered = [...observation.intervals].sort((a, b) => a - b);
     observation.p95 = ordered[Math.ceil(ordered.length * .95) - 1]; observation.max = ordered.at(-1);
+    report.performance.push(observation);
+    await checkpoint();
     assert.ok(observation.previewRenders > 20 && observation.visiblePreviews >= (scenario === 'presentation-evidence-journey' ? 1 : 2), 'Performance observation must include actual animated geometry');
     if (scenario === 'route-simulation-keyframes') assert.ok(observation.atlasRenders.length > 20, 'Route performance observation must include a moving atlas as well as previews');
     if (scenario === 'presentation-evidence-journey') assert.equal(observation.atlasRenders.length, 0, 'Story workload must not render the hidden atlas');
     assert.deepEqual(observation.errors, []);
-    report.performance.push(observation);
-    await perfContext.close();
+    await bounded(() => perfContext.close(), `performance context cleanup ${scenario} DPR${dpr}`);
+    await bounded(() => browser.close(), `performance browser cleanup ${scenario} DPR${dpr}`);
   }
+  browser = await chromium.launch({ channel: 'msedge', headless: true });
   const videoContext = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1,
     recordVideo: { dir: path.join(output, 'video'), size: { width: 1920, height: 1080 } } });
   page = await videoContext.newPage(); observe(page);
@@ -1080,20 +1161,31 @@ try {
     if (index === 0) { await page.locator('#context [data-action=pause]').click(); await page.waitForTimeout(5000); }
     else await page.waitForTimeout(1800);
   }
-  const video = page.video(); await videoContext.close();
+  const video = page.video(); await bounded(() => videoContext.close(), 'video context cleanup');
   await video.saveAs(path.join(output, 'recovery-motion.webm'));
   await video.delete();
   assert.deepEqual(report.errors, []);
   report.status = 'PASS';
 } catch (error) {
   report.status = 'FAIL'; report.failure = error.stack;
+  await checkpoint();
   if (page && !page.isClosed()) {
-    await page.screenshot({ path: path.join(output, 'failure.png') });
-    report.state = await page.evaluate(() => window.cityFramework?.getState());
+    try {
+      await bounded(() => page.screenshot({ path: path.join(output, 'failure.png') }), 'failure screenshot');
+      report.state = await bounded(() => page.evaluate(() => window.cityFramework?.getState()), 'failure state');
+    } catch (diagnosticError) {
+      report.diagnosticFailure = diagnosticError.stack;
+    }
   }
   throw error;
 } finally {
+  try { await bounded(() => browser.close(), 'final browser cleanup'); }
+  catch (cleanupError) {
+    report.status = 'FAIL'; report.cleanupFailure = cleanupError.stack; process.exitCode = 1;
+  }
+  server.closeAllConnections();
+  await bounded(() => new Promise(resolve => server.close(resolve)), 'server cleanup');
+  report.cleanup = { browserClosed: !browser.isConnected(), serverClosed: !server.listening };
   await writeFile(path.join(output, 'preview-check.json'), JSON.stringify(report, null, 2) + '\n');
-  await browser.close(); await new Promise(resolve => server.close(resolve));
   console.log(JSON.stringify({ status: report.status, checks: report.checks, performance: report.performance.map(({ scenario, rendererDpr, p95, max }) => ({ scenario, rendererDpr, p95, max })), errors: report.errors }));
 }

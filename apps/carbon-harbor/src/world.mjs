@@ -1,4 +1,4 @@
-import { refineHeroVessel } from './hero-vessel.mjs';
+import { refineHeroVessel, applyVesselProfile } from './hero-vessel.mjs';
 import { toCreasedNormals } from './vendor/BufferGeometryUtils.js';
 import * as THREE from 'three';
 import { Line2 } from './vendor/lines/Line2.js';
@@ -6,15 +6,16 @@ import { LineGeometry } from './vendor/lines/LineGeometry.js';
 import { LineMaterial } from './vendor/lines/LineMaterial.js';
 import { interpolatePose } from './motion.mjs';
 import { portPlacement } from './spatial-geometry.mjs';
-import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_BEVEL, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, vesselWorkingFrame, vesselOutline } from './vessel-contract.mjs';
+import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_BEVEL, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, vesselWorkingFrame, vesselOutline, vesselProfileForShipment, vesselProfileForPort, vesselProfileContract } from './vessel-contract.mjs';
 import { entityContext } from './model.mjs';
 import { berthDetail } from './berth-detail.mjs';
 import { industrialLights } from './industrial-fixtures.mjs';
 import { projectedBoundsPixels, screenDetailTier } from './screen-detail.mjs';
 import { atlasTerrainMaterial } from './atlas-terrain-material.mjs';
+import regionalElevation from './elevation-regional-grid.json' with { type: 'json' };
 import { portLandmarks } from './port-landmarks.mjs';
 import { conveyorGalleries } from './conveyor-gallery.mjs';
-import { portProfile } from './port-profiles.mjs';
+import { portProfile, portSpatialProfile } from './port-profiles.mjs';
 import { bulkTerminalSite } from './bulk-terminal-site.mjs';
 import { containerTerminalSite } from './container-terminal-site.mjs';
 import { waterSurfaceMaterial } from './water-surface.mjs';
@@ -22,6 +23,17 @@ import { waterSurfaceMaterial } from './water-surface.mjs';
 const vector = values => new THREE.Vector3(...values);
 const pointToWorld = ([lon, lat], y = .25) => new THREE.Vector3(2 * (lon - 15), y, -2 * (lat - 36));
 const material = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: .8, ...extra });
+function disposeModelResources(model) {
+  const geometries = new Set(), materials = new Set();
+  model.traverse(object => {
+    if (object.isInstancedMesh) object.dispose();
+    if (object.geometry) geometries.add(object.geometry);
+    if (object.material) for (const mat of Array.isArray(object.material) ? object.material : [object.material]) materials.add(mat);
+  });
+  for (const geometry of geometries) geometry.dispose();
+  for (const mat of materials) mat.dispose();
+  return { geometryDisposed: geometries.size, materialDisposed: materials.size };
+}
 export function weatheredMaterial(color, { scale = 18, strength = .18, ...properties } = {}) {
   const mat = material(color, properties);
   mat.onBeforeCompile = shader => {
@@ -178,7 +190,8 @@ function vesselBridgeWindows(group, { cabin, glass, dark }, detail) {
   });
 }
 
-export function vessel(color = '#244452', { detail = true, loading = false } = {}) {
+export function vessel(color = '#244452', { detail = true, loading = false, profile } = {}) {
+  if (profile !== undefined && !detail) throw new Error('Profiled vessels require detailed geometry.');
   const group = new THREE.Group();
   const surface = detail ? weatheredMaterial : material;
   const hull = surface(color, { roughness: .42, metalness: .35 }), deck = surface('#728181', { roughness: .78 }), cabin = surface('#d6d8cf', { roughness: .55 }),
@@ -260,19 +273,19 @@ export function vessel(color = '#244452', { detail = true, loading = false } = {
   refineHeroVessel(group, { detail, loading });
   batchDetails(group);
   group.scale.fromArray(VESSEL_MODEL_SCALE); group.position.y = VESSEL_MODEL_LIFT;
-  const model = new THREE.Group(); model.add(group); return model;
+  const model = new THREE.Group(); model.add(group);
+  return profile === undefined ? model : applyVesselProfile(model, profile);
 }
 const paleMetal = () => material('#b0c2c4', { roughness: .38, metalness: .55 });
-function bulkLoader(group, placement, { pale, metal, copper, dark }, detail, vesselDetail = detail) {
+function bulkLoader(group, berth, { pale, metal, copper, dark }, detail, vesselDetail = detail) {
   for (const x of [.66, .94]) for (const z of [.17, .49]) {
     beam(group, [x, .15, z], [x, 1.49, z], .019, metal);
     beam(group, [.66, .24, z], [.94, 1.35, z], .008, copper);
   }
   cylinder(group, .17, .13, [.8, 1.49, .34], metal, detail ? 32 : 12);
-  const hatch = vector(vesselWorkingFrame(vesselDetail).receivingHatch).multiply(vector(VESSEL_MODEL_SCALE));
-  hatch.y += VESSEL_MODEL_LIFT;
-  hatch.applyAxisAngle(new THREE.Vector3(0, 1, 0), placement.boatRotation);
-  hatch.add(new THREE.Vector3(placement.berth[0], (WATER_LEVEL - VESSEL_DRAFT * placement.scale - .055) / placement.scale, placement.berth[1]));
+  berth.updateMatrix(); berth.children[0].updateMatrix();
+  const hatch = vector(vesselWorkingFrame(vesselDetail).receivingHatch)
+    .applyMatrix4(berth.children[0].matrix).applyMatrix4(berth.matrix);
   const outletBottom = hatch.y + .12, outletTop = .87, end = [hatch.x, outletTop, hatch.z];
   group.add(conveyorGalleries(THREE, [
     { from: [-1.02, .36, -.02], to: [.8, .36, -.02], width: .075 },
@@ -293,6 +306,7 @@ function bulkLoader(group, placement, { pale, metal, copper, dark }, detail, ves
   }
 }
 export function portModel(port, placement, { detail = true, vesselDetail = detail } = {}) {
+  placement = { ...placement, scale: placement.scale * portSpatialProfile(port.id).localScale };
   const profile = portProfile(port.id), isBulk = profile.kind === 'bulk';
   const surface = detail ? weatheredMaterial : (color, { scale, strength, ...properties } = {}) => material(color, properties);
   const group = new THREE.Group(), stone = surface('#9b9686', { roughness: .9, scale: 35, strength: .12 }), pale = surface('#b6b8b1', { roughness: .62, strength: .1 }),
@@ -315,10 +329,20 @@ export function portModel(port, placement, { detail = true, vesselDetail = detai
     detail, materialFactory: ({ color, ...properties }) => surface(color, properties),
   }) : containerTerminalSite(THREE, profile, { detail });
   site.userData.sitePortId = port.id; group.add(site);
-  if (isBulk) bulkLoader(group, placement, { pale, metal, copper, dark }, detail, vesselDetail);
-  const berth = vessel(undefined, { detail: vesselDetail, loading: isBulk });
+  const berthProfile = vesselProfileForPort(port.id).id;
+  const berth = vessel(undefined, { detail: vesselDetail, loading: isBulk, profile: vesselDetail ? berthProfile : undefined });
+  if (!vesselDetail) {
+    const contract = vesselProfileContract(berthProfile);
+    berth.children[0].scale.fromArray(contract.modelScale);
+    berth.children[0].position.y = contract.modelLift;
+    berth.userData.vesselProfile = {
+      profileId: contract.profileId, illustrative: true, qualification: contract.qualification, detail: false,
+      modelScale: contract.modelScale, modelLift: contract.modelLift,
+    };
+  }
   berth.position.set(placement.berth[0], (WATER_LEVEL - VESSEL_DRAFT * scale - group.position.y) / scale, placement.berth[1]);
   berth.rotation.y = placement.boatRotation; group.add(berth);
+  if (isBulk) bulkLoader(group, berth, { pale, metal, copper, dark }, detail, vesselDetail);
   if (['port-sines', 'port-barcelona', 'port-tangier', 'port-odesa'].includes(port.id))
     group.add(portLandmarks(THREE, port.id, { detail }));
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.65, .033, 8, 48), new THREE.MeshBasicMaterial({ color: '#55b8f0' }));
@@ -341,14 +365,16 @@ export function portModel(port, placement, { detail = true, vesselDetail = detai
   batchDetails(group);
   return group;
 }
-function terrain(data) {
+function terrain(data, detail) {
   const { positions, indices, coast: walls } = data;
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geometry.setIndex(new THREE.BufferAttribute(indices, 1)); geometry.computeVertexNormals();
-  const mat = atlasTerrainMaterial(THREE, SURFACE_NOISE);
+  const mat = detail ? atlasTerrainMaterial(THREE, SURFACE_NOISE, undefined, detail) : atlasTerrainMaterial(THREE, SURFACE_NOISE, regionalElevation);
   const mesh = new THREE.Mesh(geometry, mat);
-  mesh.receiveShadow = true;
+  // The regional shadow atlas cannot resolve these exaggerated slopes without
+  // broad self-shadow blobs. Keep geometric lighting and real port contact shadows.
+  mesh.receiveShadow = true; mesh.castShadow = false;
   const coastGeometry = new THREE.BufferGeometry();
   coastGeometry.setAttribute('position', new THREE.BufferAttribute(walls, 3)); coastGeometry.computeVertexNormals();
   const coast = new THREE.Mesh(coastGeometry, material('#7c755f', { side: THREE.DoubleSide })); coast.receiveShadow = true;
@@ -392,10 +418,10 @@ vec2 surfaceGradient(vec2 p) {
   }
   return gradient;
 }`;
-export function ocean(surfaceScale = 1) {
+export function ocean(surfaceScale = 1, { regional = false, detail } = {}) {
   const geometry = new THREE.PlaneGeometry(420, 300); geometry.rotateX(-Math.PI / 2);
   const time = { value: 0 };
-  const mat = waterSurfaceMaterial(THREE, SURFACE_NOISE, { surfaceScale, time });
+  const mat = waterSurfaceMaterial(THREE, SURFACE_NOISE, { surfaceScale, time, regional, ...(detail ? { detail } : {}) });
   const mesh = new THREE.Mesh(geometry, mat);
   mesh.position.y = WATER_LEVEL; mesh.receiveShadow = true; mesh.userData.time = time; return mesh;
 }
@@ -416,7 +442,7 @@ export function studioEnvironment(renderer) {
 }
 
 export class SpatialViewport {
-  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion }, waterways) {
+  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion }, waterways, terrainDetail = null) {
     this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion };
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color('#0a2639');
     this.scene.fog = new THREE.Fog('#193d50', 120, 260);
@@ -436,7 +462,16 @@ export class SpatialViewport {
     sun.shadow.bias = -.00015; sun.shadow.normalBias = .012; sun.shadow.radius = 2.5; this.scene.add(sun, sun.target);
     this.sun = sun; this.sunDirection = sun.position.clone().normalize();
     const placements = source.ports.map(port => portPlacement(port, land.polygons));
-    this.sea = ocean(3); this.land = terrain(terrainData); this.scene.add(this.sea, this.land);
+    let detail;
+    if (terrainDetail) {
+      const texture = new THREE.Texture(terrainDetail.image);
+      Object.assign(texture, { flipY: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter,
+        magFilter: THREE.LinearFilter, colorSpace: THREE.NoColorSpace,
+        anisotropy: Math.min(8, this.renderer.capabilities.getMaxAnisotropy()) });
+      texture.needsUpdate = true; this.terrainDetail = texture;
+      detail = { texture, bounds: terrainDetail.bounds };
+    }
+    this.sea = ocean(3, { regional: true, detail }); this.land = terrain(terrainData, detail); this.scene.add(this.sea, this.land);
     this.ports = source.ports.map((port, index) => portModel(port, placements[index], { detail: false })); this.scene.add(...this.ports);
     this.routes = new THREE.Group(); this.scene.add(this.routes); this.curves = new Map();
     this.scene.updateMatrixWorld(true);
@@ -474,7 +509,8 @@ export class SpatialViewport {
       directions.visible = false; line.add(directions); line.userData.directionMarkers = directions;
       line.computeLineDistances(); line.userData.routeId = route.id; this.routes.add(line);
     }
-    this.ship = vessel('#3d5d66'); this.ship.scale.setScalar(1.25); this.ship.userData.entityId = 'shipment-026'; this.scene.add(this.ship);
+    this.ship = new THREE.Group(); this.ship.scale.setScalar(1.25); this.ship.userData.entityId = 'shipment-026'; this.scene.add(this.ship);
+    this.shipBody = vessel('#3d5d66', { profile: vesselProfileForShipment('shipment-026').id }); this.ship.add(this.shipBody);
     this.halo = new THREE.Mesh(new THREE.TorusGeometry(.72, .035, 8, 48), new THREE.MeshBasicMaterial({ color: '#d99858' }));
     this.halo.rotation.x = Math.PI / 2; this.halo.position.y = .36; this.ship.add(this.halo);
     this.ship.visible = false;
@@ -598,6 +634,13 @@ export class SpatialViewport {
   }
   setContext({ mode, timeline, paused, time, layer, selectedId }) {
     const context = entityContext(this.source, selectedId), ship = context.shipment ?? (context.linkedShipments.length === 1 ? context.linkedShipments[0] : null);
+    if (ship && this.shipBody.userData.vesselProfile.profileId !== vesselProfileForShipment(ship.id).id) {
+      const body = vessel('#3d5d66', { profile: vesselProfileForShipment(ship.id).id });
+      this.ship.remove(this.shipBody);
+      const released = disposeModelResources(this.shipBody);
+      this.metrics.geometryDisposed += released.geometryDisposed; this.metrics.materialDisposed += released.materialDisposed;
+      this.shipBody = body; this.ship.add(body);
+    }
     this.simulationCurve = ship ? this.curves.get(ship.routeId) : null;
     this.ship.userData.entityId = ship?.id ?? null;
     this.time = time; this.paused = paused;
@@ -621,7 +664,7 @@ export class SpatialViewport {
       const tier = screenDetailTier(pixels, reset ? 'coarse' : levels.tier);
       if (tier !== levels.tier) {
         if (tier === 'detail' && !levels.detail) {
-          levels.detail = portModel(this.source.ports[index], this.metrics.portModels[index], { detail: true, vesselDetail: false });
+          levels.detail = portModel(this.source.ports[index], this.metrics.portModels[index], { detail: true, vesselDetail: true });
           levels.detail.userData.ring.material.color.copy(levels.coarse.userData.ring.material.color);
           this.scene.add(levels.detail); this.metrics.portDetail.allocations++;
         }
@@ -674,11 +717,10 @@ export class SpatialViewport {
     if (this.raf) cancelAnimationFrame(this.raf);
     this.raf = null; this.metrics.rafActive = false; this.resizeObserver.disconnect();
     for (const remove of this.listeners) { remove(); this.metrics.listeners--; }
-    const geometries = new Set(), materials = new Set();
-    this.scene.traverse(object => { if (object.isInstancedMesh) object.dispose(); if (object.geometry) geometries.add(object.geometry); if (object.material) for (const mat of Array.isArray(object.material) ? object.material : [object.material]) materials.add(mat); });
-    for (const geometry of geometries) { geometry.dispose(); this.metrics.geometryDisposed++; }
-    for (const mat of materials) { mat.dispose(); this.metrics.materialDisposed++; }
+    const released = disposeModelResources(this.scene);
+    this.metrics.geometryDisposed += released.geometryDisposed; this.metrics.materialDisposed += released.materialDisposed;
     this.sun.shadow.dispose();
+    this.terrainDetail?.dispose(); this.terrainDetail = null;
     this.environment.dispose(); this.scene.environment = null;
     this.renderer.dispose(); this.metrics.rendererDisposed = true; this.disposed = true;
   }

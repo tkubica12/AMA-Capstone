@@ -55,6 +55,27 @@ test("early planned prompts are not misrepresented as retained request prompts",
     assert.equal(asset("finance-after").promptProvenance, "exact-per-attempt-prompt");
 });
 
+test("visual progress sequences resolve to evidence and cover twenty distinct use cases", async () => {
+    const plan = JSON.parse(await readFile(join(root, "behind-the-build", "story",
+        "design-progress-sequences.json"), "utf8"));
+    assert.equal(plan.assetSnapshotId, snapshot.snapshotId);
+    assert.equal(plan.status, "editorial-plan-not-rendered");
+    for (const sequence of plan.sequences) {
+        assert(sequence.steps.length >= 2);
+        for (const step of sequence.steps) {
+            asset(step.asset);
+            assert(step.caption.length > 0);
+        }
+    }
+    const milestones = plan.sequences.find((sequence) => sequence.id === "primary-interface-milestones");
+    assert.deepEqual(milestones.steps.map((step) => asset(step.asset).roundNumber), [1, 2, 3, 4, 5]);
+    const coverage = plan.sequences.find((sequence) => sequence.id === "one-direction-many-jobs");
+    const numbers = coverage.groups.flatMap((group) => group.materialNumbers).sort((a, b) => a - b);
+    assert.deepEqual(numbers, Array.from({ length: 20 }, (_, index) => index + 1));
+    assert.equal(plan.implementationSequence.baselineStatus, "pre-cycle-unvalidated");
+    assert.deepEqual(plan.implementationSequence.futureCycleAssets, []);
+});
+
 test("every editorial derivative matches its recorded source and JPEG hash", async () => {
     const provenance = JSON.parse(await readFile(join(directory, "previews", "provenance.json"), "utf8"));
     assert.equal(provenance.previews.length, 43);

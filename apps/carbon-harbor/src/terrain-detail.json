@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "version": "terrain-detail-v1",
+  "file": "terrain-detail.png",
+  "sha256": "b3a56423a84bb533f28be32e76559bd0360fe7a02cd338b5799fef86b17f2f84",
+  "width": 4096,
+  "height": 3277,
+  "bounds": [
+    -30.0,
+    0.0,
+    60.0,
+    72.00439453125
+  ],
+  "rowOrder": "north-to-south image; sample with v = (lat - south) / (north - south)",
+  "channels": {
+    "r": "world normal x * 0.5 + 0.5 (east)",
+    "g": "world normal z * 0.5 + 0.5 (south); y = sqrt(1 - x^2 - z^2)",
+    "b": "elevation code = 0.5 + 0.5 * sign(m) * sqrt(min(|m|, codeRangeMetres) / codeRangeMetres)"
+  },
+  "codeRangeMetres": 6000.0,
+  "normalExaggeration": 4.0,
+  "sources": {
+    "base": {
+      "zoom": 5,
+      "tiles": 99,
+      "provenance": "implementation/recovery/20261005-elevation/experiments/source-elevation/provenance.json",
+      "provenanceSha256": "1ef81c429cef5cbfc7891d47cec8ee42c993a6abfa673f13fafb3aaacbcd8e87"
+    },
+    "regional": {
+      "zoom": 7,
+      "tiles": 308,
+      "provenance": "implementation/recovery/20261005-regional-relief/experiments/regional-data/provenance.json",
+      "provenanceSha256": "0010578d466f434215d4821431089b6a7d00ff1d354f7dde19a5166100b693ae",
+      "blendDegrees": 1.0
+    }
+  },
+  "illustrativeDetail": {
+    "seed": 20261008,
+    "method": "Five-octave ridged fractal noise added to land normals only; amplitude 0.22 x measured local relief (9-pixel window), capped at 180 m, +35% outside regional coverage.",
+    "qualification": "User-directed illustrative terrain detail (2026-10-08). Measured elevation anchors ridges, coasts and seafloor depth; added ridges are invented craft, not survey, navigation or engineering data."
+  },
+  "attribution": [
+    "Mapzen Terrain Tiles",
+    "SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.",
+    "Global ETOPO1 terrain data: DOC/NOAA/NESDIS/NCEI. Not endorsed by source agencies."
+  ]
+}

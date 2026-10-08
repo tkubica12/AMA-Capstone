@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { vessel, portModel, ocean, studioEnvironment } from './world.mjs';
-import { WATER_LEVEL, VESSEL_DRAFT } from './vessel-contract.mjs';
+import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_PREVIEW_ENVELOPE, vesselProfileForShipment } from './vessel-contract.mjs';
 import { terminalGround } from './terminal-ground.mjs';
 import { packPreviewTiles } from './preview-layout.mjs';
 import { waterReflection } from './water-reflection.mjs';
 import { previewCameraMotion } from './motion.mjs';
 import { portPreviewEnvelope } from './preview-envelope.mjs';
+import { portSpatialProfile } from './port-profiles.mjs';
 
 function release(scene) {
   const geometries = new Set(), materials = new Set();
@@ -72,7 +73,7 @@ export class MiniatureViews {
     if (kind === 'vessel') {
       const ship = this.source.syntheticFixtures.shipments.find(ship => ship.id === id);
       if (!ship) throw new Error(`Unknown miniature shipment ${id}`);
-      model = vessel(ship.id === 'shipment-031' ? '#465d60' : '#244452');
+      model = vessel(ship.id === 'shipment-031' ? '#465d60' : '#244452', { detail: true, profile: vesselProfileForShipment(ship.id).id });
       model.position.y = WATER_LEVEL - VESSEL_DRAFT;
     } else if (kind === 'port') {
       const index = this.source.ports.findIndex(port => port.id === id);
@@ -80,11 +81,17 @@ export class MiniatureViews {
       if (!this.placements[index]) throw new Error(`Missing miniature berth placement ${id}`);
       model = portModel({ ...this.source.ports[index], position: [0, 0, 0] }, { ...this.placements[index], scale: 1, rotation: 0 });
       model.userData.ring.visible = false;
-      scene.add(terminalGround(id));
+      const ground = terminalGround(id), scale = portSpatialProfile(id).localScale;
+      ground.scale.setScalar(scale); ground.position.y = .055 * (1 - scale);
+      scene.add(ground);
     } else throw new Error(`Unknown miniature kind ${kind}`);
     const water = ocean(); scene.add(model, water); scene.updateMatrixWorld(true);
     const actualBounds = new THREE.Box3().setFromObject(model);
-    const bounds = kind === 'port' ? portPreviewEnvelope(THREE, id, actualBounds) : actualBounds;
+    const bounds = kind === 'port' ? portPreviewEnvelope(THREE, id, actualBounds)
+      : new THREE.Box3(new THREE.Vector3(...VESSEL_PREVIEW_ENVELOPE.min), new THREE.Vector3(...VESSEL_PREVIEW_ENVELOPE.max));
+    if (kind === 'vessel' && !bounds.clone().expandByScalar(1e-6).containsBox(actualBounds)) {
+      throw new Error(`Vessel illustration ${id} exceeds its shared preview envelope`);
+    }
     const sphere = bounds.getBoundingSphere(new THREE.Sphere());
     const corners = [];
     for (const x of [bounds.min.x, bounds.max.x]) for (const y of [bounds.min.y, bounds.max.y]) for (const z of [bounds.min.z, bounds.max.z]) corners.push(new THREE.Vector3(x, y, z));
@@ -101,7 +108,7 @@ export class MiniatureViews {
     }
     for (const canvas of canvases) {
       const figure = canvas.closest('[data-model-preview]'), status = figure.querySelector('[data-preview-status]');
-      if (!this.available) { status.textContent = this.metrics.errors.length ? '3D preview failed / text context retained' : '3D unavailable / text context retained'; figure.querySelector('button')?.setAttribute('disabled', ''); continue; }
+      if (!this.available) { status.textContent = this.metrics.errors.length ? '3D preview failed / text context retained' : '3D unavailable / text context retained'; continue; }
       if (this.entries.has(canvas)) continue;
       const context = canvas.getContext('2d');
       if (!context) throw new Error('Miniature canvas could not create its display context');
@@ -109,11 +116,8 @@ export class MiniatureViews {
       this.observer.observe(canvas); this.resizeObserver.observe(canvas);
     }
     for (const entry of this.entries.values()) {
-      entry.status.textContent = !this.available ? '3D preview failed / text context retained' : this.reduced ? 'Motion reduced / real 3D' : this.motionPaused ? 'Camera paused / real 3D' : 'Slow camera / real 3D';
+      entry.status.textContent = !this.available ? '3D preview failed / text context retained' : this.reduced ? 'Motion reduced / real 3D' : this.motionPaused ? 'Camera paused / real 3D' : 'Orbiting camera / real 3D';
       entry.dirty = true;
-    }
-    for (const button of root.querySelectorAll('[data-action=preview-motion]')) {
-      button.textContent = this.paused ? 'Play camera' : 'Pause camera'; button.setAttribute('aria-pressed', String(this.paused)); button.disabled = this.reduced || !this.available;
     }
     this.last = null; this.wake();
   }
@@ -129,7 +133,6 @@ export class MiniatureViews {
     this.available = false; this.stop(); this.metrics.errors.push(error.message);
     for (const entry of this.entries.values()) {
       entry.status.textContent = '3D preview failed / text context retained';
-      entry.figure.querySelector('button')?.setAttribute('disabled', '');
     }
     this.onError(error);
   }
@@ -160,12 +163,15 @@ export class MiniatureViews {
           if (!moving && !entry.dirty) continue;
           const { canvas } = entry, rig = this.sceneFor(canvas.dataset.modelKind, canvas.dataset.modelId);
           const harbor = canvas.dataset.modelKind === 'port' && canvas.dataset.modelFraming === 'harbor';
+          const icon = canvas.dataset.modelKind === 'vessel' && canvas.dataset.modelFraming === 'icon';
+          const baseTheta = harbor ? -.55 : icon ? vesselProfileForShipment(canvas.dataset.modelId).iconAzimuth : -.9;
           if (rig.camera.view?.enabled) rig.camera.clearViewOffset();
           rig.camera.aspect = width / height; rig.camera.zoom = 1; rig.camera.updateProjectionMatrix();
           const fov = THREE.MathUtils.degToRad(rig.camera.fov);
           const halfAngle = Math.atan(Math.tan(fov / 2) * Math.min(1, rig.camera.aspect));
           const distance = rig.radius / Math.sin(halfAngle) * 1.04;
-          const { theta, zoomFactor } = previewCameraMotion(this.time, harbor);
+          if (icon && !Number.isFinite(baseTheta)) throw new Error(`Missing vessel icon angle for ${canvas.dataset.modelId}`);
+          const { theta, zoomFactor } = previewCameraMotion(this.time, harbor, baseTheta);
           const elevation = harbor ? .32 : .54, horizontal = harbor ? Math.sqrt(1 - elevation ** 2) : .84;
           rig.camera.position.copy(rig.target).add(new THREE.Vector3(Math.sin(theta) * distance * horizontal, distance * elevation, Math.cos(theta) * distance * horizontal));
           rig.camera.lookAt(rig.target); rig.camera.updateMatrixWorld();
@@ -175,7 +181,7 @@ export class MiniatureViews {
           rig.camera.zoom = fitZoom * zoomFactor;
           if (harbor) rig.camera.setViewOffset(width, height, -width * .19, -height * .05, width, height);
           else rig.camera.updateProjectionMatrix();
-          entry.camera = { kind: canvas.dataset.modelKind, id: canvas.dataset.modelId, framing: harbor ? 'harbor' : 'inset',
+          entry.camera = { kind: canvas.dataset.modelKind, id: canvas.dataset.modelId, framing: harbor ? 'harbor' : icon ? 'icon' : 'inset', baseTheta,
             position: rig.camera.position.toArray(), target: rig.target.toArray(), zoom: rig.camera.zoom, fitZoom, zoomFactor, fov: rig.camera.fov,
             aspect: rig.camera.aspect, view: rig.camera.view?.enabled ? { ...rig.camera.view } : null, time: this.time };
           rig.water.userData.time.value = this.time;

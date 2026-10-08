@@ -1,3 +1,5 @@
+import { portSpatialProfile } from './port-profile-spatial.mjs';
+
 const CLEARANCE = .2;
 const CUT_PADDING = .00002;
 const MAX_TRIANGLES = 12000;
@@ -6,8 +8,9 @@ const FACE_TOLERANCE = .004;
 const MAX_RISE = .22;
 const LIMITS = Object.freeze({ minX: -19, maxX: 19, minZ: -24, maxZ: -4.4 });
 
-function designs() {
-  return [
+function designs(portId) {
+  if (portId === 'port-ain-sokhna') return [];
+  const bands = [
     { id: 'western-weathered-bench', patches: [
       { center: [-15.45, -18.35], radius: [2.35, 1.35], angle: .28, rise: .17 },
       { center: [-10.65, -18.75], radius: [1.55, 1.2], angle: -.38, rise: .19 },
@@ -27,15 +30,32 @@ function designs() {
       { center: [12.65, -12.9], radius: [2.25, 1.3], angle: -.22, rise: .18 },
     ] },
   ];
+  if (!portId) return bands;
+  if (portId === 'port-odesa') {
+    bands[0].patches = [{ center: [-12, -8.8], radius: [3.4, .75], angle: -.08, rise: .05 }];
+    bands[1].patches = [{ center: [10, -18], radius: [3.6, 1.05], angle: .12, rise: .045 }];
+    bands[2].patches = [{ center: [-3, -12.5], radius: [3.6, 1.5], angle: -.05, rise: .035 }];
+  } else if (portId === 'port-barcelona') {
+    for (const band of bands) band.patches = band.patches.filter(patch => patch.center[0] < -4);
+  } else if (portId === 'port-sines') {
+    for (const band of bands) {
+      band.patches = band.patches.filter(patch => patch.center[0] < 7);
+      for (const patch of band.patches) patch.rise *= .65;
+    }
+  } else if (portId === 'port-tangier') {
+    for (const band of bands) band.patches = band.patches.filter(patch => Math.abs(patch.center[0]) > 4);
+  }
+  return bands.filter(band => band.patches.length);
 }
 
 function optionsFor(THREE, options) {
   for (const name of ['Group', 'BufferGeometry', 'Float32BufferAttribute', 'MeshStandardMaterial', 'Mesh'])
     if (typeof THREE?.[name] !== 'function') throw new TypeError(`THREE.${name} is required`);
   if (!options || typeof options !== 'object' || Array.isArray(options) ||
-      Reflect.ownKeys(options).some(key => !['detail', 'dry', 'heightAt', 'excludedRects'].includes(key)))
+      Reflect.ownKeys(options).some(key => !['detail', 'dry', 'heightAt', 'excludedRects', 'portId'].includes(key)))
     throw new TypeError('Invalid terminal landscape options');
-  const { detail = true, dry = true, heightAt, excludedRects = [] } = options;
+  const { detail = true, dry = true, heightAt, excludedRects = [], portId } = options;
+  if (portId !== undefined) portSpatialProfile(portId);
   if (typeof detail !== 'boolean' || typeof dry !== 'boolean' || typeof heightAt !== 'function' ||
       !Array.isArray(excludedRects))
     throw new TypeError('Landscape needs boolean detail/dry, heightAt and an excludedRects array');
@@ -60,7 +80,7 @@ function optionsFor(THREE, options) {
       value + CLEARANCE + CUT_PADDING))),
   })).filter(rect => rect.min[0] < LIMITS.maxX && rect.max[0] > LIMITS.minX &&
     rect.min[1] < LIMITS.maxZ && rect.max[1] > LIMITS.minZ);
-  return { detail, dry, heightAt, rects, cuts };
+  return { detail, dry, heightAt, rects, cuts, portId };
 }
 
 const interpolate = (a, b, fraction) => a.map((value, index) => value + (b[index] - value) * fraction);
@@ -101,8 +121,8 @@ function subtractRectangle(polygon, rect) {
   });
 }
 
-function makePlan(detail, cuts) {
-  const bands = designs(), triangles = [];
+function makePlan(detail, cuts, portId) {
+  const bands = designs(portId), triangles = [];
   const outline = [.94, .78, 1.02, .9, .61, .98, .84, 1, .72, .94, .68, 1.03];
   bands.forEach((band, bandIndex) => {
     band.nodes = band.patches.map(patch => [...patch.center, patch.radius[1]]);
@@ -342,8 +362,8 @@ function samplePlan(plan, heightAt, cuts) {
  * No GPU/native-resolution/temporal quality is established by this factory.
  */
 export function terminalLandscapeBands(THREE, options = {}) {
-  const { detail, dry, heightAt, rects, cuts } = optionsFor(THREE, options);
-  const plan = makePlan(detail, cuts);
+  const { detail, dry, heightAt, rects, cuts, portId } = optionsFor(THREE, options);
+  const plan = makePlan(detail, cuts, portId);
   const sampled = samplePlan(plan, heightAt, cuts);
   const resources = [], palette = dry ?
     { rock: '#918064', soil: '#8c795e', groundcover: '#88775c' } :

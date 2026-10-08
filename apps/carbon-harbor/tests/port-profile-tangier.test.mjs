@@ -89,7 +89,7 @@ test('clearance probe catches real overlap without treating inclined-part air as
 test('exports only the exact container profile schema and preserves Tangier building ownership', () => {
   assert.deepEqual(keys(profileModule), ['PORT_PROFILE']);
   assert.deepEqual(keys(PORT_PROFILE), ['container', 'identity', 'kind', 'palette', 'portId', 'schemaVersion']);
-  assert.equal(PORT_PROFILE.schemaVersion, 2);
+  assert.equal(PORT_PROFILE.schemaVersion, 3);
   assert.equal(PORT_PROFILE.portId, 'port-tangier');
   assert.equal(PORT_PROFILE.kind, 'container');
   assert.equal(PORT_PROFILE.container.buildingId, PORT_PROFILE.portId);
@@ -97,13 +97,13 @@ test('exports only the exact container profile schema and preserves Tangier buil
   assert.deepEqual(keys(PORT_PROFILE.container), ['buildingId', 'layout', 'siloHeights', 'stackColors', 'stackHeights']);
   assert.deepEqual(keys(PORT_PROFILE.container.layout), ['craneXs', 'stacks']);
   assert.equal(PORT_PROFILE.identity,
-    'Illustrative stepped loading sheds behind asymmetric freight banks and closely paired cranes');
+    'Illustrative compact stepped loading sheds, one western gantry and an open eastern apron');
   assert.ok(PORT_PROFILE.identity.length < 120);
-  assert.equal(PORT_PROFILE.container.siloHeights.length, 3);
-  assert.equal(PORT_PROFILE.container.stackHeights.length, 6);
-  assert.equal(PORT_PROFILE.container.stackColors.length, 6);
-  assert.equal(PORT_PROFILE.container.layout.stacks.length, 6);
-  assert.equal(PORT_PROFILE.container.layout.craneXs.length, 2);
+  assert.equal(PORT_PROFILE.container.siloHeights.length, 2);
+  assert.equal(PORT_PROFILE.container.stackHeights.length, 4);
+  assert.equal(PORT_PROFILE.container.stackColors.length, 4);
+  assert.equal(PORT_PROFILE.container.layout.stacks.length, 4);
+  assert.equal(PORT_PROFILE.container.layout.craneXs.length, 1);
   assert.equal(validatePortProfile(PORT_PROFILE), PORT_PROFILE);
 });
 
@@ -139,7 +139,7 @@ test('mutation attempts fail at every object and array depth without changing ex
     }
     if (Array.isArray(value)) {
       assert.throws(() => value.push(value[0]), TypeError, path);
-      assert.throws(() => value.reverse(), TypeError, path);
+      if (value.length > 1) assert.throws(() => value.reverse(), TypeError, path);
       assert.throws(() => value.splice(0, 1), TypeError, path);
     }
   });
@@ -153,39 +153,36 @@ test('mutation attempts fail at every object and array depth without changing ex
   assert.equal(JSON.stringify(PORT_PROFILE), before);
 });
 
-test('thirteen containers retain unequal banks with only the western gantry bay above the shed eaves', () => {
+test('ten containers and two auxiliary silos leave an open eastern apron without flattening the freight silhouette', () => {
   const { siloHeights, stackHeights, layout: { stacks } } = PORT_PROFILE.container;
-  assert.deepEqual(siloHeights, [.84, .72, .66]);
-  assert.deepEqual(stackHeights, [2, 3, 2, 2, 2, 2]);
+  assert.deepEqual(siloHeights, [.84, .66]);
+  assert.deepEqual(stackHeights, [2, 3, 2, 3]);
   for (const height of siloHeights) assert.ok(Number.isFinite(height) && height >= .65 && height <= 1.085);
   for (const count of stackHeights) assert.ok(Number.isInteger(count) && count >= 1 && count <= 3);
-  assert.ok(siloHeights[0] > siloHeights[1] && siloHeights[1] > siloHeights[2]);
+  assert.ok(siloHeights[0] > siloHeights[1]);
   assert.ok(Math.max(...siloHeights) - Math.min(...siloHeights) >= .15);
   assert.ok(.14 + Math.max(...siloHeights) < 1.14, 'silo hatch tops stay below the lighthouse gallery');
   const total = stackHeights.reduce((sum, height) => sum + height, 0);
-  assert.equal(total, 13);
-  assert.ok(total >= 13 && total <= 17, 'substantial freight mass, not the rejected nine low boxes');
+  assert.equal(total, 10);
   assert.equal(stackHeights.filter(height => height === 1).length, 0);
-  assert.equal(stackHeights.filter(height => height === 2).length, 5);
-  assert.equal(stackHeights.filter(height => height === 3).length, 1);
+  assert.equal(stackHeights.filter(height => height === 2).length, 2);
+  assert.equal(stackHeights.filter(height => height === 3).length, 2);
   assert.notDeepEqual(stackHeights, [...stackHeights].reverse(), 'not a mirrored transit-yard pattern');
-  assert.notDeepEqual(stackHeights.slice(0, 3), stackHeights.slice(3), 'not a repeated three-column pattern');
-  assert.equal(stacks.filter(([x]) => x < 0).length, 4, 'unequal four/two banks rather than ordered three/three');
-  assert.equal(stackHeights.slice(0, 4).reduce((sum, height) => sum + height), 9);
-  assert.equal(stackHeights.slice(4).reduce((sum, height) => sum + height), 4);
-  assert.ok(.14 + stackHeights[3] * .16 < .47, 'central column stays below the lower shed eave');
+  assert.equal(stacks.filter(([x]) => x < 0).length, 3, 'three western columns and one isolated eastern bank');
+  assert.equal(stackHeights.slice(0, 3).reduce((sum, height) => sum + height), 7);
+  assert.equal(stackHeights[3], 3);
   for (const [index, count] of stackHeights.entries()) {
     if (index === 1) {
       assert.equal(stacks[index][0], PORT_PROFILE.container.layout.craneXs[0],
         'the one tall column is centered inside the western gantry, not beside its supports');
-    } else assert.ok(.14 + count * .16 < .47, 'outer freight stays below both shed eaves');
+    } else if (index !== 3) assert.ok(.14 + count * .16 < .47, 'outer western freight stays below shed eaves');
   }
 });
 
-test('layout has exact finite bounded coordinates, staggered banks, a real aisle and closely paired cranes', () => {
+test('layout has exact finite bounded coordinates, separated banks, a wide aisle and one western crane', () => {
   const { stacks, craneXs } = PORT_PROFILE.container.layout;
-  assert.deepEqual(stacks, [[-1.30, .14], [-.80, .16], [-.35, .14], [-.02, .16], [.65, .14], [1.10, .16]]);
-  assert.deepEqual(craneXs, [-.80, .65]);
+  assert.deepEqual(stacks, [[-1.30, .14], [-.80, .16], [-.35, .14], [.65, .14]]);
+  assert.deepEqual(craneXs, [-.80]);
   for (const [index, center] of stacks.entries()) {
     assert.equal(center.length, 2);
     const [x, z] = center;
@@ -201,18 +198,16 @@ test('layout has exact finite bounded coordinates, staggered banks, a real aisle
   assert.ok(stacks.every(([, z]) => z - .18 >= -.04 - EPSILON),
     'all freight moves forward from the shed frontage, not only its taller columns');
   for (const x of craneXs) assert.ok(Number.isFinite(x) && x >= -1.10 && x <= 1.10);
-  assert.ok(craneXs[0] < craneXs[1]);
-  assert.ok(craneXs[1] - craneXs[0] >= 1.35);
-  assert.ok(craneXs[1] - craneXs[0] < 1.50, 'closer than the previous 1.90 crane rhythm');
-  const bankGap = stacks[4][0] - stacks[3][0] - .23;
-  assert.ok(Math.abs(bankGap - .44) < EPSILON, 'wide operational break between unequal freight banks');
-  assert.ok(stacks[1][1] > stacks[0][1] && stacks[2][1] < stacks[1][1] && stacks[3][1] > stacks[2][1]);
+  assert.equal(craneXs.length, 1);
+  const bankGap = stacks[3][0] - stacks[2][0] - .23;
+  assert.ok(Math.abs(bankGap - .77) < EPSILON, 'wide operational break between unequal freight banks');
+  assert.ok(stacks[1][1] > stacks[0][1] && stacks[2][1] < stacks[1][1]);
 });
 
 test('freight uses three repeated contrasting finishes while preserving the building palette', () => {
   const { palette, container: { stackColors } } = PORT_PROFILE;
   assert.deepEqual(palette, { wall: '#b5b2a4', roof: '#6b7b7c', metal: '#53686d', accent: '#957d60' });
-  assert.deepEqual(stackColors, ['#426f7c', '#b07a49', '#426f7c', '#c3bba4', '#b07a49', '#c3bba4']);
+  assert.deepEqual(stackColors, ['#426f7c', '#b07a49', '#426f7c', '#c3bba4']);
   for (const color of [...Object.values(palette), ...stackColors]) {
     assert.match(color, /^#[0-9a-f]{6}$/);
     const channels = color.slice(1).match(/../g).map(value => Number.parseInt(value, 16));
@@ -221,14 +216,14 @@ test('freight uses three repeated contrasting finishes while preserving the buil
   }
   assert.equal(new Set(stackColors).size, 3);
   const unique = [...new Set(stackColors)];
-  for (const color of unique) assert.equal(stackColors.filter(value => value === color).length, 2);
+  assert.equal(stackColors.filter(value => value === '#426f7c').length, 2);
   const luma = color => color.slice(1).match(/../g).map(value => Number.parseInt(value, 16))
     .reduce((sum, value, index) => sum + value * [.2126, .7152, .0722][index], 0);
   for (const [index, color] of unique.entries()) for (const other of unique.slice(index + 1))
     assert.ok(Math.abs(luma(color) - luma(other)) > 25, 'freight finishes separate in value as well as hue');
 });
 
-test('v2 recipe clears real CPU parts and preserves rear identity, support and crane interfaces in both detail tiers', () => {
+test('v3 recipe clears real CPU parts and preserves rear identity, support and crane interfaces in both detail tiers', () => {
   // Direct factory adaptation verifies this recipe independently of the parallel
   // shared-consumer changes; it is not integrated render or visibility approval.
   const { siloHeights, stackHeights, stackColors, buildingId, layout } = PORT_PROFILE.container;
@@ -277,7 +272,7 @@ test('v2 recipe clears real CPU parts and preserves rear identity, support and c
       assert.ok(Math.abs(cargoBounds.min.y - .14) < EPSILON);
       assert.ok(Math.abs(cargoBounds.max.y - .62) < EPSILON);
       assert.ok(Math.abs(cargoBounds.min.x - (-1.415)) < EPSILON);
-      assert.ok(Math.abs(cargoBounds.max.x - 1.215) < EPSILON);
+      assert.ok(Math.abs(cargoBounds.max.x - .765) < EPSILON);
       assert.ok(Math.abs(cargoBounds.min.z - (-.04)) < EPSILON);
       assert.ok(Math.abs(cargoBounds.max.z - .34) < EPSILON);
       assert.ok(Math.abs(bounds(lighthouse).max.y - 1.49) < EPSILON);
@@ -286,7 +281,7 @@ test('v2 recipe clears real CPU parts and preserves rear identity, support and c
       const rearParts = [silos, buildings, lighthouse].flatMap(partBounds);
       const craneParts = partBounds(cranes);
       const runningHeads = craneParts.filter(({ part }) => part?.role === 'running-head');
-      assert.equal(runningHeads.length, 4);
+      assert.equal(runningHeads.length, 2);
       for (const { box, part } of runningHeads) {
         const center = box.getCenter(new THREE.Vector3());
         assert.ok(Math.abs(Math.abs(center.x - layout.craneXs[part.fixtureIndex]) - .268) < EPSILON);
@@ -337,7 +332,7 @@ test('v2 recipe clears real CPU parts and preserves rear identity, support and c
           }
         }
       }
-      assert.equal(fixtureIndex, 13);
+      assert.equal(fixtureIndex, 10);
     } finally {
       groups.forEach(dispose);
     }

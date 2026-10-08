@@ -50,16 +50,18 @@ function bulkLayout(layout, count) {
   range(layout.officeZ[0], .26, .46, 'West office Z');
   range(layout.officeZ[1], -.38, -.25, 'East office Z');
 }
-function containerLayout(layout) {
+function containerLayout(layout, count = 6, variable = false) {
   fields(layout, ['stacks', 'craneXs'], 'Container layout');
-  positions(layout.stacks, 6, [-1.30, 1.10], [-.32, .16], 'Stack positions');
-  for (let index = 0; index < 6; index++) for (let other = 0; other < index; other++) {
+  positions(layout.stacks, count, [-1.30, 1.10], [-.32, .16], 'Stack positions');
+  for (let index = 0; index < count; index++) for (let other = 0; other < index; other++) {
     const [x, z] = layout.stacks[index], [otherX, otherZ] = layout.stacks[other];
     if (Math.abs(x - otherX) + 1e-12 < .29 && Math.abs(z - otherZ) + 1e-12 < .42)
       throw new RangeError('Stack footprints require at least .06 clearance');
   }
-  values(layout.craneXs, 2, (value, label) => range(value, -1.10, 1.10, label), 'Crane X');
-  if (layout.craneXs[1] - layout.craneXs[0] + 1e-12 < 1.35)
+  const cranes = variable && Array.isArray(layout.craneXs) ? layout.craneXs.length : 2;
+  if (cranes !== 1 && cranes !== 2) throw new RangeError('Container layout requires one or two cranes');
+  values(layout.craneXs, cranes, (value, label) => range(value, -1.10, 1.10, label), 'Crane X');
+  if (cranes === 2 && layout.craneXs[1] - layout.craneXs[0] + 1e-12 < 1.35)
     throw new RangeError('Crane X positions must be ordered with at least 1.35 separation');
 }
 export function validatePortProfile(profile) {
@@ -68,7 +70,8 @@ export function validatePortProfile(profile) {
       !Object.hasOwn(KINDS, portId.value)) throw new TypeError('Unknown port profile');
   const kind = KINDS[portId.value];
   fields(profile, ['schemaVersion', 'portId', 'kind', 'identity', 'palette', kind], 'Port profile');
-  if (![1, 2].includes(profile.schemaVersion) || profile.kind !== kind || typeof profile.identity !== 'string' || !profile.identity.trim())
+  if (![1, 2, 3].includes(profile.schemaVersion) || (profile.schemaVersion === 3 && kind !== 'container') ||
+      profile.kind !== kind || typeof profile.identity !== 'string' || !profile.identity.trim())
     throw new TypeError('Invalid port profile version, kind or identity');
   fields(profile.palette, ['wall', 'roof', 'metal', 'accent'], 'Port palette');
   for (const [key, value] of Object.entries(profile.palette)) color(value, key);
@@ -88,15 +91,20 @@ export function validatePortProfile(profile) {
   } else {
     const yard = profile.container;
     fields(yard, ['siloHeights', 'stackHeights', 'stackColors', 'buildingId',
-      ...(profile.schemaVersion === 2 ? ['layout'] : [])], 'Container profile');
-    values(yard.siloHeights, 3, (value, label) => range(value, .65, 1.085, label), 'Silo heights');
-    values(yard.stackHeights, 6, (value, label) => {
+      ...(profile.schemaVersion >= 2 ? ['layout'] : [])], 'Container profile');
+    const variable = profile.schemaVersion === 3;
+    const silos = variable && Array.isArray(yard.siloHeights) ? yard.siloHeights.length : 3;
+    const stacks = variable && Array.isArray(yard.stackHeights) ? yard.stackHeights.length : 6;
+    if (silos < 1 || silos > 3) throw new RangeError('Container layout requires one to three auxiliary silos');
+    if (stacks < 4 || stacks > 6) throw new RangeError('Container layout requires four to six stack columns');
+    values(yard.siloHeights, silos, (value, label) => range(value, .65, 1.085, label), 'Silo heights');
+    values(yard.stackHeights, stacks, (value, label) => {
       range(value, 1, 3, label);
       if (!Number.isInteger(value)) throw new TypeError(`${label} must be an integer`);
     }, 'Stack heights');
-    values(yard.stackColors, 6, color, 'Stack colors');
+    values(yard.stackColors, stacks, color, 'Stack colors');
     if (yard.buildingId !== profile.portId) throw new TypeError('Port buildings must retain their own identity');
-    if (profile.schemaVersion === 2) containerLayout(yard.layout);
+    if (profile.schemaVersion >= 2) containerLayout(yard.layout, stacks, variable);
   }
   return profile;
 }

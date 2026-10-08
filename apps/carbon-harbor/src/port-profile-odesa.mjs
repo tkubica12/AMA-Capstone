@@ -1,9 +1,10 @@
-// Original illustrative massing; the existing separate lighthouse stays unchanged.
+// Original illustrative massing; an open southeast corner separates the three-tower
+// grain court from Sines' four-station chain without moving fixed transfer sockets.
 export const PORT_PROFILE = Object.freeze({
   schemaVersion: 2,
   portId: 'port-odesa',
   kind: 'bulk',
-  identity: 'Illustrative cool masonry and steel with a compact twin-crest silo court',
+  identity: 'Illustrative tall three-tower grain elbow in cool masonry and steel',
   palette: Object.freeze({
     wall: '#b2bcc0',
     roof: '#64747c',
@@ -11,8 +12,8 @@ export const PORT_PROFILE = Object.freeze({
     accent: '#807d74',
   }),
   bulk: Object.freeze({
-    // Front-west → rear-west → rear-east → front-east keeps the crest at the back.
-    siloHeights: Object.freeze([1.10, 1.18, 1.18, 1.10]),
+    // Front-west → rear-west → rear-east leaves the southeast forecourt open.
+    siloHeights: Object.freeze([1.10, 1.18, 1.18]),
     // Highest cap is 1.845; the platform center retains .025 clearance.
     galleryY: 1.87,
     westOfficeHeight: .38,
@@ -23,7 +24,6 @@ export const PORT_PROFILE = Object.freeze({
         Object.freeze([-.92, -.65]),
         // The wider east column clears the fixed rear road light and its arm.
         Object.freeze([-.18, -.65]),
-        Object.freeze([-.18, -.12]),
       ]),
       // The full west eave clears the nearest .225-radius shell by over .05.
       officeZ: Object.freeze([.44, -.38]),

@@ -1,4 +1,4 @@
-export const WATER_SURFACE_MATERIAL_VERSION = 'water-projected-detail-v2';
+export const WATER_SURFACE_MATERIAL_VERSION = 'water-projected-detail-v3';
 
 const VERTEX_COMMON = '\nvarying vec3 waterPosition;';
 const WORLD_ANCHOR = '\nwaterPosition = (modelMatrix * vec4(transformed, 1.)).xyz;';
@@ -15,7 +15,7 @@ float harborWaterFieldFilter(vec2 p) {
   return 1. - smoothstep(.08, .45, harborWaterFootprint(p));
 }`;
 
-function fields(surfaceScale) {
+function fields(surfaceScale, detail = false) {
   return `
 vec2 waterP = waterPosition.xz * ${glslFloat(surfaceScale)};
 mat2 waterBodyTurn = mat2(.8, -.6, .6, .8);
@@ -27,22 +27,47 @@ float waterFineVisibility = harborWaterFieldFilter(waterFineUv);
 vec2 waterCurrentUv = waterP * .16;
 float waterCurrentFilter = harborWaterFieldFilter(waterCurrentUv * 2.03);
 float waterCurrent = clamp(surfaceFbm(waterCurrentUv) / .8288, 0., 1.);
-float waterPatch = mix(.5, waterCurrent, waterCurrentFilter * waterBodyVisibility);
+float waterPatch = mix(.5, waterCurrent, waterCurrentFilter * waterBodyVisibility);${detail ? DETAIL_FIELD : ''}
 diffuseColor.rgb *= .98 + .04 * waterPatch;`;
 }
 
-const ROUGHNESS = `
+// Illustrative depth colour from baked ETOPO1-derived bathymetry; not navigation data.
+const DETAIL_FIELD = `
+float waterLat = -waterPosition.z * .5 + 36., waterLon = waterPosition.x * .5 + 15.;
+vec2 waterDetailUv = vec2((waterLon - waterDetailBounds.x) / (waterDetailBounds.z - waterDetailBounds.x),
+  (waterDetailBounds.w - waterLat) / (waterDetailBounds.w - waterDetailBounds.y));
+vec2 waterDetailEdge = min(vec2(waterLon, waterLat) - waterDetailBounds.xy, waterDetailBounds.zw - vec2(waterLon, waterLat));
+float waterDetailWeight = smoothstep(0., 2., min(waterDetailEdge.x, waterDetailEdge.y));
+float waterCode = texture2D(waterDetailMap, waterDetailUv).b * 2. - 1.;
+float waterDepth = max(-sign(waterCode) * waterCode * waterCode * 6000., 0.);
+float waterShelf = texture2D(waterDetailMap, waterDetailUv, 3.).b * 2. - 1.;
+waterDepth = mix(waterDepth, max(-sign(waterShelf) * waterShelf * waterShelf * 6000., 0.), .25);
+vec3 waterDeep = pow(vec3(.04, .18, .38), vec3(2.2));
+vec3 waterOpen = pow(vec3(.06, .26, .49), vec3(2.2));
+vec3 waterShelfColor = pow(vec3(.09, .35, .56), vec3(2.2));
+vec3 waterShallow = pow(vec3(.17, .50, .61), vec3(2.2));
+vec3 waterTint = mix(waterShallow, waterShelfColor, smoothstep(3., 40., waterDepth));
+waterTint = mix(waterTint, waterOpen, smoothstep(60., 500., waterDepth));
+waterTint = mix(waterTint, waterDeep, smoothstep(900., 3000., waterDepth));
+waterTint *= 1. + (waterPatch - .5) * .16;
+diffuseColor.rgb = mix(diffuseColor.rgb, waterTint, waterDetailWeight);`;
+
+const DETAIL_COMMON = `
+uniform sampler2D waterDetailMap;
+uniform vec4 waterDetailBounds;`;
+
+const roughnessSource = regional => `
 // Unresolved ripples become roughness, rather than flickering point highlights.
 roughnessFactor = clamp(roughnessFactor + .07 * (1. - waterBodyVisibility)
-  + .02 * (1. - waterFineVisibility), .28, .4);`;
+  + .02 * (1. - waterFineVisibility), ${regional ? '.44, .56' : '.28, .4'});`;
 
-const NORMAL = `
+const normalSource = regional => `
 // Transform each noise gradient back to world XZ; no globally phase-locked wave crests.
 vec2 waterBodySlope = transpose(waterBodyTurn) * (surfaceGradient(waterBodyUv) * vec2(.64, 1.));
 vec2 waterFineSlope = transpose(waterFineTurn) * (surfaceGradient(waterFineUv) * vec2(.75, 1.));
 // Derivatives are taken only on raw coordinates, never on these already filtered slopes.
-vec2 combined = (waterBodySlope * .12 * waterBodyVisibility
-  + waterFineSlope * .045 * waterFineVisibility) * (.85 + .3 * waterPatch);
+vec2 combined = (waterBodySlope * ${regional ? '.035' : '.12'} * waterBodyVisibility
+  + waterFineSlope * ${regional ? '.012' : '.045'} * waterFineVisibility) * (.85 + .3 * waterPatch);
 combined *= min(1., .24 / max(length(combined), 1e-6));
 normal = normalize(normal + mat3(viewMatrix) * vec3(-combined.x, 0., -combined.y));`;
 
@@ -88,12 +113,17 @@ function validateOptions(options) {
   if (!options || typeof options !== 'object' || Array.isArray(options)) {
     throw new TypeError('waterSurfaceMaterial requires an options object with time.');
   }
-  const { surfaceScale = 1, time } = options;
+  const { surfaceScale = 1, time, regional = false, detail } = options;
   if (!Number.isFinite(surfaceScale) || surfaceScale < 1 / 64 || surfaceScale > 64) {
     throw new RangeError('waterSurfaceMaterial surfaceScale must be finite and between 1/64 and 64.');
   }
   validateTime(time);
-  return { surfaceScale, time };
+  if (typeof regional !== 'boolean') throw new TypeError('waterSurfaceMaterial regional must be boolean.');
+  if (detail !== undefined && (!regional || !detail?.texture || !Array.isArray(detail.bounds) ||
+      detail.bounds.length !== 4 || !detail.bounds.every(Number.isFinite))) {
+    throw new TypeError('waterSurfaceMaterial detail requires regional water and { texture, bounds[4] }.');
+  }
+  return { surfaceScale, time, regional, detail };
 }
 
 function validateShader(shader) {
@@ -142,15 +172,19 @@ function assertWritable(object, key) {
 /** Pure, atomic source transform. Uniform values, including the caller clock, are not cloned. */
 export function transformWaterSurfaceShader(shader, noiseGLSL, options = {}) {
   validateNoise(noiseGLSL);
-  const { surfaceScale, time } = validateOptions(options);
+  const { surfaceScale, time, regional, detail } = validateOptions(options);
   validateShader(shader);
   let vertexShader = insert(shader.vertexShader, 'common', VERTEX_COMMON);
   vertexShader = insert(vertexShader, 'worldpos_vertex', WORLD_ANCHOR);
-  let fragmentShader = insert(shader.fragmentShader, 'common', `${FRAGMENT_COMMON}\n${noiseGLSL}`);
-  fragmentShader = insert(fragmentShader, 'color_fragment', fields(surfaceScale));
-  fragmentShader = insert(fragmentShader, 'roughnessmap_fragment', ROUGHNESS);
-  fragmentShader = insert(fragmentShader, 'normal_fragment_maps', NORMAL);
-  return { ...shader, vertexShader, fragmentShader, uniforms: { ...shader.uniforms, waterTime: time } };
+  let fragmentShader = insert(shader.fragmentShader, 'common', `${FRAGMENT_COMMON}${detail ? DETAIL_COMMON : ''}\n${noiseGLSL}`);
+  fragmentShader = insert(fragmentShader, 'color_fragment', fields(surfaceScale, Boolean(detail)));
+  fragmentShader = insert(fragmentShader, 'roughnessmap_fragment', roughnessSource(regional));
+  fragmentShader = insert(fragmentShader, 'normal_fragment_maps', normalSource(regional));
+  const detailUniforms = detail ? {
+    waterDetailMap: { value: detail.texture },
+    waterDetailBounds: { value: { x: detail.bounds[0], y: detail.bounds[1], z: detail.bounds[2], w: detail.bounds[3] } }
+  } : {};
+  return { ...shader, vertexShader, fragmentShader, uniforms: { ...shader.uniforms, waterTime: time, ...detailUniforms } };
 }
 
 /**
@@ -161,27 +195,32 @@ export function transformWaterSurfaceShader(shader, noiseGLSL, options = {}) {
  */
 export function waterSurfaceMaterial(THREE, noiseGLSL, options = {}) {
   validateNoise(noiseGLSL);
-  const { surfaceScale, time } = validateOptions(options);
+  const { surfaceScale, time, regional, detail } = validateOptions(options);
   if (typeof THREE?.MeshPhysicalMaterial !== 'function') {
     throw new TypeError('waterSurfaceMaterial requires THREE.MeshPhysicalMaterial.');
   }
   const material = new THREE.MeshPhysicalMaterial({
-    color: '#084b70', roughness: .28, metalness: 0, ior: 1.333,
-    specularIntensity: .72, envMapIntensity: .48, emissive: '#032538', emissiveIntensity: .06
+    color: regional ? '#0a4563' : '#084b70', roughness: regional ? .44 : .28, metalness: 0, ior: 1.333,
+    specularIntensity: regional ? .35 : .72, envMapIntensity: regional ? .28 : .48,
+    emissive: '#032538', emissiveIntensity: .06
   });
   material.onBeforeCompile = shader => {
-    const transformed = transformWaterSurfaceShader(shader, noiseGLSL, { surfaceScale, time });
+    const transformed = transformWaterSurfaceShader(shader, noiseGLSL, { surfaceScale, time, regional, detail });
     assertWritable(shader, 'vertexShader');
     assertWritable(shader, 'fragmentShader');
     assertWritable(shader.uniforms, 'waterTime');
     shader.vertexShader = transformed.vertexShader;
     shader.fragmentShader = transformed.fragmentShader;
     shader.uniforms.waterTime = time;
+    if (detail) {
+      shader.uniforms.waterDetailMap = transformed.uniforms.waterDetailMap;
+      shader.uniforms.waterDetailBounds = transformed.uniforms.waterDetailBounds;
+    }
   };
   material.onBeforeRender = () => validateTime(time);
   // Exact source identity, not a rounded scale or a collision-prone source hash.
   const key = JSON.stringify([WATER_SURFACE_MATERIAL_VERSION, surfaceScale, noiseGLSL,
-    VERTEX_COMMON, WORLD_ANCHOR, FRAGMENT_COMMON, fields(surfaceScale), ROUGHNESS, NORMAL]);
+    VERTEX_COMMON, WORLD_ANCHOR, FRAGMENT_COMMON, fields(surfaceScale, Boolean(detail)), roughnessSource(regional), normalSource(regional)]);
   material.customProgramCacheKey = () => key;
   return material;
 }

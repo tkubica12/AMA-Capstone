@@ -77,6 +77,9 @@ Each exploration round has five deliberately different images. Score them,
 optionally write likes/dislikes, select reference images, and submit the next
 step in the canvas. Approve a direction to develop consistent views and states.
 Approve the material set before starting the separate framework loop.
+For larger completed campaigns, the numbered overview has a single human
+confirmation to approve every displayed reference without per-image scores.
+This preserves residual critique findings rather than changing them to passes.
 The agent then presents calibrated quality examples and required checks in the
 canvas. Review and approve that contract before implementation starts; a draft
 does not authorize execution and does not count as approval of the software.

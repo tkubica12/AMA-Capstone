@@ -215,6 +215,33 @@ test('source identity is exact, versioned, and independent of clock identity/val
   for (const material of [a, b, c, d, e]) material.dispose();
 });
 
+test('regional water is an explicit restrained finish without changing preview defaults or resources', () => {
+  const clock = time(), local = waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, surfaceScale: 3 });
+  const regional = waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, surfaceScale: 3, regional: true });
+  assert.equal(local.roughness, .28);
+  assert.equal(local.specularIntensity, .72);
+  assert.equal(regional.roughness, .44);
+  assert.equal(regional.specularIntensity, .35);
+  assert.equal(regional.envMapIntensity, .28);
+  assert.equal(regional.color.getHex(), 0x0a4563);
+  assert.notEqual(local.customProgramCacheKey(), regional.customProgramCacheKey());
+  const localShader = shader(), regionalShader = shader();
+  local.onBeforeCompile(localShader); regional.onBeforeCompile(regionalShader);
+  assert.equal(regionalShader.vertexShader, localShader.vertexShader);
+  assert.equal(regionalShader.uniforms.waterTime, clock);
+  assert.match(regionalShader.fragmentShader, /waterBodySlope \* \.035/);
+  assert.match(regionalShader.fragmentShader, /waterFineSlope \* \.012/);
+  assert.match(localShader.fragmentShader, /waterBodySlope \* \.12/);
+  for (const material of [local, regional]) {
+    assert.equal(Object.values(material).some(value => value?.isTexture), false);
+    material.dispose();
+  }
+  for (const regional of [0, 'true', null, {}]) {
+    assert.throws(() => waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, regional }), /regional must be boolean/);
+  }
+  assert.match(worldSource, /this\.sea = ocean\(3, \{ regional: true, detail \}\)/);
+});
+
 test('invalid options, GPU-overflow time, and missing helpers fail before material allocation', () => {
   let allocations = 0;
   const fake = { MeshPhysicalMaterial: class { constructor() { allocations++; } } };
@@ -696,4 +723,22 @@ test('reflection disposal is idempotent, releases owned resources, restores hook
   replacement.dispose();
   assert.equal(r.material.onBeforeCompile, externalCompile); assert.equal(r.material.customProgramCacheKey, externalKey);
   r.material.dispose(); r.geometry.dispose();
+});
+
+test('regional water may add caller-owned bathymetric tint; local water cannot', () => {
+  const clock = time(), texture = new THREE.Texture(), bounds = [-30, 0, 60, 72];
+  let disposed = 0; texture.addEventListener('dispose', () => disposed++);
+  const material = waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, surfaceScale: 3, regional: true, detail: { texture, bounds } });
+  const plain = waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, surfaceScale: 3, regional: true });
+  assert.notEqual(material.customProgramCacheKey(), plain.customProgramCacheKey());
+  const compiled = shader();
+  material.onBeforeCompile(compiled);
+  assert.equal(compiled.uniforms.waterDetailMap.value, texture);
+  assert.deepEqual(Object.values(compiled.uniforms.waterDetailBounds.value), bounds);
+  assert.match(compiled.fragmentShader, /uniform sampler2D waterDetailMap;/);
+  assert.match(compiled.fragmentShader, /diffuseColor\.rgb = mix\(diffuseColor\.rgb, waterTint, waterDetailWeight\);/);
+  assert.throws(() => waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, detail: { texture, bounds } }), /detail requires regional/);
+  assert.throws(() => waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, regional: true, detail: { bounds } }), /detail requires regional/);
+  for (const item of [material, plain]) item.dispose();
+  assert.equal(disposed, 0, 'The caller owns the shared detail texture.');
 });

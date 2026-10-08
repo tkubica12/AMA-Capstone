@@ -1,4 +1,6 @@
-export const TERMINAL_LANDFORM_VERSION = 'terminal-authored-spines-v2';
+import { portSpatialProfile } from './port-profile-spatial.mjs';
+
+export const TERMINAL_LANDFORM_VERSION = 'terminal-port-context-v4';
 
 const WIDTH = 40, DEPTH = 30, COLUMNS = 120, ROWS = 90;
 const smoothstep = (value, low, high) => {
@@ -10,12 +12,18 @@ function optionsFor(THREE, options) {
   for (const name of ['PlaneGeometry', 'Float32BufferAttribute'])
     if (typeof THREE?.[name] !== 'function') throw new TypeError(`terminalLandform requires THREE.${name}.`);
   if (!options || typeof options !== 'object' || Array.isArray(options) ||
-      Reflect.ownKeys(options).some(key => !['dry', 'noise', 'districtShore', 'districtGrade'].includes(key)))
-    throw new TypeError('terminalLandform requires only dry, noise, districtShore and districtGrade options.');
+      Reflect.ownKeys(options).some(key => !['dry', 'noise', 'districtShore', 'districtGrade', 'portId'].includes(key)))
+    throw new TypeError('terminalLandform requires only dry, noise, districtShore, districtGrade and optional portId.');
   const captured = {
     dry: options.dry, noise: options.noise,
     districtShore: options.districtShore, districtGrade: options.districtGrade,
+    portId: options.portId,
   };
+  if (captured.portId !== undefined) {
+    portSpatialProfile(captured.portId);
+    if (captured.dry !== (captured.portId === 'port-ain-sokhna'))
+      throw new TypeError('terminalLandform dry must match the selected port climate.');
+  }
   if (typeof captured.dry !== 'boolean') throw new TypeError('terminalLandform dry must be boolean.');
   for (const name of ['noise', 'districtShore', 'districtGrade'])
     if (typeof captured[name] !== 'function') throw new TypeError(`terminalLandform requires ${name}.`);
@@ -75,10 +83,68 @@ function inlandHeight(x, z) {
   return .11 + inland * (.055 + relief);
 }
 
+const gaussian = (value, width) => Math.exp(-((value / width) ** 2));
+
+function portHeight(portId, x, z) {
+  const inland = smoothstep(-z, 4.3, 7.5);
+  let relief;
+  switch (portId) {
+    case 'port-sines': {
+      const headland = .70 * gaussian(x + 8, 12) * flank(z + 13 + x * .13, 6.5, 11);
+      const lowEast = .25 * gaussian(x - 12, 9) * flank(z + 20, 9, 12);
+      relief = .06 + headland + lowEast;
+      break;
+    }
+    case 'port-barcelona': {
+      const hills = 1.24 * gaussian(x + 13, 8) * flank(z + 16 - x * .17, 6, 12);
+      const hinterland = .34 * smoothstep(-z, 13, 26) * (.5 + .5 * gaussian(x - 10, 12));
+      relief = .035 + hills + hinterland;
+      break;
+    }
+    case 'port-tangier': {
+      const crest = -13 + x * .23 + 1.2 * Math.sin(x * .18);
+      const saddle = 1 - .57 * gaussian(x - 1.5 + (z + 13) * .18, 3.2);
+      const near = 1.60 * flank(z - crest, 4.7, 8.2) * saddle;
+      const rear = 1.02 * flank(z + 26 - x * .1, 6, 8) * (.8 + .2 * gaussian(x - 9, 7));
+      relief = .045 + Math.max(near, rear);
+      break;
+    }
+    case 'port-odesa': {
+      const bluff = .34 * smoothstep(-z, 5.1, 8.2);
+      const drainage = .15 * gaussian(x - 5 - (z + 10) * .3, 3.5);
+      relief = .03 + bluff + .08 * smoothstep(-z, 15, 29) - drainage * smoothstep(-z, 6, 10);
+      const access = (1 - smoothstep(Math.abs(x), 1, 1.8)) * (1 - smoothstep(-z, 9.5, 11.5));
+      relief *= 1 - access;
+      break;
+    }
+    case 'port-ain-sokhna': {
+      // Recover the connected, overlapping ranges visible in the reviewed
+      // baseline, rather than a rising plateau with detached polygonal outcrops.
+      // Actual district pad/corridor grading remains the final operation.
+      return inlandHeight(x, z);
+    }
+    default: return inlandHeight(x, z);
+  }
+  return .11 + inland * relief;
+}
+
+function portShore(portId, x) {
+  // Preserve every working-quay/apron connection; only the outer coast bends.
+  const outside = smoothstep(Math.abs(x), 3.8, 6.5);
+  let offset = 0;
+  if (portId === 'port-sines') offset = .82 * gaussian(x + 8, 4.8) - .62 * gaussian(x + 17, 5.3);
+  if (portId === 'port-barcelona') offset = .28 * gaussian(x + 9, 5) - .5 * smoothstep(x, 5, 17);
+  if (portId === 'port-tangier') offset = .65 * gaussian(x + 8, 5) - 1.6 * gaussian(x - 11, 6);
+  if (portId === 'port-odesa') offset = .14 * Math.sin(x * .14) - .26 * gaussian(x - 12, 6);
+  return -.6 + outside * offset;
+}
+
 /**
  * One owned indexed plane for an illustrative local backdrop, not surveyed terrain.
- * Keep the consumer's Float32 grid, diagonals, shoreline warp, colors and seaward
- * heights. Authored relief precedes all surface finish; noise only colors it.
+ * Keep the consumer's Float32 grid and diagonals; optional portId selects a broad
+ * local coast/relief composition. Omitted portId retains the earlier spine shape.
+ * All industrial contact corridors stay flat. Authored relief precedes finish;
+ * noise only colors it. No synthetic local relief enters regional geographic data.
  * The fixed Story camera looks down across the shallow local plane: foreground
  * noses and staggered rear summits must vary in both height and depth to overlap.
  * District callbacks are evaluated before allocating any THREE resources;
@@ -86,17 +152,17 @@ function inlandHeight(x, z) {
  * Feed this finalized geometry, never inlandHeight, to createTerminalGroundSampler.
  */
 export function terminalLandform(THREE, options) {
-  const { dry, noise, districtShore, districtGrade } = optionsFor(THREE, options);
+  const { dry, noise, districtShore, districtGrade, portId } = optionsFor(THREE, options);
   const count = (COLUMNS + 1) * (ROWS + 1);
   const points = new Float32Array(count * 3), colors = new Float32Array(count * 3);
   for (let row = 0; row <= ROWS; row++) {
     const originalZ = Math.fround(row * (DEPTH / ROWS) - DEPTH / 2) - 15.6;
     for (let column = 0; column <= COLUMNS; column++) {
       const x = Math.fround(column * (WIDTH / COLUMNS) - WIDTH / 2);
-      const shore = dry ? districtShore(x) : -.6;
+      const shore = dry ? districtShore(x) : portId ? portShore(portId, x) : -.6;
       if (!Number.isFinite(shore)) throw new RangeError('terminalLandform districtShore must return a finite height.');
-      const z = originalZ + (dry ? (shore + .6) * smoothstep(originalZ, -3.1, -.6) : 0);
-      const elevation = z >= -4.3 ? .11 : inlandHeight(x, z);
+      const z = originalZ + (dry || portId ? (shore + .6) * smoothstep(originalZ, dry ? -3.1 : -5.5, -.6) : 0);
+      const elevation = z >= -4.3 ? .11 : portHeight(portId, x, z);
       if (!Number.isFinite(elevation) || elevation < .11 || elevation > 1.85)
         throw new RangeError('terminalLandform elevation must stay within [.11, 1.85].');
       const y = dry ? districtGrade(x, z, elevation) : elevation;
@@ -119,6 +185,9 @@ export function terminalLandform(THREE, options) {
     geometry.userData.assetFamily = 'terminal-landform';
     geometry.userData.version = TERMINAL_LANDFORM_VERSION;
     geometry.userData.illustrative = true;
+    if (portId) geometry.userData.localContext = {
+      portId, terrain: portSpatialProfile(portId).terrain, qualification: 'Illustrative local backdrop, not surveyed terrain',
+    };
     return geometry;
   } catch (error) {
     try { geometry.dispose(); } catch { /* Keep the original construction error. */ }

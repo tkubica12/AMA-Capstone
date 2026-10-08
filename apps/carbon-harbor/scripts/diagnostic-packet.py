@@ -46,6 +46,9 @@ if port_profile:
         raise ValueError("Changed adapter or native camera binding")
     if contract.get("browserMode", "headless") != report.get("browserMode", "headless"):
         raise ValueError("Changed frozen browser mode")
+    if (contract.get("browserLifecycle") != "fresh-browser-per-phase"
+            or report.get("browserLifecycle") != contract["browserLifecycle"]):
+        raise ValueError("Changed frozen browser lifecycle")
     if digest(Path(__file__).read_bytes()) != contract["packetAdapterSha256"]:
         raise ValueError("Packet adapter differs from parent-frozen bytes")
     if [{"path": str(reference.resolve()), "sha256": digest(reference.read_bytes())} for reference in args.reference] != contract["intentAnchors"]:
@@ -91,10 +94,16 @@ if port_profile:
         raise ValueError("Incomplete port composition diagnostic")
     if {variant["id"] for variant in report["variants"]} != {"control", "candidate"}:
         raise ValueError("Expected complete control and candidate")
+    if len({variant.get("browserVersion") for variant in report["variants"]}) != 1:
+        raise ValueError("Changed paired browser version")
     expected = {view["id"] + suffix + ".png" for view in plan["components"] + plan["context"] + plan["native"]
                 for suffix in ["-preroll-0", "-preroll-1", "", "-repeat"]}
     for variant in report["variants"]:
         captures = records(variant)
+        if (variant.get("componentCleanup") != {"contextClosed": True, "browserClosed": True}
+                or not variant.get("browserVersion")
+                or variant.get("applicationBrowserVersion") != variant["browserVersion"]):
+            raise ValueError("Unverified component browser cleanup or changed application browser")
         if (len(captures) != len(expected) or {capture["file"] for capture in captures} != expected
                 or variant.get("errors") != [] or variant.get("operationError") or not variant.get("cleanupComplete")):
             raise ValueError("Incomplete captures, errors or unverified cleanup")
@@ -255,6 +264,10 @@ technical_qualifications = [
      "All recorded exact pixel repeat pairs pass for this diagnostic; this does not establish other integration gates."),
     f"Diagnostic status is {report['status']}. No scene/lighting equality or motion quality is inferred from stills.",
 ]
+if port_profile:
+    technical_qualifications.append(
+        "Browser lifecycle: fresh-browser-per-phase. Each component browser was closed before a fresh application browser; versions and modes match. Earlier reused-browser failures remain separate evidence."
+    )
 for label, variant in zip(["A", "B"], variants):
     if variant.get("inheritedFrom"):
         technical_qualifications.append(

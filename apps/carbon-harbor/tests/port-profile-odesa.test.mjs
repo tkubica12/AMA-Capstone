@@ -84,8 +84,8 @@ test('profile is finite plain data and round-trips without executable settings',
   visitData(PORT_PROFILE, () => {});
   assert.deepEqual(JSON.parse(JSON.stringify(PORT_PROFILE)), PORT_PROFILE);
   assert.ok(Array.isArray(PORT_PROFILE.bulk.siloHeights));
-  assert.equal(PORT_PROFILE.bulk.siloHeights.length, 4);
-  assert.deepEqual(keys(PORT_PROFILE.bulk.siloHeights), ['0', '1', '2', '3']);
+  assert.equal(PORT_PROFILE.bulk.siloHeights.length, 3);
+  assert.deepEqual(keys(PORT_PROFILE.bulk.siloHeights), ['0', '1', '2']);
 });
 
 test('every nested object and array is frozen against replacement, extension and deletion', () => {
@@ -111,14 +111,16 @@ test('every nested object and array is frozen against replacement, extension and
   assert.equal(JSON.stringify(PORT_PROFILE), before);
 });
 
-test('four exact centers form a compact paired two-row court with an ordered U-shaped gallery', () => {
+test('three exact centers form a tall grain elbow with an open southeast forecourt and an L-shaped gallery', () => {
   const { silos, officeZ } = PORT_PROFILE.bulk.layout;
-  assert.deepEqual(silos, [[-.92, -.12], [-.92, -.65], [-.18, -.65], [-.18, -.12]]);
+  assert.deepEqual(silos, [[-.92, -.12], [-.92, -.65], [-.18, -.65]]);
   assert.deepEqual(officeZ, [.44, -.38]);
-  assert.deepEqual(PORT_PROFILE.bulk.siloHeights, [1.10, 1.18, 1.18, 1.10]);
+  assert.deepEqual(PORT_PROFILE.bulk.siloHeights, [1.10, 1.18, 1.18]);
   assert.equal(silos.length, PORT_PROFILE.bulk.siloHeights.length);
   assert.equal(new Set(silos.map(([x]) => x)).size, 2);
   assert.equal(new Set(silos.map(([, z]) => z)).size, 2);
+  assert.ok(silos.every(([x, z]) => x !== -.18 || z !== -.12), 'The old southeast silo is physically absent');
+  assert.equal(SINES_PROFILE.bulk.siloHeights.length - silos.length, 1, 'Different tower counts survive shared regional scale');
 
   for (let index = 1; index < silos.length; index++) {
     const [x, z] = silos[index], [previousX, previousZ] = silos[index - 1];
@@ -166,7 +168,7 @@ test('the shifted west office clears front-left silo without relying on the coll
   assert.ok(westShellRear > frontLeftFootFront, 'office also clears the forward support-foot footprint');
 });
 
-test('widened east pair clears conservative fixed road-light head, arm and support-foot envelopes', () => {
+test('widened rear-east station clears conservative fixed road-light head, arm and support-foot envelopes', () => {
   const { silos } = PORT_PROFILE.bulk.layout;
   const height = .5825, lampZ = -.84, bandRadius = .2265 + .004;
   // industrialLights' road head: .12 scale, +/- .8 long and .5 wide, plus .025 bevel.
@@ -251,13 +253,13 @@ test('gallery guard tolerates floating roundoff at the exact minimum but rejects
   assert.throws(() => assertGallery({ siloHeights: [1.18, NaN, 1.18, 1.10], galleryY: 1.87 }));
 });
 
-test('tall rear crest and front shoulders preserve pale dense massing above the other bulk sites', () => {
+test('a tall paired rear crest and one front shoulder keep the open grain elbow taller than the other bulk sites', () => {
   const { siloHeights: heights, westOfficeHeight, eastOfficeHeight } = PORT_PROFILE.bulk;
   assert.equal(new Set(heights).size, 2, 'two repeated levels rather than arbitrary height noise');
-  assert.equal(heights[0], heights[3], 'balanced front shoulders');
+  assert.equal(heights.length, 3, 'One front shoulder rather than the previous four-tower block');
   assert.equal(heights[1], heights[2], 'paired rear crest');
   assertRange(heights[1] - heights[0], .05, .10);
-  assert.ok(Math.min(...heights) >= 1.08, 'no low/open bay in the dense court');
+  assert.ok(Math.min(...heights) >= 1.08, 'All retained grain towers stay tall');
   assert.ok(heights.reduce((sum, height) => sum + height, 0) / heights.length >= 1.13);
   assert.ok(Math.max(...heights) - Math.min(...heights) <= .10, 'compact roof rhythm');
   assert.ok(westOfficeHeight > eastOfficeHeight, 'low unequal offices anchor the dense silo court');

@@ -53,8 +53,8 @@ test('camera interpolation is bounded, continuous and exact at endpoints', () =>
   }
   for (const lat of [25, 32, 45, 49]) for (const lon of [-12, 8, 34, 43]) assert.ok(relief(lon, lat) >= 0 && relief(lon, lat) <= 2);
 });
-test('preview orbit is faster but retains its arc and gently zooms only out from the safe fit', () => {
-  const period = 2 * Math.PI / .18;
+test('preview orbit is twice as fast but retains its arc and gently zooms only out from the safe fit', () => {
+  const period = 2 * Math.PI / .36;
   for (const harbor of [false, true]) {
     const center = harbor ? -.55 : -.9, amplitude = harbor ? .12 : .28;
     assert.deepEqual(previewCameraMotion(0, harbor), { theta: center, zoomFactor: 1 });
@@ -66,16 +66,29 @@ test('preview orbit is faster but retains its arc and gently zooms only out from
       const time = step / 60, motion = previewCameraMotion(time, harbor);
       assert.ok(motion.theta >= center - amplitude && motion.theta <= center + amplitude);
       assert.ok(motion.zoomFactor >= .975 && motion.zoomFactor <= 1);
-      assert.ok(Math.abs(motion.theta - previous.theta) <= amplitude * .18 / 60 + 1e-12);
-      assert.ok(Math.abs(motion.zoomFactor - previous.zoomFactor) <= .0125 * .18 / 60 + 1e-12);
+      assert.ok(Math.abs(motion.theta - previous.theta) <= amplitude * .36 / 60 + 1e-12);
+      assert.ok(Math.abs(motion.zoomFactor - previous.zoomFactor) <= .0125 * .36 / 60 + 1e-12);
       assert.deepEqual(previewCameraMotion(time, harbor), motion);
       previous = motion;
     }
-    const oldInitialSpeed = amplitude * .14;
+    const oldInitialSpeed = amplitude * .18;
     const newInitialSpeed = (previewCameraMotion(.0001, harbor).theta - center) / .0001;
-    assert.ok(newInitialSpeed > oldInitialSpeed * 1.28 && newInitialSpeed < oldInitialSpeed * 1.29);
+    assert.ok(Math.abs(newInitialSpeed / oldInitialSpeed - 2) < 1e-8);
   }
   for (const invalid of [-1, NaN, Infinity, '12']) assert.throws(() => previewCameraMotion(invalid), RangeError);
+});
+test('identity icon angles retain deterministic bounded motion without changing the ordinary inspector pose', () => {
+  for (const center of [-.9, .95, -1.35]) {
+    assert.deepEqual(previewCameraMotion(0, false, center), { theta: center, zoomFactor: 1 });
+    for (const time of [1, 4, 12, 30, 60]) {
+      const icon = previewCameraMotion(time, false, center), standard = previewCameraMotion(time);
+      assert.ok(Math.abs((icon.theta - center) - (standard.theta + .9)) < 1e-12);
+      assert.equal(icon.zoomFactor, standard.zoomFactor);
+      assert.ok(icon.theta >= center - .28 && icon.theta <= center + .28);
+    }
+  }
+  for (const invalid of [NaN, Infinity, -Infinity, '0', 4]) assert.throws(() => previewCameraMotion(0, false, invalid), RangeError);
+  assert.deepEqual(previewCameraMotion(0), { theta: -.9, zoomFactor: 1 });
 });
 test('every representative berth fits pinned coastline water without changing its geographic anchor', async () => {
   const land = JSON.parse(await readFile(new URL('../data/land.json', import.meta.url)));
@@ -119,12 +132,14 @@ test('empty selection never implies a default shipment or source authority', () 
   assert.match(renderInspector(scene, { workspace: 'Finance', selectedId: null }), /Conditional annual scenario/);
   assert.match(renderInspector(scene, { workspace: 'Declarations', selectedId: null }), /Annual 2026/);
 });
-test('miniature surfaces retain entity identity, motion controls and truthful qualifications', () => {
+test('miniature surfaces retain entity identity and truth without redundant camera pause controls', () => {
   const state = { workspace: 'World', selectedId: 'shipment-031', registerFilter: 'all' };
   const register = renderRegister(scene, state);
   assert.equal((register.match(/<canvas /g) ?? []).length, 3);
+  assert.equal((register.match(/data-model-framing="icon"/g) ?? []).length, 3);
+  assert.doesNotMatch(renderInspector(scene, state), /data-model-framing="icon"/);
   assert.match(register, /data-action="register-mode"/);
-  assert.match(register, /data-action="preview-motion"/);
+  assert.doesNotMatch(register, /data-action="preview-motion"|Pause camera|Play camera/);
   assert.doesNotMatch(register, /data-action="undefined"|<img/);
   assert.match(renderInspector(scene, state), /data-model-kind="vessel" data-model-id="shipment-031"/);
   assert.match(renderInspector(scene, { ...state, selectedId: 'port-tangier' }), /data-model-kind="port" data-model-id="port-tangier"/);
@@ -134,6 +149,10 @@ test('miniature surfaces retain entity identity, motion controls and truthful qu
   assert.match(installation, /data-model-kind="port" data-model-id="port-tangier"/);
   assert.match(installation, /not live tracking or a surveyed site/);
   assert.doesNotMatch(installation, /SHP-026|Verifier evidence missing/);
+  for (const markup of [installation, renderInspector(scene, state), renderInspector(scene, { ...state, selectedId: 'port-tangier' })]) {
+    assert.doesNotMatch(markup, /data-action="preview-motion"|Pause camera|Play camera/);
+    assert.match(markup, /data-model-kind/);
+  }
 });
 test('Story carries one linked installation detail only in its evidence chapter', () => {
   const state = { mode: 'story', chapter: 'evidence', selectedId: 'shipment-026' };

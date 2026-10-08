@@ -40,9 +40,10 @@ function actualTerminalSurface(dry) {
   const exclusionsStart = source.indexOf('const excludedRects = [', meshEnd);
   const exclusionsEnd = source.indexOf('];', exclusionsStart) + 2;
   assert.ok(meshStart > 0 && meshEnd > meshStart && exclusionsStart > meshEnd && exclusionsEnd > exclusionsStart);
-  const result = Function('THREE', 'noise', 'districtShore', 'districtGrade', 'districtLandscapeExclusions', 'dry', 'terminalLandform',
+  const result = Function('THREE', 'noise', 'districtShore', 'districtGrade', 'districtLandscapeExclusions', 'dry', 'terminalLandform', 'portId',
     `${source.slice(meshStart, meshEnd)}\n${source.slice(exclusionsStart, exclusionsEnd)}\nreturn {geometry,excludedRects};`)(
-    THREE, noise, districtShore, districtGrade, districtLandscapeExclusions, dry, terminalLandform);
+    THREE, noise, districtShore, districtGrade, districtLandscapeExclusions, dry, terminalLandform,
+    dry ? 'port-ain-sokhna' : 'port-tangier');
   return { ...result, heightAt: createTerminalGroundSampler(result.geometry) };
 }
 
@@ -380,7 +381,7 @@ test('actual terminal noise and sampled mesh terrain fit through bounded, connec
   }
 });
 
-test('real finalized indexed terminal surfaces and actual caller exclusions fit both LODs and climates', context => {
+test('the full standalone outcrop plan fits real indexed terminal surfaces and actual exclusions in both climates', context => {
   for (const dry of [false, true]) {
     const { geometry, heightAt, excludedRects } = actualTerminalSurface(dry);
     const originalPositions = geometry.attributes.position.array.slice(), originalIndices = geometry.index.array.slice();

@@ -5,6 +5,24 @@ import { decodeTerrain } from './terrain-data.mjs';
 import { escape, renderRegister, renderInspector, renderWorkspace, renderStory, renderStoryInstallation, renderContext, sourcePage, assumptions, RECOVERY_STATES } from './views.mjs';
 import { placeBadge } from './vendor/labels.mjs';
 import { MiniatureViews } from './miniatures.mjs';
+import terrainDetailSource from './terrain-detail.json' with { type: 'json' };
+
+// Optional illustrative terrain detail; the atlas keeps its legacy surface if it is unavailable.
+async function loadTerrainDetail() {
+  try {
+    const response = await fetch(`./${terrainDetailSource.file}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const bytes = await response.arrayBuffer();
+    const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    if (digest !== terrainDetailSource.sha256) throw new Error('terrain detail hash mismatch');
+    const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    if (image.width !== terrainDetailSource.width || image.height !== terrainDetailSource.height) throw new Error('unexpected terrain detail size');
+    return { image, bounds: terrainDetailSource.bounds };
+  } catch (error) {
+    console.warn(`Terrain detail unavailable: ${error.message}`);
+    return null;
+  }
+}
 
 const $ = selector => document.querySelector(selector);
 const app = $('#app'), main = $('#main'), dialog = $('#detail');
@@ -119,6 +137,7 @@ function applyView(id, animate = true) {
   state.mode = scenario.kind === 'presentation' ? 'story' : 'work';
   state.chapter = scenario.presentation?.chapterId ?? state.chapter;
   state.timeline = scenario.mode ?? 'current'; state.paused = true;
+  miniatures?.setPaused(false);
   emit('workspace.open', { workspaceId: state.workspace });
   if (state.mode === 'story') emit('story.chapter', { chapterId: state.chapter });
   world.setSelection(state.selectedId);
@@ -159,7 +178,6 @@ function action(name, element) {
     case 'chapter': chapter(element.dataset.chapter); break;
     case 'inspect-story': inspectStory(); break;
     case 'focus': state.focus = !state.focus; render(); break;
-    case 'preview-motion': miniatures.setPaused(!miniatures.paused); render(); break;
     case 'register-mode': select(state.selectedId?.startsWith('installation-') ? entityContext(scene, state.selectedId).shipment.id : state.selectedId?.startsWith('port-') ? 'shipment-026' : 'port-sines'); break;
     case 'linked-shipment': {
       const linked = entityContext(scene, state.selectedId).linkedShipments;
@@ -172,6 +190,7 @@ function action(name, element) {
       {
       const pose = world.transition?.to ?? world.pose();
       state.reducedMotion = !state.reducedMotion; world.pause(); state.paused = true;
+      miniatures?.setPaused(false);
       world.setPose(pose, false); render(); break;
       }
     case 'pause': state.paused = !state.paused; world.lastRAF = null; render(); break;
@@ -240,6 +259,7 @@ function action(name, element) {
   }
 }
 async function start() {
+  const terrainDetail = loadTerrainDetail();
   const responses = await Promise.all(['scene.json', 'scenarios.json', 'land.json', 'terrain.bin', 'waterways.json'].map(async file => {
     const response = await fetch(`./data/${file}`);
     if (!response.ok) throw new Error(`Cannot load ${file}: HTTP ${response.status}`);
@@ -327,7 +347,7 @@ async function start() {
     },
   };
   try {
-    world = new SpatialViewport($('#world'), scene, responses[2], decodeTerrain(responses[3]), spatialCallbacks, responses[4]);
+    world = new SpatialViewport($('#world'), scene, responses[2], decodeTerrain(responses[3]), spatialCallbacks, responses[4], await terrainDetail);
   } catch (error) {
     if (!['THREE.WebGLRenderer: Error creating WebGL context.', 'THREE.WebGLRenderer: Error creating WebGL context with your selected attributes.'].includes(error.message)) throw error;
     console.warn(`Spatial capability unavailable: ${error.message}`);

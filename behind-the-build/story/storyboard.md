@@ -1,5 +1,19 @@
 # Storyboard and motion strategy
 
+## Visual spine: two journeys
+
+Use the [design progress plan](design-progress-plan.md) and its
+[sequence manifest](design-progress-sequences.json) as the detailed editorial
+ordering. Part I follows the primary generated interface to the selected
+direction, expands it into twenty use cases, shows representative use-case
+repairs and ends at handoff. Part II will follow the same actual home/overview
+scenario from the preserved rough baseline through evaluated framework builds.
+
+The five-minute outline below is the original **design-and-process first cut**,
+not a fixed duration for both journeys. Rebalance it after the implementation
+history is available. Final side-by-side, morphing or mixed treatment remains
+undecided; no future build or perfect endpoint is invented.
+
 ## First cut: approximately five minutes
 
 This is an editing plan, **not a generated video**. Timing totals 300 seconds.
@@ -98,7 +112,14 @@ Support keyboard navigation, pause, reduced motion and static comparison in
 the future HTML. Captions and evidence must remain understandable without
 animation. A still PDF can be a later backup, not the proof of movement.
 
-## Footage still needed
+## Framework evidence: captured baseline, later chapters pending
+
+The rough runtime baseline is now preserved with all 27 frame PNGs and its
+exact deployment. See [the confirmed archive](../progress/framework-capture-plan.md).
+It is pre-cycle/unvalidated, not an evaluated pass. Add it as the beginning of
+Part II, with an explicit transition from reference concept to runtime capture.
+
+The following are production inputs still to select or obtain:
 
 - Current canvas close-up: authentic human score/comment/decision controls,
   with irrelevant Czech brief text cropped or separately translated.

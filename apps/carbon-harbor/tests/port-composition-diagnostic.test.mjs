@@ -10,6 +10,7 @@ import {
   PORT_COMPOSITION_PLAN as plan, CLARITY_REVIEWS, portCompositionInventory, portCompositionFrame,
   portCompositionNativeCameras, validateNativePortCrop, validatePortCompositionEvidence, validatePortCompositionContract,
   probePortLighting, probeSiteAssemblies,
+  DIAGNOSTIC_BROWSER_LIFECYCLE, closeDiagnosticBrowser,
 } from '../scripts/asset-diagnostic.mjs';
 import { portPreviewEnvelope } from '../src/preview-envelope.mjs';
 import { industrialLights } from '../src/industrial-fixtures.mjs';
@@ -27,6 +28,8 @@ const nativeMetadata = view => ({
 function fixtureRecord() {
   return {
     id: 'control', fixtureOnly: true, errors: [], files: [], cleanupComplete: true,
+    componentCleanup: { contextClosed: true, browserClosed: true },
+    browserVersion: 'fixture-browser', applicationBrowserVersion: 'fixture-browser',
     lighting: [2, 6, 6].map((count, index) => ({
       fixtures: Array.from({ length: count }, () => ({ kind: 'fixture-only' })), draws: 8, triangles: 100 * count,
       roadHeadBounds: index === 1 ? Array.from({ length: 4 }, () => ({ min: [0, .1, -1], max: [.2, .3, -.8] })) : [],
@@ -59,6 +62,28 @@ function releaseScenes(scenes) {
   });
   for (const resource of resources) resource.dispose();
 }
+
+test('browser cleanup closes both owned resources and verifies actual closure', async () => {
+  const calls = [];
+  let contextClosed = false, browserClosed = false;
+  const context = { close: async () => { calls.push('context'); contextClosed = true; }, pages: () => contextClosed ? [] : [{}] };
+  const browser = { close: async () => { calls.push('browser'); browserClosed = true; }, isConnected: () => !browserClosed };
+  const bounded = async operation => { calls.push('bounded'); return operation(); };
+  assert.deepEqual(await closeDiagnosticBrowser(context, browser, bounded), { contextClosed: true, browserClosed: true });
+  assert.deepEqual(calls, ['bounded', 'context', 'bounded', 'browser']);
+  await assert.rejects(closeDiagnosticBrowser(context, { close: async () => {}, isConnected: () => true }), /cleanup incomplete/);
+});
+
+test('failed context cleanup still closes the browser and never reports success', async () => {
+  const contextError = new Error('context timeout'), browserError = new Error('browser timeout');
+  let closed = false;
+  const context = { close: async () => { throw contextError; } };
+  await assert.rejects(closeDiagnosticBrowser(context, { close: async () => { closed = true; } }), error => error === contextError);
+  assert.equal(closed, true);
+  await assert.rejects(closeDiagnosticBrowser(context, { close: async () => { throw browserError; } }),
+    error => error instanceof AggregateError && error.errors[0] === contextError && error.errors[1] === browserError);
+  assert.deepEqual(await closeDiagnosticBrowser(undefined, undefined), { contextClosed: true, browserClosed: true });
+});
 
 test('nested road-light probes use actual port-local matrices and work without candidate metadata', async () => {
   const scene = new THREE.Scene(), model = new THREE.Group(), site = new THREE.Group(), nested = new THREE.Group();
@@ -199,6 +224,7 @@ test('CPU native camera reconstruction equals retained production Tangier metada
 test('parent contract must freeze explicit native cameras, exact plan and complete sorted identities before execution', () => {
   const valid = {
     schemaVersion: 1, profile: 'port-compositions', frozenAt: '2026-10-07T00:00:00Z',
+    browserLifecycle: DIAGNOSTIC_BROWSER_LIFECYCLE,
     plan: clone(plan), nativeInspectorCameras: clone(nativeCameras),
     adapterSha256: 'a'.repeat(64), packetAdapterSha256: 'b'.repeat(64),
     controlFiles: [{ path: 'index.html', sha256: 'c'.repeat(64) }],
@@ -215,6 +241,8 @@ test('parent contract must freeze explicit native cameras, exact plan and comple
   }
   assert.throws(() => validatePortCompositionContract({ ...valid, clarityReview: { id: 'invented' } }, THREE), /Unknown clarity/);
   for (const mutate of [
+    value => { delete value.browserLifecycle; },
+    value => { value.browserLifecycle = 'reused-browser'; },
     value => { value.nativeInspectorCameras['port-sines'].zoom += .000001; },
     value => { value.plan.native[0].crop[0] += 1; },
     value => { value.plan.componentPrerolls = 3; },
@@ -270,6 +298,8 @@ test('inheritance validates complete inventory, explicit cameras, contacts, dime
   validatePortCompositionEvidence(fixtureRecord(), nativeCameras);
   for (const mutate of [
     value => value.captures.pop(),
+    value => { value.componentCleanup.browserClosed = false; },
+    value => { value.applicationBrowserVersion = 'different-browser'; },
     value => value.captures.push(clone(value.captures[0])),
     value => { value.captures[0].camera.position[0] += 1; },
     value => { value.captures[0].diagnosticPreroll = false; },
@@ -303,6 +333,7 @@ test('real packet adapter labels synthetic CPU pixels, retains originals and rej
     const record = fixtureRecord();
     const report = {
       schemaVersion: 1, fixtureOnly: true, profile: 'port-compositions', status: 'FAIL',
+      browserLifecycle: DIAGNOSTIC_BROWSER_LIFECYCLE,
       adapterSha256: hash(adapter), portCompositionPlan: plan, nativeInspectorCameras: nativeCameras,
       portCompositionGuardsComplete: true, failures: ['control/presentation-evidence-journey repeat mismatch'],
       variants: [record, { ...clone(record), id: 'candidate' }],
@@ -311,6 +342,7 @@ test('real packet adapter labels synthetic CPU pixels, retains originals and rej
     const fixture = {
       directory, report, contract: {
         fixtureOnly: true, schemaVersion: 1, profile: 'port-compositions', frozenAt: '2026-10-07T00:00:00Z', plan, adapterSha256: hash(adapter),
+        browserLifecycle: DIAGNOSTIC_BROWSER_LIFECYCLE,
         packetAdapterSha256: hash(await readFile(packetScript)), nativeInspectorCameras: nativeCameras,
         controlFiles: [], candidateFiles: [],
       },
@@ -361,6 +393,7 @@ report["contractSha256"]=digest(raw); (root/"diagnostic.json").write_text(json.d
     })));
     assert.deepEqual(packet.requiredCoverage.omittedContextNotVisuallyApproved, ['world-reverse-installation', 'world-port-angle']);
     assert.ok(packet.qualifications.some(text => text.includes('presentation-evidence-journey.png') && text.includes('repeat failures')));
+    assert.ok(packet.qualifications.some(text => text.includes('fresh-browser-per-phase')));
     const mapping = JSON.parse(await readFile(path.join(directory, 'packet', 'mapping.json')));
     const crops = mapping.filter(entry => entry.provenance?.surface === 'native-application-inspector');
     assert.equal(crops.length, 10);
@@ -486,6 +519,10 @@ for entry in json.loads((root/"mapping.json").read_text()):
     await writeFile(path.join(directory, 'frozen-contract.json'), frozenBytes);
     await writeFile(path.join(directory, 'diagnostic.json'), JSON.stringify(original));
     for (const [name, mutate, message] of [
+      ['lifecycle', value => { value.browserLifecycle = 'reused-browser'; }, /Changed frozen browser lifecycle/],
+      ['component-cleanup', value => { value.variants[0].componentCleanup.browserClosed = false; }, /Unverified component browser cleanup/],
+      ['application-browser', value => { value.variants[0].applicationBrowserVersion = 'different-browser'; }, /changed application browser/],
+      ['paired-browser', value => { value.variants[1].browserVersion = value.variants[1].applicationBrowserVersion = 'different-browser'; }, /Changed paired browser version/],
       ['missing', value => value.variants[0].captures.pop(), /Incomplete captures/],
       ['missing-context', value => { value.variants[0].captures = value.variants[0].captures.filter(frame => frame.file !== 'presentation-evidence-journey.png'); }, /Incomplete captures/],
       ['resized-context', value => { value.variants[0].captures.find(frame => frame.file === 'world-approved-overview.png').width = 1920; }, /Changed retained pixel evidence/],

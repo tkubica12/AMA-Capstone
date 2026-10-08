@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial-plan-not-rendered",
+  "language": "en",
+  "assetSnapshotId": "design-study-2026-10-04-r595",
+  "displayTreatment": "undecided-side-by-side-or-motion-or-both",
+  "sequences": [
+    {
+      "id": "primary-interface-milestones",
+      "claim": "The primary interface evolved through human selection and evidence-based repair.",
+      "kind": "selected-milestones-not-a-single-unbranched-lineage",
+      "steps": [
+        {
+          "asset": "origin-selected",
+          "caption": "We found the depth we wanted."
+        },
+        {
+          "asset": "port-detail-selected",
+          "caption": "We made detail contextual."
+        },
+        {
+          "asset": "balanced-layout",
+          "caption": "We balanced the controls, but lost some depth."
+        },
+        {
+          "asset": "oblique-atlas",
+          "caption": "We restored depth and introduced evidence-based checking."
+        },
+        {
+          "asset": "approved-direction",
+          "caption": "We selected the visual direction, not finished software."
+        }
+      ]
+    },
+    {
+      "id": "geography-checking",
+      "claim": "Realistic texture was not evidence of correct geography.",
+      "kind": "generated-output-versus-source-evidence",
+      "steps": [
+        {
+          "asset": "floating-geography-failure",
+          "caption": "A beautiful image could still be geographically wrong."
+        },
+        {
+          "asset": "geography-coastlines",
+          "caption": "Independent review used real-world geographic evidence."
+        }
+      ]
+    },
+    {
+      "id": "retain-the-best-not-the-latest",
+      "claim": "Repairs could regress; the best reviewed attempt was retained.",
+      "kind": "same-scope-regression-and-selection",
+      "steps": [
+        {
+          "asset": "regression-best",
+          "caption": "Five of six checks passed; one defect remained."
+        },
+        {
+          "asset": "regression-last",
+          "caption": "The next attempt passed only three of six checks."
+        },
+        {
+          "asset": "regression-best",
+          "caption": "The canvas restored the best reviewed attempt."
+        }
+      ]
+    },
+    {
+      "id": "one-direction-many-jobs",
+      "claim": "One visual family expanded into twenty different use cases.",
+      "kind": "coverage-expansion-not-home-screen-iterations",
+      "steps": [
+        {
+          "asset": "approved-direction",
+          "caption": "One selected visual direction."
+        },
+        {
+          "asset": "material-01",
+          "caption": "Spatial context and port selection."
+        },
+        {
+          "asset": "material-03",
+          "caption": "Precise financial review."
+        },
+        {
+          "asset": "material-08",
+          "caption": "Original source, extraction and correction."
+        },
+        {
+          "asset": "material-14",
+          "caption": "A complete nonspatial work surface."
+        },
+        {
+          "asset": "material-16",
+          "caption": "A focused executive presentation."
+        },
+        {
+          "asset": "overview-focused",
+          "caption": "Twenty reference screens, with residual findings preserved."
+        }
+      ],
+      "coverageSteps": [5, 15, 20],
+      "groups": [
+        {
+          "title": "Spatial context",
+          "materialNumbers": [1, 2, 6, 7, 15]
+        },
+        {
+          "title": "Precise work",
+          "materialNumbers": [3, 4, 5, 8, 9, 10]
+        },
+        {
+          "title": "Delivery and control",
+          "materialNumbers": [11, 12, 13, 14]
+        },
+        {
+          "title": "Executive presentation",
+          "materialNumbers": [16, 17, 18, 19, 20]
+        }
+      ]
+    },
+    {
+      "id": "finance-task-repair",
+      "claim": "The review context had to support the actual financial decision.",
+      "kind": "expanded-business-scope-before-after",
+      "steps": [
+        {
+          "asset": "finance-before",
+          "caption": "The annual scenario still had a shipment overview inspector."
+        },
+        {
+          "asset": "finance-after",
+          "caption": "Annual-scenario review became explicit; shipment cost context remained."
+        }
+      ]
+    },
+    {
+      "id": "presentation-focus-redesign",
+      "claim": "Human feedback removed irrelevant UI without removing relevant evidence.",
+      "kind": "changed-specification-not-comparable-old-and-new-scores",
+      "steps": [
+        {
+          "asset": "stakes-before",
+          "caption": "The first presentation retained operational chrome."
+        },
+        {
+          "asset": "stakes-focused",
+          "caption": "The claim and relevant illustration became dominant."
+        },
+        {
+          "asset": "value-before",
+          "caption": "Financial value still competed with the application shell."
+        },
+        {
+          "asset": "value-focused",
+          "caption": "Conditional value and assumptions stayed; unrelated controls disappeared."
+        }
+      ]
+    }
+  ],
+  "implementationSequence": {
+    "status": "reserved-until-real-cycle-history-is-available",
+    "targetReferenceAsset": "approved-direction",
+    "baselineManifest": ".design-workbench\\projects\\carbon-harbor\\implementation\\history\\pre-cycle-2026-10-04T17-47-56-222Z\\manifest.json",
+    "baselineFrameId": "calibration-world-overview",
+    "baselineStatus": "pre-cycle-unvalidated",
+    "futureCycleAssets": [],
+    "comparisonRequirements": [
+      "Same overview scenario, viewport, camera, selected state and simulation time.",
+      "Every runtime image bound to its actual artifact and cycle.",
+      "Retain failures and regressions, not only best-looking frames.",
+      "Keep concept references visibly separate from runtime screenshots.",
+      "Final software acceptance only when independently evidenced and human approved."
+    ]
+  }
+}

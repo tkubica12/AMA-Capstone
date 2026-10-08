@@ -11,9 +11,12 @@ const resources = group => new Set(meshes(group).flatMap(mesh => [mesh.geometry,
 const dispose = group => { meshes(group).forEach(mesh => mesh.dispose?.()); resources(group).forEach(resource => resource.dispose()); };
 const triangles = group => meshes(group).reduce((sum, mesh) =>
   sum + (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3 * (mesh.isInstancedMesh ? mesh.count : 1), 0);
-const envelope = port => ['port-sines', 'port-barcelona'].includes(port)
-  ? { min: [.35, .125, -2], max: [1.65, .55, -1.3] }
-  : { min: [1.27, .12, -1.13], max: [1.63, 1.49, -.77] };
+const envelope = port => ({
+  'port-sines': { min: [.25, .125, -2], max: [1.75, .95, -1.1] },
+  'port-barcelona': { min: [.35, .125, -2], max: [1.65, .55, -1.3] },
+  'port-tangier': { min: [1.27, .12, -1.13], max: [1.63, 1.49, -.77] },
+  'port-odesa': { min: [1.20, .12, .12], max: [1.56, 1.49, .48] },
+})[port];
 const near = (a, b, label) => assert.ok(Math.abs(a - b) < EPS, `${label}: ${a} != ${b}`);
 
 function inspect(group) {
@@ -86,7 +89,7 @@ const intersects = (a, b) => a.bounds.clone().expandByScalar(EPS).intersectsBox(
   (a.faces.some(face => [face.a, face.b, face.c].some(point => inSolid(b, point))) ||
    b.faces.some(face => [face.a, face.b, face.c].some(point => inSolid(a, point))));
 
-test('both tiers have actual finite closed geometry, exact old camera envelopes and bounded costs', () => {
+test('both tiers have actual finite closed geometry, explicit local envelopes inside retained camera bounds and bounded costs', () => {
   for (const port of PORTS) for (const detail of [false, true]) {
     const group = portLandmarks(THREE, port, { detail });
     assert.equal(group.userData.assetFamily, 'port-landmarks-v1');
@@ -161,13 +164,12 @@ test('port silhouettes are structurally distinct, with restrained heights and qu
   assert.ok(sines.userData.parts.some(part => part.role === 'low-crenellation'));
   assert.equal(barcelona.userData.parts.filter(part => part.role === 'bastion-merlon').length, 12);
   const s = inspect(sines).solids, b = inspect(barcelona).solids;
-  const terraceCenter = new THREE.Vector3(1, .35, -1.65);
-  assert.ok(![...s.values()].some(solid => inSolid(solid, terraceCenter)), 'Sines has an open low courtyard');
-  assert.ok(inSolid(b.get('terreplein'), terraceCenter), 'Barcelona has a raised fortified terrace');
+  assert.ok(![...s.values()].some(solid => inSolid(solid, new THREE.Vector3(1, .75, -1.65))), 'Sines has an open low courtyard above the rock terrace');
+  assert.ok(inSolid(b.get('terreplein'), new THREE.Vector3(1, .35, -1.65)), 'Barcelona has a raised fortified terrace');
   assert.equal(tangier.userData.parts.find(part => part.id === 'shaft').lower.length, 4);
   const shaft = odesa.userData.parts.find(part => part.id === 'shaft');
   assert.equal(shaft.lower.length, 16);
-  assert.ok(Math.abs(shaft.lower[0][0] - 1.45) > Math.abs(shaft.upper[0][0] - 1.45), 'Odesa shaft tapers');
+  assert.ok(Math.abs(shaft.lower[0][0] - 1.38) > Math.abs(shaft.upper[0][0] - 1.38), 'Odesa shaft tapers');
   for (const group of [tangier, odesa]) {
     const solids = inspect(group).solids;
     for (const id of ['foundation', 'shaft', 'gallery', 'lantern', 'lantern-roof']) assert.ok(solids.has(id));
@@ -221,11 +223,11 @@ const fingerprint = group => JSON.stringify({
   })),
 });
 
-test('Tangier finish repair leaves Sines, Barcelona and Odesa geometry, materials and metadata byte-for-byte unchanged', () => {
+test('reviewed Barcelona bytes stay fixed while repaired Sines/Odesa have explicit geometry and metadata fingerprints', () => {
   const hashes = {
-    'port-sines': ['f5faa28bdcd0b1141173da7b7d23b5e95489508672f7acbf16def1a14f041d71', 'be445fb76409e4e77c25fbd5db0ed6a4bcfdfb8ff3c5205c5dabbe9999825cb2'],
+    'port-sines': ['59e40ae9183a7664359cf976eb487050e69f00b3ecb5459eb45f595376f9941c', 'fa54c24d863d90c8901895b9cb3795ba8da5fbb74e0b9e8a7f1a3bda06456f48'],
     'port-barcelona': ['42c45163700726c86b804d7621dd0bc64983b0980ded3dda5fc809c3f438d79f', '36748a0283aeb92c0d2b28c7e35a52fa914dd3a786788524dfac92ec51465490'],
-    'port-odesa': ['b236b50c1c997514d3f76e771a3fe7dd46fdb2d6f5f024cfa2ec2ddbfdd1d7aa', '98d5588dfbac7f3bd1f27039990dbabf0201958ed80fe5aa05204808ea5b1520'],
+    'port-odesa': ['1e62b7b11dce2d4cff8681402fc38ab462bafb46a1d9e81939c9782af9a7f319', '939efc21df301001c75bce731a55577e5e605639ed8b5d7072f640bdc042c48a'],
   };
   for (const [port, tiers] of Object.entries(hashes)) for (const detail of [false, true]) {
     const group = portLandmarks(THREE, port, { detail });

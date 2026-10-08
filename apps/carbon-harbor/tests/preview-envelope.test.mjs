@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { portPreviewEnvelope } from '../src/preview-envelope.mjs';
+import { portSpatialProfile } from '../src/port-profiles.mjs';
 const require = createRequire(new URL('../../../tools/ui-framework-tools/package.json', import.meta.url));
 const THREE = require('three');
 const width = 1.7999999523162842, front = 2.3575211840868;
@@ -43,3 +44,16 @@ test('returned bounds are independent and invalid IDs/bounds fail explicitly', (
   for (const invalid of [null, new THREE.Box3(), bounds(-1, NaN), bounds(-1, -.18)])
     assert.throws(() => portPreviewEnvelope(THREE, 'port-tangier', invalid), /finite/);
 });
+test('compact port scales fit the same retained envelopes instead of normalizing every site to the same apparent size', () => {
+  for (const [id, rear, top] of fixtures) {
+    const envelope = bounds(rear, top), scale = portSpatialProfile(id).localScale;
+    const scaled = envelope.clone().applyMatrix4(new THREE.Matrix4().makeScale(scale, scale, scale));
+    // Model origin Y .055 stays fixed; only local geometry scales. The existing
+    // quay builder retains its submerged bottom independently of this transform.
+    scaled.translate(new THREE.Vector3(0, .055 * (1 - scale), 0));
+    scaled.min.y = -.18;
+    assert.deepEqual(portPreviewEnvelope(THREE, id, scaled), envelope);
+    close(scaled.max.x - scaled.min.x, (envelope.max.x - envelope.min.x) * scale);
+  }
+});
+const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-12);

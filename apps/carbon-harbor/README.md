@@ -23,9 +23,32 @@ CEO/CFO/CTO chapters, context inspection and restoration of the previous work st
 Arrow keys navigate Story; Space pauses and Escape exits. Reduced motion disables
 camera travel and illustrative route movement.
 Shipment cards, selected ship/port inspectors and the installation close-up render
-real geometry with a gentle camera orbit and subtle zoom out/in. **Pause camera** controls these illustrative
-previews independently of transport rehearsal; reduced motion freezes them too.
+real geometry with a bounded camera orbit and subtle zoom out/in. Redundant
+per-preview/register camera pause buttons are removed; the global **Reduce motion**
+control and system reduced-motion preference freeze these illustrative previews.
 They never imply a known ship likeness, live AIS position or surveyed installation.
+The three shipment illustrations now use different lengths, beams, hatch layouts,
+crane counts, bow/stern shapes, accommodation proportions, mast arrangements and
+funnel structures with one common camera-fit envelope, so smaller ships remain
+visibly smaller. Compact register icons use fixed individual camera angles;
+inspectors retain the common comparison angle so presentation cannot substitute for
+structural differences. Both retain the bounded orbit and complete-model fit.
+Simulation selection replaces only the owned vessel body, retaining
+its marker, picking identity and supported-route rules. Static berths use explicit
+illustrative profiles; Sines remains ambiguous rather than claiming a known occupant.
+Five whole-site scale recipes also distinguish port layouts, warehouses and local
+terrain. Quays, vessel waterlines, loading outlets, moorings and ground context use
+the same transforms. Coarse regional vessels retain inexpensive scaled geometry;
+close port detail uses the complete profile. Regional terrain uses filtered retained
+elevation, connected relief and a separate calmer sea material. These are
+user-directed candidates, not visually or human-approved replacements.
+The regional atlas additionally derives a mipmapped normal raster from the retained
+elevation samples, with the same vertical mapping as its geometry. It restores
+measured slope detail between mesh vertices rather than adding procedural mountains.
+The layer fades at its geographic coverage boundary and sea-level coast, owns one
+RGBA texture per terrain material, and releases that texture with the material.
+It changes lighting detail, not coastlines, physical elevation or surveyed accuracy;
+native comparison and moving-workload evidence still govern its use.
 The Evidence Story chapter uses one full-background harbor scene on desktop, using
 the same genuine linked model rather than a supplied image or a duplicate atlas.
 A lower bounded camera frames the terminal beside the evidence; the hidden atlas
@@ -72,7 +95,7 @@ Visible inset scenes are rendered into separate full-resolution scissored tiles
 before their pixels are copied to the UI. Combined atlases that exceed the device's
 renderbuffer/texture/viewport limits split into batches; an oversized individual
 preview fails explicitly rather than silently downsampling. Preview context loss
-stops animation, disables its motion controls and retains the text context with a
+stops animation and retains the text context with a
 visible error; reloading is required to restore these models.
 Paused partial repaints retain the tile positions of all visible previews, while
 rendering and copying only dirty entries. The shadow filter samples framebuffer
@@ -83,11 +106,13 @@ with actual render calls. This guarantees the tested fixed-layout behavior, not
 pixel identity across different visible layouts, devices or shadow implementations.
 These disposal/reproducibility repairs are not a visual-quality or frame-rate gain.
 Inset cameras follow a bounded arc rather than an unlimited spin. The user-directed
-motion adjustment increases the orbit rate from 0.14 to 0.18 radians per preview-clock
-second (about 29%), without expanding its angle range. A smooth synchronized zoom
+October 7 feedback doubles the orbit phase rate from 0.18 to 0.36 radians per
+preview-clock second, without expanding its angle range. A smooth synchronized zoom
 cycle pulls back by at most 2.5% from the complete-model fit and returns; it never
-pushes closer than that fit. Time zero retains the previous pose. Pause, reduced
-motion and hidden/offscreen suspension govern both effects through the same clock.
+pushes closer than that fit. Time zero retains the previous pose. Deterministic
+capture pause, reduced motion and hidden/offscreen suspension govern both effects
+through the same clock. Selecting a normal view restores preview motion unless
+reduced motion is enabled; Story and simulation retain their distinct transport controls.
 The reported camera metadata includes the safe fit and zoom multiplier.
 `preview-envelope.mjs` retains the measured pre-expansion port framing envelope.
 Nested instance matrices and slightly smaller replacement landmarks no longer
@@ -109,8 +134,9 @@ a proposed authoring policy, not an active or approved selection threshold.
 An unpublished atlas candidate uses `screen-detail.mjs` to select terminal detail at
 256 drawing-buffer pixels and return to coarse below 192, using stable model bounds
 and the actual camera, viewport and DPR. It lazily caches at most one alternate per
-port; overview ports stay coarse. Both atlas tiers retain the same coarse vessel,
-loading outlet and berth hardware, avoiding a deck-height change during a zoom.
+port; overview ports stay coarse. The detailed tier uses the complete illustrative
+vessel profile. Each tier transforms its own deck frame into the loading outlet
+and berth hardware, preserving contact when detail changes during a zoom.
 Preview defaults remain detailed. Picking and selection address the active tier,
 while disposal releases both cached tiers. Deterministic capture resets hysteresis
 for its requested pose without discarding cached resources; ordinary interaction
@@ -351,6 +377,15 @@ headed path for a paired diagnostic; headless remains the default. Both variants
 must use the same mode, which is disclosed in the review packet. No cross-mode
 pixel equality or performance equivalence is implied. Explicit component context
 loss did not resolve the headless hangs and was not retained as a workaround.
+A cold native-control probe subsequently completed capture and cleanup. The new
+adapter therefore closes and verifies the component browser before starting a
+fresh application browser, instead of reusing a GPU process across phases.
+New contracts explicitly freeze `browserLifecycle: "fresh-browser-per-phase"`;
+reports retain component cleanup and both browser versions, and packets reject
+missing cleanup, version changes or a different lifecycle. Both variants still
+use identical modes, cameras, timing, pixels and guards. This is a bounded
+capture-infrastructure repair, not proof of a visual improvement or a reset of
+the earlier failed attempts.
 The first composition comparison passed its technical checks but failed this
 visual guard: the independent review preferred the retained control's native cargo
 legibility and landscape coherence. Shorter bulk silhouettes and clearer component
@@ -525,7 +560,8 @@ identify a mixture of SRTM, GMTED2010 and ETOPO1, not one guaranteed source per 
 Neither grid is a site survey. The detail is Gaussian-smoothed at sigma 0.0625 degrees
 and blends into the base over one degree at its edges. A smooth hyperbolic-tangent
 height response preserves differences between high peaks instead of clipping them
-to a flat ceiling. Negative heights are not used as bathymetry. Shores taper to water
+to a flat ceiling. Negative heights are not used as geometric bathymetry (the separate
+terrain-detail texture only tints regional water by depth). Shores taper to water
 and port foundations remain flattened.
 The existing two-unit height ceiling, edge-error limits and mesh budget
 remain unchanged; dimensional appearance must still be judged in actual captures.
@@ -556,6 +592,28 @@ separation gain, not reference-quality completion. Fine vertical face striations
 bright crest rims and broad smooth lowlands remain limitations. Native-DPR2 moving
 observations retain order effects and outliers; no speedup, sustained parity or
 artifact-free temporal rendering is claimed.
+
+**Illustrative terrain detail (user-directed, 2026-10-08).** Terrain is now treated
+like the port models: measured data anchors coasts, ridges and seafloor depth, and
+illustrative craft may add detail the data cannot resolve. The earlier
+measured-only restriction was not part of the approved style guide, and it kept the
+terrain repairs too small to register in reviews. `scripts\bake-terrain-detail.py`
+(Python, numpy/scipy/Pillow, offline) verifies every retained zoom-5 base and zoom-7
+regional Terrarium tile hash, merges them at about 2.4 km per pixel over the full
+land mesh extent, adds relief-scaled ridged noise to land normals only, and writes
+`src\terrain-detail.png` plus `src\terrain-detail.json` (hashes, bounds, encoding,
+seed, attribution). R/G hold a world-space normal and B holds signed elevation,
+including ETOPO1 bathymetry. The browser verifies the PNG hash and shares one texture
+between the land and regional water materials. Land derives illustrative climate
+colour, rock, snow line, valley shading, dunes and derivative-filtered close-range
+ridges from it. Regional water uses the bathymetry only for a depth tint. If the
+texture is unavailable, the previous surfaces remain. None of this is surveyed,
+navigational or engineering data. It is a terrain-only development candidate compared
+against the prior control at the five camera presets. It does not amend the frozen
+acceptance contract or constitute visual or human approval.
+```powershell
+python apps\carbon-harbor\scripts\bake-terrain-detail.py <absolute base tile dir> <absolute regional tile dir> [--replace]
+```
 The atlas water combines fine ripples with a low-amplitude larger scale so distant
 water does not disappear into a uniform fill. Lower atlas specularity keeps glare
 from obscuring route endpoints; miniature water retains its local scale and finish.

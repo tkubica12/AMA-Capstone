@@ -37,8 +37,12 @@ test('container sites have distinct real stacking rhythms and retain their own a
   for (const profile of [barcelona, tangier]) {
     assert.equal(profile.container.buildingId, profile.portId);
     const containers = profile.container.stackHeights.reduce((sum, count) => sum + count, 0);
-    assert.ok(containers >= 13 && containers <= 17);
+    assert.equal(containers, profile.portId === 'port-tangier' ? 10 : 15);
   }
+  assert.equal(tangier.container.layout.craneXs.length, 1);
+  assert.equal(barcelona.container.layout.craneXs.length, 2);
+  assert.equal(tangier.container.siloHeights.length, 2);
+  assert.equal(barcelona.container.siloHeights.length, 3);
 });
 
 test('unknown identities and prototype properties never borrow another port', () => {
