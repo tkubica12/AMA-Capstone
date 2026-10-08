@@ -19,6 +19,7 @@ import { portProfile, portSpatialProfile } from './port-profiles.mjs';
 import { bulkTerminalSite } from './bulk-terminal-site.mjs';
 import { containerTerminalSite } from './container-terminal-site.mjs';
 import { waterSurfaceMaterial } from './water-surface.mjs';
+import { atmosphereClouds } from './atmosphere.mjs';
 
 const vector = values => new THREE.Vector3(...values);
 const pointToWorld = ([lon, lat], y = .25) => new THREE.Vector3(2 * (lon - 15), y, -2 * (lat - 36));
@@ -445,7 +446,8 @@ export class SpatialViewport {
   constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion }, waterways, terrainDetail = null) {
     this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion };
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color('#0a2639');
-    this.scene.fog = new THREE.Fog('#193d50', 120, 260);
+    // Restrained maritime aerial perspective: distant relief softens toward a pale haze.
+    this.scene.fog = new THREE.Fog('#3c5262', 95, 255);
     this.camera = new THREE.PerspectiveCamera(45, 1, .1, 420);
     this.target = new THREE.Vector3();
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -455,8 +457,8 @@ export class SpatialViewport {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1;
     this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.environment = studioEnvironment(this.renderer); this.scene.environment = this.environment.texture; this.scene.environmentIntensity = .32;
-    this.scene.add(new THREE.HemisphereLight('#d7e6ed', '#89947b', .55));
-    const sun = new THREE.DirectionalLight('#fff0d8', 3.2); sun.position.set(-50, 38, -35);
+    this.scene.add(new THREE.HemisphereLight('#cfe1ee', '#8a8f78', .55));
+    const sun = new THREE.DirectionalLight('#ffe6c2', 3.3); sun.position.set(-50, 38, -35);
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 40, bottom: -40, near: 1, far: 180 });
     sun.shadow.bias = -.00015; sun.shadow.normalBias = .012; sun.shadow.radius = 2.5; this.scene.add(sun, sun.target);
@@ -472,6 +474,7 @@ export class SpatialViewport {
       detail = { texture, bounds: terrainDetail.bounds };
     }
     this.sea = ocean(3, { regional: true, detail }); this.land = terrain(terrainData, detail); this.scene.add(this.sea, this.land);
+    this.clouds = atmosphereClouds(THREE, SURFACE_NOISE, { time: this.sea.userData.time }); this.scene.add(this.clouds);
     this.ports = source.ports.map((port, index) => portModel(port, placements[index], { detail: false })); this.scene.add(...this.ports);
     this.routes = new THREE.Group(); this.scene.add(this.routes); this.curves = new Map();
     this.scene.updateMatrixWorld(true);

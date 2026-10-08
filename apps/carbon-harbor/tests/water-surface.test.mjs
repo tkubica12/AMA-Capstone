@@ -220,8 +220,8 @@ test('regional water is an explicit restrained finish without changing preview d
   const regional = waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, surfaceScale: 3, regional: true });
   assert.equal(local.roughness, .28);
   assert.equal(local.specularIntensity, .72);
-  assert.equal(regional.roughness, .44);
-  assert.equal(regional.specularIntensity, .35);
+  assert.equal(regional.roughness, .38);
+  assert.equal(regional.specularIntensity, .45);
   assert.equal(regional.envMapIntensity, .28);
   assert.equal(regional.color.getHex(), 0x0a4563);
   assert.notEqual(local.customProgramCacheKey(), regional.customProgramCacheKey());
@@ -229,7 +229,7 @@ test('regional water is an explicit restrained finish without changing preview d
   local.onBeforeCompile(localShader); regional.onBeforeCompile(regionalShader);
   assert.equal(regionalShader.vertexShader, localShader.vertexShader);
   assert.equal(regionalShader.uniforms.waterTime, clock);
-  assert.match(regionalShader.fragmentShader, /waterBodySlope \* \.035/);
+  assert.match(regionalShader.fragmentShader, /waterBodySlope \* \.05/);
   assert.match(regionalShader.fragmentShader, /waterFineSlope \* \.012/);
   assert.match(localShader.fragmentShader, /waterBodySlope \* \.12/);
   for (const material of [local, regional]) {

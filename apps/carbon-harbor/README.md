@@ -611,6 +611,22 @@ texture is unavailable, the previous surfaces remain. None of this is surveyed,
 navigational or engineering data. It is a terrain-only development candidate compared
 against the prior control at the five camera presets. It does not amend the frozen
 acceptance contract or constitute visual or human approval.
+Follow-up (same day): `atmosphere.mjs` adds an illustrative edge-cloud overlay. It is
+one transparent plane, does not write depth, ignores picking, casts no shadows and is
+limited to the frame edges, beyond the near camera. The scene fog is a neutral
+navy-grey aerial haze. The land shader adds stronger ridge slopes on high ground,
+dunes whose direction varies by region, ochre/rust/hamada desert and mixed
+farmland/forest palettes, close-range gravel and outcrops, snow caps on more southern
+ranges and deeper valley shading. Regional water uses a teal-navy depth ramp, wider
+noise-broken shelf blends, a soft coastal rim and slightly glossier, more visible
+large waves. A fresh blind critic scored the earlier version of this follow-up 67/100
+against the reference, versus 29/100 for the pre-terrain control. Its findings
+(saturated sea, banded shelves, soft ranges, narrow palette, cloud coverage, cyan
+haze) informed these changes. The final variant has not been re-scored.
+Moving-orbit render rates on the observed Intel Iris Xe path (four alternating rounds,
+app-reported counts) were 20.1 vs 19.7 fps at DPR1 and 14.7 vs 17.2 fps at DPR2 for
+candidate vs control. That is about 15% slower at DPR2. Not a sustained-performance
+claim.
 ```powershell
 python apps\carbon-harbor\scripts\bake-terrain-detail.py <absolute base tile dir> <absolute regional tile dir> [--replace]
 ```
