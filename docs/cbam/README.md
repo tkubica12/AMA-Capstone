@@ -21,8 +21,20 @@ node tools\cbam-tests\build.mjs
 npm --prefix apps\cbam-backend start
 ```
 
-Open `http://127.0.0.1:8080`. In **Pilot account**, load the synthetic demo.
+Open `http://127.0.0.1:8080` and select **Load synthetic demo** in the import register.
 The role switch is a **local-only test identity**; it is disabled in Azure.
+The connected local header shows an initials avatar, the active fictional person
+and their role. Select it to open **Demo people and permissions**: Mariana Silva
+(Operations), Sofia Costa (Finance), or Miguel Santos (Declarant). The selected
+card is marked **Active**. Selecting a person switches the identity, closes the
+dialog automatically on success and returns focus to the header avatar. A failed
+switch keeps the dialog open, preserves the previous identity and shows the error.
+Operations can repair imports but cannot approve funding or file. Finance can
+approve funding but cannot sign or file a declaration. The declarant can sign and
+file to the mock registry but cannot approve funding. A role switch preserves
+imports and declaration state; a new or reloaded page starts in Operations.
+Names and avatars are presentation labels for the existing synthetic backend
+identities, not real users, Entra impersonation or independent human sign-off.
 API data and events persist in `apps\cbam-backend\var\events.sqlite`.
 Originals persist separately in `apps\cbam-backend\var\evidence`.
 Neither directory is committed or copied into the cloud image.
@@ -55,9 +67,25 @@ run must not be restarted or have its counters reset.
 4. Attach the **fake verifier fixture** where you want the actual-data scenario.
    Inspect original documents, field anchors, events and same-portfolio deltas.
 5. Prepare the annual draft. An operator cannot approve finance or file.
-   Switch the local role through Pilot account, approve funding as finance,
-   then approve the exact draft as declarant. File only to the mock registry.
+   Select the header avatar and switch to Sofia / Finance to approve funding,
+   then Miguel / Declarant to approve the exact draft. File only to the mock registry.
 6. Export the evidence pack. Changed sources/rules require a new draft and approvals.
+
+Declarations shows four explicit steps: annual draft, Finance approval, Declarant
+approval and mock filing. A recorded Finance decision reads **Approved** with the
+fictional person's name and timestamp; the summary then says **Funding approved /
+awaiting declarant**, even though the backend draft status remains `Draft`.
+Actions show progress and a persistent confirmation or error in the workspace.
+The declaration workspace hides the unrelated selected-shipment inspector;
+shipment verification status must not look like an annual approval result.
+Completed approvals and an outstanding/completed filing cannot be clicked again.
+The next step and any missing prerequisite remain visible; role checks still run
+on the backend, including the deliberate operator-denied Finance demonstration.
+Replacing an existing draft requires a separate confirmation because it clears
+both approvals. A successful request whose read-back fails is explicitly
+unconfirmed: refresh the recorded state before considering a retry.
+The expandable technical record retains the exact artifact digest, audit actors
+and stream revision. These are audit details, not the primary completion signal.
 
 Finance approval covers a synthetic funding proposal, not an executed purchase.
 The 2026 price basis is the import quarter, not later purchase-day spot.

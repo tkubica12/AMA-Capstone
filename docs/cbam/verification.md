@@ -5,11 +5,42 @@ CBAM pilot**, not a certified compliance system. The local application remains
 reproducible; the temporary cloud deployment has been destroyed through Terraform.
 
 **Formal Goal Card result: CAPPED, not DONE.** C01-C07 have passing technical
-evidence. C08 is blocked on the owner's hands-on acceptance. C09 cannot pass:
+evidence. For that retained build, C08 was blocked on the owner's hands-on
+acceptance. C09 cannot pass:
 four complete local load runs plus one Azure load run exceeded the frozen
 three-run limit. The overrun is recorded, not retroactively waived or hidden.
 No further benchmark or paid processing is authorized by that exhausted run.
 Independent cloud and temporary-credential cleanup read-backs both passed.
+
+## Subsequent local owner walkthrough / 16 October 2026
+
+The owner personally completed the guided local journey and explicitly accepted
+the updated local synthetic demo: persona selection, Finance approval, exact-draft
+Declarant approval, one mock registry receipt and downloaded evidence pack.
+The accepted UI has named initials avatars, automatic selector dismissal,
+persistent action feedback and a four-step declaration workflow. It hides the
+unrelated shipment inspector in Declarations, distinguishes recorded approvals
+from pending steps, and prevents repeated completed approval/filing clicks.
+
+The retained owner confirmation identifies checkpoint `9f30d2b` plus the exact
+deployed UI hashes in
+`artifacts\cbam-runs\local-ux-20261016-owner-walkthrough\owner-acceptance.json`.
+The live draft reached revision 8 / `FiledSimulated`; its two approval digests
+and receipt digest match artifact
+`b97d61e35af395f62a581486a6376f13012b368b63a84ca0c431afbc239c9fde`.
+Six sources are retained, with one mock effect and zero paid operations.
+
+The updated implementation passed 64 targeted backend/framework/business tests,
+an isolated end-to-end browser journey, and a read-only check of the actual
+local URL in a fresh Chrome. Browser evidence is retained under
+`artifacts\cbam-runs\local-ux-20261016-approval-feedback-final`.
+No cloud deployment or full load run was performed.
+
+This is acceptance of a subsequent **local synthetic build**, not retrospective
+C08 acceptance for the earlier cloud build, production/legal certification,
+independent human segregation of duties, or a waiver of the C09 overrun.
+The historical `cbam-20261012` result remains **CAPPED, not DONE**; its records
+and counters have not been rewritten.
 
 ## What is implemented
 

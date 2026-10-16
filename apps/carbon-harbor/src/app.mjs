@@ -56,8 +56,9 @@ function emit(name, payload) {
   return intent;
 }
 function announce(text) {
-  $('#notification').textContent = text; $('#notification').hidden = false;
-  clearTimeout(notificationTimer); notificationTimer = setTimeout(() => { $('#notification').hidden = true; }, 6500);
+  clearTimeout(notificationTimer);
+  $('#notification').textContent = text; $('#notification').hidden = !text;
+  if (text) notificationTimer = setTimeout(() => { $('#notification').hidden = true; }, 6500);
 }
 function showDetail(title, content) {
   $('#detail-content').innerHTML = `<div class="eyebrow">View-only demo preview</div><h2>${title}</h2>${content}`;
@@ -103,7 +104,10 @@ function render({ resetTime = false } = {}) {
   markup('#workspace', business?.workspace(state) ?? renderWorkspace(scene, state, scenario));
   markup('#layers', ['trade', 'evidence', 'finance'].map(layer => `<button data-layer="${layer}" aria-pressed="${state.layer === layer}">${layer[0].toUpperCase() + layer.slice(1)}</button>`).join(''));
   markup('#context', business?.context(state) ?? renderContext(scene, state, spatial));
-  $('[data-action="account"]').textContent = business && state.mode === 'work' ? 'Pilot account' : 'Demo account';
+  const connectedAccount = business && state.mode === 'work';
+  markup('[data-action="account"]', connectedAccount ? business.accountButton() : 'Demo account');
+  $('[data-action="account"]').classList.toggle('account-trigger', Boolean(connectedAccount && business.config?.mode === 'local' && business.principal));
+  business?.renderAccount();
   if (state.mode === 'story') markup('#story', renderStory(state));
   markup('#story-spatial-context', renderStoryInstallation(scene, state));
   const storyCanvas = $('#story-spatial-context canvas');
@@ -258,7 +262,7 @@ function action(name, element) {
     case 'inspector-overview': break;
     case 'help': showDetail('Explore Carbon Harbor', '<p>Drag the atlas to orbit. Right-drag to pan. Scroll to zoom. Every map selection has a keyboard-accessible register equivalent.</p><p>Story uses Arrow keys, Space to pause and Escape to exit. Inspect context returns to the same fixtures.</p><p>All business actions are explicit view-only previews.</p>'); break;
     case 'account':
-      if (business && state.mode === 'work') business.detail('Pilot authentication and roles', business.controls());
+      if (business && state.mode === 'work') business.showAccount();
       else showDetail('Demo account / no production authority', '<p>Demo Iberia Imports / synthetic Lisbon importer.</p><p>The framework Story is view-only, not a business approval.</p>');
       break;
     case 'settings': showDetail('Presentation and accessibility', `<p>Motion ${state.reducedMotion ? 'reduced' : 'enabled'}.</p><button data-action="motion" aria-pressed="${state.reducedMotion}">${state.reducedMotion ? 'Enable illustrative motion' : 'Reduce motion'}</button><p>Preferences apply only to this running demo. They do not change source data, approvals or the frozen evaluation contract.</p>`); break;

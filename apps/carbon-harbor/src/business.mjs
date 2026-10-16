@@ -1,36 +1,65 @@
 import { escape } from './views.mjs';
 
-const button = (title, action, id = '') => `<button data-business="${action}" data-business-id="${escape(id)}">${title}</button>`;
+const button = (title, action, id = '', disabled = false) => `<button data-business="${action}" data-business-id="${escape(id)}"${disabled ? ' disabled' : ''}>${title}</button>`;
 const amount = value => value == null ? 'Unknown' : `EUR ${Number(value).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const facts = pairs => `<dl>${pairs.map(([key, value]) => `<div class="fact"><dt>${escape(key)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>`;
 const table = (caption, headings, rows) => `<div class="table-wrap"><table><caption>${escape(caption)}</caption><thead><tr>${headings.map(label => `<th>${escape(label)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const card = (title, body) => `<section class="card"><h2>${escape(title)}</h2>${body}</section>`;
 const b64url = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 const random = () => b64url(crypto.getRandomValues(new Uint8Array(32)));
+const demoPeople = [
+  { role: 'operator', name: 'Mariana Silva', initials: 'MS', title: 'Operations',
+    permissions: 'Review supplier evidence and reconcile imports. Cannot approve funding or file.' },
+  { role: 'finance', name: 'Sofia Costa', initials: 'SC', title: 'Finance',
+    permissions: 'Review exposure and approve funding. Cannot approve or file a declaration.' },
+  { role: 'declarant', name: 'Miguel Santos', initials: 'MS', title: 'Declarant',
+    permissions: 'Approve the exact declaration and file to the mock registry. Cannot approve funding.' },
+];
+const avatar = person => `<span class="demo-avatar demo-avatar-${person.role}" aria-hidden="true">${person.initials}</span>`;
+const actionFeedback = {
+  seed: ['Registering demo imports...', 'Six synthetic imports registered. Evidence processing continues in the background; SHP-034 needs source and customs repair.'],
+  upload: ['Uploading supplier evidence...', 'Evidence retained and queued for extraction. Wait for the import status to update.'],
+  verify: ['Attaching fake verifier evidence...', 'Fake verifier fixture attached. Recalculation is queued; this is not accredited verification.'],
+  clarify: ['Recording mock clarification...', 'Mock supplier clarification recorded. No message was sent.'],
+  'save-customs': ['Recording customs correction...', 'Customs correction recorded. Recalculation is queued.'],
+  prepare: ['Preparing annual draft...', 'Annual draft prepared. Next: Finance must review and approve its funding proposal.'],
+  'prepare-replace': ['Preparing replacement draft...', 'Replacement draft prepared. Both approvals must be obtained again.'],
+  finance: ['Approving funding...', 'Funding approved for this exact draft. Next: the declarant must review and sign it. No purchase was made.'],
+  approve: ['Approving the exact draft...', 'Declarant approval recorded for this exact draft. Next: file to the mock registry. Nothing has been filed yet.'],
+  file: ['Requesting mock filing...', 'Mock filing request accepted. Wait for the recorded receipt; do not submit again. No real filing was made.'],
+  refresh: ['Refreshing recorded state...', 'Recorded state refreshed. Review the current workflow before continuing.'],
+};
+const filingFeedback = receipt => ({ kind: 'success', action: 'file', title: 'Mock filing confirmed',
+  message: `Mock registry receipt recorded: ${receipt.id}. Export the evidence pack. No real filing or purchase occurred.` });
 
 export class Business {
   constructor({ render, notify, detail, state, select }) {
-    Object.assign(this, { render, notify, detail, state, select, importer: 'importer-a', selected: null, snapshot: null, token: null, principal: null, busy: false });
+    Object.assign(this, { render, notify, detail, state, select, importer: 'importer-a', selected: null, snapshot: null, token: null, principal: null, busy: false, refreshGeneration: 0 });
     this.onClick = event => {
       const control = event.target.closest('[data-business]');
       if (!control || control.disabled) return;
-      this.command(control.dataset.business, control.dataset.businessId).catch(error => this.fail(error));
+      this.command(control.dataset.business, control.dataset.businessId).catch(error => this.fail(error, true));
     };
   }
-  async request(route, value = undefined, raw = false) {
+  async request(route, value = undefined, raw = false, token = this.token) {
     const response = await fetch(`/api${route}${route.includes('?') ? '&' : '?'}importer=${this.importer}`, {
       method: value === undefined ? 'GET' : 'POST',
-      headers: { ...(this.token ? { Authorization: `Bearer ${this.token}` } : {}), ...(value === undefined ? {} : { 'Content-Type': 'application/json' }) },
+      headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(value === undefined ? {} : { 'Content-Type': 'application/json' }) },
       body: value === undefined ? undefined : JSON.stringify(value),
     });
     if (!response.ok) {
       const error = await response.json();
-      if (response.status === 401) { this.token = null; this.principal = null; this.snapshot = null; this.identity = null; sessionStorage.removeItem('cbam-session'); }
+      if (response.status === 401 && token === this.token) { this.token = null; this.principal = null; this.role = null; this.snapshot = null; this.identity = null; sessionStorage.removeItem('cbam-session'); }
       throw new Error(`${error.code}: ${error.message}`);
     }
     return raw ? response.blob() : response.json();
   }
-  fail(error) { this.error = error.message; this.notify(error.message); this.render(); }
+  fail(error, focus = false) {
+    this.error = error.message;
+    this.feedback = { kind: 'error', title: 'Action needs attention', message: error.message };
+    this.notify(error.message); this.render();
+    if (focus) document.getElementById('business-feedback')?.focus();
+  }
   async init() {
     this.config = await this.request('/config');
     if (this.config.mode === 'local') await this.localRole('operator');
@@ -62,13 +91,29 @@ export class Business {
   }
   dispose() { clearInterval(this.timer); document.getElementById('app').removeEventListener('click', this.onClick); }
   async localRole(role) {
+    if (this.config?.mode !== 'local') throw new Error('Demo people are available only in local mode. Entra permissions cannot be selected.');
+    if (!demoPeople.some(person => person.role === role)) throw new Error('Unknown demo person. Choose Operations, Finance or Declarant.');
     const result = await this.request('/local-session', { role, importer: this.importer });
-    this.token = result.token; this.principal = await this.request('/me'); this.role = role; await this.refresh();
+    const principal = await this.request('/me', undefined, false, result.token);
+    const snapshot = await this.request('/portfolio', undefined, false, result.token);
+    this.refreshGeneration++;
+    this.token = result.token; this.principal = principal; this.role = role; this.applySnapshot(snapshot);
   }
   async refresh() {
+    const generation = ++this.refreshGeneration;
     const snapshot = await this.request('/portfolio');
+    if (generation !== this.refreshGeneration) return;
+    this.applySnapshot(snapshot);
+  }
+  applySnapshot(snapshot) {
     const identity = JSON.stringify([snapshot.shipments, snapshot.declaration, snapshot.ruleset]);
-    if (identity !== this.identity) { this.snapshot = snapshot; this.identity = identity; this.render(); }
+    if (identity !== this.identity) {
+      this.snapshot = snapshot; this.identity = identity;
+      if (this.feedback?.action === 'file' && this.feedback.kind === 'success' && this.declarationReview().filed) {
+        this.feedback = filingFeedback(snapshot.declaration.receipt);
+      }
+      this.render();
+    }
   }
   async login() {
     const verifier = random(), state = random();
@@ -86,8 +131,89 @@ export class Business {
     const items = (this.snapshot?.shipments ?? []).filter(item => JSON.stringify(item.shipment).toLowerCase().includes(query));
     this.detail('Authoritative synthetic register', items.map(item => `<p>${button(escape(`${item.shipment.id} / ${item.shipment.supplier}`), 'select', item.shipment.id)}</p>`).join('') || '<p>No matching persisted import. No external tracking was queried.</p>');
   }
+  accountButton() {
+    const person = this.config?.mode === 'local' && this.principal && demoPeople.find(person => person.role === this.role);
+    return person ? `${avatar(person)}<span class="account-person"><strong>${person.name}</strong><small>${person.title} / Demo</small></span><span class="account-chevron" aria-hidden="true"></span>` : 'Pilot account';
+  }
+  accountPanel() {
+    if (this.config?.mode !== 'local') return `<p class="qualifier">Entra ID determines your identity and assigned permissions. Demo people are unavailable in Azure.</p>${this.controls()}`;
+    const person = this.principal && demoPeople.find(person => person.role === this.role);
+    const changing = demoPeople.find(person => person.role === this.switchingRole);
+    return `<p class="qualifier">Fictional demo people, not production accounts. Switching changes this page's local test identity, not its imports or declaration.</p>
+      <div class="demo-people" role="group" aria-label="Choose a demo person" aria-busy="${Boolean(changing)}">${demoPeople.map(candidate => {
+        const active = candidate === person;
+        return `<button class="demo-person" data-business="role-${candidate.role}" aria-pressed="${active}"${this.busy ? ' disabled' : ''}>${avatar(candidate)}<span class="demo-person-copy"><strong>${candidate.name}</strong><span class="demo-person-title">${candidate.title}</span><span class="demo-person-permissions">${candidate.permissions}</span></span><span class="demo-person-state">${candidate === changing ? 'Switching...' : active ? 'Active' : 'Switch user'}</span></button>`;
+      }).join('')}</div>
+      <p class="demo-identity-status" role="status">${changing ? `Switching to ${changing.name}...` : person ? `Acting as ${person.name} / ${person.title}.` : 'No active demo person.'}</p>
+      <p class="qualifier">These roles exercise backend gates, not independent human sign-off. A new or reloaded page starts as Mariana / Operations. No real verifier, purchase, filing or AIS.</p>
+      ${this.error ? `<p role="alert" class="notice">${escape(this.error)}</p>` : ''}`;
+  }
+  showAccount() {
+    this.detail(this.config?.mode === 'local' ? 'Demo people and permissions' : 'Pilot authentication and roles',
+      `<div id="business-account">${this.accountPanel()}</div>`);
+  }
+  renderAccount() {
+    const panel = document.getElementById('business-account');
+    if (!panel) return;
+    const content = this.accountPanel();
+    if (panel.innerHTML !== content) panel.innerHTML = content;
+  }
   controls() {
-    return `<div class="inspector-actions">${button('Refresh', 'refresh')}${this.config?.mode === 'local' ? ['operator', 'finance', 'declarant'].map(role => button(`Local ${role}`, `role-${role}`)).join('') : button(this.principal ? 'Entra signed in' : 'Sign in with Entra', 'login')}${button('Load synthetic demo', 'seed')}</div><p class="qualifier">${escape(this.principal?.kind ?? 'Sign-in required')} / ${escape(this.role ?? 'assigned Entra roles')}<br>All business artifacts are synthetic. No real verifier, purchase, filing or AIS.</p>${this.error ? `<p role="alert" class="notice">${escape(this.error)}</p>` : ''}`;
+    const person = this.config?.mode === 'local' && this.principal && demoPeople.find(person => person.role === this.role);
+    return `<div class="inspector-actions">${button('Refresh', 'refresh')}${this.config?.mode === 'local' ? button('Switch demo user', 'account') : button(this.principal ? 'Entra signed in' : 'Sign in with Entra', 'login')}${button('Load synthetic demo', 'seed')}</div><p class="qualifier">${person ? `${person.name} / ${person.title} / fictional demo person` : escape(this.principal?.kind ?? 'Sign-in required')}<br>All business artifacts are synthetic. No real verifier, purchase, filing or AIS.</p>${this.error ? `<p role="alert" class="notice">${escape(this.error)}</p>` : ''}`;
+  }
+  feedbackPanel() {
+    const feedback = this.feedback;
+    return feedback ? `<div id="business-feedback" class="business-feedback business-feedback-${feedback.kind}" role="${feedback.kind === 'error' ? 'alert' : 'status'}" tabindex="-1"><strong>${escape(feedback.title)}</strong><p>${escape(feedback.message)}</p>${feedback.kind === 'error' ? button('Refresh recorded state', 'refresh', '', this.busy) : ''}</div>` : '';
+  }
+  declarationReview() {
+    const snapshot = this.snapshot, declaration = snapshot?.declaration, artifact = declaration?.artifact;
+    const stale = Boolean(artifact && (artifact.ruleset !== snapshot.ruleset || artifact.lines.length !== snapshot.shipments.length ||
+      artifact.lines.some(line => {
+        const item = snapshot.shipments.find(item => item.shipment.id === line.id);
+        return !item || item.status !== 'Ready' || item.reconciliation?.status !== 'Matched' || item.inputRevision !== line.inputRevision ||
+          item.document?.digest !== line.sourceHash || item.calculation?.inputHash !== line.result.inputHash;
+      })));
+    const finance = Boolean(artifact && !stale && declaration.finance?.digest === artifact.digest);
+    const approval = Boolean(finance && declaration.approval?.digest === artifact.digest);
+    const filed = Boolean(artifact && declaration.status === 'FiledSimulated' && declaration.receipt?.digest === artifact.digest);
+    const locked = ['Dispatching', 'OutcomeUnknown'].includes(declaration?.status);
+    const title = !artifact ? 'Prepare the annual draft' : stale ? 'Inputs changed / new review required' : filed ? 'Filed to mock registry' :
+      declaration.status === 'OutcomeUnknown' ? 'Mock filing outcome needs reconciliation' : locked ? 'Waiting for mock registry receipt' :
+        approval ? 'Exact draft approved / ready for mock filing' : finance ? 'Funding approved / awaiting declarant' : 'Draft ready / awaiting Finance';
+    const next = !artifact ? 'Prepare a draft after every annual import is ready and reconciled.' :
+      stale ? 'Prepare a replacement draft, then obtain new Finance and Declarant approvals. Previous decisions do not approve changed inputs.' :
+        filed ? 'Export the evidence pack and review the simulated receipt. No real regulator submission or purchase occurred.' :
+          locked ? 'Do not file again or replace the draft. Wait for receipt reconciliation under the original request key.' :
+            approval ? 'The declarant can now file this exact draft to the mock registry.' :
+              finance ? 'Finance is complete. Continue as Miguel / Declarant in the local demo to review and approve the exact draft.' :
+                'Continue as Sofia / Finance in the local demo to review the funding proposal and approve it.';
+    return { declaration, artifact, stale, finance, approval, filed, locked, title,
+      next: this.config?.mode === 'local' ? next : next.replace('as Miguel / Declarant in the local demo', 'with the assigned Declarant role').replace('as Sofia / Finance in the local demo', 'with the assigned Finance role') };
+  }
+  approvalBy(record) {
+    const person = this.config?.mode === 'local' && demoPeople.find(person => record.actor === `synthetic-${this.importer}-${person.role}`);
+    return `${person ? `${person.name} / ${person.title}` : record.actor} / ${record.at}`;
+  }
+  declarationPanel() {
+    const { declaration, artifact, stale, finance, approval, filed, locked, title, next } = this.declarationReview();
+    const step = (number, label, status, complete, description, action) => `<section class="declaration-step${complete ? ' declaration-step-complete' : ''}" aria-label="${label}"><div class="eyebrow">Step ${number}</div><h3>${label}</h3><span class="status ${complete ? 'good' : 'pending'}">${escape(status)}</span><p>${escape(description)}</p>${action}</section>`;
+    return card('Annual 2026 / approval workflow', `<div class="declaration-summary"><div><h3>${escape(title)}</h3><p>${escape(next)}</p></div>${this.config?.mode === 'local' && artifact && !filed && !locked ? button('Switch demo user', 'account', '', this.busy) : ''}</div>
+      <dl class="declaration-metrics"><div><dt>Funding proposal</dt><dd>${escape(amount(artifact?.financeProposal?.fundingEUR))}</dd></div><div><dt>Certificates before holdings</dt><dd>${escape(artifact?.certificateQuantity ?? 'Unknown')}</dd></div></dl>
+      <div class="declaration-steps" aria-label="Annual declaration progress" aria-busy="${this.busy}">
+      ${step(1, 'Annual draft', stale ? 'Needs replacement' : artifact ? 'Prepared' : 'Not prepared', Boolean(artifact && !stale), artifact ? 'Replacing a draft clears both approvals. Use this only after reviewing changed inputs.' : 'All annual imports must be ready and reconciled.',
+        button(artifact ? 'Prepare replacement draft' : 'Prepare annual draft', 'prepare', '', this.busy || locked))}
+      ${step(2, 'Finance approval', finance ? 'Approved' : 'Awaiting Finance', finance, finance ? `Approved by ${this.approvalBy(declaration.finance)}. No purchase was made.` : 'Finance must approve the funding proposal for this exact draft.',
+        button(finance ? 'Funding approved' : 'Approve funding / finance', 'finance', '', this.busy || !artifact || stale || finance || locked || filed))}
+      ${step(3, 'Declarant approval', approval ? 'Approved' : 'Awaiting declarant', approval, approval ? `Approved by ${this.approvalBy(declaration.approval)}.` : 'After Finance approval, the declarant reviews and signs this exact draft.',
+        button(approval ? 'Exact draft approved' : 'Approve exact draft / declarant', 'approve', '', this.busy || !finance || approval || locked || filed))}
+      ${step(4, 'Mock registry filing', filed ? 'Simulated receipt received' : locked ? 'Awaiting receipt' : 'Not filed', filed, filed ? `Receipt: ${declaration.receipt.id}` : 'A separate filing action is required after both approvals. No real registry is connected.',
+        button(filed ? 'Filed to mock registry' : locked ? 'Filing in progress...' : 'File to mock registry', 'file', '', this.busy || !approval || locked || filed))}
+      </div><div class="inspector-actions">${button('Export evidence pack', 'export', '', this.busy)}</div>
+      <details class="declaration-record"><summary>Technical record / exact artifact and stream revision</summary>${facts([['Backend state', declaration?.status ?? 'No draft'], ['Stream revision', declaration?.revision ?? 'None'],
+        ['Artifact SHA-256', artifact?.digest ?? 'None'], ['Finance audit actor', declaration?.finance?.actor ?? 'Not recorded'], ['Declarant audit actor', declaration?.approval?.actor ?? 'Not recorded'], ['Snapshot cutoff', this.snapshot?.snapshotCutoff ?? 'Not loaded']])}</details>
+      <p class="qualifier">Finance and declarant are separate backend roles. Changed inputs or rules invalidate the artifact. Registry filing is simulated; certificate purchases are disabled.</p>`) +
+      card('Finance recommendation and timing', `<p>${escape(artifact?.financeProposal?.recommendation ?? 'Prepare a reconciled annual artifact to obtain a funding proposal.')}</p><p>Sales start 1 February 2027. First annual declaration deadline: 30 September 2027. Q2 is an internal close, not a definitive quarterly filing.</p>`);
   }
   register(state) {
     if (state.mode === 'story') return null;
@@ -119,7 +245,7 @@ export class Business {
   workspace(state) {
     if (state.mode === 'story') return null;
     const snapshot = this.snapshot, item = this.item(state), insights = snapshot?.insights;
-    if (['World', 'Shipments', 'Installations'].includes(state.workspace)) return `<div class="floating-summary"><div class="eyebrow">Connected synthetic pilot</div><h2>Movement and money</h2><p>${snapshot?.shipments.length ?? 0} persisted imports / ${escape(snapshot?.shipments.filter(item => item.status === 'Ready').length ?? 0)} ready.</p><p>CBAM scenario: ${escape(amount(insights?.exposure.totalEUR))}</p><p class="qualifier">No AIS. Planned movement is separate from compliance. Additional imports have no fabricated geometry.</p></div>`;
+    if (['World', 'Shipments', 'Installations'].includes(state.workspace)) return `<div class="floating-summary">${this.feedbackPanel()}<div class="eyebrow">Connected synthetic pilot</div><h2>Movement and money</h2><p>${snapshot?.shipments.length ?? 0} persisted imports / ${escape(snapshot?.shipments.filter(item => item.status === 'Ready').length ?? 0)} ready.</p><p>CBAM scenario: ${escape(amount(insights?.exposure.totalEUR))}</p><p class="qualifier">No AIS. Planned movement is separate from compliance. Additional imports have no fabricated geometry.</p></div>`;
     let body = '';
     if (state.workspace === 'Finance') body = card('Known costs are not a complete landed total', facts([['Known subtotal', amount(insights?.ledger.knownSubtotalEUR)], ['Complete total', amount(insights?.ledger.completeTotalEUR)], ['CBAM exposure scenario', amount(insights?.exposure.totalEUR)]]) +
       table('Persisted component ledger', ['Import', 'Goods', 'Freight', 'Other', 'CBAM', 'Complete'], (insights?.ledger.lines ?? []).map(row => [escape(row.shipmentId), ...['goodsEUR', 'freightEUR', 'otherEUR', 'cbamExposureEUR'].map(key => escape(amount(row.components[key]))), escape(amount(row.completeTotalEUR))]))) +
@@ -127,27 +253,33 @@ export class Business {
     else if (state.workspace === 'Insights') body = card('Evidence changes the same-portfolio counterfactual', table('Conditional differences; not realised savings', ['Import', 'Default', 'Actual', 'Signed difference'], (insights?.changes ?? []).map(row => [escape(row.shipmentId), escape(amount(row.defaultEUR)), escape(amount(row.actualEUR)), escape(amount(row.conditionalDeltaEUR))]))) +
       card('Highest known exposure first', table('Transparent policy; no invented probability', ['Import', 'Reason', 'Exposure', 'Score'], (insights?.priorities ?? []).map(row => [escape(row.shipmentId), escape(row.reason), escape(amount(row.exposureEUR)), escape(row.score)]))) +
       card('Supplier concentration and source coverage', table('Current synthetic exposure', ['Supplier', 'Exposure', 'Share'], (insights?.exposure.concentrations ?? []).map(row => [escape(row.supplier), escape(amount(row.exposureEUR)), escape(row.share ?? 'Unknown')])));
-    else if (state.workspace === 'Declarations') {
-      const declaration = snapshot?.declaration, artifact = declaration?.artifact;
-      body = card('Annual 2026 / exact-artifact gates', facts([['State', declaration?.status ?? 'No draft'], ['Revision', declaration?.revision ?? 'None'],
-        ['Artifact SHA-256', artifact?.digest ?? 'None'], ['Finance approval', declaration?.finance?.actor ?? 'Absent'], ['Declarant approval', declaration?.approval?.actor ?? 'Absent'],
-        ['Certificates before holdings', artifact?.certificateQuantity ?? 'Unknown'], ['Funding proposal', amount(artifact?.financeProposal.fundingEUR)], ['Receipt', declaration?.receipt?.id ?? 'Absent']]) +
-        `<div class="inspector-actions">${button('Prepare annual draft', 'prepare')}${button('Approve funding / finance', 'finance')}${button('Approve exact draft / declarant', 'approve')}${button('File to mock registry', 'file')}${button('Export evidence pack', 'export')}</div><p>Finance and declarant are separate backend roles. Changed inputs or rules invalidate the artifact. Registry filing is simulated; certificate purchases are disabled.</p>`) +
-        card('Finance recommendation and timing', `<p>${escape(artifact?.financeProposal.recommendation ?? 'Prepare a reconciled annual artifact to obtain a funding proposal.')}</p><p>Sales start 1 February 2027. First annual declaration deadline: 30 September 2027. Q2 is an internal close, not a definitive quarterly filing.</p>`);
-    } else if (['Documents', 'Evidence'].includes(state.workspace)) body = card('Retained field provenance', table('Extraction is not accredited verification', ['Field', 'Value', 'Source anchor'], (item?.evidence?.fields ?? []).map(field => [escape(field.name), escape(field.value ?? 'Absent'), escape(field.anchor ?? 'None')]))) + card('Deterministic calculation trace', `<pre class="trace-code">${escape(JSON.stringify(item?.calculation?.trace ?? [], null, 2))}</pre>`);
+    else if (state.workspace === 'Declarations') body = this.declarationPanel();
+    else if (['Documents', 'Evidence'].includes(state.workspace)) body = card('Retained field provenance', table('Extraction is not accredited verification', ['Field', 'Value', 'Source anchor'], (item?.evidence?.fields ?? []).map(field => [escape(field.name), escape(field.value ?? 'Absent'), escape(field.anchor ?? 'None')]))) + card('Deterministic calculation trace', `<pre class="trace-code">${escape(JSON.stringify(item?.calculation?.trace ?? [], null, 2))}</pre>`);
     else if (state.workspace === 'Alerts') body = card('Exceptions and evidence priorities', table('Read-back, not invented alerts', ['Import', 'Status', 'Reason', 'Action'], (snapshot?.shipments ?? []).filter(row => row.status !== 'Ready').map(row => [escape(row.shipment.id), escape(row.status), escape(row.exception?.message ?? row.reconciliation?.mismatches?.join(', ') ?? 'Awaiting evidence'), button('Inspect', 'select', row.shipment.id)])));
     else body = card('Movement is distinct from compliance', table('Synthetic import milestones; all vessel positions unknown', ['Import', 'Supplier', 'Movement', 'Planned ETA', 'Compliance', 'Customs'], (snapshot?.shipments ?? []).map(row => [button(escape(row.shipment.id), 'select', row.shipment.id), escape(row.shipment.supplier), escape(row.shipment.transport?.status ?? 'Unknown'), escape(row.shipment.transport?.plannedETA ?? 'Unknown'), escape(row.status), escape(row.reconciliation?.status ?? 'Pending')])));
-    return `<div class="workspace-header"><div class="eyebrow">Authoritative projection / ${escape(snapshot?.ruleset ?? 'No rules yet')}</div><h1>${escape(state.workspace)}</h1><p>Synthetic pilot. Snapshot ${escape(snapshot?.snapshotCutoff ?? 'not loaded')}. Original framework Story remains view-only.</p></div>${body}`;
+    return `<div class="workspace-header"><div class="eyebrow">Authoritative projection / ${escape(snapshot?.ruleset ?? 'No rules yet')}</div><h1>${escape(state.workspace)}</h1><p>${state.workspace === 'Declarations' ? 'Review the annual draft, approve its funding, sign it, then file only to the mock registry.' : `Synthetic pilot. Snapshot ${escape(snapshot?.snapshotCutoff ?? 'not loaded')}. Original framework Story remains view-only.`}</p></div>${this.feedbackPanel()}${body}`;
   }
   async command(action, id) {
     if (this.state().mode === 'story') throw new Error('Story is view-only. Return to Work for business commands.');
     if (this.busy) throw new Error('A command is already in progress.');
-    this.busy = true; this.error = null;
+    this.busy = true; this.error = null; this.refreshGeneration++;
+    this.notify('');
+    const messages = actionFeedback[action];
+    this.feedback = messages ? { kind: 'pending', title: messages[0], message: 'Please wait for the recorded result. Do not repeat this action.' } : null;
+    let accepted = false;
+    this.render();
     try {
       if (action === 'select') { this.selected = id; document.getElementById('detail').close(); this.select(id); return; }
       if (action === 'login') return await this.login();
-      if (action.startsWith('role-')) return await this.localRole(action.slice(5));
-      if (action === 'refresh') return await this.refresh();
+      if (action === 'account') return this.showAccount();
+      if (action.startsWith('role-')) {
+        const role = action.slice(5), person = demoPeople.find(person => person.role === role);
+        if (this.config?.mode !== 'local' || !person) throw new Error('Choose a known local demo person. Entra permissions cannot be selected.');
+        this.switchingRole = role; this.render();
+        await this.localRole(role);
+        document.getElementById('detail').close();
+        return;
+      }
       if (action === 'seed') {
         const response = await fetch('./demo/manifest.json'); if (!response.ok) throw new Error('Synthetic demo assets are not built.');
         const manifest = await response.json();
@@ -160,7 +292,6 @@ export class Business {
             await this.request(`/shipments/${row.shipment.id}/document`, { name: row.source, base64: btoa(String.fromCharCode(...bytes)), revision: 2 });
           }
         }
-        this.notify('Six synthetic imports registered. Evidence workers are asynchronous; SHP-034 needs source and customs repair.');
       } else {
         const item = this.snapshot?.shipments.find(row => row.shipment.id === id), declaration = this.snapshot?.declaration;
         if (action === 'upload') {
@@ -185,13 +316,51 @@ export class Business {
           const url = URL.createObjectURL(blob);
           this.detail('Authorized retained artifact', `<p><a href="${url}" download="${escape(action === 'source' ? item.document.name : 'synthetic-evidence-pack.json')}">Download retained ${action === 'source' ? 'original' : 'evidence pack'}</a></p><p>No source values were replaced by a generated preview.</p>`);
           setTimeout(() => URL.revokeObjectURL(url), 60000);
-        } else if (action === 'prepare') await this.request('/declaration/prepare', {});
+        } else if (action === 'prepare' && declaration?.artifact) {
+          this.replacementReview = { digest: declaration.artifact.digest, revision: declaration.revision };
+          this.feedback = null;
+          this.detail('Replace the annual draft?', `<p>This prepares a replacement from the current inputs and clears both Finance and Declarant approvals. It does not file anything.</p>${button('Prepare replacement and clear approvals', 'prepare-replace')}`);
+          return;
+        } else if (action === 'prepare' || action === 'prepare-replace') {
+          if (action === 'prepare-replace' && (this.replacementReview?.digest !== declaration?.artifact?.digest || this.replacementReview?.revision !== declaration?.revision))
+            throw new Error('The reviewed draft changed. Close this dialog and review the current draft before replacing it.');
+          const result = await this.request('/declaration/prepare', {});
+          accepted = true;
+          if (action === 'prepare-replace') document.getElementById('detail').close();
+          await this.refresh();
+          if (this.snapshot?.declaration?.artifact?.digest !== result.digest) throw new Error('The prepared draft is not confirmed in the current read-back.');
+        }
         else if (['finance', 'approve', 'file'].includes(action)) {
           if (!declaration?.artifact) throw new Error('Prepare and review an annual draft first.');
+          const review = this.declarationReview();
+          if (review.locked || review.filed) throw new Error('A mock filing already exists or is being reconciled. Review its receipt instead of submitting again.');
+          if (action === 'finance' && review.finance) throw new Error('Funding is already approved for this exact draft. Continue with the declarant; do not approve again.');
+          if (action === 'approve' && review.approval) throw new Error('The exact draft is already approved. Continue with mock filing; do not approve again.');
           await this.request(`/declaration/${action}`, { digest: declaration.artifact.digest, revision: declaration.revision });
+          accepted = true;
+          await this.refresh();
+          const confirmed = this.snapshot?.declaration;
+          if (action !== 'file' && confirmed?.[action === 'finance' ? 'finance' : 'approval']?.digest !== declaration.artifact.digest)
+            throw new Error('The approval is not confirmed in the current read-back.');
+        } else if (action === 'refresh') {
+          await this.refresh();
         } else throw new Error(`Unknown business command: ${action}`);
       }
-      await this.refresh();
-    } finally { this.busy = false; this.render(); }
+      if (!['prepare', 'prepare-replace', 'finance', 'approve', 'file', 'refresh'].includes(action)) await this.refresh();
+      if (messages) {
+        this.feedback = action === 'file' && this.declarationReview().filed ? filingFeedback(this.snapshot.declaration.receipt) :
+          { kind: 'success', action, title: action === 'refresh' ? 'State refreshed' : 'Action confirmed', message: messages[1] };
+      }
+    } catch (error) {
+      if (accepted) throw new Error(`The server accepted the action, but its recorded state could not be confirmed. Refresh before retrying. ${error.message}`, { cause: error });
+      throw error;
+    } finally {
+      const focusRole = this.switchingRole;
+      this.busy = false; this.switchingRole = null; this.render();
+      if (focusRole) {
+        if (document.getElementById('detail').open) document.getElementById('business-account')?.querySelector(`[data-business="role-${focusRole}"]`)?.focus({ preventScroll: true });
+        else document.querySelector('[data-action="account"]')?.focus({ preventScroll: true });
+      } else if (this.feedback?.kind === 'success') document.getElementById('business-feedback')?.focus();
+    }
   }
 }
