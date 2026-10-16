@@ -1,0 +1,50 @@
+variable "subscription_id" {
+  type = string
+}
+variable "tenant_id" {
+  type = string
+}
+variable "operator_object_id" {
+  type        = string
+  description = "Existing signed-in human, assigned roles only on this new pilot application."
+}
+variable "location" {
+  type    = string
+  default = "swedencentral"
+}
+variable "run_id" {
+  type        = string
+  description = "Lowercase unique deployment identifier. Every owned resource is tagged."
+  validation {
+    condition     = can(regex("^[a-z][a-z0-9-]{2,25}$", var.run_id))
+    error_message = "Use 3-26 lowercase characters, starting with a letter."
+  }
+}
+variable "image_digest" {
+  type        = string
+  default     = ""
+  description = "Immutable ACR image digest. Empty provisions dependencies without application containers."
+}
+variable "bootstrap_only" {
+  type        = bool
+  default     = true
+  description = "Deploy the schema job before starting application identities."
+}
+variable "model_name" {
+  type    = string
+  default = "gpt-4.1-mini"
+}
+variable "model_version" {
+  type    = string
+  default = "2025-04-14"
+}
+variable "budget_native_currency" {
+  type        = number
+  default     = 1000
+  description = "Conservative Azure alert in billing currency, NOT a hard cap or EUR conversion."
+}
+variable "budget_email" {
+  type        = string
+  description = "Private operator email for cost alerts. Pass through ignored tfvars or TF_VAR; never commit it."
+  sensitive   = true
+}

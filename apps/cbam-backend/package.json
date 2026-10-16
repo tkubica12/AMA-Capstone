@@ -1,0 +1,24 @@
+{
+  "name": "carbon-harbor-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "fixtures": "node ../../tests/fixtures/cbam/generate.mjs",
+    "verify": "node ../../tools/cbam-tests/verify.mjs"
+  },
+  "dependencies": {
+    "@azure/identity": "4.13.3",
+    "@azure/service-bus": "7.10.0",
+    "@azure/storage-blob": "12.34.0",
+    "exceljs": "4.4.0",
+    "jose": "6.2.12",
+    "mssql": "12.7.4",
+    "pdfjs-dist": "6.4.299",
+    "pdf-lib": "1.17.1"
+  },
+  "overrides": { "exceljs": { "uuid": "11.1.1" } }
+}

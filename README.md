@@ -2,6 +2,23 @@
 
 Local knowledge base and capstone workspace.
 
+## Solution design
+
+[Carbon Harbor: one goal, two business views](docs/solution-design/carbon-harbor-design.standalone.html)
+is the English, offline-readable design note for the event-driven CBAM pilot.
+It defines one end-to-end Goal Card, a single-runner handoff, synthetic
+data and acceptance cases, and the boundary between decision insights and
+predictive ML. The [editable HTML source](docs/solution-design/carbon-harbor-design.html)
+uses the shared runtime in `docs\solution-design\assets`.
+The [implementation and operating guide](docs/cbam/README.md) covers the
+persistent backend, optional UI integration, synthetic fixtures and verification.
+[Deployment and destruction](docs/cbam/deployment.md) use Terraform for all-new
+Azure resources, including Foundry and its pinned model.
+[Implementation evidence](docs/cbam/verification.md) records the actual cloud
+journey, synthetic holdout, qualified load results and acceptance boundaries.
+This is a synthetic technical pilot, not production legal certification or
+human acceptance; the load-run cap overrun is explicit rather than claimed PASS.
+
 ## Behind the Build
 
 [Carbon Harbor: Engineering the Loops](behind-the-build/README.md) is the

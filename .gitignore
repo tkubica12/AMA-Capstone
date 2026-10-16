@@ -1,6 +1,17 @@
 # Local credentials/configuration and generated framework test output.
 /.env
 /.env.local
+**/.env
+**/.env.local
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/*.auto.tfvars
+/artifacts/cbam-runs/
+/apps/cbam-backend/var/
+/apps/cbam-backend/public/
+/apps/cbam-backend/.deploy/
 **/node_modules/
 /tools/ui-framework-tools/test-results/
 /tools/ui-framework-tools/playwright-report/

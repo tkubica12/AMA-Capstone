@@ -6,6 +6,7 @@ import { escape, renderRegister, renderInspector, renderWorkspace, renderStory, 
 import { placeBadge } from './vendor/labels.mjs';
 import { MiniatureViews } from './miniatures.mjs';
 import terrainDetailSource from './terrain-detail.json' with { type: 'json' };
+import { Business } from './business.mjs';
 
 // Optional illustrative terrain detail; the atlas keeps its legacy surface if it is unavailable.
 async function loadTerrainDetail() {
@@ -42,6 +43,7 @@ const shortNames = {
 const inputLog = [], intents = [];
 const renderedMarkup = new WeakMap();
 let state, scene, scenarios, world, miniatures, savedWork = null, savedStory = null, notificationTimer, disposed = false;
+let business;
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const storyDesktop = matchMedia('(min-width:1200px)');
 const listeners = [];
@@ -66,6 +68,7 @@ function select(id, source = 'control') {
     scene.syntheticFixtures.evidencePath.nodes.some(item => item.id === id) || id === 'document-demo-026';
   if (!known) throw new Error(`Unknown selectable entity ${id}`);
   emit('entity.select', { entityId: id, source }); state.selectedId = id;
+  if (business && state.mode === 'work') business.selected = entityContext(scene, id).shipment?.displayId ?? null;
   const stopSimulation = world.available && state.timeline === 'simulation' && !world.canSimulate(id);
   if (stopSimulation) {
     state.timeline = 'current'; state.paused = true; state.time = 0;
@@ -85,7 +88,7 @@ function render({ resetTime = false } = {}) {
   const focused = document.activeElement;
   const focusRegion = focused?.closest('[id]')?.id;
   const focusAttributes = focused?.matches('button') ? focused.getAttributeNames().filter(name => name.startsWith('data-')).map(name => [name, focused.getAttribute(name)]) : [];
-  const scenario = scenarios.find(item => item.id === state.viewId), spatial = spatialFor(scenario);
+  const scenario = scenarios.find(item => item.id === state.viewId), spatial = business && state.mode === 'work' && state.workspace === 'Trade' ? false : spatialFor(scenario);
   document.body.classList.toggle('story-mode', state.mode === 'story');
   document.body.classList.toggle('precise', !spatial);
   main.classList.toggle('focus', state.focus);
@@ -94,12 +97,13 @@ function render({ resetTime = false } = {}) {
   $('#story-spatial-context').hidden = $('#story-link-leader').hidden = state.mode !== 'story' || state.chapter !== 'evidence' || !world.available;
   markup('#navigation', WORKSPACES.map((workspace, index) => `<button data-workspace="${workspace}" aria-pressed="${state.workspace === workspace}"><span class="glyph" aria-hidden="true">${icons[index]}</span>${workspace}</button>`).join('') +
     `<button class="secondary" data-action="settings"><span class="glyph" aria-hidden="true">+</span>Settings</button><button data-action="help"><span class="glyph" aria-hidden="true">?</span>Help</button>`);
-  markup('#register', renderRegister(scene, state));
-  markup('#inspector', renderInspector(scene, state));
+  markup('#register', business?.register(state) ?? renderRegister(scene, state));
+  markup('#inspector', business?.inspector(state) ?? renderInspector(scene, state));
   $('#inspector').dataset.entityId = state.selectedId ?? '';
-  markup('#workspace', renderWorkspace(scene, state, scenario));
+  markup('#workspace', business?.workspace(state) ?? renderWorkspace(scene, state, scenario));
   markup('#layers', ['trade', 'evidence', 'finance'].map(layer => `<button data-layer="${layer}" aria-pressed="${state.layer === layer}">${layer[0].toUpperCase() + layer.slice(1)}</button>`).join(''));
-  markup('#context', renderContext(scene, state, spatial));
+  markup('#context', business?.context(state) ?? renderContext(scene, state, spatial));
+  $('[data-action="account"]').textContent = business && state.mode === 'work' ? 'Pilot account' : 'Demo account';
   if (state.mode === 'story') markup('#story', renderStory(state));
   markup('#story-spatial-context', renderStoryInstallation(scene, state));
   const storyCanvas = $('#story-spatial-context canvas');
@@ -253,7 +257,10 @@ function action(name, element) {
     case 'legacy-chapter': emit('story.chapter', { chapterId: element.dataset.chapter }); $('#legacy-claim').textContent = ({ exposure: 'Annual hypothesis, not payable liability.', cause: 'Verifier evidence is missing.', repair: 'Preview evidence request; not sent.', value: 'EUR 6m / 15% conditional annual potential.', control: 'Finance review is not declarant sign-off.', trust: 'Source to version to calculation to approval to receipt.' })[element.dataset.chapter]; break;
     case 'inspector-overview': break;
     case 'help': showDetail('Explore Carbon Harbor', '<p>Drag the atlas to orbit. Right-drag to pan. Scroll to zoom. Every map selection has a keyboard-accessible register equivalent.</p><p>Story uses Arrow keys, Space to pause and Escape to exit. Inspect context returns to the same fixtures.</p><p>All business actions are explicit view-only previews.</p>'); break;
-    case 'account': showDetail('Demo account / no production authority', '<p>Demo Iberia Imports / synthetic Lisbon importer.</p><p>No authenticated production account, finance approval or authorised declarant permission is connected.</p>'); break;
+    case 'account':
+      if (business && state.mode === 'work') business.detail('Pilot authentication and roles', business.controls());
+      else showDetail('Demo account / no production authority', '<p>Demo Iberia Imports / synthetic Lisbon importer.</p><p>The framework Story is view-only, not a business approval.</p>');
+      break;
     case 'settings': showDetail('Presentation and accessibility', `<p>Motion ${state.reducedMotion ? 'reduced' : 'enabled'}.</p><button data-action="motion" aria-pressed="${state.reducedMotion}">${state.reducedMotion ? 'Enable illustrative motion' : 'Reduce motion'}</button><p>Preferences apply only to this running demo. They do not change source data, approvals or the frozen evaluation contract.</p>`); break;
     default: throw new Error(`Unknown control ${name}`);
   }
@@ -363,6 +370,7 @@ async function start() {
   listen($('#entity-search'), 'submit', event => {
     event.preventDefault();
     const query = $('#search-input').value.trim().toLowerCase();
+    if (business && state.mode === 'work') { business.search(query); return; }
     if (!query) { announce('Enter a shipment, supplier or port name to search the synthetic register.'); return; }
     const candidates = [...scene.ports.map(port => ({ id: port.id, label: `${port.name} / ${port.country}` })),
       ...scene.syntheticFixtures.shipments.map(ship => ({ id: ship.id, label: `${ship.displayId} / ${ship.product} / ${ship.supplier}` }))];
@@ -430,7 +438,7 @@ async function start() {
       geometryDisposed: world.metrics.geometryDisposed, materialDisposed: world.metrics.materialDisposed,
       disposed, triangles: world.renderer?.info.render.triangles ?? 0, intents, inputLog, worldMetrics: world.metrics, miniatures: miniatures.state() }),
     pause: () => { state.paused = true; world.pause(); miniatures.setPaused(true); render(); },
-    dispose: () => { if (disposed) return; clearTimeout(notificationTimer); for (const remove of listeners.splice(0)) remove(); miniatures.dispose(); world.dispose(); disposed = true; },
+    dispose: () => { if (disposed) return; clearTimeout(notificationTimer); business?.dispose(); for (const remove of listeners.splice(0)) remove(); miniatures.dispose(); world.dispose(); disposed = true; },
     validateIntent,
     loadScene: value => {
       const candidate = validateScene(value);
@@ -460,6 +468,17 @@ async function start() {
   render(); app.setAttribute('aria-busy', 'false'); $('#loading').hidden = true;
   const requested = new URLSearchParams(location.search).get('view');
   if (requested) applyView(requested, false);
+  if (document.querySelector('meta[name="cbam-api"]')) {
+    business = new Business({ render, notify: announce, detail: (title, content) => {
+      $('#detail-content').innerHTML = `<div class="eyebrow">Connected synthetic pilot / retained state</div><h2>${title}</h2>${content}`;
+      dialog.showModal();
+    }, state: () => state, select: id => {
+      const linked = scene.syntheticFixtures.shipments.find(item => item.displayId === id);
+      state.selectedId = linked?.id ?? null; world.setSelection(state.selectedId); render();
+    } });
+    window.carbonHarborBusiness = { snapshot: () => structuredClone(business.snapshot), refresh: () => business.refresh() };
+    try { await business.init(); } catch (error) { business.fail(error); }
+  }
 }
 start().catch(error => {
   $('#failure').hidden = false; $('#failure').textContent = `Carbon Harbor could not start: ${error.message}. No successful fallback is shown.`;
