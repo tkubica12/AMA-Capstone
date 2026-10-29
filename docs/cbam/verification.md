@@ -3,7 +3,10 @@
 ## Revision 2026-10-29 (later): slide canvas, ambient life and local animals
 
 Status: **automated checks and AI-judged visual loops PASS as stated below; owner
-hands-on acceptance is pending.** Local evidence only; Azure still runs the earlier build.
+hands-on acceptance is pending.** Azure run `harbor-1029` was rolled forward to this build
+(`3106a15`, image `sha256:c8883a9064c11deac2ca1541c442a7b796e71e168ac53730c6ae358858e901ed`;
+api, business and execution revisions `0000002` healthy; `/data/animals.bin` served with
+the expected bytes; portfolio still empty). The checks below are local.
 
 | Check | Result |
 |---|---|
