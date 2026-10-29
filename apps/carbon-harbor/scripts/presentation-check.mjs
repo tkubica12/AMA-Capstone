@@ -71,7 +71,8 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   await page.locator('#header [data-action="motion"]').click();
   await page.locator('[data-presentation="motion"]').click();
 
-  for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+  const slideShares = new Map();
+  for (const viewport of [{ width: 1920, height: 1080 }, { width: 2560, height: 1440 }, { width: 3840, height: 2160 }, { width: 1366, height: 768 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     for (const scene of PRESENTATION_SCENES) {
       await select(scene.id);
@@ -114,11 +115,23 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
           assert.ok(benefits.every(bottom => bottom <= bounds.footer.top), `Technical benefits are covered by footer: ${scene.id}`);
         }
       }
+      if (scene.kind !== 'live' && viewport.width > 1000) {
+        const slide = await page.evaluate(() => {
+          const content = document.querySelector('#story .presentation-content').getBoundingClientRect(), story = document.getElementById('story');
+          return { right: content.right, bottom: content.bottom, footer: document.getElementById('context').getBoundingClientRect().top,
+            scroll: story.scrollHeight - story.clientHeight, svg: document.querySelector('#story .architecture-svg')?.getBoundingClientRect().width ?? null };
+        });
+        assert.ok(slide.bottom <= slide.footer + 1 && slide.scroll <= 1, `Whole slide must fit above the footer: ${scene.id} / ${JSON.stringify(viewport)}`);
+        const shares = slideShares.get(scene.id) ?? {};
+        shares[`${viewport.width}x${viewport.height}`] = { content: slide.right / viewport.width, svg: slide.svg && slide.svg / viewport.width };
+        slideShares.set(scene.id, shares);
+      }
       if (scene.workspace === 'Growth') {
         assert.match(await page.locator('#presentation-guide').innerText(), /Hand over|Load the eight|Prepare and submit|Complete the opportunity scan|Start the AI/);
         assert.equal(await page.locator('[data-presentation="skip"]').isVisible(), true, `Unseeded radar must offer an explicit skip: ${scene.id}`);
       }
-      if (scene.technical || ['opening', 'economics', 'foundation', 'cast', 'repair', 'funding', 'results', 'business-case', 'decision'].includes(scene.id)) {
+      if ((scene.technical || ['opening', 'economics', 'foundation', 'cast', 'repair', 'funding', 'results', 'business-case', 'decision'].includes(scene.id))
+        && (viewport.width < 2000 || ['cast', 'mechanisms'].includes(scene.id))) {
         const name = `${scene.id}-${viewport.width}x${viewport.height}.png`;
         await page.screenshot({ path: path.join(destination, name), fullPage: true });
         frames.push(name);
@@ -157,7 +170,15 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
       }
     }
   }
-
+  // Slide canvas: the same slide covers the same share of 1080p, 1440p and 4K screens.
+  const slideCanvas = [...slideShares].map(([id, shares]) => {
+    const large = ['1920x1080', '2560x1440', '3840x2160'].map(key => shares[key]);
+    const technical = PRESENTATION_SCENES.find(scene => scene.id === id).technical;
+    const values = large.map(share => technical ? share.svg : share.content);
+    assert.ok(Math.max(...values) - Math.min(...values) <= .03, `Slide share varies with resolution: ${id} / ${values}`);
+    assert.ok(Math.min(...values) >= (technical ? .8 : .6), `Slide is too small: ${id} / ${values}`);
+    return { id, share: +values[0].toFixed(3), spread: +(Math.max(...values) - Math.min(...values)).toFixed(3) };
+  });
   await page.setViewportSize({ width: 1440, height: 900 });
   await select('repair');
   // An explicit hand-over click is a user action (local session switch), not guidance.
@@ -234,7 +255,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   assert.equal((await page.evaluate(() => window.cityFramework.getState())).mode, 'work');
 
   const proof = { status: 'PASS', scope: 'LOCAL_ONLY', scenes: PRESENTATION_SCENES.length,
-    viewports: ['1920x1080', '1366x768', '390x844'], screenshots: frames,
+    viewports: ['1920x1080', '2560x1440', '3840x2160', '1366x768', '390x844'], screenshots: frames, slideCanvas,
     navigationPosts: commands.filter(item => item.route !== '/api/local-session').length - postsBefore, realSourceDownload: true, realTrace: true,
     currentReceipt: true, automaticVisibleHighlight: true, actual3DFlight: true, settlingMotion: true, ambientAfterSettle: true,
     stableShadowProjection: true, pausedPixelsIdentical: maximumPausedChannelDelta === 0,

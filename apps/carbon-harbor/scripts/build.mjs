@@ -60,6 +60,9 @@ const waterways = JSON.parse(await readFile(path.join(artifact, 'data', 'waterwa
 const masks = waterwayMasks(waterways, triangulate);
 const terrain = buildTerrainData(land.polygons, scene.ports.map(port => portPlacement(port, land.polygons)), triangulate, waterwayShoreFactor(masks));
 await writeFile(path.join(artifact, 'data', 'terrain.bin'), new Uint8Array(encodeTerrain(subtractWaterways(terrain, masks))));
+// Ambient animals: the same procedural code, baked once so the browser only assembles skinned meshes.
+const { encodeAnimals } = await import('../src/animals.mjs');
+await writeFile(path.join(artifact, 'data', 'animals.bin'), encodeAnimals(THREE));
 await writeFile(path.join(artifact, 'build.json'), JSON.stringify({
   application: 'Carbon Harbor', schemaVersion: 1, builtAt: new Date().toISOString(),
   sceneHash: createHash('sha256').update(source).digest('hex'),

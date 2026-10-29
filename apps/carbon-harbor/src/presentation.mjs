@@ -153,8 +153,15 @@ export function presentationBackdrop(step, source, anchor) {
     const [x, y, z] = base.position.map((value, index) => value - base.target[index]), c = Math.cos(shot.orbit), s = Math.sin(shot.orbit);
     pose = { target: [...base.target], position: [base.target[0] + x * c + z * s, base.target[1] + y, base.target[2] + z * c - x * s], zoom: base.zoom * shot.zoom };
   }
-  return { id: step.id, label: shot.label, pose };
+  // Horizontal view offset (share of the 3D viewport): slides fill about two thirds of the width, so the
+  // focus moves into the remaining right third; live scenes keep the product panels' framing.
+  return { id: step.id, label: shot.label, pose, offset: step.kind === 'live' ? .23 : .32 };
 }
+// Slides are authored for the story area of a 1920x1080 window (left rail 84 px, header + footer 144 px)
+// and scaled uniformly, so a slide covers the same share of any screen.
+export const SLIDE_REFERENCE = Object.freeze({ width: 1836, height: 936, rail: 84, chrome: 144 });
+export const slideScale = (width, height) =>
+  Math.min((width - SLIDE_REFERENCE.rail) / SLIDE_REFERENCE.width, (height - SLIDE_REFERENCE.chrome) / SLIDE_REFERENCE.height);
 
 const control = (label, action, disabled = false, className = '') =>
   `<button data-presentation="${action}"${disabled ? ' disabled' : ''} class="${className}">${label}</button>`;

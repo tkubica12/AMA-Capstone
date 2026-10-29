@@ -1,5 +1,6 @@
 import { WORKSPACES, CHAPTERS, validateIntent, validateScene, initialState, scenarioForWorkspace, entityContext } from './model.mjs';
 import { SpatialViewport } from './world.mjs';
+import { decodeAnimals } from './animals.mjs';
 import { UnavailableSpatialViewport } from './unavailable-world.mjs';
 import { decodeTerrain } from './terrain-data.mjs';
 import { escape, renderRegister, renderInspector, renderWorkspace, renderStory, renderStoryInstallation, renderContext, sourcePage, assumptions, RECOVERY_STATES } from './views.mjs';
@@ -7,7 +8,7 @@ import { placeBadge } from './vendor/labels.mjs';
 import { MiniatureViews } from './miniatures.mjs';
 import terrainDetailSource from './terrain-detail.json' with { type: 'json' };
 import { Business } from './business.mjs';
-import { PresentationSession, presentationReport, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop } from './presentation.mjs';
+import { PresentationSession, presentationReport, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop, slideScale } from './presentation.mjs';
 
 // Optional illustrative terrain detail; the atlas keeps its legacy surface if it is unavailable.
 async function loadTerrainDetail() {
@@ -386,6 +387,19 @@ async function start() {
   const spatialCallbacks = {
     select, reducedMotion: () => state.reducedMotion,
     presentationPaused: () => presentationMotionPaused,
+    // Opaque UI over the 3D view; ambient animals only perform where the audience can see them.
+    coverRects: () => {
+      const opaque = (element, depth) => {
+        if (!element.getClientRects().length || getComputedStyle(element).visibility === 'hidden') return [];
+        const alpha = Number(getComputedStyle(element).backgroundColor.match(/[\d.]+/g)?.[3] ?? 1);
+        const { left, top, right, bottom } = element.getBoundingClientRect();
+        if (right - left < 2 || bottom - top < 2) return [];
+        if (getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)' && alpha >= .5) return [{ left, top, right, bottom }];
+        return depth ? [...element.children].flatMap(child => opaque(child, depth - 1)) : [];
+      };
+      return ['#workspace', '#inspector', '#register', '#story .presentation-content', '#presentation-backdrop-caption']
+        .flatMap(selector => { const element = document.querySelector(selector); return element ? opaque(element, 3) : []; });
+    },
     cameraChanged: pose => {
       state.camera = pose;
       if (!world?.transition) $('#camera-select').value = Object.entries(scene.cameraConventions.presets).find(([, expected]) => JSON.stringify(expected) === JSON.stringify(pose))?.[0] ?? '';
@@ -473,6 +487,10 @@ async function start() {
   miniatures = new MiniatureViews(scene, world.metrics.portModels ?? [], world.available, error => {
     announce(`3D preview failed: ${error.message}`); console.error(error);
   }, () => world.visible && Boolean(world.transition || (!world.paused && !state.reducedMotion)));
+  // Ambient animals are optional and load after start-up; a missing file only means no animals.
+  if (world.available) fetch('./data/animals.bin').then(response => response.ok ? response.arrayBuffer() : null)
+    .then(buffer => buffer && world.setAnimals(decodeAnimals(buffer)))
+    .catch(error => console.warn(`Ambient animals unavailable: ${error.message}`));
   presentation = new PresentationSession({
     capture: () => ({ state: structuredClone({ ...state, time: world.time, camera: world.pose() }), selected: business?.selected ?? null }),
     restore: context => {
@@ -562,12 +580,14 @@ async function start() {
     state.reducedMotion = event.matches; state.paused = true;
     const pose = world.transition?.to ?? world.pose(); world.pause(); world.setPose(pose, false); render();
   });
+  const updateSlideScale = () => document.documentElement.style.setProperty('--slide-scale', slideScale(innerWidth, innerHeight).toFixed(4));
+  updateSlideScale(); listen(window, 'resize', updateSlideScale);
   window.cityFramework = {
     ready: true,
     getState: () => structuredClone({ ...state, time: world.time, camera: world.available ? world.pose() : null, renderer: world.backend,
       spatialAvailable: world.available, spatialFailure: world.reason ?? null,
       cameraTransition: world.transition ? { started: world.transition.started, target: world.transition.to } : null,
-      simulationShipId: world.ship?.userData.entityId ?? null,
+      simulationShipId: world.ship?.userData.entityId ?? null, ambientTime: world.ambient ?? null, ambientHeld: world.ambientHeld ?? null,
       presentationFlight: world.flight ? { id: world.flight.id, elapsed: world.flight.elapsed, settled: world.flight.settled, ambient: world.flight.ambient,
         base: world.flight.pose, paused: state.reducedMotion || spatialCallbacks.presentationPaused(), label: world.flight.label } : null,
       visibleRouteIds: world.visible && world.routes?.visible ? world.routes.children.filter(route => route.visible).map(route => route.userData.routeId) : [],
@@ -575,7 +595,9 @@ async function start() {
       listenerCount: world.metrics.listeners + listeners.length, rendererDisposed: world.metrics.rendererDisposed,
       geometryDisposed: world.metrics.geometryDisposed, materialDisposed: world.metrics.materialDisposed,
       disposed, triangles: world.renderer?.info.render.triangles ?? 0, intents, inputLog, worldMetrics: world.metrics, miniatures: miniatures.state() }),
-    pause: () => { state.paused = true; world.pause(); miniatures.setPaused(true); render(); },
+    pause: () => { state.paused = true; world.pause(); world.holdAmbient?.(true); miniatures.setPaused(true); render(); },
+    // Automation: jump the ambient clock (vessel voyages, animals) to inspect a moment deterministically.
+    setAmbientTime: seconds => { if (!Number.isFinite(seconds) || seconds < 0) throw new Error('Ambient time must be a finite non-negative number'); world.ambient = seconds; world.resetAnimalChoices?.(); world.lastRAF = null; world.invalidate?.(); },
     dispose: () => { if (disposed) return; clearTimeout(notificationTimer); clearPresentationTarget(); business?.dispose(); for (const remove of listeners.splice(0)) remove(); miniatures.dispose(); world.dispose(); disposed = true; },
     validateIntent,
     loadScene: value => {
@@ -593,6 +615,8 @@ async function start() {
       if (typeof frame.time !== 'number' || frame.time < 0 || !Number.isFinite(frame.time)) throw new Error('Capture needs deterministic simulation time');
       if (frame.scenarioId) applyView(frame.scenarioId, false);
       else applyView('world-approved-overview', false);
+      // Deterministic frames show the resting harbour: ambient life is held at its zero pose.
+      world.holdAmbient?.(true, true);
       state.selectedId = frame.selectedId ?? null; state.time = frame.time; state.paused = true;
       if (frame.kind === 'animation' || frame.scenarioId === 'route-simulation-keyframes') state.timeline = 'simulation';
       if (frame.camera) world.setPose(frame.camera, false);

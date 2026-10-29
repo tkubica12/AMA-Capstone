@@ -33,10 +33,16 @@ remains read-only and never starts an investigation or supplies missing evidence
 Every scene retains the actual WebGL map with model-bounds-framed ports/ships or
 an Iberian overview. On entry the camera moves from wherever it is, peaks about one
 second in, decelerates and stops on the scene's authored resting shot after about
-5.5 seconds; long port-to-port hops lift the camera mid-flight. After that only
-water and clouds animate. Consecutive scenes always have different resting shots.
+5.5 seconds; long port-to-port hops lift the camera mid-flight. The camera then stays
+locked. Consecutive scenes always have different resting shots. Slides are authored
+for a 1920x1080 story area and zoomed uniformly (`--slide-scale`), so narrative slides
+cover about two thirds and architecture diagrams about 87% of the width at 1080p,
+1440p and 4K alike. Ambient life keeps running in Present and Work mode: water and
+clouds, working container cranes, swelling berthed vessels, an occasional departure
+and return where the coastline allows, and occasional local animals (procedural
+skinned 3D, baked at build time into `data\animals.bin`) walking past a port.
 **Pause 3D**, global **Reduce motion** and the system preference freeze movement;
-hidden tabs suspend rendering. Growth scenes add illustrative demand beacons and
+hidden tabs suspend rendering; `cityFramework.capture` holds ambient life at rest. Growth scenes add illustrative demand beacons and
 supply arcs. It is illustrative geometry, not live tracking. Presenter-only notes
 are not rendered. Presentation terrain uses
 a small raster depth bias against shoreline flicker, without moving land, water or
@@ -47,7 +53,7 @@ and limitations. Regenerate matching SVG and editable Excalidraw files in
 `docs\cbam\diagrams` with `node apps\carbon-harbor\scripts\presentation-diagrams.mjs`.
 
 Focused presentation checks use the existing Node runner:
-`node --test apps\carbon-harbor\tests\presentation.test.mjs apps\carbon-harbor\tests\business.test.mjs apps\carbon-harbor\tests\model.test.mjs`.
+`node --test apps\carbon-harbor\tests\presentation.test.mjs apps\carbon-harbor\tests\ambient.test.mjs apps\carbon-harbor\tests\animals.test.mjs apps\carbon-harbor\tests\business.test.mjs apps\carbon-harbor\tests\model.test.mjs`.
 The browser check is
 `node apps\carbon-harbor\scripts\presentation-check.mjs "<absolute fixture root>" "<new absolute output directory>" "<absolute isolated presentation-* runtime>"`.
 Stage only a copy of the freshly built `apps\cbam-backend\public` folder under
@@ -57,7 +63,8 @@ The check creates its own database, runs the synthetic business journey, then
 checks guidance, retained source/trace/receipt, no navigation writes, original
 work-context restoration, cinematic camera travel, fixed shadow projection,
 pixel-identical paused frames across refreshes, absent presenter notes, diagram
-text bounds and all 27 scenes at three viewport sizes. Never pass the accepted demo
+text bounds, all 34 scenes at five viewport sizes (1920x1080, 2560x1440, 3840x2160,
+1366x768, 390x844) and a constant slide share across the three large screens. Never pass the accepted demo
 runtime; this is local evidence, not cloud verification or owner acceptance.
 
 The twenty canonical reference views retain the original five view-only Story

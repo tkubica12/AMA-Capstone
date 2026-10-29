@@ -1,5 +1,24 @@
 # Verification
 
+## Revision 2026-10-29 (later): slide canvas, ambient life and local animals
+
+Status: **automated checks and AI-judged visual loops PASS as stated below; owner
+hands-on acceptance is pending.** Local evidence only; Azure still runs the earlier build.
+
+| Check | Result |
+|---|---|
+| Frontend `node --test apps/carbon-harbor/tests/*.test.mjs` | 541 passed (new: `ambient.test.mjs`, `animals.test.mjs`, slide-scale test) |
+| `presentation-check.mjs` | PASS at 1920x1080, 2560x1440, 3840x2160, 1366x768 and 390x844. Narrative slides reach 65.9% of the width and diagrams 87.2%, with a spread of at most 2 points across 1080p, 1440p and 4K. Every slide fits above the footer. Paused frames: maximum channel delta 1 (allowed 1). |
+| Ambient life | Cranes, berth swell and voyages are pure functions of the ambient clock and exactly zero at time 0 (unit tests). Voyage lanes check the drift, the outbound and the inbound turn and the course against the coastline. Sines, Tangier and Odesa have lanes; Barcelona and Ain Sokhna keep their vessels berthed. |
+| Animal asset gate (4 capped cycles, fresh blind gpt-6-astra judges, licensed reference photos, frozen rubric) | Cat passed (8.0). Did not reach mean 8: dog 7.7, camel 7.8, bear 7.2, macaque 5.7. |
+| Animal integrated gate (3 capped cycles, in-scene captures at 1080p and 4K, real UI) | Final cycle passed all five species (means 8.0-8.5). After it, route-plan caching and a lighter stop check changed the cat's Work-map route. That build was checked visually by the coordinator only, not re-judged. |
+| Start-up | Animals load after `ready` from the baked `animals.bin` (1.6 MB); route probing and plans run in slices after the camera settles. Long-task measurements on this shared machine were too noisy to quantify the remaining cost. |
+
+The independent code review found three issues, all fixed with tests where testable:
+- Ambient life was driven by the simulation time plus the ambient time.
+- Voyages did not check the inbound turn.
+- The transparent shader variant was not precompiled. Animals now use a dithered fade; berthed vessels precompile their fade variant.
+
 ## Revision 2026-10-29: role-based demo, settling camera and opportunity radar
 
 Status: **local live evidence and automated checks PASS; owner hands-on

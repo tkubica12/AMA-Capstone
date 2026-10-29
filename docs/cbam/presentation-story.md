@@ -10,7 +10,9 @@ The architecture chapter is unchanged and will be tuned jointly with the owner.
 
 | Topic | Decision |
 |---|---|
-| Motion | Camera travel between scenes stays. Inside a scene the camera starts briskly, decelerates for about 5.5 s and stops on a resting shot. Water and clouds keep moving; nothing else does. |
+| Motion | Camera travel between scenes stays. Inside a scene the camera starts briskly, decelerates for about 5.5 s and stops on a resting shot. The camera then stays locked; only the small ambient life below moves. |
+| Slide size | Slides cover a substantial, fixed share of the screen at any resolution (1080p, 1440p, 4K): narrative content about two thirds of the width, architecture diagrams about 87%. The 3D stays visible beside and behind the slide. |
+| Ambient life | Permanent, subtle motion in Present and Work mode: water and clouds, container cranes working, berthed vessels swelling, an occasional departure and return, and occasional local animals walking through a port. Pure procedural 3D like the rest of the world, no photo sprites or textures. |
 | Demo storytelling | No error-driven role demos. Introduce the goal and the people first, start as Mariana, hand over to the next person when the work needs another authority, and continue to the end. Show the value of every step. |
 | Results | The demo ends by confirming the business opening: measured saving on this run, then a business case on the brief's numbers. |
 | Growth | After the business case, a bridge ("now take it further") and a live Opportunity radar demo: same evidence, new revenue. Architecture follows growth. |
@@ -128,10 +130,73 @@ speed about one second in, zero speed and acceleration at rest after 5.5 s.
 Long hops between ports lift the camera mid-flight. Resting shots are authored per
 scene (`SHOTS` in `presentation.mjs`): port shots by azimuth, distance and
 elevation, geographic shots for Iberia, and atlas presets. Consecutive scenes
-always have different shots. After settling, only water and clouds animate.
-**Pause 3D**, **Reduce motion** and the system preference stop movement.
+always have different shots. Slides shift the 3D focus into the right third
+(`offset .32` of the viewport width); live scenes keep `.23` beside the product panels.
+**Pause 3D**, **Reduce motion** and the system preference stop all movement.
 Growth scenes add demand beacons at customer locations and supply arcs from
 supplier origins; they are illustrative, not live tracking.
+
+### Slide canvas
+
+Narrative and technical slides are authored in pixels of the 1920x1080 story area
+(1836x936 beside the 84 px rail, below the 68 px header and above the 76 px footer).
+`slideScale` (`presentation.mjs`) sets `--slide-scale` from the window, and
+`presentation.css` zooms the slide by it from 1001 px wide, so a slide covers the
+same share of a 1080p, 1440p or 4K screen. The tighter axis limits the scale, so a
+slide always fits above the footer. Narrower windows keep the fluid tablet and
+mobile rules. `presentation-check.mjs` asserts the whole slide fits at 1920x1080,
+2560x1440, 3840x2160 and 1366x768, and that its share varies by at most 3 points
+across the three large screens.
+
+### Ambient life
+
+One ambient clock (`world.ambient`) drives everything that lives after the camera
+stops. It runs in Present and Work mode and stops on Pause 3D, Reduce motion and a
+deterministic capture (`cityFramework.capture` holds it at zero). Every motion is a
+pure function of that clock and is exactly zero at time 0, so resting captures are
+unchanged. Ambient-only frames render at up to 30 fps.
+
+- **Cranes** (`animateContainerCranes`, `container-cranes.mjs`): a 56 s duty cycle
+  per crane, staggered. The spreader lowers over the vessel, rises, the trolley
+  travels landside, sets down on the truck lane and returns. Hoist ropes stretch
+  with the spreader.
+- **Berthed vessels** (`berthMotion`, `ambient.mjs`): slow heave, roll and pitch
+  about the vessel's own axes, different per port.
+- **Departures** (`berthVoyage`, `voyageHeading`): every 10 minutes per port,
+  staggered, a vessel casts off, drifts out, turns, sails out and fades, stays away,
+  then returns and berths. A lane is used only where the coastline polygons leave
+  room for the drift, the swept turn and a 3.2-unit course (Sines, Tangier and Odesa
+  today). Barcelona's islet and Ain Sokhna's narrow gulf keep their vessels berthed.
+  Mooring lines are hidden while the vessel is away.
+- **Local animals** (`animals.mjs`, `animalVisit` in `ambient.mjs`, `SpatialViewport.setAnimals`):
+  a Portuguese Water Dog at Sines, a ginger cat at Odesa, a Barbary macaque at Tangier,
+  a young brown bear at Barcelona and a dromedary at Ain Sokhna. They are pure procedural
+  skinned 3D models (owner decision: no photo sprites or textures), playful "diorama giants"
+  of about 35-80 px at 1080p (85-160 px at 4K). Every 95 s per port, staggered, the animal
+  walks in, slows down, turns to look at the audience, sits (the camel stands chewing) with a
+  small signature beat, gets up and leaves. Gait phase comes from distance travelled, so
+  planted feet do not slide. Animals fade in and out with an ordered dither (no see-through
+  limbs), carry a soft contact shadow and a small constant fill light so faces read.
+- **Where they walk**: candidate routes (the waterside quay, land strips behind and beside the
+  port) are validated once against the coastline, terrain slope and port structures. For each
+  shot the world scores them from the resting camera: whole body visible, not under a slide or
+  product panel, not hidden by structures, a stop with a clean silhouette on open ground, and
+  entrances at the less visible end. A port out of shot, or one covered by live product panels,
+  gets no visit. Plans are prepared in short slices after the camera settles and cached per
+  shot, so camera travel never stutters; a visit only starts at its scheduled moment and keeps
+  its route if the scene changes mid-visit. On the Work map the same scoring uses the current
+  camera.
+- **Build-time bake**: generating the five animals takes seconds, so `scripts\build.mjs`
+  writes them once to `data\animals.bin` (about 1.6 MB, deterministic). The app fetches it
+  after start-up; the world assembles the meshes in milliseconds, compiles shaders
+  asynchronously and probes routes in short slices. A missing file only means no animals.
+- **Quality loop** (AI-judged pilot, not owner-accepted): fresh blind gpt-6-astra judges scored
+  against licensed reference photos and a frozen rubric; evidence stays outside the repository.
+  The asset gate (four capped cycles) passed the cat (mean 8.0); the dog (7.7), camel (7.8),
+  bear (7.2) and macaque (5.7, the face remains the weakest) did not reach its mean of 8. The
+  integrated gate (in-scene captures at 1080p and 4K, three capped cycles) passed all five
+  species in its final cycle (means 8.0-8.5). The camel's couched rest was replaced by the
+  contract's standing, chewing beat. The owner's hands-on review decides.
 
 ## Static review copy
 

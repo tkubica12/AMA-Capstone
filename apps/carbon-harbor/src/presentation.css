@@ -186,3 +186,47 @@
 .guided-live #app:is([data-presentation-scene=radar],[data-presentation-scene=scan]) .growth-signal{grid-template-columns:minmax(0,1fr) auto auto}
 .guided-live #app:is([data-presentation-scene=radar],[data-presentation-scene=scan]) .growth-signal>span:not(:nth-of-type(1)){display:none}
 @media(max-width:1000px){.guided-live #app:is([data-presentation-scene=radar],[data-presentation-scene=scan]) #workspace{right:296px}}
+
+/* Slide canvas. Narrative and technical slides are authored in pixels of the 1920x1080 story area
+   (1836x936 beside the 84 px rail) and zoomed by --slide-scale (set from the window size), so every
+   slide covers the same share of the screen at 1080p, 1440p or 4K. Smaller windows keep the fluid rules above. */
+@media(min-width:1001px){
+  .presentation-mode #story{padding:0 0 0 84px;background:linear-gradient(90deg,#061b2af4 0%,#061b2aea 46%,#061b2a7a 66%,#061b2a00 84%)}
+  .presentation-mode #story .presentation-content{zoom:var(--slide-scale,1);width:1150px;max-width:none;margin:auto 0 auto 32px;padding:24px 0}
+  .presentation-mode #story .presentation-content>.eyebrow{font-size:15px;letter-spacing:.2em;margin:0 0 18px}
+  .presentation-mode #story .presentation-content h1{font-size:66px;line-height:1.08;margin:0 0 22px;max-width:none}
+  .presentation-mode #story .presentation-content .story-lead{font-size:27px;line-height:1.45;max-width:1120px;margin:0 0 30px}
+  .presentation-mode #story .presentation-visual{max-width:none}
+  .presentation-mode #story .presentation-tiles{gap:22px}
+  .presentation-mode #story .presentation-tiles>div,.presentation-mode #story .presentation-two-uses>div{padding:28px}
+  .presentation-mode #story .presentation-tiles strong{font-size:34px;margin-bottom:12px}
+  .presentation-mode #story .presentation-tiles span{font-size:21px;line-height:1.45}
+  .presentation-mode #story .presentation-tiles small{font-size:16px;margin-top:10px}
+  .presentation-mode #story .presentation-tiles.four>div{padding:24px 28px}
+  .presentation-mode #story .presentation-tiles.four strong{font-size:31px;margin-bottom:8px}
+  .presentation-mode #story .presentation-shared{font-size:24px;padding:22px;margin-top:22px}
+  .presentation-mode #story .presentation-two-uses{font-size:36px;gap:24px}
+  .presentation-mode #story .presentation-qualification{font-size:17px;margin-top:18px}
+  .presentation-mode #story .presentation-goal{font-size:21px;padding:16px 24px;margin-bottom:18px}
+  .presentation-mode #story .presentation-goal strong{font-size:14px}
+  .presentation-mode #story .presentation-cast{gap:16px}
+  .presentation-mode #story .presentation-person{padding:18px 22px;gap:18px}
+  .presentation-mode #story .presentation-person .demo-avatar{width:56px;height:56px;flex:0 0 56px;font-size:18px}
+  .presentation-mode #story .presentation-person strong{font-size:24px}
+  .presentation-mode #story .presentation-person em{font-size:14px}
+  .presentation-mode #story .presentation-person div>span{font-size:18px;line-height:1.4}
+  .presentation-mode #story .presentation-person small{font-size:15px}
+  .presentation-mode #story .presentation-cast-scene h1{font-size:58px;margin-bottom:16px}
+  .presentation-mode #story .presentation-cast-scene .story-lead{margin-bottom:22px}
+  .presentation-technical #story{background:linear-gradient(90deg,#061b2af2,#061b2ac8 80%,#061b2a50)}
+  .presentation-technical #story .presentation-content{width:1700px;margin:auto 0 auto 32px;padding:16px 0}
+  .presentation-technical #story .presentation-content>.eyebrow{margin-bottom:10px}
+  .presentation-technical #story .presentation-content h1{font-size:50px;margin:0 0 10px}
+  .presentation-technical #story .presentation-content .story-lead{font-size:23px;max-width:1560px;margin:0 0 16px}
+  .presentation-technical #story .presentation-architecture{padding:12px}
+  .presentation-technical #story .architecture-svg{min-width:0;max-height:480px}
+  .presentation-technical #story .presentation-architecture figcaption{font-size:19px;padding-top:8px;margin-top:4px}
+  .presentation-technical #story .architecture-benefits{gap:22px;margin-top:16px}
+  .presentation-technical #story .architecture-benefits strong{font-size:21px}
+  .presentation-technical #story .architecture-benefits span{font-size:18px;line-height:1.4}
+}

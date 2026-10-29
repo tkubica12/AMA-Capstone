@@ -265,3 +265,45 @@ export function containerCranes(THREE, fixtures, { detail = true } = {}) {
   };
   return group;
 }
+
+// Ambient duty cycle in seconds: lower over the vessel, raise, travel landside, set down on the
+// truck lane, raise, return. Offsets are zero at t <= 0, so a resting capture keeps the built pose.
+export const CRANE_CYCLE = Object.freeze({ period: 56, travel: -1, shipDrop: .2, quayDrop: .18, delays: [3, 23] });
+const ease = value => value <= 0 ? 0 : value >= 1 ? 1 : value * value * (3 - 2 * value);
+export function craneMotion(time, fixtureIndex = 0) {
+  const local = time - CRANE_CYCLE.delays[fixtureIndex % CRANE_CYCLE.delays.length];
+  if (!(local > 0)) return { travel: 0, drop: 0 };
+  const t = local % CRANE_CYCLE.period, span = (from, to) => ease((t - from) / (to - from));
+  const drop = CRANE_CYCLE.shipDrop * (span(0, 6) - span(8, 14)) + CRANE_CYCLE.quayDrop * (span(26, 31) - span(33, 38));
+  const travel = CRANE_CYCLE.travel * (span(14, 26) - span(38, 50));
+  return { travel, drop };
+}
+const MOVING_ROLES = new Set(['trolley', 'spreader-end', 'twistlock', 'spreader-side', 'spreader-pickup', 'hoist-rope']);
+const ROPE_LENGTH = 1.294 - .83;
+/** Moves trolleys, spreaders and hoist ropes of a containerCranes group in place; idempotent for a given time. */
+export function animateContainerCranes(THREE, group, time) {
+  const data = group.userData;
+  if (!data.motion) {
+    data.motion = group.children.filter(mesh => mesh.isInstancedMesh && mesh.userData.parts).map(mesh => ({
+      mesh, parts: mesh.userData.parts.flatMap((part, index) => MOVING_ROLES.has(part.role)
+        ? [{ index, role: part.role, fixtureIndex: part.fixtureIndex, base: (() => { const m = new THREE.Matrix4(); mesh.getMatrixAt(index, m); return m; })() }] : []),
+    })).filter(entry => entry.parts.length);
+    data.motionTime = 0;
+  }
+  if (data.motionTime === time) return false;
+  const offset = new THREE.Vector3(), matrix = new THREE.Matrix4(), stretch = new THREE.Matrix4();
+  const motions = data.fixtures.map((fixture, index) => ({ ...craneMotion(time, index), rotation: fixture.rotation ?? 0 }));
+  for (const { mesh, parts } of data.motion) {
+    for (const part of parts) {
+      const { travel, drop, rotation } = motions[part.fixtureIndex];
+      const rope = part.role === 'hoist-rope', lowered = part.role === 'trolley' ? 0 : rope ? drop / 2 : drop;
+      offset.set(0, -lowered, travel).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotation);
+      matrix.makeTranslation(offset.x, offset.y, offset.z).multiply(part.base);
+      if (rope) matrix.multiply(stretch.makeScale(1, (ROPE_LENGTH + drop) / ROPE_LENGTH, 1));
+      mesh.setMatrixAt(part.index, matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+  data.motionTime = time;
+  return true;
+}

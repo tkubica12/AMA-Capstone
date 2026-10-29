@@ -5,7 +5,7 @@ import { Line2 } from './vendor/lines/Line2.js';
 import { LineGeometry } from './vendor/lines/LineGeometry.js';
 import { LineMaterial } from './vendor/lines/LineMaterial.js';
 import { interpolatePose, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } from './motion.mjs';
-import { portPlacement } from './spatial-geometry.mjs';
+import { portPlacement, portPoint, containsLand } from './spatial-geometry.mjs';
 import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_BEVEL, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, vesselWorkingFrame, vesselOutline, vesselProfileForShipment, vesselProfileForPort, vesselProfileContract } from './vessel-contract.mjs';
 import { entityContext } from './model.mjs';
 import { berthDetail } from './berth-detail.mjs';
@@ -20,8 +20,14 @@ import { bulkTerminalSite } from './bulk-terminal-site.mjs';
 import { containerTerminalSite } from './container-terminal-site.mjs';
 import { waterSurfaceMaterial } from './water-surface.mjs';
 import { atmosphereClouds } from './atmosphere.mjs';
+import { animatePort, voyageHeading, animalVisit, animalVisitIndex, ANIMAL_VISITS, ANIMAL_ROUTES, sampleRoute } from './ambient.mjs';
+import { createAnimal, poseAnimal, disposeAnimal, ANIMAL_SPECIES } from './animals.mjs';
 
 const vector = values => new THREE.Vector3(...values);
+// Constant indirect fill for ambient animals, in linear albedo units (keeps shaded sides readable).
+const ANIMAL_FILL = .2;
+// Coat tints applied in the world: a caramel dromedary stays readable against pale desert sand.
+const ANIMAL_TINT = { dromedary: '#b3a08f' };
 const pointToWorld = ([lon, lat], y = .25) => new THREE.Vector3(2 * (lon - 15), y, -2 * (lat - 36));
 const material = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: .8, ...extra });
 function disposeModelResources(model) {
@@ -443,8 +449,8 @@ export function studioEnvironment(renderer) {
 }
 
 export class SpatialViewport {
-  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false }, waterways, terrainDetail = null) {
-    this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused };
+  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false, coverRects = () => [] }, waterways, terrainDetail = null) {
+    this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused, coverRects };
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color('#0a2639');
     // Restrained maritime aerial perspective: distant relief softens toward a pale haze.
     this.scene.fog = new THREE.Fog('#3c5262', 95, 255);
@@ -476,7 +482,16 @@ export class SpatialViewport {
     this.sea = ocean(3, { regional: true, detail }); this.land = terrain(terrainData, detail); this.scene.add(this.sea, this.land);
     this.clouds = atmosphereClouds(THREE, SURFACE_NOISE, { time: this.sea.userData.time }); this.scene.add(this.clouds);
     this.ports = source.ports.map((port, index) => portModel(port, placements[index], { detail: false })); this.scene.add(...this.ports);
+    // Open-water lanes for occasional departures; a port without a clear lane keeps its vessel berthed.
+    this.voyageHeadings = new Map(source.ports.map((port, index) => {
+      const placement = { ...placements[index], scale: placements[index].scale * portSpatialProfile(port.id).localScale };
+      return [port.id, voyageHeading(point => containsLand(land.polygons, point), point => portPoint(port, placement, point), placements[index].berth,
+        { baseYaw: placements[index].boatRotation })];
+    }));
     this.routes = new THREE.Group(); this.scene.add(this.routes); this.curves = new Map();
+    // Local animals arrive later from build-baked data (setAnimals), so they never delay start-up.
+    this.animals = new THREE.Group(); this.animals.name = 'ambient-animals'; this.scene.add(this.animals);
+    this.animalHolders = [];
     this.scene.updateMatrixWorld(true);
     this.portBounds = this.ports.map(port => new THREE.Box3().setFromObject(port));
     this.portLevels = this.ports.map(coarse => ({ coarse, detail: null, tier: 'coarse' }));
@@ -519,10 +534,11 @@ export class SpatialViewport {
     this.ship.visible = false;
     this.metrics = { renderCount: 0, intervals: [], renders: [], raycasts: [], inputs: [], transitions: [], interruptions: [], listeners: 0,
       rendererDisposed: false, geometryDisposed: 0, materialDisposed: 0, rafActive: false, portModels: placements,
+      voyageHeadings: Object.fromEntries(this.voyageHeadings),
       portDetail: { allocations: 0, switches: 0, ports: [] } };
     const gl = this.renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
     this.backend = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
-    this.listeners = []; this.paused = true; this.visible = true; this.disposed = false; this.time = 0;
+    this.listeners = []; this.paused = true; this.visible = true; this.disposed = false; this.time = 0; this.ambient = 0; this.ambientHeld = false;
     this.setPose(source.cameraConventions.presets.overview);
     this.listen(canvas, 'contextmenu', event => event.preventDefault());
     this.listen(canvas, 'pointerdown', event => {
@@ -576,13 +592,13 @@ export class SpatialViewport {
   presentationFraming() {
     if (this.flight && this.viewportSize) {
       const { width, height } = this.viewportSize;
-      this.camera.setViewOffset(width, height, width > 700 ? -width * .23 : 0, 0, width, height);
+      this.camera.setViewOffset(width, height, width > 700 ? -width * (this.flight.offset ?? .23) : 0, 0, width, height);
     } else this.camera.clearViewOffset();
   }
   setPresentationFlight(profile) {
     if (profile?.id === this.flight?.id) return;
     // Each scene starts moving from the current view and settles into its resting shot; ambient time carries over.
-    this.flight = profile ? { ...profile, from: this.pose(), elapsed: 0, ambient: this.flight?.ambient ?? 0, settled: false } : null;
+    this.flight = profile ? { ...profile, from: this.pose(), elapsed: 0, ambient: this.ambient, settled: false } : null;
     this.metrics.presentationShadow = null;
     // Separate near-sea-level land from water without changing either geometry.
     this.land.traverse(object => {
@@ -592,7 +608,7 @@ export class SpatialViewport {
       object.material.polygonOffsetUnits = profile ? -1 : 0;
     });
     this.transition = null; this.lastRAF = null; this.lastFlightRender = null; this.presentationFraming();
-    if (profile && this.callbacks.reducedMotion()) { this.setPose(profile.pose, false); this.flight.settled = true; }
+    if (profile && this.callbacks.reducedMotion()) { this.setPose(profile.pose, false); this.flight.settled = true; this.warmSettledShot(); }
     else this.invalidate();
   }
   pose() { return { position: this.camera.position.toArray(), target: this.target.toArray(), zoom: this.camera.zoom }; }
@@ -725,7 +741,8 @@ export class SpatialViewport {
     this.ship.visible = mode === 'work' && timeline === 'simulation' && Boolean(this.simulationCurve); this.invalidate();
   }
   setVisible(visible) { this.visible = visible; if (!visible && this.raf) { cancelAnimationFrame(this.raf); this.raf = null; this.metrics.rafActive = false; } else if (visible) this.invalidate(); }
-  invalidate() {
+  invalidate() { this.dirty = true; this.schedule(); }
+  schedule() {
     if (this.disposed || !this.visible || this.raf) return;
     this.raf = requestAnimationFrame(now => this.render(now)); this.metrics.rafActive = true;
   }
@@ -742,6 +759,7 @@ export class SpatialViewport {
           levels.detail = portModel(this.source.ports[index], this.metrics.portModels[index], { detail: true, vesselDetail: true });
           levels.detail.userData.ring.material.color.copy(levels.coarse.userData.ring.material.color);
           this.scene.add(levels.detail); this.metrics.portDetail.allocations++;
+          this.precompileFade(levels.detail.userData.berth).catch(error => console.warn(`Fade precompile failed: ${error.message}`));
         }
         levels.coarse.visible = tier === 'coarse';
         if (levels.detail) levels.detail.visible = tier === 'detail';
@@ -753,14 +771,20 @@ export class SpatialViewport {
   render(now) {
     this.raf = null; this.metrics.rafActive = false;
     if (this.disposed || !this.visible || document.hidden) { this.lastRAF = null; return; }
-    const still = this.flight && (this.callbacks.presentationPaused() || this.callbacks.reducedMotion());
-    const ambient = Boolean(this.flight) && !still, settling = ambient && !this.flight.settled;
-    // A settled scene only animates water and clouds; 30 fps is enough for that.
-    if (ambient && !settling && this.lastFlightRender != null && now - this.lastFlightRender < 1000 / 30 - 1) { this.invalidate(); return; }
+    const reduced = this.callbacks.reducedMotion(), simulating = !this.flight && !this.paused && !reduced;
+    // Ambient life (water, clouds, cranes, berthed vessels, animals) runs in work and presentation modes;
+    // Pause, Reduce motion and a deterministic capture hold it.
+    const ambient = !reduced && (this.flight ? !this.callbacks.presentationPaused() : !this.ambientHeld);
+    const settling = Boolean(this.flight) && ambient && !this.flight.settled;
+    // Ambient-only frames need no more than 30 fps; camera work and simulation keep the full rate.
+    if (ambient && !settling && !simulating && !this.transition && !this.drag && !this.dirty &&
+        this.lastAmbientRender != null && now - this.lastAmbientRender < 1000 / 30 - 1) { this.schedule(); return; }
     const delta = this.lastRAF ? Math.min((now - this.lastRAF) / 1000, this.flight ? .25 : .1) : 0;
-    if (!this.flight && !this.paused && !this.callbacks.reducedMotion()) this.time += delta;
-    this.lastRAF = now;
-    if (this.flight) this.lastFlightRender = now;
+    // The route simulation and ambient life keep separate clocks: resetting the simulation never rewinds the harbour.
+    if (simulating) this.time += delta;
+    if (ambient) this.ambient += delta;
+    this.lastRAF = now; this.lastAmbientRender = now;
+    if (this.flight) { this.lastFlightRender = now; this.flight.ambient = this.ambient; }
     if (this.transition) {
       const elapsed = now - this.transition.started, pose = interpolatePose(this.transition.from, this.transition.to, elapsed / 900);
       this.camera.position.fromArray(pose.position); this.target.fromArray(pose.target); this.camera.zoom = pose.zoom;
@@ -774,11 +798,13 @@ export class SpatialViewport {
       const pose = presentationSettlePose(this.flight.from, this.flight.pose, this.flight.elapsed);
       this.camera.position.fromArray(pose.position); this.target.fromArray(pose.target); this.camera.zoom = pose.zoom;
       this.camera.lookAt(this.target); this.camera.updateProjectionMatrix(); this.callbacks.cameraChanged(pose);
-      if (this.flight.elapsed >= PRESENTATION_SETTLE_SECONDS) this.flight.settled = true;
+      if (this.flight.elapsed >= PRESENTATION_SETTLE_SECONDS) { this.flight.settled = true; this.warmSettledShot(); }
     }
-    if (ambient) this.flight.ambient += delta;
     this.updatePortDetail();
-    this.sea.userData.time.value = this.time + (this.flight?.ambient ?? 0);
+    const clock = this.ambient;
+    for (const levels of this.portLevels) animatePort(THREE, levels[levels.tier], clock, { lane: this.voyageHeadings.get(levels.coarse.userData.entityId) });
+    this.animateAnimals(clock);
+    this.sea.userData.time.value = this.time + this.ambient;
     if (this.growthOverlay) {
       const phase = this.sea.userData.time.value * .7 % 1;
       for (const beacon of this.growthOverlay.children) {
@@ -811,9 +837,369 @@ export class SpatialViewport {
     this.lastRender = now;
     if (this.metrics.renders.length > 20000) this.metrics.renders.shift();
     if (this.metrics.intervals.length > 20000) this.metrics.intervals.shift();
-    this.callbacks.labelsChanged(this.source.ports.map((port, index) => ({ ...this.project(this.portAnchor(port.id)), bounds: this.projectBounds(this.portBounds[index]), id: port.id, name: port.name })),
-      this.ship.visible ? { progress: this.time / 22 % 1, elapsed: this.time % 22, loopIndex: Math.floor(this.time / 22), marker: { ...this.project(this.ship.position.toArray()), bounds: this.projectBounds(new THREE.Box3().setFromObject(this.ship)) } } : null);
-    if (this.transition || ambient || (!this.flight && !this.paused && !this.callbacks.reducedMotion())) this.invalidate();
+    // Port labels follow the camera; ambient-only frames with an unchanged camera skip the DOM work.
+    const cameraKey = `${this.camera.matrixWorld.elements.join()}|${this.camera.projectionMatrix.elements.join()}`;
+    if (this.dirty || this.ship.visible || cameraKey !== this.labelCameraKey)
+      this.callbacks.labelsChanged(this.source.ports.map((port, index) => ({ ...this.project(this.portAnchor(port.id)), bounds: this.projectBounds(this.portBounds[index]), id: port.id, name: port.name })),
+        this.ship.visible ? { progress: this.time / 22 % 1, elapsed: this.time % 22, loopIndex: Math.floor(this.time / 22), marker: { ...this.project(this.ship.position.toArray()), bounds: this.projectBounds(new THREE.Box3().setFromObject(this.ship)) } } : null);
+    this.labelCameraKey = cameraKey; this.dirty = false;
+    if (this.transition || ambient || simulating) this.schedule();
+  }
+  holdAmbient(held, reset = false) {
+    this.ambientHeld = held; if (reset) this.ambient = 0;
+    this.lastRAF = null; this.invalidate();
+  }
+  /** Adds one local animal per port from decoded build-time data; shaders compile asynchronously before first use. */
+  async setAnimals(baked) {
+    if (this.disposed || this.animalHolders.length) return this.animalHolders.length;
+    const holders = this.source.ports.flatMap((port, index) => {
+      const speciesId = Object.keys(ANIMAL_SPECIES).find(id => ANIMAL_SPECIES[id].port === port.id);
+      if (!speciesId) return [];
+      const holder = new THREE.Group(), coarse = this.portLevels[index].coarse, animal = createAnimal(THREE, speciesId, { baked });
+      holder.position.copy(coarse.position); holder.quaternion.copy(coarse.quaternion); holder.scale.copy(coarse.scale);
+      const materials = new Set();
+      animal.traverse(object => { if (object.material) for (const item of [object.material].flat()) materials.add(item); });
+      // A soft character fill: animals often face the camera from their shaded side; terrain does not need it.
+      // Fading uses an ordered dither on opaque materials: no see-through limbs and no program switch.
+      const fade = { value: 1 };
+      for (const material of materials) {
+        const compile = material.onBeforeCompile, key = material.customProgramCacheKey;
+        material.onBeforeCompile = (shader, renderer) => {
+          compile?.call(material, shader, renderer);
+          shader.uniforms.animalFade = fade;
+          shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', `#include <common>
+uniform float animalFade;
+float animalDither(vec2 p) { return fract(52.9829189 * fract(dot(floor(p), vec2(.06711056, .00583715)))); }`)
+            .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (animalFade < .999 && animalDither(gl_FragCoord.xy) >= animalFade) discard;')
+            .replace('#include <aomap_fragment>',
+              `reflectedLight.indirectDiffuse += diffuseColor.rgb * ${ANIMAL_FILL.toFixed(3)};\n#include <aomap_fragment>`);
+        };
+        material.customProgramCacheKey = () => `${key.call(material)}|${compile?.toString() ?? ''}|animal-fill-dither`;
+        if (ANIMAL_TINT[speciesId] && material.userData.furUniforms) material.color.set(ANIMAL_TINT[speciesId]);
+      }
+      holder.userData = { portId: port.id, speciesId, animal, materials: [...materials], fade, opacity: 1, choice: null };
+      // Soft contact shadow: keeps thin legs grounded when the sun shadow falls away from the camera.
+      const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({
+        color: '#1b1a16', alphaMap: this.contactShadowTexture(), transparent: true, opacity: .42, depthWrite: false,
+        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+      blob.name = 'animal-contact-shadow'; blob.renderOrder = 1; blob.visible = false; holder.userData.blob = blob;
+      holder.add(animal, blob); return [holder];
+    });
+    const staging = new THREE.Group(); staging.add(...holders);
+    const started = performance.now();
+    await this.renderer.compileAsync(staging, this.camera, this.scene);
+    // Berthed vessels fade in and out on a voyage: prepare that program variant too.
+    for (const levels of this.portLevels) await this.precompileFade(levels.coarse.userData.berth);
+    if (this.disposed) { for (const holder of holders) disposeAnimal(holder.userData.animal); return 0; }
+    for (const holder of holders) { holder.userData.animal.visible = false; holder.userData.routes = []; }
+    this.animals.add(...holders); this.animalHolders = holders;
+    this.metrics.animalSpecies = holders.map(holder => holder.userData.speciesId);
+    this.metrics.animalTiming = { compileMs: Math.round(performance.now() - started), longestRouteSliceMs: 0 };
+    // Route probing raycasts the port models; one candidate per task keeps every slice short.
+    const yieldToFrames = () => new Promise(resolve => setTimeout(resolve, 0));
+    for (const holder of holders) {
+      for (const route of this.animalRoutes(holder)) {
+        const slice = performance.now(), valid = route();
+        this.metrics.animalTiming.longestRouteSliceMs = Math.max(this.metrics.animalTiming.longestRouteSliceMs, Math.round(performance.now() - slice));
+        if (valid) holder.userData.routes.push(valid);
+        await yieldToFrames();
+        if (this.disposed) return 0;
+      }
+    }
+    this.metrics.animalRoutes = Object.fromEntries(holders.map(holder => [holder.userData.portId, holder.userData.routes.map(route => route.id)]));
+    if (this.flight?.settled) this.warmSettledShot();
+    this.invalidate();
+    return holders.length;
+  }
+  // Compiles the transparent program variant an object uses while it fades, on a proxy, so the first fade
+  // never compiles a shader synchronously mid-presentation. Proxy materials are kept: disposing them would
+  // release the cached programs.
+  async precompileFade(object) {
+    if (!object || this.disposed) return;
+    const proxy = object.clone(true), copies = [];
+    proxy.traverse(child => {
+      if (!child.material) return;
+      const fade = source => {
+        const copy = source.clone();
+        copy.onBeforeCompile = source.onBeforeCompile; copy.customProgramCacheKey = source.customProgramCacheKey;
+        copy.transparent = true; copies.push(copy); return copy;
+      };
+      child.material = Array.isArray(child.material) ? child.material.map(fade) : fade(child.material);
+    });
+    proxy.traverse(child => { child.visible = true; });
+    (this.fadePrograms ??= []).push(...copies);
+    await this.renderer.compileAsync(proxy, this.camera, this.scene);
+  }
+  contactShadowTexture() {
+    if (this.contactShadow) return this.contactShadow;
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 64;
+    const context = canvas.getContext('2d'), gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, '#fff'); gradient.addColorStop(.45, '#bbb'); gradient.addColorStop(1, '#000');
+    context.fillStyle = gradient; context.fillRect(0, 0, 64, 64);
+    this.contactShadow = new THREE.CanvasTexture(canvas); return this.contactShadow;
+  }
+  // Valid candidate routes for one port, with ground heights in the port's local units.
+  animalRoutes(holder) {
+    const { portId, speciesId } = holder.userData, display = ANIMAL_VISITS.display[speciesId];
+    const port = this.portLevels.find(levels => levels.coarse.userData.entityId === portId).coarse;
+    const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), local = new THREE.Vector3();
+    holder.updateMatrixWorld(true); port.updateMatrixWorld(true);
+    const ground = this.groundPatch(port.position, 3.4 * holder.scale.x + 1);
+    const toWorld = (x, y, z) => holder.localToWorld(local.set(x, y, z)).clone();
+    const blocked = (from, to) => {
+      // Horizontal sweeps along the step at foot, body and head height, across the body width.
+      const direction = to.clone().sub(from), length = direction.length(); direction.normalize();
+      const side = new THREE.Vector3(direction.z, 0, -direction.x).multiplyScalar(.12 * holder.scale.x);
+      for (const lift of [.05, display * .55, display * 1.05, display * 1.35]) for (const offset of [-1, 0, 1]) {
+        const origin = from.clone().addScaledVector(side, offset); origin.y += lift * holder.scale.y;
+        ray.set(origin, direction); ray.far = length;
+        if (ray.intersectObject(port, true).length) return true;
+      }
+      return false;
+    };
+    // Room overhead for the look-and-rest beat (head up, nothing hanging into the animal).
+    const up = new THREE.Vector3(0, 1, 0);
+    const roomy = (x, y, z) => { ray.set(toWorld(x, y + .02, z), up); ray.far = display * 1.7 * holder.scale.y; return !ray.intersectObject(port, true).length; };
+    holder.userData.ground = ground;
+    // One deferred probe per candidate; each returns the validated route or null.
+    return ANIMAL_ROUTES.map(route => () => {
+      const samples = sampleRoute(route.points, .1), heights = [];
+      for (const { point: [x, z] } of samples) {
+        if (route.deck) { heights.push(ANIMAL_VISITS.deck); continue; }
+        ray.set(toWorld(x, 6, z), down); ray.far = Infinity;
+        const hit = ray.intersectObject(ground, false)[0];
+        if (!hit || hit.point.y < WATER_LEVEL + .008) return null;
+        heights.push(holder.worldToLocal(hit.point.clone()).y);
+      }
+      for (let index = 1; index < samples.length; index++) {
+        const run = samples[index].s - samples[index - 1].s;
+        if (Math.abs(heights[index] - heights[index - 1]) > run * .35) return null;
+        if (blocked(toWorld(...[samples[index - 1].point[0], heights[index - 1], samples[index - 1].point[1]]),
+          toWorld(...[samples[index].point[0], heights[index], samples[index].point[1]]))) return null;
+      }
+      return { id: route.id, deck: route.deck, points: route.points, samples, heights,
+        roomy: samples.map(({ point: [x, z] }, index) => roomy(x, heights[index], z)) };
+    });
+  }
+  // The terrain triangles near one port, so route probes need not test the whole coastline mesh.
+  groundPatch(center, radius) {
+    const geometry = this.land.children[0].geometry, position = geometry.getAttribute('position'), index = geometry.index.array;
+    const inside = vertex => Math.hypot(position.getX(vertex) - center.x, position.getZ(vertex) - center.z) < radius;
+    const kept = [];
+    for (let face = 0; face < index.length; face += 3) {
+      const a = index[face], b = index[face + 1], c = index[face + 2];
+      if (inside(a) || inside(b) || inside(c)) for (const vertex of [a, b, c]) kept.push(position.getX(vertex), position.getY(vertex), position.getZ(vertex));
+    }
+    const patch = new THREE.BufferGeometry(); patch.setAttribute('position', new THREE.Float32BufferAttribute(kept, 3));
+    const mesh = new THREE.Mesh(patch, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+    mesh.updateMatrixWorld(true); return mesh;
+  }
+  // Which samples of a route the resting camera sees: feet, body and head on screen, outside slides and
+  // product panels, not hidden by ports or relief. Returns per-sample flags for every third sample.
+  routeVisibility(holder, route, camera) {
+    const display = ANIMAL_VISITS.display[holder.userData.speciesId], ray = new THREE.Raycaster(), point = new THREE.Vector3();
+    // Only the animal's own port and its relief can hide it; other ports are far away.
+    const ownPort = this.portLevels.find(levels => levels.coarse.userData.entityId === holder.userData.portId);
+    const occluders = [ownPort[ownPort.tier], holder.userData.ground];
+    const minimumX = this.flight ? (this.flight.offset > .3 ? -.15 : -.55) : -1, rect = this.canvas.getBoundingClientRect(), covers = this.callbacks.coverRects();
+    const visible = (x, y, z) => {
+      holder.localToWorld(point.set(x, y, z));
+      const ndc = point.clone().project(camera);
+      if (ndc.z < -1 || ndc.z > 1 || ndc.x < minimumX || ndc.x > .97 || Math.abs(ndc.y) > .9) return false;
+      const px = rect.left + (ndc.x + 1) / 2 * rect.width, py = rect.top + (1 - ndc.y) / 2 * rect.height;
+      if (covers.some(cover => px >= cover.left - 8 && px <= cover.right + 8 && py >= cover.top - 8 && py <= cover.bottom + 8)) return false;
+      const toPoint = point.clone().sub(camera.position), distance = toPoint.length();
+      ray.set(camera.position, toPoint.normalize()); ray.far = distance - .02;
+      return !ray.intersectObjects(occluders, true).length;
+    };
+    const tested = [];
+    for (let index = 0; index < route.samples.length; index += 3) {
+      const { point: [x, z], s } = route.samples[index], ground = route.heights[index];
+      tested.push({ index, share: s / route.samples.at(-1).s,
+        seen: [.08, .6, 1.15].every(lift => visible(x, ground + display * lift, z)) });
+    }
+    // A stop also needs a clean silhouette: nothing in front of the body's length and width (lamps, rails, masts).
+    const species = ANIMAL_SPECIES[holder.userData.speciesId], scale = display / species.heightMetres;
+    const half = species.lengthMetres * scale * .45, side = species.heightMetres * scale * .3;
+    const portIndex = this.source.ports.findIndex(port => port.id === holder.userData.portId), portBox = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
+    for (const bx of ['min', 'max']) for (const by of ['min', 'max']) for (const bz of ['min', 'max']) {
+      const bounds = this.portBounds[portIndex], ndc = point.set(bounds[bx].x, bounds[by].y, bounds[bz].z).project(camera);
+      portBox.left = Math.min(portBox.left, ndc.x); portBox.right = Math.max(portBox.right, ndc.x);
+      portBox.top = Math.min(portBox.top, ndc.y); portBox.bottom = Math.max(portBox.bottom, ndc.y);
+    }
+    for (const item of tested) {
+      if (!item.seen || item.share < .3 || item.share > .7) continue;
+      const next = route.samples[Math.min(route.samples.length - 1, item.index + 1)].point, previous = route.samples[Math.max(0, item.index - 1)].point;
+      const length = Math.hypot(next[0] - previous[0], next[1] - previous[1]) || 1, along = [(next[0] - previous[0]) / length, (next[1] - previous[1]) / length];
+      const [x, z] = route.samples[item.index].point, ground = route.heights[item.index];
+      // Clean: nothing in front of the body, and no port structure (lamps, silos, rails) just behind it.
+      const behind = (px, py, pz) => {
+        holder.localToWorld(point.set(px, py, pz));
+        const direction = point.clone().sub(camera.position).normalize();
+        ray.set(point.clone().addScaledVector(direction, .01), direction); ray.far = display * 2.5 * holder.scale.y;
+        return ray.intersectObject(ownPort[ownPort.tier], true).length > 0;
+      };
+      item.clean = [-1, 1].every(a => [-1, 1].every(b => [.3, .95].every(lift => {
+        const px = x + along[0] * half * a + along[1] * side * b, py = ground + display * lift, pz = z + along[1] * half * a - along[0] * side * b;
+        return visible(px, py, pz) && !behind(px, py, pz);
+      })));
+      // Share of the animal's screen box that overlaps the port's screen box: seen against open ground, not the port.
+      const box = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
+      for (const a of [-1, 1]) for (const b of [-1, 1]) for (const lift of [0, 1.2]) {
+        holder.localToWorld(point.set(x + along[0] * half * a + along[1] * side * b, ground + display * lift, z + along[1] * half * a - along[0] * side * b));
+        const ndc = point.project(camera);
+        box.left = Math.min(box.left, ndc.x); box.right = Math.max(box.right, ndc.x); box.top = Math.min(box.top, ndc.y); box.bottom = Math.max(box.bottom, ndc.y);
+      }
+      const width = Math.max(0, Math.min(box.right, portBox.right) - Math.max(box.left, portBox.left));
+      const height = Math.max(0, Math.min(box.bottom, portBox.bottom) - Math.max(box.top, portBox.top));
+      item.overlap = width * height / Math.max(1e-6, (box.right - box.left) * (box.bottom - box.top));
+    }
+    return tested;
+  }
+  // The camera a choice is judged from: where a presentation shot will rest, or the current Work camera.
+  restingCamera() {
+    if (!this.flight) return this.camera;
+    const camera = this.camera.clone(); camera.position.fromArray(this.flight.pose.position); camera.zoom = this.flight.pose.zoom;
+    camera.lookAt(...this.flight.pose.target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+    return camera;
+  }
+  // A port out of shot (or too small to matter) gets no visit, and no raycasting at all.
+  portInShot(holder, camera) {
+    const portIndex = this.source.ports.findIndex(port => port.id === holder.userData.portId), corner = new THREE.Vector3(), bounds = this.portBounds[portIndex];
+    let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+    for (const bx of ['min', 'max']) for (const by of ['min', 'max']) for (const bz of ['min', 'max']) {
+      const ndc = corner.set(bounds[bx].x, bounds[by].y, bounds[bz].z).project(camera);
+      if (ndc.z > 1) return false;
+      left = Math.min(left, ndc.x); right = Math.max(right, ndc.x); bottom = Math.min(bottom, ndc.y); top = Math.max(top, ndc.y);
+    }
+    return !(right < -1 || left > 1 || top < -1 || bottom > 1 || right - left < .08);
+  }
+  evaluateRoute(holder, route, camera, preferred) {
+    // Open ground around a stop on land: distance from the port's quay footprint (port-local units).
+    const clearance = ([x, z]) => Math.min(.8, Math.hypot(Math.max(0, Math.abs(x) - 1.85), Math.max(0, -.95 - z, z - 1.5)));
+    const tested = this.routeVisibility(holder, route, camera), seen = tested.filter(item => item.seen).length / tested.length;
+    // Stop where the whole body is seen with its neighbours, with room overhead, in the middle of the route.
+    // A clean silhouette (nothing in front or just behind) comes first, then open ground, then the preferred place.
+    const stops = tested.filter((item, index) => item.seen && tested[index - 1]?.seen && tested[index + 1]?.seen &&
+      item.share >= .3 && item.share <= .7 && route.roomy[item.index]);
+    for (const item of stops) item.open = route.deck ? 0 : clearance(route.samples[item.index].point);
+    // On land, being seen against open ground beats the preferred place; on the quay the port is the stage.
+    const best = stops.sort((a, b) => (b.clean ? 1 : 0) - (a.clean ? 1 : 0) ||
+      (route.deck ? 0 : Math.round((a.overlap - b.overlap) * 5)) || Math.round((b.open - a.open) * 10) ||
+      Math.abs(a.share - preferred) - Math.abs(b.share - preferred))[0];
+    // Arrive and leave out of sight where possible: walk towards the less visible end.
+    const ends = share => tested.filter(item => share ? item.share > .82 : item.share < .18);
+    const hidden = items => items.length ? items.filter(item => !item.seen).length / items.length : 0;
+    const [start, end] = [hidden(ends(0)), hidden(ends(1))];
+    return { route, stop: best?.share ?? null, reverse: Math.abs(start - end) < .2 ? null : start > end, seen,
+      score: seen + (route.id === 'quay' ? .15 : 0) + .15 * Math.max(start, end) + (best?.clean ? .2 : 0) +
+        .4 * (best?.open ?? 0) - (route.deck ? 0 : .6 * (best?.overlap ?? 0)) };
+  }
+  // Nothing worth watching (covered by panels or structures) means no visit for this shot.
+  bestPlan(evaluated, holder = null, key = '') {
+    if (holder) (this.metrics.animalPlans ??= {})[holder.userData.portId] = { key, routes: evaluated.map(item => [item.route.id, +item.seen.toFixed(2), item.stop, +item.score.toFixed(2)]) };
+    const best = evaluated.filter(item => item.stop != null && item.seen >= .3).sort((a, b) => b.score - a.score)[0];
+    return { route: best?.route ?? null, stop: best?.stop ?? null, reverse: best?.reverse ?? null, score: best ? +best.score.toFixed(3) : 0 };
+  }
+  plans(holder) {
+    holder.userData.plans ??= new Map();
+    if (holder.userData.plans.size > 64) holder.userData.plans.clear();
+    return holder.userData.plans;
+  }
+  // Route choices depend only on the shot, so they are prepared in short slices after a scene change and cached.
+  async warmAnimalPlans(flight) {
+    for (const holder of this.animalHolders) for (const preferred of [.5, .42]) {
+      if (this.disposed || (this.flight?.id ?? null) !== flight) return;
+      const key = `${flight}|${preferred}`, plans = this.plans(holder);
+      if (plans.has(key) || !holder.userData.routes.length) continue;
+      const camera = this.restingCamera();
+      if (!this.portInShot(holder, camera)) { plans.set(key, this.bestPlan([], holder, `${key}|out-of-shot`)); continue; }
+      const evaluated = [];
+      for (const route of holder.userData.routes) {
+        const slice = performance.now();
+        evaluated.push(this.evaluateRoute(holder, route, camera, preferred));
+        if (this.metrics.animalTiming) this.metrics.animalTiming.longestWarmSliceMs = Math.max(this.metrics.animalTiming.longestWarmSliceMs ?? 0, Math.round(performance.now() - slice));
+        await new Promise(resolve => setTimeout(resolve, 0));
+        if (this.disposed || (this.flight?.id ?? null) !== flight) return;
+      }
+      plans.set(key, this.bestPlan(evaluated, holder, key));
+    }
+  }
+  // A jump in ambient time (automation) starts every visit afresh; cached plans per shot stay valid.
+  resetAnimalChoices() { for (const holder of this.animalHolders) holder.userData.choice = null; this.ambientJumped = true; }
+  // Prepare where this shot's animals will walk once the camera rests (never during camera travel).
+  warmSettledShot() {
+    const id = this.flight?.id;
+    if (!id || !this.animalHolders.length) return;
+    setTimeout(() => this.warmAnimalPlans(id).catch(error => console.warn(`Animal plans: ${error.message}`)), 60);
+  }
+  chooseAnimalRoute(holder, visit, flight) {
+    if (!holder.userData.routes.length) return null;
+    const preferred = visit % 3 === 1 ? .42 : .5, key = `${flight}|${preferred}`, plans = this.plans(holder);
+    let plan = plans.get(key);
+    if (!plan) {
+      const started = performance.now(), camera = this.restingCamera();
+      plan = this.portInShot(holder, camera) ? this.bestPlan(holder.userData.routes.map(route => this.evaluateRoute(holder, route, camera, preferred)), holder, key) : this.bestPlan([], holder, `${key}|out-of-shot`);
+      plans.set(key, plan);
+      if (this.metrics.animalTiming) this.metrics.animalTiming.longestChoiceMs = Math.max(this.metrics.animalTiming.longestChoiceMs ?? 0, Math.round(performance.now() - started));
+    }
+    holder.userData.choice = { visit, flight, ...plan };
+    return plan.route;
+  }
+  animateAnimals(clock) {
+    const cameraLocal = new THREE.Vector3();
+    this.metrics.animals = [];
+    for (const holder of this.animalHolders) {
+      const { portId, speciesId, animal } = holder.userData, visit = animalVisitIndex(clock, portId);
+      // The view a choice was made for: a presentation shot, or (on the Work map) the rounded camera position.
+      const flight = this.flight?.id ?? `work:${this.camera.position.toArray().map(value => value.toFixed(1)).join()}`;
+      const visitState = route => route ? animalVisit(clock, portId, speciesId, ANIMAL_SPECIES[speciesId], route.points,
+        holder.userData.choice?.stop, holder.userData.choice?.reverse) : null;
+      // A visit keeps the route chosen when it began; while the animal is away, a new scene re-chooses for its shot.
+      const current = holder.userData.choice?.visit === visit ? holder.userData.choice : null;
+      let route = current?.route ?? null, state = visitState(route);
+      if (visit != null && (!current || current.flight !== flight && !(state?.opacity > 0))) {
+        // Never start mid-walk: a choice made after the entrance fade skips the rest of this visit
+        // (an explicit jump in ambient time is automation, which may start anywhere).
+        const late = !this.ambientJumped && (clock - ANIMAL_VISITS.starts[portId]) % ANIMAL_VISITS.period > ANIMAL_VISITS.fade;
+        // While the camera travels, only a prepared plan may start a visit (no raycasting during motion).
+        const cached = this.plans(holder).has(`${flight}|${visit % 3 === 1 ? .42 : .5}`);
+        if (late) holder.userData.choice = { visit, flight, route: null, stop: null, reverse: null, score: 0 };
+        route = late || (this.flight && !this.flight.settled && !cached) ? null : this.chooseAnimalRoute(holder, visit, flight);
+        state = visitState(route);
+      }
+      animal.visible = Boolean(state && state.opacity > .001);
+      holder.userData.blob.visible = animal.visible;
+      if (!animal.visible) continue;
+      const step = route.samples.length > 1 ? route.samples[1].s : 1, index = Math.min(route.samples.length - 2, Math.floor(state.along / step));
+      const u = Math.max(0, Math.min(1, (state.along - route.samples[index].s) / step));
+      const ground = route.heights[index] + (route.heights[index + 1] - route.heights[index]) * u;
+      animal.position.set(state.position[0], ground, state.position[1]); animal.scale.setScalar(state.scale);
+      holder.updateMatrixWorld(); cameraLocal.copy(this.camera.position); holder.worldToLocal(cameraLocal);
+      const toCamera = Math.atan2(cameraLocal.x - state.position[0], cameraLocal.z - state.position[1]);
+      // A clear greeting: when it stops, the animal turns half way to face the audience (the head does the rest).
+      animal.rotation.y = state.heading + Math.atan2(Math.sin(toCamera - state.heading), Math.cos(toCamera - state.heading)) * .5 * state.lookWeight;
+      animal.updateMatrixWorld(true);
+      poseAnimal(animal, { walk: state.walk, cycle: state.cycle, rest: state.rest, look: this.camera.position, lookWeight: state.lookWeight, time: clock });
+      const opacity = Math.min(1, state.opacity), species = ANIMAL_SPECIES[speciesId], blob = holder.userData.blob;
+      // The footprint shortens as the animal sits.
+      blob.position.set(state.position[0], ground + .004, state.position[1]); blob.rotation.y = animal.rotation.y;
+      blob.scale.set(species.heightMetres * .62 * state.scale, 1, species.lengthMetres * (1.05 - .3 * state.rest) * state.scale);
+      blob.material.opacity = .42 * opacity;
+      if (holder.userData.opacity !== opacity) {
+        holder.userData.fade.value = opacity;
+        animal.traverse(object => { if (object.isMesh) object.castShadow = opacity > .5; });
+        holder.userData.opacity = opacity;
+      }
+      const worldFeet = animal.getWorldPosition(new THREE.Vector3()), head = worldFeet.clone();
+      head.y += ANIMAL_SPECIES[speciesId].heightMetres * state.scale * holder.scale.y * 1.4;
+      const feet = this.project(worldFeet.toArray()), top = this.project(head.toArray());
+      this.metrics.animals.push({ portId, speciesId, visit: state.visit, route: route.id, routeScore: holder.userData.choice.score, stop: holder.userData.choice.stop, reverse: holder.userData.choice.reverse, elapsed: +state.elapsed.toFixed(2), opacity: +opacity.toFixed(3),
+        rest: +state.rest.toFixed(3), lookWeight: +state.lookWeight.toFixed(3), walk: +state.walk.toFixed(3),
+        screen: { x: Math.round(feet.x), y: Math.round(feet.y), top: Math.round(top.y), height: Math.round(feet.y - top.y), visible: feet.visible } });
+    }
+    this.ambientJumped = false;
   }
   pause() { this.paused = true; this.transition = null; this.lastRAF = null; this.invalidate(); }
   dispose() {
@@ -821,6 +1207,11 @@ export class SpatialViewport {
     if (this.raf) cancelAnimationFrame(this.raf);
     this.raf = null; this.metrics.rafActive = false; this.resizeObserver.disconnect();
     for (const remove of this.listeners) { remove(); this.metrics.listeners--; }
+    for (const holder of this.animalHolders) {
+      disposeAnimal(holder.userData.animal); holder.userData.ground?.geometry.dispose(); holder.userData.ground?.material.dispose();
+    }
+    this.contactShadow?.dispose();
+    for (const copy of this.fadePrograms ?? []) copy.dispose();
     const released = disposeModelResources(this.scene);
     this.metrics.geometryDisposed += released.geometryDisposed; this.metrics.materialDisposed += released.materialDisposed;
     this.sun.shadow.dispose();

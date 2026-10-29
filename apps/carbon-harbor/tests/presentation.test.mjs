@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Business } from '../src/business.mjs';
 import { WORKSPACES } from '../src/model.mjs';
-import { PRESENTATION_SCENES, PresentationSession, presentationReport, presentationValue, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop } from '../src/presentation.mjs';
+import { PRESENTATION_SCENES, PresentationSession, presentationReport, presentationValue, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop, slideScale, SLIDE_REFERENCE } from '../src/presentation.mjs';
 import { PRESENTATION_ARCHITECTURE, renderArchitectureSvg } from '../src/presentation-architecture.mjs';
 import { settleProgress, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } from '../src/motion.mjs';
 import { portfolioFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE } from '../src/presentation-figures.mjs';
@@ -73,12 +73,22 @@ test('every scene has a distinct resting shot from its predecessor without mutat
     assert.equal(backdrop.id, step.id);
     assert.ok(backdrop.label);
     assert.ok([...backdrop.pose.position, ...backdrop.pose.target, backdrop.pose.zoom].every(Number.isFinite));
+    assert.equal(backdrop.offset, step.kind === 'live' ? .23 : .32, `${step.id} 3D focus must clear the slide`);
     poses.push(JSON.stringify(backdrop.pose));
   }
   for (let index = 1; index < poses.length; index++)
     assert.notEqual(poses[index], poses[index - 1], `${PRESENTATION_SCENES[index].id} must move away from the previous shot`);
   assert.ok(new Set(poses).size >= 20);
   assert.deepEqual(source, original);
+});
+
+test('slides scale uniformly from the 1920x1080 reference, limited by the tighter axis', () => {
+  assert.equal(slideScale(1920, 1080), 1);
+  assert.ok(Math.abs(slideScale(3840, 2160) - 3756 / 1836) < 1e-9);
+  assert.ok(Math.abs(slideScale(2560, 1440) - 2476 / 1836) < 1e-9);
+  assert.ok(Math.abs(slideScale(1366, 768) - 624 / 936) < 1e-9, 'short screens are height-limited');
+  assert.ok(Math.abs(slideScale(3440, 1440) - 1296 / 936) < 1e-9, 'ultrawide screens are height-limited');
+  assert.deepEqual(SLIDE_REFERENCE, { width: 1836, height: 936, rail: 84, chrome: 144 });
 });
 
 test('scene motion launches briskly, decelerates smoothly and stops at the resting shot', () => {
