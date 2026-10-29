@@ -96,6 +96,8 @@ class ProcessManager:
         inputs, kind = execution["input"], execution["kind"]
         if kind == "commercial_case":
             return self.accept_commercial(transaction, execution, result, result_hash)
+        if kind == "growth_scan":
+            return self.accept_growth(transaction, execution, result, result_hash)
         stream = f"shipment/{inputs['shipment']['id']}"
         item = transaction.get(stream)
         superseded = item.get("inputRevision") != inputs["inputRevision"]
@@ -156,6 +158,39 @@ class ProcessManager:
                     "status": "Stale",
                     "code": "STALE_COMMERCIAL",
                     "message": "Inputs changed; the old investigation cannot be accepted.",
+                },
+            )
+        return {"accepted": status not in ("Cancelled", "Stale"), "status": status}
+
+    def accept_growth(
+        self, transaction: Transaction, execution: dict, result: dict, result_hash: str
+    ) -> dict:
+        from .growth import current_dependencies
+
+        run_id = execution["input"]["runId"]
+        run = transaction.get(f"growth/run/{run_id}")
+        status = (
+            "Cancelled"
+            if run.get("status") == "Cancelled"
+            else "Stale"
+            if run.get("dependencies") != current_dependencies(transaction)
+            else result["status"]
+        )
+        transaction.append(
+            f"execution/{execution['instanceId']}",
+            "ExecutionFinished",
+            {"status": status, "resultHash": result_hash},
+        )
+        if status not in ("Cancelled", "Stale"):
+            transaction.append(f"growth/run/{run_id}", "GrowthConcluded", result)
+        elif run.get("status") != "Cancelled":
+            transaction.append(
+                f"growth/run/{run_id}",
+                "GrowthStopped",
+                {
+                    "status": "Stale",
+                    "code": "STALE_GROWTH",
+                    "message": "Catalog, supplier evidence or rules changed; the old scan cannot be accepted.",
                 },
             )
         return {"accepted": status not in ("Cancelled", "Stale"), "status": status}

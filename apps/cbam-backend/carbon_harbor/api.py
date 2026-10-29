@@ -16,8 +16,10 @@ from starlette.concurrency import run_in_threadpool
 from .auth import Auth, authorize
 from .commercial import Commercial
 from .config import Config
-from .documents import Documents
+from .documents import Documents, pdf_lines, workbook_lines
 from .domain import DomainError, require
+from .growth import TURN_LIMIT as GROWTH_TURN_LIMIT
+from .growth import Growth
 from .service import Service, expected_revision
 from .store import Store
 
@@ -58,7 +60,7 @@ def decoded_upload(value: dict) -> bytes:
 
 
 def create_app(config: Config, store: Store, documents: Documents, *, runtime=None) -> FastAPI:
-    auth, service, commercial = Auth(config), Service(store), Commercial(store)
+    auth, service, commercial, growth = Auth(config), Service(store), Commercial(store), Growth(store)
 
     @asynccontextmanager
     async def lifespan(application):
@@ -72,6 +74,7 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
 
     app = FastAPI(title="Carbon Harbor", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.auth, app.state.service, app.state.commercial = auth, service, commercial
+    app.state.growth = growth
 
     @app.exception_handler(DomainError)
     async def domain_error(request: Request, error: DomainError):
@@ -160,7 +163,7 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
         if path == "shipments" and method == "POST":
             return JSONResponse(service.register(scope, value, principal), status_code=201)
         match = re.fullmatch(
-            r"shipments/(SHP-\d{3,6})/(document|verification|customs|customs-document|trace|source|clarification)",
+            r"shipments/(SHP-\d{3,6})/(document|verification|customs|customs-document|trace|source-lines|source|clarification)",
             path,
         )
         if match:
@@ -169,6 +172,18 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
             require(item, "NOT_FOUND", "Shipment not found.", 404)
             if action == "trace" and method == "GET":
                 return store.history(scope, f"shipment/{identifier}")
+            if action == "source-lines" and method == "GET":
+                document = item.get("document")
+                require(document, "SOURCE_MISSING", "No retained source.", 404)
+                data = documents.read(document)
+                lines = workbook_lines(data) if document["type"] == "xlsx" else pdf_lines(data)["lines"]
+                return {
+                    "name": document["name"],
+                    "type": document["type"],
+                    "digest": document["digest"],
+                    "lines": [{"anchor": line["anchor"], "text": line["text"]} for line in lines],
+                    "qualification": "Local text view of the retained original; no paid call.",
+                }
             if action == "source" and method == "GET":
                 document = (
                     item["shipment"]["customs"].get("document")
@@ -281,6 +296,38 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
         if match and method == "POST":
             return commercial.revise_offer(
                 scope, match[1], value.get("offer"), principal, value.get("revision")
+            )
+        if path == "growth" and method == "GET":
+            return growth.snapshot(scope, principal)
+        if path == "growth/seed" and method == "POST":
+            return growth.seed(scope, principal)
+        if path == "growth/scan" and method == "POST":
+            expected_revision(value.get("catalogRevision"))
+            return JSONResponse(
+                growth.scan(
+                    scope,
+                    value.get("key"),
+                    principal,
+                    value.get("turnLimit", GROWTH_TURN_LIMIT),
+                    value["catalogRevision"],
+                ),
+                status_code=202,
+            )
+        match = re.fullmatch(r"growth/runs/([a-f0-9]{32})/cancel", path)
+        if match and method == "POST":
+            return growth.cancel(scope, match[1], principal)
+        if path == "growth/offers" and method == "POST":
+            result = growth.prepare_offer(
+                scope, value.get("runId"), value.get("opportunityId"), value.get("digest"), principal
+            )
+            return JSONResponse(result, status_code=200 if result.get("duplicate") else 201)
+        match = re.fullmatch(r"growth/offers/(OFR-[A-F0-9]{8})/(submit|approve)", path)
+        if match and method == "POST":
+            identifier, action = match.groups()
+            return (
+                growth.submit_offer(scope, identifier, value.get("digest"), principal)
+                if action == "submit"
+                else growth.approve_offer(scope, identifier, value.get("digest"), principal)
             )
         raise DomainError("NOT_FOUND", "API resource not found.", 404)
 

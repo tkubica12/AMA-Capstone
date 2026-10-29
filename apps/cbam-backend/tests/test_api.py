@@ -56,6 +56,11 @@ def test_upload_bound_revision_and_exact_persisted_readback(client, harness):
     snapshot = client.get("/api/portfolio", headers=auth).json()
     assert snapshot["shipments"][0]["status"] == "Ready"
     assert client.get("/api/shipments/SHP-026/source", headers=auth).content == data
+    lines = client.get("/api/shipments/SHP-026/source-lines", headers=auth).json()
+    assert lines["digest"] == snapshot["shipments"][0]["document"]["digest"]
+    assert any(
+        line["text"].startswith("Indirect") and line["anchor"].startswith("p1:") for line in lines["lines"]
+    )
     assert (
         client.get("/api/shipments/SHP-026/trace", headers=auth).json()[-1]["type"] == "CalculationCompleted"
     )

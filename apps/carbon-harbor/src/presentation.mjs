@@ -1,278 +1,405 @@
 import { escape } from './views.mjs';
 import { renderArchitecture } from './presentation-architecture.mjs';
+import { TECHNICAL_SCENES } from './presentation-technical.mjs';
+import { PERSONAS, PERSONA_ORDER, avatar } from './personas.mjs';
+import { portfolioFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE, VERIFIER_REPORT_IMPORTS, eur, percent } from './presentation-figures.mjs';
 
-export const PRESENTATION_SCENES = Object.freeze([
+const live = (scene, workspace, role, review, extra = {}) => ({ kind: 'live', workspace, role, review, ...extra, ...scene });
+
+const OPENING = [
   { id: 'opening', section: 'The opportunity', title: 'From compliance obligation to commercial advantage.',
     lead: 'Protect margin. Reduce manual work. Enable growth.', visual: 'opening',
-    note: 'Your brief starts with CBAM: supplier evidence, reliable calculations and accountable approval. Solve that obligation first. Then use the same trusted foundation, with explicit commercial data, to investigate sourcing and additional customer orders.' },
-  { id: 'economics', section: 'The opportunity', title: 'Missing evidence can become a margin problem.',
-    lead: 'Eligible evidence changes the decision. AI does not guess the obligation.', visual: 'economics',
-    note: 'These are the supplied annual business-case assumptions, not this demo portfolio or measured savings. Compare the same portfolio, period and rules. Gross potential is not ROI: include verification, platform and model costs, remaining human work and the time horizon. A 70% effort target does not mean 70% fewer employees.' },
+    note: 'Your brief starts with CBAM: supplier evidence, reliable calculations and accountable approval. We solve that obligation first, then use the same trusted foundation to win new business.' },
+  { id: 'economics', section: 'The opportunity', title: 'Missing evidence becomes a margin problem.',
+    lead: 'Default values can double the certificate bill. Verified supplier data changes it.', visual: 'economics',
+    note: 'These are the figures from your brief. The mechanism: better eligible evidence means fewer default values, a lower and defensible obligation, and less manual work. AI prepares documents and exceptions; versioned tools calculate; accountable people approve.' },
   { id: 'foundation', section: 'The opportunity', title: 'One trusted foundation. More valuable decisions.',
-    lead: 'Solve the declaration. Then investigate the next customer order.', visual: 'foundation',
-    note: 'The strategic investment is not a chatbot. It is controlled access to company evidence, tools and authority. Commercial analysis also needs real demand, offers, capacity and costs; compliance data alone cannot create revenue.' },
-  { id: 'outcome', section: 'See the outcome', kind: 'live', workspace: 'Declarations', review: 'outcome',
-    title: 'An outcome you can inspect, not just a promise.', cue: 'Look at the current declaration and its next required decision.',
-    note: 'This is a short preview before following the full journey. A retained draft or receipt is not a new live execution. Do not manufacture a successful outcome if the portfolio is empty.' },
-  { id: 'exception', section: 'Evidence into control', kind: 'live', workspace: 'Trade', shipment: 'SHP-034', review: 'exception', role: 'Operations',
-    title: 'A missing fact must not become an approved number.', cue: 'Inspect SHP-034 and identify the fact that needs review.',
-    note: 'Mariana represents Operations in the local synthetic demo. Separate document interpretation from accredited verification. If this shipment is already repaired, say so and inspect the retained history rather than pretending that its original exception is still open.' },
-  { id: 'source', section: 'Evidence into control', kind: 'live', workspace: 'Evidence', shipment: 'SHP-034', review: 'source', role: 'Operations',
-    title: 'Follow the number back to its source.', cue: 'Open the retained original and compare its field anchors.',
-    note: 'Use the actual retained file, digest, revision and page/cell anchors. A source preview from the old illustrative Story is not evidence for this shipment. Any correction uses the normal upload/review controls; entering this scene never replaces a source.' },
-  { id: 'repair', section: 'Evidence into control', kind: 'live', workspace: 'Evidence', shipment: 'SHP-034', review: 'repair', role: 'Operations',
-    title: 'Correct the evidence, not the answer.',
-    cue: 'Choose the corrected synthetic XLSX, then use Upload selected file. Wait for extraction.',
-    note: 'The supplied clean XLSX repairs the missing indirect field. It is still synthetic supplier evidence, not accredited verification. Upload is an explicit normal application action; a changed source creates a new input revision. Customs reconciliation is a separate next step.' },
-  { id: 'reconciliation', section: 'Evidence into control', kind: 'live', workspace: 'Trade', shipment: 'SHP-034', review: 'customs', role: 'Operations',
-    title: 'A discrepancy needs a decision, not a silent correction.', cue: 'Compare supplier and customs records before recording a reviewed correction.',
-    note: 'Explain why identifiers, origin, product, period and units matter. The correction is explicit manual synthetic input, not an ERP synchronization. Recalculation is asynchronous; wait for persisted read-back. Do not reset an already matched shipment just to replay this scene.' },
-  { id: 'impact', section: 'Evidence into control', kind: 'live', workspace: 'Finance', review: 'impact', role: 'Finance',
-    title: 'Explain the financial consequence, including what is unknown.', cue: 'Compare the known costs, exposure and declared volume sensitivity.',
-    note: 'Sofia represents Finance in the local demo. These are calculated synthetic portfolio results, not the EUR 40m annual assignment hypothesis. Unknown landed-cost components remain unknown. A fixed sensitivity is analytical insight, not a forecast from an autonomous agent.' },
-  { id: 'funding', section: 'Accountable decisions', kind: 'live', workspace: 'Declarations', review: 'funding', role: 'Finance',
-    title: 'A recommendation is not permission to spend.', cue: 'Review the exact draft and its funding proposal under the Finance role.',
-    note: 'Prepare a draft only when the underlying annual imports are ready. Use the normal account control to change local demo people, or legitimate assigned Entra permissions in Azure. Finance approval is not a purchase or declarant sign-off. One test actor spanning roles is not independent human segregation.' },
-  { id: 'declarant', section: 'Accountable decisions', kind: 'live', workspace: 'Declarations', review: 'declarant', role: 'Declarant',
-    title: 'Approve this artifact, not an unspecified future version.', cue: 'Review the exact declaration under the Declarant role.',
-    note: 'Miguel represents the local Declarant. Show the exact artifact and its separate Finance approval. Changed inputs invalidate previous authority. The presentation never selects a role, signs a draft or grants permission on the presenter behalf.' },
-  { id: 'receipt', section: 'Accountable decisions', kind: 'live', workspace: 'Declarations', review: 'receipt', role: 'Declarant',
-    title: 'Close the evidence chain with a recorded outcome.', cue: 'Inspect the simulated receipt and export the evidence pack.',
-    note: 'Filing is a separate explicit action after both approvals. The connector is simulated. A pending or unknown acknowledgment is not safe to retry blindly. A retained receipt must be described as retained; exporting a pack is not another filing.' },
-  { id: 'order', section: 'From control to growth', kind: 'live', workspace: 'Commercial', review: 'commercial',
-    title: 'Can we profitably serve another customer order?', cue: 'Review quantity, compatibility, deadline, required margin and funding constraints.',
-    note: 'Use the commercial extension only when it is integrated into this build. The additional-order scenario and its prices are synthetic. Do not turn an attractive synthetic margin into a claim of actual customer growth.' },
-  { id: 'investigation', section: 'From control to growth', kind: 'live', workspace: 'Commercial', review: 'commercial',
-    title: 'Let the agent investigate, not improvise the numbers.', cue: 'Follow a bounded investigation and one evidence-driven change of course.',
-    note: 'Show actual selected tools, missing facts and rejected alternatives, not hidden model reasoning or a predetermined animation. Starting an investigation is an explicit paid-model action in the real workspace. Navigation does not start it.' },
-  { id: 'recommendation', section: 'From control to growth', kind: 'live', workspace: 'Commercial', review: 'commercial',
-    title: 'A defensible recommendation can also be no-go.', cue: 'Compare supported options, conditions and source revisions before a human decision.',
-    note: 'Deterministic tools establish costs, margin and funding. The agent may investigate and recommend; it cannot send an offer, place an order or approve itself. Revised source data invalidates prior review. Availability of this screen alone does not prove an agent run or owner acceptance.' },
-  { id: 'mechanisms', section: 'Architecture principles', title: 'Separate business decisions from AI execution.',
-    lead: 'Two distinct histories.', visual: 'mechanisms', technical: true,
-    note: 'Start with responsibility, not a product catalog. The outer business process can wait days or months for new evidence, an approval or a correction. It owns facts, current revisions and the next business stage. A bounded inner execution interprets one document, calculates a result or investigates one order; its history records individual steps and results. Workers return results to the central manager, never route the next business stage themselves. The business archive and retention-limited execution history serve different lifecycles. Preserve Supplier Data, Emissions Calculation, Customs Reconciliation, Certificate Strategy and Declaration Filing as logical responsibilities, not five autonomous LLMs or services.' },
-  { id: 'history', section: 'Architecture principles', title: 'Record facts. Rebuild state.',
-    lead: 'Replay facts, not side effects.', visual: 'history', technical: true,
-    note: 'Mutable CRUD tells us the latest value; business events also explain which evidence, interpretation, rule revision and human approval made a decision valid at the time. One transaction appends the event, folds the projection and records outgoing intent. SQL is queryable for process counts, waits and chronology. A projection rebuild invokes no model or consequential action. Corrections append events; compensation records a new business action, not erasure or automatic reversal of an external effect. The queue is delivery, not the event store. Trade-offs are schema evolution, retained storage, projection design and the importer-scoped consistency lock.' },
-  { id: 'ledger', section: 'Architecture principles', title: 'Make history append-only and tamper-evident.',
-    lead: 'Corrections add facts; never rewrite them.', visual: 'ledger', technical: true,
-    note: 'Database-enforced append-only history is stronger than an application promise not to UPDATE. Native SQL Ledger rejects event UPDATE, DELETE and TRUNCATE even for an administrator with ordinary DML rights. SHA256/Merkle transaction hashes and chained block hashes support native verification against externally retained digests. The audit identity verifies older exported checkpoints before publishing the next one. Observed current-Ledger-generation proof: native verification rejected a deliberately altered digest with error 37368; the valid external checkpoint through block 2 verified. This is retained cloud evidence in verification.md, not a new cloud test caused by the local presentation revision. These are integrity commitments, not personal signatures, factual truth or automatic CBAM/AI Act compliance; do not claim legal non-repudiation. Current private Blob storage is versioned and unlocked, not immutable WORM. Production anchoring needs a separately governed locked immutable destination or Confidential Ledger. This disposable demo deliberately permits whole-database/resource deletion.' },
-  { id: 'extension', section: 'Architecture principles', title: 'Extend capabilities without decentralizing authority.',
-    lead: 'Orchestrated core. Independent observers later.', visual: 'extension', technical: true,
-    note: 'A new case capability can be added under the existing business manager while retained facts allow later reporting, notifications or other independent processes. That later event-driven fan-out is choreography around an orchestrated core, not worker-to-worker control of the core workflow. The dashed observer feed is proposed, not deployed. Publish semantic events with stable identities and versioned contracts into dedicated subscriptions; do not let observers compete with the manager on its business work queue. Each future consumer needs authorization, deduplication, checkpoints and retention. CDC is optional plumbing, not business semantics or worker activation; our Basic tier does not enable it.' },
-  { id: 'agent-runtime', section: 'Durable execution', title: 'Resume execution without rerunning completed AI.',
-    lead: 'Record results. Replay control flow.', visual: 'agent-runtime', technical: true,
-    note: 'LLM output is nondeterministic: equal prompts need not yield equal answers. That is different from idempotency, which concerns the effect of repeated operations. Keep credentials, clock, network and model calls in activities; deterministic Python orchestration schedules them. Managed durable execution records each model/tool activity result, exception and timer. Replay reuses recorded completed results and resumes at unfinished work; a new activity can still execute. This removes a custom replay/timer engine, not our business event store. The bounded commercial agent selects typed tools, but deterministic tools own regulated arithmetic and financial evaluation; current-input guards and human review remain outside model authority.' },
-  { id: 'paid-io', section: 'Durable execution', title: 'Unknown outcome? Reconcile before retrying.',
-    lead: 'Nondeterminism is not idempotency.', visual: 'paid-io', technical: true,
-    note: 'Durable activities are at-least-once, so a worker can fail after a paid provider effect but before activity completion is recorded. Commit the authorized stable request claim and reservation first; retain the raw response before interpreting it. A saved response is reused. A claimed request without a reliable saved response is explicitly unknown and must not blindly POST again. Only known HTTP 429 rejection permits our bounded retry, with retained Retry-After and Durable timers; unknown transport outcomes stop for reconciliation or an explicitly authorized new revision. Mutable paid-call records protect this crash gap; they are not the native append-only business Ledger table. Neither layer claims exactly-once provider billing.' },
-  { id: 'scaling', section: 'Elastic workers', title: 'Zero idle workers. Demand-driven execution.',
-    lead: 'The platform observes the backlog.', visual: 'scaling', technical: true,
-    note: 'The scaler is platform infrastructure, not code inside the sleeping worker. It observes external pending work while worker replicas are zero, wakes the pool on demand and scales idle workers down after cooldown. The business worker follows Service Bus backlog; the AI pool follows scheduler orchestration/activity metrics. SQL tier does not decide whether workers can scale to zero, and CDC alone would not wake them. Worker compute disappears at zero; API, SQL, broker, storage and other managed-service charges remain. The current deployment caps business at one and execution at two replicas. Cold starts, polling/cooldown delay and quota are trade-offs; this is not an unlimited-throughput or zero-total-cost claim.' },
-  { id: 'resilience', section: 'Reliable recovery', title: 'Disposable workers do not own durable progress.',
-    lead: 'Durable state survives worker restarts.', visual: 'resilience', technical: true,
-    note: 'An in-memory synchronous chain loses its place when its process fails. Here committed business intent, inbox identity, saved provider responses and managed activity results live outside the worker. The outbox closes the database/delivery gap, inbox and stable effect IDs contain duplicates, and Durable replay restores execution progress. Stale input or cancellation still blocks business acceptance after recovery. This is resilience and recoverability, not proof of uninterrupted service. The current single-region SQL Basic/LRS pilot is not zone-redundant or multi-region DR; API minimum/maximum one can have replacement downtime. Production high availability requires explicit SLO, RTO/RPO, redundancy and failover evidence. Prior restart/replay tests retain their actual image identities; no new crash is implied by viewing this slide.' },
-  { id: 'azure-data', section: 'Azure implementation', title: 'Map business guarantees to Azure services.',
-    lead: 'Storage is not a queue.', visual: 'azure-data', technical: true,
-    note: 'Now name products. Azure SQL Basic is sufficient for this bounded pilot: native append-only Ledger events, mutable projections/inbox/outbox and queryable business history share an atomic boundary. There is no CDC dependency; a higher SQL tier would not change worker activation. The API outbox relay sends retained business notifications/filing work through Service Bus Standard. Evidence Blob retains digest-addressed originals; the separate ledger-digests container stores external checkpoints. An hourly audit job with a distinct managed identity can read/verify events and export digests, but cannot write business facts; API/execution cannot write its digest container. Both SQL and Blob use private endpoints. Digest storage is versioned/unlocked to preserve disposable cleanup, not WORM. A seven-day accepted handoff and future actual teardown remain separate lifecycle gates.' },
-  { id: 'azure', section: 'Azure implementation', title: 'Map execution guarantees to managed Azure.',
-    lead: 'Dispatch view; results return as facts.', visual: 'azure', technical: true,
-    note: 'Azure Container Apps hosts the same pinned Python image as API, business consumer and execution worker under separate scoped managed identities. The business manager is logical code reached from commands/results; the API relay starts cases in Durable Task Scheduler and publishes business work through Service Bus. The simplified diagram shows dispatch, not every SQL/Blob connection; the previous data slide supplies those paths. Durable Task Python SDK plus managed Durable Task Scheduler owns inner history, timers and replay. We do not deploy a Durable Functions Function App or Microsoft Agent Framework. Foundry supplies model calls and Document Intelligence supplies OCR inside activities. Business scales 0-1; execution 0-2; API remains 1. Scheduler, Service Bus and AI are authenticated public TLS endpoints, not an all-private network. The mapping is code/configuration, not a live inventory or an automatic production HA guarantee.' },
-  { id: 'proof', section: 'The next decision', title: 'Measure the outcome before scaling the promise.',
-    lead: 'Customer value, technical quality and operating cost are different evidence.', visual: 'proof',
-    note: 'Measure a comparable assisted/manual task including review and rework; same-portfolio counterfactuals; source completeness; failures and recoveries; model/tool accuracy and cost per investigation or imported tonne. Finite synthetic evaluations do not establish production compliance, customer ROI or guaranteed zero penalties. Historical Azure evidence and accepted local builds remain separate.' },
-  { id: 'decision', section: 'The next decision', title: 'Solve the obligation. Validate the opportunity.',
-    lead: 'A controlled customer pilot, not an unbounded rollout.', visual: 'decision',
-    note: 'Agree process owners, the real customer baseline and acceptance measures. Validate data access, regulatory review and actual integrations before rollout. Package the trusted tools, evidence contracts and bounded-agent pattern as reusable IP without claiming that every future use case is already built.' },
-].map(scene => Object.freeze({ kind: 'narrative', ...scene })));
+    lead: 'Solve the declaration first. Then let the same evidence win business.', visual: 'foundation',
+    note: 'The strategic investment is not a chatbot. It is controlled access to company evidence, tools and authority. The first use is the obligation you have today; the next use turns the same evidence into a commercial advantage.' },
+  { id: 'cast', section: 'The demo', title: 'One annual declaration, start to finish.',
+    lead: 'Six imports from four countries. Four people decide; AI does the legwork.', visual: 'cast',
+    note: 'Goal of the demo: take the 2026 imports from raw supplier files to a filed declaration, using verified data wherever we can get it. Mariana starts, hands over to Sofia for the money, Miguel signs and files. Ines joins later for growth. Each person has only the authority their role needs.' },
+];
 
-const BACKDROPS = {
-  opening: ['overview', 'Mediterranean network'],
-  economics: ['port-sines', 'Sines / funding and trade'],
-  foundation: ['port-ain-sokhna', 'Ain Sokhna / evidence at origin'],
-  outcome: ['port-barcelona', 'Barcelona / destination'],
-  exception: ['port-odesa', 'Odesa / source context'],
-  source: ['port-odesa', 'Odesa / retained evidence'],
-  repair: ['port-odesa', 'Odesa / corrected source'],
-  reconciliation: ['port-odesa', 'Odesa / import reconciliation'],
-  impact: ['port-sines', 'Sines / financial perspective'],
-  funding: ['port-sines', 'Sines / accountable funding'],
-  declarant: ['port-barcelona', 'Barcelona / declaration'],
-  receipt: ['port-barcelona', 'Barcelona / evidence chain'],
-  order: ['port-tangier', 'Tangier / sourcing alternatives'],
-  investigation: ['port-tangier', 'Tangier / commercial investigation'],
-  recommendation: ['port-tangier', 'Tangier / recommendation'],
-  mechanisms: ['overview', 'Connected Mediterranean operations'],
-  history: ['port-ain-sokhna', 'Ain Sokhna / source history'],
-  ledger: ['port-ain-sokhna', 'Ain Sokhna / verifiable history'],
-  extension: ['overview', 'One foundation / future capabilities'],
-  'agent-runtime': ['port-tangier', 'Tangier / bounded exploration'],
-  'paid-io': ['port-tangier', 'Tangier / retained AI outcomes'],
-  scaling: ['overview', 'Workload-driven execution'],
-  resilience: ['port-barcelona', 'Barcelona / durable progress'],
-  'azure-data': ['reverse-network', 'Azure / data and delivery'],
-  azure: ['reverse-network', 'Same network / different perspective'],
-  proof: ['port-barcelona', 'Barcelona / measurable outcomes'],
-  decision: ['overview', 'One foundation / next decision'],
+const COMPLIANCE = [
+  live({ id: 'arrive', section: 'Evidence', title: 'Six imports arrive. AI reads the supplier evidence.',
+    cue: 'Load the six imports. Supplier files are read automatically, each value anchored to its source.',
+    note: 'Mariana loads the 2026 imports with their supplier files and customs records. AI extraction runs in the background: each value keeps its page or cell anchor. Five imports go straight through; one needs a look.' }, 'Trade', 'operator', 'arrive'),
+  live({ id: 'gap', section: 'Evidence', title: 'A missing value is caught, not guessed.',
+    cue: 'SHP-034: the supplier file has no indirect emissions line. Ask the supplier for it; nothing is invented.',
+    note: 'The Odesa supplier left out indirect emissions. The system does not guess or silently apply defaults: the import waits for evidence and the gap is explicit. This is where manual processes usually lose money or create audit risk.' }, 'Evidence', 'operator', 'gap', { shipment: 'SHP-034' }),
+  live({ id: 'repair', section: 'Evidence', title: 'The corrected supplier file closes the gap.',
+    cue: 'Upload the corrected file. AI extracts it, validates it and recalculates.',
+    note: 'The corrected supplier file is a new source revision. Extraction, validation and recalculation run again automatically; the original stays in the history for audit.' }, 'Evidence', 'operator', 'repair', { shipment: 'SHP-034' }),
+  live({ id: 'customs', section: 'Evidence', title: 'Customs matched automatically. One difference needs a decision.',
+    cue: 'Supplier says 5,200 t, customs says 5,100 t. Record the reviewed correction.',
+    note: 'Identifiers, origin, product, period and mass are matched to customs records automatically. A difference is never corrected silently: a person records the reviewed value and the calculation reruns.' }, 'Trade', 'operator', 'customs', { shipment: 'SHP-034' }),
+  live({ id: 'verified', section: 'Evidence', title: 'Verified supplier data replaces default values.',
+    cue: 'Attach the verification reports received from four suppliers and watch the exposure fall.',
+    note: 'Four suppliers sent verification reports for their installations. With verified actual emissions the calculation no longer needs default values. Same imports, same rules, same quarter prices: the difference is the evidence. In the pilot the verifier reports are synthetic fixtures.' }, 'Insights', 'operator', 'verified'),
+  live({ id: 'draft', section: 'Declaration', title: 'One click assembles the annual declaration.',
+    cue: 'Prepare the annual draft, then hand over to Sofia in Finance.',
+    note: 'The draft binds every line to its source hash, input revision and calculation. Mariana cannot approve money; she hands over to Finance.' }, 'Declarations', 'operator', 'draft'),
+  live({ id: 'funding', section: 'Declaration', title: 'Finance sees the money before anyone commits it.',
+    cue: 'Review the funding need and its timing, then approve funding.',
+    note: 'Sofia approves the funding proposal for this exact draft. Certificates for 2026 imports are bought from February 2027 at the import-quarter price; no purchase happens here.' }, 'Declarations', 'finance', 'funding'),
+  live({ id: 'sign', section: 'Declaration', title: 'The declarant signs exactly this version.',
+    cue: 'Approve the hash-bound draft. Any later change voids the signature.',
+    note: 'Miguel approves the exact artifact that Finance approved. If any input changes afterwards, both approvals become stale automatically.' }, 'Declarations', 'declarant', 'declarant'),
+  live({ id: 'file', section: 'Declaration', title: 'Filed, with a receipt and an audit-ready evidence pack.',
+    cue: 'File to the registry, wait for the receipt, then export the evidence pack.',
+    note: 'The registry connector is simulated in the pilot. The receipt, approvals, sources and calculations export as one evidence pack for verifiers and auditors.' }, 'Declarations', 'declarant', 'receipt'),
+];
+
+const RESULTS = [
+  { id: 'results', section: 'Results', title: 'What this run delivered.', lead: 'Measured on the imports we just processed.', visual: 'results',
+    note: 'Cost figures are read from the persisted calculations of this run. Effort is an estimate from the stated time model. The pilot data is synthetic; the mechanism is real.' },
+  { id: 'business-case', section: 'Results', title: 'Your business case pays back within months.',
+    lead: 'Your EUR 40m exposure, the reduction we just measured, and honest costs.', visual: 'business-case',
+    note: 'Savings = EUR 40m default-value exposure x share of volume with verified data x reduction per verified tonne. Year 1 assumes only the largest suppliers (20% of volume). Costs include build, platform, operations and a supplier verification programme. Certificates for 2026 imports are surrendered in 2027, so cash savings arrive then.' },
+  { id: 'next-level', section: 'Growth', title: 'Now take it further: the same evidence can win business.',
+    lead: 'Competitors on default values pay more CBAM and cannot prove their emissions. We can.', visual: 'next-level',
+    note: 'You asked for lower compliance cost. Once you hold verified emissions per supplier, it becomes a sales asset: low-carbon tenders, Scope 3 programmes and price competition against importers stuck on default values.' },
+];
+
+const GROWTH = [
+  live({ id: 'radar', section: 'Growth', title: 'Eight market signals. Which can we win, profitably?',
+    cue: 'Load the market signals, then start the AI opportunity scan.',
+    note: 'Ines sees tenders, customer requests and sustainability programmes across Iberia. The radar matches them against our supply, using the verified evidence Mariana just collected.' }, 'Growth', 'commercial', 'radar'),
+  live({ id: 'scan', section: 'Growth', title: 'The agent investigates with our numbers, not its guesses.',
+    cue: 'Follow it reading signals, checking supply and evaluating each match.',
+    note: 'A real model chooses which tool to call next; deterministic tools calculate CBAM, landed cost and margin. Source text is data, so an instruction hidden in a tender cannot grant authority.' }, 'Growth', 'commercial', 'scan'),
+  live({ id: 'opportunities', section: 'Growth', title: 'Verified evidence unlocks new revenue.',
+    cue: 'Compare our cost with a default-value competitor. See what we decline, and why.',
+    note: 'Each opportunity shows margin, our CBAM cost and what a default-value importer would pay. Declines are explicit: a threshold we cannot meet, a supplier still unverified, a delivery date we cannot hit.' }, 'Growth', 'commercial', 'opportunities'),
+  live({ id: 'offer', section: 'Growth', title: 'From opportunity to an evidence-backed offer.',
+    cue: 'Prepare the offer for the top opportunity and submit it to Finance.',
+    note: 'The offer price, volume and embedded-emissions statement come from the evaluated opportunity and the verified installation evidence. Ines can prepare and submit, not approve.' }, 'Growth', 'commercial', 'offer'),
+  live({ id: 'offer-approval', section: 'Growth', title: 'Finance approves the margin. The offer is ready.',
+    cue: 'Approve the offer. The demo never sends it.',
+    note: 'Sofia approves the exact offer version. Changed evidence or supply would make it stale. Sending stays a separate human action outside the demo.' }, 'Growth', 'finance', 'offer-approval'),
+  { id: 'growth-result', section: 'Growth', title: 'Lower cost and new revenue, from one foundation.',
+    lead: 'The evidence you need for compliance is also your best sales argument.', visual: 'growth-result',
+    note: 'One foundation now serves two decisions: the declaration that protects margin and the offer that grows the top line. Both use the same evidence, tools and accountable people.' },
+];
+
+const CLOSE = [
+  { id: 'proof', section: 'The next decision', title: 'Measure the outcome on your data.',
+    lead: 'What a customer pilot proves, and how we measure it.', visual: 'proof',
+    note: 'Measure effort against today, same-portfolio cost against default values, verified coverage, exceptions and recoveries, model and tool accuracy, and cost per imported tonne. Growth is measured as qualified pipeline and won margin.' },
+  { id: 'decision', section: 'The next decision', title: 'Solve the obligation. Grow the business.',
+    lead: 'A 12-week pilot with your data is the next step.', visual: 'decision',
+    note: 'Weeks 1-4: connect real imports and baseline today\'s effort. Weeks 5-8: onboard the top suppliers into verification. Weeks 9-12: run the opportunity radar on real demand. The tools, evidence contracts and bounded agents are reusable.' },
+];
+
+export const PRESENTATION_SCENES = Object.freeze([...OPENING, ...COMPLIANCE, ...RESULTS, ...GROWTH, ...TECHNICAL_SCENES, ...CLOSE]
+  .map(scene => Object.freeze({ kind: 'narrative', ...scene })));
+
+// Resting shots. Ports: azimuth (rad), distance (x model radius), elevation (height / distance).
+// Geo shots aim at a longitude/latitude; presets reuse authored atlas views.
+const port = (view, label, az, distance = 4.2, elevation = .68) => ({ view, label, az, distance, elevation });
+const preset = (view, label, orbit = 0, zoom = 1) => ({ view, label, orbit, zoom });
+const geo = (label, lon, lat, distance, az = 0, elevation = .9) => ({ view: 'geo', label, lon, lat, distance, az, elevation });
+const SHOTS = {
+  opening: preset('overview', 'Mediterranean network'),
+  economics: port('port-sines', 'Sines / funding and trade', .25, 4.6, .62),
+  foundation: port('port-ain-sokhna', 'Ain Sokhna / evidence at origin', .95, 4, .7),
+  cast: preset('overview', 'Six imports / four origins', -.32, 1.12),
+  arrive: port('port-sines', 'Sines / imports arriving', -.45, 4.4, .66),
+  gap: port('port-odesa', 'Odesa / supplier evidence', .5, 3.8, .72),
+  repair: port('port-odesa', 'Odesa / corrected source', 1.35, 4.6, .58),
+  customs: port('port-sines', 'Sines / customs reconciliation', .95, 3.6, .74),
+  verified: port('port-tangier', 'Tangier / verified installation data', .35, 4.4, .64),
+  draft: port('port-barcelona', 'Barcelona / annual declaration', .3, 4.2, .66),
+  funding: port('port-sines', 'Sines / accountable funding', 1.65, 4.4, .6),
+  sign: port('port-barcelona', 'Barcelona / exact approval', 1.2, 3.6, .74),
+  file: port('port-barcelona', 'Barcelona / evidence chain', 2.05, 4.8, .6),
+  results: preset('overview', 'Results / same network', .28, 1.05),
+  'business-case': port('port-sines', 'Sines / business case', -.85, 5, .55),
+  'next-level': geo('Iberia / new demand', -4.2, 40.2, 34, .2, .95),
+  radar: geo('Iberia / market signals', -4.6, 40.4, 26, -.15, 1.05),
+  scan: geo('Iberia / agent investigation', -5.2, 39.8, 22, .35, .9),
+  opportunities: geo('Iberia / opportunities', -6, 39.6, 20, -.4, .85),
+  offer: port('port-sines', 'Sines / Lisbon supply', .55, 4.2, .66),
+  'offer-approval': port('port-sines', 'Sines / approved offer', 1.45, 3.8, .7),
+  'growth-result': preset('overview', 'One foundation / two decisions', -.2, 1.08),
+  mechanisms: preset('overview', 'Connected Mediterranean operations', .15),
+  history: port('port-ain-sokhna', 'Ain Sokhna / source history', .35),
+  ledger: port('port-ain-sokhna', 'Ain Sokhna / verifiable history', 1.1, 3.8, .74),
+  extension: preset('overview', 'One foundation / future capabilities', -.25, 1.06),
+  'agent-runtime': port('port-tangier', 'Tangier / bounded exploration', .6),
+  'paid-io': port('port-tangier', 'Tangier / retained AI outcomes', 1.4, 3.8, .72),
+  scaling: preset('overview', 'Workload-driven execution', .3, 1.04),
+  resilience: port('port-barcelona', 'Barcelona / durable progress', .7),
+  'azure-data': preset('reverse-network', 'Azure / data and delivery'),
+  azure: preset('reverse-network', 'Same network / different perspective', .3, 1.06),
+  proof: port('port-barcelona', 'Barcelona / measurable outcomes', 1.5, 4.6, .6),
+  decision: preset('overview', 'One foundation / next decision', 0, 1.02),
 };
+const geoWorld = (lon, lat) => [2 * (lon - 15), 0, -2 * (lat - 36)];
 export function presentationBackdrop(step, source, anchor) {
-  const [view, label] = BACKDROPS[step.id] ?? [];
-  if (!view) throw new Error(`No 3D background for ${step.id}`);
-  const index = PRESENTATION_SCENES.indexOf(step);
+  const shot = SHOTS[step.id];
+  if (!shot) throw new Error(`No 3D background for ${step.id}`);
   let pose;
-  if (view.startsWith('port-')) {
-    const { target, radius } = anchor(view), angle = .35 + (index % 5) * .24, distance = radius * 4.2;
-    pose = { target, position: [target[0] + Math.sin(angle) * distance, target[1] + distance * .68, target[2] + Math.cos(angle) * distance], zoom: 1 };
-  } else pose = structuredClone(source.cameraConventions.presets[view]);
-  return { id: step.id, label, pose };
+  if (shot.view.startsWith('port-')) {
+    const { target, radius } = anchor(shot.view), distance = radius * shot.distance;
+    pose = { target, position: [target[0] + Math.sin(shot.az) * distance, target[1] + distance * shot.elevation, target[2] + Math.cos(shot.az) * distance], zoom: 1 };
+  } else if (shot.view === 'geo') {
+    const target = geoWorld(shot.lon, shot.lat);
+    pose = { target, position: [target[0] + Math.sin(shot.az) * shot.distance, shot.distance * shot.elevation, target[2] + Math.cos(shot.az) * shot.distance], zoom: 1 };
+  } else {
+    const base = source.cameraConventions.presets[shot.view];
+    if (!base) throw new Error(`Unknown atlas preset ${shot.view}`);
+    const [x, y, z] = base.position.map((value, index) => value - base.target[index]), c = Math.cos(shot.orbit), s = Math.sin(shot.orbit);
+    pose = { target: [...base.target], position: [base.target[0] + x * c + z * s, base.target[1] + y, base.target[2] + z * c - x * s], zoom: base.zoom * shot.zoom };
+  }
+  return { id: step.id, label: shot.label, pose };
 }
 
 const control = (label, action, disabled = false, className = '') =>
   `<button data-presentation="${action}"${disabled ? ' disabled' : ''} class="${className}">${label}</button>`;
-const tiles = entries => `<div class="presentation-tiles">${entries.map(([title, text]) =>
-  `<div><strong>${title}</strong><span>${text}</span></div>`).join('')}</div>`;
+const tiles = (entries, className = '') => `<div class="presentation-tiles ${className}">${entries.map(([title, text, detail]) =>
+  `<div><strong>${escape(title)}</strong><span>${escape(text)}</span>${detail ? `<small>${escape(detail)}</small>` : ''}</div>`).join('')}</div>`;
+const note = text => `<p class="presentation-qualification">${escape(text)}</p>`;
+const hours = value => `${value < 10 ? value.toFixed(1) : Math.round(value)} h`;
 
-export function renderPresentationScene(scene) {
+function castVisual() {
+  return `<div class="presentation-goal"><strong>Goal</strong><span>2026 annual CBAM declaration: raw supplier files to a filed declaration, on verified data wherever possible.</span></div>
+    <div class="presentation-cast">${PERSONA_ORDER.map(role => {
+      const person = PERSONAS[role];
+      return `<div class="presentation-person${role === 'commercial' ? ' later' : ''}">${avatar(person)}<div><strong>${escape(person.name)}</strong><em>${escape(person.title)}</em><span>${escape(person.duty)}</span><small>${escape(person.ai)}</small></div></div>`;
+    }).join('')}</div>`;
+}
+function resultsVisual(business) {
+  const figures = portfolioFigures(business?.snapshot);
+  if (!figures?.calculated) return tiles([['Not measured yet', 'Run the demo journey to measure cost, coverage and effort on real persisted results.']]);
+  const effort = effortEstimate(figures.imports, Math.max(figures.resolved, figures.exceptions));
+  return tiles([
+    [`CBAM cost -${percent(figures.savingShare)}`, `${eur(figures.baselineEUR, 2)} on default values to ${eur(figures.achievedEUR, 2)} with verified data`],
+    ['Verified coverage', `${figures.verified} of ${figures.imports} imports, ${percent(figures.verifiedTonnes / figures.tonnes)} of tonnes`],
+    [`Effort about -${percent(effort.reduction)}`, `~${hours(effort.manualHours)} manual to ~${hours(effort.assistedHours)} assisted`, 'Estimate from the stated time model'],
+    ['People stay in control', `${figures.resolved} exceptions decided, 2 approvals, ${figures.filed ? 'receipt recorded' : 'filing pending'}`],
+  ], 'four') + note('Synthetic pilot data. Cost figures are this run\'s persisted calculations.');
+}
+function businessCaseVisual(business) {
+  const figures = portfolioFigures(business?.snapshot), plan = businessCase(figures?.unitReduction);
+  return tiles([
+    [`${eur(plan.year1SavingsEUR)} a year`, `EUR 40m exposure x 20% verified volume x ${percent(plan.reduction)} lower cost per verified tonne`,
+      plan.measured ? 'Reduction measured in this run' : 'Reduction from the reference pilot run'],
+    [`${eur(plan.year1Cost)} in year 1`, `Build ${eur(BUSINESS_CASE.oneOffEUR)}, platform and operations ${eur(BUSINESS_CASE.runEUR.platform + BUSINESS_CASE.runEUR.operations)}, supplier verification ${eur(BUSINESS_CASE.runEUR.verification)}`],
+    [`Payback ~${Math.max(1, Math.round(plan.paybackMonths))} months`, `Year 1 net ${eur(plan.year1NetEUR)}; year 2 net ${eur(plan.year2NetEUR)} at 40% verified volume`],
+  ]) + note(`Even at 5% verified volume: ${eur(plan.stressSavingsEUR)} a year. Estimate: brief exposure, measured reduction on synthetic pilot data, stated cost assumptions.`);
+}
+function growthResultVisual(business) {
+  const figures = portfolioFigures(business?.snapshot), growth = growthFigures(business?.growth?.snapshot);
+  return tiles([
+    ['Lower cost', figures?.savingEUR != null ? `${eur(figures.savingEUR, 2)} less CBAM on this run's imports` : 'Verified evidence lowers the certificate bill'],
+    ['New revenue', growth ? `${growth.opportunities} opportunities, ${eur(growth.revenueEUR)} revenue, ${eur(growth.marginEUR)} margin` : 'The radar turns verified evidence into qualified opportunities'],
+    ['Controlled', growth ? `${growth.approvedOffers} offer approved by Finance; nothing sent automatically` : 'People approve every commitment'],
+  ]) + (growth ? note('Synthetic market signals and prices; pipeline, not booked revenue.') : '');
+}
+
+export function renderPresentationScene(scene, business = null) {
   const visuals = {
-    opening: () => tiles([['Protect margin', 'Defensible CBAM decisions'], ['Reduce effort', 'Prepare work, surface exceptions'], ['Enable growth', 'Investigate the next order']]),
-    economics: () => tiles([['EUR 40m / year', 'Supplied default-exposure scenario'], ['EUR 4-6m potential', 'Conditional eligible-evidence benefit'], ['70% less effort', 'Declaration-effort target']]) +
-      '<p class="presentation-qualification">Assignment hypotheses and targets, not achieved savings or ROI.</p>',
-    foundation: () => `<div class="presentation-two-uses"><div>Prepare the declaration</div><div>Evaluate a new order</div></div><div class="presentation-shared">Traceable data / controlled calculations / explicit authority</div>`,
-    mechanisms: () => renderArchitecture('mechanisms'),
-    history: () => renderArchitecture('history'),
-    ledger: () => renderArchitecture('ledger'),
-    extension: () => renderArchitecture('extension'),
-    'agent-runtime': () => renderArchitecture('agent-runtime'),
-    'paid-io': () => renderArchitecture('paid-io'),
-    scaling: () => renderArchitecture('scaling'),
-    resilience: () => renderArchitecture('resilience'),
-    'azure-data': () => renderArchitecture('azure-data'),
-    azure: () => renderArchitecture('azure'),
-    proof: () => tiles([['Customer outcome', 'Effort / exposure / viable orders'], ['Technical evidence', 'Sources / controls / finite evaluations'], ['Operating economics', 'Unit cost / limits / residual risk']]) +
-      '<p class="presentation-qualification">Synthetic proof is not customer ROI. Final billing is not established here.</p>',
-    decision: () => tiles([['Agree the baseline', 'Process owner and success measures'], ['Validate real use', 'Data / domain review / integrations'], ['Scale what works', 'Reusable evidence and tool contracts']]),
+    opening: () => tiles([['Protect margin', 'Defensible CBAM numbers'], ['Reduce effort', 'AI prepares, people decide'], ['Enable growth', 'Evidence that wins business']]),
+    economics: () => tiles([['EUR 40m / year', 'CBAM exposure on default values'], ['EUR 4-6m', 'Achievable with verified supplier data'], ['70% less effort', 'Target for declaration work']]) + note('Figures from your brief.'),
+    foundation: () => `<div class="presentation-two-uses"><div>Prepare the declaration</div><div>Win new business</div></div><div class="presentation-shared">Traceable evidence / controlled calculations / accountable people</div>`,
+    cast: castVisual,
+    results: () => resultsVisual(business),
+    'business-case': () => businessCaseVisual(business),
+    'next-level': () => tiles([['Win low-carbon tenders', 'Documented emissions below the threshold'], ['Beat default-value pricing', 'Lower CBAM cost per tonne than competitors'], ['Earn Scope 3 premiums', 'Customers pay for verified data']]),
+    'growth-result': () => growthResultVisual(business),
+    proof: () => tiles([['Customer outcome', 'Effort, cost per tonne, verified coverage, won margin'], ['Technical evidence', 'Extraction accuracy, control tests, recoveries'], ['Operating economics', 'Cost per declaration and per investigation']]),
+    decision: () => tiles([['Weeks 1-4', 'Your imports and today\'s baseline'], ['Weeks 5-8', 'Top suppliers into verification'], ['Weeks 9-12', 'Opportunity radar on real demand']]),
   };
-  if (!visuals[scene.visual]) throw new Error(`No presentation visual for ${scene.id}`);
-  return `<div class="story-brand">CARBON HARBOR <span class="demo-label">Presentation / synthetic business data</span></div>
-    <div class="story-content presentation-content"><div class="eyebrow">${escape(scene.section)}</div>
+  const render = scene.technical ? () => renderArchitecture(scene.id) : visuals[scene.visual];
+  if (!render) throw new Error(`No presentation visual for ${scene.id}`);
+  return `<div class="story-brand">CARBON HARBOR <span class="demo-label">Synthetic pilot data</span></div>
+    <div class="story-content presentation-content${scene.visual === 'cast' ? ' presentation-cast-scene' : ''}"><div class="eyebrow">${escape(scene.section)}</div>
     <h1 tabindex="-1" id="presentation-heading">${escape(scene.title)}</h1><p class="story-lead">${escape(scene.lead)}</p>
-    <div class="presentation-visual">${visuals[scene.visual]()}</div></div>`;
+    <div class="presentation-visual">${render()}</div></div>`;
 }
 
 const report = (status, label, text, target = null, cue = null) => ({ status, label, text, target, cue });
-export function presentationReport(scene, business, state, workspaces) {
-  if (scene.kind !== 'live') return report('narrative', 'Story', 'Navigation changes views only.');
-  if (!business?.config) return report('unavailable', 'Not demonstrated', 'This build has no connected pilot. No business result is invented.');
-  if (!workspaces.includes(scene.workspace)) return report('unavailable', 'Not integrated in this build',
-    'The Commercial workspace is being delivered separately. This scene does not claim a working investigation.');
-  if (!business.principal || !business.snapshot) return report('unavailable', 'Sign-in required',
-    'Use the normal account control. The presentation cannot select an Entra identity or grant permissions.', '[data-action="account"]');
-  if (state.mode !== 'work' || state.workspace !== scene.workspace) return report('attention', 'Outside the guided view',
-    'Your work context is preserved. Return to this scene to follow its evidence; no action will be repeated.');
-  if (business.busy || business.commercial?.busy) return report('pending', 'Waiting for confirmed state',
-    'A real action is in progress. Navigation will not repeat it or fabricate completion.');
-  if (business.feedback?.kind === 'error') return report('attention', 'Action needs attention', business.feedback.message, '#business-feedback');
-  const snapshot = business.snapshot;
-  const item = scene.shipment ? snapshot.shipments.find(row => row.shipment.id === scene.shipment) : null;
-  if (scene.shipment && !item) return report('unavailable', 'Required import is absent',
-    `${scene.shipment} is not in this portfolio. Load an isolated synthetic dataset explicitly; no other shipment is substituted.`);
-  if (item && business.item(state)?.shipment.id !== scene.shipment) return report('attention', 'Another import is selected',
-    `Return to ${scene.shipment} before inspecting this scene. No evidence is borrowed from another import.`);
-  const review = business.declarationReview();
-  const recorded = (text, target, cue) => report('recorded', 'Current persisted state', text, target, cue);
-  const attention = (text, target, cue) => report('attention', 'Review required', text, target, cue);
+const processing = item => ['AwaitingEvidence', 'EvidenceQueued', 'CalculationQueued'].includes(item.status);
+
+function personaCheck(scene, business) {
+  if (!scene.role) return null;
+  const person = PERSONAS[scene.role];
+  if (business.config.mode === 'local') return business.role === scene.role ? null : report('handoff', `Hand over to ${person.name}`,
+    `This step belongs to ${person.title}. Switch to ${person.name} to continue.`, `#presentation-guide [data-business="role-${scene.role}"]`);
+  return business.principal.roles?.includes(`${business.importer}.${scene.role}`) ? null : report('attention', `${person.title} role required`,
+    `Sign in with an account that holds the ${person.title} role. The presentation cannot grant it.`, '[data-action="account"]');
+}
+
+function complianceReport(scene, business, snapshot, item) {
+  const review = business.declarationReview(), figures = portfolioFigures(snapshot);
+  const recorded = (text, target, cue) => report('recorded', 'Done', text, target, cue);
+  const next = (text, target, cue) => report('attention', 'Next step', text, target, cue);
   switch (scene.review) {
-    case 'outcome': return review.artifact
-      ? recorded(`${review.title}. This is retained state, not a new filing.`, '#workspace .declaration-summary')
-      : attention('No declaration artifact is retained yet. Follow the evidence journey; do not invent a receipt.', '#workspace [data-business="prepare"]');
-    case 'exception': return item.status === 'Ready'
-      ? recorded(`${scene.shipment} is already Ready. Inspect its history instead of pretending a new exception is open.`,
-        '#inspector [data-business="trace"]', 'Open the retained event history; no new repair is being claimed.')
-      : report('observed', 'Exception / pending work', item.exception?.message ?? `${scene.shipment}: ${item.status}. Inspect the source and reconciliation.`,
-        '#inspector [data-business="source"]');
-    case 'source': return item.document
-      ? recorded(`${item.document.name} / input revision ${item.inputRevision ?? 'unknown'}. Extraction is not accredited verification.`,
-        '#inspector [data-business="source"]')
-      : attention('No retained original exists for this import. Supply authorized synthetic evidence explicitly.', '#business-upload');
+    case 'arrive': {
+      if (!snapshot.shipments.length) return next('Load the six synthetic imports with their supplier files and customs records.', '#workspace [data-business="seed"]');
+      const busy = snapshot.shipments.filter(processing).length;
+      if (busy) return report('pending', 'AI is reading supplier files', `${busy} of ${snapshot.shipments.length} imports are still being extracted and calculated.`);
+      return report('observed', 'Evidence read', `${figures.extracted} of ${figures.imports} supplier files read automatically. ${figures.imports - figures.ready} import needs attention.`,
+        '#workspace [data-business-id="SHP-034"]');
+    }
+    case 'gap':
+      if (item.evidence?.fields?.some(field => field.name === 'indirect' && field.value != null && field.anchor))
+        return recorded(`${scene.shipment} already has its corrected source. Its history keeps the original gap.`, '#inspector [data-business="trace"]');
+      if (item.clarification) return recorded('Request for the missing value recorded for the supplier (simulated; no message sent).', '#workspace .source-lines');
+      return report('observed', 'Gap found', item.exception?.message ?? `${scene.shipment} has no complete evidence yet.`, '#workspace [data-business="clarify"]');
     case 'repair':
-      if (['EvidenceQueued', 'CalculationQueued'].includes(item.status)) return report('pending', 'Processing the recorded source',
-        'Wait for extraction and recalculation read-back. Do not upload again while the previous source is processing.');
+      if (processing(item)) return report('pending', 'Processing the corrected file', 'Extraction and recalculation are running. Do not upload again.');
       if (item.evidence?.facts?.indirect != null && item.evidence.fields.some(field => field.name === 'indirect' && field.value != null && field.anchor))
-        return recorded('The required indirect field is retained with a source anchor. Customs matching and approvals remain separate.',
-          '#inspector [data-business="source"]', 'Inspect the corrected source and continue to the separate customs review.');
-      return attention('The required indirect field is not confirmed in the extracted evidence. Supply the explicit corrected source, not a guessed value.',
-        '#business-upload');
+        return recorded('Indirect emissions are now extracted with their source anchor.', '#inspector [data-business="source"]');
+      return next('Choose the corrected supplier file and upload it.', '#business-upload');
     case 'customs': return item.reconciliation?.status === 'Matched'
-      ? recorded('Supplier and customs records are currently matched. Existing corrections remain in the event history.',
-        '#inspector [data-business="trace"]', 'Inspect the retained correction; do not introduce another one just for the presentation.')
-      : attention(`Customs reconciliation: ${item.reconciliation?.status ?? 'not recorded'}. Resolve the supported discrepancy explicitly.`,
-        '#inspector [data-business="customs"]');
-    case 'impact': return snapshot.insights
-      ? report('observed', 'Current portfolio projection', 'Known costs, missing components and declared sensitivities are read from this portfolio, not the annual business-case hypothesis.', '#workspace .card')
-      : attention('No portfolio analysis is retained. An empty chart is not a calculated result.');
+      ? recorded(`Customs and supplier records match. ${figures.matched} of ${figures.imports} imports reconciled.`, '#inspector [data-business="trace"]')
+      : processing(item) ? report('pending', 'Recalculating', 'The reviewed correction is being applied.')
+        : next(`Customs: ${item.reconciliation?.status ?? 'not reconciled'}. Record the reviewed mass.`, '#inspector [data-business="customs"]');
+    case 'verified': {
+      const rows = VERIFIER_REPORT_IMPORTS.map(id => snapshot.shipments.find(row => row.shipment.id === id)).filter(Boolean);
+      if (rows.some(processing)) return report('pending', 'Recalculating with verified data', 'Verified installation data is replacing default values.');
+      const missing = rows.filter(row => !row.evidence?.verification);
+      if (!missing.length && rows.length) return recorded(`Exposure on these imports: ${eur(figures.baselineEUR, 2)} on default values, ${eur(figures.achievedEUR, 2)} verified.`, '#workspace .savings-card');
+      if (missing.some(row => !row.evidence?.facts)) return next('Finish the open evidence first; verification needs extracted installation data.', '#workspace');
+      return next(`${missing.length} verification reports are waiting to be attached.`, '#workspace [data-business="verify-received"]');
+    }
+    case 'draft':
+      if (review.artifact && !review.stale) return recorded(`Annual draft prepared for ${review.artifact.lines.length} imports.`, '#workspace .declaration-summary');
+      if (snapshot.shipments.some(row => row.status !== 'Ready' || row.reconciliation?.status !== 'Matched'))
+        return next('Every import must be ready and reconciled before the annual draft.', '#workspace');
+      return next(review.stale ? 'Inputs changed. Prepare a replacement draft.' : 'Prepare the annual draft.', '#workspace [data-business="prepare"]');
     case 'funding':
     case 'declarant': {
-      const finance = scene.review === 'funding', role = finance ? 'finance' : 'declarant';
-      if (review.stale) return attention('The draft is stale. Review changed inputs and prepare a replacement; both approvals must be obtained again.', '#workspace [data-business="prepare"]');
-      if (!review.artifact) return attention('Prepare a reconciled annual draft before reviewing its exact artifact.', '#workspace [data-business="prepare"]');
-      if (finance ? review.finance : review.approval) return recorded(
-        `${finance ? 'Finance approval' : 'Declarant approval'} is recorded for this exact artifact. It is not a new action in this scene.`,
+      const finance = scene.review === 'funding';
+      if (review.stale) return next('Inputs changed. Prepare a replacement draft; both approvals are needed again.', '#workspace [data-business="prepare"]');
+      if (!review.artifact) return next('Prepare the annual draft first.', '#workspace [data-business="prepare"]');
+      if (finance ? review.finance : review.approval) return recorded(`${finance ? 'Funding' : 'Declarant'} approval recorded for this exact draft.`,
         `.declaration-step[aria-label="${finance ? 'Finance approval' : 'Declarant approval'}"]`);
-      if (!finance && !review.finance) return attention('Separate Finance approval is still required before declarant approval.', '#workspace .declaration-summary');
-      if (!business.principal.roles?.includes(`${business.importer}.${role}`)) return attention(
-        `The signed-in principal lacks this importer's ${scene.role} role. Use normal authentication; no role is selected by the guide.`,
-        '[data-action="account"]', `Continue with legitimate ${scene.role} authority, then review the exact draft.`);
-      return report('observed', 'Human decision required', 'The real control enforces current authority and artifact freshness. Navigation does not approve.',
-        `#workspace [data-business="${finance ? 'finance' : 'approve'}"]`);
+      if (!finance && !review.finance) return next('Finance approval comes first.', '#workspace .declaration-summary');
+      return report('observed', 'Decision', finance ? `Funding need ${eur(Number(review.artifact.financeProposal?.fundingEUR), 2)}, purchase window February to September 2027.`
+        : 'Exact draft, separate Finance approval, hash-bound signature.', `#workspace [data-business="${finance ? 'finance' : 'approve'}"]`);
     }
     case 'receipt':
-      if (review.stale) return attention('Inputs changed after this artifact. A historical receipt is not approval of the current inputs.', '#workspace .declaration-summary');
-      if (review.filed) return recorded(`Simulated receipt ${review.declaration.receipt.id} is retained for this artifact. No real regulator filing occurred.`,
-        '#workspace [data-business="export"]');
-      if (review.locked) return report('pending', 'Receipt pending / reconcile outcome',
-        'Wait for the original request to reconcile. Do not submit again or replace the draft.', '#workspace .declaration-summary');
-      if (!review.approval) return attention('Both current approvals are required before requesting mock filing.', '#workspace .declaration-summary');
-      if (!business.principal.roles?.includes(`${business.importer}.declarant`)) return attention(
-        'Mock filing requires the assigned Declarant role. The presentation cannot grant it.', '[data-action="account"]');
-      return report('observed', 'Explicit mock filing required', 'Use the real filing control, then wait for the recorded receipt. Navigation does not file.',
-        '#workspace [data-business="file"]', 'File explicitly to the mock registry, then inspect the confirmed receipt.');
-    case 'commercial': {
-      const commercial = business.commercial?.snapshot;
-      if (!commercial) return attention('The commercial read-back has not loaded. Screen availability is not proof of an investigation.');
-      if (!commercial.catalog?.order) return report('attention', 'Commercial inputs not loaded',
-        'Load an explicit synthetic commercial case in the workspace. No order, offers or investigation are invented by this guide.',
-        '#workspace [data-business="commercial-seed"]');
-      if (scene.id === 'order') return report('observed', 'Synthetic commercial objective',
-        'Review the actual order inputs. Navigation does not seed offers, save an order or start a paid investigation.', '#workspace [data-commercial-field="goal"]');
-      if (!commercial.runs.length) return report('observed', 'No investigation retained',
-        'Starting a bounded investigation is a separate explicit action. No model call has been made by this guide.',
-        '#workspace [data-business="commercial-start"]');
-      return report('observed', 'Retained runs / inspect actual proof',
-        'Select a retained run and inspect its tool trace, calculations and exact proposal. This guide does not infer run success, current approval or owner acceptance.',
-        '#workspace [data-business="commercial-select"]');
+      if (review.stale) return next('Inputs changed after this artifact. Prepare and approve a replacement.', '#workspace .declaration-summary');
+      if (review.filed) return recorded(`Receipt ${review.declaration.receipt.id} recorded. Export the evidence pack.`, '#workspace [data-business="export"]');
+      if (review.locked) return report('pending', 'Waiting for the receipt', 'The filing is being acknowledged. Do not submit again.', '#workspace .declaration-summary');
+      if (!review.approval) return next('Both approvals are needed before filing.', '#workspace .declaration-summary');
+      return report('observed', 'Ready to file', 'File to the registry (simulated), then inspect the receipt.', '#workspace [data-business="file"]');
+    default: throw new Error(`Unknown presentation review ${scene.review}`);
+  }
+}
+
+function growthReport(scene, business) {
+  const growth = business.growth?.snapshot;
+  if (!growth) return report('attention', 'Loading', 'The growth read-back has not loaded yet.');
+  const next = (text, target) => report('attention', 'Next step', text, target);
+  const run = business.growth.currentRun?.() ?? growth.runs?.[0];
+  const opportunities = run?.artifact?.opportunities ?? [];
+  switch (scene.review) {
+    case 'radar':
+      if (!growth.catalog) return next('Load the eight synthetic market signals.', '#workspace [data-business="growth-seed"]');
+      if (!run) return next('Start the AI opportunity scan.', '#workspace [data-business="growth-scan"]');
+      return report('observed', 'Scan started', `${growth.catalog.signals.length} signals, ${growth.supply.length} supply options from the compliance portfolio.`, '#workspace .growth-progress');
+    case 'scan':
+      if (!run) return next('Start the AI opportunity scan.', '#workspace [data-business="growth-scan"]');
+      if (['Queued', 'Scanning', 'Investigating'].includes(run.status)) return report('pending', 'Agent investigating',
+        `${run.progress?.toolCalls ?? run.toolCalls ?? 0} tool calls so far. Every number comes from a deterministic tool.`, '#workspace .growth-progress');
+      return report('recorded', 'Scan complete', `${run.turns} model turns, ${run.toolCalls} tool calls. Status: ${run.status}.`, '#workspace .growth-trace');
+    case 'opportunities':
+      if (!opportunities.length) return run && !['Queued', 'Scanning', 'Investigating'].includes(run.status)
+        ? report('observed', 'No opportunity qualified', run.message ?? 'Nothing met the margin and evidence rules.', '#workspace .growth-declined')
+        : report('pending', 'Waiting for the scan', 'Opportunities appear when the agent concludes.');
+      return report('observed', 'Opportunities', `${opportunities.length} qualified, ${run.artifact.declined?.length ?? 0} declined, ${run.artifact.needsFacts?.length ?? 0} need facts.`, '#workspace .growth-opportunities');
+    case 'offer': {
+      const offer = growth.offers?.[0];
+      if (!opportunities.length) return next('Complete the opportunity scan first.', '#workspace [data-business="growth-scan"]');
+      if (!offer) return next('Prepare the offer for the top opportunity.', `#workspace [data-business="growth-offer"]`);
+      if (offer.status === 'Draft') return next('Submit the offer to Finance.', '#workspace [data-business="growth-submit"]');
+      return report('recorded', 'Submitted', `${offer.id} submitted for Finance approval.`, '#workspace .growth-offer');
+    }
+    case 'offer-approval': {
+      const offer = growth.offers?.[0];
+      if (!offer) return next('Prepare and submit an offer first.', '#workspace [data-business="growth-offer"]');
+      if (offer.status === 'Approved') return report('recorded', 'Approved', `${offer.id} approved. Ready to send; nothing was sent.`, '#workspace .growth-offer');
+      if (offer.status !== 'Submitted') return next('Commercial must submit the offer first.', '#workspace .growth-offer');
+      return report('observed', 'Decision', `Margin ${eur(Number(offer.internal?.marginEUR))} on ${eur(Number(offer.totalEUR))}.`, '#workspace [data-business="growth-approve"]');
     }
     default: throw new Error(`Unknown presentation review ${scene.review}`);
   }
 }
 
+export function presentationReport(scene, business, state, workspaces) {
+  if (scene.kind !== 'live') return report('narrative', 'Story', 'Navigation changes views only.');
+  if (!business?.config) return report('unavailable', 'Not demonstrated', 'This build has no connected pilot. No business result is invented.');
+  if (!workspaces.includes(scene.workspace)) return report('unavailable', 'Not integrated in this build', `The ${scene.workspace} workspace is not available in this build.`);
+  if (!business.principal || !business.snapshot) return report('unavailable', 'Sign-in required',
+    'Use the normal account control. The presentation cannot select an Entra identity or grant permissions.', '[data-action="account"]');
+  if (state.mode !== 'work' || state.workspace !== scene.workspace) return report('attention', 'Outside the guided view',
+    'Your work context is preserved. Return to the guided view; nothing will be repeated.');
+  if (business.busy) return report('pending', 'Working', 'A real action is in progress. Wait for its recorded result.');
+  if (business.feedback?.kind === 'error') return report('attention', 'Action needs attention', business.feedback.message, '#business-feedback');
+  const handoff = personaCheck(scene, business);
+  if (handoff) return handoff;
+  if (scene.workspace === 'Growth') return growthReport(scene, business);
+  const snapshot = business.snapshot;
+  const item = scene.shipment ? snapshot.shipments.find(row => row.shipment.id === scene.shipment) : null;
+  if (scene.shipment && !item) return report('attention', 'Next step', `${scene.shipment} is not loaded yet. Load the six synthetic imports first.`, '#workspace [data-business="seed"]');
+  if (item && business.item(state)?.shipment.id !== scene.shipment) return report('attention', 'Another import is selected',
+    `Return to ${scene.shipment} to follow this step.`);
+  return complianceReport(scene, business, snapshot, item);
+}
+
+export function presentationValue(scene, business) {
+  if (scene.kind !== 'live' || !business?.snapshot) return null;
+  const figures = portfolioFigures(business.snapshot), growth = growthFigures(business.growth?.snapshot);
+  const review = business.declarationReview?.();
+  switch (scene.id) {
+    case 'arrive': return figures && `${figures.extracted} of ${figures.imports} supplier files read and anchored automatically: about ${hours(figures.extracted * 67 / 60)} of manual data entry avoided.`;
+    case 'gap': return 'Caught before any calculation: no default value applied, no number invented.';
+    case 'repair': return 'One upload: extraction, validation and recalculation run again; the original stays in the audit trail.';
+    case 'customs': return figures && `${figures.matched} of ${figures.imports} customs lines matched automatically. People only decide real differences.`;
+    case 'verified': return figures?.savingEUR ? `CBAM exposure ${eur(figures.baselineEUR, 2)} on defaults, ${eur(figures.achievedEUR, 2)} verified: ${eur(figures.savingEUR, 2)} less (-${percent(figures.savingShare)}).` : 'Verified actual emissions replace default values on the same imports and prices.';
+    case 'draft': return figures && `${figures.imports} imports in one draft, every line bound to its source hash and calculation.`;
+    case 'funding': return review?.artifact && figures?.savingEUR != null ? `Funding need ${eur(Number(review.artifact.financeProposal?.fundingEUR), 2)}: ${eur(figures.savingEUR, 2)} less than on default values.` : 'Funding is approved for an exact draft, never for a moving target.';
+    case 'sign': return 'Hash-bound approval: any later change requires a new signature.';
+    case 'file': return 'Sources, calculations, approvals and receipt in one evidence pack.';
+    case 'radar': return 'Supply options inherit verified or default status straight from the compliance evidence.';
+    case 'scan': return 'The model chooses what to check next; tools own every euro and tonne.';
+    case 'opportunities': return growth ? `${growth.opportunities} opportunities: ${eur(growth.revenueEUR)} revenue, ${eur(growth.marginEUR)} margin.` : null;
+    case 'offer': case 'offer-approval': {
+      const offer = business.growth?.snapshot?.offers?.[0];
+      return offer ? `${offer.customer}: ${Number(offer.tonnes).toLocaleString('en-GB')} t at EUR ${offer.pricePerTonneEUR}/t, margin ${eur(Number(offer.internal?.marginEUR))}.` : null;
+    }
+    default: return null;
+  }
+}
+
 export function renderPresentationGuide(scene, result, business) {
   const identity = business?.config?.mode === 'local'
-    ? 'Local synthetic demo / fictional personas'
-    : business?.config?.mode === 'azure' ? 'Azure connection / Entra-assigned permissions' : 'No connected backend';
-  return `<div class="presentation-guide-copy"><div class="eyebrow">${escape(scene.section)}${scene.role ? ` / ${escape(scene.role)} perspective` : ''}</div>
+    ? 'Local demo people' : business?.config?.mode === 'azure' ? 'Entra-assigned permissions' : 'No connected backend';
+  const person = scene.role ? PERSONAS[scene.role] : null, value = presentationValue(scene, business);
+  const handoff = result.status === 'handoff' && business?.config?.mode === 'local';
+  return `<div class="presentation-guide-copy">${person ? `<div class="presentation-persona">${avatar(person)}<span><strong>${escape(person.name)}</strong><small>${escape(person.title)}</small></span></div>` : ''}
+    <div class="eyebrow">${escape(scene.section)}</div>
     <h1 tabindex="-1" id="presentation-heading">${escape(scene.title)}</h1>
     <p id="presentation-cue">${escape(result.cue ?? scene.cue)}</p>
     ${scene.id === 'repair' && business?.config?.mode === 'local' && result.status !== 'recorded'
-      ? '<a class="presentation-fixture" href="./demo/SHP-034-clean.xlsx" download>Get corrected synthetic XLSX</a>' : ''}</div>
+      ? '<a class="presentation-fixture" href="./demo/SHP-034-clean.xlsx" download>Get the corrected supplier file</a>' : ''}</div>
+    ${handoff ? `<div class="presentation-handoff">${avatar(person)}<div><strong>Hand over to ${escape(person.name)}</strong><span>${escape(person.title)}: ${escape(person.duty.toLowerCase())}</span></div>
+      <button class="primary" data-business="role-${scene.role}"${business.busy ? ' disabled' : ''}>Switch to ${escape(person.name.split(' ')[0])}</button></div>` : ''}
+    ${value && !handoff ? `<div class="presentation-value"><strong>Why it matters</strong><p>${escape(value)}</p></div>` : ''}
     <div class="presentation-guide-status" data-status="${result.status}"><strong>${escape(result.label)}</strong>
-    <p role="status">${escape(result.text)}</p><small>${escape(identity)} / synthetic business data</small>
+    <p role="status">${escape(result.text)}</p><small>${escape(identity)} / synthetic pilot data</small>
     <div class="presentation-guide-actions">${control('Show next action', 'focus', !result.target)}
     ${result.label === 'Outside the guided view' || result.label === 'Another import is selected' ? control('Return to guided view', 'return') : ''}</div></div>`;
 }
 
 export function renderPresentationControls(session, result, busy = false, motion = {}) {
   const scene = session.scene, index = PRESENTATION_SCENES.indexOf(scene);
-  const skip = scene.kind === 'live' && ['unavailable', 'attention', 'pending'].includes(result.status);
+  const skip = scene.kind === 'live' && ['unavailable', 'attention', 'pending', 'handoff'].includes(result.status);
   return `<div class="presentation-controls" aria-label="Presentation navigation">
     ${control('Back', 'back', index === 0 || busy)}
     <label class="presentation-scene-picker"><span class="sr-only">Presentation scene</span><select data-presentation-picker${busy ? ' disabled' : ''}>${PRESENTATION_SCENES.map(item =>

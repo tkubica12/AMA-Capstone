@@ -109,7 +109,7 @@ class Runtime:
                     failure_strategy=VersionFailureStrategy.FAIL,
                 )
             )
-            for name in ("document_case", "calculation_case", "commercial_case"):
+            for name in ("document_case", "calculation_case", "commercial_case", "growth_scan"):
                 self.worker.add_orchestrator(getattr(workflows, name))
             for name in (
                 "case_current",
@@ -120,6 +120,8 @@ class Runtime:
                 "calculate_case",
                 "commercial_model",
                 "commercial_tool",
+                "growth_model",
+                "growth_tool",
                 "retain_result",
             ):
                 self.worker.add_activity(getattr(self.activities, name))

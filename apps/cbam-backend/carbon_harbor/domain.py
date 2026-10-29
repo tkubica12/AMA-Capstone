@@ -533,4 +533,14 @@ def fold(state: dict | None, event: dict) -> dict:
         return {**state, **data}
     if kind in ("CommercialReviewRequested", "CommercialHumanApproved"):
         return {**state, "reviewRequested" if kind == "CommercialReviewRequested" else "humanApproval": data}
+    if kind in ("GrowthStarted", "GrowthOfferPrepared"):
+        return data
+    if kind in (
+        "GrowthCatalogSaved",
+        "GrowthConcluded",
+        "GrowthStopped",
+        "GrowthOfferSubmitted",
+        "GrowthOfferApproved",
+    ):
+        return {**state, **data}
     raise DomainError("UNKNOWN_EVENT", f"Cannot replay unknown event {kind}.")

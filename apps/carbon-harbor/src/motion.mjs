@@ -1,16 +1,31 @@
 export const eased = t => t * t * (3 - 2 * t);
-export function presentationCameraPose(base, time) {
-  if (!Number.isFinite(time) || time < 0) throw new RangeError('Presentation camera time must be finite and nonnegative');
-  const [x, y, z] = base.position.map((value, index) => value - base.target[index]);
-  const phase = time * Math.PI * 2 / 96, angle = Math.sin(phase) * .55;
+export const PRESENTATION_SETTLE_SECONDS = 5.5;
+// Beta(2,6) CDF: brisk launch (peak speed at 1/6), long glide, zero speed and acceleration at rest.
+export function settleProgress(seconds, duration = PRESENTATION_SETTLE_SECONDS) {
+  if (!Number.isFinite(seconds) || seconds < 0) throw new RangeError('Presentation settle time must be finite and nonnegative');
+  if (!Number.isFinite(duration) || duration <= 0) throw new RangeError('Presentation settle duration must be positive');
+  const u = Math.min(1, seconds / duration), v = 1 - u;
+  return u >= 1 ? 1 : 1 - v ** 7 - 7 * u * v ** 6;
+}
+const orbit = pose => {
+  const [x, y, z] = pose.position.map((value, index) => value - pose.target[index]), radius = Math.hypot(x, y, z);
+  if (radius === 0) throw new Error('Camera position must differ from its target');
+  return { radius, phi: Math.acos(Math.max(-1, Math.min(1, y / radius))), theta: Math.atan2(x, z) };
+};
+// One continuous move from wherever the camera is into the scene's resting shot.
+export function presentationSettlePose(from, to, seconds, duration = PRESENTATION_SETTLE_SECONDS) {
+  const s = settleProgress(seconds, duration);
+  if (s >= 1) return structuredClone(to);
+  const a = orbit(from), b = orbit(to), mix = (x, y) => x + (y - x) * s;
+  const target = from.target.map((value, index) => mix(value, to.target[index]));
+  const hop = Math.hypot(...to.target.map((value, index) => value - from.target[index]));
+  const theta = a.theta + Math.atan2(Math.sin(b.theta - a.theta), Math.cos(b.theta - a.theta)) * s;
+  const radius = a.radius * (b.radius / a.radius) ** s + hop * .45 * 4 * s * (1 - s);
+  const phi = mix(a.phi, b.phi), horizontal = radius * Math.sin(phi);
   return {
-    position: [
-      base.target[0] + x * Math.cos(angle) + z * Math.sin(angle),
-      base.target[1] + y * (1 + Math.sin(phase) * .14),
-      base.target[2] + z * Math.cos(angle) - x * Math.sin(angle),
-    ],
-    target: [...base.target],
-    zoom: base.zoom * (1 - .08 * (1 - Math.cos(phase))),
+    position: [target[0] + horizontal * Math.sin(theta), target[1] + radius * Math.cos(phi), target[2] + horizontal * Math.cos(theta)],
+    target,
+    zoom: mix(from.zoom, to.zoom),
   };
 }
 export function previewCameraMotion(time, harbor = false, baseTheta = harbor ? -.55 : -.9) {

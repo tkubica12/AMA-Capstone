@@ -335,9 +335,13 @@ def validate_extraction(
         "fields": fields,
         "documentHash": document["digest"],
         "extractor": (
-            "XLSX parser + Foundry" if document["type"] == "xlsx" else "Document Intelligence + Foundry"
+            "XLSX parser + Foundry"
+            if document["type"] == "xlsx"
+            else "Document Intelligence + Foundry"
+            if opened.get("documentPages")
+            else "Local PDF text + Foundry"
         )
-        if mode == "azure"
+        if model
         else "Local PDF text / XLSX parser; no LLM claim",
         "usage": {
             "model": (model or {}).get("usage"),

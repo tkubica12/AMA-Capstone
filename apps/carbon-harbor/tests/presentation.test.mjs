@@ -2,24 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Business } from '../src/business.mjs';
 import { WORKSPACES } from '../src/model.mjs';
-import { PRESENTATION_SCENES, PresentationSession, presentationReport, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop } from '../src/presentation.mjs';
+import { PRESENTATION_SCENES, PresentationSession, presentationReport, presentationValue, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop } from '../src/presentation.mjs';
 import { PRESENTATION_ARCHITECTURE, renderArchitectureSvg } from '../src/presentation-architecture.mjs';
-import { presentationCameraPose } from '../src/motion.mjs';
+import { settleProgress, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } from '../src/motion.mjs';
+import { portfolioFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE } from '../src/presentation-figures.mjs';
 
 const scene = id => PRESENTATION_SCENES.find(item => item.id === id);
-function businessFixture() {
+const shipment = (id, extra = {}) => ({ shipment: { id, mass: '1000', massUnit: 't', customs: { revision: 1 } }, status: 'Ready', inputRevision: 3,
+  document: { name: `${id}.pdf`, digest: `source-${id}` }, reconciliation: { status: 'Matched' }, evidence: { facts: { indirect: '0.08' }, fields: [] },
+  calculation: { inputHash: `input-${id}`, exposureEUR: '100.00' }, ...extra });
+function businessFixture({ role = 'operator', mode = 'local' } = {}) {
   const state = { mode: 'work', workspace: 'Trade', selectedId: 'shipment-034' };
   const business = new Business({ state: () => state, render() {}, notify() {}, detail() {}, select() {} });
-  business.config = { mode: 'local' }; business.selected = 'SHP-034';
-  business.principal = { roles: ['importer-a.operator'] };
+  business.config = { mode }; business.selected = 'SHP-034'; business.role = role;
+  business.principal = { roles: ['importer-a.operator', `importer-a.${role}`] };
   business.snapshot = {
     ruleset: 'synthetic-v1', insights: { ledger: { completeTotalEUR: null } },
-    shipments: [{ shipment: { id: 'SHP-034' }, status: 'Ready', inputRevision: 3,
-      document: { name: 'retained.xlsx', digest: 'source-v1' }, reconciliation: { status: 'Matched' },
-      calculation: { inputHash: 'input-v1' } }],
-    declaration: { revision: 1, status: 'Draft', artifact: { digest: 'artifact-v1', ruleset: 'synthetic-v1',
-      lines: [{ id: 'SHP-034', inputRevision: 3, sourceHash: 'source-v1', result: { inputHash: 'input-v1' } }] } },
+    shipments: [shipment('SHP-034', { evidence: { facts: { indirect: '0.09' }, fields: [{ name: 'indirect', value: '0.09', anchor: 'Evidence!B9' }] } })],
+    declaration: { revision: 1, status: 'Draft', artifact: { digest: 'artifact-v1', ruleset: 'synthetic-v1', financeProposal: { fundingEUR: '100.00' },
+      lines: [{ id: 'SHP-034', inputRevision: 3, sourceHash: 'source-SHP-034', result: { inputHash: 'input-SHP-034' } }] } },
   };
+  business.growth.snapshot = { catalog: null, supply: [], runs: [], offers: [] };
   business.command = () => assert.fail('Guidance must not invoke a business command.');
   business.request = () => assert.fail('Guidance must not issue API requests.');
   return { business, state, get: id => {
@@ -28,36 +31,40 @@ function businessFixture() {
   } };
 }
 
-test('approved opening, guided roles, architecture and close form one stable sequence', () => {
+test('opening, role-based demo, results, growth, architecture and close form one stable sequence', () => {
   const ids = PRESENTATION_SCENES.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual(ids.slice(0, 4), ['opening', 'economics', 'foundation', 'outcome']);
-  assert.ok(ids.indexOf('source') < ids.indexOf('funding'));
-  assert.ok(ids.indexOf('receipt') < ids.indexOf('order'));
-  assert.ok(ids.indexOf('recommendation') < ids.indexOf('mechanisms'));
+  assert.deepEqual(ids.slice(0, 4), ['opening', 'economics', 'foundation', 'cast']);
+  assert.deepEqual(ids.slice(4, 13), ['arrive', 'gap', 'repair', 'customs', 'verified', 'draft', 'funding', 'sign', 'file']);
+  assert.deepEqual(ids.slice(13, 16), ['results', 'business-case', 'next-level']);
+  assert.deepEqual(ids.slice(16, 22), ['radar', 'scan', 'opportunities', 'offer', 'offer-approval', 'growth-result']);
   assert.deepEqual(ids.slice(-12), ['mechanisms', 'history', 'ledger', 'extension', 'agent-runtime',
     'paid-io', 'scaling', 'resilience', 'azure-data', 'azure', 'proof', 'decision']);
   for (const item of PRESENTATION_SCENES) {
     assert.ok(Object.isFrozen(item));
     assert.ok(item.note && item.title);
-    if (item.kind === 'live') assert.ok(item.cue && item.workspace);
+    if (item.kind === 'live') assert.ok(item.cue && item.workspace && item.role && WORKSPACES.includes(item.workspace));
     else {
       const html = renderPresentationScene(item);
       assert.match(html, /presentation-heading/);
+      assert.match(html, /Synthetic pilot data/);
       assert.doesNotMatch(html, /presentation-notes|Presenter notes|assumptions and boundaries/);
       assert.doesNotMatch(html, /data-business=|data-action="(?:file|finance-review)"/);
     }
   }
-  assert.match(renderPresentationScene(scene('economics')), /Assignment hypotheses and targets, not achieved savings or ROI/);
+  const roles = PRESENTATION_SCENES.filter(item => item.kind === 'live').map(item => item.role);
+  assert.deepEqual([...new Set(roles)], ['operator', 'finance', 'declarant', 'commercial', 'finance'].filter((role, index, all) => all.indexOf(role) === index));
+  assert.match(renderPresentationScene(scene('cast')), /Mariana Silva.*Sofia Costa.*Miguel Santos.*Inês Ferreira/s);
+  assert.match(renderPresentationScene(scene('economics')), /Figures from your brief/);
   assert.doesNotMatch(renderPresentationScene(scene('opening')), /CEO|CFO|CTO/);
 });
 
-test('each presentation scene uses actual atlas presets or an anchored port without mutating selection', () => {
+test('every scene has a distinct resting shot from its predecessor without mutating the atlas', () => {
   const source = { cameraConventions: { presets: {
     overview: { position: [8, 68, 66], target: [3, 0, -1], zoom: 1 },
     'reverse-network': { position: [-35, 54, -48], target: [3, 0, -1], zoom: 1 },
   } } };
-  const original = structuredClone(source), poses = new Set();
+  const original = structuredClone(source), poses = [];
   for (const step of PRESENTATION_SCENES) {
     const backdrop = presentationBackdrop(step, source, id => {
       assert.match(id, /^port-(sines|ain-sokhna|barcelona|odesa|tangier)$/);
@@ -65,40 +72,70 @@ test('each presentation scene uses actual atlas presets or an anchored port with
     });
     assert.equal(backdrop.id, step.id);
     assert.ok(backdrop.label);
-    assert.ok(backdrop.pose.position.every(Number.isFinite));
-    poses.add(JSON.stringify(backdrop.pose));
+    assert.ok([...backdrop.pose.position, ...backdrop.pose.target, backdrop.pose.zoom].every(Number.isFinite));
+    poses.push(JSON.stringify(backdrop.pose));
   }
-  assert.ok(poses.size >= 6);
+  for (let index = 1; index < poses.length; index++)
+    assert.notEqual(poses[index], poses[index - 1], `${PRESENTATION_SCENES[index].id} must move away from the previous shot`);
+  assert.ok(new Set(poses).size >= 20);
   assert.deepEqual(source, original);
 });
 
-test('the cinematic presentation camera slows its pace without losing its arc or loop continuity', () => {
-  const base = { position: [10, 12, 18], target: [0, 0, 0], zoom: 1.2 };
-  const original = structuredClone(base);
-  assert.deepEqual(presentationCameraPose(base, 0), base);
-  assert.notDeepEqual(presentationCameraPose(base, 3), base);
-  const atFiveSeconds = presentationCameraPose(base, 5);
-  const yaw = pose => Math.atan2(pose.position[0] - pose.target[0], pose.position[2] - pose.target[2]);
-  const travel = Math.abs(yaw(atFiveSeconds) - yaw(base));
-  assert.ok(travel > .17 && travel < .19, 'About 10 degrees in five seconds, calmer than the previous 15 degrees.');
-  for (const [time, direction] of [[24, 1], [72, -1]]) {
-    const pose = presentationCameraPose(base, time);
-    assert.ok(Math.abs(yaw(pose) - yaw(base) - direction * .55) < 1e-9, 'Preserve the full cinematic arc.');
-    assert.ok(Math.abs(pose.position[1] - base.position[1] * (1 + direction * .14)) < 1e-9);
+test('scene motion launches briskly, decelerates smoothly and stops at the resting shot', () => {
+  assert.equal(settleProgress(0), 0);
+  assert.equal(settleProgress(PRESENTATION_SETTLE_SECONDS), 1);
+  assert.equal(settleProgress(PRESENTATION_SETTLE_SECONDS * 3), 1);
+  assert.throws(() => settleProgress(NaN), /finite/);
+  const step = PRESENTATION_SETTLE_SECONDS / 600, speeds = [];
+  for (let time = 0; time < PRESENTATION_SETTLE_SECONDS; time += step) speeds.push((settleProgress(time + step) - settleProgress(time)) / step);
+  assert.ok(speeds.every((speed, index) => speed >= 0 && (index === 0 || Math.abs(speed - speeds[index - 1]) < .02)), 'Monotone and smooth');
+  const peak = speeds.indexOf(Math.max(...speeds)) * step;
+  assert.ok(peak > .3 && peak < PRESENTATION_SETTLE_SECONDS * .25, 'Peak speed early in the scene');
+  assert.ok(settleProgress(PRESENTATION_SETTLE_SECONDS * .5) > .9, 'Most travel happens in the first half');
+  assert.ok(speeds.at(-1) < 1e-6, 'Arrives at rest');
+  const from = { position: [60, 40, 70], target: [0, 0, 0], zoom: 1 }, to = { position: [32, 9, 14], target: [30, .2, 10], zoom: 1.1 };
+  const original = structuredClone([from, to]);
+  const start = presentationSettlePose(from, to, 0);
+  assert.ok(Math.hypot(...start.position.map((value, index) => value - from.position[index])) < 1e-9);
+  assert.deepEqual(presentationSettlePose(from, to, PRESENTATION_SETTLE_SECONDS), to);
+  let previous = start;
+  for (let time = 1 / 60; time <= PRESENTATION_SETTLE_SECONDS; time += 1 / 60) {
+    const pose = presentationSettlePose(from, to, time);
+    assert.ok(Math.hypot(...pose.position.map((value, index) => value - previous.position[index])) < 1.5, 'No jump between frames');
+    previous = pose;
   }
-  assert.ok(Math.abs(presentationCameraPose(base, 48).zoom - base.zoom * .84) < 1e-9);
-  for (let time = 0; time <= 192; time += .25) {
-    const pose = presentationCameraPose(base, time), next = presentationCameraPose(base, time + 1 / 30);
-    assert.deepEqual(pose.target, base.target);
-    assert.ok(Math.abs(pose.position[1] - base.position[1]) <= base.position[1] * .14 + 1e-9);
-    assert.ok(pose.zoom <= base.zoom && pose.zoom >= base.zoom * .84 - 1e-9);
-    assert.ok(Math.hypot(...pose.position.map((value, index) => value - next.position[index])) < .03,
-      'Cinematic travel must not jump between successive frames.');
-  }
-  const end = presentationCameraPose(base, 96);
-  assert.ok(Math.hypot(...end.position.map((value, index) => value - base.position[index])) < 1e-9);
-  assert.deepEqual(base, original);
-  assert.throws(() => presentationCameraPose(base, NaN), /finite/);
+  const middle = presentationSettlePose(from, to, 1.2);
+  assert.ok(Math.hypot(...middle.position.map((v, i) => v - middle.target[i])) > 20, 'Long hops lift the camera mid-flight');
+  assert.deepEqual([from, to], original);
+});
+
+test('live figures come from persisted read-back and stated assumptions', () => {
+  assert.equal(portfolioFigures({ shipments: [] }), null);
+  const snapshot = { declaration: { status: 'FiledSimulated' }, shipments: [
+    shipment('SHP-001', { calculation: { exposureEUR: '40.00' }, comparison: { default: { exposureEUR: '100.00' } }, evidence: { facts: {}, verification: {} } }),
+    shipment('SHP-002', { calculation: { exposureEUR: '50.00' }, shipment: { id: 'SHP-002', mass: '3000', massUnit: 't', customs: { revision: 2 } }, document: { name: 'SHP-002-clean.xlsx' } }),
+  ] };
+  const figures = portfolioFigures(snapshot);
+  assert.equal(figures.baselineEUR, 150); assert.equal(figures.achievedEUR, 90); assert.equal(figures.savingEUR, 60);
+  assert.equal(figures.verified, 1); assert.equal(figures.verifiedTonnes, 1000); assert.equal(figures.tonnes, 4000);
+  assert.ok(Math.abs(figures.unitReduction - .6) < 1e-12);
+  assert.equal(figures.resolved, 2); assert.equal(figures.filed, true);
+  const effort = effortEstimate(6, 2);
+  assert.ok(effort.manualHours > effort.assistedHours && effort.reduction > .7 && effort.reduction < .9);
+  const plan = businessCase(.6);
+  assert.equal(plan.measured, true);
+  assert.equal(plan.year1SavingsEUR, BUSINESS_CASE.annualDefaultExposureEUR * BUSINESS_CASE.coverage.year1 * .6);
+  assert.ok(plan.year1NetEUR > 0 && plan.paybackMonths > 0 && plan.paybackMonths < 12);
+  assert.equal(businessCase(null).reduction, BUSINESS_CASE.referenceReduction);
+  assert.equal(growthFigures({ runs: [] }), null);
+  assert.deepEqual(growthFigures({ offers: [{ status: 'Approved' }], runs: [{ id: 'r', artifact: { opportunities: [{}, {}], declined: [{}], needsFacts: [],
+    totals: { revenueEUR: '1000.00', marginEUR: '100.00' } } }] }), { runId: 'r', opportunities: 2, declined: 1, needsFacts: 0, revenueEUR: 1000, marginEUR: 100, approvedOffers: 1 });
+  const { business } = businessFixture();
+  business.snapshot = snapshot;
+  assert.match(renderPresentationScene(scene('results'), business), /CBAM cost -40%/);
+  assert.match(renderPresentationScene(scene('business-case'), business), /Reduction measured in this run/);
+  assert.match(renderPresentationScene(scene('results')), /Not measured yet/);
+  assert.match(presentationValue(scene('verified'), business), /EUR 150 on defaults, EUR 90 verified/);
 });
 
 test('technical diagrams connect real responsibilities and describe benefits and limitations', () => {
@@ -167,129 +204,128 @@ test('technical narrative leads with principles and keeps Azure products at the 
   assert.match(scene('resilience').note, /not.*production availability guarantee|not proof of uninterrupted service/i);
 });
 
-test('live guidance is read-only and distinguishes retained state from a new repair', () => {
-  const { business, get } = businessFixture(), before = structuredClone(business.snapshot);
-  assert.equal(get('exception').status, 'recorded');
-  assert.match(get('exception').text, /already Ready/);
-  assert.match(get('exception').cue, /no new repair/);
-  assert.match(get('source').text, /retained.xlsx/);
-  assert.match(get('reconciliation').text, /currently matched/);
-  assert.equal(get('impact').status, 'observed');
-  assert.deepEqual(business.snapshot, before);
-  business.snapshot.shipments[0].status = 'NeedsReview';
-  business.snapshot.shipments[0].exception = { message: 'Missing indirect evidence.' };
-  assert.equal(get('exception').status, 'observed');
-  assert.match(get('exception').text, /Missing indirect/);
-});
 
-test('missing connection, login, fixture or commercial integration never substitutes proof', () => {
-  const { business, state, get } = businessFixture();
-  assert.equal(presentationReport(scene('source'), null, state, WORKSPACES).status, 'unavailable');
-  const principal = business.principal; business.principal = null;
-  assert.match(get('source').label, /Sign-in/);
-  business.principal = principal; business.snapshot.shipments = [];
-  assert.equal(get('source').status, 'unavailable');
-  assert.match(get('source').text, /no other shipment is substituted/);
-  assert.equal(get('order').status, 'attention');
-  assert.match(get('order').text, /read-back has not loaded/);
-});
-
-test('source repair needs an extracted required fact and its actual anchor, not an upload click', () => {
-  const { business, get } = businessFixture(), item = business.snapshot.shipments[0];
-  assert.equal(get('repair').status, 'attention');
-  item.status = 'EvidenceQueued';
-  assert.equal(get('repair').status, 'pending');
-  item.status = 'NeedsReview'; item.evidence = { facts: { indirect: '0.09' }, fields: [] };
-  assert.equal(get('repair').status, 'attention');
-  item.evidence.fields = [{ name: 'indirect', value: '0.09', anchor: 'Evidence!A9:B9' }];
-  assert.equal(get('repair').status, 'recorded');
-  assert.match(get('repair').text, /Customs matching and approvals remain separate/);
-  assert.doesNotMatch(renderPresentationGuide(scene('repair'), get('repair'), business), /Get corrected synthetic/);
-});
-
-test('another selected entity and navigation away remain explicit rather than borrowing evidence', () => {
-  const { business, state } = businessFixture();
-  state.workspace = 'Finance';
-  assert.match(presentationReport(scene('source'), business, state, WORKSPACES).label, /Outside/);
-  state.workspace = 'Evidence';
-  business.snapshot.shipments.push({ shipment: { id: 'SHP-026' } });
-  business.selected = 'SHP-026';
-  assert.match(presentationReport(scene('source'), business, state, WORKSPACES).label, /Another import/);
-});
-
-test('real role and exact-revision read-back govern funding and declarant guidance', () => {
-  const { business, get } = businessFixture();
-  assert.equal(get('funding').status, 'attention');
-  assert.match(get('funding').text, /lacks.*Finance role/);
-  business.principal.roles = ['importer-b.finance'];
-  assert.equal(get('funding').status, 'attention');
-  business.principal.roles = ['importer-a.finance'];
+test('the next person is handed over, never silently switched by navigation', () => {
+  const { business, get } = businessFixture({ role: 'operator' });
+  const result = get('funding');
+  assert.equal(result.status, 'handoff');
+  assert.match(result.label, /Sofia Costa/);
+  const html = renderPresentationGuide(scene('funding'), result, business);
+  assert.match(html, /Hand over to Sofia Costa/);
+  assert.match(html, /data-business="role-finance"/);
+  business.role = 'finance';
   assert.equal(get('funding').status, 'observed');
   assert.match(get('funding').target, /data-business="finance"/);
-  business.snapshot.declaration.finance = { digest: 'artifact-v1' };
-  assert.equal(get('funding').status, 'recorded');
-  assert.equal(get('declarant').status, 'attention');
-  business.principal.roles = ['importer-a.declarant'];
-  assert.match(get('declarant').target, /data-business="approve"/);
-  business.snapshot.declaration.approval = { digest: 'artifact-v1' };
-  assert.equal(get('declarant').status, 'recorded');
-  business.snapshot.shipments[0].inputRevision++;
-  assert.equal(get('funding').status, 'attention');
-  assert.equal(get('declarant').status, 'attention');
+  const azure = businessFixture({ role: 'operator', mode: 'azure' });
+  assert.equal(azure.get('funding').status, 'attention');
+  assert.match(azure.get('funding').label, /Finance role required/);
+  assert.doesNotMatch(renderPresentationGuide(scene('funding'), azure.get('funding'), azure.business), /data-business="role-/);
 });
 
-test('receipt guidance never treats pending, unknown or stale artifacts as current filing proof', () => {
-  const { business, get } = businessFixture(), declaration = business.snapshot.declaration;
-  assert.equal(get('receipt').status, 'attention');
-  declaration.finance = declaration.approval = { digest: 'artifact-v1' };
-  business.principal.roles = ['importer-a.declarant'];
-  assert.match(get('receipt').target, /data-business="file"/);
-  for (const status of ['Dispatching', 'OutcomeUnknown']) {
-    declaration.status = status;
-    assert.equal(get('receipt').status, 'pending');
-    assert.match(get('receipt').text, /Do not submit again/);
+test('compliance guidance reads persisted state and stays read-only', () => {
+  const { business, get } = businessFixture(), before = structuredClone(business.snapshot);
+  assert.equal(get('gap').status, 'recorded');
+  assert.match(get('gap').text, /already has its corrected source/);
+  assert.equal(get('repair').status, 'recorded');
+  assert.equal(get('customs').status, 'recorded');
+  assert.equal(get('draft').status, 'recorded');
+  assert.deepEqual(business.snapshot, before);
+  const item = business.snapshot.shipments[0];
+  item.status = 'NeedsReview'; item.evidence = null; item.exception = { message: 'Missing critical field indirect.' };
+  assert.equal(get('gap').status, 'observed');
+  assert.match(get('gap').text, /Missing critical field indirect/);
+  assert.equal(get('repair').status, 'attention');
+  assert.match(get('repair').target, /business-upload/);
+  item.status = 'EvidenceQueued';
+  assert.equal(get('repair').status, 'pending');
+  business.snapshot.shipments = [];
+  assert.match(get('arrive').target, /data-business="seed"/);
+  assert.match(get('gap').text, /not loaded yet/);
+});
+
+test('verified-data step targets the received reports and reports the saving once attached', () => {
+  const { business, get } = businessFixture();
+  business.snapshot.shipments = ['SHP-026', 'SHP-031', 'SHP-034', 'SHP-040'].map(id => shipment(id));
+  assert.equal(get('verified').status, 'attention');
+  assert.match(get('verified').target, /verify-received/);
+  for (const row of business.snapshot.shipments) {
+    row.evidence.verification = {}; row.comparison = { default: { exposureEUR: '300.00' } };
   }
-  declaration.status = 'FiledSimulated';
-  declaration.receipt = { digest: 'wrong-artifact', id: 'SIMULATED-1' };
-  assert.notEqual(get('receipt').status, 'recorded');
-  declaration.receipt.digest = 'artifact-v1';
-  assert.equal(get('receipt').status, 'recorded');
-  assert.match(get('receipt').target, /data-business="export"/);
+  assert.equal(get('verified').status, 'recorded');
+  assert.match(get('verified').text, /EUR 1k on default values, EUR 400 verified/);
+});
+
+test('missing connection, login or workspace never substitutes proof', () => {
+  const { business, state, get } = businessFixture();
+  assert.equal(presentationReport(scene('gap'), null, state, WORKSPACES).status, 'unavailable');
+  const principal = business.principal; business.principal = null;
+  assert.match(get('gap').label, /Sign-in/);
+  business.principal = principal;
+  state.workspace = 'Finance';
+  assert.match(presentationReport(scene('gap'), business, state, WORKSPACES).label, /Outside/);
+  assert.equal(presentationReport(scene('radar'), business, { ...state, workspace: 'Growth' }, WORKSPACES.filter(item => item !== 'Growth')).status, 'unavailable');
+});
+
+test('approvals and filing guidance follow exact-revision read-back', () => {
+  const { business, get } = businessFixture({ role: 'finance' });
+  business.snapshot.declaration.finance = { digest: 'artifact-v1' };
+  assert.equal(get('funding').status, 'recorded');
+  business.role = 'declarant';
+  assert.match(get('sign').target, /data-business="approve"/);
+  business.snapshot.declaration.approval = { digest: 'artifact-v1' };
+  assert.equal(get('sign').status, 'recorded');
+  assert.match(get('file').target, /data-business="file"/);
+  for (const status of ['Dispatching', 'OutcomeUnknown']) {
+    business.snapshot.declaration.status = status;
+    assert.equal(get('file').status, 'pending');
+  }
+  business.snapshot.declaration.status = 'FiledSimulated';
+  business.snapshot.declaration.receipt = { digest: 'artifact-v1', id: 'SIMULATED-1' };
+  assert.equal(get('file').status, 'recorded');
+  assert.match(get('file').target, /data-business="export"/);
   business.snapshot.shipments[0].inputRevision++;
-  assert.equal(get('receipt').status, 'attention');
-  assert.match(get('receipt').text, /historical receipt/);
+  assert.equal(get('file').status, 'attention');
+  assert.equal(get('sign').status, 'attention');
+});
+
+test('growth guidance uses only the radar read-back and never starts a scan by itself', () => {
+  const { business, get } = businessFixture({ role: 'commercial' });
+  business.growth.snapshot = null;
+  assert.equal(get('radar').label, 'Loading');
+  business.growth.snapshot = { catalog: null, supply: [], runs: [], offers: [] };
+  assert.match(get('radar').target, /growth-seed/);
+  business.growth.snapshot.catalog = { signals: [{}, {}], revision: 1 };
+  assert.match(get('radar').target, /growth-scan/);
+  const run = { id: 'r1', status: 'Scanning', turns: 2, toolCalls: 9, progress: { toolCalls: 9 }, artifact: null };
+  business.growth.snapshot.runs = [run];
+  assert.equal(get('scan').status, 'pending');
+  assert.match(get('scan').text, /9 tool calls/);
+  assert.equal(get('opportunities').status, 'pending');
+  Object.assign(run, { status: 'Concluded', artifact: { opportunities: [{ id: 'OPP-1' }], declined: [{}], needsFacts: [{}], totals: { revenueEUR: '10.00', marginEUR: '2.00' } } });
+  assert.equal(get('opportunities').status, 'observed');
+  assert.match(get('offer').target, /growth-offer/);
+  business.growth.snapshot.offers = [{ id: 'OFR-1', status: 'Draft', customer: 'Demo X', tonnes: '10', pricePerTonneEUR: '1.00', totalEUR: '10.00', internal: { marginEUR: '2.00' } }];
+  assert.match(get('offer').target, /growth-submit/);
+  business.growth.snapshot.offers[0].status = 'Submitted';
+  assert.equal(get('offer-approval').status, 'handoff');
+  business.role = 'finance';
+  assert.match(get('offer-approval').target, /growth-approve/);
+  business.growth.snapshot.offers[0].status = 'Approved';
+  assert.equal(get('offer-approval').status, 'recorded');
+  assert.match(get('offer-approval').text, /nothing was sent/);
 });
 
 test('in-flight actions and actual errors stay visible, without click-based completion', () => {
   const { business, get } = businessFixture();
   business.busy = true;
-  assert.equal(get('source').status, 'pending');
+  assert.equal(get('gap').status, 'pending');
   business.busy = false; business.feedback = { kind: 'error', message: 'Read-back unavailable; do not retry blindly.' };
-  assert.equal(get('source').status, 'attention');
-  assert.match(get('source').text, /Read-back unavailable/);
-});
-
-test('commercial guidance uses only the supplied read-back and does not start investigations', () => {
-  const { business, state } = businessFixture(); state.workspace = 'Commercial';
-  const workspaces = [...WORKSPACES, 'Commercial'];
-  assert.equal(presentationReport(scene('order'), business, state, workspaces).status, 'attention');
-  business.commercial = { snapshot: { catalog: {}, cases: [], runs: [] } };
-  for (const id of ['order', 'investigation', 'recommendation']) {
-    const result = presentationReport(scene(id), business, state, workspaces);
-    assert.equal(result.status, 'attention');
-    assert.equal(result.label, 'Commercial inputs not loaded');
-    assert.match(result.target, /commercial-seed/);
-  }
-  business.commercial.snapshot.catalog.order = { goal: 'Explicit synthetic order' };
-  assert.match(presentationReport(scene('order'), business, state, workspaces).target, /data-commercial-field="goal"/);
-  assert.match(presentationReport(scene('investigation'), business, state, workspaces).target, /commercial-start/);
-  business.commercial.snapshot.runs.push({ id: 'retained-run' });
-  assert.match(presentationReport(scene('investigation'), business, state, workspaces).target, /commercial-select/);
-  assert.match(presentationReport(scene('recommendation'), business, state, workspaces).text, /does not infer run success/);
+  assert.equal(get('gap').status, 'attention');
+  assert.match(get('gap').text, /Read-back unavailable/);
 });
 
 test('navigation captures once, changes only scenes and restores the original work context', () => {
-  const original = { selected: 'SHP-026', camera: [1, 2, 3], role: 'not part of captured authentication' };
+  const original = { selected: 'SHP-026', camera: [1, 2, 3] };
   const visits = []; let captures = 0, restored, busy = false;
   const session = new PresentationSession({
     capture: () => { captures++; return structuredClone(original); },
@@ -298,33 +334,33 @@ test('navigation captures once, changes only scenes and restores the original wo
   session.start(); session.start();
   assert.equal(captures, 1);
   session.step(1); assert.equal(session.scene.id, 'economics');
-  session.go('source'); session.step(1, true);
-  assert.deepEqual([...session.skipped], ['source']);
-  session.step(-1); assert.equal(session.scene.id, 'source');
+  session.go('gap'); session.step(1, true);
+  assert.deepEqual([...session.skipped], ['gap']);
+  session.step(-1); assert.equal(session.scene.id, 'gap');
   assert.throws(() => session.go('invented'), /Unknown/);
   busy = true;
   for (const navigate of [() => session.go('opening'), () => session.step(1), () => session.exit()])
     assert.throws(navigate, /current action/);
-  assert.equal(session.scene.id, 'source');
   busy = false; session.exit();
   assert.deepEqual(restored, original);
   assert.equal(session.active, false);
-  assert.equal(session.context, null);
   session.start(); assert.equal(captures, 2);
-  assert.equal(session.scene.id, 'source', 'Re-entry preserves the narrative position, not a forced replay.');
+  assert.equal(session.scene.id, 'gap', 'Re-entry preserves the narrative position.');
   session.go('decision'); session.step(1);
   assert.equal(session.scene.id, 'decision');
 });
 
-test('guide escapes backend text and displays unavailable steps as explicit skips', () => {
+test('guide escapes backend text and offers explicit skips for blocked live steps', () => {
   const { business, get } = businessFixture();
   business.feedback = { kind: 'error', message: '<img src=x onerror=alert(1)>' };
-  const result = get('source'), html = renderPresentationGuide(scene('source'), result, business);
+  const result = get('gap'), html = renderPresentationGuide(scene('gap'), result, business);
   assert.match(html, /&lt;img/);
   assert.doesNotMatch(html, /<img/);
-  assert.match(html, /Local synthetic demo/);
-  const controls = renderPresentationControls({ scene: scene('source'), skipped: new Set(['outcome']) }, result, true);
+  assert.match(html, /Local demo people/);
+  const controls = renderPresentationControls({ scene: scene('gap'), skipped: new Set(['arrive']) }, result, true);
   assert.match(controls, /1 skipped/);
   assert.match(controls, /data-presentation="skip" disabled/);
   assert.doesNotMatch(controls, /data-business=|data-presentation="next"/);
+  const handoff = renderPresentationControls({ scene: scene('funding'), skipped: new Set() }, { status: 'handoff' });
+  assert.match(handoff, /data-presentation="skip"/);
 });

@@ -43,7 +43,8 @@ class Auth:
     def session(self, role: str, scope: str) -> str:
         require(self.config.mode == "local", "LOCAL_ONLY", "Synthetic sessions are disabled in Azure.", 403)
         require(
-            role in ("operator", "finance", "declarant") and scope in ("importer-a", "importer-b"),
+            role in ("operator", "finance", "declarant", "commercial")
+            and scope in ("importer-a", "importer-b"),
             "INVALID_ROLE",
             "Unknown synthetic identity.",
         )

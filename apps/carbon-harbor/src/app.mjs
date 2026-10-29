@@ -28,7 +28,7 @@ async function loadTerrainDetail() {
 
 const $ = selector => document.querySelector(selector);
 const app = $('#app'), main = $('#main'), dialog = $('#detail');
-const icons = ['◎', '≋', '▥', '▤', '◇', '⌘', '€', '!', '↗', '▦'];
+const icons = ['◎', '≋', '▥', '▤', '◇', '⌘', '€', '!', '↗', '▦', '◈', '⇄'];
 const shortNames = {
   'world-port-angle': '01 / Western ports', 'shipment-tracking-declaration': '02 / Shipment & declaration',
   'finance-same-portfolio': '03 / CFO comparison', 'alerts-financial-priority': '04 / Exception priority',
@@ -109,12 +109,13 @@ function markPresentationTarget() {
 function openWorkspace(workspace) {
   const scenario = scenarioForWorkspace(scenarios, workspace);
   if (scenario) applyView(scenario.id);
-  else if (workspace === 'Trade' || workspace === 'Commercial' && WORKSPACES.includes(workspace)) {
+  else if (workspace === 'Trade' || ['Commercial', 'Growth'].includes(workspace) && WORKSPACES.includes(workspace)) {
     applyView('world-approved-overview'); state.workspace = workspace;
     emit('workspace.open', { workspaceId: workspace }); render();
   } else throw new Error(`No configured view for workspace ${workspace}`);
 }
 function showPresentationScene(step) {
+  if (business?.feedback && business.feedback.kind !== 'error') business.feedback = null;
   const selected = step.shipment ?? business?.selected;
   if (step.kind === 'live') {
     openWorkspace(WORKSPACES.includes(step.workspace) ? step.workspace : 'World');
@@ -165,6 +166,8 @@ function render({ resetTime = false } = {}) {
   const scenario = scenarios.find(item => item.id === state.viewId), spatial = presenting || (business && state.mode === 'work' && state.workspace === 'Trade' ? false : spatialFor(scenario));
   const backdrop = presenting && world.available ? presentationBackdrop(presentation.scene, scene, id => world.portViewAnchor(id)) : null;
   world.setPresentationFlight?.(backdrop);
+  const growthMap = state.workspace === 'Growth' && (!presenting || live) || presenting && ['next-level', 'growth-result'].includes(presentation.scene.id);
+  world.setGrowthOverlay?.(growthMap ? business?.growth?.overlay() ?? null : null);
   document.body.classList.toggle('story-mode', state.mode === 'story');
   document.body.classList.toggle('presentation-mode', presenting && !live);
   document.body.classList.toggle('guided-live', live);
@@ -190,8 +193,8 @@ function render({ resetTime = false } = {}) {
   $('#inspector').dataset.entityId = state.selectedId ?? '';
   markup('#workspace', live && result.status === 'unavailable'
     ? `<section class="presentation-guide-unavailable"><div class="eyebrow">Not demonstrated / no fallback result</div><h1>${escape(result.label)}</h1><p>${escape(result.text)}</p><p class="qualifier">Use the normal account control or explicitly skip this scene. Navigation does not seed data, run a model or approve anything.</p></section>`
-    : business?.workspace(state) ?? (state.workspace === 'Commercial'
-      ? '<section class="card"><h1>Commercial backend unavailable</h1><p>Connect the Python backend to inspect actual offers and investigations. No commercial result is supplied by the view-only framework.</p></section>'
+    : business?.workspace(state) ?? (['Commercial', 'Growth'].includes(state.workspace)
+      ? `<section class="card"><h1>${state.workspace} backend unavailable</h1><p>Connect the Python backend to inspect actual signals, offers and investigations. No result is supplied by the view-only framework.</p></section>`
       : renderWorkspace(scene, state, scenario)));
   markup('#layers', ['trade', 'evidence', 'finance'].map(layer => `<button data-layer="${layer}" aria-pressed="${state.layer === layer}">${layer[0].toUpperCase() + layer.slice(1)}</button>`).join(''));
   markup('#context', presenting ? renderPresentationControls(presentation, result, Boolean(business?.busy || business?.commercial?.busy),
@@ -202,7 +205,7 @@ function render({ resetTime = false } = {}) {
   markup('[data-action="account"]', connectedAccount ? business.accountButton() : 'Demo account');
   $('[data-action="account"]').classList.toggle('account-trigger', Boolean(connectedAccount && business.config?.mode === 'local' && business.principal));
   business?.renderAccount();
-  if (state.mode === 'story') markup('#story', presenting ? renderPresentationScene(presentation.scene) : renderStory(state));
+  if (state.mode === 'story') markup('#story', presenting ? renderPresentationScene(presentation.scene, business) : renderStory(state));
   else if (presenting) markup('#story', '');
   markup('#story-spatial-context', presenting ? '' : renderStoryInstallation(scene, state));
   const storyCanvas = $('#story-spatial-context canvas');
@@ -377,7 +380,7 @@ async function start() {
   state = initialState(scene, scenarios); state.reducedMotion = preference.matches;
   const spatialCallbacks = {
     select, reducedMotion: () => state.reducedMotion,
-    presentationPaused: () => presentationMotionPaused || dialog.open || Boolean(business?.busy || business?.commercial?.busy),
+    presentationPaused: () => presentationMotionPaused,
     cameraChanged: pose => {
       state.camera = pose;
       if (!world?.transition) $('#camera-select').value = Object.entries(scene.cameraConventions.presets).find(([, expected]) => JSON.stringify(expected) === JSON.stringify(pose))?.[0] ?? '';
@@ -538,7 +541,7 @@ async function start() {
       event.preventDefault();
       try {
         if (event.key === 'Escape') presentation.exit();
-        else if (direction === 1 && ['unavailable', 'attention', 'pending'].includes(presentationResult().status)) {
+        else if (direction === 1 && ['unavailable', 'attention', 'pending', 'handoff'].includes(presentationResult().status)) {
           announce('This live step is not demonstrated. Use the explicit Skip live step control to continue without claiming success.');
         } else presentation.step(direction);
       } catch (error) { announce(`Presentation navigation failed: ${error.message}`); }
@@ -560,8 +563,8 @@ async function start() {
       spatialAvailable: world.available, spatialFailure: world.reason ?? null,
       cameraTransition: world.transition ? { started: world.transition.started, target: world.transition.to } : null,
       simulationShipId: world.ship?.userData.entityId ?? null,
-      presentationFlight: world.flight ? { id: world.flight.id, elapsed: world.flight.elapsed, base: world.flight.pose,
-        paused: state.reducedMotion || spatialCallbacks.presentationPaused(), label: world.flight.label } : null,
+      presentationFlight: world.flight ? { id: world.flight.id, elapsed: world.flight.elapsed, settled: world.flight.settled, ambient: world.flight.ambient,
+        base: world.flight.pose, paused: state.reducedMotion || spatialCallbacks.presentationPaused(), label: world.flight.label } : null,
       visibleRouteIds: world.visible && world.routes?.visible ? world.routes.children.filter(route => route.visible).map(route => route.userData.routeId) : [],
       rendererPixelRatio: world.renderer?.getPixelRatio() ?? null, renderCount: world.metrics.renderCount, rafActive: world.metrics.rafActive,
       listenerCount: world.metrics.listeners + listeners.length, rendererDisposed: world.metrics.rendererDisposed,
@@ -606,7 +609,8 @@ async function start() {
       const linked = scene.syntheticFixtures.shipments.find(item => item.displayId === id);
       state.selectedId = linked?.id ?? null; world.setSelection(state.selectedId); render();
     } });
-    window.carbonHarborBusiness = { snapshot: () => structuredClone(business.snapshot), refresh: () => business.refresh() };
+    window.carbonHarborBusiness = { snapshot: () => structuredClone(business.snapshot), growth: () => structuredClone(business.growth?.snapshot ?? null),
+      role: () => business.role, busy: () => business.busy, feedback: () => structuredClone(business.feedback ?? null), refresh: () => business.refresh() };
     try { await business.init(); } catch (error) { business.fail(error); }
   }
 }

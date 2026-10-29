@@ -23,6 +23,11 @@ from .documents import (
     workbook_lines,
 )
 from .domain import DomainError, calculate, digest, now, reconcile, require
+from .growth import RECOVERABLE as GROWTH_RECOVERABLE
+from .growth import TOOLS as GROWTH_TOOLS
+from .growth import ConclusionRejected, progress_tool_entry, progress_update
+from .growth import current_dependencies as growth_dependencies
+from .growth import execute_tool as growth_execute
 from .store import Store, Transaction
 
 LOG = logging.getLogger("carbon_harbor.activities")
@@ -99,6 +104,11 @@ class Activities:
             return run.get("status") in ("Queued", "Investigating") and run[
                 "dependencies"
             ] == commercial_dependencies(transaction.get("commercial/catalog"), transaction.get("rules"))
+        if work["kind"] == "growth_scan":
+            run = transaction.get(f"growth/run/{inputs['runId']}")
+            return run.get("status") in ("Queued", "Investigating") and run[
+                "dependencies"
+            ] == growth_dependencies(transaction)
         shipment = transaction.get(f"shipment/{inputs['shipment']['id']}")
         return bool(
             shipment.get("revision")
@@ -211,7 +221,7 @@ class Activities:
         data = self.documents.read(document)
         if document["type"] == "xlsx":
             return {"lines": workbook_lines(data), "documentPages": None}
-        if self.config.mode == "local":
+        if self.config.mode == "local" and not self.config.document_endpoint:
             return pdf_lines(data)
         endpoint = self.config.document_endpoint.rstrip("/")
         response = self.paid_post(
@@ -277,7 +287,7 @@ class Activities:
         work, opened = envelope["work"], envelope["opened"]
         self.guard(work)
         request = extraction_request(opened["lines"])
-        if self.config.mode == "local":
+        if self.config.mode == "local" and not self.config.foundry_endpoint:
             return {"fields": local_fields(opened["lines"]), "model": None}
         response = self.paid_post(work, "evidence-model", self.model_url(), body=request)
         model = self.valid_model(response, ("stop",))
@@ -385,6 +395,72 @@ class Activities:
                 "No conclusion or external effect was accepted.",
             }
         return {"run": run, "result": result}
+
+    def growth_model(self, context, envelope: dict) -> dict:
+        work = envelope["work"]
+        self.guard(work)
+        require(
+            self.config.foundry_endpoint,
+            "AZURE_MODEL_REQUIRED",
+            "Configure a real Foundry model; no local agent fallback.",
+            503,
+        )
+        request = {
+            "messages": envelope["messages"],
+            "tools": GROWTH_TOOLS,
+            "tool_choice": "auto",
+            "parallel_tool_calls": True,
+            "max_tokens": 4000,
+            "temperature": 0,
+        }
+        require(
+            len(json.dumps(request)) <= 240_000,
+            "GROWTH_CONTEXT_CAP",
+            "Radar context exceeded its cap.",
+        )
+        run_id, turn = work["input"]["runId"], envelope["turn"]
+        self.progress(work, lambda value: progress_update(value, run_id, turn))
+        response = self.paid_post(work, f"growth-turn-{turn}", self.model_url(), body=request)
+        model = self.valid_model(response, ("stop", "tool_calls"))
+        result = {
+            "message": model["choices"][0]["message"],
+            "usage": model.get("usage"),
+            "model": model.get("model"),
+            "requestId": model.get("id"),
+            "observedAt": response["observedAt"],
+        }
+        self.progress(work, lambda value: progress_update(value, run_id, turn, model=result))
+        return result
+
+    def growth_tool(self, context, envelope: dict) -> dict:
+        work = envelope["work"]
+        self.guard(work)
+        run = envelope["run"]
+        try:
+            result = growth_execute(work["input"]["context"], run, envelope["call"], work["scope"])
+        except DomainError as error:
+            if error.code not in GROWTH_RECOVERABLE:
+                raise
+            LOG.warning("growth_tool_rejected code=%s", error.code)
+            result = {
+                "rejected": True,
+                "code": error.code,
+                "message": str(error),
+                **({"problems": error.problems} if isinstance(error, ConclusionRejected) else {}),
+                "next": "Correct every listed problem in one next tool choice using recorded facts within the "
+                "remaining turn/tool budget. No conclusion or external effect was accepted.",
+            }
+        entry = progress_tool_entry(envelope["call"], result)
+        self.progress(
+            work, lambda value: progress_update(value, work["input"]["runId"], envelope["turn"], called=entry)
+        )
+        return {"run": run, "result": result}
+
+    def progress(self, work: dict, update) -> None:
+        try:
+            self.store.progress(work["scope"], f"progress/growth/{work['input']['runId']}", update)
+        except Exception:
+            LOG.exception("growth_progress_not_recorded instance=%s", work["instanceId"])
 
     def retain_result(self, context, envelope: dict) -> dict:
         return self.store.publish_result(envelope["work"], envelope["result"])

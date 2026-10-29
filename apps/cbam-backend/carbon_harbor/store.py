@@ -359,6 +359,39 @@ class Store:
             )
         return {"retained": True, "resultHash": result_hash}
 
+    def progress(self, scope: str, identifier: str, update: Callable[[dict | None], dict]) -> dict:
+        """Upsert non-authoritative execution telemetry; never a business event or routing input."""
+        with self.transaction(scope) as transaction:
+            rows = transaction.query(
+                "SELECT status,body FROM operations WHERE scope=? AND id=?", (scope, identifier)
+            )
+            require(
+                not rows or rows[0]["status"] == "Progress",
+                "OPERATION_STATUS",
+                "Progress telemetry cannot overwrite an operation record.",
+                409,
+            )
+            value = update(json.loads(rows[0]["body"]) if rows else None)
+            if rows:
+                transaction.query(
+                    "UPDATE operations SET body=?,claimed_at=? WHERE scope=? AND id=?",
+                    (canonical(value), now(), scope, identifier),
+                )
+            else:
+                transaction.query(
+                    "INSERT INTO operations(scope,id,input_hash,input_body,status,body,claimed_at,attempts) "
+                    "VALUES(?,?,?,?,'Progress',?,?,1)",
+                    (
+                        scope,
+                        identifier,
+                        digest({"progress": identifier}),
+                        canonical({"progress": identifier}),
+                        canonical(value),
+                        now(),
+                    ),
+                )
+            return value
+
     def finish(self, scope: str, identifier: str, value: Any, status: str = "Completed") -> None:
         require(
             status in ("Completed", "Retryable", "OutcomeUnknown"),

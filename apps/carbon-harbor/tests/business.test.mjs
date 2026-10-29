@@ -22,6 +22,7 @@ function harness(t) {
     state: () => ({ mode: 'work', workspace: 'Declarations' }), select: () => {},
   });
   t.mock.method(business.commercial, 'read', async () => ({ catalog: null, cases: [], runs: [] }));
+  t.mock.method(business.growth, 'read', async () => ({ catalog: null, supply: [], runs: [], offers: [] }));
   business.config = { mode: 'local' };
   business.role = 'operator';
   business.principal = { id: 'synthetic-importer-a-operator', roles: ['importer-a.operator'] };

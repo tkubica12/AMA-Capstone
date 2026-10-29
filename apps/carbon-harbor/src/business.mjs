@@ -1,5 +1,8 @@
 import { escape } from './views.mjs';
 import { CommercialWorkspace } from './commercial.mjs';
+import { GrowthWorkspace } from './growth.mjs';
+import { PERSONAS, PERSONA_ORDER, avatar } from './personas.mjs';
+import { VERIFIER_REPORT_IMPORTS, portfolioFigures, eur, percent } from './presentation-figures.mjs';
 
 const button = (title, action, id = '', disabled = false) => `<button data-business="${action}" data-business-id="${escape(id)}"${disabled ? ' disabled' : ''}>${title}</button>`;
 const amount = value => value == null ? 'Unknown' : `EUR ${Number(value).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -8,20 +11,13 @@ const table = (caption, headings, rows) => `<div class="table-wrap"><table><capt
 const card = (title, body) => `<section class="card"><h2>${escape(title)}</h2>${body}</section>`;
 const b64url = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 const random = () => b64url(crypto.getRandomValues(new Uint8Array(32)));
-const demoPeople = [
-  { role: 'operator', name: 'Mariana Silva', initials: 'MS', title: 'Operations',
-    permissions: 'Review supplier evidence and reconcile imports. Cannot approve funding or file.' },
-  { role: 'finance', name: 'Sofia Costa', initials: 'SC', title: 'Finance',
-    permissions: 'Review exposure and approve funding. Cannot approve or file a declaration.' },
-  { role: 'declarant', name: 'Miguel Santos', initials: 'MS', title: 'Declarant',
-    permissions: 'Approve the exact declaration and file to the mock registry. Cannot approve funding.' },
-];
-const avatar = person => `<span class="demo-avatar demo-avatar-${person.role}" aria-hidden="true">${person.initials}</span>`;
+const demoPeople = PERSONA_ORDER.map(role => PERSONAS[role]);
 const actionFeedback = {
-  seed: ['Registering demo imports...', 'Six synthetic imports registered. Evidence processing continues in the background; SHP-034 needs source and customs repair.'],
+  seed: ['Registering demo imports...', 'Six synthetic imports registered. AI is reading the supplier files; SHP-034 will need a look.'],
   upload: ['Uploading supplier evidence...', 'Evidence retained and queued for extraction. Wait for the import status to update.'],
-  verify: ['Attaching fake verifier evidence...', 'Fake verifier fixture attached. Recalculation is queued; this is not accredited verification.'],
-  clarify: ['Recording mock clarification...', 'Mock supplier clarification recorded. No message was sent.'],
+  verify: ['Attaching verifier evidence...', 'Verifier evidence attached. Recalculation is queued with actual emissions.'],
+  'verify-received': ['Attaching received verification reports...', 'Verification reports attached. Recalculating with verified actual emissions instead of default values.'],
+  clarify: ['Recording the supplier request...', 'Request for the missing value recorded (simulated; no message was sent).'],
   'save-customs': ['Recording customs correction...', 'Customs correction recorded. Recalculation is queued.'],
   prepare: ['Preparing annual draft...', 'Annual draft prepared. Next: Finance must review and approve its funding proposal.'],
   'prepare-replace': ['Preparing replacement draft...', 'Replacement draft prepared. Both approvals must be obtained again.'],
@@ -37,6 +33,7 @@ export class Business {
   constructor({ render, notify, detail, state, select }) {
     Object.assign(this, { render, notify, detail, state, select, importer: 'importer-a', selected: null, snapshot: null, token: null, principal: null, busy: false, refreshGeneration: 0 });
     this.commercial = new CommercialWorkspace(this);
+    this.growth = new GrowthWorkspace(this);
     this.onClick = event => {
       const control = event.target.closest('[data-business]');
       if (!control || control.disabled) return;
@@ -95,24 +92,28 @@ export class Business {
   dispose() { clearInterval(this.timer); document.getElementById('app').removeEventListener('click', this.onClick); document.getElementById('app').removeEventListener('input', this.commercial.onInput); }
   async localRole(role) {
     if (this.config?.mode !== 'local') throw new Error('Demo people are available only in local mode. Entra permissions cannot be selected.');
-    if (!demoPeople.some(person => person.role === role)) throw new Error('Unknown demo person. Choose Operations, Finance or Declarant.');
+    if (!demoPeople.some(person => person.role === role)) throw new Error('Unknown demo person. Choose Operations, Finance, Declarant or Commercial.');
     const result = await this.request('/local-session', { role, importer: this.importer });
     const principal = await this.request('/me', undefined, false, result.token);
-    const [snapshot, commercial] = await Promise.all([
-      this.request('/portfolio', undefined, false, result.token), this.commercial.read(result.token),
+    const [snapshot, commercial, growth] = await Promise.all([
+      this.request('/portfolio', undefined, false, result.token), this.commercial.read(result.token), this.growthRead(result.token),
     ]);
     this.refreshGeneration++;
-    this.token = result.token; this.principal = principal; this.role = role; this.commercial.snapshot = commercial; this.applySnapshot(snapshot);
+    this.token = result.token; this.principal = principal; this.role = role; this.commercial.snapshot = commercial; this.growth.snapshot = growth; this.applySnapshot(snapshot);
+  }
+  async growthRead(token = this.token) {
+    try { this.growthError = null; return await this.growth.read(token); }
+    catch (error) { this.growthError = error.message; return null; }
   }
   async refresh() {
     const generation = ++this.refreshGeneration;
-    const [snapshot, commercial] = await Promise.all([this.request('/portfolio'), this.commercial.read()]);
+    const [snapshot, commercial, growth] = await Promise.all([this.request('/portfolio'), this.commercial.read(), this.growthRead()]);
     if (generation !== this.refreshGeneration) return;
-    this.commercial.snapshot = commercial;
+    this.commercial.snapshot = commercial; this.growth.snapshot = growth;
     this.applySnapshot(snapshot);
   }
   applySnapshot(snapshot) {
-    const identity = JSON.stringify([snapshot.shipments, snapshot.declaration, snapshot.ruleset, this.commercial.snapshot]);
+    const identity = JSON.stringify([snapshot.shipments, snapshot.declaration, snapshot.ruleset, this.commercial.snapshot, this.growth.snapshot]);
     if (identity !== this.identity) {
       this.snapshot = snapshot; this.identity = identity;
       if (this.feedback?.action === 'file' && this.feedback.kind === 'success' && this.declarationReview().filed) {
@@ -145,13 +146,13 @@ export class Business {
     if (this.config?.mode !== 'local') return `<p class="qualifier">Entra ID determines your identity and assigned permissions. Demo people are unavailable in Azure.</p>${this.controls()}`;
     const person = this.principal && demoPeople.find(person => person.role === this.role);
     const changing = demoPeople.find(person => person.role === this.switchingRole);
-    return `<p class="qualifier">Fictional demo people, not production accounts. Switching changes this page's local test identity, not its imports or declaration.</p>
+    return `<p class="qualifier">Fictional demo people. Switching changes who acts, not the imports or the declaration.</p>
       <div class="demo-people" role="group" aria-label="Choose a demo person" aria-busy="${Boolean(changing)}">${demoPeople.map(candidate => {
         const active = candidate === person;
         return `<button class="demo-person" data-business="role-${candidate.role}" aria-pressed="${active}"${this.busy ? ' disabled' : ''}>${avatar(candidate)}<span class="demo-person-copy"><strong>${candidate.name}</strong><span class="demo-person-title">${candidate.title}</span><span class="demo-person-permissions">${candidate.permissions}</span></span><span class="demo-person-state">${candidate === changing ? 'Switching...' : active ? 'Active' : 'Switch user'}</span></button>`;
       }).join('')}</div>
       <p class="demo-identity-status" role="status">${changing ? `Switching to ${changing.name}...` : person ? `Acting as ${person.name} / ${person.title}.` : 'No active demo person.'}</p>
-      <p class="qualifier">These roles exercise backend gates, not independent human sign-off. A new or reloaded page starts as Mariana / Operations. No real verifier, purchase, filing or AIS.</p>
+      <p class="qualifier">Each role is enforced by the backend. A reloaded page starts as Mariana / Operations.</p>
       ${this.error ? `<p role="alert" class="notice">${escape(this.error)}</p>` : ''}`;
   }
   showAccount() {
@@ -166,7 +167,7 @@ export class Business {
   }
   controls() {
     const person = this.config?.mode === 'local' && this.principal && demoPeople.find(person => person.role === this.role);
-    return `<div class="inspector-actions">${button('Refresh', 'refresh')}${this.config?.mode === 'local' ? button('Switch demo user', 'account') : button(this.principal ? 'Entra signed in' : 'Sign in with Entra', 'login')}${button('Load synthetic demo', 'seed')}</div><p class="qualifier">${person ? `${person.name} / ${person.title} / fictional demo person` : escape(this.principal?.kind ?? 'Sign-in required')}<br>All business artifacts are synthetic. No real verifier, purchase, filing or AIS.</p>${this.error ? `<p role="alert" class="notice">${escape(this.error)}</p>` : ''}`;
+    return `<div class="inspector-actions">${button('Refresh', 'refresh')}${this.config?.mode === 'local' ? button('Switch demo user', 'account') : button(this.principal ? 'Entra signed in' : 'Sign in with Entra', 'login')}${button('Load synthetic demo', 'seed')}</div><p class="qualifier">${person ? `${person.name} / ${person.title} / fictional demo person` : escape(this.principal?.kind ?? 'Sign-in required')}<br>Synthetic pilot data.</p>${this.error ? `<p role="alert" class="notice">${escape(this.error)}</p>` : ''}`;
   }
   feedbackPanel() {
     const feedback = this.feedback;
@@ -221,6 +222,60 @@ export class Business {
       <p class="qualifier">Finance and declarant are separate backend roles. Changed inputs or rules invalidate the artifact. Registry filing is simulated; certificate purchases are disabled.</p>`) +
       card('Finance recommendation and timing', `<p>${escape(artifact?.financeProposal?.recommendation ?? 'Prepare a reconciled annual artifact to obtain a funding proposal.')}</p><p>Sales start 1 February 2027. First annual declaration deadline: 30 September 2027. Q2 is an internal close, not a definitive quarterly filing.</p>`);
   }
+  savingsPanel() {
+    const shipments = this.snapshot?.shipments ?? [], figures = portfolioFigures(this.snapshot);
+    const received = VERIFIER_REPORT_IMPORTS.map(id => shipments.find(item => item.shipment.id === id)).filter(Boolean);
+    const pending = received.filter(item => !item.evidence?.verification && item.evidence?.facts);
+    const tile = (label, value, detail, className = '') => `<div class="savings-tile ${className}"><span>${escape(label)}</span><strong>${escape(value)}</strong><small>${escape(detail)}</small></div>`;
+    return `<section class="card savings-card"><h2>CBAM exposure: default values versus verified evidence</h2>
+      <div class="savings-tiles">${tile('On default values', figures?.baselineEUR != null ? eur(figures.baselineEUR, 2) : 'Unknown', `${figures?.calculated ?? 0} calculated imports`)}
+      ${tile('With current evidence', figures?.achievedEUR != null ? eur(figures.achievedEUR, 2) : 'Unknown', `${figures?.verified ?? 0} of ${figures?.imports ?? 0} imports verified`)}
+      ${tile('Difference', figures?.savingEUR ? `-${eur(figures.savingEUR, 2)}` : 'EUR 0', figures?.savingShare ? `${percent(figures.savingShare)} lower` : 'Attach verified data to compare', 'savings-delta')}</div>
+      <div class="verification-inbox"><div><strong>Verification reports received</strong><span>${received.map(item => `${item.shipment.id} ${item.evidence?.verification ? '(attached)' : item.evidence?.facts ? '(waiting)' : '(evidence pending)'}`).join(' / ') || 'Load the demo imports first'}</span></div>
+      ${button(pending.length ? `Attach ${pending.length} received report${pending.length === 1 ? '' : 's'}` : 'All received reports attached', 'verify-received', '', this.busy || !pending.length)}</div>
+      <p class="qualifier">Same imports, rules and import-quarter prices; only the evidence differs. Pilot verifier reports are synthetic fixtures.</p></section>`;
+  }
+  evidencePanel(item) {
+    if (!item) return card('No import selected', '<p>Select an import to inspect its supplier evidence.</p>');
+    const fields = item.evidence?.fields ?? [], anchors = new Set(fields.map(field => field.anchor).filter(Boolean));
+    const document = item.document, preview = document && this.sourcePreview(item);
+    const lines = preview?.lines ?? [];
+    const source = card(`Supplier file / ${escape(document?.name ?? 'not retained')}`, !document ? '<p>No supplier file retained yet.</p>'
+      : `<p class="qualifier">Retained original, SHA-256 ${escape((document.digest ?? '').slice(0, 16))}... Every extracted value points back to a line or cell below.</p>
+        ${preview?.error ? `<p class="notice">${escape(preview.error)}</p>` : !lines.length ? '<p>Loading the retained file...</p>'
+          : `<ol class="source-lines">${lines.map(line => `<li class="${anchors.has(line.anchor) ? 'used' : ''}"><code>${escape(line.anchor)}</code><span>${escape(line.text)}</span></li>`).join('')}</ol>`}`);
+    const gap = item.exception ? `<section class="card evidence-gap"><h2>Evidence gap: nothing calculated, nothing defaulted</h2><p>${escape(item.exception.message)}</p>
+      <p>${item.clarification ? `Request recorded for the supplier at ${escape(item.clarification.at)} (simulated; no message sent).` : 'Next: request the missing value from the supplier, then upload the corrected file.'}</p>
+      ${item.clarification ? '' : button('Request missing value from supplier', 'clarify', item.shipment.id, this.busy)}</section>` : '';
+    const extracted = fields.length ? card('Extracted values with source anchors', table(item.evidence.extractor ?? 'Extraction', ['Field', 'Value', 'Source anchor'],
+      fields.map(field => [escape(field.name), escape(field.value ?? 'Absent'), escape(field.anchor ?? 'None')]))) : '';
+    const trace = item.calculation ? card('Deterministic calculation trace', `<pre class="trace-code">${escape(JSON.stringify(item.calculation.trace ?? [], null, 2))}</pre>`) : '';
+    return gap + `<div class="evidence-grid">${source}${extracted}</div>` + trace;
+  }
+  sourcePreview(item) {
+    this.previews ??= new Map();
+    const key = `${item.shipment.id}:${item.document.digest}`;
+    if (!this.previews.has(key)) {
+      this.previews.set(key, { lines: null });
+      this.request(`/shipments/${item.shipment.id}/source-lines`).then(result => {
+        this.previews.set(key, { lines: result.lines ?? [] }); this.render();
+      }).catch(error => { this.previews.set(key, { error: `Preview unavailable: ${error.message}` }); this.render(); });
+    }
+    return this.previews.get(key);
+  }
+  importsPanel() {
+    const rows = this.snapshot?.shipments ?? [];
+    if (!rows.length) return `<section class="card imports-empty"><h2>No 2026 imports loaded</h2><p>Load six synthetic imports with their supplier files and customs records. AI extraction starts automatically.</p>${button('Load the six demo imports', 'seed', '', this.busy)}</section>`;
+    const evidence = row => ['AwaitingEvidence', 'EvidenceQueued'].includes(row.status) ? '<span class="status pending">AI reading...</span>'
+      : row.evidence?.facts ? `<span class="status good">${row.evidence.fields?.filter(field => field.anchor).length ?? 0} fields anchored</span>`
+        : row.exception ? '<span class="status pending">Gap found</span>' : '<span class="status">Pending</span>';
+    const cbam = row => row.calculation ? `${escape(amount(row.calculation.exposureEUR))}<small>${row.comparison ? 'verified data' : 'default values'}</small>`
+      : row.status === 'CalculationQueued' ? '<small>Calculating...</small>' : '<small>Waiting for evidence</small>';
+    return card('2026 imports', table('Every value traceable to its source', ['Import', 'Supplier', 'Product', 'Evidence', 'CBAM exposure', 'Customs', 'Status'],
+      rows.map(row => [button(escape(row.shipment.id), 'select', row.shipment.id), `${escape(row.shipment.supplier.replace(/^Demo /, ''))}<small>${escape(row.shipment.origin)}</small>`,
+        `${escape(row.shipment.product ?? row.shipment.cn)}<small>${escape(Number(row.shipment.mass).toLocaleString('en-GB'))} ${escape(row.shipment.massUnit)}</small>`,
+        evidence(row), cbam(row), escape(row.reconciliation?.status ?? 'Pending'), `<span class="status ${row.status === 'Ready' ? 'good' : 'pending'}">${escape(row.status)}</span>`])));
+  }
   register(state) {
     if (state.mode === 'story') return null;
     const rows = this.snapshot?.shipments ?? [];
@@ -228,6 +283,7 @@ export class Business {
   }
   inspector(state) {
     if (state.mode === 'story') return null;
+    if (state.workspace === 'Growth') return this.growth.supplyPanel();
     if (state.selectedId?.startsWith('port-') && !this.selected) return null;
     const item = this.item(state);
     if (!item) return `<h2>Start a synthetic pilot</h2>${this.controls()}<p>No supplier data has been invented to fill this empty portfolio.</p>`;
@@ -235,12 +291,12 @@ export class Business {
     return `<div class="eyebrow">Persisted shipment / revision ${item.revision}</div><h2>${escape(shipment.id)}</h2><p>${escape(shipment.supplier)}</p>${facts([
       ['Workflow', item.status], ['Transport', shipment.transport?.status ?? 'Unknown'], ['Current position', 'Unknown / no AIS connected'],
       ['Planned ETA', shipment.transport?.plannedETA ?? 'Unknown'], ['Source', document?.name ?? 'Not retained'],
-      ['Extractor', evidence?.extractor ?? 'Pending or rejected'], ['Verification', evidence?.verification ? 'Fake verifier fixture' : 'Absent / actual route blocked'],
+      ['Extractor', evidence?.extractor ?? 'Pending or rejected'], ['Verification', evidence?.verification ? 'Verifier report attached (synthetic)' : 'Not yet verified / default values'],
       ['Method', calculation?.route ?? 'Pending'], ['Exposure', amount(calculation?.exposureEUR)], ['Customs', reconciliation?.status ?? 'Pending'],
-    ])}${item.exception ? `<div class="notice"><strong>${escape(item.exception.code)}</strong><p>${escape(item.exception.message)}</p><p>${escape(item.exception.next)}</p></div>` : ''}
+    ])}${item.exception ? `<div class="notice"><strong>${item.exception.code === 'MISSING_FIELD' ? 'Evidence gap' : escape(item.exception.code)}</strong><p>${escape(item.exception.message)}</p><p>${escape(item.exception.code === 'MISSING_FIELD' ? 'Request the missing value from the supplier, then upload the corrected file.' : item.exception.next)}</p></div>` : ''}
       <label>New untrusted supplier evidence<input id="business-upload" type="file" accept=".pdf,.xlsx"></label>
-      <div class="inspector-actions">${button('Upload selected file', 'upload', shipment.id)}${button('Attach fake verifier fixture', 'verify', shipment.id)}
-      ${button('Mock supplier clarification', 'clarify', shipment.id)}${button('Review customs correction', 'customs', shipment.id)}${button('Retained original', 'source', shipment.id)}${button('Event trace', 'trace', shipment.id)}</div>
+      <div class="inspector-actions">${button('Upload selected file', 'upload', shipment.id)}${button('Attach verifier report', 'verify', shipment.id)}
+      ${button('Request missing value', 'clarify', shipment.id)}${button('Review customs correction', 'customs', shipment.id)}${button('Retained original', 'source', shipment.id)}${button('Event trace', 'trace', shipment.id)}</div>
       <p class="qualifier">Every command uses the displayed stream revision. A stale decision is rejected by the server.</p>`;
   }
   context(state) {
@@ -251,19 +307,20 @@ export class Business {
   workspace(state) {
     if (state.mode === 'story') return null;
     if (state.workspace === 'Commercial') return this.commercial.panel();
+    if (state.workspace === 'Growth') return this.growth.panel();
     const snapshot = this.snapshot, item = this.item(state), insights = snapshot?.insights;
     if (['World', 'Shipments', 'Installations'].includes(state.workspace)) return `<div class="floating-summary">${this.feedbackPanel()}<div class="eyebrow">Connected synthetic pilot</div><h2>Movement and money</h2><p>${snapshot?.shipments.length ?? 0} persisted imports / ${escape(snapshot?.shipments.filter(item => item.status === 'Ready').length ?? 0)} ready.</p><p>CBAM scenario: ${escape(amount(insights?.exposure.totalEUR))}</p><p class="qualifier">No AIS. Planned movement is separate from compliance. Additional imports have no fabricated geometry.</p></div>`;
     let body = '';
     if (state.workspace === 'Finance') body = card('Known costs are not a complete landed total', facts([['Known subtotal', amount(insights?.ledger.knownSubtotalEUR)], ['Complete total', amount(insights?.ledger.completeTotalEUR)], ['CBAM exposure scenario', amount(insights?.exposure.totalEUR)]]) +
       table('Persisted component ledger', ['Import', 'Goods', 'Freight', 'Other', 'CBAM', 'Complete'], (insights?.ledger.lines ?? []).map(row => [escape(row.shipmentId), ...['goodsEUR', 'freightEUR', 'otherEUR', 'cbamExposureEUR'].map(key => escape(amount(row.components[key]))), escape(amount(row.completeTotalEUR))]))) +
       card('Future volume sensitivity, not a prediction', facts([['Low / -10% volume', amount(insights?.forecast.lowEUR)], ['Base', amount(insights?.forecast.baseEUR)], ['High / +10% volume', amount(insights?.forecast.highEUR)]]) + '<p>Same import-quarter prices. No statistical confidence interval, market-timing saving or executable purchase.</p>');
-    else if (state.workspace === 'Insights') body = card('Evidence changes the same-portfolio counterfactual', table('Conditional differences; not realised savings', ['Import', 'Default', 'Actual', 'Signed difference'], (insights?.changes ?? []).map(row => [escape(row.shipmentId), escape(amount(row.defaultEUR)), escape(amount(row.actualEUR)), escape(amount(row.conditionalDeltaEUR))]))) +
-      card('Highest known exposure first', table('Transparent policy; no invented probability', ['Import', 'Reason', 'Exposure', 'Score'], (insights?.priorities ?? []).map(row => [escape(row.shipmentId), escape(row.reason), escape(amount(row.exposureEUR)), escape(row.score)]))) +
+    else if (state.workspace === 'Insights') body = this.savingsPanel() + card('Evidence changes the same-portfolio counterfactual', table('Same imports, rules and quarter prices', ['Import', 'Default values', 'Verified actual', 'Difference'], (insights?.changes ?? []).map(row => [escape(row.shipmentId), escape(amount(row.defaultEUR)), escape(amount(row.actualEUR)), escape(amount(row.conditionalDeltaEUR))]))) +
+      card('Next evidence priorities', table('Highest known exposure first', ['Import', 'Reason', 'Exposure'], (insights?.priorities ?? []).map(row => [escape(row.shipmentId), escape(row.reason), escape(amount(row.exposureEUR))]))) +
       card('Supplier concentration and source coverage', table('Current synthetic exposure', ['Supplier', 'Exposure', 'Share'], (insights?.exposure.concentrations ?? []).map(row => [escape(row.supplier), escape(amount(row.exposureEUR)), escape(row.share ?? 'Unknown')])));
     else if (state.workspace === 'Declarations') body = this.declarationPanel();
-    else if (['Documents', 'Evidence'].includes(state.workspace)) body = card('Retained field provenance', table('Extraction is not accredited verification', ['Field', 'Value', 'Source anchor'], (item?.evidence?.fields ?? []).map(field => [escape(field.name), escape(field.value ?? 'Absent'), escape(field.anchor ?? 'None')]))) + card('Deterministic calculation trace', `<pre class="trace-code">${escape(JSON.stringify(item?.calculation?.trace ?? [], null, 2))}</pre>`);
+    else if (['Documents', 'Evidence'].includes(state.workspace)) body = this.evidencePanel(item);
     else if (state.workspace === 'Alerts') body = card('Exceptions and evidence priorities', table('Read-back, not invented alerts', ['Import', 'Status', 'Reason', 'Action'], (snapshot?.shipments ?? []).filter(row => row.status !== 'Ready').map(row => [escape(row.shipment.id), escape(row.status), escape(row.exception?.message ?? row.reconciliation?.mismatches?.join(', ') ?? 'Awaiting evidence'), button('Inspect', 'select', row.shipment.id)])));
-    else body = card('Movement is distinct from compliance', table('Synthetic import milestones; all vessel positions unknown', ['Import', 'Supplier', 'Movement', 'Planned ETA', 'Compliance', 'Customs'], (snapshot?.shipments ?? []).map(row => [button(escape(row.shipment.id), 'select', row.shipment.id), escape(row.shipment.supplier), escape(row.shipment.transport?.status ?? 'Unknown'), escape(row.shipment.transport?.plannedETA ?? 'Unknown'), escape(row.status), escape(row.reconciliation?.status ?? 'Pending')])));
+    else body = this.importsPanel();
     return `<div class="workspace-header"><div class="eyebrow">Authoritative projection / ${escape(snapshot?.ruleset ?? 'No rules yet')}</div><h1>${escape(state.workspace)}</h1><p>${state.workspace === 'Declarations' ? 'Review the annual draft, approve its funding, sign it, then file only to the mock registry.' : `Synthetic pilot. Snapshot ${escape(snapshot?.snapshotCutoff ?? 'not loaded')}. Original framework Story remains view-only.`}</p></div>${this.feedbackPanel()}${body}`;
   }
   async command(action, id) {
@@ -278,6 +335,7 @@ export class Business {
     this.render();
     try {
       if (action.startsWith('commercial-')) return await this.commercial.command(action.slice(11), id, commercialInput);
+      if (action.startsWith('growth-')) return await this.growth.command(action.slice(7), id);
       if (action === 'select') { this.selected = id; document.getElementById('detail').close(); this.select(id); return; }
       if (action === 'login') return await this.login();
       if (action === 'account') return this.showAccount();
@@ -310,6 +368,12 @@ export class Business {
           let binary = ''; for (const byte of bytes) binary += String.fromCharCode(byte);
           await this.request(`/shipments/${id}/document`, { name: file.name, base64: btoa(binary), revision: item.revision });
         } else if (action === 'verify') await this.request(`/shipments/${id}/verification`, { revision: item.revision });
+        else if (action === 'verify-received') {
+          const pending = VERIFIER_REPORT_IMPORTS.map(identifier => this.snapshot?.shipments.find(row => row.shipment.id === identifier))
+            .filter(row => row && row.evidence?.facts && !row.evidence?.verification);
+          if (!pending.length) throw new Error('No received verification report is waiting for extracted evidence.');
+          for (const row of pending) await this.request(`/shipments/${row.shipment.id}/verification`, { revision: row.revision });
+        }
         else if (action === 'clarify') await this.request(`/shipments/${id}/clarification`, { revision: item.revision });
         else if (action === 'customs') {
           this.customsReview = { id, revision: item.revision, customs: structuredClone(item.shipment.customs) };

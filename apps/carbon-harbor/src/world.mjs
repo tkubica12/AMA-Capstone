@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Line2 } from './vendor/lines/Line2.js';
 import { LineGeometry } from './vendor/lines/LineGeometry.js';
 import { LineMaterial } from './vendor/lines/LineMaterial.js';
-import { interpolatePose, presentationCameraPose } from './motion.mjs';
+import { interpolatePose, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } from './motion.mjs';
 import { portPlacement } from './spatial-geometry.mjs';
 import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_BEVEL, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, vesselWorkingFrame, vesselOutline, vesselProfileForShipment, vesselProfileForPort, vesselProfileContract } from './vessel-contract.mjs';
 import { entityContext } from './model.mjs';
@@ -581,7 +581,8 @@ export class SpatialViewport {
   }
   setPresentationFlight(profile) {
     if (profile?.id === this.flight?.id) return;
-    this.flight = profile ? { ...profile, elapsed: 0 } : null;
+    // Each scene starts moving from the current view and settles into its resting shot; ambient time carries over.
+    this.flight = profile ? { ...profile, from: this.pose(), elapsed: 0, ambient: this.flight?.ambient ?? 0, settled: false } : null;
     this.metrics.presentationShadow = null;
     // Separate near-sea-level land from water without changing either geometry.
     this.land.traverse(object => {
@@ -590,11 +591,53 @@ export class SpatialViewport {
       object.material.polygonOffsetFactor = profile ? -1 : 0;
       object.material.polygonOffsetUnits = profile ? -1 : 0;
     });
-    this.lastRAF = null; this.presentationFraming();
-    if (profile) this.setPose(profile.pose, !this.callbacks.reducedMotion() && !this.callbacks.presentationPaused());
+    this.transition = null; this.lastRAF = null; this.lastFlightRender = null; this.presentationFraming();
+    if (profile && this.callbacks.reducedMotion()) { this.setPose(profile.pose, false); this.flight.settled = true; }
     else this.invalidate();
   }
   pose() { return { position: this.camera.position.toArray(), target: this.target.toArray(), zoom: this.camera.zoom }; }
+  // Illustrative demand beacons (customer sites) and supply arcs for the opportunity radar.
+  setGrowthOverlay(data) {
+    const key = data ? JSON.stringify(data) : '';
+    if (key === this.growthKey) return;
+    this.growthKey = key;
+    if (this.growthOverlay) {
+      this.scene.remove(this.growthOverlay);
+      const released = disposeModelResources(this.growthOverlay);
+      this.metrics.geometryDisposed += released.geometryDisposed; this.metrics.materialDisposed += released.materialDisposed;
+      this.growthOverlay = null;
+    }
+    if (!data) { this.invalidate(); return; }
+    const group = new THREE.Group(); group.name = 'growth-overlay';
+    const colors = { signal: '#55b8f0', active: '#f2a04a', opportunity: '#70c8ae', declined: '#6f7f88', needs: '#f2a04a' };
+    const ground = (lon, lat) => {
+      const point = pointToWorld([lon, lat], 60), ray = new THREE.Raycaster(point, new THREE.Vector3(0, -1, 0), 0, 120);
+      const hit = ray.intersectObject(this.land, true)[0];
+      return new THREE.Vector3(point.x, Math.max(hit?.point.y ?? WATER_LEVEL, WATER_LEVEL) + .02, point.z);
+    };
+    for (const marker of data.markers) {
+      const base = ground(marker.lon, marker.lat), color = colors[marker.status] ?? colors.signal;
+      const height = .9 + Math.min(2.2, Math.sqrt(marker.tonnes / 1000) * .55), dim = marker.status === 'declined';
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(.07, .11, height, 12, 1, true),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: dim ? .35 : .82, depthWrite: false }));
+      beam.position.copy(base).setY(base.y + height / 2);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(dim ? .13 : .2, 16, 12), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: dim ? .5 : 1 }));
+      cap.position.copy(base).setY(base.y + height);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(.28, .42, 40), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: dim ? .25 : .7, side: THREE.DoubleSide, depthWrite: false }));
+      ring.rotation.x = -Math.PI / 2; ring.position.copy(base).setY(base.y + .03);
+      ring.userData.pulse = ['active', 'opportunity'].includes(marker.status);
+      const beacon = new THREE.Group(); beacon.add(beam, cap, ring); beacon.userData.signalId = marker.id; group.add(beacon);
+    }
+    for (const arc of data.arcs) {
+      const from = ground(...arc.from), to = ground(...arc.to), distance = from.distanceTo(to);
+      const middle = from.clone().lerp(to, .5).setY(Math.max(from.y, to.y) + 1.2 + distance * .22);
+      const curve = new THREE.QuadraticBezierCurve3(from, middle, to);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, .06, 8, false),
+        new THREE.MeshBasicMaterial({ color: '#d99858', transparent: true, opacity: .85, depthWrite: false }));
+      tube.userData.arcId = arc.id; group.add(tube);
+    }
+    this.growthOverlay = group; this.scene.add(group); this.invalidate();
+  }
   interrupt(event) {
     if (!this.transition) return;
     const before = this.pose(), { started, to } = this.transition;
@@ -710,9 +753,11 @@ export class SpatialViewport {
   render(now) {
     this.raf = null; this.metrics.rafActive = false;
     if (this.disposed || !this.visible || document.hidden) { this.lastRAF = null; return; }
-    const flying = this.flight && !this.callbacks.presentationPaused() && !this.callbacks.reducedMotion();
-    if (flying && this.lastFlightRender != null && now - this.lastFlightRender < 1000 / 30 - 1) { this.invalidate(); return; }
-    const delta = this.lastRAF ? Math.min((now - this.lastRAF) / 1000, .1) : 0;
+    const still = this.flight && (this.callbacks.presentationPaused() || this.callbacks.reducedMotion());
+    const ambient = Boolean(this.flight) && !still, settling = ambient && !this.flight.settled;
+    // A settled scene only animates water and clouds; 30 fps is enough for that.
+    if (ambient && !settling && this.lastFlightRender != null && now - this.lastFlightRender < 1000 / 30 - 1) { this.invalidate(); return; }
+    const delta = this.lastRAF ? Math.min((now - this.lastRAF) / 1000, this.flight ? .25 : .1) : 0;
     if (!this.flight && !this.paused && !this.callbacks.reducedMotion()) this.time += delta;
     this.lastRAF = now;
     if (this.flight) this.lastFlightRender = now;
@@ -724,14 +769,23 @@ export class SpatialViewport {
         this.metrics.transitions.push({ duration: elapsed, frames: this.metrics.renderCount - this.transition.renders + 1 });
         this.transition = null;
       }
-    } else if (flying) {
+    } else if (settling) {
       this.flight.elapsed += delta;
-      const pose = presentationCameraPose(this.flight.pose, this.flight.elapsed);
+      const pose = presentationSettlePose(this.flight.from, this.flight.pose, this.flight.elapsed);
       this.camera.position.fromArray(pose.position); this.target.fromArray(pose.target); this.camera.zoom = pose.zoom;
       this.camera.lookAt(this.target); this.camera.updateProjectionMatrix(); this.callbacks.cameraChanged(pose);
+      if (this.flight.elapsed >= PRESENTATION_SETTLE_SECONDS) this.flight.settled = true;
     }
+    if (ambient) this.flight.ambient += delta;
     this.updatePortDetail();
-    this.sea.userData.time.value = this.time + (this.flight?.elapsed ?? 0);
+    this.sea.userData.time.value = this.time + (this.flight?.ambient ?? 0);
+    if (this.growthOverlay) {
+      const phase = this.sea.userData.time.value * .7 % 1;
+      for (const beacon of this.growthOverlay.children) {
+        const ring = beacon.children?.[2];
+        if (ring?.userData.pulse) { ring.scale.setScalar(1 + phase * .6); ring.material.opacity = .75 * (1 - phase); }
+      }
+    }
     if (this.ship.visible) {
       const curve = this.simulationCurve, progress = this.time / 22 % 1;
       this.ship.position.copy(curve.getPoint(progress)).setY(WATER_LEVEL - VESSEL_DRAFT * this.ship.scale.y);
@@ -759,7 +813,7 @@ export class SpatialViewport {
     if (this.metrics.intervals.length > 20000) this.metrics.intervals.shift();
     this.callbacks.labelsChanged(this.source.ports.map((port, index) => ({ ...this.project(this.portAnchor(port.id)), bounds: this.projectBounds(this.portBounds[index]), id: port.id, name: port.name })),
       this.ship.visible ? { progress: this.time / 22 % 1, elapsed: this.time % 22, loopIndex: Math.floor(this.time / 22), marker: { ...this.project(this.ship.position.toArray()), bounds: this.projectBounds(new THREE.Box3().setFromObject(this.ship)) } } : null);
-    if (this.transition || flying || (!this.flight && !this.paused && !this.callbacks.reducedMotion())) this.invalidate();
+    if (this.transition || ambient || (!this.flight && !this.paused && !this.callbacks.reducedMotion())) this.invalidate();
   }
   pause() { this.paused = true; this.transition = null; this.lastRAF = null; this.invalidate(); }
   dispose() {

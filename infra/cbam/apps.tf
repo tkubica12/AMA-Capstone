@@ -10,7 +10,7 @@ locals {
     DOCUMENT_ENDPOINT     = azurerm_cognitive_account.documents.endpoint
     ENTRA_TENANT_ID       = var.tenant_id
     ENTRA_CLIENT_ID       = azuread_application.pilot.client_id
-    ENTRA_PERMISSIONS     = jsonencode({ (var.operator_object_id) = ["importer-a.operator", "importer-a.finance", "importer-a.declarant"] })
+    ENTRA_PERMISSIONS     = jsonencode({ (var.operator_object_id) = ["importer-a.operator", "importer-a.finance", "importer-a.declarant", "importer-a.commercial"] })
     DURABLE_TASK_ENDPOINT = azapi_resource.scheduler.output.properties.endpoint
     DURABLE_TASK_HUB      = azapi_resource.taskhub.name
     CBAM_EXPIRES_AT       = var.expires_at

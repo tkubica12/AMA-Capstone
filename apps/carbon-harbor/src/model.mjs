@@ -1,4 +1,4 @@
-export const WORKSPACES = ['World', 'Shipments', 'Installations', 'Documents', 'Trade', 'Evidence', 'Finance', 'Alerts', 'Insights', 'Declarations', 'Commercial'];
+export const WORKSPACES = ['World', 'Shipments', 'Installations', 'Documents', 'Trade', 'Evidence', 'Finance', 'Alerts', 'Insights', 'Declarations', 'Growth', 'Commercial'];
 export const CHAPTERS = ['stakes', 'evidence', 'value', 'control', 'decision'];
 export const ROLES = ['Supplier Data', 'Emissions Calculation', 'Customs Reconciliation', 'Certificate Strategy', 'Declaration Filing'];
 const fields = {

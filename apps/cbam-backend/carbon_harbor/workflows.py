@@ -10,6 +10,9 @@ from durabletask.task import OrchestrationContext, RetryPolicy, TaskFailedError
 
 from .commercial import SYSTEM
 from .domain import DomainError, require
+from .growth import SYSTEM as GROWTH_SYSTEM
+from .growth import TOOL_LIMIT as GROWTH_TOOL_LIMIT
+from .growth import tool_status
 
 
 def retry() -> RetryPolicy:
@@ -247,5 +250,131 @@ def commercial_case(context: OrchestrationContext, work: dict):
             )
     except (TaskFailedError, DomainError) as error:
         run.update(failed(error))
+    yield context.call_activity("retain_result", input={"work": work, "result": run}, retry_policy=retry())
+    return {"status": run["status"], "turns": run["turns"], "toolCalls": run["toolCalls"]}
+
+
+def growth_scan(context: OrchestrationContext, work: dict):
+    inputs = work["input"]
+    run = {
+        "status": "Investigating",
+        "turns": 0,
+        "toolCalls": 0,
+        "signalsListed": False,
+        "supplyListed": False,
+        "readSignals": [],
+        "evaluations": [],
+        "factRequests": [],
+        "artifact": None,
+        "code": None,
+        "message": None,
+    }
+    trace = []
+    messages = [
+        {"role": "system", "content": GROWTH_SYSTEM},
+        {
+            "role": "user",
+            "content": json.dumps(
+                {
+                    "goal": "Scan the synthetic market signals and shortlist profitable orders where verified "
+                    "low-carbon supplier evidence is a competitive advantage.",
+                    "policy": inputs["context"]["policy"],
+                    "limits": {"modelTurns": inputs["turnLimit"], "toolCalls": GROWTH_TOOL_LIMIT},
+                    "qualification": "Synthetic advisory radar; no external effect authorized.",
+                }
+            ),
+        },
+    ]
+    try:
+        for turn in range(inputs["turnLimit"]):
+            if not (yield context.call_activity("case_current", input=work, retry_policy=retry())):
+                run.update(
+                    status="Stale", code="CASE_SUPERSEDED", message="Inputs changed or the owner cancelled."
+                )
+                break
+            model = yield from paid_activity(
+                context,
+                "growth_model",
+                {
+                    "work": work,
+                    "messages": messages,
+                    "turn": turn + 1,
+                },
+            )
+            run["turns"] += 1
+            message = model["message"]
+            require(
+                isinstance(message.get("tool_calls"), list) and message["tool_calls"],
+                "GROWTH_NO_TOOL",
+                "The model did not choose an allowlisted tool.",
+            )
+            calls = message["tool_calls"]
+            require(
+                len(calls) <= GROWTH_TOOL_LIMIT - run["toolCalls"],
+                "GROWTH_TOOL_CAP",
+                f"Radar scan exceeded {GROWTH_TOOL_LIMIT} tool calls.",
+            )
+            require(
+                all(
+                    isinstance(call, dict) and isinstance(call.get("id"), str) and 0 < len(call["id"]) <= 160
+                    for call in calls
+                )
+                and len({call["id"] for call in calls}) == len(calls),
+                "GROWTH_ARGUMENTS",
+                "Tool call IDs must be bounded and unique within a turn.",
+            )
+            messages.append({"role": "assistant", "content": message.get("content"), "tool_calls": calls})
+            content = message.get("content")
+            entry = {
+                "turn": turn + 1,
+                "model": model["model"],
+                "usage": model["usage"],
+                "requestId": model["requestId"],
+                "observedAt": model["observedAt"],
+                "content": content[:2000] if isinstance(content, str) else None,
+                "tools": [],
+            }
+            trace.append(entry)
+            for index, call in enumerate(calls):
+                require(
+                    run["status"] == "Investigating",
+                    "GROWTH_TERMINAL",
+                    "No tool may follow a conclusion.",
+                )
+                if call.get("function", {}).get("name") == "conclude":
+                    require(index == len(calls) - 1, "GROWTH_TERMINAL", "Conclude must be the last tool.")
+                executed = yield context.call_activity(
+                    "growth_tool",
+                    input={
+                        "work": work,
+                        "run": run,
+                        "call": call,
+                        "turn": turn + 1,
+                    },
+                    retry_policy=retry(),
+                )
+                run, result = executed["run"], executed["result"]
+                run["toolCalls"] += 1
+                entry["tools"].append(
+                    {
+                        "id": call["id"],
+                        "name": call["function"]["name"],
+                        "arguments": json.loads(call["function"]["arguments"]),
+                        "status": tool_status(call["function"]["name"], result),
+                        "result": result,
+                    }
+                )
+                messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(result)})
+            if run["status"] != "Investigating":
+                break
+        if run["status"] == "Investigating":
+            run.update(
+                status="Capped",
+                code="RADAR_CAP",
+                message="The explicit model-turn budget was reached.",
+            )
+    except (TaskFailedError, DomainError) as error:
+        run.update(failed(error))
+    run["trace"] = trace
     yield context.call_activity("retain_result", input={"work": work, "result": run}, retry_policy=retry())
     return {"status": run["status"], "turns": run["turns"], "toolCalls": run["toolCalls"]}
