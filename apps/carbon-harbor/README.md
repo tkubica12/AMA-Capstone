@@ -30,19 +30,19 @@ The commercial workspace is integrated when served by the Python backend.
 The view-only framework explicitly reports that backend as unavailable.
 The current Azure deployment includes these presentation assets; guided navigation
 remains read-only and never starts an investigation or supplies missing evidence.
-Narrative and technical scenes retain the actual WebGL map with different
-model-bounds-framed ports/ships and a cinematic 96-second camera cycle: a bounded
-31.5-degree arc to either side, elevation travel and up to 16% zoom-out. Continuous
-travel is one third slower than the earlier 64-second cycle; dynamic scene
-transitions keep their existing timing. **Pause 3D**,
-global **Reduce motion** and the system preference freeze movement; dialogs,
-pending actions and hidden tabs also suspend it. It is illustrative geometry,
-not live tracking. Presenter-only notes are not rendered. Presentation terrain uses
+Every scene retains the actual WebGL map with model-bounds-framed ports/ships or
+an Iberian overview. On entry the camera moves from wherever it is, peaks about one
+second in, decelerates and stops on the scene's authored resting shot after about
+5.5 seconds; long port-to-port hops lift the camera mid-flight. After that only
+water and clouds animate. Consecutive scenes always have different resting shots.
+**Pause 3D**, global **Reduce motion** and the system preference freeze movement;
+hidden tabs suspend rendering. Growth scenes add illustrative demand beacons and
+supply arcs. It is illustrative geometry, not live tracking. Presenter-only notes
+are not rendered. Presentation terrain uses
 a small raster depth bias against shoreline flicker, without moving land, water or
 vessel geometry. The shadow projection stays fixed for each scene instead of
-rescaling with the orbit/zoom; ordinary work rendering is unchanged.
-Four connected vector diagrams explain components, event
-persistence/recovery, the bounded agent and Azure deployment, including benefits
+following the camera; ordinary work rendering is unchanged.
+Ten connected vector diagrams explain the architecture chapter, including benefits
 and limitations. Regenerate matching SVG and editable Excalidraw files in
 `docs\cbam\diagrams` with `node apps\carbon-harbor\scripts\presentation-diagrams.mjs`.
 

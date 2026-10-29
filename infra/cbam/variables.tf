@@ -38,10 +38,15 @@ variable "bootstrap_only" {
   default     = true
   description = "Deploy the schema job before starting application identities."
 }
+variable "enable_automatic_cleanup" {
+  type        = bool
+  default     = true
+  description = "Scheduled cleanup job, its identity/roles and the tenant-admin Graph Application.ReadWrite.OwnedBy grant. False only when that consent is unavailable: nothing deletes the demo at expires_at, so the operator must run a reviewed terraform plan -destroy. Paid work is still refused after expires_at."
+}
 variable "enable_cleanup_probe" {
   type        = bool
   default     = false
-  description = "Temporary owned resource-group/Entra deletion proof. Disable after verifying actual deletion."
+  description = "Temporary owned resource-group/Entra deletion proof. Disable after verifying actual deletion. Ignored unless enable_automatic_cleanup is true."
 }
 variable "model_name" {
   type    = string

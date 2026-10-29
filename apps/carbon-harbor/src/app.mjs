@@ -44,7 +44,7 @@ const shortNames = {
 const inputLog = [], intents = [];
 const renderedMarkup = new WeakMap();
 let state, scene, scenarios, world, miniatures, savedWork = null, savedStory = null, notificationTimer, disposed = false;
-let business, presentation, presentationTarget, presentationMotionPaused = false;
+let business, presentation, presentationTarget, presentationMotionPaused = false, lastPresentationTarget = null;
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const storyDesktop = matchMedia('(min-width:1200px)');
 const listeners = [];
@@ -98,13 +98,18 @@ function clearPresentationTarget() {
 function presentationResult() { return presentationReport(presentation.scene, business, state, WORKSPACES); }
 function markPresentationTarget() {
   clearPresentationTarget();
-  if (!presentation?.active || presentation.scene.kind !== 'live') return;
+  if (!presentation?.active || presentation.scene.kind !== 'live') { lastPresentationTarget = null; return; }
   const selector = presentationResult().target;
   const element = selector && $(selector);
   if (!element || element.disabled || !element.getClientRects().length) return;
   presentationTarget = { element, description: element.getAttribute('aria-describedby'), tabindex: element.getAttribute('tabindex') };
   element.classList.add('presentation-target');
   element.setAttribute('aria-describedby', [presentationTarget.description, 'presentation-cue'].filter(Boolean).join(' '));
+  // When state changes the suggested control (e.g. after a hand-over), bring it into view once.
+  const key = `${presentation.scene.id}|${selector}`;
+  if (lastPresentationTarget && lastPresentationTarget !== key && matchMedia('(min-width:701px)').matches)
+    element.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  lastPresentationTarget = key;
 }
 function openWorkspace(workspace) {
   const scenario = scenarioForWorkspace(scenarios, workspace);

@@ -16,7 +16,14 @@ from carbon_harbor.api import create_app
 from carbon_harbor.auth import Actor
 from carbon_harbor.domain import DomainError, decimal
 from carbon_harbor.fixtures import fixture
-from carbon_harbor.growth import TOOLS, Growth, current_state, evaluate_match, execute_tool
+from carbon_harbor.growth import (
+    TOOLS,
+    Growth,
+    current_state,
+    customer_statement,
+    evaluate_match,
+    execute_tool,
+)
 
 SCOPE = "importer-a"
 DEMO_VERIFIED = ("SHP-026", "SHP-031", "SHP-034", "SHP-040")
@@ -532,7 +539,6 @@ def investigated(work, record=True, skip=()):
         ("needs-facts-unrecorded", "GROWTH_FACT_REQUEST"),
         ("skip-compatible-supply", "GROWTH_UNINVESTIGATED"),
         ("overlong-pitch", "GROWTH_CONCLUSION"),
-        ("supplier-named-in-pitch", "GROWTH_CONCLUSION"),
         ("duplicate-signal", "GROWTH_CONCLUSION"),
         ("unknown-signal", "GROWTH_CONCLUSION"),
     ],
@@ -563,8 +569,6 @@ def test_conclusion_validation_rejects_unsupported_classifications(portfolios, t
         needs[0]["fields"] = ["priceEURPerTonne", "tonnes"]
     elif case == "overlong-pitch":
         shortlist[0]["pitch"] = "x" * 401
-    elif case == "supplier-named-in-pitch":
-        shortlist[0]["pitch"] = "Clinker from Demo Sokhna Cement (SUP-SOKHNA) at 0.82 tCO2e/t."
     elif case == "duplicate-signal":
         declined.append({"signalId": shortlist[0]["signalId"], "reason": "Duplicate."})
     elif case == "unknown-signal":
@@ -576,8 +580,6 @@ def test_conclusion_validation_rejects_unsupported_classifications(portfolios, t
     assert run["status"] == "Investigating" and run["artifact"] is None
     if case == "decline-needs-facts":
         assert "SIG-LIS-INFRA belongs in needsFacts with fields [priceEURPerTonne]" in str(error.value)
-    if case == "supplier-named-in-pitch":
-        assert "Demo Sokhna Cement, SUP-SOKHNA" in str(error.value)
 
 
 def test_every_conclusion_problem_is_reported_at_once_with_expected_classes(portfolios, tmp_path):
@@ -799,6 +801,7 @@ def test_offer_roles_idempotency_digest_binding_and_simulated_delivery(portfolio
         "0.820000",
         "0.85",
     )
+    rationale = offer["internal"].pop("agentRationale")
     assert offer["internal"] == {
         "supplier": "Demo Sokhna Cement",
         "supplyId": "SUP-SOKHNA",
@@ -807,6 +810,12 @@ def test_offer_roles_idempotency_digest_binding_and_simulated_delivery(portfolio
         "marginPercent": "21.59",
         "cbamAdvantageEUR": "303750.00",
     }
+    assert rationale and "pitch" not in offer
+    assert offer["customerStatement"] == (
+        "Grey clinker, 15000 t, delivered 2026-11-15 to 2027-02-28 via Sines. Embedded emissions 0.82 "
+        "tCO2e/t, within your 0.85 tCO2e/t requirement, based on verified installation data. "
+        "Price EUR 128.00 per tonne, CBAM costs included."
+    )
     assert growth.prepare_offer(*arguments, actor("commercial"))["duplicate"] is True
     _, second, _ = admit(harness, "radar-demo-scan-2")
     rejected(
@@ -1002,3 +1011,36 @@ def client_harness(harness):
     return TestClient(
         create_app(harness.config, harness.store, harness.documents), raise_server_exceptions=False
     ), harness
+
+
+def test_customer_offer_never_carries_internal_economics_from_agent_text(portfolios, tmp_path):
+    _, growth, run, _ = concluded(portfolios, tmp_path)
+    opportunity = next(
+        value for value in run["artifact"]["opportunities"] if value["id"] == "OPP-SIG-LIS-METRO"
+    )
+    leaky = {
+        **opportunity,
+        "pitch": "Strong margin of 21.6%, landed cost EUR 100.36/t from Demo Sokhna Cement.",
+    }
+    statement = customer_statement(leaky, opportunity["signal"], True)
+    offer = growth.prepare_offer(
+        SCOPE, run["id"], "OPP-SIG-LIS-METRO", run["artifact"]["digest"], actor("commercial")
+    )["offer"]
+    customer = {
+        key: value
+        for key, value in offer.items()
+        if key not in ("internal", "dependencies", "digest", "runDigest")
+    }
+    for text in (statement, json.dumps(customer)):
+        for secret in (
+            "margin",
+            "21.6",
+            "landed",
+            "100.36",
+            "Sokhna",
+            "414622",
+            "1505377",
+            opportunity["pitch"],
+        ):
+            assert secret not in text, secret
+    assert offer["internal"]["agentRationale"] == opportunity["pitch"]

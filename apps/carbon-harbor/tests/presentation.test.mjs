@@ -39,7 +39,7 @@ test('opening, role-based demo, results, growth, architecture and close form one
   assert.deepEqual(ids.slice(13, 16), ['results', 'business-case', 'next-level']);
   assert.deepEqual(ids.slice(16, 22), ['radar', 'scan', 'opportunities', 'offer', 'offer-approval', 'growth-result']);
   assert.deepEqual(ids.slice(-12), ['mechanisms', 'history', 'ledger', 'extension', 'agent-runtime',
-    'paid-io', 'scaling', 'resilience', 'azure-data', 'azure', 'proof', 'decision']);
+    'paid-io', 'scaling', 'resilience', 'azure-data', 'azure', 'options', 'decision']);
   for (const item of PRESENTATION_SCENES) {
     assert.ok(Object.isFrozen(item));
     assert.ok(item.note && item.title);
@@ -125,17 +125,34 @@ test('live figures come from persisted read-back and stated assumptions', () => 
   const plan = businessCase(.6);
   assert.equal(plan.measured, true);
   assert.equal(plan.year1SavingsEUR, BUSINESS_CASE.annualDefaultExposureEUR * BUSINESS_CASE.coverage.year1 * .6);
-  assert.ok(plan.year1NetEUR > 0 && plan.paybackMonths > 0 && plan.paybackMonths < 12);
+  assert.ok(Math.abs(plan.shareOfExposure - .12) < 1e-12);
+  assert.equal(plan.firstCycleNetEUR, plan.year1SavingsEUR - plan.year1Cost);
+  assert.equal(plan.cashPositiveInFirstCycle, true);
+  assert.ok(plan.coverageForBrief[0] < plan.coverageForBrief[1]);
   assert.equal(businessCase(null).reduction, BUSINESS_CASE.referenceReduction);
+  assert.equal(businessCase(null).measured, false);
+  for (const value of [0, -.2]) {
+    const honest = businessCase(value);
+    assert.equal(honest.measured, true);
+    assert.equal(honest.reduction, value, 'A measured zero or negative reduction is never replaced by the reference.');
+    assert.equal(honest.cashPositiveInFirstCycle, false);
+    assert.equal(honest.coverageForBrief, null);
+  }
   assert.equal(growthFigures({ runs: [] }), null);
   assert.deepEqual(growthFigures({ offers: [{ status: 'Approved' }], runs: [{ id: 'r', artifact: { opportunities: [{}, {}], declined: [{}], needsFacts: [],
     totals: { revenueEUR: '1000.00', marginEUR: '100.00' } } }] }), { runId: 'r', opportunities: 2, declined: 1, needsFacts: 0, revenueEUR: 1000, marginEUR: 100, approvedOffers: 1 });
   const { business } = businessFixture();
   business.snapshot = snapshot;
   assert.match(renderPresentationScene(scene('results'), business), /CBAM cost -40%/);
-  assert.match(renderPresentationScene(scene('business-case'), business), /Reduction measured in this run/);
+  assert.match(renderPresentationScene(scene('business-case'), business), /measured in this run/);
   assert.match(renderPresentationScene(scene('results')), /Not measured yet/);
   assert.match(presentationValue(scene('verified'), business), /EUR 150 on defaults, EUR 90 verified/);
+  assert.match(presentationValue(scene('customs'), business), /1 matched automatically, 1 after a reviewed decision: 2 of 2 reconciled/);
+  assert.match(presentationValue(scene('arrive'), business), /Estimated manual entry saved.*time model/);
+  assert.match(renderPresentationScene(scene('results'), business), /Effort \(modelled\)/);
+  assert.match(renderPresentationScene(scene('business-case'), business), /Cash-positive in the first cycle.*Feb-Sep 2027/s);
+  assert.doesNotMatch(renderPresentationScene(scene('business-case'), business), /[Pp]ayback/);
+  assert.match(renderPresentationScene(scene('decision')), /Approve a 12-week pilot.*Owner: CFO office/);
 });
 
 test('technical diagrams connect real responsibilities and describe benefits and limitations', () => {

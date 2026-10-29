@@ -15,7 +15,7 @@ and tenant-admin consent for the cleanup identity's exact Graph application role
 `Application.ReadWrite.OwnedBy`. Resource-group Owner is not that consent.
 If a tenant administrator creates the assignment out of band, read back the
 exact principal/resource/role identifiers and import that existing assignment
-into `azuread_app_role_assignment.cleanup` before the final full reconciliation;
+into `azuread_app_role_assignment.cleanup[0]` before the final full reconciliation;
 do not grant a broader directory role or create a duplicate.
 
 ```powershell
@@ -160,6 +160,25 @@ Version `1.0.0` uses explicit strict matching; production workflow changes need
 a drain/coexistence plan, not a claim of arbitrary compatible hot upgrades.
 
 ## Prove and schedule complete cleanup
+
+When tenant-admin consent for the cleanup identity is unavailable, set
+`enable_automatic_cleanup=false`. Terraform then omits the Graph grant, the cleanup
+jobs, their identity and roles, and the probe, and tags every resource for manual
+teardown by `expires_at`. The application still refuses paid work after expiry,
+but nothing deletes the demo: the operator must run a reviewed destroy plan with
+the exact private state and variables, then confirm the resource group and Entra
+application are gone:
+
+```powershell
+terraform '-chdir=infra\cbam' init -input=false -reconfigure '-backend-config=path=<absolute private state path>'
+terraform '-chdir=infra\cbam' plan -destroy -input=false '-var-file=<absolute private variables>' '-out=<absolute destroy plan>'
+terraform '-chdir=infra\cbam' apply -input=false '<absolute destroy plan>'
+az group exists -n <resource group>; az ad app show --id <application client id>
+```
+
+Always pass `-var-file`; ignored `*.auto.tfvars` files from earlier runs may
+otherwise load. With the default `true`, plans are unchanged and the process
+below applies.
 
 Keep a provisional expiry from foundation provisioning. With
 `enable_cleanup_probe=true`, the manual cleanup job targets an already-expired,

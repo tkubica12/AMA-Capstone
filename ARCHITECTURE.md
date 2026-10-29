@@ -5,8 +5,9 @@ execution inside.** This is orchestration, not a worker-to-worker choreography.
 Both layers are asynchronous. All production backend code is Python; JavaScript
 is limited to the browser, rendering, build and browser-verification tools.
 
-The implemented pilot covers the existing compliance journey and an adaptive
-commercial investigation. Every business record and commercial scenario is
+The implemented pilot covers the compliance journey, an adaptive commercial
+order investigation and an opportunity radar that reuses verified compliance
+evidence for growth. Every business record and commercial scenario is
 synthetic. Extraction is not accredited verification. Funding approval does not
 buy anything; filing and supplier clarification use explicitly simulated adapters.
 
@@ -15,7 +16,7 @@ buy anything; filing and supplier clarification use explicitly simulated adapter
 | Boundary | Application-owned business process | Managed case execution |
 |---|---|---|
 | Owner | `ProcessManager`, invoked by API commands and business-result consumer | Python Durable orchestrations and Durable Task Scheduler |
-| Lifetime | Business events can arrive weeks apart | One document, calculation or bounded commercial case |
+| Lifetime | Business events can arrive weeks apart | One document, calculation, commercial case or radar scan |
 | Facts retained | Originals, revisions, extracted evidence, rules, calculations, approvals, proposal and receipt identities | Scheduled/completed activities, results, exceptions, timers and orchestration progress |
 | Persistence | Azure SQL event streams and folded projections; original files in Blob | Managed scheduler execution history |
 | Recovery | Rebuild projections from business events without external calls | Replay deterministic control flow using recorded activity outcomes |
@@ -37,7 +38,7 @@ acceptance metadata, not a copy of every Durable activity event.
 | Browser | 3D atlas, authoritative business workspaces, guided presentation, PKCE login | Static assets served by the API |
 | API | Authentication, scoped commands/read-back, source retention, outbox relay, terminal execution reconciliation | Container App; minimum 1, maximum 1 |
 | Business consumer | Accept retained results and advance the central business process; reconcile simulated filing effects | Container App; Service Bus scaler, 0-1 replicas |
-| Execution worker | Run `document_case`, `calculation_case`, `commercial_case` and their activities | Container App; Durable orchestration/activity scalers, 0-2 replicas |
+| Execution worker | Run `document_case`, `calculation_case`, `commercial_case`, `growth_scan` and their activities | Container App; Durable orchestration/activity scalers, 0-2 replicas |
 | SQL | Append-only ledger business events; mutable projections, inbox/outbox, paid-call records, counters and mock receipts | Entra-only Azure SQL Basic, private endpoint |
 | Originals | Digest-addressed PDF/XLSX retention and read-back | Private, no-key, versioned Cool Blob |
 | Business transport | Result notifications and mock filing commands | One Service Bus Standard queue, `business` |
@@ -242,6 +243,32 @@ outer acceptance and requests termination; it does not assert an already
 in-flight provider request was stopped. Model rationale and selected tool calls
 are shown, not hidden chain-of-thought. No tool can grant a role, approve its own
 proposal, send a supplier message or place an order.
+
+## Opportunity radar
+
+`growth_scan` reuses the same bounded-agent runtime for a different question:
+which synthetic market signals (tenders, customer requests, Scope 3 programmes)
+can be won profitably because our supplier evidence is verified? Foundry chooses
+`list_signals`, `read_signal`, `list_supply`, `evaluate_match`,
+`record_missing_fact` and `conclude`; at most 12 model turns and 80 tool calls.
+Signal text is untrusted data: an embedded instruction is flagged and has no
+authority.
+
+Supply options are derived, not stored: each supplier's Verified, Unverified or
+Missing status, intensity and CBAM cost per tonne come from the current
+compliance portfolio, with a default-value benchmark for the same terms. Python
+evaluates product, capacity, delivery window, intensity threshold, premium
+eligibility, landed cost and margin against the policy minimum. A conclusion
+must classify every signal once (shortlist, declined, needs facts), evaluate
+every product-compatible option and shortlist the highest-margin feasible one;
+a rejected conclusion lists every problem so the model can correct it in one
+turn. Live progress is written as non-authoritative operation rows by the
+activities and read by the UI; it never creates business events.
+
+Commercial prepares an offer from an exact run artifact and submits it; only
+Finance approves it, and the agent cannot. Capacity is reserved across current
+offers. Catalog, supplier-evidence or rules changes make runs and offers stale.
+No offer, tender response or message is sent.
 
 ## Compliance and human authority
 

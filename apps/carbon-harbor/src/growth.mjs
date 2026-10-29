@@ -80,7 +80,7 @@ export class GrowthWorkspace {
       ${action(run && !running ? 'Run a new scan' : 'Start AI opportunity scan', 'scan', '', busy || running || !commercial, 'primary')}
       ${running ? action('Cancel', 'cancel', run.id, busy) : ''}</div>
       ${run ? this.progress(run) : '<p>The agent lists signals and supply, reads each source, evaluates every compatible match with deterministic tools and concludes. It cannot approve, send or order anything.</p>'}</section>`;
-    return header + `<div class="growth-grid">${signals}${scan}</div>` + (run?.artifact ? this.results(run, commercial) : '') + this.offers();
+    return header + this.offers() + `<div class="growth-grid">${signals}${scan}</div>` + (run?.artifact ? this.results(run, commercial) : '');
   }
   progress(run) {
     const progress = run.progress, tools = progress?.lastTools ?? [];
@@ -88,15 +88,23 @@ export class GrowthWorkspace {
     const recent = (RUNNING.includes(run.status) ? tools : recorded).slice(-10);
     return `<p class="growth-run-status" data-status="${escape(run.status)}"><strong>${escape(run.status)}</strong> / ${run.turns ?? progress?.turn ?? 0} of ${run.turnLimit ?? '-'} model turns / ${run.toolCalls ?? progress?.toolCalls ?? 0} tool calls${run.message ? ` / ${escape(run.message)}` : ''}</p>
       <ol class="growth-tools">${recent.map(tool => `<li><span>${escape(TOOL_LABEL[tool.name] ?? tool.name)}</span><small>${escape([tool.signalId, tool.supplyId, tool.field].filter(Boolean).join(' x '))}</small><em>${escape(tool.status ?? '')}</em></li>`).join('')}</ol>
+      ${this.corrections(run)}
       ${run.artifact?.summary ? `<p class="growth-summary">${escape(run.artifact.summary)}</p>` : ''}
       <details class="growth-trace"><summary>Recorded tool calls and results (no hidden reasoning)</summary><pre class="trace-code">${escape(JSON.stringify(run.trace ?? [], null, 2))}</pre></details>`;
+  }
+  corrections(run) {
+    const rejected = (run.trace ?? []).flatMap(turn => (turn.tools ?? []).filter(tool => tool.status === 'rejected' || tool.result?.rejected)
+      .map(tool => ({ turn: turn.turn, name: tool.name, message: tool.result?.problems?.[0]?.message ?? tool.result?.message ?? tool.result?.code ?? '' })));
+    if (!rejected.length) return '';
+    return `<div class="growth-corrections"><strong>Evaluator rejected ${rejected.length} step${rejected.length === 1 ? '' : 's'}; the agent corrected course</strong>
+      <ul>${rejected.slice(0, 3).map(item => `<li>Turn ${item.turn}, ${escape(TOOL_LABEL[item.name] ?? item.name)}: ${escape(item.message).slice(0, 220)}</li>`).join('')}</ul></div>`;
   }
   results(run, commercial) {
     const artifact = run.artifact, offers = this.snapshot.offers, busy = this.business.busy;
     const stale = run.status === 'Stale';
     const rows = artifact.opportunities.map((item, index) => {
       const prepared = offers.find(offer => offer.opportunityId === item.id && offer.runId === run.id);
-      return `<tr class="${index === 0 ? 'top' : ''}"><td><strong>${escape(item.signal.customer.replace(/^Demo /, ''))}</strong><small>${escape(item.signal.title)} / ${escape(item.signal.city)}</small><p class="growth-pitch">${escape(item.pitch)}</p></td>
+      return `<tr class="${index === 0 ? 'top' : ''}"><td><strong>${escape(item.signal.customer.replace(/^Demo /, ''))}</strong><small>${escape(item.signal.title)} / ${escape(item.signal.city)}</small><p class="growth-pitch">Agent rationale: ${escape(item.pitch)}</p></td>
         <td>${escape(item.supplier.replace(/^Demo /, ''))}<small>${escape(item.evidenceStatus)} ${escape(item.intensity ?? '')}${item.threshold ? ` (max ${escape(item.threshold)})` : ''}</small></td>
         <td class="num">${tonnes(item.tonnes)}<small>EUR ${escape(item.pricePerTonneEUR)}/t${item.premiumApplied ? ' incl. premium' : ''}</small></td>
         <td class="num">${compact(item.revenueEUR)}</td><td class="num good">${compact(item.marginEUR)}<small>${pct(item.marginPercent)}</small></td>
@@ -120,11 +128,11 @@ export class GrowthWorkspace {
     return `<section class="card growth-offer" data-status="${escape(offer.status)}"><div class="growth-scan-head"><h2>Offer ${escape(offer.id)} <span class="growth-chip ${offer.status === 'Approved' ? 'opportunity' : 'open'}">${escape(offer.status)}</span></h2>
       ${offer.status === 'Draft' ? action('Submit to Finance', 'submit', offer.id, busy || !canSubmit, 'primary') : ''}
       ${offer.status === 'Submitted' ? action('Approve offer', 'approve', offer.id, busy || !canApprove, 'primary') : ''}</div>
-      <div class="growth-offer-grid"><div><h3>${escape(offer.customer.replace(/^Demo /, ''))}</h3><p>${escape(offer.title)}, ${escape(offer.city)}</p>
-      <p><strong>${tonnes(offer.tonnes)} ${escape(PRODUCT[offer.product] ?? offer.product)}</strong> at <strong>EUR ${escape(offer.pricePerTonneEUR)}/t</strong>, CBAM included. Total ${money(offer.totalEUR)}.</p>
-      <p>Delivery ${escape(offer.deliveryFrom)} to ${escape(offer.deliveryTo)}. Valid until ${escape(offer.validUntil)}.</p><p class="growth-pitch">${escape(offer.pitch)}</p></div>
-      <div><h3>Embedded emissions statement</h3><p>${escape(emissions.intensity)} ${escape(emissions.unit ?? 'tCO2e/t')}${emissions.threshold ? `, below the ${escape(emissions.threshold)} threshold` : ''}.</p><small>${escape(emissions.basis ?? '')} / ${escape(emissions.shipmentId ?? '')} / source ${escape((emissions.sourceDigest ?? '').slice(0, 12))}</small>
-      <h3>Internal (not in the offer)</h3><p>${escape(offer.internal?.supplier ?? '')}: landed ${money(offer.internal?.landedCostEUR)}, margin ${money(offer.internal?.marginEUR)} (${pct(offer.internal?.marginPercent)}).</p></div></div>
+      <div class="growth-offer-grid"><div class="growth-customer-view"><div class="eyebrow">Customer view / what Finance approves</div><h3>${escape(offer.customer.replace(/^Demo /, ''))}</h3><p>${escape(offer.title)}, ${escape(offer.city)}</p>
+      <p>${escape(offer.customerStatement ?? '')}</p><p><strong>Total ${compact(offer.totalEUR)}</strong>, valid until ${escape(offer.validUntil)}.</p><small>Emissions source: ${escape(emissions.shipmentId ?? '')} / ${escape((emissions.sourceDigest ?? '').slice(0, 12))}</small></div>
+      <div class="growth-internal-view"><div class="eyebrow">Internal / never in the offer</div><h3>${escape(offer.internal?.supplier ?? '')}</h3>
+      <p>Landed ${compact(offer.internal?.landedCostEUR)}, margin ${compact(offer.internal?.marginEUR)} (${pct(offer.internal?.marginPercent)}), CBAM saved vs default values ${compact(offer.internal?.cbamAdvantageEUR)}.</p>
+      <p class="growth-pitch">Agent rationale: ${escape(offer.internal?.agentRationale ?? offer.pitch ?? '')}</p></div></div>
       <p class="qualifier">${offer.status === 'Approved' ? escape(offer.delivery ?? 'Ready to send; nothing was sent.') : 'Commercial prepares and submits; Finance approves. The demo never sends offers.'}</p></section>`;
   }
   async command(name, id) {
@@ -153,7 +161,7 @@ export class GrowthWorkspace {
         seed: 'Eight market signals loaded. Supply evidence is read from the compliance portfolio.',
         scan: 'Scan admitted. The agent is investigating; results appear as tools complete.',
         cancel: 'Cancellation recorded.', offer: 'Offer draft prepared from the evaluated opportunity.',
-        submit: 'Offer submitted to Finance for approval.', approve: 'Offer approved by Finance. Ready to send; nothing was sent.',
+        submit: 'Offer submitted to Finance for approval of the customer view and margin.', approve: 'Offer approved by Finance. Ready to send; nothing was sent.',
       }[name] };
     } catch (error) {
       if (accepted) throw new Error(`The server accepted the action, but the read-back is unconfirmed. Refresh before retrying. ${error.message}`, { cause: error });

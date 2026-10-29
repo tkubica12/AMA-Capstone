@@ -12,13 +12,16 @@ export const EFFORT_MODEL = Object.freeze({
 });
 
 // Business-case assumptions. The EUR 40m exposure comes from the brief; the rest are stated estimates.
+// Coverage is the share of default-value EXPOSURE (not volume) covered by verified data.
 export const BUSINESS_CASE = Object.freeze({
   annualDefaultExposureEUR: 40_000_000,
+  briefRange: [.1, .15],
   coverage: { year1: .2, year2: .4, stress: .05 },
   referenceReduction: .613,
-  effortSavingEUR: 210_000,
+  capacityFreedEUR: 210_000,
   oneOffEUR: 650_000,
   runEUR: { platform: 60_000, operations: 120_000, verification: 250_000 },
+  pilotCapEUR: 200_000,
 });
 
 export function portfolioFigures(snapshot) {
@@ -57,20 +60,22 @@ export function effortEstimate(imports, exceptions) {
 }
 
 export function businessCase(unitReduction = null) {
-  const measured = Number.isFinite(unitReduction) && unitReduction > 0;
+  // A measured zero or negative reduction is reported as measured, never replaced by the reference.
+  const measured = Number.isFinite(unitReduction);
   const reduction = measured ? unitReduction : BUSINESS_CASE.referenceReduction;
-  const savings = coverage => BUSINESS_CASE.annualDefaultExposureEUR * coverage * reduction;
-  const run = sum(Object.values(BUSINESS_CASE.runEUR));
-  const year1Benefit = savings(BUSINESS_CASE.coverage.year1) + BUSINESS_CASE.effortSavingEUR;
-  const year1Cost = BUSINESS_CASE.oneOffEUR + run;
+  const exposure = BUSINESS_CASE.annualDefaultExposureEUR;
+  const savings = coverage => exposure * coverage * reduction;
+  const run = Object.values(BUSINESS_CASE.runEUR).reduce((total, value) => total + value, 0);
+  const year1SavingsEUR = savings(BUSINESS_CASE.coverage.year1), year1Cost = BUSINESS_CASE.oneOffEUR + run;
   return {
-    reduction, measured, run, year1Benefit, year1Cost,
-    year1SavingsEUR: savings(BUSINESS_CASE.coverage.year1),
-    year1NetEUR: year1Benefit - year1Cost,
-    roi: (year1Benefit - year1Cost) / year1Cost,
-    paybackMonths: year1Cost / (year1Benefit / 12),
-    year2NetEUR: savings(BUSINESS_CASE.coverage.year2) + BUSINESS_CASE.effortSavingEUR - run,
+    reduction, measured, run, year1Cost, year1SavingsEUR,
+    shareOfExposure: BUSINESS_CASE.coverage.year1 * reduction,
+    // Certificates for 2026 imports are bought February-September 2027: the first cycle settles there.
+    firstCycleNetEUR: year1SavingsEUR - year1Cost,
+    cashPositiveInFirstCycle: year1SavingsEUR > year1Cost,
+    year2NetEUR: savings(BUSINESS_CASE.coverage.year2) - run,
     stressSavingsEUR: savings(BUSINESS_CASE.coverage.stress),
+    coverageForBrief: reduction > 0 ? [4e6, 6e6].map(target => target / (exposure * reduction)) : null,
   };
 }
 

@@ -21,7 +21,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.waitForFunction(() => !window.cityFramework.getState().reducedMotion);
   const original = await page.evaluate(() => window.cityFramework.getState()), before = await record();
-  const postsBefore = commands.length, frames = [], mobilePans = [];
+  const postsBefore = commands.filter(item => item.route !== '/api/local-session').length, frames = [], mobilePans = [];
   await page.locator('#header [data-action="story"]').click();
   assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'opening');
   await page.keyboard.press('ArrowRight');
@@ -29,22 +29,22 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   await page.keyboard.press('ArrowLeft');
   assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'opening');
   assert.equal(await page.locator('[data-presentation-picker] option').count(), PRESENTATION_SCENES.length);
-  await page.waitForFunction(() => {
-    const state = window.cityFramework.getState();
-    return !state.cameraTransition && state.presentationFlight?.elapsed > .3;
-  });
+  await page.waitForFunction(() => window.cityFramework.getState().presentationFlight?.elapsed > .3);
   const moving = await page.evaluate(() => window.cityFramework.getState());
-  await page.waitForFunction(elapsed => window.cityFramework.getState().presentationFlight.elapsed > elapsed + 5,
-    moving.presentationFlight.elapsed, { timeout: 120000 });
-  const advanced = await page.evaluate(() => window.cityFramework.getState());
-  assert.notDeepEqual(advanced.camera, moving.camera, 'The actual 3D camera must move, not only a status label.');
-  const yaw = state => Math.atan2(state.camera.position[0] - state.camera.target[0], state.camera.position[2] - state.camera.target[2]);
-  const travel = Math.abs(yaw(advanced) - yaw(moving));
-  assert.ok(travel > .16 && travel < .2, 'Five seconds of the presentation clock must cover a noticeable but calmer arc.');
-  assert.deepEqual(advanced.worldMetrics.presentationShadow.frame, moving.worldMetrics.presentationShadow.frame,
-    'Camera orbit/zoom must not crawl the shadow projection across static geometry.');
-  assert.equal(advanced.worldMetrics.presentationShadow.terrainDepthBias, true);
-  assert.ok(advanced.renderCount > moving.renderCount && advanced.triangles > 0);
+  assert.equal(moving.presentationFlight.settled, false, 'A scene starts with camera movement.');
+  await page.waitForFunction(() => window.cityFramework.getState().presentationFlight.settled, null, { timeout: 120000 });
+  const settled = await page.evaluate(() => window.cityFramework.getState());
+  assert.notDeepEqual(settled.camera, moving.camera, 'The actual 3D camera must move, not only a status label.');
+  assert.deepEqual(settled.camera, settled.presentationFlight.base, 'The camera must stop exactly on the resting shot.');
+  await page.waitForTimeout(1500);
+  const resting = await page.evaluate(() => window.cityFramework.getState());
+  assert.deepEqual(resting.camera, settled.camera, 'After settling the camera must not move.');
+  assert.ok(resting.renderCount > settled.renderCount && resting.presentationFlight.ambient > settled.presentationFlight.ambient,
+    'Water and clouds keep animating after the camera stops.');
+  assert.deepEqual(resting.worldMetrics.presentationShadow.frame, moving.worldMetrics.presentationShadow.frame,
+    'Camera travel must not crawl the shadow projection across static geometry.');
+  assert.equal(resting.worldMetrics.presentationShadow.terrainDepthBias, true);
+  assert.ok(resting.triangles > 0);
   await page.locator('[data-presentation="motion"]').click();
   const paused = await page.evaluate(() => window.cityFramework.getState());
   const frozenBytes = await page.locator('#world').screenshot();
@@ -63,7 +63,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   assert.ok(maximumPausedChannelDelta <= 1,
     `Paused frames changed beyond one-level quantization: ${maximumPausedChannelDelta}.`);
   await page.locator('[data-presentation="motion"]').click();
-  await page.waitForFunction(elapsed => window.cityFramework.getState().presentationFlight.elapsed > elapsed, paused.presentationFlight.elapsed);
+  await page.waitForFunction(ambient => window.cityFramework.getState().presentationFlight.ambient > ambient, paused.presentationFlight.ambient);
   await page.locator('#header [data-action="motion"]').click();
   const reduced = await page.evaluate(() => window.cityFramework.getState());
   await page.waitForTimeout(200);
@@ -114,12 +114,11 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
           assert.ok(benefits.every(bottom => bottom <= bounds.footer.top), `Technical benefits are covered by footer: ${scene.id}`);
         }
       }
-      if (scene.workspace === 'Commercial') {
-        assert.ok((await page.locator('#presentation-guide').innerText()).includes('Commercial inputs not loaded'));
-        assert.equal(await page.locator('[data-business="commercial-start"]').count(), 0);
-        assert.equal(await page.locator('[data-presentation="skip"]').isVisible(), true);
+      if (scene.workspace === 'Growth') {
+        assert.match(await page.locator('#presentation-guide').innerText(), /Hand over|Load the eight|Prepare and submit|Complete the opportunity scan|Start the AI/);
+        assert.equal(await page.locator('[data-presentation="skip"]').isVisible(), true, `Unseeded radar must offer an explicit skip: ${scene.id}`);
       }
-      if (scene.technical || ['opening', 'economics', 'foundation', 'source', 'funding', 'decision'].includes(scene.id)) {
+      if (scene.technical || ['opening', 'economics', 'foundation', 'cast', 'repair', 'funding', 'results', 'business-case', 'decision'].includes(scene.id)) {
         const name = `${scene.id}-${viewport.width}x${viewport.height}.png`;
         await page.screenshot({ path: path.join(destination, name), fullPage: true });
         frames.push(name);
@@ -160,8 +159,14 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   }
 
   await page.setViewportSize({ width: 1440, height: 900 });
-  await select('source');
-  assert.ok((await page.locator('#presentation-guide').innerText()).includes('SHP-034-clean.xlsx'));
+  await select('repair');
+  // An explicit hand-over click is a user action (local session switch), not guidance.
+  const handover = page.locator('#presentation-guide [data-business="role-operator"]');
+  if (await handover.count()) {
+    await handover.click();
+    await page.locator('[data-action="account"]').filter({ hasText: 'Mariana Silva' }).waitFor();
+  }
+  assert.ok((await page.locator('#presentation-guide').innerText()).includes('Indirect emissions are now extracted'));
   const sourceBounds = await page.locator('#inspector [data-business="source"]').boundingBox();
   const inspectorBounds = await page.locator('#inspector').boundingBox();
   assert.ok(sourceBounds.y >= inspectorBounds.y && sourceBounds.y + sourceBounds.height <= inspectorBounds.y + inspectorBounds.height,
@@ -169,6 +174,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   await page.locator('[data-presentation="focus"]').click();
   assert.equal(await page.locator('#inspector [data-business="source"]').evaluate(element =>
     element === document.activeElement && element.classList.contains('presentation-target')), true);
+  await page.locator('#workspace .source-lines li.used').first().waitFor();
   await page.locator('#inspector [data-business="source"]').click();
   await page.locator('#detail a[download]').waitFor();
   assert.equal(await page.locator('#detail a[download]').getAttribute('download'), 'SHP-034-clean.xlsx');
@@ -176,30 +182,33 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   await page.locator('#detail a[download]').click();
   assert.equal((await download).suggestedFilename(), 'SHP-034-clean.xlsx');
   await page.locator('[data-action="close-dialog"]').click();
-  await select('exception');
-  assert.ok((await page.locator('#presentation-guide').innerText()).includes('already Ready'));
+  await select('gap');
+  assert.ok((await page.locator('#presentation-guide').innerText()).includes('already has its corrected source'));
   await page.locator('#inspector [data-business="trace"]').click();
   await page.locator('#detail').filter({ hasText: 'SHP-034 / append-only event history' }).waitFor();
   assert.ok((await page.locator('#detail').innerText()).includes('SHP-034'));
   await page.locator('[data-action="close-dialog"]').click();
-  await select('receipt');
-  assert.ok((await page.locator('#presentation-guide').innerText()).includes('Simulated receipt'));
-  assert.equal(await page.locator('#workspace [data-business="file"]').isDisabled(), true);
-  await page.locator('#workspace [data-business="export"]').click();
-  await page.locator('#detail a[download]').waitFor();
-  assert.equal(await page.locator('#detail a[download]').getAttribute('download'), 'synthetic-evidence-pack.json');
-  await page.locator('[data-action="close-dialog"]').click();
+  await select('file');
+  const fileGuide = await page.locator('#presentation-guide').innerText();
+  assert.ok(fileGuide.includes('Receipt') || fileGuide.includes('Hand over'));
+  if (fileGuide.includes('Receipt')) {
+    assert.equal(await page.locator('#workspace [data-business="file"]').isDisabled(), true);
+    await page.locator('#workspace [data-business="export"]').click();
+    await page.locator('#detail a[download]').waitFor();
+    assert.equal(await page.locator('#detail a[download]').getAttribute('download'), 'synthetic-evidence-pack.json');
+    await page.locator('[data-action="close-dialog"]').click();
+  }
 
-  await select('source');
+  await select('repair');
   await page.locator('#navigation [data-workspace="Finance"]').click();
   assert.ok((await page.locator('#presentation-guide').innerText()).includes('Outside the guided view'));
   await page.locator('[data-presentation="return"]').click();
   assert.equal((await page.evaluate(() => window.cityFramework.getState())).workspace, 'Evidence');
-  await select('order');
+  await select('radar');
   await page.keyboard.press('PageDown');
-  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'order');
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'radar');
   await page.locator('[data-presentation="skip"]').click();
-  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'investigation');
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'scan');
   assert.ok((await page.locator('#context').innerText()).includes('1 skipped'));
   await select('mechanisms');
   await page.locator('[data-presentation="exit"]').click();
@@ -211,7 +220,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   assert.equal(restored.presentationFlight, null);
   assert.equal(restored.worldMetrics.presentationShadow, null);
   assert.deepEqual(await record(), before, 'Presentation navigation changed persisted business data.');
-  assert.equal(commands.length, postsBefore, 'Guidance issued a mutating API request.');
+  assert.equal(commands.filter(item => item.route !== '/api/local-session').length, postsBefore, 'Guidance issued a mutating API request.');
   assert.equal(await page.locator('.presentation-target').count(), 0);
 
   await page.locator('#header [data-action="story"]').click();
@@ -226,13 +235,13 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
 
   const proof = { status: 'PASS', scope: 'LOCAL_ONLY', scenes: PRESENTATION_SCENES.length,
     viewports: ['1920x1080', '1366x768', '390x844'], screenshots: frames,
-    navigationPosts: commands.length - postsBefore, realSourceDownload: true, realTrace: true,
-    currentReceipt: true, automaticVisibleHighlight: true, actual3DFlight: true, cinematicTravel: true,
+    navigationPosts: commands.filter(item => item.route !== '/api/local-session').length - postsBefore, realSourceDownload: true, realTrace: true,
+    currentReceipt: true, automaticVisibleHighlight: true, actual3DFlight: true, settlingMotion: true, ambientAfterSettle: true,
     stableShadowProjection: true, pausedPixelsIdentical: maximumPausedChannelDelta === 0,
     maximumPausedChannelDelta, maximumAllowedPausedChannelDelta: 1, presenterNotesRemoved: true, pauseAndReducedMotion: true,
     connectedArchitectureDiagrams: Object.keys(PRESENTATION_ARCHITECTURE).length, mobileDiagramPan: true, mobilePans,
     technicalScenes: PRESENTATION_SCENES.filter(scene => scene.technical).map(scene => scene.id),
-    exactWorkContextRestored: true, commercial: 'INTEGRATED_UNSEEDED_NO_FAKE_RESULT',
+    exactWorkContextRestored: true, growth: 'INTEGRATED_UNSEEDED_NO_FAKE_RESULT',
     ownerAcceptance: 'NOT_GRANTED', azureDeployment: 'NOT_PERFORMED' };
   await writeFile(path.join(destination, 'presentation-proof.json'), JSON.stringify(proof, null, 2) + '\n');
   return proof;

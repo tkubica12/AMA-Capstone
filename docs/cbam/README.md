@@ -26,12 +26,15 @@ $env:FOUNDRY_ENDPOINT = "<Foundry endpoint>"
 uv run --directory apps\cbam-backend python -m carbon_harbor
 ```
 
-Open `http://127.0.0.1:8080`. Local mode uses SQLite, retained files and local
-PDF/XLSX parsing, but real managed Durable scheduling. Commercial runs use real
-Foundry calls in both modes. A loopback Durable emulator is supported explicitly,
-but does not count as the managed-service proof. Different stores/worker
-registrations must never run concurrently on one task hub. Azure uses the
-separate `carbonharbor-<data_epoch>` business hub.
+Open `http://127.0.0.1:8080`. Local mode uses SQLite and retained files with real
+managed Durable scheduling. When `DOCUMENT_ENDPOINT` and `FOUNDRY_ENDPOINT` are set,
+supplier documents are read exactly as in Azure (Document Intelligence OCR for PDF,
+Foundry extraction); without them a deterministic local parser is used and the
+evidence says so. Commercial and radar runs always use real Foundry calls.
+A loopback Durable emulator is supported explicitly, but does not count as the
+managed-service proof. Different stores/worker registrations must never run
+concurrently on one task hub. Azure uses the separate `carbonharbor-<data_epoch>`
+business hub. Use a new `CBAM_DATA` folder for every rehearsal.
 
 Data is under `apps\cbam-backend\var`; built static assets under `public`.
 Neither is image source or committed runtime state. Never reset a paid ledger
@@ -40,26 +43,40 @@ its HTML entrypoint; the separately served framework remains view-only.
 
 ## Demonstrate compliance
 
-1. Select **Load synthetic demo**. SHP-034 deliberately lacks indirect evidence
-   and disagrees with customs. Annual preparation must reject incomplete work.
-2. In Trade select SHP-034. Upload generated `SHP-034-clean.xlsx` from
-   `artifacts\cbam-runs\local\fixtures`, then explicitly correct customs to 5200 t.
-   Inspect original bytes, source anchors and retained history.
-3. Attach the **fake verifier fixture** for the actual-data comparison. This is
-   not accredited verification. Costs with missing components remain Unknown;
-   scenario forecasts are not trained predictions or measured customer savings.
-4. Prepare a draft. Operations cannot approve its funding. In local mode switch
-   the header identity to Sofia / Finance, then Miguel / Declarant. In Azure use
-   the authenticated role map; there is no persona-token shortcut.
-5. Approve the exact artifact, request mock filing and wait for the recorded
-   `SIMULATED-...` receipt. Acknowledged request, outstanding filing and recorded
-   receipt are different states. Export the evidence pack.
+1. As Mariana (Operations) open Trade and **Load the six demo imports**. Five
+   supplier files are read and calculated on default values; SHP-034 stops with an
+   evidence gap.
+2. In Evidence, SHP-034's retained file shows the missing indirect-emissions line.
+   **Request missing value from supplier** records a simulated request (no message
+   is sent). Upload `SHP-034-clean.xlsx` from `artifacts\cbam-runs\local\fixtures`
+   (also linked in the presentation guide).
+3. **Review customs correction** and record the reviewed 5,200 t.
+4. In Insights, **Attach received reports** adds the synthetic verifier reports for
+   SHP-026, SHP-031, SHP-034 and SHP-040. Exposure is recalculated with verified
+   actual emissions (EUR 2.78m on default values to EUR 1.26m). This is not
+   accredited verification.
+5. Prepare the annual draft. Switch to Sofia (Finance) to approve funding, then to
+   Miguel (Declarant) to approve the exact draft, file to the mock registry and
+   export the evidence pack. In Azure, Entra assigns the roles; there is no
+   persona-token shortcut.
 
 The local identity selector names fictional people and preserves business data.
-On success it closes and returns focus to the header; failures retain the prior
-identity. Persistent workspace feedback exposes denied actions and unconfirmed
-read-back. Completed approvals and pending/completed filing cannot be repeated.
-Replacing a draft requires explicit confirmation and clears approvals.
+Completed approvals and pending/completed filing cannot be repeated. Replacing a
+draft requires explicit confirmation and clears approvals.
+
+## Demonstrate the opportunity radar
+
+Switch to Ines (Commercial) and open Growth. **Load market signals** seeds eight
+synthetic Iberian tenders, requests and Scope 3 programmes. Supply options are
+derived from the current compliance portfolio: verified, unverified or missing
+evidence, intensity and CBAM per tonne against the default-value benchmark.
+**Start AI opportunity scan** runs a bounded Foundry agent (12 turns, 80 tools) on
+the managed Durable runtime; live tool calls appear while it works. Python owns
+all economics. After the compliance demo the reference outcome is four
+opportunities, three declines and one needs-facts signal; with an all-unverified
+portfolio nothing qualifies. **Prepare offer** and **Submit to Finance** (Commercial),
+then **Approve offer** as Sofia (Finance). Nothing is sent. Changed evidence or
+signals make runs and offers stale.
 
 ## Demonstrate commercial investigation
 
@@ -83,15 +100,17 @@ discovery; no claim is made that it beats deterministic arithmetic or proves ROI
 
 ## Presentation and diagrams
 
-**Present** opens the integrated narrative/guided workspace sequence.
-[The presentation story](presentation-story.md) preserves the approved opening.
-The twenty reference views remain available; all 21 presentation scenes retain
-their atlas/camera behavior. Guidance never seeds, changes identity, approves,
-files or starts a model. Unavailable evidence is labelled; skipping is explicit.
+**Present** opens 34 scenes: opening, cast, nine live compliance steps, results
+and business case, the growth bridge and five live radar steps, the architecture
+chapter and the close. See [the presentation story](presentation-story.md) for
+the script, timings and business-case assumptions. Each scene's camera starts
+briskly and settles in about 5.5 s; then only water and clouds move. Guidance
+reads persisted state and offers a hand-over button when another person must act;
+it never seeds, approves, files or starts a model by itself. Unavailable steps are
+labelled and skipped explicitly.
 
-Four matching SVG and editable Excalidraw diagrams live in `diagrams`:
-responsibilities, transactional history, commercial loop and Azure deployment.
-Regenerate them with:
+Ten matching SVG and editable Excalidraw diagrams for the architecture chapter
+live in `diagrams`. Regenerate them with:
 
 ```powershell
 node apps\carbon-harbor\scripts\presentation-diagrams.mjs

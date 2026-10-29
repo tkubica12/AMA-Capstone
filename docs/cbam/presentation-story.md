@@ -1,249 +1,151 @@
 # Carbon Harbor: presentation story
 
-Status, 2026-10-16: the owner APPROVED the opening argument, approximately
-five-minute opening and the sequence: opening -> guided role-based demo ->
-logical architecture -> brief Azure mapping -> conclusion. English wording
-remains working copy. The first LOCAL candidate is implemented and
-browser-checked; the UI is not yet owner-accepted.
+Revision 2026-10-29. This file is the durable source of truth for the Present
+mode built into Carbon Harbor (`apps\carbon-harbor\src\presentation.mjs`). Continue
+here after compaction. The opening argument approved on 2026-10-16 is kept; the
+demo, results, growth and motion were reworked on the owner's direction below.
+The architecture chapter is unchanged and will be tuned jointly with the owner.
 
-This file is the durable source of truth for presentation planning. Continue
-here after conversation compaction; do not restart the already agreed opening
-debate. The existing canonical reference Story remains available separately.
-The new Present mode is implemented in the local application.
+## Owner decisions, 2026-10-29
 
-Technical revision, 2026-10-21: the owner requested a principle-first explanation
-of event-sourced business processes, verifiable Ledger history, durable AI
-execution, worker elasticity, recovery and future extensions. Ten focused
-technical scenes replace the earlier four dense diagrams. Opening, guided
-business scenes, commercial journey and closing remain unchanged.
-This revision does not introduce new backend behavior or change the SQL tier.
+| Topic | Decision |
+|---|---|
+| Motion | Camera travel between scenes stays. Inside a scene the camera starts briskly, decelerates for about 5.5 s and stops on a resting shot. Water and clouds keep moving; nothing else does. |
+| Demo storytelling | No error-driven role demos. Introduce the goal and the people first, start as Mariana, hand over to the next person when the work needs another authority, and continue to the end. Show the value of every step. |
+| Results | The demo ends by confirming the business opening: measured saving on this run, then a business case on the brief's numbers. |
+| Growth | After the business case, a bridge ("now take it further") and a live Opportunity radar demo: same evidence, new revenue. Architecture follows growth. |
+| Qualifications | One persistent "Synthetic pilot data" badge. Qualify on screen only where a number could mislead; the rest is spoken or for Q&A. |
+| Business case | The agent estimates the investment side with explicit, labelled assumptions (see below). |
+| Slot | 60 minutes including Q&A. Target 30-45 minutes of talk including architecture. |
+| Venue | Undecided. The demo runs locally; the same build is also deployed to Azure. |
+| Review | Demo: hands-on walkthrough with the owner. Other scenes: comments in the document-review canvas on a generated static copy, then applied back to the product. |
 
-Explicit deployment boundary: presentation work is LOCAL ONLY. Do not deploy
-these changes to Azure or copy them into the commercial child's cloud build.
-Azure work remains the separately authorized functional implementation and
-verification. Keep the accepted localhost demo and its data untouched.
+## Structure and target timing
 
-The first candidate uses `src\presentation.mjs` and `src\presentation.css`
-under `apps\carbon-harbor`, integrated with the actual Business workspaces.
-The source-review and explicit correction are separate scenes: inspect the
-retained file, then supply the clean synthetic XLSX through the normal upload
-control. A required extracted fact and source anchor, not a click, establish
-the correction read-back. Presentation position is not a completion score.
+34 scenes. Timings are targets for rehearsal, not observed results.
 
-Use the connected Python application, then **Present**. Follow
-[the operating guide](README.md) for a fresh six-import synthetic scenario;
-do not assume that an old local preview port or prior accepted state exists.
-Twenty-seven scenes cover the opening, guided roles, architecture and closing.
-The three commercial scenes use the integrated workspace and its retained
-catalog/run state. An unseeded catalog or absent investigation is labelled
-unavailable; navigation never fabricates an agent result or starts work.
+| Part | Scenes | Target |
+|---|---|---|
+| Opening | `opening`, `economics`, `foundation` | 4-5 min |
+| Demo intro | `cast` | 1-1.5 min |
+| Compliance demo (live) | `arrive`, `gap`, `repair`, `customs`, `verified`, `draft`, `funding`, `sign`, `file` | 11-13 min |
+| Results | `results`, `business-case` | 3-4 min |
+| Growth | `next-level`, `radar`, `scan`, `opportunities`, `offer`, `offer-approval`, `growth-result` | 7-8 min |
+| Architecture | 10 technical scenes | 8-10 min, expandable in Q&A |
+| Close | `proof`, `decision` | 2 min |
 
-Actual browser navigation, responsive geometry and commercial cloud evaluation
-have separately identified evidence in [verification.md](verification.md).
-Passing local browser checks does not prove cloud Computer Use, a timed
-rehearsal or personal acceptance. GC-CBAM-02's human and lifecycle conditions
-remain explicit gates. Final presentation duration and panel date are unknown.
+Total about 36-44 minutes, leaving at least 15 minutes for questions.
 
-## Argument
+## Demo script
 
-Turn a mandatory CBAM investment into a foundation for better commercial
-decisions. First acknowledge and solve the requested compliance problem. Show
-its economic mechanism immediately, while teasing the growth opportunity from
-the opening. Do not start with growth alone or leave it as an unrelated bonus.
+Personas are fictional local demo people (`personas.mjs`). Each live scene names
+its person. If the active person differs, the guide shows a hand-over card with
+a **Switch to ...** button that performs the normal local identity switch. In
+Azure, Entra assigns roles; the presentation cannot grant any.
 
-Trusted evidence protects margin and supports financial decisions. The same
-foundation, extended with explicit commercial data, can help investigate new
-orders. Deterministic tools establish the numbers and enforce authority.
-A bounded agent explores alternatives without making a commercial commitment.
+| Scene | Person | Presenter action | What the audience sees | Value shown |
+|---|---|---|---|---|
+| `cast` | - | Explain the goal and introduce the four people | Goal strip and four role cards | Each role has only the authority it needs |
+| `arrive` | Mariana | **Load the six demo imports** | Imports appear; AI (Document Intelligence + Foundry) reads supplier files; five calculate, SHP-034 stops | Files read and anchored automatically; hours of retyping avoided (estimate) |
+| `gap` | Mariana | **Request missing value from supplier** | Retained supplier file with line anchors; the indirect-emissions line is absent; nothing is calculated or defaulted | A gap is caught, not guessed |
+| `repair` | Mariana | Upload `SHP-034-clean.xlsx` | New source revision extracted with cell anchors | One upload reruns extraction, validation and calculation |
+| `customs` | Mariana | **Review customs correction**, record 5,200 t | Customs reconciled | Five of six lines matched automatically |
+| `verified` | Mariana | **Attach 4 received reports** | Exposure falls from EUR 2.78m on default values to EUR 1.26m verified | Same imports, rules and prices; only the evidence differs |
+| `draft` | Mariana | **Prepare annual draft**, then hand over | Draft bound to source hashes | One click instead of manual assembly |
+| `funding` | Sofia | Switch to Sofia, **Approve funding** | Funding need and purchase window | Funding EUR 1.52m below the default-value case |
+| `sign` | Miguel | Switch to Miguel, **Approve exact draft** | Hash-bound declarant approval | Any later change voids the signature |
+| `file` | Miguel | **File to mock registry**, export evidence pack | Simulated receipt and evidence pack | Audit-ready pack in one export |
+| `radar` | Ines | Switch to Ines, **Load market signals**, **Start AI opportunity scan** | Eight Iberian signals as beacons on the map; supply options inherit verified status from compliance | Compliance evidence becomes a sales asset |
+| `scan` | Ines | Watch | Live tool calls: list, read (one hostile tender flagged), evaluate, record missing fact, conclude | The model chooses; tools own every euro |
+| `opportunities` | Ines | Explain | Four opportunities, about EUR 6.0m revenue and EUR 0.9m margin; two of them lose money on default values; three declines and one needs-facts with reasons | Verified evidence unlocks revenue |
+| `offer` | Ines | **Prepare offer**, **Submit to Finance** | Offer with price, volume and embedded-emissions statement | Evidence-backed offer in one step |
+| `offer-approval` | Sofia | Switch to Sofia, **Approve offer** | Approved, ready to send; nothing sent | Finance owns the margin |
 
-The story moves from trust, to control, to growth, then explains how it works.
-It is not a tour of menus, a claim that AI replaces every employee, or a
-catalogue of Azure icons. Address CEO, CFO and CTO throughout, without labelling
-slides "For the CEO", "For the CFO" or "For the CTO".
+Live state drives the guide: it reads persisted results and never clicks, uploads,
+approves or starts a model on the presenter's behalf. Scenes that cannot be
+demonstrated show an explicit **Skip live step**; no fallback result is invented.
+Use a fresh local data folder for each rehearsal; never reset the accepted data.
 
-## Approved opening: approximately the first five minutes
+## Results and business case
 
-These are rehearsal targets, not observed timing. The executive significance
-must be clear in strictly under 120 seconds; the complete opening can take
-approximately five minutes. Confirm this later with a timed rehearsal.
+`results` reads this run's persisted calculations: default-value baseline,
+achieved exposure, verified coverage, and the people's decisions. Effort is an
+estimate from the stated time model in `presentation-figures.mjs` (manual 80
+minutes per import, 30 per exception, 8 hours for the declaration; assisted 13,
+20 and 60), not an observed timing.
 
-### O01: From compliance obligation to commercial advantage
+`business-case` uses:
 
-Target: 0:00-0:45.
+| Input | Value | Basis |
+|---|---|---|
+| Annual CBAM exposure on default values | EUR 40m | Brief |
+| Share of volume with verified data, year 1 / year 2 | 20% / 40% | Assumption: largest suppliers first |
+| Reduction per verified tonne | measured live (about 61% on the pilot portfolio) | Synthetic pilot calculation; reference value used when no run exists |
+| Effort saving | EUR 210k per year | Assumption: 70% target on a 4-person team |
+| Build and roll-out | EUR 650k one-off | Assumption: about 6 months, 4-5 people incl. integration, security, domain and legal review |
+| Platform and AI | EUR 60k per year | Assumption scaled from pilot unit costs |
+| Support and operations | EUR 120k per year | Assumption |
+| Supplier verification programme | EUR 250k per year | Assumption: co-funding about 10 installations |
 
-On screen: **Protect margin. Reduce manual work. Enable growth.**
+Result with the measured reduction: about EUR 4.9m saving in year 1 (inside the
+brief's EUR 4-6m), EUR 1.1m year-1 cost, payback in about 3 months, year-2 net
+about EUR 9.6m; even 5% verified volume yields about EUR 1.2m per year.
+Spoken caveats: certificates for 2026 imports are bought from February 2027 and
+surrendered by 30 September 2027, so cash savings arrive then; default values are
+not always higher; the pilot portfolio is synthetic.
 
-Speaker draft:
+## Growth story
 
-> Your brief was clear: handle CBAM, reduce manual effort, and stop losing money
-> because evidence is missing or unreliable.
->
-> Our answer connects supplier evidence, calculations and accountable approval.
-> But we do not want to stop at a better declaration. The same trusted
-> foundation can also help decide where to source and which additional customer
-> order is worth accepting.
+You asked for lower compliance cost. Verified emissions per supplier are also a
+commercial advantage: low-carbon tenders with intensity thresholds, Scope 3
+programmes that pay a premium for documented data, and price competition against
+importers stuck on default values (higher CBAM cost per tonne).
 
-Purpose: confirm the requested job before introducing its strategic upside.
-Do not open with "deterministic workflow" or "your company will have AI".
+The Opportunity radar (`apps\cbam-backend\carbon_harbor\growth.py`) is a bounded
+agent on the same durable runtime as the order investigation. The model chooses
+tools: list signals and supply, read sources (untrusted data), evaluate each
+signal and compatible supply option, record missing facts, and conclude. Python
+owns CBAM, landed cost, margin, premium eligibility and the default-value
+benchmark. Supply options inherit Verified, Unverified or Missing status from the
+current compliance portfolio; with an all-unverified portfolio nothing qualifies.
+Conclusions are validated (every compatible option evaluated, highest-margin
+feasible choice, every signal classified once). Commercial prepares and submits
+an offer; only Finance approves it; nothing is sent. Changed evidence makes runs
+and offers stale. Market signals, prices and terms are synthetic.
 
-### O02: Missing evidence can become a margin problem
+Reference run (local, real Foundry gpt-4.1-mini and managed Durable scheduler,
+2026-10-29): 7 model turns, 30 tool calls, four opportunities (Lisbon Metro via
+Sokhna 21.6%, Seville urea via Anatolia 10.0%, Porto Scope 3 via Sokhna 19.7%,
+Madrid precast via Tangier 8.6%), declines for Valencia (0.70 threshold), Barcelona
+(white clinker supplier unverified) and Bilbao (delivery window), Lisbon
+infrastructure needs a price.
 
-Target: 0:45-2:00.
+## Motion and 3D
 
-On screen:
+`presentationSettlePose` (`motion.mjs`) moves from the current camera to the
+scene's resting shot along an orbit path with a Beta(2,6) progress curve: peak
+speed about one second in, zero speed and acceleration at rest after 5.5 s.
+Long hops between ports lift the camera mid-flight. Resting shots are authored per
+scene (`SHOTS` in `presentation.mjs`): port shots by azimuth, distance and
+elevation, geographic shots for Iberia, and atlas presets. Consecutive scenes
+always have different shots. After settling, only water and clouds animate.
+**Pause 3D**, **Reduce motion** and the system preference stop movement.
+Growth scenes add demand beacons at customer locations and supply arcs from
+supplier origins; they are illustrative, not live tracking.
 
-- **EUR 40m / year**: default-value exposure in the supplied annual business case.
-- **EUR 4-6m potential**: conditional benefit from eligible verified data.
-- **70% less declaration effort - target**.
+## Static review copy
 
-Readable qualification: assignment hypotheses and targets, not achieved savings.
+With the Python backend running and a completed demo, capture every scene, then
+build an html-docs article (one card per scene: screenshot, on-screen copy, talk
+track) outside the repository:
 
-Explain the mechanism: better eligible evidence -> less unnecessary use of
-defaults -> a defensible calculation and financial decision. AI helps prepare
-documents and investigate exceptions; versioned tools do the arithmetic;
-authorized people approve consequences.
+```powershell
+node apps\carbon-harbor\scripts\presentation-capture.mjs http://127.0.0.1:8080 "<shots dir>"
+node apps\carbon-harbor\scripts\presentation-review.mjs "<review dir>" "<shots dir>" "<html-docs skill dir>"
+```
 
-Speaker draft:
-
-> This is not a language model guessing your obligation. AI takes on part of
-> the document and exception work. Versioned rules calculate the result, and
-> accountable people approve the consequences.
->
-> The aim is less manual effort, fewer errors, and less unnecessary financial
-> exposure. The four-to-six-million figure is the potential in the supplied
-> scenario, not a saving already earned by this prototype.
-
-Do not call the gross EUR 4-6m potential "ROI". A net investment case must
-include platform/model cost, evidence acquisition and verification, remaining
-human work and the time horizon. Seventy percent less declaration effort does
-not establish seventy percent fewer employees. Default values are not always
-more expensive; comparisons must preserve portfolio and rule assumptions.
-
-### O03: One trusted foundation. More valuable decisions.
-
-Target: 2:00-3:15.
-
-Visual idea: one foundation, two uses.
-
-- Foundation: traceable data, controlled calculations, explicit authority.
-- First use: prepare and approve the declaration.
-- Next use: evaluate a new customer order.
-
-Speaker draft:
-
-> The strategic decision is not to buy a chatbot. It is to establish how AI can
-> use company data and tools without receiving unlimited authority.
->
-> The first use solves an obligation you have today. The next can answer:
-> we have demand for another ten thousand tonnes - can we deliver on time,
-> fund it, and retain the required margin?
->
-> The agent investigates alternatives. The numbers and the limits of its
-> authority remain controllable.
-
-Commercial analysis also needs explicit demand, offers, capacities and costs.
-Compliance data alone does not create revenue. Do not imply otherwise.
-
-### O04: Show an outcome, not another promise
-
-Target: 3:15-5:00, adjustable after rehearsal.
-
-Show a short outcome preview in the application, not a full upload sequence:
-
-- Compliance: this decision was blocked; this evidence was needed; this is
-  the resulting reviewable artifact.
-- Commercial, once verified: an apparently attractive offer had a problem;
-  the agent investigated and proposed another option, or a justified no-go.
-
-A precomputed result must be identified as a retained result, not a new live
-execution. Do not use the two-call cloud feasibility probe as proof of the
-complete commercial feature. Then transition into the full guided journey:
-"Let us follow how these decisions were reached."
-
-Author-only audience check: CEO sees margin protection and growth with
-accountability; CFO sees the economic mechanism and an honest investment case;
-CTO sees a reusable, controlled way to expand AI. These labels are not slide copy.
-
-## Proposed continuation: the application becomes the demonstration
-
-Use one connected journey rather than a separate deck and a separate demo.
-Each scene has a business claim, one meaningful action, and an observable
-result. The three people are operational perspectives, not audience labels.
-
-| Scene | Claim and business question | Actual interface/action | What proves the point |
-|---|---|---|---|
-| D01: Mariana receives an exception | Which input prevents a defensible decision? | Open the seeded problematic shipment and its exception. SHP-034 is the existing candidate; bind the final fixture to the tested build. | Missing/conflicting facts and a named next action are visible; no invented result. |
-| D02: Follow the evidence | Where did this number come from? | Inspect the retained original, page/cell anchor and source revision; supply the explicit correction and reconcile customs. | The corrected input and reconciliation are persisted. Extraction is not accredited verification. |
-| D03: Sofia reviews the impact | What changes financially, under the same assumptions? | Inspect default/actual scenarios, calculation inputs, cost completeness and funding proposal. | A supported, comparable breakdown; unknown costs stay unknown. Do not mix this sample with the EUR 40m annual hypothesis. |
-| D04: Responsibility cannot be delegated to a model | Who may authorize the next step? | Demonstrate the real permission boundary, separate finance review and exact-draft declarant review. | Denied or stale authority cannot produce approval. Correctly authorized review has a persisted result. |
-| D05: Miguel closes the evidence chain | What exactly was approved and submitted? | Review the artifact, mock filing receipt and downloadable evidence pack. | Exact revision and approval are linked to a clearly simulated receipt. No purchase or regulator connection is implied. |
-| D06: A new commercial question | Can we profitably serve an additional order? | Open the commercial workspace with explicit quantity, product compatibility, margin, deadline and funding constraints. | A concrete synthetic objective, not an open-ended chat or an invented customer win. |
-| D07: The agent investigates | What must be learned before recommending a supplier? | Start a real bounded investigation; inspect a few meaningful tool actions, a missing fact and a revised option. | Actual model-selected tools and a change in course driven by evidence; no display of hidden reasoning. |
-| D08: Sofia can decide, or decline | Which option is defensible and under what conditions? | Compare supported margin/cost/funding scenarios and rejected alternatives; inspect the proposed next action. | Source-linked conditions and an explicit no-go where required. Review does not send an offer or place an order. |
-
-Do not pad the demonstration with every upload, workspace and setting.
-Choose one main exception and one commercially meaningful agent branch.
-The remaining required capabilities stay inspectable and available for Q&A.
-
-Distinguish human role narration from actual authentication. Fictional Mariana,
-Sofia and Miguel are not evidence of independent Entra users. Local persona
-switching is not allowed as an Azure authentication shortcut. Bind the final
-role-transition method to legitimate tested accounts/permissions; disclose a
-single test actor if that is what the demonstration uses.
-
-## Proposed presentation interaction
-
-Recommendation: an in-product **guided presentation**, not an autoplay robot,
-static mock application, or a second HTML deck embedded in the product.
-Preserve the approved Carbon Harbor visual framework.
-
-Three scene types share the same presentation shell:
-
-1. **Narrative**: a spacious claim and visual, used for the opening and closing.
-2. **Guided live workspace**: the actual working interface, with a compact
-   business headline, next-step cue and contextual focus on one real control.
-3. **Architecture/evidence**: a concise diagram or observed result with deeper
-   inspection available on request.
-
-Example of a live scene:
-
-- Claim: "A missing fact must not become an approved number."
-- Context: the selected shipment and its real exception.
-- Cue/action: open the retained source and resolve the specific discrepancy.
-- Confirmation: show persisted read-back, then let the presenter continue.
-- Audience takeaway: the control prevents an unsupported decision.
-
-The narrative cue should describe the business action, not a long instruction
-such as "click the third button". Speaker notes can exist, but the essential
-journey must not depend on a separate paper script.
-
-Navigation and safety:
-
-- Entering a scene may select a workspace/entity, set a view and focus a
-  control. It must not upload, correct, approve, send, file or purchase.
-- Back/Next changes the narrative, never repeats business effects.
-- A consequential action uses the real application control, current principal
-  and backend authorization. No presenter-only bypass.
-- Completion follows confirmed application state, not a timer, click count,
-  matching paragraph or optimistic success message.
-- Do not auto-advance during pending work. Preserve progress, failure,
-  cancellation, stale-input and unknown-outcome states.
-- Provide an explicit skip/recovery route. A skipped step is not demonstrated
-  and must not acquire a fake successful result.
-- Keep live versus retained evidence visible. "Live Azure" and "synthetic
-  business data" describe different dimensions; show both where applicable.
-- Highlights must not cover controls. Preserve keyboard navigation, focus,
-  readable status and reduced-motion behavior.
-- Exiting presentation preserves the work context. Re-entering or going back
-  must not reset data or resubmit a previous action.
-- Bind final scene transitions to the final tested workspace/state contracts.
-  Do not invent selectors or agent API contracts before implementation exposes them.
-
-The canonical reference Story remains view-only. The new local Present mode
-is an explicitly authorized application change, not permission to execute
-transactions from the old Story controls.
-Use an isolated synthetic presentation dataset; never reset the accepted local
-demo or shared data merely to make a scene replayable.
+Comments made in the document-review canvas are applied to `presentation.mjs`,
+then the copy is regenerated. The copy is a review aid, not a second presentation.
 
 ## Technical chapter: principles before products
 
@@ -352,60 +254,6 @@ commercial runtime. A feasibility-probe Logic App is not automatically the
 production business tool. Do not describe every endpoint as private or add
 unimplemented monitoring products for visual completeness.
 
-### User-directed visual revision
-
-The presentation retains the actual Carbon Harbor header and genuine WebGL atlas,
-not a screenshot or a CSS-moving illustration. Opening and closing use the regional
-map; section-specific views frame the actual port/ship geometry at Ain Sokhna,
-Odesa, Sines, Barcelona and Tangier. Port framing derives from model bounds rather
-than assuming every terminal has the same size. The Azure view reverses the
-regional network perspective.
-
-A continuous 96-second cinematic cycle moves up to 31.5 degrees to either side
-of the authored angle, changes elevation by up to 14% of the camera height above
-the target and zooms out by up to 16%. The owner approved the models, framing
-and cinematic dynamics, then requested a calmer pace during narration: continuous
-travel is one third slower than the earlier 64-second cycle. The full arc,
-elevation/zoom range and dynamic scene-transition timing are preserved, without
-changing selection or business state.
-**Pause 3D**, the global **Reduce
-motion** control and the system preference stop movement. Dialogs and pending
-business actions pause it; hidden tabs suspend rendering. Exiting restores the
-previous work camera and world time. Narrow layouts keep the real world above the
-content; technical diagrams pan internally rather than overflowing the page.
-The geometry is illustrative, not surveyed terminal accuracy or live vessel data.
-Presenter-only notes and the "Presenter notes / assumptions and boundaries"
-disclosure are removed from the presentation UI; working explanations remain in
-this planning document and scene metadata. Necessary business qualifications and
-current-state/error guidance remain visible.
-
-Temporal rendering repair: near-sea-level terrain could compete with the water
-surface in the depth buffer. Presentation mode applies a small polygon depth bias
-to terrain without changing geography, water height or vessel contact. Exiting
-restores ordinary material settings. Shadows use the scene's fixed base framing,
-not a frustum rescaled every frame by camera travel/zoom, avoiding shadow texel crawl.
-
-The ten technical scenes use connected vector diagrams, each with responsibilities,
-labelled connections, three concrete benefits and a visible limitation. Editable
-specifications live in `apps\carbon-harbor\src\presentation-architecture.mjs`.
-Run `node apps\carbon-harbor\scripts\presentation-diagrams.mjs` to regenerate matching
-SVG images and editable Excalidraw files under `docs\cbam\diagrams`. Open an
-`.excalidraw` file in an authorized local Excalidraw editor to rearrange its shapes;
-the presentation itself renders the source-defined SVG, not a remote editor.
-
-| Diagram file stem | Components | Connections |
-|---|---:|---:|
-| `mechanisms` | 4 | 4 |
-| `history` | 4 | 4 |
-| `ledger` | 4 | 4 |
-| `extension` | 4 | 4 |
-| `agent-runtime` | 4 | 5 |
-| `paid-io` | 4 | 3 |
-| `scaling` | 4 | 3 |
-| `resilience` | 4 | 3 |
-| `azure-data` | 5 | 5 |
-| `azure` | 4 | 3 |
-
 ### Technical explanation and claims
 
 `Store.write` commits domain events, folded stream state and outgoing work in
@@ -464,45 +312,24 @@ and `infra\cbam\apps.tf` / `durable.tf`. See the authoritative
 [Microsoft Learn: Event Sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).
 Repository evidence governs what this application actually implements.
 
-## Proposed close
 
-1. **Evidence and economics**: show a small set of relevant observed results,
-   finite evaluation scope, unit-cost method and limitations. Separate technical
-   success from customer outcomes and unknown final billing.
-2. **Adoption and next decision**: identify process owners, customer baseline,
-   real-data/integration/legal work and the decision required to continue.
-   Position reusable IP without claiming every future use case is already built.
+## Close
 
-The closing returns to the opening: solve the required obligation, protect
-margin, and validate where the trusted foundation can support growth.
-Actual total length and the amount of technical drill-down depend on the
-confirmed slot; do not manufacture a 20- or 30-minute requirement.
+`proof`: what a customer pilot measures (effort, cost per tonne, verified
+coverage, won margin; extraction accuracy, control tests, recoveries; cost per
+declaration and per investigation). `decision`: a 12-week pilot (weeks 1-4 real
+imports and baseline, 5-8 top suppliers into verification, 9-12 radar on real
+demand). Recommendation, not a commitment by the customer.
 
 ## Evidence rules
 
-- Keep three layers separate: assignment economics, synthetic calculated
-  outcomes, and real customer results that have not yet been measured.
-- The agent may propose commercial options. It does not invent prices,
-  accredited evidence, margin inputs, probability of winning or a buyer's
-  willingness to pay a premium.
-- The existing Story's source page and draft are illustrative. Do not splice
-  them into a supposedly real trace from a different local or Azure build.
-- Promote a commercial claim from planned to demonstrated only when the new
-  build has supporting cloud traces, tool checks and UI observations. Owner
-  acceptance is a separate check, never inferred from screenshots.
-- The earlier local walkthrough was accepted. Historical Azure evidence remains
-  scoped to its own build; its Goal Card is CAPPED and its final bill is unknown.
-- Do not claim model autonomy from fixed branching, or replayability from
-  rerunning an LLM and assuming the same answer.
-- Technical details remain available through Inspect/appendix. The main story
-  must still state the important alternatives, AI evaluation, security boundaries,
-  operational limits, costs and remaining risks.
-
-## Work boundary
-
-This parent session owns the Story argument and presentation content. The
-commercial child owns the new application capability and its implementation
-architecture. Shared app integration changes need reconciliation, not competing
-edits to presentation chapters. Presentation changes are not authorized for
-Azure deployment. Commercial scenes remain explicitly unavailable until that
-workspace is integrated into the local build; no fake commercial results.
+- Keep assignment economics, synthetic calculated outcomes and real customer
+  results separate. The business case is an estimate on stated assumptions.
+- The radar and order investigation use real model calls on synthetic data. They
+  never invent prices, verification, win probability or willingness to pay.
+- Verifier reports and registry filing are simulated; extraction is not accredited
+  verification.
+- Local persona switching is a local-demo convenience. Azure uses Entra roles; a
+  single tester with all roles is not independent segregation of duties.
+- Owner acceptance of the presentation is separate and never inferred from
+  automated checks or screenshots.

@@ -9,9 +9,10 @@ locals {
     managed_by  = "Terraform"
     data        = "Synthetic only"
     expires_at  = var.expires_at
-    lifecycle   = "Seven-day demo; scheduled automatic deletion"
+    lifecycle   = var.enable_automatic_cleanup ? "Seven-day demo; scheduled automatic deletion" : "Demo; no automatic cleanup, manual teardown by expires_at"
   }
-  roles = toset(["api", "business", "execution", "bootstrap", "cleanup", "audit"])
+  roles            = toset(concat(["api", "business", "execution", "bootstrap", "audit"], var.enable_automatic_cleanup ? ["cleanup"] : []))
+  directory_owners = concat([var.operator_object_id], [for role, identity in azurerm_user_assigned_identity.app : identity.principal_id if role == "cleanup"])
 }
 
 resource "azurerm_resource_group" "pilot" {
@@ -298,7 +299,7 @@ resource "random_uuid" "scope" {}
 resource "azuread_application" "pilot" {
   display_name     = local.name
   sign_in_audience = "AzureADMyOrg"
-  owners           = [var.operator_object_id, azurerm_user_assigned_identity.app["cleanup"].principal_id]
+  owners           = local.directory_owners
   lifecycle { ignore_changes = [identifier_uris, single_page_application] }
   api {
     requested_access_token_version = 2
@@ -320,7 +321,7 @@ resource "azuread_application_identifier_uri" "pilot" {
 resource "azuread_service_principal" "pilot" {
   client_id                    = azuread_application.pilot.client_id
   app_role_assignment_required = false
-  owners                       = [var.operator_object_id, azurerm_user_assigned_identity.app["cleanup"].principal_id]
+  owners                       = local.directory_owners
 }
 resource "azuread_application_pre_authorized" "cli" {
   application_id       = azuread_application.pilot.id

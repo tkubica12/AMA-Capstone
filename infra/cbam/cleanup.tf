@@ -1,26 +1,32 @@
+locals {
+  cleanup_probe = var.enable_automatic_cleanup && var.enable_cleanup_probe
+}
+
 data "azuread_service_principal" "graph" {
+  count     = var.enable_automatic_cleanup ? 1 : 0
   client_id = "00000003-0000-0000-c000-000000000000"
 }
 
 resource "azuread_app_role_assignment" "cleanup" {
-  app_role_id         = data.azuread_service_principal.graph.app_role_ids["Application.ReadWrite.OwnedBy"]
+  count               = var.enable_automatic_cleanup ? 1 : 0
+  app_role_id         = data.azuread_service_principal.graph[0].app_role_ids["Application.ReadWrite.OwnedBy"]
   principal_object_id = azurerm_user_assigned_identity.app["cleanup"].principal_id
-  resource_object_id  = data.azuread_service_principal.graph.object_id
+  resource_object_id  = data.azuread_service_principal.graph[0].object_id
 }
 
 resource "azurerm_resource_group" "cleanup_probe" {
-  count    = var.enable_cleanup_probe ? 1 : 0
+  count    = local.cleanup_probe ? 1 : 0
   name     = "${local.name}-cleanup-probe"
   location = var.location
   tags     = merge(local.tags, { expires_at = "2026-01-01T00:00:00Z" })
 }
 resource "azuread_application" "cleanup_probe" {
-  count        = var.enable_cleanup_probe ? 1 : 0
+  count        = local.cleanup_probe ? 1 : 0
   display_name = azurerm_resource_group.cleanup_probe[0].name
   owners       = [var.operator_object_id, azurerm_user_assigned_identity.app["cleanup"].principal_id]
 }
 resource "azuread_service_principal" "cleanup_probe" {
-  count     = var.enable_cleanup_probe ? 1 : 0
+  count     = local.cleanup_probe ? 1 : 0
   client_id = azuread_application.cleanup_probe[0].client_id
   owners    = [var.operator_object_id, azurerm_user_assigned_identity.app["cleanup"].principal_id]
 }
@@ -34,7 +40,7 @@ locals {
       service_principal_id = azuread_service_principal.pilot.object_id
       expires_at           = var.expires_at
     }
-    }, var.enable_cleanup_probe ? {
+    }, local.cleanup_probe ? {
     probe = {
       resource_group_id    = azurerm_resource_group.cleanup_probe[0].id
       application_id       = azuread_application.cleanup_probe[0].object_id
@@ -46,14 +52,14 @@ locals {
 }
 
 resource "azurerm_role_assignment" "cleanup" {
-  for_each             = local.cleanup_targets
+  for_each             = var.enable_automatic_cleanup ? local.cleanup_targets : {}
   scope                = each.value.resource_group_id
   role_definition_name = "Contributor"
   principal_id         = azurerm_user_assigned_identity.app["cleanup"].principal_id
 }
 
 resource "azurerm_container_app_job" "cleanup" {
-  for_each                     = var.image_digest == "" ? {} : local.cleanup_targets
+  for_each                     = var.image_digest == "" || !var.enable_automatic_cleanup ? {} : local.cleanup_targets
   name                         = "ch-${random_id.suffix.hex}-cleanup-${each.key}"
   location                     = var.location
   resource_group_name          = azurerm_resource_group.pilot.name

@@ -65,7 +65,7 @@ export async function browserJourney(fixtureRoot, destination, runtimeRoot = pat
     assert((await page.locator('#context').textContent()).includes('importer-a'));
     assert(!(await page.locator('#context').textContent()).includes('Verifier missing'));
     await page.locator('#workspace [data-business-id="SHP-034"]').click();
-    assert((await page.locator('#inspector').textContent()).includes('MISSING_FIELD'));
+    assert((await page.locator('#inspector').textContent()).includes('Evidence gap'));
     await page.locator('[data-workspace="Declarations"]').click();
     await control('prepare', '#workspace').click();
     await page.locator('#notification').filter({ hasText: 'NOT_READY:' }).waitFor();
@@ -137,7 +137,7 @@ export async function browserJourney(fixtureRoot, destination, runtimeRoot = pat
     const inspection = inspect ? await inspect({ page, commands }) : undefined;
     assert.equal(errors.length, 0, JSON.stringify(errors));
     const result = { status: 'PASS', commands, errors, humanAcceptance: 'NOT_GRANTED', ...(inspection ? { inspection } : {}),
-      scope: 'Actual UI demo loading, source upload/download, manual correction, fake verifier, forecast, persistent denied-action feedback, keyboard persona selection with automatic close/focus return, approval progress/read-back/completion, repeat-action prevention and mock receipt.' };
+      scope: 'Actual UI demo loading, source upload/download, manual correction, synthetic verifier report, forecast, persistent denied-action feedback, keyboard persona selection with automatic close/focus return, approval progress/read-back/completion, repeat-action prevention and mock receipt.' };
     await writeFile(path.join(destination, 'browser-controls.json'), JSON.stringify(result, null, 2) + '\n');
     return result;
   } catch (error) {

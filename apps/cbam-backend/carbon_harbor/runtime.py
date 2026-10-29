@@ -36,13 +36,41 @@ LOG = logging.getLogger("carbon_harbor.runtime")
 VERSION = "1.0.0"
 
 
+class CachedCliCredential:
+    """Local-only: reuse CLI tokens and retry transient CLI start failures; one CLI call per scope per token."""
+
+    def __init__(self, inner=None, attempts: int = 3, margin: int = 300):
+        self.inner, self.attempts, self.margin = inner or AzureCliCredential(), attempts, margin
+        self.tokens, self.lock = {}, threading.Lock()
+
+    def get_token(self, *scopes, **kwargs):
+        key = (scopes, kwargs.get("tenant_id"))
+        with self.lock:
+            token = self.tokens.get(key)
+            if token and token.expires_on - time.time() > self.margin:
+                return token
+            for attempt in range(self.attempts):
+                try:
+                    token = self.inner.get_token(*scopes, **kwargs)
+                    break
+                except AzureError:
+                    if attempt == self.attempts - 1:
+                        raise
+                    time.sleep(1 + attempt)
+            self.tokens[key] = token
+            return token
+
+    def close(self) -> None:
+        self.inner.close()
+
+
 class Runtime:
     def __init__(self, config: Config):
         self.config = config
         self.credential = (
             ManagedIdentityCredential(client_id=config.identity_client_id)
             if config.mode == "azure"
-            else AzureCliCredential()
+            else CachedCliCredential()
         )
         self.store = (
             Store(server=config.sql_server, database=config.sql_database, credential=self.credential)
