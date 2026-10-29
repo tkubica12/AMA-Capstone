@@ -1,6 +1,43 @@
-# Verification: Python/two-history rebuild
+# Verification
 
-Status: **BLOCKED on external/human acceptance, not a completed seven-day handoff.**
+## Revision 2026-10-29: role-based demo, settling camera and opportunity radar
+
+Status: **local live evidence and automated checks PASS; owner hands-on
+acceptance and a timed rehearsal are pending.** Commits `6e7d4d1` and `fb33086`
+on `main`. Synthetic data throughout; registry filing and verifier reports are
+simulated.
+
+| Check | Result |
+|---|---|
+| Backend `pytest` | 179 passed, 14 skipped (live/scheduler tests need explicit URLs) |
+| Backend `ruff check` / `ruff format --check` | Pass |
+| Frontend `node --test apps/carbon-harbor/tests/*.test.mjs` | 519 passed |
+| `presentation-check.mjs` (real Python backend, managed Durable scheduler, real Foundry and Document Intelligence) | PASS: camera starts moving, settles exactly on the resting shot and then stays still while water/clouds keep rendering; pause gives identical pixels; reduced motion; all 34 scenes at 1920x1080, 1366x768 and 390x844; no guidance writes (explicit hand-over clicks excluded); work context restored; unseeded radar offers an explicit skip |
+| Full guided demo, local (fresh data, real Foundry gpt-4.1-mini and managed scheduler) | Compliance: 6 imports extracted, SHP-034 gap, corrected source, customs correction, 4 verifier reports, exposure EUR 2.78m on default values to EUR 1.26m, draft, Finance and Declarant approvals, simulated receipt. Radar: 4 opportunities (EUR 6.04m revenue, EUR 0.88m margin), 3 declines, 1 needs-facts; offer prepared, submitted and approved |
+| Radar latency after prompt/tool refinement | Three consecutive live scans: 7 model turns, 30 tool calls, 60-68 s, one evaluator-rejected conclusion each, then a valid conclusion |
+| Independent AI review (`ama-capstone-review`, gpt-6-astra) | Repairs applied: exposure-based business case linked to the brief, no payback claim, freed capacity not counted as cash, customer-safe offers, "qualified pipeline", modelled effort labelled, decision ask with owner and cap |
+
+Found and fixed during verification: transient `AzureCliCredential` failures under
+concurrent local activities could reject a supplier document. Local mode now
+caches tokens per scope and retries bounded times (`CachedCliCredential`).
+
+Azure run `harbor-1029` (`ch-harbor-1029-d9e41e`, Sweden Central, expiry tag
+2026-11-30T18:00:00Z) runs the same application (image `sha256:063045bed45a83828b190ea0e8cc5cd2a4488f80f46302f0e49d16273293059e`, build `fb33086`; api, business and execution revisions `0000001` healthy, workers scaled to zero when idle) with an empty demo portfolio:
+`https://ch-d9e41e-api.redsmoke-968680e5.swedencentral.azurecontainerapps.io`.
+Health, readiness, configuration and delegated-token reads of `/api/me` (all
+four pilot roles), `/api/portfolio` and `/api/growth` passed. Tenant-admin Graph
+consent was unavailable, so `enable_automatic_cleanup=false`: the environment
+must be removed with the manual teardown in [deployment](deployment.md). The
+previous run `durable-python` was removed by its automatic cleanup after its
+2026-10-27 expiry; its resource group was absent on 2026-10-29.
+
+Not yet evidence: owner acceptance of the demo and scenes, a timed rehearsal,
+a guided demo executed in the Azure deployment, a comparison of the radar agent
+against a deterministic enumeration baseline.
+
+## Historical: Python/two-history rebuild, 20-21 October 2026
+
+Status at the time: **BLOCKED on external/human acceptance, not a completed seven-day handoff.** The resources below no longer exist.
 This report describes only the clean-slate Python/Durable rebuild of
 20-21 October 2026. Deleted Node implementation measurements, prior load runs and
 older local owner acceptance are not results for this build.

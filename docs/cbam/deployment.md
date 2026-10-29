@@ -177,7 +177,10 @@ az group exists -n <resource group>; az ad app show --id <application client id>
 ```
 
 Always pass `-var-file`; ignored `*.auto.tfvars` files from earlier runs may
-otherwise load. With the default `true`, plans are unchanged and the process
+otherwise load. Subscription governance policy can add network security groups
+(and reformat `expires_at` tags) inside the run's resource group; they are not in
+Terraform state, so detach and delete them before the destroy, or the resource-group
+deletion fails. With the default `true`, plans are unchanged and the process
 below applies.
 
 Keep a provisional expiry from foundation provisioning. With
