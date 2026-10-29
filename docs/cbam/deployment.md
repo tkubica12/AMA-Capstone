@@ -1,117 +1,196 @@
-# Terraform deployment and destruction
+# Deploy and recover the Python/Durable architecture
 
-All application infrastructure is new and Terraform-managed. Use a confirmed
-subscription, tenant and human object ID; do not import an unrelated existing
-application. A recovery import during this pilot covered only the storage account
-already created by the same run when AzureRM failed its no-key data-plane check.
-The final definition uses ARM/AzAPI and never temporarily opens private Storage.
+Use a confirmed tenant, subscription and human object ID. The global Azure CLI
+profile on a shared machine is not deployment authority. Bind a separate
+`AZURE_CONFIG_DIR`, Terraform backend path and ignored variables file to this run.
+Never reuse the old implementation's state, app registration or paid counters.
+The owner authorized USD 1,500 maximum and seven days after verified handoff,
+not an indefinitely running environment.
 
-Copy `infra\cbam\pilot.tfvars.example` to ignored `pilot.auto.tfvars` and bind
-the real parameters. Keep the cost-alert email, state and tokens private.
-The Azure budget is a delayed native-currency notification, **not** a hard
-EUR limit. Enforce the owner's spending envelope, paid-call cap, replica limits
-and prompt resource destruction separately.
+## Provision and build
+
+`infra\cbam\pilot.tfvars.example` defines required nonsecret parameters.
+The deployment needs ARM privileges, permission to create the owned Entra app/SP,
+and tenant-admin consent for the cleanup identity's exact Graph application role
+`Application.ReadWrite.OwnedBy`. Resource-group Owner is not that consent.
+If a tenant administrator creates the assignment out of band, read back the
+exact principal/resource/role identifiers and import that existing assignment
+into `azuread_app_role_assignment.cleanup` before the final full reconciliation;
+do not grant a broader directory role or create a duplicate.
 
 ```powershell
-terraform '-chdir=infra\cbam' init
+terraform '-chdir=infra\cbam' init -input=false -reconfigure '-backend-config=path=<absolute private state path>'
 terraform '-chdir=infra\cbam' fmt -check
 terraform '-chdir=infra\cbam' validate
-terraform '-chdir=infra\cbam' plan '-out=foundation.tfplan'
-terraform '-chdir=infra\cbam' apply foundation.tfplan
+terraform '-chdir=infra\cbam' plan '-var-file=<absolute private variables>' '-out=<absolute reviewed plan>'
+terraform '-chdir=infra\cbam' apply '<absolute reviewed plan>'
+uv sync --directory apps\cbam-backend --locked
 node tools\cbam-tests\build.mjs
-docker build --tag carbon-harbor:pilot apps\cbam-backend
+Push-Location apps\cbam-backend
+az acr build --registry <this-runs-registry> --image carbon-harbor:<unique-tag> --file Dockerfile . --no-logs
+Pop-Location
+az acr repository show --name <this-runs-registry> --image carbon-harbor:<unique-tag> --query digest --output tsv
 ```
 
-Push the image to **this run's** new registry. Scope Docker credentials to a
-temporary ignored configuration; do not capture access tokens in logs. Read back
-the registry manifest digest, then place it in ignored `image.auto.tfvars` with
-`bootstrap_only = true`. Never deploy a mutable tag.
+Build only from the bounded backend context. `.dockerignore` excludes local
+state, credentials, tests and development caches. The image installs locked
+Python runtime dependencies, ODBC 18, and fresh static assets; Node and fixture
+generation are not runtime requirements. Service Bus uses AMQP-over-WebSockets:
+`websocket-client` is an explicit locked dependency.
+
+Set `image_digest` to the read-back SHA256, never a mutable tag.
+Keep `bootstrap_only=true`, plan/apply and start the named bootstrap job.
+Confirm its execution is Succeeded before enabling applications.
+Contained SQL managed-identity users bind to client/application IDs with tested
+GUID byte order. Bootstrap refuses to replace a different existing SID.
+Business events must be a native append-only ledger table; bootstrap explicitly
+rejects an old regular events table. The separate audit SQL user has SELECT
+and VIEW LEDGER CONTENT, but no business-write permission. The native generation
+procedure is executable by public; Azure SQL rejects a separate
+`GRANT GENERATE LEDGER DIGEST` statement. Verification and external publication,
+not exclusive access to hash generation, are the audit identity's boundaries.
+
+Set `bootstrap_only=false`, plan/apply and read back all three role images and
+active ready revisions. API probes must pass. Execution/business may legitimately
+have zero replicas while idle; prove they wake from their actual scalers.
+The ARM-native Container App definitions support the Durable scaler despite
+the installed AzureRM provider's older scaler enumeration.
+Keep the ARM service's canonical ingress casing/probe ordering and declare the
+jobs' Consumption profile explicitly. Suppressing broad configuration drift is
+not a substitute for a true no-op plan.
+
+## Ledger checkpoints and a clean synthetic reset
+
+The hourly `ledger_job` uses its own identity, private connectivity and
+`ledger-digests` container. Start it manually after bootstrap and again after
+real business activity. Retain its actual console result and independently
+inspect the exported digest. Native verification must cover the supplied block,
+and an altered digest must fail. Verification checks prior external checkpoints
+before generating a fresh one; do not "repair" an integrity failure by deleting
+the checkpoint or substituting a newly generated digest.
+
+Azure SQL's native verification procedure must run outside a user transaction.
+Use an autocommit connection and consume its native result set plus the separate
+procedure return-code result set. `INSERT ... EXEC` also creates a transaction
+and is not a workaround. A successful ODBC call without return-code and
+verified-block checks is not sufficient verification.
+
+No immutable-storage policy or legal hold is created. Versioning and
+`overwrite=False` are not WORM. A production independent anchor needs a separate
+authority and an approved locked destination. The seven-day cleanup remains
+able to remove this entire demo.
+
+Only after explicit owner approval to erase synthetic data: set
+`bootstrap_only=true` and change `data_epoch` (for example `ledger-v1` to
+`ledger-v2`). Inspect the full plan: application roles stop; SQL database and
+business task hub are replaced together; identity/transport infrastructure is
+preserved. Confirm no active work or pending outbox before applying.
+Run the new bootstrap successfully, then set `bootstrap_only=false`,
+plan/apply and reseed through the ordinary application/API.
+Read back the physical SQL database and hub names; matching stable execution IDs
+in an old hub must never supply the results of a new empty store.
+
+The new database name selects a new digest namespace. Same-name database
+replacement with a different ledger incarnation fails against the retained
+manifest rather than silently trusting a new history. Individual ledger-table
+DROP retains internal historical artifacts and TRUNCATE is unsupported; full
+database replacement is the clean reset. Old Blob versions/backups can retain
+data under their normal service policies, not a promise of immediate physical
+erasure. Prior run costs/paid reservations remain counted in external evidence.
+
+## Authenticate and verify
+
+The SPA uses S256 PKCE with delegated
+`api://<application-client-id>/access_as_user`. Backend verifies signature,
+tenant, issuer, audience, delegated scope and explicit object-ID/importer roles.
+Azure forbids local synthetic sessions. A single tester with all pilot roles
+does not prove independent human segregation.
+
+For SDK verification, `AzureCliCredential` requests
+`api://<application-client-id>/.default`; using the delegated scope suffix
+directly with that credential constructs the wrong resource. Keep tokens in
+memory or process environment only, never files or console output.
 
 ```powershell
-terraform '-chdir=infra\cbam' plan '-out=bootstrap.tfplan'
-terraform '-chdir=infra\cbam' apply bootstrap.tfplan
+$env:CBAM_TEST_URL = "<actual application URL>"
+uv run --directory apps\cbam-backend python -m pytest tests\test_live.py -q -s
 ```
 
-Start the Terraform-defined bootstrap job using Azure ARM/CLI and confirm its
-execution is `Succeeded`. This proves private SQL schema initialization and
-contained users without a Directory Readers grant. Do not start app identities
-before that succeeds. Contained managed-identity users bind their SQL SID to
-the **client/application ID**, not the directory object ID; the GUID's SQL binary
-byte order is tested. The bootstrap reads the existing mapping and refuses to
-replace an unrelated principal. Confirm an actual app-identity login, not merely
-a successful schema job. Set `bootstrap_only = false`, plan/apply again, and read
-the application URL from Terraform. The SPA redirect and API URI have dedicated
-Terraform resources; the parent app ignores those independently managed fields.
+The live suite covers real SQL/Blob/Bus/OCR/model execution, nine commercial
+cases and twelve holdouts. It appends synthetic records. Do not rerun a
+repaired/filed demonstration as if it were a new extraction trial; use retained
+history and explicit new source revisions for corrections. Keep all attempts
+and paid reservations. Holdouts intentionally create review-required records;
+they are not a clean annual declaration dataset.
 
-Entra authenticates the browser with S256 PKCE. The server verifies signature,
-tenant issuer, API audience, delegated scope and the explicit object-ID role map.
-An Entra admin may be required once to manage the new enterprise application;
-this does not authorize broad tenant grants. Use an isolated CLI configuration
-for that admin operation and remove it after cleanup. The pilot does not rely on
-Entra app-role assignment privileges.
+Use `CBAM_TEST_IMPORTER=importer-b` for the frozen holdout when preserving a
+filed six-import demonstration. The live fixture changes only the synthetic
+importer/EORI/customs ownership together; documents, expected evidence facts,
+bad-input variants and acceptance thresholds remain frozen. Grant the existing
+test operator temporary access to that exact isolated scope, restore the original
+application allowlist in a `finally` path, and prove the actual cross-importer
+403 afterward. Keep the retained holdout events, provider responses and global
+paid counter; do not truncate test records into an apparently free demo.
 
-Run the actual cloud journey with a delegated API token held only in the current
-process environment:
+`cloud-browser.mjs` reads the actual deployment with a CLI-issued delegated
+token. That is browser/projection proof, not PKCE login, Computer Use or human
+acceptance. It also exercises explicit synthetic commercial commands and leaves
+a persisted recommendation for inspection. The cloud owner has all pilot roles,
+so this run does not prove a Finance denial or independent segregation.
+Local `browser.mjs` and `commercial-browser.mjs` launch the direct
+Python executable and use an isolated data directory and verification task hub.
+Never run different worker registrations/stores concurrently on that hub.
 
-```powershell
-node tools\cbam-tests\journey.mjs <application-url> <fixture-directory> <evidence-directory>
-node tools\cbam-tests\cloud.mjs <application-url> <fixture-directory> <evidence-directory>
-node tools\cbam-tests\cloud-browser.mjs <application-url> <evidence-directory>
-```
+## Recover without duplicate paid work
 
-`CBAM_TOKEN` must be the actual token for the Terraform application's
-`api://<client-id>/access_as_user` scope. Local identities are forbidden in Azure.
-The cloud verifier must not substitute its local parser if OCR/Foundry fails.
-Save per-field holdout results, queue/worker evidence, load metrics, image digest,
-operations and the simulated evidence pack before teardown.
-The second driver measures the 200-delivery real broker profile before registering
-the 12 holdouts. Use a fresh synthetic set; rerunning the same identifiers after
-repair or filing is not a fresh extraction evaluation.
-The browser driver verifies real cloud projections using the delegated token;
-it does not substitute for a human PKCE login or hands-on approval. Read back
-the active/ready immutable image on every pool before making another paid
-request; a retiring revision may still finish already queued work.
+Read health, outbox, paid-call and execution state before changing anything.
+Worker interruption is not permission to delete an instance, clear a claim,
+truncate SQL or replay a paid POST. Completed results are reused; unknown
+outcomes fail closed. New case work requires an explicit business revision.
 
-Count every complete local and cloud load execution against the same Goal Card
-limit before launching it. The wrappers do not enforce that shared cap. The
-recorded `cbam-20261012` run exceeded it and is CAPPED; do not restart it or reset
-its counter. The [verification report](verification.md) preserves the exception.
+Inspect API and worker console/system logs. The API supervises its relay:
+a fatal thread failure makes health/readiness fail instead of leaving a
+success-shaped UI. Publication and broker delivery are each capped at five.
+Scoped audited redrive keeps the original delivery payload/instance identity.
+Broker DLQ re-enqueue is an operator repair, not an automatic poison-message loop.
 
-## Destroy after verification
+Only the business manager selects the next business stage. SDK replay reuses
+recorded activities. Domain projection rebuild invokes no external service.
+Version `1.0.0` uses explicit strict matching; production workflow changes need
+a drain/coexistence plan, not a claim of arbitrary compatible hot upgrades.
 
-The owner explicitly requested destruction, not a permanently running cloud demo.
-Use the same private variable binding and state. Review the destroy plan: only
-this run's tagged resources and new Entra application/principal may be removed.
+## Prove and schedule complete cleanup
 
-```powershell
-terraform '-chdir=infra\cbam' plan '-destroy' '-out=destroy.tfplan'
-terraform '-chdir=infra\cbam' apply destroy.tfplan
-terraform '-chdir=infra\cbam' state list
-```
+Keep a provisional expiry from foundation provisioning. With
+`enable_cleanup_probe=true`, the manual cleanup job targets an already-expired,
+exact-owned probe group/app/SP. Run it and independently verify all three are
+absent. Then set the flag false and reconcile so a normal apply cannot recreate
+deleted proof resources.
 
-Read back the application resource group's absence, the automatically created
-Container Apps infrastructure group's absence, and the active Entra
-application/principal's absence. State emptiness alone cannot prove cloud
-cleanup. If an owned generated network
-interface is left by a private endpoint, inspect that exact resource and reconcile
-it through Terraform; do not disable safeguards or delete unrelated group contents.
-An admin-only Entra teardown, if necessary, is a scoped Terraform recovery step.
+Run the main cleanup job before expiry and confirm a no-op. Read back its
+15-minute schedule, exact IDs, tags, image and identity. On verified handoff set
+`expires_at` to exactly seven days later consistently across resource tags,
+application write limits and cleanup configuration, then perform a full clean
+Terraform reconciliation. Partial `-target` applies are repair steps, not a
+completed deployment.
 
-This managed subscription also generated NSGs for the run's subnets outside
-Terraform state. If the group safeguard reports such remnants, inspect their
-exact IDs, run tags and associations. Only verified run-owned, detached objects
-may be imported into a temporary cleanup-only Terraform definition and included
-in a newly reviewed destroy plan. Never apply a normal creation plan during that
-recovery or turn the safeguard off. Retain the recovery definition in ignored
-evidence and remove it from the reusable deployment after destruction.
+The job preflights ownership of both directory objects, deletes the application
+first (which cascades to its home service principal), and tolerates an already
+absent service principal. It independently requires both active-object lookups
+to return 404 before requesting deletion of its exact owned group. A Graph
+error or an object still visible after a 204 leaves the job/identity alive for
+the next scheduled retry; acceptance of DELETE alone is not success.
+At expiry independently check the app group, generated infrastructure group and
+active directory objects are absent. Tags, a cron expression, empty state and
+an accepted ARM deletion request alone are not completed cleanup evidence.
 
-Retain source, fixtures/generator, package/provider locks, build identity, reports
-and the local demo. Remove only this run's temporary credential configurations and
-owned test helpers. No commit or push is part of this deployment procedure.
+If Graph consent is missing, full automatic cleanup is **blocked**. Do not
+silently downgrade to a reminder, group-only cleanup or broad tenant permission.
+Delayed native-currency Azure budget alerts are not hard USD spending caps.
+Keep the current resource inventory and forecast, cumulative paid meters and
+cleanup reserve; unavailable billing remains unknown.
 
-After destruction, the ignored image binding records a deleted registry's image.
-Before a separately owner-authorized fresh foundation deployment, clear
-`image_digest` and set `bootstrap_only = true`, then build/push/read back the new
-registry's digest through the stages above. Do not reuse the old URL or assume
-the image remains in Azure. Preserve the capped run's status and cumulative
-spending evidence; a new identifier is not permission to reset its limits.
+Manual owner-authorized teardown uses a reviewed `terraform plan -destroy`
+against this exact state/vars. Inspect any run-owned generated remnants before
+reconciling them. Never disable broad deletion safeguards or touch unrelated
+groups. No commit, push or branch mutation is part of deployment.

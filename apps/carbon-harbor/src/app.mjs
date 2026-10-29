@@ -7,6 +7,7 @@ import { placeBadge } from './vendor/labels.mjs';
 import { MiniatureViews } from './miniatures.mjs';
 import terrainDetailSource from './terrain-detail.json' with { type: 'json' };
 import { Business } from './business.mjs';
+import { PresentationSession, presentationReport, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop } from './presentation.mjs';
 
 // Optional illustrative terrain detail; the atlas keeps its legacy surface if it is unavailable.
 async function loadTerrainDetail() {
@@ -43,7 +44,7 @@ const shortNames = {
 const inputLog = [], intents = [];
 const renderedMarkup = new WeakMap();
 let state, scene, scenarios, world, miniatures, savedWork = null, savedStory = null, notificationTimer, disposed = false;
-let business;
+let business, presentation, presentationTarget, presentationMotionPaused = false;
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const storyDesktop = matchMedia('(min-width:1200px)');
 const listeners = [];
@@ -84,34 +85,128 @@ function markup(selector, html) {
   if (renderedMarkup.get(element) === html) return;
   element.innerHTML = html; renderedMarkup.set(element, html);
 }
+function clearPresentationTarget() {
+  if (!presentationTarget) return;
+  const { element, description, tabindex } = presentationTarget;
+  element.classList.remove('presentation-target');
+  if (description === null) element.removeAttribute('aria-describedby');
+  else element.setAttribute('aria-describedby', description);
+  if (tabindex === null) element.removeAttribute('tabindex');
+  else element.setAttribute('tabindex', tabindex);
+  presentationTarget = null;
+}
+function presentationResult() { return presentationReport(presentation.scene, business, state, WORKSPACES); }
+function markPresentationTarget() {
+  clearPresentationTarget();
+  if (!presentation?.active || presentation.scene.kind !== 'live') return;
+  const selector = presentationResult().target;
+  const element = selector && $(selector);
+  if (!element || element.disabled || !element.getClientRects().length) return;
+  presentationTarget = { element, description: element.getAttribute('aria-describedby'), tabindex: element.getAttribute('tabindex') };
+  element.classList.add('presentation-target');
+  element.setAttribute('aria-describedby', [presentationTarget.description, 'presentation-cue'].filter(Boolean).join(' '));
+}
+function openWorkspace(workspace) {
+  const scenario = scenarioForWorkspace(scenarios, workspace);
+  if (scenario) applyView(scenario.id);
+  else if (workspace === 'Trade' || workspace === 'Commercial' && WORKSPACES.includes(workspace)) {
+    applyView('world-approved-overview'); state.workspace = workspace;
+    emit('workspace.open', { workspaceId: workspace }); render();
+  } else throw new Error(`No configured view for workspace ${workspace}`);
+}
+function showPresentationScene(step) {
+  const selected = step.shipment ?? business?.selected;
+  if (step.kind === 'live') {
+    openWorkspace(WORKSPACES.includes(step.workspace) ? step.workspace : 'World');
+    state.mode = 'work'; state.focus = false;
+    if (business && selected) {
+      business.selected = selected;
+      state.selectedId = scene.syntheticFixtures.shipments.find(item => item.displayId === selected)?.id ?? null;
+      world.setSelection(state.selectedId);
+    }
+  } else {
+    state.mode = 'story'; state.focus = false; state.paused = true;
+  }
+  render();
+  for (const selector of ['#story', '#workspace', '#inspector', '#presentation-guide']) $(selector).scrollTop = 0;
+  if (step.kind === 'live' && matchMedia('(min-width:701px)').matches)
+    presentationTarget?.element.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  $('#presentation-heading')?.focus({ preventScroll: true });
+}
+function presentationAction(name) {
+  switch (name) {
+    case 'next': presentation.step(1); break;
+    case 'skip': presentation.step(1, true); break;
+    case 'back': presentation.step(-1); break;
+    case 'return': presentation.go(presentation.scene.id); break;
+    case 'exit': presentation.exit(); break;
+    case 'motion':
+      presentationMotionPaused = !presentationMotionPaused;
+      world.pause(); render(); break;
+    case 'focus': {
+      markPresentationTarget();
+      const target = presentationTarget?.element;
+      if (!target) { announce('The suggested control is not available in this view. Review the recorded state or return to the guided view.'); break; }
+      if (!target.matches('button,input,select,textarea,a,[tabindex]')) target.setAttribute('tabindex', '-1');
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      target.focus({ preventScroll: true });
+      break;
+    }
+    default: throw new Error(`Unknown presentation control ${name}`);
+  }
+}
 function render({ resetTime = false } = {}) {
   if (!resetTime) state.time = world.time;
   const focused = document.activeElement;
   const focusRegion = focused?.closest('[id]')?.id;
   const focusAttributes = focused?.matches('button') ? focused.getAttributeNames().filter(name => name.startsWith('data-')).map(name => [name, focused.getAttribute(name)]) : [];
-  const scenario = scenarios.find(item => item.id === state.viewId), spatial = business && state.mode === 'work' && state.workspace === 'Trade' ? false : spatialFor(scenario);
+  const presenting = Boolean(presentation?.active), live = presenting && presentation.scene.kind === 'live';
+  const result = presenting ? presentationResult() : null;
+  const scenario = scenarios.find(item => item.id === state.viewId), spatial = presenting || (business && state.mode === 'work' && state.workspace === 'Trade' ? false : spatialFor(scenario));
+  const backdrop = presenting && world.available ? presentationBackdrop(presentation.scene, scene, id => world.portViewAnchor(id)) : null;
+  world.setPresentationFlight?.(backdrop);
   document.body.classList.toggle('story-mode', state.mode === 'story');
+  document.body.classList.toggle('presentation-mode', presenting && !live);
+  document.body.classList.toggle('guided-live', live);
+  document.body.classList.toggle('presentation-unavailable', live && result.status === 'unavailable');
+  document.body.classList.toggle('presentation-technical', presenting && Boolean(presentation.scene.technical));
   document.body.classList.toggle('precise', !spatial);
   main.classList.toggle('focus', state.focus);
   Object.assign(app.dataset, { workspace: state.workspace, viewId: state.viewId, mode: state.mode, selected: state.selectedId ?? '', layer: state.layer });
+  app.dataset.presentationScene = presenting ? presentation.scene.id : '';
+  $('#navigation').inert = $('#map-labels').inert = presenting && !live;
+  $('#presentation-backdrop-caption').hidden = !presenting;
+  $('#presentation-backdrop-caption').textContent = backdrop
+    ? `${backdrop.label} / illustrative 3D, not live tracking`
+    : '3D unavailable / no rendered background';
+  $('#header [data-action="work"]').setAttribute('aria-pressed', !presenting && state.mode === 'work');
+  $('#header [data-action="story"]').setAttribute('aria-pressed', presenting || state.mode === 'story');
   $('#story').hidden = state.mode !== 'story';
-  $('#story-spatial-context').hidden = $('#story-link-leader').hidden = state.mode !== 'story' || state.chapter !== 'evidence' || !world.available;
-  markup('#navigation', WORKSPACES.map((workspace, index) => `<button data-workspace="${workspace}" aria-pressed="${state.workspace === workspace}"><span class="glyph" aria-hidden="true">${icons[index]}</span>${workspace}</button>`).join('') +
+  $('#story-spatial-context').hidden = $('#story-link-leader').hidden = presenting || state.mode !== 'story' || state.chapter !== 'evidence' || !world.available;
+  markup('#navigation', WORKSPACES.map((workspace, index) => `<button data-workspace="${workspace}" aria-pressed="${state.workspace === workspace}"><span class="glyph" aria-hidden="true">${icons[index] ?? '+'}</span>${workspace}</button>`).join('') +
     `<button class="secondary" data-action="settings"><span class="glyph" aria-hidden="true">+</span>Settings</button><button data-action="help"><span class="glyph" aria-hidden="true">?</span>Help</button>`);
   markup('#register', business?.register(state) ?? renderRegister(scene, state));
   markup('#inspector', business?.inspector(state) ?? renderInspector(scene, state));
   $('#inspector').dataset.entityId = state.selectedId ?? '';
-  markup('#workspace', business?.workspace(state) ?? renderWorkspace(scene, state, scenario));
+  markup('#workspace', live && result.status === 'unavailable'
+    ? `<section class="presentation-guide-unavailable"><div class="eyebrow">Not demonstrated / no fallback result</div><h1>${escape(result.label)}</h1><p>${escape(result.text)}</p><p class="qualifier">Use the normal account control or explicitly skip this scene. Navigation does not seed data, run a model or approve anything.</p></section>`
+    : business?.workspace(state) ?? (state.workspace === 'Commercial'
+      ? '<section class="card"><h1>Commercial backend unavailable</h1><p>Connect the Python backend to inspect actual offers and investigations. No commercial result is supplied by the view-only framework.</p></section>'
+      : renderWorkspace(scene, state, scenario)));
   markup('#layers', ['trade', 'evidence', 'finance'].map(layer => `<button data-layer="${layer}" aria-pressed="${state.layer === layer}">${layer[0].toUpperCase() + layer.slice(1)}</button>`).join(''));
-  markup('#context', business?.context(state) ?? renderContext(scene, state, spatial));
+  markup('#context', presenting ? renderPresentationControls(presentation, result, Boolean(business?.busy || business?.commercial?.busy),
+    { available: world.available, reduced: state.reducedMotion, paused: presentationMotionPaused }) : business?.context(state) ?? renderContext(scene, state, spatial));
+  $('#presentation-guide').hidden = !live;
+  markup('#presentation-guide', live ? renderPresentationGuide(presentation.scene, result, business) : '');
   const connectedAccount = business && state.mode === 'work';
   markup('[data-action="account"]', connectedAccount ? business.accountButton() : 'Demo account');
   $('[data-action="account"]').classList.toggle('account-trigger', Boolean(connectedAccount && business.config?.mode === 'local' && business.principal));
   business?.renderAccount();
-  if (state.mode === 'story') markup('#story', renderStory(state));
-  markup('#story-spatial-context', renderStoryInstallation(scene, state));
+  if (state.mode === 'story') markup('#story', presenting ? renderPresentationScene(presentation.scene) : renderStory(state));
+  else if (presenting) markup('#story', '');
+  markup('#story-spatial-context', presenting ? '' : renderStoryInstallation(scene, state));
   const storyCanvas = $('#story-spatial-context canvas');
-  const harbor = state.mode === 'story' && state.chapter === 'evidence' && storyDesktop.matches && world.available && Boolean(storyCanvas);
+  const harbor = !presenting && state.mode === 'story' && state.chapter === 'evidence' && storyDesktop.matches && world.available && Boolean(storyCanvas);
   app.dataset.storyHarbor = String(harbor);
   if (storyCanvas) storyCanvas.dataset.modelFraming = harbor ? 'harbor' : '';
   if (harbor) {
@@ -132,12 +227,13 @@ function render({ resetTime = false } = {}) {
     const replacement = [...document.getElementById(focusRegion).querySelectorAll('button')].find(button => focusAttributes.every(([name, value]) => button.getAttribute(name) === value));
     if (replacement?.getClientRects().length) replacement.focus({ preventScroll: true });
   }
+  markPresentationTarget();
 }
 function applyView(id, animate = true) {
   const scenario = scenarios.find(item => item.id === id);
   if (!scenario) throw new Error(`Unknown canonical view ${id}`);
   const previousMode = state.mode;
-  if (scenario.kind === 'presentation' && previousMode === 'work' && !savedWork) savedWork = structuredClone({ ...state, time: world.time, camera: world.pose() });
+  if (!presentation?.active && scenario.kind === 'presentation' && previousMode === 'work' && !savedWork) savedWork = structuredClone({ ...state, time: world.time, camera: world.pose() });
   const workspace = scenario.workspace ?? (scenario.kind === 'animation' ? 'Shipments' : null);
   if (!workspace) throw new Error(`Canonical view ${id} has no supported workspace capability`);
   state.viewId = id; state.workspace = workspace; state.selectedId = scenario.selectedId ?? null; state.registerFilter = 'all';
@@ -178,8 +274,8 @@ function inspectStory() {
 }
 function action(name, element) {
   switch (name) {
-    case 'work': if (state.mode === 'story' || savedStory) exitStory(); break;
-    case 'story': enterStory(); break;
+    case 'work': if (presentation?.active) presentation.exit(); else if (state.mode === 'story' || savedStory) exitStory(); break;
+    case 'story': if (savedStory && !presentation?.active) enterStory(); else presentation.start(); break;
     case 'exit-story': exitStory(); break;
     case 'next': if (CHAPTERS.indexOf(state.chapter) < 4) chapter(CHAPTERS[CHAPTERS.indexOf(state.chapter) + 1]); break;
     case 'back': if (CHAPTERS.indexOf(state.chapter) > 0) chapter(CHAPTERS[CHAPTERS.indexOf(state.chapter) - 1]); break;
@@ -281,6 +377,7 @@ async function start() {
   state = initialState(scene, scenarios); state.reducedMotion = preference.matches;
   const spatialCallbacks = {
     select, reducedMotion: () => state.reducedMotion,
+    presentationPaused: () => presentationMotionPaused || dialog.open || Boolean(business?.busy || business?.commercial?.busy),
     cameraChanged: pose => {
       state.camera = pose;
       if (!world?.transition) $('#camera-select').value = Object.entries(scene.cameraConventions.presets).find(([, expected]) => JSON.stringify(expected) === JSON.stringify(pose))?.[0] ?? '';
@@ -299,7 +396,7 @@ async function start() {
       const route = scene.routes.find(route => route.id === shipment?.routeId);
       const caption = $('#story-spatial-context'), storyLeader = $('#story-link-leader');
       const supplierPoint = labels.find(point => point.id === route?.from);
-      const hasStoryContext = state.mode === 'story' && state.chapter === 'evidence' && supplierPoint?.visible && supplierPoint.bounds && shipment?.id === 'shipment-026';
+      const hasStoryContext = !presentation?.active && state.mode === 'story' && state.chapter === 'evidence' && supplierPoint?.visible && supplierPoint.bounds && shipment?.id === 'shipment-026';
       const harbor = app.dataset.storyHarbor === 'true';
       caption.hidden = harbor ? false : !hasStoryContext;
       storyLeader.hidden = harbor || !hasStoryContext;
@@ -316,7 +413,7 @@ async function start() {
       const container = $('#map-labels'), rect = container.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const localRect = box => ({ left: box.left - rect.left, right: box.right - rect.left, top: box.top - rect.top, bottom: box.bottom - rect.top });
-      const obstacles = ['#register', '#inspector', '#atlas-controls', '.floating-summary', '#simulation-progress'].flatMap(selector =>
+      const obstacles = ['#register', '#inspector', '#atlas-controls', '.floating-summary', '#simulation-progress', '.presentation-content'].flatMap(selector =>
         [...document.querySelectorAll(selector)].filter(item => item.getClientRects().length).map(item => localRect(item.getBoundingClientRect())));
       obstacles.push(...labels.filter(point => point.visible && point.bounds).map(point => localRect(point.bounds)));
       if (simulation?.marker.bounds) obstacles.push(localRect(simulation.marker.bounds));
@@ -368,7 +465,18 @@ async function start() {
   miniatures = new MiniatureViews(scene, world.metrics.portModels ?? [], world.available, error => {
     announce(`3D preview failed: ${error.message}`); console.error(error);
   }, () => world.visible && Boolean(world.transition || (!world.paused && !state.reducedMotion)));
+  presentation = new PresentationSession({
+    capture: () => ({ state: structuredClone({ ...state, time: world.time, camera: world.pose() }), selected: business?.selected ?? null }),
+    restore: context => {
+      clearPresentationTarget(); state = structuredClone(context.state);
+      if (business) business.selected = context.selected;
+      world.setPresentationFlight?.(null);
+      world.setPose(state.camera, false); world.setSelection(state.selectedId); render({ resetTime: true });
+    },
+    navigate: showPresentationScene, isBusy: () => Boolean(business?.busy || business?.commercial?.busy),
+  });
   listen(storyDesktop, 'change', () => render());
+  listen(dialog, 'close', () => render());
   $('#view-select').innerHTML = scenarios.map(item => `<option value="${item.id}">${escape(shortNames[item.id])}</option>`).join('');
   $('#camera-select').innerHTML = '<option value="" disabled>Custom camera</option>' + Object.keys(scene.cameraConventions.presets).map(id => `<option value="${id}">${id.replaceAll('-', ' ')}</option>`).join('');
   listen($('#entity-search'), 'submit', event => {
@@ -388,17 +496,14 @@ async function start() {
     if (!element || element.disabled) return;
     const start = performance.now();
     try {
-      if (element.matches('a.brand')) { event.preventDefault(); applyView('world-approved-overview'); }
+      if (element.matches('a.brand')) { event.preventDefault(); if (presentation.active) presentation.exit(); applyView('world-approved-overview'); }
+      else if (element.dataset.presentation) presentationAction(element.dataset.presentation);
       else if (element.dataset.searchSelect) {
         dialog.close(); applyView('world-approved-overview'); select(element.dataset.searchSelect);
       }
       else if (element.dataset.select) { if (dialog.contains(element)) dialog.close(); select(element.dataset.select, event.detail === 0 ? 'keyboard' : 'control'); }
       else if (element.dataset.workspace) {
-        const workspace = element.dataset.workspace;
-        const scenario = scenarioForWorkspace(scenarios, workspace);
-        if (scenario) applyView(scenario.id);
-        else if (workspace === 'Trade') { applyView('world-approved-overview'); state.workspace = 'Trade'; emit('workspace.open', { workspaceId: 'Trade' }); render(); }
-        else throw new Error(`No configured view for workspace ${workspace}`);
+        openWorkspace(element.dataset.workspace);
       }
       else if (element.dataset.layer) { state.layer = element.dataset.layer; emit('layer.select', { layerId: state.layer }); render(); }
       else if (element.dataset.action) action(element.dataset.action, element);
@@ -410,6 +515,11 @@ async function start() {
   });
   listen($('#view-select'), 'change', event => applyView(event.target.value));
   listen(app, 'change', event => {
+    if (event.target.matches('[data-presentation-picker]')) {
+      try { presentation.go(event.target.value); }
+      catch (error) { announce(`Presentation navigation failed: ${error.message}`); render(); }
+      return;
+    }
     if (!event.target.matches('[data-register-filter]')) return;
     if (!['all', 'planned', 'departed'].includes(event.target.value)) throw new Error('Unknown transport filter');
     state.registerFilter = event.target.value; render();
@@ -420,6 +530,20 @@ async function start() {
     world.setPose(scene.cameraConventions.presets[event.target.value], true);
   });
   listen(document, 'keydown', event => {
+    if (presentation.active) {
+      if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input,select,textarea,[contenteditable="true"]')) return;
+      const direction = event.key === 'PageDown' || presentation.scene.kind !== 'live' && event.key === 'ArrowRight' ? 1
+        : event.key === 'PageUp' || presentation.scene.kind !== 'live' && event.key === 'ArrowLeft' ? -1 : null;
+      if (event.key !== 'Escape' && direction === null) return;
+      event.preventDefault();
+      try {
+        if (event.key === 'Escape') presentation.exit();
+        else if (direction === 1 && ['unavailable', 'attention', 'pending'].includes(presentationResult().status)) {
+          announce('This live step is not demonstrated. Use the explicit Skip live step control to continue without claiming success.');
+        } else presentation.step(direction);
+      } catch (error) { announce(`Presentation navigation failed: ${error.message}`); }
+      return;
+    }
     if (dialog.open || ['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName) || state.mode !== 'story') return;
     if (event.key === 'Escape') { event.preventDefault(); exitStory(); }
     else if (event.key === 'ArrowRight') { event.preventDefault(); action('next'); }
@@ -436,13 +560,15 @@ async function start() {
       spatialAvailable: world.available, spatialFailure: world.reason ?? null,
       cameraTransition: world.transition ? { started: world.transition.started, target: world.transition.to } : null,
       simulationShipId: world.ship?.userData.entityId ?? null,
+      presentationFlight: world.flight ? { id: world.flight.id, elapsed: world.flight.elapsed, base: world.flight.pose,
+        paused: state.reducedMotion || spatialCallbacks.presentationPaused(), label: world.flight.label } : null,
       visibleRouteIds: world.visible && world.routes?.visible ? world.routes.children.filter(route => route.visible).map(route => route.userData.routeId) : [],
       rendererPixelRatio: world.renderer?.getPixelRatio() ?? null, renderCount: world.metrics.renderCount, rafActive: world.metrics.rafActive,
       listenerCount: world.metrics.listeners + listeners.length, rendererDisposed: world.metrics.rendererDisposed,
       geometryDisposed: world.metrics.geometryDisposed, materialDisposed: world.metrics.materialDisposed,
       disposed, triangles: world.renderer?.info.render.triangles ?? 0, intents, inputLog, worldMetrics: world.metrics, miniatures: miniatures.state() }),
     pause: () => { state.paused = true; world.pause(); miniatures.setPaused(true); render(); },
-    dispose: () => { if (disposed) return; clearTimeout(notificationTimer); business?.dispose(); for (const remove of listeners.splice(0)) remove(); miniatures.dispose(); world.dispose(); disposed = true; },
+    dispose: () => { if (disposed) return; clearTimeout(notificationTimer); clearPresentationTarget(); business?.dispose(); for (const remove of listeners.splice(0)) remove(); miniatures.dispose(); world.dispose(); disposed = true; },
     validateIntent,
     loadScene: value => {
       const candidate = validateScene(value);

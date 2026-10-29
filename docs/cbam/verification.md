@@ -1,273 +1,348 @@
-# Carbon Harbor implementation evidence
+# Verification: Python/two-history rebuild
 
-Run: `cbam-20261012`. This is an implemented, technically verified **synthetic
-CBAM pilot**, not a certified compliance system. The local application remains
-reproducible; the temporary cloud deployment has been destroyed through Terraform.
+Status: **BLOCKED on external/human acceptance, not a completed seven-day handoff.**
+This report describes only the clean-slate Python/Durable rebuild of
+20-21 October 2026. Deleted Node implementation measurements, prior load runs and
+older local owner acceptance are not results for this build.
 
-**Formal Goal Card result: CAPPED, not DONE.** C01-C07 have passing technical
-evidence. For that retained build, C08 was blocked on the owner's hands-on
-acceptance. C09 cannot pass:
-four complete local load runs plus one Azure load run exceeded the frozen
-three-run limit. The overrun is recorded, not retroactively waived or hidden.
-No further benchmark or paid processing is authorized by that exhausted run.
-Independent cloud and temporary-credential cleanup read-backs both passed.
+## Evidence identity
 
-## Subsequent local owner walkthrough / 16 October 2026
+The source is an uncommitted working tree, not Git HEAD alone. No commit/push
+or branch mutation was authorized. Current live resources are isolated under
+`ch-durable-python-c825cc`, subscription `tokubica`, authenticated as the
+owner's `tomas@tomasonline.net` identity through a dedicated CLI profile.
+Session evidence is retained locally under the session's `files` directory;
+tokens and credential caches are not publishable artifacts.
 
-The owner personally completed the guided local journey and explicitly accepted
-the updated local synthetic demo: persona selection, Finance approval, exact-draft
-Declarant approval, one mock registry receipt and downloaded evidence pack.
-The accepted UI has named initials avatars, automatic selector dismissal,
-persistent action feedback and a four-step declaration workflow. It hides the
-unrelated shipment inspector in Declarations, distinguishes recorded approvals
-from pending steps, and prevents repeated completed approval/filing clicks.
+The API URL is
+`https://ch-c825cc-api.proudisland-f2db75a3.swedencentral.azurecontainerapps.io`.
+Azure image identities must be read back from active revisions, not inferred
+from the most recent successful registry build.
 
-The retained owner confirmation identifies checkpoint `9f30d2b` plus the exact
-deployed UI hashes in
-`artifacts\cbam-runs\local-ux-20261016-owner-walkthrough\owner-acceptance.json`.
-The live draft reached revision 8 / `FiledSimulated`; its two approval digests
-and receipt digest match artifact
-`b97d61e35af395f62a581486a6376f13012b368b63a84ca0c431afbc239c9fde`.
-Six sources are retained, with one mock effect and zero paid operations.
+The current runtime image is
+`sha256:9c975d5bd23600ecdba1977a27ddb7885cdf240139c79c6fa24b74b8aee5d129`.
+Actual active API, business and execution revisions are each `0000001`, all
+Healthy/Provisioned, on that digest. Bootstrap, cleanup and audit job images
+were independently read back on the same digest.
 
-The updated implementation passed 64 targeted backend/framework/business tests,
-an isolated end-to-end browser journey, and a read-only check of the actual
-local URL in a fresh Chrome. Browser evidence is retained under
-`artifacts\cbam-runs\local-ux-20261016-approval-feedback-final`.
-No cloud deployment or full load run was performed.
+The owner explicitly approved a synthetic reset to introduce native SQL Ledger.
+The current SQL database and main Durable task hub are both
+`carbonharbor-ledger-v1`; they replaced the earlier business generation together.
+An empty store never reused the old completed Durable instance identities.
+The isolated verification hub remains `carbonharbor-integration`.
+Public assets and business acceptance expectations did not change in that
+Ledger reset. The subsequent local-only presentation revision below is newer
+than the live image; it is not a new Azure deployment.
+Earlier histories, receipts and holdout rows are not retained in the new SQL
+database; their test evidence and pre-reset spending remain recorded externally.
+Individual proofs below retain their actual image/generation scope rather than
+being relabelled as fresh model/recovery trials.
 
-This is acceptance of a subsequent **local synthetic build**, not retrospective
-C08 acceptance for the earlier cloud build, production/legal certification,
-independent human segregation of duties, or a waiver of the C09 overrun.
-The historical `cbam-20261012` result remains **CAPPED, not DONE**; its records
-and counters have not been rewritten.
+## Completed checks
 
-## What is implemented
+### Current Ledger generation
 
-The existing UI now has connected Trade, Finance, Evidence, Insights, Alerts and
-Declarations views. Trade exposes retained shipment/customs facts and explicitly
-unknown vessel positions. Finance separates known charges from incomplete landed
-totals. Insights compare the same portfolio under documented assumptions, show
-source-backed deltas and provide scenario forecasts, not trained predictions or
-measured customer savings. The original framework and Story remain view-only.
-
-The backend uses deterministic six-place fixed-point arithmetic and independent
-fixture truth. Source, customs and rule revisions invalidate dependent
-calculations and exact-draft approvals. Finance and declarant decisions are
-enforced by backend policy, not by hidden buttons or model instructions.
-
-The Azure implementation is not a single workflow container. Independently
-deployed API, evidence, calculation and reporting pools exchange work through
-Service Bus. Azure SQL atomically commits events, folded state and outbox work;
-an inbox deduplicates delivery. Originals are retained in private versioned Blob
-Storage. Paid extraction claims are durable, and uncertain mock filing outcomes
-are recovered by reading the original idempotency key. Replay makes no AI or
-effect calls.
-
-Terraform created all application resources, including Foundry, its pinned
-`gpt-4.1-mini` `2025-04-14` deployment, Document Intelligence, private SQL/Blob
-networking, the registry, Container Apps, managed identities, queues, Entra
-application and delayed budget notification. No existing application resource
-was reused.
-
-## Observed technical results
-
-| Check | Observed result | Evidence |
-|---|---|---|
-| Backend acceptance | 36/36 tests; T01-T32 plus evaluator, fixture, cutoff and SQL identity controls | `final-acceptance.txt`; latest local `acceptance.txt` |
-| Existing framework regression | 13/13 model and preview-layout tests | `framework-regression.txt` |
-| Reproducible sources | Seeded PDF/XLSX generation, independent oracle, six demonstration imports, eighteen source fixtures, twelve holdouts and a 200-import annual inventory | Generator and fixture manifest |
-| Actual local UI commands | Missing-evidence denial, upload/download, customs repair, fake verifier, forecast, operator finance denial, both approvals and one mock receipt | Latest local `browser-controls\browser-controls.json` |
-| Actual Azure journey | Six imports; six actual/default comparisons; private SQL, broker, real OCR/model extraction, approvals and one recovered mock receipt | Cloud `journey.json`, `evidence-pack.json` |
-| Replay | Nine streams, 82 events; canonical state preserved; zero new AI/effect calls | Cloud `journey.json` and before/after operations |
-| Azure extraction holdout | 8/8 clean accepted with correct critical facts/provenance; 4/4 bad detected | Cloud `cloud-holdout.json` |
-| Actual Azure UI | Connected persisted trade, finance, provenance/model identity and receipt; no local role switch | Cloud `cloud-browser.json` and four screenshots |
-| Queue read-back after proof | Evidence, calculation and reporting each: zero active, scheduled and dead-letter messages | Cloud `queues-readback.json` |
-| English HTML | Source and isolated standalone each passed 2,278 browser checks across laptop/projector sizes; eight palettes inspected; offline, no-JS, reduced-motion, print and mobile checks retained | HTML validation reports and contact sheets |
-
-The four bad cloud holdouts produced `MISSING_FIELD`, `EVIDENCE_PERIOD`,
-`SOURCE_MISMATCH` and `HOSTILE_DOCUMENT`. This small, known synthetic set is not
-a real-world accuracy estimate or proof against arbitrary malicious documents.
-The golden arithmetic and accepted critical facts are compared with independent
-truth, not with another invocation of the production calculator.
-
-The cloud browser used an actual CLI-issued delegated Entra token. It did
-**not** prove a human browser PKCE login or grant human acceptance. Local
-role-switch denial tests and cloud cross-importer denial are separate evidence.
-The single Azure human is allowed all three pilot roles; independent human
-segregation of duties has not been demonstrated.
-
-### Bounded Azure load
-
-The profile submitted 200 recalculations through the real SQL/outbox/Service Bus
-path and twenty duplicate deliveries. It observed 200 calculations and 200
-persisted reporting projections, with 200 calculation timing samples.
-
-| Metric | Observed result |
+| Check | Observed evidence and qualification |
 |---|---|
-| Elapsed to the latest calculation event | 50,495 ms |
-| Calculation throughput | 3.960788 calculations/s |
-| p95 request-queued to calculation known-at | 49,126 ms |
-| p95 broker-enqueued to calculation known-at | 40,673 ms |
-| New paid extraction operations during load | 0 |
-| New effects during load | 0 |
-| Final mock effect count | 1 |
+| Full Python suite | 148 passed, 14 explicit integration skips in 97.80 s; Ruff check/format passed. Includes 20 Ledger checks and 11 cleanup checks |
+| Real Azure business regression | 11 passed in 266.94 s: fresh compliance intake, denial/repair, exact approvals, mock receipt, zero-external-call projection rebuild, filed-identity preservation, and all nine frozen real Foundry commercial cases |
+| Native Azure SQL Ledger | PASS on SQL Basic: `dbo.events` is type 3, `APPEND_ONLY_LEDGER_TABLE`. An administrator possessing UPDATE/DELETE/ALTER was still denied UPDATE/DELETE (37359) and TRUNCATE (13545). Actual native digest verified; deliberately altered digest rejected (37368). Mutation attempts were rollback-protected |
+| External checkpoint | PASS using the separate audit identity. Initial successful trial covered block 1. After all real business/browser activity, execution `ch-c825cc-ledger-jetykjc` verified both earlier exported checkpoints, exported/read back a new digest and verified through block 2. No earlier checkpoint was deleted or replaced to make verification pass |
+| Actual audit least privilege | PASS under the audit managed identity: SELECT events/VIEW LEDGER CONTENT allowed; event INSERT/UPDATE/DELETE/ALTER and operation SELECT denied by effective permission checks. Actual private digest download succeeded while evidence-container listing returned 403. Query returned 175 importer-a events plus the one protected system-incarnation event |
+| Current-image Azure browser | PASS: persisted cloud compliance and actual commercial commands, sources/calculations, reload, human review, Stale, missing-fact repair, cap/cancel and retained recommendation. Original download SHA256 matched; customs/history/source/export reads made zero mutating requests; no page errors. CLI delegated token/all-role owner, not PKCE, Computer Use or independent Finance segregation |
+| Disposable storage/reset | Actual SQL read-back shows the new Basic database Online and no earlier business database. Digest container is private with `hasImmutabilityPolicy=false` and `hasLegalHold=false`; no WORM lock or legal hold was introduced |
+| Full Terraform reconciliation | Final refreshed plan: **No changes**. Includes current images, database/hub generation, audit job, scoped identities and retired cleanup probe |
 
-These latencies end at the calculation event's known-at timestamp, **not**
-reporting commit, visible UI completion or document-to-declaration completion.
-The `p95EndToEndMilliseconds` field in the raw report has that narrower meaning.
-The profile excludes OCR/extraction, AIS and registry effects, uses SQL Basic
-and at most one replica per pool, and does not establish production capacity.
-The importer's SQL transaction guard remains a deliberate serialization point.
+The post-business digest hash is
+`0x9A7B2BDFD29C96D28E22FC9B81289C673B0410366C3B1AA4324B34B2F2123E8E`,
+block 2, generated at 04:23:31Z and verified at 04:23:32Z. It is retained at
+`ch-durable-python-c825cc.database.windows.net/carbonharbor-ledger-v1/digests/00000000000000000002-84bf10c29e74422c864c2b29685c51c6.json`
+in the private digest container. This is a native history commitment, not a
+personal signature, independently governed WORM or proof of source truth.
 
-Cloud journey HTTP p95 was 682.38 ms across 140 requests. It is HTTP request
-latency, not full workflow latency.
+### Local-only technical presentation revision
 
-### Local load is a different measurement
+The current local Present candidate has **27 scenes, including ten technical
+scenes**. It preserves the business opening, guided journey and closing, then
+explains two histories, event sourcing, Ledger checkpoints, extensibility,
+durable AI replay, paid-I/O uncertainty, worker elasticity and recovery before
+the final two Azure mappings.
 
-The latest local profile retained 100,000 unique events across 10,000 streams,
-with 10,000 duplicate deliveries: zero lost events, zero duplicate effects and
-zero paid calls. It measured 1,218.15 events/s, a 10.61 ms p95 shipment
-transaction, and an 8,945.59 ms replay with matching before/after hashes.
-It excludes broker and source I/O and runs on this machine's SQLite.
-It must not be presented as Azure throughput.
+| Check | Observed evidence and qualification |
+|---|---|
+| Focused frontend regression | 35 passed, zero failed/skipped: presentation, business and commercial suites. Includes technical ordering, connected diagrams, 45-word visible-copy budget, replay/result direction and implemented/proposed boundaries |
+| Actual integrated Present browser | PASS on separately staged public assets against an isolated Python/managed-scheduler runtime: all 27 scenes at 1920x1080, 1366x768 and 390x844; all ten technical SVGs checked for actual node-text bounds; no page overflow or footer-covered desktop benefits |
+| Interaction and state preservation | Actual 3D camera travel, stable shadows, pause and reduced motion; paused decoded pixels identical (maximum channel delta 0, accepted bound 1); source download, retained history and evidence export; exact prior work context restored |
+| Navigation safety | Zero mutating presentation-navigation requests and unchanged retained business state. Unseeded commercial guidance stays explicitly unavailable rather than inventing a result or starting work |
+| Editable architecture assets | Ten source-generated SVGs and ten editable Excalidraw files, matching runtime diagram definitions; each graph has 3-5 connected components. Laptop/projector frames visually inspected; all ten mobile diagrams reached a fully visible rightmost node through actual horizontal wheel input, with recorded pixel bounds and panned screenshots |
 
-## Repairs made from actual evidence
+One focused independent AI artifact review led to explicit rebuild-only and
+prior-checkpoint paths, a dispatch-only label, the exact 429 retry qualification,
+a visible native tamper-test result and larger qualification/benefit text.
+The repaired candidate then passed the fresh integrated browser run above.
+This is not an overall capstone score or a claim of independent re-approval.
 
-The first deployed app could not log into private SQL. Contained
-managed-identity users were bound to directory object IDs rather than
-client/application IDs. The bootstrap now uses client IDs with tested SQL GUID
-byte order and refuses to replace an unrelated existing principal. Both
-bootstrap completion and actual app-identity login were observed.
+The first added mobile check incorrectly equated the end of the SVG scroll
+range with the position of the last node. The two-history graph has a wider
+right margin. The final check drives a real gesture to the node's measured
+center (clamped to the scroll range), retaining the same full-node visibility
+requirement rather than relaxing it. Failed-run evidence remains separate.
 
-The first model extraction safely rejected full-line anchors. Prompt
-`evidence-fields-v2` constrains anchors to the supplied bare IDs or null.
-Validation requires the matching field label and complete value, rejects
-duplicate labels and rejects citing another field as numeric evidence. Known
-rejected documents were explicitly resubmitted as new revisions; cumulative
-paid counters were preserved. A retiring old worker handled one revision during
-deployment, so its known rejection also required an explicit new revision after
-the ready worker's build was confirmed. There is no local-parser fallback for
-an Azure extraction failure.
+Private final evidence: `presentation-principles-final-check\presentation-proof.json`,
+the corresponding 58 captured frames and `presentation-principles-repaired-targeted.log`.
+The local revision has a separate `presentation-principles-source-identity.json`;
+it does not replace the current Azure image's `final-source-identity.json`.
+The independent review's earlier snapshot is preserved separately as
+`presentation-principles-reviewed-source-identity.json`.
+The browser used real model execution with local identity/parsing, not Azure
+SQL/Blob/Bus/OCR or PKCE. It proves neither a timed live delivery nor owner
+hands-on acceptance. No presentation image was deployed to Azure; the live
+image and its earlier 21-scene presentation remain unchanged.
 
-Earlier screenshots captured an older UI during a concurrent build. The later
-fresh integrated-control and cloud captures supersede those screenshots; they
-are not interchangeable evidence.
+### Earlier checks in this Python rebuild, before the approved reset
 
-## Identity, meters and run governance
+These results identify the pre-Ledger data/image generation, not the current
+database contents. They remain regression/recovery evidence for unchanged
+surfaces. The fresh Ledger checks above do not claim to repeat every earlier
+browser, recovery, capacity or holdout experiment.
 
-All four final ready app revisions used this immutable image:
+| Check | Observed evidence and qualification |
+|---|---|
+| Pre-Ledger full Python suite | Cleanup-hardened source: 128 passed, 14 explicit integration skips in 94.71 s. Superseded by the 148-pass current suite above |
+| Full frontend regression | 518 passed, zero skipped/failed in 401.62 s, run serially after the read-only-dialog repair; affected business/commercial/presentation subset 34 passed |
+| Local real managed HTTP suite | 11 passed in 323.75 s: compliance, nine real Foundry commercial cases, 12-document local-parser holdout |
+| Managed scheduler recovery and paid retry windows | 2 passed in 86.37 s on the actual isolated managed hub: saved activity result reused after stop/restart; completed identity not replaced; 130-second window rejected immediately; 61+60-second cumulative window capped after replay; short waits complete with exact activity counts and no hidden SDK attempts |
+| Actual connected compliance browser | PASS: Python API, managed scheduler, six imports, missing-evidence rejection, upload/download, customs repair, fake verification, role-denied finance, both exact approvals, mock receipt; no page errors |
+| Actual connected commercial browser | PASS: real Foundry investigation, source/calculation inspection, explicit order save, persisted reload, Operator denial/Finance approval, Stale source change, missing-fact correction, zero-turn cap and cancellation; local parsing/identity, not Azure OCR or PKCE |
+| Real Azure compliance | PASS on the named-field schema image: private SQL/Blob, Service Bus, Document Intelligence and Foundry, exact approvals, timeout-after-effect reconciliation, one mock receipt and zero-external-call projection rebuild |
+| Reviewed-image Azure commercial/regression | 10 passed in 231.87 s: all nine frozen commercial cases plus identical already-filed preparation rejected with receipt/effect/paid-ledger preservation |
+| Real Azure frozen holdout | 1 passed in 102.61 s: 8/8 clean accepted, 4/4 bad detected, zero accepted critical errors. Then retained in importer-b; temporary operator access restored and actual cross-importer 403 confirmed. Those SQL rows were removed by the later approved reset |
+| Pre-Ledger Azure browser | PASS on `5eb391c2...`: actual persisted compliance plus real Foundry commercial edit/save, investigation, source/calculation inspection, reload, human-review request/owner Finance review, Stale, missing-fact repair, cap, cancellation and retained recommendation. Customs/source/history/export read-only dialogs made zero mutating requests; downloaded original bytes matched the recorded digest. No page errors. CLI-issued delegated token and all-role owner, not PKCE/Computer Use or independent Finance denial |
+| Responsive presentation | PASS on final public assets: all 21 scenes at 1920x1080, 1366x768 and 390x844; four live diagram geometry checks, real source/history/export, actual camera motion, pause/reduced motion, exact work-context restoration and zero mutating navigation requests. Final paused decoded pixels were identical (maximum channel delta 0; permitted quantization bound 1) |
+| Actual worker lifecycle | PASS: both real cloud workers observed at zero, subsequently Running during actual work, then back at zero. This is a recorded lifecycle, not an inference from configured minimum replicas |
+| Bounded Azure load/duplicate safety | PASS on the pre-Ledger image: 20 authenticated reads, concurrency 2, p95 0.849 s, maximum 0.951 s against a frozen 15 s pilot bound; eight duplicate filed preparations at concurrency 2 rejected with 409 `ALREADY_FILED`; unchanged receipt/state, zero new paid reservations/effects. Not a production capacity/SLO claim |
+| Actual API restart | PASS after independently confirmed replacement-container startup at 21:32:34Z: readiness 200, six Ready imports, the exact filing/approval digests and commercial recommendation preserved, zero additional paid reservations/effects. Initial pre-startup readiness sampling was insufficient and is not the accepted restart proof |
+| Pre-reset operational read-back | At 21:36:52Z: 139 cumulative paid reservations of 500, six Ready imports, one retained mock receipt/effect, zero pending/dead outbox entries, 180 retained importer-a operation records Completed, and real Recommended run `733d2a0f8ef5357612a86bcca9b33249`; actual cross-importer 403 also rechecked. A second sample before reset at 03:46:23Z still showed 139 reservations, one effect and zero pending outbox |
+| Azure foundation/SQL bootstrap | Real managed-identity job Succeeded against private SQL; actual API/worker SQL login and domain writes observed |
+| Terraform | Format/validate passed; exact tenant-admin Graph grant verified/imported and both cleanup jobs created. Cleanup repair deliberately recreated the expired probe group/SP/scoped role and updated six images; the API-dependent redirect URI resolved unchanged. No unrelated resource or permission change. Canonical ARM transport/probe order and explicit Consumption job profiles prevent meaningless repeated updates |
 
-```text
-sha256:b58b0efb3954674403d2e5e7231d510b42e0ae83b8575dae75ba458a95e59076
+The local managed HTTP/browser proofs do not prove Azure SQL/Blob/Bus/OCR.
+Commercial model calls were real; local evidence parsing was not Azure OCR.
+Separate task hubs prevent local verification workers consuming production work.
+Skipped integration tests never count as passed.
+
+## Failures discovered and repaired
+
+The first Azure app image lacked the optional WebSocket transport dependency.
+Its outbox relay failed explicitly and readiness returned 503. The approved feed
+supplied `websocket-client==1.9.2`; it is now locked and deployed in a replacement
+image. Retained SQL business messages subsequently drained rather than being reset.
+
+The Python static handler originally omitted the browser's API connection marker.
+An actual browser test caught the view-only page. The handler now injects it,
+with root/index and MIME regression assertions. Those assertions initially
+overwrote the generated public folder because the test harness used its default
+path. Tests now isolate public files under their temporary directory; rebuilding
+then passed the actual connected browser journey.
+
+The first real Azure extraction responses omitted absent precursor entries for
+some clinker documents. Strict acceptance correctly produced
+`EXTRACTION_SCHEMA`; the original paid responses/attempts remain retained.
+The provider schema now requires all named field keys, including explicit
+nulls, rather than an array whose enum did not guarantee a complete inventory.
+Exact matching-label/source validation was not weakened. The replacement image
+and explicit new source revisions subsequently passed the real Azure compliance
+journey. That repair erased no old response, failure or reservation; the later
+owner-approved synthetic Ledger reset replaced that database, with its spending
+and trial evidence retained externally.
+
+The first Azure commercial evaluation had nine passes and one genuine failure:
+the model requested missing freight but proposed unsupported `NoGo`. Bounded,
+recorded tool rejection now lets it correct to `NeedsFacts` without relaxing
+deterministic acceptance or the eight-turn/24-tool limits. The full nine-case
+cloud rerun passed. A browser-discovered read-only-dialog/network-refresh race
+was also repaired; the complete combined local browser journey passed afterward.
+
+Independent rubric review found three implementation defects: identical
+already-filed preparation could discard its receipt; paid authorization and
+reservation were separate transactions; SDK waits could bypass the wrapper's
+retry-window budget. All three are repaired. The current unit suite, real
+managed retry/replay tests and deployed filed-artifact regression cover them.
+The scheduler timing proof uses synthetic known-429 exceptions in real managed
+activities; it does not claim a provider naturally returned those exact windows.
+
+Presentation verification exposed an oversized assertion diff on unequal image
+buffers. Comparison now reports a bounded maximum decoded-channel difference
+and retains both frames instead of attempting a huge assertion diff.
+A later trial reached the integrated Commercial view and caught obsolete
+unavailability assumptions. The guide now explicitly reports an unseeded
+catalog, points to its real load control and never invents an order/run.
+The first actual-buffer mismatch had maximum RGB difference 1, unchanged camera
+pose and no pixels above that quantization level. The final standalone trial
+had maximum difference 0. These observations are not a claim that every GPU
+produces bit-identical PNG files. Source/history/export checks also await their
+actual asynchronous dialog contents rather than the click alone.
+
+A subsequent presentation trial caught the compliance variant of the dialog
+race: opening customs review awaited an unrelated refresh and kept the command
+guard busy when Save was clicked. No customs POST occurred. Customs, source,
+trace and export now finish after their actual read/dialog work, without an
+unrelated portfolio refresh. New regression tests exercise immediate customs
+Save and retained-artifact reads. The complete 518-test frontend suite and the
+full connected presentation/compliance browser subsequently passed.
+
+One concurrent full frontend trial had 515 passes and one failed Python
+diagnostic child (`status=null`, with a 90-second subprocess limit). Heavy
+software-rendered browser checks were running simultaneously; resource
+contention is suspected, not proved causal. An intermediate serial run was
+stopped to include the newly found dialog repair. The final complete serial
+run passed all 518 tests without changing that diagnostic or its timeout.
+Failed/interrupted trials remain retained, not relabelled as passing.
+
+The first API restart probe sampled a 200/read-back before the actual replacement
+container started. Platform container state and startup logs caught that timing
+proxy. A subsequent read-only assertion also mixed local/UTC `DateTime` values.
+The accepted proof compares `DateTimeOffset` instants and reads actual retained
+state after the confirmed replacement startup. There was one restart, not a
+retry of any business or paid operation. No service-downtime measurement is claimed.
+
+The first isolated Azure holdout attempt was rejected at admission because its
+importer was changed without its fixed EORI/customs identity. This made no paid
+call. The fixture now changes only those ownership fields together; document
+facts/variants/thresholds remain frozen. The subsequent cloud trial passed,
+and both verdicts plus the permission-restoration evidence remain retained.
+
+The Azure CLI SDK test initially used the delegated scope as an Azure CLI
+resource; `.default` fixed authentication. A previous SDK version-options
+default serialized invalid `None`; explicit strict/fail policies now pass.
+
+The first real expired cleanup job reported Succeeded and Graph DELETE returned
+204 for both targets. Independent read-back instead found the application still
+active, with the group/SP absent. A bounded eight-minute observation did not
+establish convergence. The exact directory audit recorded
+`DirectoryObjectNotFoundException` for the cleanup identity's application
+deletion, despite the 204. This trial is FAIL, not deletion proof.
+
+The repaired algorithm preflights both owners, deletes the application first
+to allow its documented home-SP cascade, and requires both active lookups to
+return 404 before deleting the group containing its retry identity. A retained
+object or failed verification now fails explicitly and leaves the retry
+mechanism alive. The existing exact probe application was retained and its
+group/SP were deliberately recreated for the repaired trial; no administrator
+manually deleted the residual to manufacture success.
+
+The repaired canary execution `ch-c825cc-cleanup-probe-4jp26t7` first failed safely
+while a cascaded service principal was still visible. Its platform retry verified
+both directory objects absent and deleted the group. Independent reads at
+03:33:15Z confirmed the probe group, original application, original SP and
+recreated SP absent, while the main group/application/SP and API remained live.
+The probe job was then retired by an exact one-delete Terraform apply.
+The actual main execution `ch-c825cc-cleanup-demo-fypab60` logged
+`cleanup_not_due`; no future main teardown is claimed from that no-op.
+
+Ledger deployment exposed two genuine Azure SQL contract failures. An attempted
+`GRANT GENERATE LEDGER DIGEST` failed with syntax error 102; the native generation
+procedure is executable by public and the auditor instead receives the explicit
+VIEW LEDGER CONTENT/SELECT permissions it needs. Native verification then failed
+with error 574 inside a user transaction, including an `INSERT EXEC` approach.
+The implementation now uses direct autocommit procedure calls, consumes both
+native and return-code result sets, and requires return code zero plus verified
+block coverage. The real administrator mutation/altered-root probe and separate
+auditor checkpoint subsequently passed; failed trial logs remain retained.
+
+## Outstanding acceptance
+
+| Check | Current status |
+|---|---|
+| Actual Azure recovery/load scope | Pre-Ledger bounded load/duplicate test, actual API replacement/recovery, real worker zero/Running/zero timeline and managed SDK stop/restart/replay passed. These were not repeated as fresh Ledger-generation crash/load experiments. Production capacity and an in-flight ACA execution-worker crash experiment are not proved |
+| C07 actual Computer Use at cloud URL / browser PKCE | BLOCKED: Computer Use returned no verified browser URL/web tree and withheld pixels, requiring the attempt to stop; no workaround or login was performed |
+| C09 owner hands-on acceptance | Not granted for this rebuild |
+| C10 complete automatic deletion | Exact `Application.ReadWrite.OwnedBy` granted/imported. Repaired expired canary PASS with independent directory/group absence; main pre-expiry no-op PASS; probe retired and main schedule active. Accepted exact-seven-day handoff/expiry still not recorded |
+| Final seven-day handoff expiry | Not set; provisioning expiry remains provisional |
+| C11 independent post-expiry cleanup/billing | Pending future expiry; not a present PASS |
+
+The provisioning expiry is still `2026-10-27T18:00:00Z`, not an accepted seven-day
+handoff deadline. The main cleanup schedule is now active every 15 minutes.
+The first actual main job logged `cleanup_not_due` and preserved the group/API.
+Neither that no-op nor job Succeeded alone proves future complete main deletion.
+
+The current business read-back at 04:23:24Z has six Ready imports, a
+`FiledSimulated` declaration with one mock receipt/effect, no pending/dead outbox
+entries, 96 retained importer-a operation records Completed, and Recommended
+commercial run `81f0057227f42985cadfd9057beed4b7`.
+The actual cross-importer read returned 403 again.
+There are **63 new-generation paid reservations plus 139 pre-reset = 202**
+recorded reservations across these cloud generations. The new database's
+500-reservation limit is not a lifetime USD cap or a claim that the earlier
+139 calls became free. These counts are reservations, not a billed request total.
+
+The private evidence set includes `python-handoff.xml`,
+`frontend-final-sequential.log`, `managed-retry-and-replay.xml`,
+`azure-reviewed-commercial.xml`, `azure-isolated-holdout.xml`,
+`presentation-final-clean\presentation-proof.json`,
+`cloud-ui-reviewed-final\cloud-browser.json`, `cloud-zero-wake-zero.json`,
+`azure-pilot-load.json`, `azure-post-restart-proof.json`,
+`azure-release-images.json` and `final-reconciliation-changes.json`.
+The preliminary `azure-final-restart-readback.json` is superseded for restart
+proof for the timing reason above. Detailed files remain local; this report is
+the shareable result and limitation record.
+
+Current-generation evidence includes `python-ledger-native.xml`,
+`azure-ledger-functional.xml`, `cloud-ui-ledger\cloud-browser.json`,
+`ledger-native-and-external-proofs.json`, `ledger-final-business-readback.json`,
+`ledger-api-revisions.json`, `ledger-business-revisions.json`,
+`ledger-execution-revisions.json`, `ledger-final-jobs.json`,
+`ledger-unlocked-container.json`, `ledger-final-reconciliation.log`,
+`ledger-post-business-executions.json` and
+`ledger-post-business-and-permission-proofs.json`.
+Ledger incarnation: `e49b9cbf-221e-4b7f-9908-295f0c9260fd`.
+The source manifest records current working-tree hashes separately from earlier
+pre-Ledger identities; an uncommitted source manifest is not a Git release.
+
+The official Cost Management query, refreshed on 21 October, returned no rows,
+not a zero bill.
+The [architecture's seven-day USD 350 planning reserve](../../ARCHITECTURE.md#seven-day-planning-envelope)
+is an assumption-based envelope below the authorized USD 1,500, not a hard cap.
+Retrieved USD Sweden Central compute/SQL/ACR/broker meters, exact action-billing
+documentation and the empty actual-cost response are retained locally. The
+scheduler retail meter's unit interpretation is explicitly not presented as a
+verified unit price.
+
+## Reproduce the current checks
+
+```powershell
+uv run --directory apps\cbam-backend python -m pytest -q
+uv run --directory apps\cbam-backend ruff check carbon_harbor tests
+node --test --test-concurrency=1 apps\carbon-harbor\tests\*.test.mjs
+node apps\carbon-harbor\scripts\presentation-diagrams.mjs
+node tools\cbam-tests\build.mjs
 ```
 
-`build-identity.json` retains SHA-256 identities of important backend, UI,
-fixture, verifier and Terraform sources and locks. This is an **uncommitted
-working-tree build**, not a claim that Git HEAD identifies the image. No commit
-or push was performed.
+Run the full CPU diagnostics and software-rendered browser proofs separately
+on this shared machine; do not hide contention by relaxing test timeouts.
 
-The final durable paid-operation counter was **46/60**. Fourteen retained
-accepted-document model responses totalled 8,372 prompt and 3,777 completion
-tokens. A separately retained diagnostic response used 427/317 tokens.
-These response meters exclude rejected/replaced attempts and are **not** the
-Azure bill. Reservations still count towards the durable operation cap.
+For opt-in managed proof set the isolated authenticated Azure profile,
+`DURABLE_TASK_ENDPOINT` and `DURABLE_TASK_HUB=carbonharbor-integration`, then
+run `tests\test_scheduler.py` **without another worker on that hub**.
+Set `CBAM_TEST_URL` only for an intentionally selected real application.
+`tests\test_live.py` performs paid calls and appends synthetic business records;
+use its exact selectors for a repair instead of blindly repeating all work.
 
-The owner's EUR 2,000 ceiling is unchanged. A resource-group cost query returned
-no rows; the platform-managed group's query returned HTTP 429. **Final billed
-cost is unknown, not zero, and cannot yet certify financial cap compliance.**
-Deletion does not make delayed charges disappear. Budget alerts are delayed
-notifications, not a hard spending ceiling.
+`browser.mjs` tests the complete local compliance UI on real managed execution.
+`commercial-browser.mjs` adds the real-model commercial UI paths.
+`presentation-check.mjs` additionally checks all presentation scenes, actual
+diagram text bounds and reduced-motion/restoration behavior on an isolated copy
+of the fresh public assets.
 
-The full-load run count is independently visible in four local `load.json`
-files (`verification-1791821185624`, `verification-1791822505280`,
-`verification-1791823539248`, `verification-1791824816078`) plus the Azure
-`cloud-load.json`. The frozen card allowed three, not five. The verifier did
-not durably enforce that shared run limit; repeated whole-verifier execution
-exceeded it. This is a run-governance failure, not a failed business calculation,
-and it prevents C09 PASS. Preserve the count and require an owner decision
-before another authorized execution; do not reset it or relax the card silently.
-
-| Goal Card check | Result |
-|---|---|
-| C01 Synthetic contract | PASS |
-| C02 Data and evaluator controls | PASS |
-| C03 Extraction and arithmetic | PASS |
-| C04 Recovery and replay | PASS |
-| C05 Revision-bound authority | PASS |
-| C06 Shared business truth | PASS |
-| C07 Actual Azure slice and measured load | PASS |
-| C08 Reproducibility and owner hands-on acceptance | BLOCKED: acceptance NOT_GRANTED |
-| C09 Persistent delivery, cleanup and respected caps | FAIL: load-run cap exceeded, despite successful cleanup |
-
-## Cleanup and retained evidence
-
-**Cleanup is confirmed**, with independent read-back at
-`2026-10-12T18:12:57.6239905Z`. The reviewed destroy plan contained 61 run-owned
-deletions. The first attempt removed seventeen but failed clearing Entra SPA
-redirect URIs with a 404. An independent read showed the parent application
-still existed and the service principal was absent; that error was not treated
-as proof of complete cleanup. A refreshed plan contains only the remaining
-forty-four owned deletions. That retry successfully removed the application and
-services, but the resource-group safeguard then stopped on two platform-generated
-NSGs left outside state.
-
-Both NSGs were inspected: matching run tags, the exact new resource group, and
-no subnet or NIC associations. A temporary cleanup-only Terraform definition
-imported those two objects. The final reviewed plan removed exactly those NSGs,
-the now-empty group and its random name seed. The temporary definition is
-retained only in ignored evidence, not in the reusable deployment. No unrelated
-resource was imported or removed, and
-`prevent_deletion_if_contains_resources = true` remained enabled throughout.
-The total managed inventory removed is the original 61 entries plus the two
-owned generated NSGs. No manual Azure deletion was substituted for Terraform.
-
-| Independent read-back | Result |
-|---|---|
-| Terraform state | Empty: 0 resources |
-| Application resource group `ch-cbam-20261012-80a717` | Absent |
-| Automatically created Container Apps infrastructure group | Absent |
-| Active Entra application | Graph `Request_ResourceNotFound` |
-| Active Entra service principal | Graph `Request_ResourceNotFound` |
-| Run-owned isolated admin CLI and Docker credential directories | Removed; both paths independently absent |
-
-Active directory-object absence is not a claim to purge recycle-bin tombstones.
-The cloud URL is no longer a retained demo. Global Azure/Docker profiles and the
-user-owned Docker daemon were not modified. Billing remains delayed/unknown.
-
-Evidence root: `artifacts\cbam-runs\cbam-20261012` (ignored, local).
-The most recent complete local verifier is
-`verification-1791824816078`. Cloud evidence is under `cloud`.
-Destruction/import logs are under `artifacts\cbam-runs`.
-`cleanup-readback.json` and `credential-cleanup.json` retain the final checks.
-State, private Terraform variables and temporary credential configurations
-must never be published with these reports.
-
-The reusable [operating guide](README.md), [Terraform procedure](deployment.md)
-and [English standalone design](../solution-design/carbon-harbor-design.standalone.html)
-remain available after cleanup. The HTML has seven chapters, fourteen cards and
-twenty-three presentation surfaces. No PDF file was requested or generated.
-
-## Boundaries before production
-
-Supplier messages, customs interfaces, verifier accreditation, certificate
-purchases and filing are simulated or absent. The receipt is explicitly
-`SIMULATED-...`. All defaults, prices, effects and business entities are synthetic.
-There is no real filing, purchase, ERP, AIS or accredited verifier integration.
-
-Supported rules are the synthetic 2026 PT/ES grey/white clinker and urea/ammonia
-contract, not general CBAM coverage. Official classification, prescribed units,
-corrected defaults, full allocation equations, verified carbon-price deductions
-and legal interpretation need separate review. Application event history and
-Blob versioning are not legal WORM retention.
-
-Three moderate dependency advisories remain in the
-`mssql -> tedious -> sprintf-js` chain because a fixed release was unavailable
-from the approved feed. The pilot is not a clean security audit. OCR page limits
-are checked after the paid request, not before it. Capacity, retention, separated
-human authority, end-user login and owner hands-on acceptance remain explicit
-production/acceptance work, not inferred successes.
-
-The deployed application image is digest-pinned, but the Dockerfile's
-`node:24-bookworm-slim` base tag is not. A future rebuild can select a newer base
-and is not claimed byte-identical to the verified image.
+The Python replacement covers the retired Node acceptance surfaces through
+`test_domain.py` (fixed-point, products, threshold, dates/rules),
+`test_documents.py` (sources, frozen holdout, bounds/hostility),
+`test_business.py` (revision/dependency/approval/effect/replay/recovery),
+`test_api.py` (identity, scope, input and connected UI),
+`test_paid_calls.py` (claims, caching, retry/unknown/cap),
+`test_commercial.py` (independent oracle, adaptive tools, authority/staleness),
+`test_ledger.py` (append-only enforcement, native procedure/return/block
+contracts, external anchors, incarnation, bounds and least-privilege grants)
+and managed/live/browser tests. Old 100,000-event/200-delivery figures are
+deliberately not inherited. This is technical synthetic evidence, not measured
+ROI, production capacity, legal certification or independent human segregation.

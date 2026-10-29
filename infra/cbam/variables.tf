@@ -8,6 +8,14 @@ variable "operator_object_id" {
   type        = string
   description = "Existing signed-in human, assigned roles only on this new pilot application."
 }
+variable "expires_at" {
+  type        = string
+  description = "UTC seven-day demo expiry. Also enforced before paid work and by the automatic cleanup schedule."
+  validation {
+    condition     = can(timeadd(var.expires_at, "0s"))
+    error_message = "Supply an RFC 3339 UTC expiry timestamp."
+  }
+}
 variable "location" {
   type    = string
   default = "swedencentral"
@@ -30,6 +38,11 @@ variable "bootstrap_only" {
   default     = true
   description = "Deploy the schema job before starting application identities."
 }
+variable "enable_cleanup_probe" {
+  type        = bool
+  default     = false
+  description = "Temporary owned resource-group/Entra deletion proof. Disable after verifying actual deletion."
+}
 variable "model_name" {
   type    = string
   default = "gpt-4.1-mini"
@@ -47,4 +60,13 @@ variable "budget_email" {
   type        = string
   description = "Private operator email for cost alerts. Pass through ignored tfvars or TF_VAR; never commit it."
   sensitive   = true
+}
+variable "data_epoch" {
+  description = "Disposable SQL database and business task-hub generation. Changing it destroys synthetic data/history."
+  type        = string
+  default     = "ledger-v1"
+  validation {
+    condition     = can(regex("^[a-z][a-z0-9-]{2,20}$", var.data_epoch))
+    error_message = "Use an explicit lowercase demo data generation."
+  }
 }

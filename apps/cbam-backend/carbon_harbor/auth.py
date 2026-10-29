@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+import secrets
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime, timedelta
+
+import jwt
+
+from .config import Config
+from .domain import DomainError, require
+
+
+@dataclass(frozen=True)
+class Actor:
+    id: str
+    roles: list[str]
+    kind: str
+
+    def json(self) -> dict:
+        return asdict(self)
+
+
+def authorize(actor: Actor, scope: str, role: str = "operator") -> None:
+    require(
+        f"{scope}.{role}" in actor.roles, "FORBIDDEN", f"The {role} role for this importer is required.", 403
+    )
+
+
+class Auth:
+    def __init__(self, config: Config):
+        self.config, self.key = config, secrets.token_bytes(32)
+        self.jwks = (
+            jwt.PyJWKClient(
+                f"https://login.microsoftonline.com/{config.tenant_id}/discovery/v2.0/keys",
+                cache_keys=True,
+                lifespan=300,
+                timeout=10,
+            )
+            if config.mode == "azure"
+            else None
+        )
+
+    def session(self, role: str, scope: str) -> str:
+        require(self.config.mode == "local", "LOCAL_ONLY", "Synthetic sessions are disabled in Azure.", 403)
+        require(
+            role in ("operator", "finance", "declarant") and scope in ("importer-a", "importer-b"),
+            "INVALID_ROLE",
+            "Unknown synthetic identity.",
+        )
+        roles = [f"{scope}.operator"] + ([f"{scope}.{role}"] if role != "operator" else [])
+        issued = datetime.now(UTC)
+        return jwt.encode(
+            {
+                "roles": roles,
+                "oid": f"synthetic-{scope}-{role}",
+                "iss": "carbon-harbor-local",
+                "aud": "carbon-harbor-local",
+                "iat": issued,
+                "exp": issued + timedelta(hours=1),
+            },
+            self.key,
+            algorithm="HS256",
+        )
+
+    def actor(self, header: str | None) -> Actor:
+        require(
+            header and header.startswith("Bearer "),
+            "UNAUTHENTICATED",
+            "Sign in before accessing importer data.",
+            401,
+        )
+        token = header[7:]
+        try:
+            if self.jwks:
+                payload = jwt.decode(
+                    token,
+                    self.jwks.get_signing_key_from_jwt(token).key,
+                    algorithms=["RS256"],
+                    issuer=f"https://login.microsoftonline.com/{self.config.tenant_id}/v2.0",
+                    audience=self.config.client_id,
+                    options={"require": ["exp", "iat", "iss", "aud", "oid"]},
+                )
+                require(
+                    payload.get("tid") == self.config.tenant_id
+                    and "access_as_user" in payload.get("scp", "").split(),
+                    "INVALID_SCOPE",
+                    "An exact-tenant delegated API access scope is required.",
+                    403,
+                )
+                roles = self.config.permissions.get(payload.get("oid"), [])
+            else:
+                payload = jwt.decode(
+                    token,
+                    self.key,
+                    algorithms=["HS256"],
+                    issuer="carbon-harbor-local",
+                    audience="carbon-harbor-local",
+                    options={"require": ["exp", "iat", "iss", "aud", "oid"]},
+                )
+                roles = payload.get("roles")
+        except jwt.PyJWTError as error:
+            raise DomainError("INVALID_TOKEN", "Token validation failed. Sign in again.", 401) from error
+        require(
+            isinstance(payload.get("oid"), str)
+            and isinstance(roles, list)
+            and roles
+            and all(isinstance(role, str) for role in roles),
+            "INVALID_PRINCIPAL",
+            "The principal is not on the importer role allowlist.",
+            403,
+        )
+        return Actor(
+            payload["oid"],
+            roles,
+            "Entra ID + Terraform application allowlist" if self.jwks else "Synthetic local test identity",
+        )

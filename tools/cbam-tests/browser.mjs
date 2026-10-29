@@ -6,40 +6,42 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-export async function browserJourney(fixtureRoot, destination, runtimeRoot = path.join(root, 'apps', 'cbam-backend')) {
+export async function browserJourney(fixtureRoot, destination, runtimeRoot = path.join(root, 'apps', 'cbam-backend'), { inspect } = {}) {
   await mkdir(destination, { recursive: true });
   const logs = [], errors = [], commands = [];
-  const server = spawn(process.execPath, [path.join(runtimeRoot, 'src', 'main.mjs')], {
-    cwd: root, env: { ...process.env, CBAM_MODE: 'local', CBAM_ROLE: 'api', PORT: '0', CBAM_DB: path.join(destination, 'browser.sqlite') },
+  const backend = path.join(root, 'apps', 'cbam-backend');
+  const executable = path.join(backend, '.venv', process.platform === 'win32' ? 'Scripts' : 'bin', process.platform === 'win32' ? 'python.exe' : 'python');
+  const server = spawn(executable, ['-m', 'carbon_harbor'], {
+    cwd: backend, env: { ...process.env, CBAM_MODE: 'local', CBAM_ROLE: 'api', PORT: '0',
+      CBAM_PUBLIC: path.join(runtimeRoot, 'public'), CBAM_DATA: path.join(destination, 'runtime') },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-  let browser;
+  let browser, page;
   try {
     const address = await new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error('Browser proof API did not start.')), 15000);
+      const timeout = setTimeout(() => reject(new Error('Browser proof API did not start.')), 60000);
       server.on('error', reject);
       server.on('exit', code => reject(new Error(`Browser proof API exited ${code}.`)));
-      server.stderr.on('data', data => logs.push(data.toString()));
-      server.stdout.on('data', data => {
+      const output = data => {
         logs.push(data.toString());
-        for (const line of data.toString().trim().split('\n')) {
-          const result = JSON.parse(line);
-          if (result.event === 'ready') { clearTimeout(timeout); resolve(`http://127.0.0.1:${result.port}`); }
-        }
-      });
+        const match = logs.join('').match(/Uvicorn running on http:\/\/127\.0\.0\.1:(\d+)/);
+        if (match) { clearTimeout(timeout); resolve(`http://127.0.0.1:${match[1]}`); }
+      };
+      server.stderr.on('data', output);
+      server.stdout.on('data', output);
     });
     const require = createRequire(path.join(root, 'tools', 'ui-framework-tools', 'package.json'));
     const { chromium } = require('playwright');
     browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     page.on('pageerror', error => errors.push(error.message));
     page.on('response', response => {
       if (response.request().method() === 'POST' && response.url().includes('/api/'))
         commands.push({ route: new URL(response.url()).pathname, status: response.status() });
     });
     await page.goto(address);
-    await page.waitForFunction(() => window.carbonHarborBusiness?.snapshot());
-    const wait = predicate => page.waitForFunction(predicate, null, { timeout: 60000 });
+    await page.waitForFunction(() => window.carbonHarborBusiness?.snapshot(), null, { timeout: 180000 });
+    const wait = predicate => page.waitForFunction(predicate, null, { timeout: 180000 });
     const control = (action, region = '#app') => page.locator(`${region} [data-business="${action}"]`);
     const role = async name => {
       await page.locator('[data-action="account"]').click();
@@ -132,15 +134,32 @@ export async function browserJourney(fixtureRoot, destination, runtimeRoot = pat
     await page.screenshot({ path: path.join(destination, 'repaired-trade.png') });
     assert(commands.some(item => item.route === '/api/declaration/prepare' && item.status === 422));
     assert(commands.some(item => item.route === '/api/declaration/finance' && item.status === 403));
+    const inspection = inspect ? await inspect({ page, commands }) : undefined;
     assert.equal(errors.length, 0, JSON.stringify(errors));
-    const result = { status: 'PASS', commands, errors, humanAcceptance: 'NOT_GRANTED',
+    const result = { status: 'PASS', commands, errors, humanAcceptance: 'NOT_GRANTED', ...(inspection ? { inspection } : {}),
       scope: 'Actual UI demo loading, source upload/download, manual correction, fake verifier, forecast, persistent denied-action feedback, keyboard persona selection with automatic close/focus return, approval progress/read-back/completion, repeat-action prevention and mock receipt.' };
     await writeFile(path.join(destination, 'browser-controls.json'), JSON.stringify(result, null, 2) + '\n');
     return result;
+  } catch (error) {
+    if (page) {
+      await writeFile(path.join(destination, 'browser-failure.json'), JSON.stringify({
+        error: error.message, errors, commands,
+        page: await page.evaluate(() => ({
+          url: location.href, connected: Boolean(document.querySelector('meta[name="cbam-api"]')),
+          loading: document.getElementById('loading')?.textContent,
+          failure: document.getElementById('failure')?.textContent,
+          body: document.body.innerText.slice(0, 6000),
+        })),
+      }, null, 2) + '\n');
+    }
+    throw error;
   } finally {
     if (browser) await browser.close();
+    const stopped = new Promise(resolve => server.exitCode !== null || server.signalCode !== null ? resolve() : server.once('exit', resolve));
     server.kill('SIGTERM');
+    await stopped;
     await writeFile(path.join(destination, 'server.log'), logs.join(''));
+    await writeFile(path.join(destination, 'browser-errors.json'), JSON.stringify(errors, null, 2) + '\n');
   }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

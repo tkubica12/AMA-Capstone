@@ -21,6 +21,7 @@ function harness(t) {
     detail: (title, content) => { details.push({ title, content }); dialog.open = true; },
     state: () => ({ mode: 'work', workspace: 'Declarations' }), select: () => {},
   });
+  t.mock.method(business.commercial, 'read', async () => ({ catalog: null, cases: [], runs: [] }));
   business.config = { mode: 'local' };
   business.role = 'operator';
   business.principal = { id: 'synthetic-importer-a-operator', roles: ['importer-a.operator'] };
@@ -257,6 +258,59 @@ test('a changed draft must be reviewed again before confirming replacement', asy
   business.snapshot.declaration.revision++;
   business.request = async () => assert.fail('A changed review must not be submitted');
   await assert.rejects(() => business.command('prepare-replace'), /reviewed draft changed/);
+});
+
+test('opening customs review releases the command guard without a refresh before an immediate save', async t => {
+  const { business, details, dialog } = harness(t);
+  business.snapshot = draftSnapshot();
+  const item = business.snapshot.shipments[0];
+  item.revision = 9;
+  item.shipment.mass = '5200';
+  item.shipment.customs = { mass: '5100', massUnit: 't', revision: 1 };
+  business.refresh = async () => assert.fail('Opening a read-only review must not refresh.');
+  business.request = async () => assert.fail('Opening a review must not submit anything.');
+  await business.command('customs', 'SHP-026');
+  assert.equal(business.busy, false);
+  assert.match(details[0].content, /5100 t.*5200/);
+  assert.equal(business.customsReview.revision, 9);
+  const getElementById = document.getElementById;
+  t.mock.method(document, 'getElementById', id => id === 'business-customs-mass' ? { value: '5200' } : getElementById(id));
+  let submissions = 0, refreshes = 0;
+  business.request = async (route, value) => {
+    assert.equal(route, '/shipments/SHP-026/customs');
+    assert.deepEqual(value, { revision: 9, customs: {
+      mass: '5200', massUnit: 't', revision: 2, sourceKind: 'Manual synthetic correction',
+    } });
+    submissions++;
+  };
+  business.refresh = async () => { refreshes++; };
+  await business.command('save-customs', 'SHP-026');
+  assert.equal(submissions, 1);
+  assert.equal(refreshes, 1);
+  assert.equal(business.busy, false);
+  assert.equal(dialog.open, false);
+});
+
+test('trace, retained source and evidence export do not keep the command guard for an unrelated refresh', async t => {
+  const { business, details } = harness(t);
+  business.snapshot = draftSnapshot();
+  business.snapshot.shipments[0].document.name = 'retained.pdf';
+  business.refresh = async () => assert.fail('Reading a retained artifact must not refresh business state.');
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  t.mock.method(URL, 'createObjectURL', () => 'blob:retained-artifact');
+  const revoke = t.mock.method(URL, 'revokeObjectURL', () => {});
+  const requests = [];
+  business.request = async route => { requests.push(route); return route.endsWith('/source') ? new Blob(['retained']) : { retained: true }; };
+  for (const action of ['trace', 'source', 'export']) {
+    await business.command(action, 'SHP-026');
+    assert.equal(business.busy, false);
+  }
+  assert.deepEqual(requests, ['/shipments/SHP-026/trace', '/shipments/SHP-026/source', '/evidence-pack']);
+  assert.match(details[0].content, /retained/);
+  assert.match(details[1].content, /download="retained.pdf"/);
+  assert.match(details[2].content, /download="synthetic-evidence-pack.json"/);
+  t.mock.timers.tick(60000);
+  assert.equal(revoke.mock.callCount(), 2);
 });
 
 test('changed inputs cannot keep showing current approvals or enable dependent actions', t => {

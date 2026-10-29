@@ -2,22 +2,20 @@
 
 Local knowledge base and capstone workspace.
 
-## Solution design
+## Carbon Harbor
 
-[Carbon Harbor: one goal, two business views](docs/solution-design/carbon-harbor-design.standalone.html)
-is the English, offline-readable design note for the event-driven CBAM pilot.
-It defines one end-to-end Goal Card, a single-runner handoff, synthetic
-data and acceptance cases, and the boundary between decision insights and
-predictive ML. The [editable HTML source](docs/solution-design/carbon-harbor-design.html)
-uses the shared runtime in `docs\solution-design\assets`.
-The [implementation and operating guide](docs/cbam/README.md) covers the
-persistent backend, optional UI integration, synthetic fixtures and verification.
-[Deployment and destruction](docs/cbam/deployment.md) use Terraform for all-new
-Azure resources, including Foundry and its pinned model.
-[Implementation evidence](docs/cbam/verification.md) records the actual cloud
-journey, synthetic holdout, qualified load results and acceptance boundaries.
-This is a synthetic technical pilot, not production legal certification or
-human acceptance; the load-run cap overrun is explicit rather than claimed PASS.
+[Architecture](ARCHITECTURE.md): an event-sourced business process manager outside,
+managed Durable Task Python execution inside. The compliance journey and adaptive
+commercial investigation share deterministic financial tools, retained evidence
+and explicit human authority. All production backend functionality is Python;
+the browser, 3D rendering and build/browser tools use JavaScript.
+
+[Run and demonstrate](docs/cbam/README.md),
+[deploy and recover](docs/cbam/deployment.md), and
+[actual verification status](docs/cbam/verification.md).
+Architecture Decision Records are linked from the architecture document.
+This is a synthetic technical pilot, not production legal certification,
+real purchase/filing, demonstrated customer ROI or human acceptance.
 
 ## Behind the Build
 

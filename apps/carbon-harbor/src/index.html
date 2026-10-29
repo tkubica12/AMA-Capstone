@@ -7,6 +7,7 @@
   <title>Carbon Harbor | Evidence into control</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 5 44 16 24 27 4 16Z M4 25 24 36 44 25 M4 34 24 45 44 34' fill='none' stroke='%23D99858' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./presentation.css">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -15,7 +16,7 @@
     <header id="header">
       <a class="brand" href="#" aria-label="Carbon Harbor home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 15 24 26 4 15Z M4 24 24 35 44 24 M4 33 24 44 44 33"/></svg><span>CARBON HARBOR<small>Evidence into control</small></span></a>
       <span class="demo-label">Synthetic demo</span>
-      <div class="segmented"><button data-action="work" aria-pressed="true">Work</button><button data-action="story">Story</button></div>
+      <div class="segmented"><button data-action="work" aria-pressed="true">Work</button><button data-action="story" aria-pressed="false">Present</button></div>
       <div class="scope"><small>Portfolio</small>Cement &amp; nitrogen fertilisers</div>
       <div class="scope"><small>Importer</small>Demo Iberia Imports</div>
       <div class="scope"><small>Period</small>Annual 2026 / Q2 internal close</div>
@@ -24,7 +25,9 @@
       <label class="view-picker"><span class="sr-only">Reference view</span><select id="view-select" aria-label="Reference view"></select></label>
       <button class="quiet" data-action="motion" aria-pressed="false" title="Toggle reduced motion">Reduce motion</button>
     </header>
+    <aside id="presentation-guide" aria-label="Guided live presentation" hidden></aside>
     <main id="main">
+      <div id="presentation-backdrop-caption" hidden></div>
       <div id="loading" role="status">Preparing the illustrative regional atlas...</div>
       <div id="spatial"><canvas id="world" aria-label="Interactive regional atlas: drag to orbit, right drag to pan, wheel to zoom" tabindex="0"></canvas><div id="map-labels"><svg id="label-leaders" aria-hidden="true"></svg></div><output id="simulation-progress" aria-label="Illustrative route progress" hidden></output><div class="map-caption">Illustrative relief &amp; port models <span>Natural Earth / <a href="./data/elevation-regional-source.json" target="_blank" rel="noopener">elevation: Mapzen / NOAA / USGS</a> / canal width schematic</span></div></div>
       <nav id="navigation" aria-label="Workspaces"></nav>

@@ -18,9 +18,51 @@ node apps\carbon-harbor\scripts\serve.mjs
 
 Open the loopback URL printed by the server. Drag the atlas to orbit, right-drag to
 pan and scroll to zoom. The entity register provides keyboard-equivalent selection.
-Workspaces without geographic content hide the atlas. Story provides five shared
-CEO/CFO/CTO chapters, context inspection and restoration of the previous work state.
-Arrow keys navigate Story; Space pauses and Escape exits. Reduced motion disables
+Workspaces without geographic content hide the atlas. **Present** opens the local
+integrated presentation: business opening, guided real workspaces, logical
+architecture, brief Azure mapping and a closing decision. The working narrative is
+in `docs\cbam\presentation-story.md`. PageDown/PageUp navigate; narrative scenes also
+support arrow keys. Use **Skip live step** explicitly when a required capability,
+record or authority is unavailable. **Show next action** highlights/focuses a real
+control but never clicks it. Escape exits and restores the original view, selection
+and camera without restoring old authentication or changing persisted data.
+The commercial workspace is integrated when served by the Python backend.
+The view-only framework explicitly reports that backend as unavailable.
+The current Azure deployment includes these presentation assets; guided navigation
+remains read-only and never starts an investigation or supplies missing evidence.
+Narrative and technical scenes retain the actual WebGL map with different
+model-bounds-framed ports/ships and a cinematic 96-second camera cycle: a bounded
+31.5-degree arc to either side, elevation travel and up to 16% zoom-out. Continuous
+travel is one third slower than the earlier 64-second cycle; dynamic scene
+transitions keep their existing timing. **Pause 3D**,
+global **Reduce motion** and the system preference freeze movement; dialogs,
+pending actions and hidden tabs also suspend it. It is illustrative geometry,
+not live tracking. Presenter-only notes are not rendered. Presentation terrain uses
+a small raster depth bias against shoreline flicker, without moving land, water or
+vessel geometry. The shadow projection stays fixed for each scene instead of
+rescaling with the orbit/zoom; ordinary work rendering is unchanged.
+Four connected vector diagrams explain components, event
+persistence/recovery, the bounded agent and Azure deployment, including benefits
+and limitations. Regenerate matching SVG and editable Excalidraw files in
+`docs\cbam\diagrams` with `node apps\carbon-harbor\scripts\presentation-diagrams.mjs`.
+
+Focused presentation checks use the existing Node runner:
+`node --test apps\carbon-harbor\tests\presentation.test.mjs apps\carbon-harbor\tests\business.test.mjs apps\carbon-harbor\tests\model.test.mjs`.
+The browser check is
+`node apps\carbon-harbor\scripts\presentation-check.mjs "<absolute fixture root>" "<new absolute output directory>" "<absolute isolated presentation-* runtime>"`.
+Stage only a copy of the freshly built `apps\cbam-backend\public` folder under
+that runtime's `public` directory. The check launches the repository's Python
+backend and requires an authenticated, isolated integration Durable task hub.
+The check creates its own database, runs the synthetic business journey, then
+checks guidance, retained source/trace/receipt, no navigation writes, original
+work-context restoration, cinematic camera travel, fixed shadow projection,
+pixel-identical paused frames across refreshes, absent presenter notes, diagram
+text bounds and all 27 scenes at three viewport sizes. Never pass the accepted demo
+runtime; this is local evidence, not cloud verification or owner acceptance.
+
+The twenty canonical reference views retain the original five view-only Story
+chapters, context inspection and work-state restoration. Arrow keys navigate that
+reference Story; Space pauses and Escape exits. Reduced motion disables
 camera travel and illustrative route movement.
 Shipment cards, selected ship/port inspectors and the installation close-up render
 real geometry with a bounded camera orbit and subtle zoom out/in. Redundant

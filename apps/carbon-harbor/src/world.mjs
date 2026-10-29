@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Line2 } from './vendor/lines/Line2.js';
 import { LineGeometry } from './vendor/lines/LineGeometry.js';
 import { LineMaterial } from './vendor/lines/LineMaterial.js';
-import { interpolatePose } from './motion.mjs';
+import { interpolatePose, presentationCameraPose } from './motion.mjs';
 import { portPlacement } from './spatial-geometry.mjs';
 import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_BEVEL, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, vesselWorkingFrame, vesselOutline, vesselProfileForShipment, vesselProfileForPort, vesselProfileContract } from './vessel-contract.mjs';
 import { entityContext } from './model.mjs';
@@ -443,8 +443,8 @@ export function studioEnvironment(renderer) {
 }
 
 export class SpatialViewport {
-  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion }, waterways, terrainDetail = null) {
-    this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion };
+  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false }, waterways, terrainDetail = null) {
+    this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused };
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color('#0a2639');
     // Restrained maritime aerial perspective: distant relief softens toward a pale haze.
     this.scene.fog = new THREE.Fog('#3c5262', 95, 255);
@@ -559,6 +559,7 @@ export class SpatialViewport {
       this.metrics.inputs.push({ type: 'wheel', delta: event.deltaY, at: performance.now() }); this.invalidate();
     }, { passive: false });
     this.resizeObserver = new ResizeObserver(() => this.resize()); this.resizeObserver.observe(canvas.parentElement);
+    this.listen(document, 'visibilitychange', () => { this.lastRAF = null; this.invalidate(); });
     this.resize(); this.invalidate();
   }
   listen(target, name, callback, options) {
@@ -570,6 +571,28 @@ export class SpatialViewport {
     if (this.viewportSize?.width === width && this.viewportSize.height === height) return;
     this.viewportSize = { width, height };
     this.renderer.setSize(width, height, false); this.camera.aspect = width / height; this.camera.updateProjectionMatrix(); this.invalidate();
+    this.presentationFraming();
+  }
+  presentationFraming() {
+    if (this.flight && this.viewportSize) {
+      const { width, height } = this.viewportSize;
+      this.camera.setViewOffset(width, height, width > 700 ? -width * .23 : 0, 0, width, height);
+    } else this.camera.clearViewOffset();
+  }
+  setPresentationFlight(profile) {
+    if (profile?.id === this.flight?.id) return;
+    this.flight = profile ? { ...profile, elapsed: 0 } : null;
+    this.metrics.presentationShadow = null;
+    // Separate near-sea-level land from water without changing either geometry.
+    this.land.traverse(object => {
+      if (!object.isMesh) return;
+      object.material.polygonOffset = Boolean(profile);
+      object.material.polygonOffsetFactor = profile ? -1 : 0;
+      object.material.polygonOffsetUnits = profile ? -1 : 0;
+    });
+    this.lastRAF = null; this.presentationFraming();
+    if (profile) this.setPose(profile.pose, !this.callbacks.reducedMotion() && !this.callbacks.presentationPaused());
+    else this.invalidate();
   }
   pose() { return { position: this.camera.position.toArray(), target: this.target.toArray(), zoom: this.camera.zoom }; }
   interrupt(event) {
@@ -582,6 +605,12 @@ export class SpatialViewport {
     const port = this.ports.find(item => item.userData.entityId === id);
     if (!port) throw new Error(`Unknown spatial port ${id}`);
     return port.localToWorld(new THREE.Vector3(...local)).toArray();
+  }
+  portViewAnchor(id) {
+    const index = this.source.ports.findIndex(port => port.id === id);
+    if (index < 0) throw new Error(`Unknown spatial port ${id}`);
+    const sphere = this.portBounds[index].getBoundingSphere(new THREE.Sphere());
+    return { target: sphere.center.toArray(), radius: sphere.radius };
   }
   projectBounds(bounds) {
     const points = [];
@@ -680,9 +709,13 @@ export class SpatialViewport {
   }
   render(now) {
     this.raf = null; this.metrics.rafActive = false;
-    if (this.disposed || !this.visible) return;
-    if (this.lastRAF && !this.paused && !this.callbacks.reducedMotion()) this.time += Math.min((now - this.lastRAF) / 1000, .1);
+    if (this.disposed || !this.visible || document.hidden) { this.lastRAF = null; return; }
+    const flying = this.flight && !this.callbacks.presentationPaused() && !this.callbacks.reducedMotion();
+    if (flying && this.lastFlightRender != null && now - this.lastFlightRender < 1000 / 30 - 1) { this.invalidate(); return; }
+    const delta = this.lastRAF ? Math.min((now - this.lastRAF) / 1000, .1) : 0;
+    if (!this.flight && !this.paused && !this.callbacks.reducedMotion()) this.time += delta;
     this.lastRAF = now;
+    if (this.flight) this.lastFlightRender = now;
     if (this.transition) {
       const elapsed = now - this.transition.started, pose = interpolatePose(this.transition.from, this.transition.to, elapsed / 900);
       this.camera.position.fromArray(pose.position); this.target.fromArray(pose.target); this.camera.zoom = pose.zoom;
@@ -691,19 +724,33 @@ export class SpatialViewport {
         this.metrics.transitions.push({ duration: elapsed, frames: this.metrics.renderCount - this.transition.renders + 1 });
         this.transition = null;
       }
+    } else if (flying) {
+      this.flight.elapsed += delta;
+      const pose = presentationCameraPose(this.flight.pose, this.flight.elapsed);
+      this.camera.position.fromArray(pose.position); this.target.fromArray(pose.target); this.camera.zoom = pose.zoom;
+      this.camera.lookAt(this.target); this.camera.updateProjectionMatrix(); this.callbacks.cameraChanged(pose);
     }
     this.updatePortDetail();
-    this.sea.userData.time.value = this.time;
+    this.sea.userData.time.value = this.time + (this.flight?.elapsed ?? 0);
     if (this.ship.visible) {
       const curve = this.simulationCurve, progress = this.time / 22 % 1;
       this.ship.position.copy(curve.getPoint(progress)).setY(WATER_LEVEL - VESSEL_DRAFT * this.ship.scale.y);
       this.ship.rotation.y = Math.atan2(curve.getTangent(progress).x, curve.getTangent(progress).z);
     }
-    const shadowRange = THREE.MathUtils.clamp(this.camera.position.distanceTo(this.target) / this.camera.zoom * .7, 8, 80);
-    this.sun.target.position.copy(this.target);
-    this.sun.position.copy(this.target).addScaledVector(this.sunDirection, 110);
+    // Camera travel must not move shadow texels over an otherwise static scene.
+    const shadowPose = this.flight?.pose ?? this.pose();
+    const shadowDistance = this.flight
+      ? vector(shadowPose.position).distanceTo(vector(shadowPose.target)) / shadowPose.zoom
+      : this.camera.position.distanceTo(this.target) / this.camera.zoom;
+    const shadowRange = THREE.MathUtils.clamp(shadowDistance * .7, 8, 80);
+    this.sun.target.position.fromArray(shadowPose.target);
+    this.sun.position.copy(this.sun.target.position).addScaledVector(this.sunDirection, 110);
     Object.assign(this.sun.shadow.camera, { left: -shadowRange, right: shadowRange, top: shadowRange, bottom: -shadowRange, far: 230 });
     this.sun.shadow.camera.updateProjectionMatrix();
+    this.metrics.presentationShadow = this.flight ? { frame: {
+      projection: this.sun.shadow.camera.projectionMatrix.toArray(), target: this.sun.target.position.toArray(),
+      light: this.sun.position.toArray(),
+    }, terrainDepthBias: this.land.children[0].material.polygonOffset } : null;
     const start = performance.now(); this.renderer.render(this.scene, this.camera);
     this.metrics.renderCount++; this.metrics.renders.push({ at: now, duration: performance.now() - start, triangles: this.renderer.info.render.triangles });
     if (this.lastRender) this.metrics.intervals.push(now - this.lastRender);
@@ -712,7 +759,7 @@ export class SpatialViewport {
     if (this.metrics.intervals.length > 20000) this.metrics.intervals.shift();
     this.callbacks.labelsChanged(this.source.ports.map((port, index) => ({ ...this.project(this.portAnchor(port.id)), bounds: this.projectBounds(this.portBounds[index]), id: port.id, name: port.name })),
       this.ship.visible ? { progress: this.time / 22 % 1, elapsed: this.time % 22, loopIndex: Math.floor(this.time / 22), marker: { ...this.project(this.ship.position.toArray()), bounds: this.projectBounds(new THREE.Box3().setFromObject(this.ship)) } } : null);
-    if (this.transition || (!this.paused && !this.callbacks.reducedMotion())) this.invalidate();
+    if (this.transition || flying || (!this.flight && !this.paused && !this.callbacks.reducedMotion())) this.invalidate();
   }
   pause() { this.paused = true; this.transition = null; this.lastRAF = null; this.invalidate(); }
   dispose() {

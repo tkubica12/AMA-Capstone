@@ -1,4 +1,18 @@
 export const eased = t => t * t * (3 - 2 * t);
+export function presentationCameraPose(base, time) {
+  if (!Number.isFinite(time) || time < 0) throw new RangeError('Presentation camera time must be finite and nonnegative');
+  const [x, y, z] = base.position.map((value, index) => value - base.target[index]);
+  const phase = time * Math.PI * 2 / 96, angle = Math.sin(phase) * .55;
+  return {
+    position: [
+      base.target[0] + x * Math.cos(angle) + z * Math.sin(angle),
+      base.target[1] + y * (1 + Math.sin(phase) * .14),
+      base.target[2] + z * Math.cos(angle) - x * Math.sin(angle),
+    ],
+    target: [...base.target],
+    zoom: base.zoom * (1 - .08 * (1 - Math.cos(phase))),
+  };
+}
 export function previewCameraMotion(time, harbor = false, baseTheta = harbor ? -.55 : -.9) {
   if (!Number.isFinite(time) || time < 0) throw new RangeError('Preview camera time must be finite and nonnegative');
   if (!Number.isFinite(baseTheta) || Math.abs(baseTheta) > Math.PI) throw new RangeError('Preview camera base angle must be finite and within one turn');

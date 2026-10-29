@@ -1,4 +1,5 @@
 import { escape } from './views.mjs';
+import { CommercialWorkspace } from './commercial.mjs';
 
 const button = (title, action, id = '', disabled = false) => `<button data-business="${action}" data-business-id="${escape(id)}"${disabled ? ' disabled' : ''}>${title}</button>`;
 const amount = value => value == null ? 'Unknown' : `EUR ${Number(value).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -35,6 +36,7 @@ const filingFeedback = receipt => ({ kind: 'success', action: 'file', title: 'Mo
 export class Business {
   constructor({ render, notify, detail, state, select }) {
     Object.assign(this, { render, notify, detail, state, select, importer: 'importer-a', selected: null, snapshot: null, token: null, principal: null, busy: false, refreshGeneration: 0 });
+    this.commercial = new CommercialWorkspace(this);
     this.onClick = event => {
       const control = event.target.closest('[data-business]');
       if (!control || control.disabled) return;
@@ -49,7 +51,7 @@ export class Business {
     });
     if (!response.ok) {
       const error = await response.json();
-      if (response.status === 401 && token === this.token) { this.token = null; this.principal = null; this.role = null; this.snapshot = null; this.identity = null; sessionStorage.removeItem('cbam-session'); }
+      if (response.status === 401 && token === this.token) { this.token = null; this.principal = null; this.role = null; this.snapshot = null; this.identity = null; this.commercial.snapshot = null; this.commercial.orderDraft = null; this.commercial.sourceReview = null; sessionStorage.removeItem('cbam-session'); }
       throw new Error(`${error.code}: ${error.message}`);
     }
     return raw ? response.blob() : response.json();
@@ -86,27 +88,31 @@ export class Business {
       if (this.token) { this.principal = await this.request('/me'); await this.refresh(); }
     }
     document.getElementById('app').addEventListener('click', this.onClick);
+    document.getElementById('app').addEventListener('input', this.commercial.onInput);
     this.timer = setInterval(() => { if (this.token && !this.busy) this.refresh().catch(error => this.fail(error)); }, 2000);
     this.render();
   }
-  dispose() { clearInterval(this.timer); document.getElementById('app').removeEventListener('click', this.onClick); }
+  dispose() { clearInterval(this.timer); document.getElementById('app').removeEventListener('click', this.onClick); document.getElementById('app').removeEventListener('input', this.commercial.onInput); }
   async localRole(role) {
     if (this.config?.mode !== 'local') throw new Error('Demo people are available only in local mode. Entra permissions cannot be selected.');
     if (!demoPeople.some(person => person.role === role)) throw new Error('Unknown demo person. Choose Operations, Finance or Declarant.');
     const result = await this.request('/local-session', { role, importer: this.importer });
     const principal = await this.request('/me', undefined, false, result.token);
-    const snapshot = await this.request('/portfolio', undefined, false, result.token);
+    const [snapshot, commercial] = await Promise.all([
+      this.request('/portfolio', undefined, false, result.token), this.commercial.read(result.token),
+    ]);
     this.refreshGeneration++;
-    this.token = result.token; this.principal = principal; this.role = role; this.applySnapshot(snapshot);
+    this.token = result.token; this.principal = principal; this.role = role; this.commercial.snapshot = commercial; this.applySnapshot(snapshot);
   }
   async refresh() {
     const generation = ++this.refreshGeneration;
-    const snapshot = await this.request('/portfolio');
+    const [snapshot, commercial] = await Promise.all([this.request('/portfolio'), this.commercial.read()]);
     if (generation !== this.refreshGeneration) return;
+    this.commercial.snapshot = commercial;
     this.applySnapshot(snapshot);
   }
   applySnapshot(snapshot) {
-    const identity = JSON.stringify([snapshot.shipments, snapshot.declaration, snapshot.ruleset]);
+    const identity = JSON.stringify([snapshot.shipments, snapshot.declaration, snapshot.ruleset, this.commercial.snapshot]);
     if (identity !== this.identity) {
       this.snapshot = snapshot; this.identity = identity;
       if (this.feedback?.action === 'file' && this.feedback.kind === 'success' && this.declarationReview().filed) {
@@ -240,10 +246,11 @@ export class Business {
   context(state) {
     if (state.mode === 'story') return null;
     const item = this.item(state);
-    return `<span class="context-label">Pilot</span><span class="context-note">${escape(this.snapshot?.importer ?? 'Sign-in required')} / ${escape(this.snapshot?.ruleset ?? 'No rules')} / ${escape(this.snapshot?.snapshotCutoff ?? 'Not loaded')}<br>${escape(item?.shipment.id ?? 'No import selected')}: ${escape(item?.status ?? 'Empty')} / ${escape(this.snapshot?.declaration?.status ?? 'No annual draft')} / no real purchase or filing.</span><div class="timeline-buttons"><button data-action="story">View-only Story</button><button data-action="motion">Reduce motion</button></div>`;
+    return `<span class="context-label">Pilot</span><span class="context-note">${escape(this.snapshot?.importer ?? 'Sign-in required')} / ${escape(this.snapshot?.ruleset ?? 'No rules')} / ${escape(this.snapshot?.snapshotCutoff ?? 'Not loaded')}<br>${escape(item?.shipment.id ?? 'No import selected')}: ${escape(item?.status ?? 'Empty')} / ${escape(this.snapshot?.declaration?.status ?? 'No annual draft')} / no real purchase or filing.</span><div class="timeline-buttons"><button data-action="story">Present</button><button data-action="motion">Reduce motion</button></div>`;
   }
   workspace(state) {
     if (state.mode === 'story') return null;
+    if (state.workspace === 'Commercial') return this.commercial.panel();
     const snapshot = this.snapshot, item = this.item(state), insights = snapshot?.insights;
     if (['World', 'Shipments', 'Installations'].includes(state.workspace)) return `<div class="floating-summary">${this.feedbackPanel()}<div class="eyebrow">Connected synthetic pilot</div><h2>Movement and money</h2><p>${snapshot?.shipments.length ?? 0} persisted imports / ${escape(snapshot?.shipments.filter(item => item.status === 'Ready').length ?? 0)} ready.</p><p>CBAM scenario: ${escape(amount(insights?.exposure.totalEUR))}</p><p class="qualifier">No AIS. Planned movement is separate from compliance. Additional imports have no fabricated geometry.</p></div>`;
     let body = '';
@@ -262,6 +269,7 @@ export class Business {
   async command(action, id) {
     if (this.state().mode === 'story') throw new Error('Story is view-only. Return to Work for business commands.');
     if (this.busy) throw new Error('A command is already in progress.');
+    const commercialInput = action.startsWith('commercial-') ? this.commercial.capture(action.slice(11)) : null;
     this.busy = true; this.error = null; this.refreshGeneration++;
     this.notify('');
     const messages = actionFeedback[action];
@@ -269,6 +277,7 @@ export class Business {
     let accepted = false;
     this.render();
     try {
+      if (action.startsWith('commercial-')) return await this.commercial.command(action.slice(11), id, commercialInput);
       if (action === 'select') { this.selected = id; document.getElementById('detail').close(); this.select(id); return; }
       if (action === 'login') return await this.login();
       if (action === 'account') return this.showAccount();
@@ -305,17 +314,22 @@ export class Business {
         else if (action === 'customs') {
           this.customsReview = { id, revision: item.revision, customs: structuredClone(item.shipment.customs) };
           this.detail('Customs correction / explicit manual synthetic input', `<p>Compare the original customs mass ${escape(item.shipment.customs.mass)} ${escape(item.shipment.customs.massUnit)} with supplier mass ${escape(item.shipment.mass)} ${escape(item.shipment.massUnit)}. This action records a manual correction, not an ERP synchronization.</p><label>Reviewed customs mass<input id="business-customs-mass" value="${escape(item.shipment.customs.mass)}"></label>${button('Record reviewed correction', 'save-customs', id)}`);
+          return;
         } else if (action === 'save-customs') {
           if (this.customsReview?.id !== id) throw new Error('Open a revision-bound customs review first.');
           await this.request(`/shipments/${id}/customs`, { revision: this.customsReview.revision, customs: { ...this.customsReview.customs, mass: document.getElementById('business-customs-mass').value,
             revision: this.customsReview.customs.revision + 1, sourceKind: 'Manual synthetic correction' } }); document.getElementById('detail').close();
-        } else if (action === 'trace') this.detail(`${escape(id)} / append-only event history`, `<pre class="trace-code">${escape(JSON.stringify(await this.request(`/shipments/${id}/trace`), null, 2))}</pre>`);
+        } else if (action === 'trace') {
+          this.detail(`${escape(id)} / append-only event history`, `<pre class="trace-code">${escape(JSON.stringify(await this.request(`/shipments/${id}/trace`), null, 2))}</pre>`);
+          return;
+        }
         else if (action === 'source' || action === 'export') {
           const value = await this.request(action === 'source' ? `/shipments/${id}/source` : '/evidence-pack', undefined, action === 'source');
           const blob = action === 'source' ? value : new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           this.detail('Authorized retained artifact', `<p><a href="${url}" download="${escape(action === 'source' ? item.document.name : 'synthetic-evidence-pack.json')}">Download retained ${action === 'source' ? 'original' : 'evidence pack'}</a></p><p>No source values were replaced by a generated preview.</p>`);
           setTimeout(() => URL.revokeObjectURL(url), 60000);
+          return;
         } else if (action === 'prepare' && declaration?.artifact) {
           this.replacementReview = { digest: declaration.artifact.digest, revision: declaration.revision };
           this.feedback = null;

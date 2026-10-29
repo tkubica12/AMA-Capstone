@@ -100,3 +100,12 @@ table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.6}th{text
 @media(max-width:900px){.declaration-steps{grid-template-columns:1fr}.declaration-summary{padding:16px;flex-direction:column;align-items:flex-start}.declaration-summary h3{font-size:20px}}
 @media(min-width:701px) and (max-width:1500px){#header:has(.account-trigger) .scope{display:none}}
 @media(max-width:700px){.demo-people{grid-template-columns:1fr}.demo-person{display:grid;grid-template-columns:36px minmax(0,1fr);padding:14px}.demo-person-state{grid-column:2;justify-self:start}.demo-person .demo-avatar{grid-row:1/3}dialog:has(#business-account){padding:24px}.account-chevron{display:none}}
+#app[data-workspace=Commercial] #inspector{display:none}
+#app[data-workspace=Commercial] #workspace{right:24px}
+#app[data-workspace=Commercial] .card{margin-bottom:20px;overflow-wrap:anywhere}
+#app[data-workspace=Commercial] .card button{margin:6px 8px 6px 0}
+#app[data-workspace=Commercial] label{display:flex;flex-direction:column;gap:7px;margin:12px 0;color:var(--muted);font-size:13px}
+.commercial-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.commercial-form input{width:100%;min-width:0;color:var(--text)}
+.commercial-offer{border-top:1px solid var(--line);padding:16px 0}
+@media(max-width:700px){.commercial-form{grid-template-columns:1fr}}

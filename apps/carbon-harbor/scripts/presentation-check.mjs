@@ -1,0 +1,240 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { writeFile } from 'node:fs/promises';
+import { browserJourney } from '../../../tools/cbam-tests/browser.mjs';
+import { PRESENTATION_SCENES } from '../src/presentation.mjs';
+import { PRESENTATION_ARCHITECTURE } from '../src/presentation-architecture.mjs';
+import { decodePng } from './png.mjs';
+
+const fixtureRoot = process.argv[2], destination = process.argv[3], runtimeRoot = process.argv[4];
+if (![fixtureRoot, destination, runtimeRoot].every(value => value && path.isAbsolute(value)))
+  throw new Error('Supply absolute fixture, output and isolated runtime directories. Never use the accepted demo runtime.');
+if (!path.basename(runtimeRoot).startsWith('presentation-'))
+  throw new Error('Use a separately staged presentation-* runtime, not the accepted local demo.');
+
+const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { inspect: async ({ page, commands }) => {
+  const select = id => page.locator('[data-presentation-picker]').selectOption(id);
+  const record = () => page.evaluate(() => {
+    const snapshot = window.carbonHarborBusiness.snapshot();
+    return { shipments: snapshot.shipments, declaration: snapshot.declaration, ruleset: snapshot.ruleset };
+  });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForFunction(() => !window.cityFramework.getState().reducedMotion);
+  const original = await page.evaluate(() => window.cityFramework.getState()), before = await record();
+  const postsBefore = commands.length, frames = [], mobilePans = [];
+  await page.locator('#header [data-action="story"]').click();
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'opening');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'economics');
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'opening');
+  assert.equal(await page.locator('[data-presentation-picker] option').count(), PRESENTATION_SCENES.length);
+  await page.waitForFunction(() => {
+    const state = window.cityFramework.getState();
+    return !state.cameraTransition && state.presentationFlight?.elapsed > .3;
+  });
+  const moving = await page.evaluate(() => window.cityFramework.getState());
+  await page.waitForFunction(elapsed => window.cityFramework.getState().presentationFlight.elapsed > elapsed + 5,
+    moving.presentationFlight.elapsed, { timeout: 120000 });
+  const advanced = await page.evaluate(() => window.cityFramework.getState());
+  assert.notDeepEqual(advanced.camera, moving.camera, 'The actual 3D camera must move, not only a status label.');
+  const yaw = state => Math.atan2(state.camera.position[0] - state.camera.target[0], state.camera.position[2] - state.camera.target[2]);
+  const travel = Math.abs(yaw(advanced) - yaw(moving));
+  assert.ok(travel > .16 && travel < .2, 'Five seconds of the presentation clock must cover a noticeable but calmer arc.');
+  assert.deepEqual(advanced.worldMetrics.presentationShadow.frame, moving.worldMetrics.presentationShadow.frame,
+    'Camera orbit/zoom must not crawl the shadow projection across static geometry.');
+  assert.equal(advanced.worldMetrics.presentationShadow.terrainDepthBias, true);
+  assert.ok(advanced.renderCount > moving.renderCount && advanced.triangles > 0);
+  await page.locator('[data-presentation="motion"]').click();
+  const paused = await page.evaluate(() => window.cityFramework.getState());
+  const frozenBytes = await page.locator('#world').screenshot();
+  const frozen = decodePng(frozenBytes);
+  await page.waitForTimeout(2200);
+  assert.deepEqual((await page.evaluate(() => window.cityFramework.getState())).camera, paused.camera);
+  const repeatedBytes = await page.locator('#world').screenshot();
+  await writeFile(path.join(destination, 'paused-before.png'), frozenBytes);
+  await writeFile(path.join(destination, 'paused-after.png'), repeatedBytes);
+  const repeated = decodePng(repeatedBytes);
+  assert.equal(repeated.pixels.length, frozen.pixels.length);
+  let maximumPausedChannelDelta = 0;
+  for (let index = 0; index < frozen.pixels.length; index++)
+    maximumPausedChannelDelta = Math.max(maximumPausedChannelDelta, Math.abs(repeated.pixels[index] - frozen.pixels[index]));
+  // GPU/compositor quantization can differ by one channel level without motion.
+  assert.ok(maximumPausedChannelDelta <= 1,
+    `Paused frames changed beyond one-level quantization: ${maximumPausedChannelDelta}.`);
+  await page.locator('[data-presentation="motion"]').click();
+  await page.waitForFunction(elapsed => window.cityFramework.getState().presentationFlight.elapsed > elapsed, paused.presentationFlight.elapsed);
+  await page.locator('#header [data-action="motion"]').click();
+  const reduced = await page.evaluate(() => window.cityFramework.getState());
+  await page.waitForTimeout(200);
+  assert.deepEqual((await page.evaluate(() => window.cityFramework.getState())).camera, reduced.camera);
+  await page.locator('#header [data-action="motion"]').click();
+  await page.locator('[data-presentation="motion"]').click();
+
+  for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    for (const scene of PRESENTATION_SCENES) {
+      await select(scene.id);
+      assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), scene.id);
+      assert.equal(await page.locator('#presentation-heading').count(), 1);
+      assert.equal(await page.locator('.presentation-notes').count(), 0, 'Presenter-only notes must not appear on slides.');
+      assert.equal(await page.locator('#presentation-heading').isVisible(), true);
+      assert.equal(await page.locator('[data-presentation="exit"]').isVisible(), true);
+      assert.equal(await page.locator('#presentation-guide').isVisible(), scene.kind === 'live');
+      assert.equal(await page.locator('#story').isVisible(), scene.kind !== 'live');
+      assert.equal(await page.locator('[data-presentation-picker]').inputValue(), scene.id);
+      assert.equal(await page.locator('#world').isVisible(), true, `No actual 3D world: ${scene.id}`);
+      const flight = await page.evaluate(() => window.cityFramework.getState().presentationFlight);
+      assert.equal(flight.id, scene.id);
+      if (scene.technical) {
+        assert.equal(await page.locator('[data-architecture] svg').count(), 1);
+        const overflow = await page.locator('[data-architecture] svg').evaluate(svg =>
+          [...svg.querySelectorAll('[data-architecture-node]')].flatMap(node => {
+            const box = node.querySelector('rect').getBBox();
+            return [...node.querySelectorAll('text')].filter(text => {
+              const value = text.getBBox();
+              return value.x < box.x || value.x + value.width > box.x + box.width || value.y + value.height > box.y + box.height;
+            }).map(text => text.textContent);
+          }));
+        assert.deepEqual(overflow, [], 'Diagram text must fit its actual component bounds.');
+      }
+      const bounds = await page.evaluate(() => ({
+        width: innerWidth, scroll: document.documentElement.scrollWidth,
+        heading: document.getElementById('presentation-heading').getBoundingClientRect().toJSON(),
+        footer: document.getElementById('context').getBoundingClientRect().toJSON(),
+      }));
+      assert.ok(bounds.scroll <= bounds.width + 1, `Horizontal page overflow: ${scene.id} / ${JSON.stringify(viewport)}`);
+      assert.ok(bounds.heading.width > 100 && bounds.heading.x >= 0);
+      if (viewport.width > 700) {
+        assert.ok(bounds.heading.bottom <= bounds.footer.top, `Claim is covered by footer: ${scene.id}`);
+        assert.ok(bounds.footer.bottom <= viewport.height + 1, `Footer is clipped: ${scene.id}`);
+        if (scene.technical) {
+          const benefits = await page.locator('.architecture-benefits > div').evaluateAll(elements =>
+            elements.map(element => element.getBoundingClientRect().bottom));
+          assert.ok(benefits.every(bottom => bottom <= bounds.footer.top), `Technical benefits are covered by footer: ${scene.id}`);
+        }
+      }
+      if (scene.workspace === 'Commercial') {
+        assert.ok((await page.locator('#presentation-guide').innerText()).includes('Commercial inputs not loaded'));
+        assert.equal(await page.locator('[data-business="commercial-start"]').count(), 0);
+        assert.equal(await page.locator('[data-presentation="skip"]').isVisible(), true);
+      }
+      if (scene.technical || ['opening', 'economics', 'foundation', 'source', 'funding', 'decision'].includes(scene.id)) {
+        const name = `${scene.id}-${viewport.width}x${viewport.height}.png`;
+        await page.screenshot({ path: path.join(destination, name), fullPage: true });
+        frames.push(name);
+      }
+      if (scene.technical && viewport.width === 390) {
+        const scroller = page.locator('.architecture-scroll');
+        assert.equal(await page.locator('.architecture-pan-hint').isVisible(), true);
+        await scroller.hover();
+        const pan = await scroller.evaluate(element => {
+          const viewport = element.getBoundingClientRect();
+          const rightmost = [...element.querySelectorAll('[data-architecture-node] rect')]
+            .map(node => node.getBoundingClientRect()).sort((a, b) => b.right - a.right)[0];
+          const target = Math.max(0, Math.min(element.scrollWidth - element.clientWidth,
+            element.scrollLeft + rightmost.left - viewport.left - (element.clientWidth - rightmost.width) / 2));
+          return { target, delta: target - element.scrollLeft };
+        });
+        assert.ok(pan.delta > 0, `Mobile diagram must require actual panning: ${scene.id}`);
+        await page.mouse.wheel(pan.delta, 0);
+        await page.waitForFunction(target => {
+          const element = document.querySelector('.architecture-scroll');
+          return Math.abs(element.scrollLeft - target) <= 1;
+        }, pan.target);
+        const bounds = await scroller.evaluate(element => {
+          const viewport = element.getBoundingClientRect();
+          const rightmost = [...element.querySelectorAll('[data-architecture-node] rect')]
+            .map(node => node.getBoundingClientRect()).sort((a, b) => b.right - a.right)[0];
+          return { scrollLeft: element.scrollLeft, viewportLeft: viewport.left, viewportRight: viewport.right,
+            nodeLeft: rightmost.left, nodeRight: rightmost.right };
+        });
+        assert.ok(bounds.nodeLeft >= bounds.viewportLeft - 1 && bounds.nodeRight <= bounds.viewportRight + 1,
+          `Mobile panning cannot reach the last component: ${scene.id} / ${JSON.stringify(bounds)}`);
+        mobilePans.push({ scene: scene.id, ...bounds });
+        const name = `${scene.id}-390x844-panned.png`;
+        await page.screenshot({ path: path.join(destination, name), fullPage: true });
+        frames.push(name);
+      }
+    }
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await select('source');
+  assert.ok((await page.locator('#presentation-guide').innerText()).includes('SHP-034-clean.xlsx'));
+  const sourceBounds = await page.locator('#inspector [data-business="source"]').boundingBox();
+  const inspectorBounds = await page.locator('#inspector').boundingBox();
+  assert.ok(sourceBounds.y >= inspectorBounds.y && sourceBounds.y + sourceBounds.height <= inspectorBounds.y + inspectorBounds.height,
+    'The suggested real control must be visible automatically, not just outlined outside the scroll viewport.');
+  await page.locator('[data-presentation="focus"]').click();
+  assert.equal(await page.locator('#inspector [data-business="source"]').evaluate(element =>
+    element === document.activeElement && element.classList.contains('presentation-target')), true);
+  await page.locator('#inspector [data-business="source"]').click();
+  await page.locator('#detail a[download]').waitFor();
+  assert.equal(await page.locator('#detail a[download]').getAttribute('download'), 'SHP-034-clean.xlsx');
+  const download = page.waitForEvent('download');
+  await page.locator('#detail a[download]').click();
+  assert.equal((await download).suggestedFilename(), 'SHP-034-clean.xlsx');
+  await page.locator('[data-action="close-dialog"]').click();
+  await select('exception');
+  assert.ok((await page.locator('#presentation-guide').innerText()).includes('already Ready'));
+  await page.locator('#inspector [data-business="trace"]').click();
+  await page.locator('#detail').filter({ hasText: 'SHP-034 / append-only event history' }).waitFor();
+  assert.ok((await page.locator('#detail').innerText()).includes('SHP-034'));
+  await page.locator('[data-action="close-dialog"]').click();
+  await select('receipt');
+  assert.ok((await page.locator('#presentation-guide').innerText()).includes('Simulated receipt'));
+  assert.equal(await page.locator('#workspace [data-business="file"]').isDisabled(), true);
+  await page.locator('#workspace [data-business="export"]').click();
+  await page.locator('#detail a[download]').waitFor();
+  assert.equal(await page.locator('#detail a[download]').getAttribute('download'), 'synthetic-evidence-pack.json');
+  await page.locator('[data-action="close-dialog"]').click();
+
+  await select('source');
+  await page.locator('#navigation [data-workspace="Finance"]').click();
+  assert.ok((await page.locator('#presentation-guide').innerText()).includes('Outside the guided view'));
+  await page.locator('[data-presentation="return"]').click();
+  assert.equal((await page.evaluate(() => window.cityFramework.getState())).workspace, 'Evidence');
+  await select('order');
+  await page.keyboard.press('PageDown');
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'order');
+  await page.locator('[data-presentation="skip"]').click();
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'investigation');
+  assert.ok((await page.locator('#context').innerText()).includes('1 skipped'));
+  await select('mechanisms');
+  await page.locator('[data-presentation="exit"]').click();
+  await page.waitForFunction(() => window.cityFramework.getState().worldMetrics.presentationShadow === null);
+  const restored = await page.evaluate(() => window.cityFramework.getState());
+  for (const field of ['workspace', 'viewId', 'selectedId', 'layer', 'mode', 'focus', 'reducedMotion'])
+    assert.deepEqual(restored[field], original[field], `${field} was not restored`);
+  assert.deepEqual(restored.camera, original.camera);
+  assert.equal(restored.presentationFlight, null);
+  assert.equal(restored.worldMetrics.presentationShadow, null);
+  assert.deepEqual(await record(), before, 'Presentation navigation changed persisted business data.');
+  assert.equal(commands.length, postsBefore, 'Guidance issued a mutating API request.');
+  assert.equal(await page.locator('.presentation-target').count(), 0);
+
+  await page.locator('#header [data-action="story"]').click();
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'mechanisms');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), '');
+  await page.locator('#view-select').selectOption('presentation-evidence-journey');
+  assert.equal(await page.locator('#story .source-excerpt').count(), 1, 'Canonical view-only Story was replaced.');
+  assert.equal(await page.locator('[data-presentation-picker]').count(), 0);
+  await page.keyboard.press('Escape');
+  assert.equal((await page.evaluate(() => window.cityFramework.getState())).mode, 'work');
+
+  const proof = { status: 'PASS', scope: 'LOCAL_ONLY', scenes: PRESENTATION_SCENES.length,
+    viewports: ['1920x1080', '1366x768', '390x844'], screenshots: frames,
+    navigationPosts: commands.length - postsBefore, realSourceDownload: true, realTrace: true,
+    currentReceipt: true, automaticVisibleHighlight: true, actual3DFlight: true, cinematicTravel: true,
+    stableShadowProjection: true, pausedPixelsIdentical: maximumPausedChannelDelta === 0,
+    maximumPausedChannelDelta, maximumAllowedPausedChannelDelta: 1, presenterNotesRemoved: true, pauseAndReducedMotion: true,
+    connectedArchitectureDiagrams: Object.keys(PRESENTATION_ARCHITECTURE).length, mobileDiagramPan: true, mobilePans,
+    technicalScenes: PRESENTATION_SCENES.filter(scene => scene.technical).map(scene => scene.id),
+    exactWorkContextRestored: true, commercial: 'INTEGRATED_UNSEEDED_NO_FAKE_RESULT',
+    ownerAcceptance: 'NOT_GRANTED', azureDeployment: 'NOT_PERFORMED' };
+  await writeFile(path.join(destination, 'presentation-proof.json'), JSON.stringify(proof, null, 2) + '\n');
+  return proof;
+} });
+console.log(JSON.stringify(result));

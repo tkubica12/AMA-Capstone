@@ -1,9 +1,10 @@
-*
+**
 !Dockerfile
-!.npmrc
-!package.json
-!package-lock.json
-!src/
-!src/**
+!.dockerignore
+!pyproject.toml
+!uv.lock
+!carbon_harbor/
+!carbon_harbor/**
+carbon_harbor/**/__pycache__/
 !public/
 !public/**

@@ -8,9 +8,10 @@ locals {
     run_id      = var.run_id
     managed_by  = "Terraform"
     data        = "Synthetic only"
-    lifecycle   = "Destroy after verification"
+    expires_at  = var.expires_at
+    lifecycle   = "Seven-day demo; scheduled automatic deletion"
   }
-  roles = toset(["api", "evidence", "calculation", "reporting", "bootstrap"])
+  roles = toset(["api", "business", "execution", "bootstrap", "cleanup", "audit"])
 }
 
 resource "azurerm_resource_group" "pilot" {
@@ -109,7 +110,7 @@ resource "azurerm_mssql_server" "pilot" {
   tags = local.tags
 }
 resource "azurerm_mssql_database" "pilot" {
-  name           = "carbonharbor"
+  name           = "carbonharbor-${var.data_epoch}"
   server_id      = azurerm_mssql_server.pilot.id
   sku_name       = "Basic"
   max_size_gb    = 2
@@ -145,6 +146,17 @@ resource "azapi_resource" "evidence_container" {
   name      = "evidence"
   parent_id = azapi_update_resource.blob_service.id
   body      = { properties = { publicAccess = "None" } }
+}
+resource "azapi_resource" "ledger_container" {
+  type      = "Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01"
+  name      = "ledger-digests"
+  parent_id = azapi_update_resource.blob_service.id
+  body      = { properties = { publicAccess = "None" } }
+}
+resource "azurerm_role_assignment" "ledger_export" {
+  scope                = azapi_resource.ledger_container.id
+  role_definition_name = "Storage Blob Data Contributor"
+  principal_id         = azurerm_user_assigned_identity.app["audit"].principal_id
 }
 
 locals {
@@ -196,7 +208,7 @@ resource "azurerm_servicebus_namespace" "pilot" {
   tags                = local.tags
 }
 resource "azurerm_servicebus_queue" "work" {
-  for_each                                = toset(["evidence", "calculation", "reporting"])
+  for_each                                = toset(["business"])
   name                                    = each.key
   namespace_id                            = azurerm_servicebus_namespace.pilot.id
   requires_duplicate_detection            = true
@@ -206,21 +218,21 @@ resource "azurerm_servicebus_queue" "work" {
   dead_lettering_on_message_expiration    = true
 }
 resource "azurerm_role_assignment" "bus_sender" {
-  for_each             = toset(["api", "evidence", "calculation", "reporting"])
+  for_each             = toset(["api"])
   scope                = azurerm_servicebus_namespace.pilot.id
   role_definition_name = "Azure Service Bus Data Sender"
   principal_id         = azurerm_user_assigned_identity.app[each.key].principal_id
 }
 resource "azurerm_role_assignment" "bus_receiver" {
-  for_each             = toset(["evidence", "calculation", "reporting"])
+  for_each             = toset(["business"])
   scope                = azurerm_servicebus_queue.work[each.key].id
   role_definition_name = "Azure Service Bus Data Receiver"
   principal_id         = azurerm_user_assigned_identity.app[each.key].principal_id
 }
 resource "azurerm_role_assignment" "blob" {
-  for_each             = toset(["api", "evidence", "reporting"])
-  scope                = azapi_resource.storage.id
-  role_definition_name = each.key == "evidence" ? "Storage Blob Data Reader" : "Storage Blob Data Contributor"
+  for_each             = toset(["api", "execution"])
+  scope                = azapi_resource.evidence_container.id
+  role_definition_name = each.key == "execution" ? "Storage Blob Data Reader" : "Storage Blob Data Contributor"
   principal_id         = azurerm_user_assigned_identity.app[each.key].principal_id
 }
 
@@ -243,8 +255,9 @@ resource "azapi_resource" "foundry_project" {
   parent_id = azurerm_cognitive_account.foundry.id
   location  = var.location
   identity { type = "SystemAssigned" }
-  body = { properties = { displayName = "Carbon Harbor", description = "Bounded extraction and grounded explanation; synthetic pilot." } }
-  tags = local.tags
+  body       = { properties = { displayName = "Carbon Harbor", description = "Bounded extraction and grounded explanation; synthetic pilot." } }
+  tags       = local.tags
+  depends_on = [azurerm_cognitive_deployment.extraction]
 }
 resource "azurerm_cognitive_deployment" "extraction" {
   name                   = "evidence"
@@ -257,7 +270,7 @@ resource "azurerm_cognitive_deployment" "extraction" {
   }
   sku {
     name     = "DataZoneStandard"
-    capacity = 10
+    capacity = 100
   }
 }
 resource "azurerm_cognitive_account" "documents" {
@@ -273,19 +286,19 @@ resource "azurerm_cognitive_account" "documents" {
 resource "azurerm_role_assignment" "foundry" {
   scope                = azurerm_cognitive_account.foundry.id
   role_definition_name = "Cognitive Services OpenAI User"
-  principal_id         = azurerm_user_assigned_identity.app["evidence"].principal_id
+  principal_id         = azurerm_user_assigned_identity.app["execution"].principal_id
 }
 resource "azurerm_role_assignment" "documents" {
   scope                = azurerm_cognitive_account.documents.id
   role_definition_name = "Cognitive Services User"
-  principal_id         = azurerm_user_assigned_identity.app["evidence"].principal_id
+  principal_id         = azurerm_user_assigned_identity.app["execution"].principal_id
 }
 
 resource "random_uuid" "scope" {}
 resource "azuread_application" "pilot" {
   display_name     = local.name
   sign_in_audience = "AzureADMyOrg"
-  owners           = [var.operator_object_id]
+  owners           = [var.operator_object_id, azurerm_user_assigned_identity.app["cleanup"].principal_id]
   lifecycle { ignore_changes = [identifier_uris, single_page_application] }
   api {
     requested_access_token_version = 2
@@ -307,7 +320,7 @@ resource "azuread_application_identifier_uri" "pilot" {
 resource "azuread_service_principal" "pilot" {
   client_id                    = azuread_application.pilot.client_id
   app_role_assignment_required = false
-  owners                       = [var.operator_object_id]
+  owners                       = [var.operator_object_id, azurerm_user_assigned_identity.app["cleanup"].principal_id]
 }
 resource "azuread_application_pre_authorized" "cli" {
   application_id       = azuread_application.pilot.id
