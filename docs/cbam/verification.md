@@ -9,9 +9,9 @@ and execution revisions `0000003` healthy; `/data/animals.bin` served with the e
 bytes). Deployed reset check against Azure SQL: `GET /api/demo` 200 (epoch 0), `POST
 /api/demo/reset` 200 (epoch 1, partition `importer-a-e1`, nothing deleted), portfolio 200
 and empty, repeated reset 409 `STALE_EPOCH`; no errors in the logs. The follow-up guide
-wording fix `ca55e40` is local only. A plan from the repo's Terraform would switch off SQL
-express vulnerability assessment, which a governance principal enabled outside Terraform;
-the roll-forward ignored that one setting. The other checks are local.
+wording fix `ca55e40` is local only. SQL express vulnerability assessment, enabled by the
+subscription's security governance, is now declared in Terraform (`3a5187d`); a read-only
+plan of the repo config against the live state reports no changes. The other checks are local.
 
 | Check | Result |
 |---|---|
