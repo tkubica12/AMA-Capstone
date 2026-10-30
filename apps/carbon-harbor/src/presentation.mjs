@@ -348,7 +348,8 @@ const SCENES = {
       '#workspace [data-business="seed"]', 'Load the six demo imports');
     const open = STEPS.loaded({ rows }) ?? processed(rows);
     if (open) return open.status === 'pending' ? wait('AI is reading supplier files', `${rows.filter(processing).length} of ${rows.length} imports are still being extracted and calculated.`) : open;
-    return done(`${figures.extracted} of ${figures.imports} supplier files read and anchored automatically. ${figures.imports - figures.ready} import needs a look: ${GAP}.`);
+    const attention = figures.imports - figures.ready;
+    return done(`${figures.extracted} of ${figures.imports} supplier files read and anchored automatically. ${attention ? `${attention} import${attention === 1 ? ' needs' : 's need'} a look: ${GAP}.` : 'Every import is ready.'}`);
   } },
   gap: { steps: ['loaded'], own: ({ gap }) => {
     if (gap.demoFallback) return fallback([gap]);
