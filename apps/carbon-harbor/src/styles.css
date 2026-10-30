@@ -163,3 +163,11 @@ table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.6}th{text
 .evidence-grid>*,.growth-grid>*{min-width:0}
 .source-lines span{overflow-wrap:anywhere}
 @media(max-width:700px){.growth-totals{grid-template-columns:minmax(0,1fr)}.growth-tools li{grid-template-columns:90px minmax(0,1fr)}.growth-tools li em{display:none}.savings-card .savings-tiles{grid-template-columns:minmax(0,1fr)}}
+/* Guided demo: prepared files, visible fallbacks and fresh start */
+button.fallback{background:#3d2a14;border-color:var(--warning);color:#ffe1bd}
+.demo-fallback{border-color:var(--warning);border-left:4px solid var(--warning)}.demo-fallback h2,.demo-fallback strong{color:#ffd9a8}.demo-fallback p{margin:8px 0 12px;color:var(--muted);font-size:13px}
+.prepared-note{border-left:2px solid var(--warning);padding-left:8px;margin:8px 0}
+.business-feedback-hint{font-size:13px;color:var(--muted);margin-top:4px}
+.other-file{margin:12px 0}.other-file summary{cursor:pointer;color:var(--muted);font-size:13px}.other-file[open] summary{margin-bottom:8px}.other-file label{display:block;margin-bottom:8px}
+.evidence-gap .inspector-actions{margin-top:12px}
+.demo-reset{display:grid;gap:8px;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:7px;background:#0b2436}.demo-reset>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.demo-reset span,.demo-reset small{color:var(--muted);font-size:13px}.demo-reset button{justify-self:start}

@@ -12,10 +12,22 @@ from pathlib import Path
 from typing import Any, TypeVar
 from uuid import uuid4
 
-from .domain import DomainError, canonical, digest, fold, now, require
+from .domain import (
+    IMPORTERS,
+    SYSTEM_SCOPE,
+    DomainError,
+    canonical,
+    digest,
+    fold,
+    importer_of,
+    now,
+    partition_name,
+    require,
+    valid_partition,
+)
 
 T = TypeVar("T")
-SCOPES = ("importer-a", "importer-b")
+SCOPES = IMPORTERS
 DEFINITIONS = {
     "control": "scope VARCHAR(80) NOT NULL PRIMARY KEY, revision INT NOT NULL",
     "streams": "scope VARCHAR(80) NOT NULL,id VARCHAR(160) NOT NULL,revision INT NOT NULL,"
@@ -136,7 +148,9 @@ class Store:
 
     @contextmanager
     def transaction(self, scope: str) -> Iterator[Transaction]:
-        require(scope in SCOPES, "IMPORTER_SCOPE", "Unknown importer scope.", 403)
+        require(
+            scope == SYSTEM_SCOPE or valid_partition(scope), "IMPORTER_SCOPE", "Unknown importer scope.", 403
+        )
         with self.connection() as connection:
             if self.sql:
                 connection.query("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
@@ -187,6 +201,55 @@ class Store:
     def list(self, scope: str, prefix: str = "shipment/") -> list[dict]:
         with self.transaction(scope) as transaction:
             return transaction.list(prefix)
+
+    def epoch(self, importer: str) -> dict:
+        """The importer's current data epoch. Every read and write of business data uses its partition."""
+        require(importer in SCOPES, "IMPORTER_SCOPE", "Unknown importer scope.", 403)
+        state = self.read(SYSTEM_SCOPE, f"epoch/{importer}")
+        if not state:
+            return {"importer": importer, "epoch": 0, "partition": importer, "startedAt": None}
+        return {
+            "importer": importer,
+            "epoch": state["epoch"],
+            "partition": state["partition"],
+            "startedAt": state["at"],
+        }
+
+    def partition(self, importer: str) -> str:
+        return self.epoch(importer)["partition"]
+
+    def reset(self, importer: str, expected: int, actor: str) -> dict:
+        """Start a new empty data epoch. Nothing is deleted; earlier epochs stay in the append-only history."""
+        require(importer in SCOPES, "IMPORTER_SCOPE", "Unknown importer scope.", 403)
+        require(
+            type(expected) is int and expected >= 0,
+            "EPOCH_REQUIRED",
+            "Name the current demo epoch so a repeated click cannot reset twice.",
+        )
+        with self.transaction(SYSTEM_SCOPE) as transaction:
+            current = transaction.get(f"epoch/{importer}")
+            epoch = current.get("epoch", 0)
+            require(
+                epoch == expected,
+                "STALE_EPOCH",
+                "The demo was already started fresh. Reload to see the current empty state.",
+                409,
+            )
+            data = {
+                "importer": importer,
+                "epoch": epoch + 1,
+                "partition": partition_name(importer, epoch + 1),
+                "previousPartition": current.get("partition", importer),
+                "actor": actor,
+                "at": now(),
+                "retention": "Nothing was deleted. Earlier epochs stay in the append-only event history.",
+            }
+            transaction.append(f"epoch/{importer}", "DemoEpochStarted", data, current["revision"])
+        return data
+
+    def demo_faults(self, scope: str) -> list[str]:
+        state = self.read(scope, "demo/faults") if valid_partition(scope) else None
+        return list((state or {}).get("faults", []))
 
     def history(self, scope: str, stream: str) -> list[dict]:
         with self.connection() as connection:
@@ -479,6 +542,16 @@ class Transaction:
             "SELECT revision,body FROM streams WHERE scope=? AND id=?", (self.scope, identifier)
         )
         return {**json.loads(rows[0]["body"]), "revision": rows[0]["revision"]} if rows else {"revision": 0}
+
+    def partition_current(self) -> bool:
+        """Whether this partition is still the importer's live epoch; closed epochs start no new work."""
+        if self.scope == SYSTEM_SCOPE:
+            return True
+        importer = importer_of(self.scope)
+        rows = self.query(
+            "SELECT body FROM streams WHERE scope=? AND id=?", (SYSTEM_SCOPE, f"epoch/{importer}")
+        )
+        return (json.loads(rows[0]["body"])["partition"] if rows else importer) == self.scope
 
     def list(self, prefix: str) -> list[dict]:
         require(

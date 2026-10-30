@@ -1,5 +1,6 @@
 import { escape } from './views.mjs';
 import { eur } from './presentation-figures.mjs';
+import { PREPARED_LABEL, PREPARED_EXPLANATION, fallbackSentence, preparedNote } from './demo-fallback.mjs';
 
 const money = value => value == null ? 'Unknown' : `EUR ${Number(value).toLocaleString('en-GB', { maximumFractionDigits: 0 })}`;
 const compact = value => value == null ? 'Unknown' : eur(Number(value), 2);
@@ -67,7 +68,7 @@ export class GrowthWorkspace {
     const run = this.currentRun(), status = this.signalStatus(run), running = RUNNING.includes(run?.status);
     const header = `<div class="workspace-header"><div class="eyebrow">Growth / bounded AI agent, deterministic numbers</div><h1>Opportunity radar</h1>
       <p>Which market signals can we win profitably, because our supplier evidence is verified?</p></div>${business.feedbackPanel()}`;
-    if (!catalog) return `${header}<section class="card growth-empty"><h2>No market signals loaded</h2><p>Load eight synthetic Iberian tenders, customer requests and sustainability programmes.</p>
+    if (!catalog) return `${header}<section class="card growth-empty"><h2>No market signals loaded</h2><p>Load eight Iberian tenders, customer requests and sustainability programmes.</p>
       ${action('Load market signals', 'seed', '', busy || !commercial, 'primary')}${commercial ? '' : '<p class="qualifier">Requires the Commercial role.</p>'}</section>`;
     const signals = `<section class="card growth-signals"><h2>Market signals <span class="count">${catalog.signals.length}</span></h2>
       <div class="growth-signal-list">${catalog.signals.map(signal => `<article class="growth-signal ${status[signal.id] ?? ''}">
@@ -79,6 +80,8 @@ export class GrowthWorkspace {
     const scan = `<section class="card growth-progress"><div class="growth-scan-head"><h2>AI opportunity scan</h2>
       ${action(run && !running ? 'Run a new scan' : 'Start AI opportunity scan', 'scan', '', busy || running || !commercial, 'primary')}
       ${running ? action('Cancel', 'cancel', run.id, busy) : ''}</div>
+      ${run?.demoFallback ? `<div class="notice demo-fallback"><strong>${escape(fallbackSentence(run.demoFallback))}</strong><p>${escape(PREPARED_EXPLANATION)}</p>${action(PREPARED_LABEL, 'prepared', run.id, busy || !commercial, 'fallback')}</div>` : ''}
+      ${run?.preparedResult ? `<p class="qualifier prepared-note">${escape(preparedNote(run.preparedResult))} Every signal was evaluated by the deterministic tools; no model output was used for this conclusion.</p>` : ''}
       ${run ? this.progress(run) : '<p>The agent lists signals and supply, reads each source, evaluates every compatible match with deterministic tools and concludes. It cannot approve, send or order anything.</p>'}</section>`;
     return header + this.offers() + `<div class="growth-grid">${signals}${scan}</div>` + (run?.artifact ? this.results(run, commercial) : '');
   }
@@ -133,7 +136,7 @@ export class GrowthWorkspace {
       <div class="growth-internal-view"><div class="eyebrow">Internal / never in the offer</div><h3>${escape(offer.internal?.supplier ?? '')}</h3>
       <p>Landed ${compact(offer.internal?.landedCostEUR)}, margin ${compact(offer.internal?.marginEUR)} (${pct(offer.internal?.marginPercent)}), CBAM saved vs default values ${compact(offer.internal?.cbamAdvantageEUR)}.</p>
       <p class="growth-pitch">Agent rationale: ${escape(offer.internal?.agentRationale ?? offer.pitch ?? '')}</p></div></div>
-      <p class="qualifier">${offer.status === 'Approved' ? escape(offer.delivery ?? 'Ready to send; nothing was sent.') : 'Commercial prepares and submits; Finance approves. The demo never sends offers.'}</p></section>`;
+      <p class="qualifier">${offer.status === 'Approved' ? escape(offer.delivery ?? 'Ready to send.') : 'Commercial prepares and submits; Finance approves.'}</p></section>`;
   }
   async command(name, id) {
     const b = this.business, snapshot = this.snapshot;
@@ -149,6 +152,11 @@ export class GrowthWorkspace {
         const result = await b.request('/growth/scan', { key: attempt.key, turnLimit: attempt.turnLimit, catalogRevision: attempt.catalogRevision });
         accepted = true; this.selectedRun = result.id; sessionStorage.removeItem(key);
       } else if (name === 'cancel') { await b.request(`/growth/runs/${id}/cancel`, {}); accepted = true; }
+      else if (name === 'prepared') {
+        const run = snapshot.runs.find(item => item.id === id);
+        if (!run?.demoFallback) throw new Error('FALLBACK_NOT_OFFERED: Nothing to complete. The scan finished or is still running normally.');
+        await b.request(`/growth/runs/${id}/prepared-result`, { revision: run.revision }); accepted = true; this.selectedRun = id;
+      }
       else if (name === 'offer') {
         const [runId, opportunityId] = id.split(':'), run = snapshot.runs.find(item => item.id === runId);
         await b.request('/growth/offers', { runId, opportunityId, digest: run.artifact.digest }); accepted = true;
@@ -161,7 +169,8 @@ export class GrowthWorkspace {
         seed: 'Eight market signals loaded. Supply evidence is read from the compliance portfolio.',
         scan: 'Scan admitted. The agent is investigating; results appear as tools complete.',
         cancel: 'Cancellation recorded.', offer: 'Offer draft prepared from the evaluated opportunity.',
-        submit: 'Offer submitted to Finance for approval of the customer view and margin.', approve: 'Offer approved by Finance. Ready to send; nothing was sent.',
+        prepared: 'Prepared result recorded: every signal was evaluated by the deterministic tools and the conclusion is marked in the trace.',
+        submit: 'Offer submitted to Finance for approval of the customer view and margin.', approve: 'Offer approved by Finance. Ready to send.',
       }[name] };
     } catch (error) {
       if (accepted) throw new Error(`The server accepted the action, but the read-back is unconfirmed. Refresh before retrying. ${error.message}`, { cause: error });

@@ -45,3 +45,15 @@ unlocked Blob container. It cannot write business data. See
 For a destructive synthetic reset, replace the SQL database and business hub
 generation together using Terraform `data_epoch`, bootstrap, then re-enable
 roles. Never truncate events or reuse completed execution identities.
+
+For the guided demo, `POST /api/demo/reset` (operator, `{"epoch": <current>}`)
+starts a new non-destructive **demo data epoch** for the importer instead: all
+business reads and writes, outbox and Durable work, retained documents and mock
+receipts move to a fresh partition (`importer-a-e<n>`), recorded as an
+append-only `DemoEpochStarted` event in the `system` scope. Nothing is deleted
+and ledger digests keep verifying; closed epochs start no new paid work.
+`GET /api/demo` reports the epoch, armed rehearsal faults and fallback timeouts.
+After a failure or timeout only, `POST .../shipments/{id}/prepared-result`,
+`.../declaration/prepared-result` and `.../growth/runs/{id}/prepared-result`
+record the prepared demo fixture's known-good result through the normal domain
+path, marked `prepared-demo-result` (see `carbon_harbor/demo.py`).

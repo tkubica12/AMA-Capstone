@@ -230,3 +230,12 @@
   .presentation-technical #story .architecture-benefits strong{font-size:21px}
   .presentation-technical #story .architecture-benefits span{font-size:18px;line-height:1.4}
 }
+/* Guided demo: one named control per step, outlined and scrolled into view; calm fallback only after failure or timeout */
+.presentation-click{font-size:14px!important;color:var(--text)!important;margin:8px 0 4px!important}.presentation-click strong{color:var(--copper)}
+.presentation-guide-status>button[data-guide-action]{display:block;margin:6px 0 10px;font-size:14px;padding:8px 14px;white-space:normal;text-align:left}
+.presentation-guide-status[data-fallback=true]{border-color:var(--warning)}
+.presentation-guide-status[data-status=pending] strong{color:var(--warning)}
+.presentation-demo-state{margin-top:14px;font-size:15px;color:var(--muted)}
+@keyframes presentation-target-pulse{0%,100%{box-shadow:0 0 0 5px #d9985822}50%{box-shadow:0 0 0 10px #d9985838}}
+.presentation-target{animation:presentation-target-pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.presentation-target{animation:none}}

@@ -72,6 +72,10 @@ export async function browserJourney(fixtureRoot, destination, runtimeRoot = pat
     assert((await page.locator('#business-feedback[role="alert"]').textContent()).includes('NOT_READY:'));
     assert.equal(await page.locator('#inspector').isVisible(), false);
     await page.locator('[data-workspace="Trade"]').click();
+    // Work mode offers the prepared file first; an arbitrary file stays available under "Choose another file...".
+    await page.locator('#inspector [data-business="upload-prepared"]').waitFor();
+    const otherFile = page.locator('#inspector details.other-file');
+    if (!(await otherFile.evaluate(element => element.open))) await otherFile.locator('summary').click();
     await page.locator('#business-upload').setInputFiles(path.join(fixtureRoot, 'SHP-034-clean.xlsx'));
     await control('upload', '#inspector').click();
     await wait(() => window.carbonHarborBusiness.snapshot().shipments.find(item => item.shipment.id === 'SHP-034').reconciliation?.status === 'Exception');
@@ -91,7 +95,7 @@ export async function browserJourney(fixtureRoot, destination, runtimeRoot = pat
     await page.locator('[data-action="close-dialog"]').click();
     await page.locator('[data-workspace="Finance"]').click();
     assert((await page.locator('#workspace').textContent()).includes('Unknown'));
-    assert((await page.locator('#workspace').textContent()).includes('not a prediction'));
+    assert((await page.locator('#workspace').textContent()).includes('Volume sensitivity'));
     await page.locator('[data-workspace="Declarations"]').click();
     await control('prepare', '#workspace').click();
     await wait(() => window.carbonHarborBusiness.snapshot().declaration?.status === 'Draft');
@@ -122,7 +126,7 @@ export async function browserJourney(fixtureRoot, destination, runtimeRoot = pat
     await wait(() => window.carbonHarborBusiness.snapshot().declaration.status === 'FiledSimulated');
     assert((await page.locator('#workspace').textContent()).includes('SIMULATED-'));
     assert.equal(await control('file', '#workspace').isDisabled(), true);
-    await page.locator('#business-feedback').filter({ hasText: 'Mock filing confirmed' }).waitFor();
+    await page.locator('#business-feedback').filter({ hasText: 'Filing confirmed' }).waitFor();
     await page.screenshot({ path: path.join(destination, 'approved-receipt.png') });
     const steps = await page.locator('.declaration-step').all();
     const footer = await page.locator('#context').boundingBox();

@@ -16,6 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from .auth import Auth, authorize
 from .commercial import Commercial
 from .config import Config
+from .demo import Demo
 from .documents import Documents, pdf_lines, workbook_lines
 from .domain import DomainError, require
 from .growth import TURN_LIMIT as GROWTH_TURN_LIMIT
@@ -61,6 +62,7 @@ def decoded_upload(value: dict) -> bytes:
 
 def create_app(config: Config, store: Store, documents: Documents, *, runtime=None) -> FastAPI:
     auth, service, commercial, growth = Auth(config), Service(store), Commercial(store), Growth(store)
+    demo = Demo(store, documents, config.mode)
 
     @asynccontextmanager
     async def lifespan(application):
@@ -74,7 +76,7 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
 
     app = FastAPI(title="Carbon Harbor", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.auth, app.state.service, app.state.commercial = auth, service, commercial
-    app.state.growth = growth
+    app.state.growth, app.state.demo = growth, demo
 
     @app.exception_handler(DomainError)
     async def domain_error(request: Request, error: DomainError):
@@ -158,12 +160,24 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
             return principal.json()
         require(scope in ("importer-a", "importer-b"), "IMPORTER", "Unknown importer.", 404)
         authorize(principal, scope)
+        if path == "demo" and method == "GET":
+            return demo.status(scope, principal)
+        if path == "demo/reset" and method == "POST":
+            return demo.reset(scope, principal, value.get("epoch"))
+        # Business data lives in the importer's current data epoch; authority stays on the importer.
+        epoch = store.epoch(scope)
+        scope = epoch["partition"]
         if path == "portfolio" and method == "GET":
-            return service.snapshot(scope, principal, query.get("cutoff"))
+            cutoff = query.get("cutoff")
+            snapshot = service.snapshot(scope, principal, cutoff)
+            if cutoff is None:
+                demo.annotate_portfolio(scope, snapshot)
+            return {**snapshot, "demo": {"epoch": epoch["epoch"], "startedAt": epoch["startedAt"]}}
         if path == "shipments" and method == "POST":
             return JSONResponse(service.register(scope, value, principal), status_code=201)
         match = re.fullmatch(
-            r"shipments/(SHP-\d{3,6})/(document|verification|customs|customs-document|trace|source-lines|source|clarification)",
+            r"shipments/(SHP-\d{3,6})/(document|verification|customs|customs-document|trace|source-lines|source|"
+            r"clarification|prepared-result)",
             path,
         )
         if match:
@@ -221,8 +235,12 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                 )
             if action == "clarification":
                 return service.clarify(scope, identifier, principal, value.get("revision"))
+            if action == "prepared-result":
+                return demo.complete_shipment(scope, identifier, principal, value.get("revision"))
         if path.startswith("declaration/") and method == "POST":
             action = path.split("/", 1)[1]
+            if action == "prepared-result":
+                return demo.complete_filing(scope, principal, value.get("digest"), value.get("revision"))
             if action == "prepare":
                 return service.prepare(scope, principal)
             if action in ("finance", "approve"):
@@ -298,7 +316,7 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                 scope, match[1], value.get("offer"), principal, value.get("revision")
             )
         if path == "growth" and method == "GET":
-            return growth.snapshot(scope, principal)
+            return demo.annotate_growth(growth.snapshot(scope, principal))
         if path == "growth/seed" and method == "POST":
             return growth.seed(scope, principal)
         if path == "growth/scan" and method == "POST":
@@ -313,8 +331,10 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                 ),
                 status_code=202,
             )
-        match = re.fullmatch(r"growth/runs/([a-f0-9]{32})/cancel", path)
+        match = re.fullmatch(r"growth/runs/([a-f0-9]{32})/(cancel|prepared-result)", path)
         if match and method == "POST":
+            if match[2] == "prepared-result":
+                return demo.complete_scan(scope, match[1], principal, value.get("revision"))
             return growth.cancel(scope, match[1], principal)
         if path == "growth/offers" and method == "POST":
             result = growth.prepare_offer(

@@ -34,7 +34,7 @@ try {
   await page.screenshot({ path: path.join(destination, 'cloud-trade.png') });
   await page.locator('[data-workspace="Finance"]').click();
   assert((await page.locator('#workspace').textContent()).includes('Unknown'));
-  assert((await page.locator('#workspace').textContent()).includes('not a prediction'));
+  assert((await page.locator('#workspace').textContent()).includes('Volume sensitivity'));
   await page.screenshot({ path: path.join(destination, 'cloud-finance.png') });
   await page.locator('[data-workspace="Evidence"]').click();
   assert((await page.locator('#workspace').textContent()).includes('p1:'));

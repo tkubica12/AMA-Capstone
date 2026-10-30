@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 import jwt
 
 from .config import Config
-from .domain import DomainError, require
+from .domain import DomainError, importer_of, require
 
 
 @dataclass(frozen=True)
@@ -21,8 +21,12 @@ class Actor:
 
 
 def authorize(actor: Actor, scope: str, role: str = "operator") -> None:
+    """Authority stays on the importer; a data epoch (partition) never widens or narrows it."""
     require(
-        f"{scope}.{role}" in actor.roles, "FORBIDDEN", f"The {role} role for this importer is required.", 403
+        f"{importer_of(scope)}.{role}" in actor.roles,
+        "FORBIDDEN",
+        f"The {role} role for this importer is required.",
+        403,
     )
 
 

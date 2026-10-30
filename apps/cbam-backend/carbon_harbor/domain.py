@@ -10,6 +10,9 @@ from datetime import UTC, date, datetime
 from typing import Any
 
 SCALE = 1_000_000
+IMPORTERS = ("importer-a", "importer-b")
+SYSTEM_SCOPE = "system"
+PARTITION = re.compile(r"(importer-[ab])(?:-e([1-9]\d{0,5}))?")
 
 
 class DomainError(Exception):
@@ -28,6 +31,27 @@ def require(condition: Any, code: str, message: str, status: int = 422) -> None:
 
 def now() -> str:
     return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def valid_partition(scope: Any) -> bool:
+    """A data partition is an importer's epoch: epoch 0 keeps the bare importer name for existing data."""
+    return isinstance(scope, str) and PARTITION.fullmatch(scope) is not None
+
+
+def importer_of(scope: str) -> str:
+    match = PARTITION.fullmatch(scope) if isinstance(scope, str) else None
+    require(match, "IMPORTER_SCOPE", "Unknown importer scope.", 403)
+    return match[1]
+
+
+def partition_name(importer: str, epoch: int) -> str:
+    require(
+        importer in IMPORTERS and type(epoch) is int and 0 <= epoch <= 999_999,
+        "IMPORTER_SCOPE",
+        "Unknown importer epoch.",
+        403,
+    )
+    return importer if epoch == 0 else f"{importer}-e{epoch}"
 
 
 def canonical(value: Any) -> str:
@@ -437,6 +461,17 @@ def reconcile(shipment: dict, customs: Any) -> dict:
     }
 
 
+def calculation_result(shipment: dict, evidence: dict, rules: dict) -> dict:
+    """The complete deterministic calculation outcome: default baseline, verified actual and customs match."""
+    baseline = calculate(shipment, evidence, rules, "default")
+    actual = calculate(shipment, evidence, rules, "actual") if (evidence or {}).get("verification") else None
+    return {
+        "calculation": actual or baseline,
+        "comparison": {"default": baseline, "actual": actual} if actual else None,
+        "reconciliation": reconcile(shipment, shipment["customs"]),
+    }
+
+
 def fold(state: dict | None, event: dict) -> dict:
     state, data, kind = deepcopy(state or {}), deepcopy(event["data"]), event["type"]
     if kind == "ShipmentRegistered":
@@ -543,4 +578,15 @@ def fold(state: dict | None, event: dict) -> dict:
         "GrowthOfferApproved",
     ):
         return {**state, **data}
+    if kind == "DemoEpochStarted":
+        return data
+    if kind == "DemoFaultArmed":
+        return {"faults": sorted({*state.get("faults", []), data["fault"]}), "last": data}
+    if kind == "DemoFaultConsumed":
+        return {
+            "faults": [value for value in state.get("faults", []) if value != data["fault"]],
+            "last": data,
+        }
+    if kind == "DemoFaultsCleared":
+        return {"faults": [], "last": data}
     raise DomainError("UNKNOWN_EVENT", f"Cannot replay unknown event {kind}.")

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { browserJourney } from '../../../tools/cbam-tests/browser.mjs';
 import { PRESENTATION_SCENES } from '../src/presentation.mjs';
 import { PRESENTATION_ARCHITECTURE } from '../src/presentation-architecture.mjs';
@@ -188,13 +188,17 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
     await page.locator('[data-action="account"]').filter({ hasText: 'Mariana Silva' }).waitFor();
   }
   assert.ok((await page.locator('#presentation-guide').innerText()).includes('Indirect emissions are now extracted'));
+  // A completed live step hands the highlight to the presentation's own Next scene control.
+  const nextControl = page.locator('#context [data-presentation="next"]');
+  assert.equal(await nextControl.evaluate(element => element.classList.contains('presentation-target')), true);
+  assert.match(await page.locator('#presentation-guide .presentation-click').innerText(), /Click Next scene/);
+  await page.locator('[data-presentation="focus"]').click();
+  assert.equal(await nextControl.evaluate(element => element === document.activeElement && element.classList.contains('presentation-target')), true);
+  assert.equal(await page.locator('#presentation-guide a[download], #inspector input[type="file"], #workspace input[type="file"]').count(), 0,
+    'Present mode never asks the presenter to hunt for a real file.');
   const sourceBounds = await page.locator('#inspector [data-business="source"]').boundingBox();
   const inspectorBounds = await page.locator('#inspector').boundingBox();
-  assert.ok(sourceBounds.y >= inspectorBounds.y && sourceBounds.y + sourceBounds.height <= inspectorBounds.y + inspectorBounds.height,
-    'The suggested real control must be visible automatically, not just outlined outside the scroll viewport.');
-  await page.locator('[data-presentation="focus"]').click();
-  assert.equal(await page.locator('#inspector [data-business="source"]').evaluate(element =>
-    element === document.activeElement && element.classList.contains('presentation-target')), true);
+  assert.ok(sourceBounds && inspectorBounds, 'The retained original stays reachable in the inspector.');
   await page.locator('#workspace .source-lines li.used').first().waitFor();
   await page.locator('#inspector [data-business="source"]').click();
   await page.locator('#detail a[download]').waitFor();
@@ -242,6 +246,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   assert.equal(restored.worldMetrics.presentationShadow, null);
   assert.deepEqual(await record(), before, 'Presentation navigation changed persisted business data.');
   assert.equal(commands.filter(item => item.route !== '/api/local-session').length, postsBefore, 'Guidance issued a mutating API request.');
+  const navigationPosts = commands.filter(item => item.route !== '/api/local-session').length - postsBefore;
   assert.equal(await page.locator('.presentation-target').count(), 0);
 
   await page.locator('#header [data-action="story"]').click();
@@ -254,15 +259,138 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   await page.keyboard.press('Escape');
   assert.equal((await page.evaluate(() => window.cityFramework.getState())).mode, 'work');
 
+  // Guided live journeys driven only by the guide: fresh start, prepared files, one highlighted control per state,
+  // and a visible fallback that appears only after an injected failure or a timeout.
+  const live = new Set(PRESENTATION_SCENES.filter(scene => scene.kind === 'live').map(scene => scene.id));
+  const current = () => page.locator('#app').getAttribute('data-presentation-scene');
+  const arm = fault => page.evaluate(async fault => {
+    const session = await fetch('/api/local-session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: 'operator', importer: 'importer-a' }) });
+    const { token } = await session.json();
+    const response = await fetch('/api/pilot/fault?importer=importer-a', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ fault }) });
+    if (!response.ok) throw new Error(`Fault ${fault} was not armed: ${response.status}`);
+    return response.json();
+  }, fault);
+  const outcome = () => page.evaluate(() => {
+    const snapshot = window.carbonHarborBusiness.snapshot(), growth = window.carbonHarborBusiness.growth();
+    return { exposures: Object.fromEntries(snapshot.shipments.map(item => [item.shipment.id, item.calculation?.exposureEUR ?? null])),
+      certificates: snapshot.declaration?.artifact?.certificateQuantity ?? null, funding: snapshot.declaration?.artifact?.financeProposal?.fundingEUR ?? null,
+      declaration: snapshot.declaration?.status ?? null, growth: growth?.runs?.[0]?.artifact?.totals ?? null,
+      shortlist: (growth?.runs?.[0]?.artifact?.opportunities ?? []).map(item => `${item.signalId}:${item.supplyId}`), offer: growth?.offers?.[0]?.status ?? null };
+  });
+  const freshStart = async label => {
+    await page.locator('#header [data-action="story"]').click();
+    await select('cast');
+    const epoch = await page.evaluate(() => window.carbonHarborBusiness.snapshot().demo?.epoch ?? 0);
+    await page.locator('#context [data-presentation="reset"]').click();
+    await page.locator('#detail [data-business="demo-reset-confirm"]').click();
+    await page.waitForFunction(epoch => {
+      const snapshot = window.carbonHarborBusiness.snapshot();
+      return snapshot.demo?.epoch === epoch + 1 && !snapshot.shipments.length && !snapshot.declaration && !window.carbonHarborBusiness.busy();
+    }, epoch, { timeout: 60000 });
+    assert.equal(await current(), 'cast', 'A fresh start returns the guide to the demo intro.');
+    assert.equal(await page.evaluate(() => window.carbonHarborBusiness.growth()?.catalog ?? null), null, 'Market signals start empty too.');
+    assert.deepEqual(await page.evaluate(() => window.carbonHarborBusiness.growth()?.offers ?? []), []);
+    assert.equal(await page.evaluate(() => window.carbonHarborBusiness.role()), 'operator');
+    assert.ok(!(await page.locator('#context').innerText()).includes('skipped'));
+    assert.match(await page.locator('#story').innerText(), /Demo data: empty, ready to start/);
+    await page.screenshot({ path: path.join(destination, `${label}-fresh-start.png`) });
+    return epoch + 1;
+  };
+  const journey = async (name, faults = {}) => {
+    const steps = [], fallbacks = [], attention = [], armed = new Set(), folder = path.join(destination, name);
+    await mkdir(folder, { recursive: true });
+    await page.locator('#context [data-presentation="next"]').click();
+    const started = Date.now();
+    for (let clicks = 0; ; clicks++) {
+      assert.ok(clicks < 160 && Date.now() - started < 25 * 60000, `${name}: the guided journey did not converge.`);
+      const id = await current();
+      if (id === 'growth-result') break;
+      if (!live.has(id)) {
+        await page.locator('#context [data-presentation="next"]').click();
+        await page.waitForFunction(previous => document.getElementById('app').dataset.presentationScene !== previous, id);
+        continue;
+      }
+      if (faults[id] && !armed.has(id)) { armed.add(id); for (const fault of faults[id]) await arm(fault); }
+      await page.waitForFunction(() => {
+        const result = window.carbonHarborBusiness.guide();
+        return result && result.status !== 'pending' && !window.carbonHarborBusiness.busy();
+      }, null, { timeout: 300000 });
+      const result = await page.evaluate(() => window.carbonHarborBusiness.guide());
+      assert.ok(result.target && result.click, `${name}/${id}: every actionable state names one real control: ${JSON.stringify(result)}`);
+      await page.waitForFunction(selector => document.querySelector(selector)?.classList.contains('presentation-target'), result.target, { timeout: 15000 });
+      const highlight = await page.evaluate(selector => {
+        const element = document.querySelector(selector), box = element.getBoundingClientRect();
+        return { text: element.innerText.trim(), disabled: element.disabled, top: box.top, bottom: box.bottom, left: box.left, right: box.right,
+          width: innerWidth, height: innerHeight, outlined: document.querySelectorAll('.presentation-target').length };
+      }, result.target);
+      assert.equal(highlight.outlined, 1, `${name}/${id}: exactly one control is outlined.`);
+      assert.ok(highlight.text.includes(result.click), `${name}/${id}: the guide names the outlined control: ${result.click} / ${highlight.text}`);
+      assert.ok(!highlight.disabled && highlight.top >= 0 && highlight.left >= 0 && highlight.bottom <= highlight.height + 1 && highlight.right <= highlight.width + 1,
+        `${name}/${id}: the outlined control is actionable and scrolled into view: ${JSON.stringify(highlight)}`);
+      if (result.fallback) {
+        const offers = await page.evaluate(() => {
+          const snapshot = window.carbonHarborBusiness.snapshot(), growth = window.carbonHarborBusiness.growth();
+          return [...snapshot.shipments.map(item => item.demoFallback), snapshot.declaration?.demoFallback, ...(growth?.runs ?? []).map(run => run.demoFallback)].filter(Boolean);
+        });
+        assert.ok(offers.length && offers.every(offer => offer.reason === 'error' || offer.waitedSeconds >= offer.limitSeconds),
+          `${name}/${id}: a fallback appears only after a failure or timeout: ${JSON.stringify(offers)}`);
+        fallbacks.push({ scene: id, text: result.text, offers });
+      } else if (result.status === 'attention' && !['Next step', 'Earlier step needed'].includes(result.label)) attention.push({ scene: id, label: result.label, text: result.text });
+      steps.push({ scene: id, status: result.status, label: result.label, click: result.click, fallback: Boolean(result.fallback) });
+      await page.screenshot({ path: path.join(folder, `${String(steps.length).padStart(2, '0')}-${id}-${result.status}.png`) });
+      const signature = JSON.stringify([id, result.status, result.target, result.text]);
+      await page.locator(result.target).click();
+      await page.waitForFunction(previous => {
+        const result = window.carbonHarborBusiness.guide();
+        return JSON.stringify([document.getElementById('app').dataset.presentationScene, result?.status, result?.target, result?.text]) !== previous;
+      }, signature, { timeout: 120000 });
+    }
+    await arm('clear');
+    return { name, seconds: Math.round((Date.now() - started) / 1000), steps, fallbacks, attention, outcome: await outcome() };
+  };
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const epochs = [await freshStart('normal')];
+  const normal = await journey('normal');
+  assert.deepEqual(normal.attention, [], 'The normal guided journey shows no error state.');
+  assert.ok(normal.fallbacks.every(item => item.offers.every(offer => offer.code !== 'DEMO_FAULT_INJECTED')),
+    'Without an armed fault no injected failure appears; any fallback follows a measured timeout or a real service error.');
+  assert.equal(normal.outcome.declaration, 'FiledSimulated');
+  assert.equal(normal.outcome.offer, 'Approved');
+  epochs.push(await freshStart('forced'));
+  const forced = await journey('forced', { repair: ['extraction-error'], file: ['stall-filing'], radar: ['scan-error'] });
+  const stages = new Set(forced.fallbacks.flatMap(item => item.offers.map(offer => `${offer.stage}:${offer.reason}`)));
+  for (const stage of ['extraction:error', 'filing:timeout', 'scan:error'])
+    assert.ok(stages.has(stage), `The forced journey used the ${stage} fallback: ${[...stages]}`);
+  assert.deepEqual(forced.outcome, normal.outcome, 'Prepared results lead to the same calculations, declaration, pipeline and offer.');
+  const prepared = await page.evaluate(() => {
+    const snapshot = window.carbonHarborBusiness.snapshot(), growth = window.carbonHarborBusiness.growth();
+    const gap = snapshot.shipments.find(item => item.shipment.id === 'SHP-034');
+    return { extraction: gap.evidence.preparedResult?.source, filing: snapshot.declaration.receipt.completion?.source, scan: growth.runs[0].preparedResult?.source };
+  });
+  assert.deepEqual(prepared, { extraction: 'prepared-demo-result', filing: 'prepared-demo-result', scan: 'prepared-demo-result' },
+    'Every fallback is marked in the recorded trace.');
+  epochs.push(await freshStart('final'));
+  await page.locator('#context [data-presentation="next"]').click();
+  await page.waitForFunction(() => window.carbonHarborBusiness.guide()?.click === 'Load the six demo imports');
+  await page.locator('#workspace [data-business="seed"].presentation-target').waitFor();
+  await page.screenshot({ path: path.join(destination, 'final-empty-arrive.png') });
+  await page.locator('[data-presentation="exit"]').click();
+  const journeys = { epochs, normal, forced };
+  await writeFile(path.join(destination, 'guided-journeys.json'), JSON.stringify(journeys, null, 2) + '\n');
+
   const proof = { status: 'PASS', scope: 'LOCAL_ONLY', scenes: PRESENTATION_SCENES.length,
     viewports: ['1920x1080', '2560x1440', '3840x2160', '1366x768', '390x844'], screenshots: frames, slideCanvas,
-    navigationPosts: commands.filter(item => item.route !== '/api/local-session').length - postsBefore, realSourceDownload: true, realTrace: true,
+    navigationPosts, realSourceDownload: true, realTrace: true,
     currentReceipt: true, automaticVisibleHighlight: true, actual3DFlight: true, settlingMotion: true, ambientAfterSettle: true,
     stableShadowProjection: true, pausedPixelsIdentical: maximumPausedChannelDelta === 0,
     maximumPausedChannelDelta, maximumAllowedPausedChannelDelta: 1, presenterNotesRemoved: true, pauseAndReducedMotion: true,
     connectedArchitectureDiagrams: Object.keys(PRESENTATION_ARCHITECTURE).length, mobileDiagramPan: true, mobilePans,
     technicalScenes: PRESENTATION_SCENES.filter(scene => scene.technical).map(scene => scene.id),
     exactWorkContextRestored: true, growth: 'INTEGRATED_UNSEEDED_NO_FAKE_RESULT',
+    freshStartEpochs: journeys.epochs, guidedJourneys: { normal: { seconds: normal.seconds, clicks: normal.steps.length, fallbacks: normal.fallbacks.length },
+      forced: { seconds: forced.seconds, clicks: forced.steps.length, fallbacks: forced.fallbacks.map(item => item.offers.map(offer => `${offer.stage}:${offer.reason}`)).flat() } },
+    preparedFilesOnly: true, fallbackOnlyAfterFailureOrTimeout: true, preparedResultsMarkedInTrace: true, sameOutcomeAfterFallback: true,
     ownerAcceptance: 'NOT_GRANTED', azureDeployment: 'NOT_PERFORMED' };
   await writeFile(path.join(destination, 'presentation-proof.json'), JSON.stringify(proof, null, 2) + '\n');
   return proof;

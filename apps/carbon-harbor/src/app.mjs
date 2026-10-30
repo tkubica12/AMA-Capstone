@@ -45,7 +45,7 @@ const shortNames = {
 const inputLog = [], intents = [];
 const renderedMarkup = new WeakMap();
 let state, scene, scenarios, world, miniatures, savedWork = null, savedStory = null, notificationTimer, disposed = false;
-let business, presentation, presentationTarget, presentationMotionPaused = false, lastPresentationTarget = null;
+let business, presentation, presentationTarget, presentationMotionPaused = false, lastPresentationTarget = null, lastPresentationElement = null, restartGuide = false;
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const storyDesktop = matchMedia('(min-width:1200px)');
 const listeners = [];
@@ -96,6 +96,18 @@ function clearPresentationTarget() {
   else element.setAttribute('tabindex', tabindex);
   presentationTarget = null;
 }
+// Fully visible in the window and in every scrolling ancestor (workspace, inspector, guide).
+function fullyVisible(element) {
+  const box = element.getBoundingClientRect();
+  if (box.top < 0 || box.left < 0 || box.bottom > innerHeight || box.right > innerWidth) return false;
+  for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+    const overflow = getComputedStyle(parent).overflowY;
+    if (!['auto', 'scroll'].includes(overflow)) continue;
+    const frame = parent.getBoundingClientRect();
+    if (box.top < frame.top - 1 || box.bottom > frame.bottom + 1) return false;
+  }
+  return true;
+}
 function presentationResult() { return presentationReport(presentation.scene, business, state, WORKSPACES); }
 function markPresentationTarget() {
   clearPresentationTarget();
@@ -106,11 +118,11 @@ function markPresentationTarget() {
   presentationTarget = { element, description: element.getAttribute('aria-describedby'), tabindex: element.getAttribute('tabindex') };
   element.classList.add('presentation-target');
   element.setAttribute('aria-describedby', [presentationTarget.description, 'presentation-cue'].filter(Boolean).join(' '));
-  // When state changes the suggested control (e.g. after a hand-over), bring it into view once.
+  // Bring the suggested control into view whenever it changes or is re-rendered out of view.
   const key = `${presentation.scene.id}|${selector}`;
-  if (lastPresentationTarget && lastPresentationTarget !== key && matchMedia('(min-width:701px)').matches)
+  if ((lastPresentationTarget !== key || lastPresentationElement !== element) && matchMedia('(min-width:701px)').matches && !fullyVisible(element))
     element.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
-  lastPresentationTarget = key;
+  lastPresentationTarget = key; lastPresentationElement = element;
 }
 function openWorkspace(workspace) {
   const scenario = scenarioForWorkspace(scenarios, workspace);
@@ -147,6 +159,7 @@ function presentationAction(name) {
     case 'back': presentation.step(-1); break;
     case 'return': presentation.go(presentation.scene.id); break;
     case 'exit': presentation.exit(); break;
+    case 'reset': business?.command('demo-reset').catch(error => business.fail(error, true)); break;
     case 'motion':
       presentationMotionPaused = !presentationMotionPaused;
       world.pause(); render(); break;
@@ -168,6 +181,11 @@ function render({ resetTime = false } = {}) {
   const focusRegion = focused?.closest('[id]')?.id;
   const focusAttributes = focused?.matches('button') ? focused.getAttributeNames().filter(name => name.startsWith('data-')).map(name => [name, focused.getAttribute(name)]) : [];
   const presenting = Boolean(presentation?.active), live = presenting && presentation.scene.kind === 'live';
+  if (business) business.guided = live;
+  if (restartGuide && presenting && !business?.busy) {
+    restartGuide = false; presentation.skipped.clear(); lastPresentationTarget = null;
+    if (presentation.scene.id !== 'cast') { presentation.go('cast'); return; }
+  }
   const result = presenting ? presentationResult() : null;
   const scenario = scenarios.find(item => item.id === state.viewId), spatial = presenting || (business && state.mode === 'work' && state.workspace === 'Trade' ? false : spatialFor(scenario));
   const backdrop = presenting && world.available ? presentationBackdrop(presentation.scene, scene, id => world.portViewAnchor(id)) : null;
@@ -185,9 +203,7 @@ function render({ resetTime = false } = {}) {
   app.dataset.presentationScene = presenting ? presentation.scene.id : '';
   $('#navigation').inert = $('#map-labels').inert = presenting && !live;
   $('#presentation-backdrop-caption').hidden = !presenting;
-  $('#presentation-backdrop-caption').textContent = backdrop
-    ? `${backdrop.label} / illustrative 3D, not live tracking`
-    : '3D unavailable / no rendered background';
+  $('#presentation-backdrop-caption').textContent = backdrop ? backdrop.label : '3D unavailable';
   $('#header [data-action="work"]').setAttribute('aria-pressed', !presenting && state.mode === 'work');
   $('#header [data-action="story"]').setAttribute('aria-pressed', presenting || state.mode === 'story');
   $('#story').hidden = state.mode !== 'story';
@@ -204,7 +220,8 @@ function render({ resetTime = false } = {}) {
       : renderWorkspace(scene, state, scenario)));
   markup('#layers', ['trade', 'evidence', 'finance'].map(layer => `<button data-layer="${layer}" aria-pressed="${state.layer === layer}">${layer[0].toUpperCase() + layer.slice(1)}</button>`).join(''));
   markup('#context', presenting ? renderPresentationControls(presentation, result, Boolean(business?.busy || business?.commercial?.busy),
-    { available: world.available, reduced: state.reducedMotion, paused: presentationMotionPaused }) : business?.context(state) ?? renderContext(scene, state, spatial));
+    { available: world.available, reduced: state.reducedMotion, paused: presentationMotionPaused }, { reset: Boolean(business?.principal) })
+    : business?.context(state) ?? renderContext(scene, state, spatial));
   $('#presentation-guide').hidden = !live;
   markup('#presentation-guide', live ? renderPresentationGuide(presentation.scene, result, business) : '');
   const connectedAccount = business && state.mode === 'work';
@@ -410,7 +427,7 @@ async function start() {
       const restarting = simulation && simulation.loopIndex > 0 && simulation.elapsed < 1.2;
       progress.classList.toggle('loop-restart', Boolean(restarting));
       if (simulation) {
-        const text = `${restarting ? 'Rehearsal restarted / ' : ''}Illustrative loop: ${Math.round(simulation.progress * 100)}% / ${simulation.elapsed.toFixed(1)} of 22 s / repeats. Position unknown / no AIS.`;
+        const text = `${restarting ? 'Restarted / ' : ''}Illustrative route: ${Math.round(simulation.progress * 100)}%`;
         if (progress.textContent !== text) progress.textContent = text;
       }
       const context = entityContext(scene, state.selectedId);
@@ -489,7 +506,7 @@ async function start() {
   }, () => world.visible && Boolean(world.transition || (!world.paused && !state.reducedMotion)));
   // Ambient animals are optional and load after start-up; a missing file only means no animals.
   if (world.available) fetch('./data/animals.bin').then(response => response.ok ? response.arrayBuffer() : null)
-    .then(buffer => buffer && world.setAnimals(decodeAnimals(buffer)))
+    .then(buffer => { if (!buffer) return; const baked = decodeAnimals(buffer); miniatures.setAnimals(baked); return world.setAnimals(baked); })
     .catch(error => console.warn(`Ambient animals unavailable: ${error.message}`));
   presentation = new PresentationSession({
     capture: () => ({ state: structuredClone({ ...state, time: world.time, camera: world.pose() }), selected: business?.selected ?? null }),
@@ -502,20 +519,20 @@ async function start() {
     navigate: showPresentationScene, isBusy: () => Boolean(business?.busy || business?.commercial?.busy),
   });
   listen(storyDesktop, 'change', () => render());
-  listen(dialog, 'close', () => render());
+  listen(dialog, 'close', () => { if (business) business.dialogKind = null; render(); });
   $('#view-select').innerHTML = scenarios.map(item => `<option value="${item.id}">${escape(shortNames[item.id])}</option>`).join('');
   $('#camera-select').innerHTML = '<option value="" disabled>Custom camera</option>' + Object.keys(scene.cameraConventions.presets).map(id => `<option value="${id}">${id.replaceAll('-', ' ')}</option>`).join('');
   listen($('#entity-search'), 'submit', event => {
     event.preventDefault();
     const query = $('#search-input').value.trim().toLowerCase();
     if (business && state.mode === 'work') { business.search(query); return; }
-    if (!query) { announce('Enter a shipment, supplier or port name to search the synthetic register.'); return; }
+    if (!query) { announce('Enter a shipment, supplier or port name.'); return; }
     const candidates = [...scene.ports.map(port => ({ id: port.id, label: `${port.name} / ${port.country}` })),
       ...scene.syntheticFixtures.shipments.map(ship => ({ id: ship.id, label: `${ship.displayId} / ${ship.product} / ${ship.supplier}` }))];
     const matches = candidates.filter(item => item.label.toLowerCase().includes(query));
-    showDetail(`Synthetic register / ${matches.length} matches`, matches.length
+    showDetail(`Search / ${matches.length} matches`, matches.length
       ? matches.map(item => `<p><button data-search-select="${escape(item.id)}">${escape(item.label)}</button></p>`).join('')
-      : '<p>No matching entity exists in the supplied synthetic fixture. No external search or live AIS query was made.</p>');
+      : '<p>No match.</p>');
   });
   listen(app, 'click', event => {
     const element = event.target.closest('button,a.brand');
@@ -632,14 +649,16 @@ async function start() {
   if (requested) applyView(requested, false);
   if (document.querySelector('meta[name="cbam-api"]')) {
     business = new Business({ render, notify: announce, detail: (title, content) => {
-      $('#detail-content').innerHTML = `<div class="eyebrow">Connected synthetic pilot / retained state</div><h2>${title}</h2>${content}`;
+      $('#detail-content').innerHTML = `<div class="eyebrow">Retained state</div><h2>${title}</h2>${content}`;
       dialog.showModal();
     }, state: () => state, select: id => {
       const linked = scene.syntheticFixtures.shipments.find(item => item.displayId === id);
       state.selectedId = linked?.id ?? null; world.setSelection(state.selectedId); render();
     } });
     window.carbonHarborBusiness = { snapshot: () => structuredClone(business.snapshot), growth: () => structuredClone(business.growth?.snapshot ?? null),
-      role: () => business.role, busy: () => business.busy, feedback: () => structuredClone(business.feedback ?? null), refresh: () => business.refresh() };
+      role: () => business.role, busy: () => business.busy, feedback: () => structuredClone(business.feedback ?? null), refresh: () => business.refresh(),
+      guide: () => presentation?.active && presentation.scene.kind === 'live' ? structuredClone(presentationResult()) : null };
+    business.onReset = () => { restartGuide = Boolean(presentation?.active); };
     try { await business.init(); } catch (error) { business.fail(error); }
   }
 }

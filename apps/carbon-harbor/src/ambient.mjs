@@ -1,32 +1,52 @@
 // Ambient life for the harbour diorama: pure functions of the ambient clock (seconds).
 // Every offset is exactly zero at t = 0, so deterministic captures keep the built scene.
-import { animateContainerCranes } from './container-cranes.mjs';
+import { animateContainerCranes, animateCraneLoads } from './container-cranes.mjs';
+import { animateHarbourCrane, animateRadar } from './harbour-machines.mjs';
 
 const PORT_SEEDS = { 'port-sines': .13, 'port-barcelona': .41, 'port-tangier': .67, 'port-odesa': .29, 'port-ain-sokhna': .83 };
-const ramp = time => Math.min(1, Math.max(0, time) / 4);
+const settle = time => { const u = Math.min(1, Math.max(0, time) / 6); return u * u * (3 - 2 * u); };
 
-/** Berthed-vessel swell in port-local units/radians: a slow heave, roll and pitch, faded in over 4 s. */
+/**
+ * Berthed-vessel swell in port-local units/radians, faded in over 6 s from rest: heave, roll and pitch, plus a
+ * sideways sway along the beam, a little surge along the keel and yaw. Zero-mean, so the hull keeps its berth.
+ */
 export function berthMotion(time, portId) {
-  const seed = (PORT_SEEDS[portId] ?? .5) * Math.PI * 2, fade = ramp(time);
-  const wave = (period, phase) => Math.sin(time * Math.PI * 2 / period + phase) - Math.sin(phase);
+  const seed = (PORT_SEEDS[portId] ?? .5) * Math.PI * 2, fade = settle(time);
+  const wave = (period, phase, second = period * 1.618, share = .3) =>
+    (1 - share) * Math.sin(time * Math.PI * 2 / period + phase) + share * Math.sin(time * Math.PI * 2 / second + phase * 1.9);
   return {
-    heave: .011 * fade * wave(6.4, seed),
-    roll: .013 * fade * wave(8.3, seed * 1.7),
-    pitch: .005 * fade * wave(11.2, seed * 2.3),
+    heave: .014 * fade * wave(6.4, seed),
+    roll: .03 * fade * wave(7.9, seed * 1.7),
+    pitch: .006 * fade * wave(11.2, seed * 2.3),
+    sway: .04 * fade * wave(9.7, seed * 2.9),
+    surge: .014 * fade * wave(13.3, seed * 3.1),
+    yaw: .014 * fade * wave(15.1, seed * 1.3),
   };
 }
 
-function ambientParts(port) {
+function ambientParts(THREE, port) {
   if (port.userData.ambientParts) return port.userData.ambientParts;
-  const cranes = [], lines = [];
+  const cranes = [], loads = [], machines = [], radars = [], lines = [];
   port.traverse(object => {
     if (object.name === 'container-cranes') cranes.push(object);
+    else if (object.userData.ambient === 'crane-loads') loads.push(object);
+    else if (object.userData.ambient === 'harbour-crane') machines.push(object);
+    else if (object.userData.ambient === 'radar') radars.push(object);
     if (object.name?.startsWith('mooring-line-')) lines.push(object);
   });
   const berth = port.userData.berth, materials = new Set();
   berth?.traverse(object => { if (object.material) for (const item of [object.material].flat()) materials.add(item); });
-  port.userData.ambientParts = { cranes, berth, lines, materials: [...materials], opacity: 1,
-    base: berth ? { x: berth.position.x, y: berth.position.y, z: berth.position.z, pitch: berth.rotation.x, yaw: berth.rotation.y, roll: berth.rotation.z } : null, time: 0 };
+  // Mooring lines stay made fast ashore and follow the ship's fairlead: a shear that fixes the shore end.
+  const fast = berth ? lines.filter(line => line.userData.endpoints).map(line => {
+    const { local, ship, shore } = line.userData.endpoints;
+    line.updateMatrix(); line.matrixAutoUpdate = false;
+    const axis = new THREE.Vector3(...ship).sub(new THREE.Vector3(...shore));
+    return { line, base: line.matrix.clone(), local: new THREE.Vector3(...local), ship: new THREE.Vector3(...ship), shore: new THREE.Vector3(...shore),
+      axis, scale: 1 / axis.lengthSq(), along: axis.dot(new THREE.Vector3(...shore)) };
+  }) : [];
+  port.userData.ambientParts = { cranes, loads, machines, radars, berth, lines, fast, materials: [...materials], opacity: 1,
+    base: berth ? { x: berth.position.x, y: berth.position.y, z: berth.position.z, pitch: berth.rotation.x, yaw: berth.rotation.y, roll: berth.rotation.z } : null, time: 0,
+    scratch: { point: new THREE.Vector3(), shear: new THREE.Matrix4() } };
   // Yaw outermost, so pitch and roll act about the vessel's own axes.
   if (berth) berth.rotation.order = 'YXZ';
   return port.userData.ambientParts;
@@ -107,30 +127,68 @@ function setOpacity(parts, opacity) {
 
 /** Applies crane, vessel swell and voyage motion to one port model (coarse or detail tier); idempotent per time. */
 export function animatePort(THREE, port, time, { lane = null } = {}) {
-  const parts = ambientParts(port);
+  const parts = ambientParts(THREE, port);
   if (parts.time === time) return false;
-  for (const cranes of parts.cranes) animateContainerCranes(THREE, cranes, time);
+  const portId = port.userData.entityId;
   if (parts.berth) {
-    const { heave, roll, pitch } = berthMotion(time, port.userData.entityId), base = parts.base;
-    const voyage = berthVoyage(time, port.userData.entityId, lane, base.yaw);
-    // Lateral drift moves away from the quay (+z); travel follows the open-water lane.
-    parts.berth.position.set(base.x + Math.sin(voyage.along) * voyage.travel, base.y + heave, base.z + voyage.lateral + Math.cos(voyage.along) * voyage.travel);
-    parts.berth.rotation.set(base.pitch + pitch, voyage.yaw, base.roll + roll);
+    const { heave, roll, pitch, sway, surge, yaw } = berthMotion(time, portId), base = parts.base;
+    const voyage = berthVoyage(time, portId, lane, base.yaw), heading = voyage.yaw + yaw;
+    // Lateral drift moves away from the quay (+z); travel follows the open-water lane. Sway acts along the
+    // hull's beam (local +x) and surge along its keel (local +z).
+    const x = Math.sin(voyage.along) * voyage.travel + Math.cos(heading) * sway + Math.sin(heading) * surge;
+    const z = voyage.lateral + Math.cos(voyage.along) * voyage.travel - Math.sin(heading) * sway + Math.cos(heading) * surge;
+    parts.berth.position.set(base.x + x, base.y + heave, base.z + z);
+    parts.berth.rotation.set(base.pitch + pitch, heading, base.roll + roll);
+    if (time <= 0) { parts.berth.position.set(base.x, base.y, base.z); parts.berth.rotation.set(base.pitch, base.yaw, base.roll); }
     setOpacity(parts, voyage.opacity);
     for (const line of parts.lines) line.visible = voyage.moored;
+    parts.berth.updateMatrix();
+    const inner = parts.berth.children[0], { point, shear } = parts.scratch;
+    inner?.updateMatrix();
+    for (const fast of parts.fast) {
+      // Displacement of the ship end, applied in proportion along the shore -> ship axis (shore end fixed).
+      point.copy(fast.local).applyMatrix4(inner.matrix).applyMatrix4(parts.berth.matrix).sub(fast.ship);
+      const { axis, scale, along } = fast, dx = point.x * scale, dy = point.y * scale, dz = point.z * scale;
+      shear.set(
+        1 + dx * axis.x, dx * axis.y, dx * axis.z, -dx * along,
+        dy * axis.x, 1 + dy * axis.y, dy * axis.z, -dy * along,
+        dz * axis.x, dz * axis.y, 1 + dz * axis.z, -dz * along,
+        0, 0, 0, 1);
+      fast.line.matrix.multiplyMatrices(shear, fast.base);
+      if (time <= 0) fast.line.matrix.copy(fast.base);
+      fast.line.matrixWorldNeedsUpdate = true;
+    }
   }
+  for (const cranes of parts.cranes) animateContainerCranes(THREE, cranes, time);
+  for (const loads of parts.loads) animateCraneLoads(THREE, loads, time);
+  const available = lane ? (from, to) => !voyageOverlaps(portId, from, to) : () => true;
+  for (const crane of parts.machines) animateHarbourCrane(THREE, crane, time, { berth: parts.berth, available });
+  for (const radar of parts.radars) animateRadar(radar, time);
   parts.time = time;
   return true;
+}
+
+/** Whether the berthed vessel of `portId` is away (or leaving/arriving) at any time in [from, to]. */
+export function voyageOverlaps(portId, from, to, margin = 5) {
+  const start = VOYAGE.starts[portId];
+  if (start == null) return false;
+  const first = Math.floor((from - start - 310 - margin) / VOYAGE.period), last = Math.floor((to - start + margin) / VOYAGE.period);
+  for (let k = Math.max(0, first); k <= last; k++) {
+    const leave = start + k * VOYAGE.period - margin, back = start + k * VOYAGE.period + 310 + margin;
+    if (from < back && to > leave) return true;
+  }
+  return false;
 }
 
 // Animal visits: a port's local animal strolls along a route, stops to look at the audience, rests, gets up
 // and leaves by the other end. Port-local units; the direction alternates per visit. The world picks, per
 // visit, the candidate route best seen from the current camera among those valid for that port.
 export const ANIMAL_VISITS = Object.freeze({
-  period: 95, deck: .14, pace: .55, fade: 1, lookFor: 1.6, restFor: 5.5, settle: 1.2,
-  starts: Object.freeze({ 'port-sines': 18, 'port-odesa': 37, 'port-tangier': 56, 'port-barcelona': 75, 'port-ain-sokhna': 94 }),
-  // Withers height: playful diorama giants, about 45-80 px tall at 1080p presentation framing.
-  display: Object.freeze({ 'portuguese-water-dog': .55, 'ginger-cat': .46, 'barbary-macaque': .5, 'brown-bear': .66, dromedary: .82 }),
+  period: 40, deck: .14, pace: .6, fade: 1, lookFor: 1.6, restFor: 5.5, settle: 1.2,
+  // Every port is visited every 40 s; staggered so the harbours take turns.
+  starts: Object.freeze({ 'port-sines': 6, 'port-odesa': 14, 'port-tangier': 22, 'port-barcelona': 30, 'port-ain-sokhna': 38 }),
+  // Withers height: playful diorama giants, about 35-60 px tall at 1080p presentation framing.
+  display: Object.freeze({ 'portuguese-water-dog': .41, 'ginger-cat': .35, 'barbary-macaque': .38, 'brown-bear': .5, dromedary: .62 }),
   path: Object.freeze([[-1.62, .7], [-1.3, 1.02], [1.3, 1.02], [1.62, .7]]),
 });
 // Waterside working quay (clear of crane legs and lowered spreaders), and land strips behind and beside the

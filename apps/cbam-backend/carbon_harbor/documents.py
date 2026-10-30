@@ -369,7 +369,7 @@ class Documents:
 
     def path(self, key: str) -> Path:
         require(
-            re.fullmatch(r"importer-[ab]/SHP-\d{3,6}/[a-f0-9]{64}\.(?:pdf|xlsx)", key),
+            re.fullmatch(r"importer-[ab](?:-e[1-9]\d{0,5})?/SHP-\d{3,6}/[a-f0-9]{64}\.(?:pdf|xlsx)", key),
             "DOCUMENT_SCOPE",
             "Invalid retained source key.",
             403,

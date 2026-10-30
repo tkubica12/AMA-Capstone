@@ -43,9 +43,9 @@ export class CommercialWorkspace {
     const run = snapshot?.runs.find(item => item.id === this.selectedId) ?? snapshot?.runs[0];
     const options = (snapshot?.cases ?? []).map(name => `<option${name === (catalog?.caseName ?? 'competing-feasible-offers') ? ' selected' : ''}>${escape(name)}</option>`).join('');
     return `<div class="workspace-header"><div class="eyebrow">Additional demand / bounded advisory investigation</div><h1>Commercial opportunities</h1>
-      <p>Can an additional synthetic order meet product, delivery, margin and funding constraints? Revenue is a scenario, not measured growth.</p></div>
+      <p>Can an additional order meet product, delivery, margin and funding constraints?</p></div>
       ${business.feedbackPanel()}<div class="workspace-grid"><section class="card"><h2>Synthetic commercial problem</h2>
-      <label>Frozen case<select id="commercial-case">${options}</select></label>${action('Load selected synthetic case', 'seed', '', busy)}
+      <label>Frozen case<select id="commercial-case">${options}</select></label>${action('Load selected case', 'seed', '', busy)}
       ${order ? `<div class="commercial-form">${fields.map(([key, label]) => `<label>${label}<input data-commercial-field="${key}" value="${escape(order[key])}"${busy ? ' disabled' : ''}></label>`).join('')}</div>
       <p>Product ${escape(order.product)}; existing annual volume ${escape(order.existingAnnualTonnes)} t.</p>
       ${action('Save order constraints', 'save', '', busy)}
@@ -77,8 +77,7 @@ export class CommercialWorkspace {
       ${action('Request human review', 'review', run.id, busy || run.status !== 'Recommended' || Boolean(run.reviewRequested))}
       ${action('Record Finance review', 'approve', run.id, busy || run.status !== 'Recommended' || !run.reviewRequested || Boolean(run.humanApproval))}
       <details><summary>Exact proposal identity</summary><code>${escape(artifact.digest)}</code></details>` : '<p>No supported final proposal yet. Cancellation does not assert that an already in-flight request was stopped.</p>'}
-      <details><summary>Recorded tool choices and results / no hidden reasoning</summary><pre class="trace-code">${escape(JSON.stringify(run.trace, null, 2))}</pre></details>
-      <p class="qualifier">All offers and verifier exhibits are synthetic. No external order, supplier message, purchase, accredited verification or filing.</p></section>`;
+      <details><summary>Recorded tool choices and results / no hidden reasoning</summary><pre class="trace-code">${escape(JSON.stringify(run.trace, null, 2))}</pre></details></section>`;
   }
   async command(name, id, input) {
     const b = this.business, catalog = this.snapshot?.catalog;

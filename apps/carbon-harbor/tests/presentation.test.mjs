@@ -8,28 +8,40 @@ import { settleProgress, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } f
 import { portfolioFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE } from '../src/presentation-figures.mjs';
 
 const scene = id => PRESENTATION_SCENES.find(item => item.id === id);
-const shipment = (id, extra = {}) => ({ shipment: { id, mass: '1000', massUnit: 't', customs: { revision: 1 } }, status: 'Ready', inputRevision: 3,
+const shipment = (id, extra = {}) => ({ shipment: { id, mass: '1000', massUnit: 't', customs: { revision: 1, document: { name: `${id}-customs.xlsx` } } }, status: 'Ready', inputRevision: 3,
   document: { name: `${id}.pdf`, digest: `source-${id}` }, reconciliation: { status: 'Matched' }, evidence: { facts: { indirect: '0.08' }, fields: [] },
   calculation: { inputHash: `input-${id}`, exposureEUR: '100.00' }, ...extra });
+const DEMO = ['SHP-026', 'SHP-031', 'SHP-034', 'SHP-040', 'SHP-041', 'SHP-042'], VERIFIED = ['SHP-026', 'SHP-031', 'SHP-034', 'SHP-040'];
+// The completed guided compliance path: six demo imports, four verified, SHP-034 corrected, one current draft.
+function demoShipments() {
+  return DEMO.map(id => shipment(id, {
+    evidence: { facts: { indirect: '0.08' }, fields: id === 'SHP-034' ? [{ name: 'indirect', value: '0.08', anchor: 'Evidence!A9:B9' }] : [],
+      verification: VERIFIED.includes(id) ? { kind: 'SYNTHETIC_VERIFIER_FIXTURE' } : null },
+    comparison: VERIFIED.includes(id) ? { default: { exposureEUR: '300.00' } } : null,
+    ...(id === 'SHP-034' ? { document: { name: 'SHP-034-clean.xlsx', digest: 'source-SHP-034' } } : {}),
+  }));
+}
 function businessFixture({ role = 'operator', mode = 'local' } = {}) {
   const state = { mode: 'work', workspace: 'Trade', selectedId: 'shipment-034' };
   const business = new Business({ state: () => state, render() {}, notify() {}, detail() {}, select() {} });
   business.config = { mode }; business.selected = 'SHP-034'; business.role = role;
   business.principal = { roles: ['importer-a.operator', `importer-a.${role}`] };
+  business.manifest = { demo: DEMO.map(id => ({ shipment: { id }, source: `${id}.pdf`, clean: `${id}-clean.xlsx`, customs: `${id}-customs.xlsx` })) };
   business.snapshot = {
-    ruleset: 'synthetic-v1', insights: { ledger: { completeTotalEUR: null } },
-    shipments: [shipment('SHP-034', { evidence: { facts: { indirect: '0.09' }, fields: [{ name: 'indirect', value: '0.09', anchor: 'Evidence!B9' }] } })],
+    ruleset: 'synthetic-v1', insights: { ledger: { completeTotalEUR: null } }, demo: { epoch: 0 },
+    shipments: demoShipments(),
     declaration: { revision: 1, status: 'Draft', artifact: { digest: 'artifact-v1', ruleset: 'synthetic-v1', financeProposal: { fundingEUR: '100.00' },
-      lines: [{ id: 'SHP-034', inputRevision: 3, sourceHash: 'source-SHP-034', result: { inputHash: 'input-SHP-034' } }] } },
+      lines: DEMO.map(id => ({ id, inputRevision: 3, sourceHash: `source-${id}`, result: { inputHash: `input-${id}` } })) } },
   };
   business.growth.snapshot = { catalog: null, supply: [], runs: [], offers: [] };
   business.command = () => assert.fail('Guidance must not invoke a business command.');
   business.request = () => assert.fail('Guidance must not issue API requests.');
-  return { business, state, get: id => {
+  return { business, state, gap: () => business.snapshot.shipments.find(row => row.shipment.id === 'SHP-034'), get: id => {
     state.workspace = scene(id).workspace;
     return presentationReport(scene(id), business, state, WORKSPACES);
   } };
 }
+const NEXT = '#context [data-presentation="next"]', GUIDE_ACTION = '#presentation-guide [data-guide-action]';
 
 test('opening, role-based demo, results, growth, architecture and close form one stable sequence', () => {
   const ids = PRESENTATION_SCENES.map(item => item.id);
@@ -237,49 +249,120 @@ test('the next person is handed over, never silently switched by navigation', ()
   const result = get('funding');
   assert.equal(result.status, 'handoff');
   assert.match(result.label, /Sofia Costa/);
+  assert.equal(result.click, 'Switch to Sofia');
+  assert.equal(result.target, '#presentation-guide [data-business="role-finance"]');
   const html = renderPresentationGuide(scene('funding'), result, business);
   assert.match(html, /Hand over to Sofia Costa/);
   assert.match(html, /data-business="role-finance"/);
+  assert.match(html, /Click <strong>Switch to Sofia<\/strong>/);
   business.role = 'finance';
-  assert.equal(get('funding').status, 'observed');
+  assert.equal(get('funding').status, 'attention');
   assert.match(get('funding').target, /data-business="finance"/);
+  assert.equal(get('funding').click, 'Approve funding / finance');
   const azure = businessFixture({ role: 'operator', mode: 'azure' });
   assert.equal(azure.get('funding').status, 'attention');
   assert.match(azure.get('funding').label, /Finance role required/);
   assert.doesNotMatch(renderPresentationGuide(scene('funding'), azure.get('funding'), azure.business), /data-business="role-/);
 });
 
-test('compliance guidance reads persisted state and stays read-only', () => {
+test('every live state names the real control to click and completed steps point at Next scene', () => {
   const { business, get } = businessFixture(), before = structuredClone(business.snapshot);
-  assert.equal(get('gap').status, 'recorded');
+  for (const id of ['gap', 'repair', 'customs', 'verified', 'draft']) {
+    const result = get(id);
+    assert.equal(result.status, 'recorded', id);
+    assert.equal(result.target, NEXT, id);
+    assert.equal(result.click, 'Next scene', id);
+  }
   assert.match(get('gap').text, /already has its corrected source/);
-  assert.equal(get('repair').status, 'recorded');
-  assert.equal(get('customs').status, 'recorded');
-  assert.equal(get('draft').status, 'recorded');
-  assert.deepEqual(business.snapshot, before);
-  const item = business.snapshot.shipments[0];
-  item.status = 'NeedsReview'; item.evidence = null; item.exception = { message: 'Missing critical field indirect.' };
-  assert.equal(get('gap').status, 'observed');
+  assert.deepEqual(business.snapshot, before, 'Guidance never changes recorded state.');
+  const gap = business.snapshot.shipments.find(row => row.shipment.id === 'SHP-034');
+  Object.assign(gap, { status: 'NeedsReview', evidence: null, calculation: null, reconciliation: null,
+    document: { name: 'SHP-034.pdf', digest: 'source-SHP-034' }, exception: { code: 'MISSING_FIELD', message: 'Missing critical field indirect.' } });
+  assert.equal(get('gap').status, 'attention');
   assert.match(get('gap').text, /Missing critical field indirect/);
+  assert.equal(get('gap').target, '#workspace [data-business="clarify"]');
+  assert.equal(get('gap').click, 'Request missing value from supplier');
+  gap.clarification = { at: '2026-10-30T07:00:00.000Z' };
+  assert.equal(get('gap').status, 'recorded');
   assert.equal(get('repair').status, 'attention');
-  assert.match(get('repair').target, /business-upload/);
-  item.status = 'EvidenceQueued';
+  assert.equal(get('repair').target, '#workspace [data-business="upload-prepared"]');
+  assert.equal(get('repair').click, 'Upload corrected file (prepared: SHP-034-clean.xlsx)');
+  gap.status = 'EvidenceQueued';
   assert.equal(get('repair').status, 'pending');
+  assert.equal(get('repair').target, null);
+  assert.match(get('repair').text, /Nothing to click yet/);
   business.snapshot.shipments = [];
-  assert.match(get('arrive').target, /data-business="seed"/);
-  assert.match(get('gap').text, /not loaded yet/);
+  assert.equal(get('arrive').target, '#workspace [data-business="seed"]');
+  assert.equal(get('arrive').click, 'Load the six demo imports');
+  assert.equal(get('gap').target, GUIDE_ACTION);
+  assert.deepEqual(get('gap').action, { label: 'Load the six demo imports', business: 'seed', id: '' });
+  business.snapshot.shipments = demoShipments();
+  Object.assign(business.snapshot.shipments.at(-1), { status: 'CalculationQueued', document: null, evidence: null, calculation: null });
+  assert.deepEqual(get('arrive').action, { label: 'Load the remaining demo imports', business: 'seed', id: '' },
+    'An interrupted load resumes instead of waiting forever.');
+  assert.match(get('arrive').text, /Only 5 of 6 demo imports are fully loaded/);
+});
+
+test('a prepared result is offered only when the backend reports a failure or timeout', () => {
+  const { business, get, gap } = businessFixture();
+  const offered = () => ['arrive', 'gap', 'repair', 'customs', 'verified', 'draft', 'funding', 'sign', 'file']
+    .map(id => get(id)).filter(result => result.fallback || /prepared-result|prepared$/.test(result.action?.business ?? ''));
+  Object.assign(gap(), { status: 'EvidenceQueued', evidence: null, calculation: null, reconciliation: null });
+  assert.deepEqual(offered(), [], 'Pending processing alone never offers a fallback.');
+  assert.equal(get('repair').status, 'pending');
+  gap().demoFallback = { stage: 'extraction', reason: 'timeout', waitedSeconds: 64, limitSeconds: 60, label: 'Complete with prepared result' };
+  const result = get('repair');
+  assert.equal(result.fallback, true);
+  assert.equal(result.target, GUIDE_ACTION);
+  assert.deepEqual(result.action, { label: 'Complete with prepared result', business: 'prepared-result', id: 'SHP-034' });
+  assert.match(result.text, /AI extraction for SHP-034 did not finish within 60 s/);
+  assert.match(result.text, /recorded through the same process and marked in the trace/);
+  const html = renderPresentationGuide(scene('repair'), result, business);
+  assert.match(html, /class="primary fallback" data-business="prepared-result" data-business-id="SHP-034" data-guide-action/);
+  assert.match(html, /data-fallback="true"/);
+  assert.equal(get('draft').action.business, 'prepared-result', 'A later step offers the earlier fallback instead of a dead end.');
+  const declaration = businessFixture({ role: 'declarant' });
+  Object.assign(declaration.business.snapshot.declaration, { status: 'Dispatching', finance: { digest: 'artifact-v1' }, approval: { digest: 'artifact-v1' } });
+  assert.equal(declaration.get('file').status, 'pending');
+  declaration.business.snapshot.declaration.demoFallback = { stage: 'filing', reason: 'timeout', limitSeconds: 30 };
+  assert.deepEqual(declaration.get('file').action, { label: 'Complete with prepared result', business: 'filing-prepared', id: '' });
+  assert.match(declaration.get('file').text, /The filing receipt did not finish within 30 s/);
+});
+
+test('a skipped step is completed from the guide through the same command, with the right person', () => {
+  const { business, get } = businessFixture({ role: 'operator' });
+  for (const id of ['SHP-026', 'SHP-031']) business.snapshot.shipments.find(row => row.shipment.id === id).evidence.verification = null;
+  const draft = get('draft');
+  assert.equal(draft.target, GUIDE_ACTION);
+  assert.deepEqual(draft.action, { label: 'Attach 2 received reports', business: 'verify-received', id: '' });
+  assert.match(draft.text, /skipped earlier/);
+  const customs = businessFixture();
+  customs.gap().reconciliation = { status: 'Exception' };
+  assert.deepEqual(customs.get('draft').action, { label: 'Review customs correction', business: 'customs', id: 'SHP-034' });
+  customs.business.dialogKind = 'customs';
+  assert.equal(customs.get('draft').target, '#detail [data-business="save-customs"]');
+  assert.equal(customs.get('draft').click, 'Record reviewed correction');
+  const sign = businessFixture({ role: 'declarant' });
+  assert.deepEqual(sign.get('sign').action, { label: 'Switch to Sofia', business: 'role-finance', id: '' });
+  sign.business.role = 'finance';
+  assert.deepEqual(sign.get('sign').action, { label: 'Approve funding / finance', business: 'finance', id: '' });
+  sign.business.snapshot.declaration.finance = { digest: 'artifact-v1' };
+  assert.equal(sign.get('sign').status, 'handoff', 'After the catch-up the scene hands back to its own person.');
+  sign.business.declarationReview = () => ({ artifact: null, stale: false });
+  assert.deepEqual(sign.get('funding').action, { label: 'Prepare annual draft', business: 'prepare', id: '' });
 });
 
 test('verified-data step targets the received reports and reports the saving once attached', () => {
   const { business, get } = businessFixture();
-  business.snapshot.shipments = ['SHP-026', 'SHP-031', 'SHP-034', 'SHP-040'].map(id => shipment(id));
+  for (const row of business.snapshot.shipments) { row.evidence.verification = null; row.comparison = null; }
   assert.equal(get('verified').status, 'attention');
   assert.match(get('verified').target, /verify-received/);
-  for (const row of business.snapshot.shipments) {
+  assert.equal(get('verified').click, 'Attach 4 received reports');
+  for (const row of business.snapshot.shipments.filter(row => VERIFIED.includes(row.shipment.id))) {
     row.evidence.verification = {}; row.comparison = { default: { exposureEUR: '300.00' } };
   }
   assert.equal(get('verified').status, 'recorded');
-  assert.match(get('verified').text, /EUR 1k on default values, EUR 400 verified/);
+  assert.match(get('verified').text, /EUR 1k on default values, EUR 600 verified/);
 });
 
 test('missing connection, login or workspace never substitutes proof', () => {
@@ -302,6 +385,7 @@ test('approvals and filing guidance follow exact-revision read-back', () => {
   business.snapshot.declaration.approval = { digest: 'artifact-v1' };
   assert.equal(get('sign').status, 'recorded');
   assert.match(get('file').target, /data-business="file"/);
+  assert.equal(get('file').click, 'File to mock registry');
   for (const status of ['Dispatching', 'OutcomeUnknown']) {
     business.snapshot.declaration.status = status;
     assert.equal(get('file').status, 'pending');
@@ -312,6 +396,7 @@ test('approvals and filing guidance follow exact-revision read-back', () => {
   assert.match(get('file').target, /data-business="export"/);
   business.snapshot.shipments[0].inputRevision++;
   assert.equal(get('file').status, 'attention');
+  assert.equal(get('file').action.label, 'Prepare replacement draft');
   assert.equal(get('sign').status, 'attention');
 });
 
@@ -321,34 +406,46 @@ test('growth guidance uses only the radar read-back and never starts a scan by i
   assert.equal(get('radar').label, 'Loading');
   business.growth.snapshot = { catalog: null, supply: [], runs: [], offers: [] };
   assert.match(get('radar').target, /growth-seed/);
+  assert.equal(get('radar').click, 'Load market signals');
   business.growth.snapshot.catalog = { signals: [{}, {}], revision: 1 };
   assert.match(get('radar').target, /growth-scan/);
   const run = { id: 'r1', status: 'Scanning', turns: 2, toolCalls: 9, progress: { toolCalls: 9 }, artifact: null };
   business.growth.snapshot.runs = [run];
+  assert.equal(get('radar').status, 'recorded');
   assert.equal(get('scan').status, 'pending');
   assert.match(get('scan').text, /9 tool calls/);
   assert.equal(get('opportunities').status, 'pending');
+  run.demoFallback = { stage: 'scan', reason: 'timeout', limitSeconds: 150 };
+  assert.deepEqual(get('scan').action, { label: 'Complete with prepared result', business: 'growth-prepared', id: 'r1' });
+  assert.match(get('scan').text, /The AI opportunity scan did not finish within 150 s/);
+  delete run.demoFallback;
   Object.assign(run, { status: 'Concluded', artifact: { opportunities: [{ id: 'OPP-1' }], declined: [{}], needsFacts: [{}], totals: { revenueEUR: '10.00', marginEUR: '2.00' } } });
-  assert.equal(get('opportunities').status, 'observed');
-  assert.match(get('offer').target, /growth-offer/);
+  assert.equal(get('opportunities').status, 'recorded');
+  assert.equal(get('offer').target, '#workspace [data-business="growth-offer"][data-business-id="r1:OPP-1"]');
   business.growth.snapshot.offers = [{ id: 'OFR-1', status: 'Draft', customer: 'Demo X', tonnes: '10', pricePerTonneEUR: '1.00', totalEUR: '10.00', internal: { marginEUR: '2.00' } }];
   assert.match(get('offer').target, /growth-submit/);
+  business.role = 'finance';
+  assert.deepEqual(get('offer-approval').action, { label: 'Switch to Inês', business: 'role-commercial', id: '' });
+  business.role = 'commercial';
   business.growth.snapshot.offers[0].status = 'Submitted';
   assert.equal(get('offer-approval').status, 'handoff');
   business.role = 'finance';
   assert.match(get('offer-approval').target, /growth-approve/);
   business.growth.snapshot.offers[0].status = 'Approved';
   assert.equal(get('offer-approval').status, 'recorded');
-  assert.match(get('offer-approval').text, /nothing was sent/);
+  assert.match(get('offer-approval').text, /approved\. Ready to send\./);
 });
 
 test('in-flight actions and actual errors stay visible, without click-based completion', () => {
   const { business, get } = businessFixture();
   business.busy = true;
   assert.equal(get('gap').status, 'pending');
-  business.busy = false; business.feedback = { kind: 'error', message: 'Read-back unavailable; do not retry blindly.' };
+  business.busy = false; business.feedback = { kind: 'error', title: 'The data changed a moment ago', message: 'STALE_REVISION: Read-back unavailable; do not retry blindly.', hint: 'Click Refresh recorded state, then repeat the step.' };
   assert.equal(get('gap').status, 'attention');
   assert.match(get('gap').text, /Read-back unavailable/);
+  assert.equal(get('gap').label, 'The data changed a moment ago');
+  assert.equal(get('gap').target, '#business-feedback [data-business="refresh"]');
+  assert.equal(get('gap').click, 'Refresh recorded state');
 });
 
 test('navigation captures once, changes only scenes and restores the original work context', () => {
@@ -377,17 +474,27 @@ test('navigation captures once, changes only scenes and restores the original wo
   assert.equal(session.scene.id, 'decision');
 });
 
-test('guide escapes backend text and offers explicit skips for blocked live steps', () => {
+test('guide escapes backend text, offers explicit skips and a fresh start on the demo intro', () => {
   const { business, get } = businessFixture();
   business.feedback = { kind: 'error', message: '<img src=x onerror=alert(1)>' };
   const result = get('gap'), html = renderPresentationGuide(scene('gap'), result, business);
   assert.match(html, /&lt;img/);
   assert.doesNotMatch(html, /<img/);
   assert.match(html, /Local demo people/);
+  assert.doesNotMatch(html, /download/, 'Present mode never sends the presenter to hunt for a real file.');
   const controls = renderPresentationControls({ scene: scene('gap'), skipped: new Set(['arrive']) }, result, true);
   assert.match(controls, /1 skipped/);
   assert.match(controls, /data-presentation="skip" disabled/);
   assert.doesNotMatch(controls, /data-business=|data-presentation="next"/);
   const handoff = renderPresentationControls({ scene: scene('funding'), skipped: new Set() }, { status: 'handoff' });
   assert.match(handoff, /data-presentation="skip"/);
+  const cast = { scene: scene('cast'), skipped: new Set() }, narrative = presentationReport(scene('cast'), business, {}, WORKSPACES);
+  assert.match(renderPresentationControls(cast, narrative, false, {}, { reset: true }), /data-presentation="reset"[^>]*>Start fresh demo/);
+  assert.doesNotMatch(renderPresentationControls(cast, narrative, false, {}, {}), /data-presentation="reset"/);
+  assert.doesNotMatch(renderPresentationControls({ scene: scene('arrive'), skipped: new Set() }, get('arrive'), false, {}, { reset: true }), /data-presentation="reset"/);
+  assert.match(renderPresentationScene(scene('cast'), business), /Demo data: 6 imports loaded, declaration Draft/);
+  business.snapshot.shipments = []; business.snapshot.declaration = null;
+  assert.match(renderPresentationScene(scene('cast'), business), /Demo data: empty, ready to start/);
+  business.dialogKind = 'reset';
+  assert.equal(get('arrive').target, '#detail [data-business="demo-reset-confirm"]');
 });

@@ -28,7 +28,7 @@ from . import workflows
 from .activities import Activities, FailureProperties
 from .config import Config
 from .documents import Documents
-from .domain import DomainError, canonical, digest, require
+from .domain import DomainError, canonical, digest, importer_of, require, valid_partition
 from .service import Service
 from .store import SCOPES, Store
 
@@ -220,13 +220,40 @@ class Runtime:
             409,
         )
 
+    def held(self, message: dict, cache: dict[str, tuple[bool, list[str]]]) -> str | None:
+        """Closed epochs start no new work; rehearsal faults hold work unpublished to simulate a stall."""
+        scope = message["scope"]
+        if scope not in cache:
+            cache[scope] = (
+                self.store.partition(importer_of(scope)) == scope,
+                self.store.demo_faults(scope),
+            )
+        current, faults = cache[scope]
+        body = message["body"]
+        starts_work = message["target"] == "durable" and body.get("action") == "start"
+        if not current:
+            # Faults of a closed epoch can no longer be cleared; never let them hold its messages.
+            return "closed" if starts_work else None
+        if starts_work:
+            return "stalled" if "stall-processing" in faults else None
+        if body.get("kind") in ("filing", "filing-reconcile") and "stall-filing" in faults:
+            return "stalled"
+        return None
+
     def relay(self) -> None:
         sender = self.bus.get_queue_sender("business") if self.bus else None
         last_reconciliation = 0
         try:
             while not self.stopping.is_set():
-                for message in self.store.pending():
+                cache: dict[str, tuple[bool, list[str]]] = {}
+                for message in self.store.pending(100):
                     try:
+                        hold = self.held(message, cache)
+                        if hold == "stalled":
+                            continue
+                        if hold == "closed":
+                            self.store.published(message["id"])
+                            continue
                         if message["target"] == "durable":
                             self.schedule(message)
                         elif sender:
@@ -259,7 +286,8 @@ class Runtime:
                 sender.close()
 
     def reconcile_executions(self) -> None:
-        for scope in SCOPES:
+        for importer in SCOPES:
+            scope = self.store.partition(importer)
             for execution in self.store.list(scope, "execution/"):
                 if execution["status"] != "Requested":
                     continue
@@ -300,7 +328,7 @@ class Runtime:
                             and set(value) == {"id", "scope", "body"}
                             and isinstance(value["id"], str)
                             and len(value["id"]) <= 160
-                            and value["scope"] in SCOPES
+                            and valid_partition(value["scope"])
                             and isinstance(value["body"], dict),
                             "BUS_SCHEMA",
                             "Invalid business message envelope.",

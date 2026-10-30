@@ -21,6 +21,7 @@ The architecture chapter is unchanged and will be tuned jointly with the owner.
 | Slot | 60 minutes including Q&A. Target 30-45 minutes of talk including architecture. |
 | Venue | Undecided. The demo runs locally; the same build is also deployed to Azure. |
 | Review | Demo: hands-on walkthrough with the owner. Other scenes: comments in the document-review canvas on a generated static copy, then applied back to the product. |
+| Demo robustness (2026-10-30) | One obvious fresh start that deletes nothing; prepared files only in Present mode, processed for real; every click named and outlined; a visible **Complete with prepared result** button that appears only after a failure or timeout and records the known-good result, marked in the trace. |
 
 ## Structure and target timing
 
@@ -50,23 +51,81 @@ Azure, Entra assigns roles; the presentation cannot grant any.
 | `cast` | - | Explain the goal and introduce the four people | Goal strip and four role cards | Each role has only the authority it needs |
 | `arrive` | Mariana | **Load the six demo imports** | Imports appear; AI (Document Intelligence + Foundry) reads supplier files; five calculate, SHP-034 stops | Files read and anchored automatically; hours of retyping avoided (estimate) |
 | `gap` | Mariana | **Request missing value from supplier** | Retained supplier file with line anchors; the indirect-emissions line is absent; nothing is calculated or defaulted | A gap is caught, not guessed |
-| `repair` | Mariana | Upload `SHP-034-clean.xlsx` | New source revision extracted with cell anchors | One upload reruns extraction, validation and calculation |
-| `customs` | Mariana | **Review customs correction**, record 5,200 t | Customs reconciled | Five of six lines matched automatically |
+| `repair` | Mariana | **Upload corrected file (prepared: SHP-034-clean.xlsx)** | New source revision extracted with cell anchors | One upload reruns extraction, validation and calculation |
+| `customs` | Mariana | **Review customs correction**, then **Record reviewed correction** (prefilled with the supplier's 5,200 t) | Customs reconciled | Five of six lines matched automatically |
 | `verified` | Mariana | **Attach 4 received reports** | Exposure falls from EUR 2.78m on default values to EUR 1.26m verified | Same imports, rules and prices; only the evidence differs |
 | `draft` | Mariana | **Prepare annual draft**, then hand over | Draft bound to source hashes | One click instead of manual assembly |
-| `funding` | Sofia | Switch to Sofia, **Approve funding** | Funding need and purchase window | Funding EUR 1.52m below the default-value case |
-| `sign` | Miguel | Switch to Miguel, **Approve exact draft** | Hash-bound declarant approval | Any later change voids the signature |
-| `file` | Miguel | **File to mock registry**, export evidence pack | Simulated receipt and evidence pack | Audit-ready pack in one export |
-| `radar` | Ines | Switch to Ines, **Load market signals**, **Start AI opportunity scan** | Eight Iberian signals as beacons on the map; supply options inherit verified status from compliance | Compliance evidence becomes a sales asset |
+| `funding` | Sofia | **Switch to Sofia**, **Approve funding / finance** | Funding need and purchase window | Funding EUR 1.52m below the default-value case |
+| `sign` | Miguel | **Switch to Miguel**, **Approve exact draft / declarant** | Hash-bound declarant approval | Any later change voids the signature |
+| `file` | Miguel | **File to mock registry**, **Export evidence pack**, **Close** | Simulated receipt and evidence pack | Audit-ready pack in one export |
+| `radar` | Ines | **Switch to Inês**, **Load market signals**, **Start AI opportunity scan** | Eight Iberian signals as beacons on the map; supply options inherit verified status from compliance | Compliance evidence becomes a sales asset |
 | `scan` | Ines | Watch | Live tool calls: list, read (one hostile tender flagged), evaluate, record missing fact, conclude | The model chooses; tools own every euro |
 | `opportunities` | Ines | Explain | Four opportunities, about EUR 6.0m revenue and EUR 0.9m margin; two of them lose money on default values; three declines and one needs-facts with reasons | Verified evidence unlocks revenue |
 | `offer` | Ines | **Prepare offer**, **Submit to Finance** | Offer with price, volume and embedded-emissions statement | Evidence-backed offer in one step |
-| `offer-approval` | Sofia | Switch to Sofia, **Approve offer** | Approved, ready to send; nothing sent | Finance owns the margin |
+| `offer-approval` | Sofia | **Switch to Sofia**, **Approve offer** | Approved, ready to send; nothing sent | Finance owns the margin |
 
 Live state drives the guide: it reads persisted results and never clicks, uploads,
-approves or starts a model on the presenter's behalf. Scenes that cannot be
-demonstrated show an explicit **Skip live step**; no fallback result is invented.
-Use a fresh local data folder for each rehearsal; never reset the accepted data.
+approves or starts a model on the presenter's behalf.
+
+### Fresh start (2026-10-30)
+
+**Start fresh demo** is on the `cast` slide's control bar and in the account panel
+(Work mode, also the register controls). It asks for confirmation, then starts a
+new **data epoch** for the importer: portfolio, declaration, market signals,
+scans, offers and commercial data start empty, the session returns to Mariana and
+the guide returns to the demo intro. Nothing is deleted: the append-only ledger,
+earlier epochs and retained documents stay in the audit history, partitioned by
+epoch (`importer-a`, `importer-a-e1`, ...). Authorization stays on the importer;
+the request names the current epoch, so a repeated click cannot reset twice.
+Work started in a closed epoch never starts new paid calls and cannot write into
+the new one. Use it between rehearsals instead of a new data folder.
+
+### Guided clicks
+
+Every live state names exactly one real control (**Click ...** in the guide) and
+outlines it, scrolled into view, as soon as it is actionable: the hand-over
+button, prepared uploads, dialog buttons, approvals, filing, growth actions and,
+when a step is done, the control bar's **Next scene**. The outline moves after
+each action; **Show next action** still focuses it. If an earlier live step was
+skipped, a later step offers that step's real action in the guide (with the right
+person) instead of a dead end, for example **Attach 2 received reports** before
+the draft. Errors are worded calmly with the next click (**Refresh recorded
+state**) and keep the server code.
+
+### Prepared files, real processing
+
+The demo never asks the presenter to find a file. The imports and the corrected
+SHP-034 file are prepared demo files (`./demo/`, built by
+`tools\cbam-tests\build.mjs`) uploaded through the same API, storage, Document
+Intelligence/Foundry extraction and validation as any file. Present mode offers
+only the prepared file; Work mode offers it first, with **Choose another file...**
+as a secondary option. The customs dialog is prefilled with the supplier mass and
+remains editable.
+
+### Visible fallback only after failure or timeout
+
+Owner decision: a visible guide button that appears only after a failure or a
+timeout. The backend decides when it is offered and records it; the guide shows
+**Complete with prepared result** only then.
+
+| Step | Offered when | Prepared result (recorded through the normal path) |
+|---|---|---|
+| AI extraction (imports, corrected file) | error, or not finished after 60 s | Deterministic parse of the retained prepared file, accepted only if it matches the fixture ground truth (`fixtures.py`); SHP-034's original yields the same evidence gap |
+| Calculation / recalculation | error, or not finished after 30 s | The deterministic calculator run inline on the recorded evidence |
+| Filing receipt | not received after 30 s | The mock registry receipt read by the same idempotency key |
+| AI opportunity scan | failed, capped, or not finished after 150 s | Every same-product pair through `evaluate_match`, classified by the documented rule and validated by the same `conclude` check |
+
+Draft, approvals, offers and market signals are synchronous and need no
+fallback. Every prepared result is marked `source: prepared-demo-result` with the
+reason (error code or measured wait) in the event, the evidence and the trace;
+late AI results are recorded as ignored. Calculations, savings, approvals,
+results, business case and growth then work identically: the rehearsal check
+compares a normal and a forced-failure journey and gets the same exposures,
+certificates, funding, pipeline and approved offer.
+
+Rehearsal faults (operator, `POST /api/pilot/fault`): `extraction-error` and
+`scan-error` fail the next AI call once; `stall-processing` and `stall-filing`
+hold durable work or the filing receipt until `clear`. A fresh start clears them.
 
 ## Results and business case
 
@@ -156,12 +215,26 @@ deterministic capture (`cityFramework.capture` holds it at zero). Every motion i
 pure function of that clock and is exactly zero at time 0, so resting captures are
 unchanged. Ambient-only frames render at up to 30 fps.
 
-- **Cranes** (`animateContainerCranes`, `container-cranes.mjs`): a 56 s duty cycle
-  per crane, staggered. The spreader lowers over the vessel, rises, the trolley
-  travels landside, sets down on the truck lane and returns. Hoist ropes stretch
-  with the spreader.
-- **Berthed vessels** (`berthMotion`, `ambient.mjs`): slow heave, roll and pitch
-  about the vessel's own axes, different per port.
+- **Container cranes** (`craneMotion`, `containerCraneLoads`, `container-cranes.mjs`): each
+  gantry crane carries one container (a procedural cargo-container box) in a 32 s half cycle,
+  staggered: the spreader lowers .64 units onto the box on the waterside apron, locks, hoists,
+  trolleys landside, sets it down on the truck lane under the portal and returns; the next half
+  brings it back. Hoist ropes stretch with the spreader; the box changes hands only with the
+  spreader fully down.
+- **Harbour cranes** (`harbour-machines.mjs`): a slewing pedestal crane at Sines, Odesa,
+  Ain Sokhna and (multipurpose) Tangier turns slowly between a landside big-bag stack and a
+  closed hatch of the berthed ship (about 170 degrees, 8 s each way), luffing its lattice boom
+  to the reach, lowering and hoisting the bag; the bag rides the ship's swell on the hatch. A
+  34 s half cycle, 68 s for the round trip. Sites come from a swept collision search over the
+  actual coarse and detailed models (tests repeat the sweep): clear of conveyors, buildings,
+  lamps and the ship superstructure, and of the animals' quay walk below the local animal's
+  head height. Work pauses while the ship is away on a voyage.
+- **Radars**: every berthed ship carries a small open-array scanner on its aft mast top (one
+  turn per 3.6 s); each port has a slim VTS lattice mast on a roof with a slower scanner
+  (8.5 s per turn).
+- **Berthed vessels** (`berthMotion`, `ambient.mjs`): heave, roll and pitch about the vessel's
+  own axes plus a sideways sway along the beam, a little surge and yaw, different per port and
+  faded in over 6 s. Mooring lines stay made fast ashore and follow the hull's fairleads.
 - **Departures** (`berthVoyage`, `voyageHeading`): every 10 minutes per port,
   staggered, a vessel casts off, drifts out, turns, sails out and fades, stays away,
   then returns and berths. A lane is used only where the coastline polygons leave
@@ -172,7 +245,7 @@ unchanged. Ambient-only frames render at up to 30 fps.
   a Portuguese Water Dog at Sines, a ginger cat at Odesa, a Barbary macaque at Tangier,
   a young brown bear at Barcelona and a dromedary at Ain Sokhna. They are pure procedural
   skinned 3D models (owner decision: no photo sprites or textures), playful "diorama giants"
-  of about 35-80 px at 1080p (85-160 px at 4K). Every 95 s per port, staggered, the animal
+  of about 30-60 px at 1080p (70-120 px at 4K). Every 40 s per port, staggered, the animal
   walks in, slows down, turns to look at the audience, sits (the camel stands chewing) with a
   small signature beat, gets up and leaves. Gait phase comes from distance travelled, so
   planted feet do not slide. Animals fade in and out with an ordered dither (no see-through
@@ -190,6 +263,15 @@ unchanged. Ambient-only frames render at up to 30 fps.
   writes them once to `data\animals.bin` (about 1.6 MB, deterministic). The app fetches it
   after start-up; the world assembles the meshes in milliseconds, compiles shaders
   asynchronously and probes routes in short slices. A missing file only means no animals.
+- **Port previews** (`miniatures.mjs`, `portPreviewMotion` and `smoothOrbitFit` in
+  `motion.mjs`): a selected port's inspector preview (and the Story evidence harbour) circles
+  the port endlessly, one revolution per 96 s, with a gentle breathing zoom-out (37 s period,
+  14% deep) instead of the earlier back-and-forth arc. The whole-model fit is sampled around
+  the turn and low-passed, then lowered until it never exceeds the sampled fit, so framing
+  breathes without kinks and the port stays whole. The same harbour life runs on the preview's
+  own clock (thumbnails stay at rest), and the port's animal strolls the quay walk now and then
+  (the app hands the baked `animals.bin` to the previews too). Preview shadows stay baked; moving
+  parts receive but do not cast there.
 - **Quality loop** (AI-judged pilot, not owner-accepted): fresh blind gpt-6-astra judges scored
   against licensed reference photos and a frozen rubric; evidence stays outside the repository.
   The asset gate (four capped cycles) passed the cat (mean 8.0); the dog (7.7), camel (7.8),
@@ -396,5 +478,8 @@ demand). Recommendation, not a commitment by the customer.
   verification.
 - Local persona switching is a local-demo convenience. Azure uses Entra roles; a
   single tester with all roles is not independent segregation of duties.
+- A prepared result is recorded data from prepared ground truth or deterministic
+  code, offered only after a failure or timeout and always marked
+  `prepared-demo-result` in the trace. Say so if you use it; it is not an AI result.
 - Owner acceptance of the presentation is separate and never inferred from
   automated checks or screenshots.

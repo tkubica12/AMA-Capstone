@@ -22,7 +22,7 @@ from .documents import (
     validate_extraction,
     workbook_lines,
 )
-from .domain import DomainError, calculate, digest, now, reconcile, require
+from .domain import DomainError, calculation_result, digest, now, require
 from .growth import RECOVERABLE as GROWTH_RECOVERABLE
 from .growth import TOOLS as GROWTH_TOOLS
 from .growth import ConclusionRejected, progress_tool_entry, progress_update
@@ -98,6 +98,8 @@ class Activities:
             403,
         )
         if execution.get("status") != "Requested":
+            return False
+        if not transaction.partition_current():
             return False
         if work["kind"] == "commercial_case":
             run = transaction.get(f"commercial/run/{inputs['runId']}")
@@ -286,6 +288,9 @@ class Activities:
     def document_model(self, context, envelope: dict) -> dict:
         work, opened = envelope["work"], envelope["opened"]
         self.guard(work)
+        self.demo_fault(
+            work, "extraction-error", "Injected demo fault: the AI extraction service did not answer."
+        )
         request = extraction_request(opened["lines"])
         if self.config.mode == "local" and not self.config.foundry_endpoint:
             return {"fields": local_fields(opened["lines"]), "model": None}
@@ -324,17 +329,19 @@ class Activities:
     def calculate_case(self, context, work: dict) -> dict:
         self.guard(work)
         inputs = work["input"]
-        baseline = calculate(inputs["shipment"], inputs["evidence"], inputs["rules"], "default")
-        actual = (
-            calculate(inputs["shipment"], inputs["evidence"], inputs["rules"], "actual")
-            if inputs["evidence"].get("verification")
-            else None
-        )
-        return {
-            "calculation": actual or baseline,
-            "comparison": {"default": baseline, "actual": actual} if actual else None,
-            "reconciliation": reconcile(inputs["shipment"], inputs["shipment"]["customs"]),
-        }
+        return calculation_result(inputs["shipment"], inputs["evidence"], inputs["rules"])
+
+    def demo_fault(self, work: dict, fault: str, message: str) -> None:
+        """Injected, recorded one-shot demo failure for rehearsing the visible fallback; never silent."""
+        with self.store.transaction(work["scope"]) as transaction:
+            if fault not in transaction.get("demo/faults").get("faults", []):
+                return
+            transaction.append(
+                "demo/faults",
+                "DemoFaultConsumed",
+                {"fault": fault, "instanceId": work["instanceId"], "at": now()},
+            )
+        raise DomainError("DEMO_FAULT_INJECTED", message, 503)
 
     def commercial_model(self, context, envelope: dict) -> dict:
         self.guard(envelope["work"])
@@ -399,6 +406,9 @@ class Activities:
     def growth_model(self, context, envelope: dict) -> dict:
         work = envelope["work"]
         self.guard(work)
+        self.demo_fault(
+            work, "scan-error", "Injected demo fault: the AI model did not answer the radar scan."
+        )
         require(
             self.config.foundry_endpoint,
             "AZURE_MODEL_REQUIRED",

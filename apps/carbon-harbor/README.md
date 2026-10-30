@@ -26,6 +26,15 @@ support arrow keys. Use **Skip live step** explicitly when a required capability
 record or authority is unavailable. **Show next action** highlights/focuses a real
 control but never clicks it. Escape exits and restores the original view, selection
 and camera without restoring old authentication or changing persisted data.
+In live scenes the guide names one real control (**Click ...**) and outlines it,
+scrolled into view, until the step is done; then it outlines **Next scene**.
+**Start fresh demo** (on the `cast` slide and in the account panel) starts an empty
+data epoch for the importer after confirmation; nothing is deleted. Present mode
+offers only prepared demo files (`./demo/`), uploaded and processed through the
+normal API. After a failure or timeout, and only then, the guide shows **Complete
+with prepared result**, which records the known-good result through the normal
+path, marked `prepared-demo-result` in the trace. A skipped earlier step is offered
+from the guide instead of a dead end. Details: `docs\cbam\presentation-story.md`.
 The commercial workspace is integrated when served by the Python backend.
 The view-only framework explicitly reports that backend as unavailable.
 The current Azure deployment includes these presentation assets; guided navigation
@@ -64,7 +73,12 @@ checks guidance, retained source/trace/receipt, no navigation writes, original
 work-context restoration, cinematic camera travel, fixed shadow projection,
 pixel-identical paused frames across refreshes, absent presenter notes, diagram
 text bounds, all 34 scenes at five viewport sizes (1920x1080, 2560x1440, 3840x2160,
-1366x768, 390x844) and a constant slide share across the three large screens. Never pass the accepted demo
+1366x768, 390x844) and a constant slide share across the three large screens. It
+then drives two complete guided journeys by clicking only the outlined control:
+one normal and one with rehearsal faults (failed corrected-file extraction,
+stalled filing receipt, failed radar scan), asserts exactly one outlined, visible,
+correctly named control per state, a fallback only after a failure or timeout, the
+same outcome in both journeys, and a fresh start to an empty state. Never pass the accepted demo
 runtime; this is local evidence, not cloud verification or owner acceptance.
 
 The twenty canonical reference views retain the original five view-only Story

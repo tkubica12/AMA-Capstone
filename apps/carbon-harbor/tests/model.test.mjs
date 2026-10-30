@@ -147,7 +147,7 @@ test('miniature surfaces retain entity identity and truth without redundant came
   const scenario = scenarios.find(item => item.id === 'world-reverse-installation');
   const installation = renderWorkspace(scene, { workspace: 'Installations', selectedId: 'installation-demo-tangier' }, scenario);
   assert.match(installation, /data-model-kind="port" data-model-id="port-tangier"/);
-  assert.match(installation, /not live tracking or a surveyed site/);
+  assert.doesNotMatch(installation, /not live tracking or a surveyed site/, 'the preview carries no repeated disclaimer');
   assert.doesNotMatch(installation, /SHP-026|Verifier evidence missing/);
   for (const markup of [installation, renderInspector(scene, state), renderInspector(scene, { ...state, selectedId: 'port-tangier' })]) {
     assert.doesNotMatch(markup, /data-action="preview-motion"|Pause camera|Play camera/);

@@ -28,6 +28,7 @@ from .domain import (
     decimal,
     digest,
     divide,
+    importer_of,
     multiply,
     now,
     require,
@@ -455,11 +456,11 @@ def percent(part: int, whole: int) -> str:
 
 
 def shell(scope: str, option: dict, tonnes: str, policy: dict, destination: str = "PT") -> dict:
-    product = PRODUCTS[option["product"]]
+    product, importer = PRODUCTS[option["product"]], importer_of(scope)
     return {
         "id": "SHP-900101",
-        "importer": scope,
-        "eori": "PTDEMO000001" if scope == "importer-a" else "PTDEMO000002",
+        "importer": importer,
+        "eori": "PTDEMO000001" if importer == "importer-a" else "PTDEMO000002",
         "supplier": option["supplier"],
         "installation": option["installation"],
         "cn": product["cn"],
@@ -1292,17 +1293,21 @@ def execute_tool(context: dict, run: dict, call: dict, scope: str) -> dict:
         "GROWTH_FACT_REQUEST",
         "Only a genuinely missing evaluated field can be recorded.",
     )
-    request = {
+    request = fact_request(signal, args["field"])
+    if request not in run["factRequests"]:
+        run["factRequests"].append(request)
+    return request
+
+
+def fact_request(signal: dict, field: str) -> dict:
+    return {
         "signalId": signal["id"],
-        "field": args["field"],
+        "field": field,
         "source": signal["source"]["id"],
         "sourceRevision": signal["source"]["revision"],
         "status": "Unresolved",
         "adapter": "RECORDED_ONLY_NO_MESSAGE_SENT",
     }
-    if request not in run["factRequests"]:
-        run["factRequests"].append(request)
-    return request
 
 
 def progress_tool_entry(call: dict, result: dict) -> dict:

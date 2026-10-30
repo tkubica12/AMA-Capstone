@@ -37,6 +37,35 @@ export function previewCameraMotion(time, harbor = false, baseTheta = harbor ? -
     zoomFactor: 1 - .0125 * (1 - Math.cos(phase)),
   };
 }
+// Port previews circle the harbour endlessly: one slow revolution, plus a gentle breathing zoom-out on an
+// incommensurate period, both infinitely smooth. Zoom factor 1 is the safe whole-model fit.
+export const PORT_PREVIEW_ORBIT = Object.freeze({ revolution: 96, breath: 37, depth: .14 });
+export function portPreviewMotion(time, baseTheta = -.9) {
+  if (!Number.isFinite(time) || time < 0) throw new RangeError('Preview camera time must be finite and nonnegative');
+  if (!Number.isFinite(baseTheta) || Math.abs(baseTheta) > Math.PI) throw new RangeError('Preview camera base angle must be finite and within one turn');
+  const { revolution, breath, depth } = PORT_PREVIEW_ORBIT;
+  return {
+    theta: baseTheta + Math.PI * 2 * (time % revolution) / revolution,
+    zoomFactor: 1 - depth / 2 * (1 - Math.cos(Math.PI * 2 * (time % breath) / breath)),
+  };
+}
+/**
+ * A smooth zoom limit for an orbiting camera: `fit(theta)` sampled around the turn, low-passed to a few
+ * harmonics and lowered until it never exceeds the sampled fit, so the framing breathes without kinks.
+ */
+export function smoothOrbitFit(fit, { samples = 144, harmonics = 3, margin = .985 } = {}) {
+  const values = Array.from({ length: samples }, (_, index) => fit(index / samples * Math.PI * 2));
+  if (!values.every(value => Number.isFinite(value) && value > 0)) throw new RangeError('Orbit fit must be finite and positive');
+  const coefficients = Array.from({ length: harmonics + 1 }, (_, k) => {
+    let a = 0, b = 0;
+    values.forEach((value, index) => { const angle = k * index / samples * Math.PI * 2; a += value * Math.cos(angle); b += value * Math.sin(angle); });
+    return [a * (k ? 2 : 1) / samples, b * (k ? 2 : 1) / samples];
+  });
+  const series = theta => coefficients.reduce((sum, [a, b], k) => sum + a * Math.cos(k * theta) + b * Math.sin(k * theta), 0);
+  let shift = 0;
+  values.forEach((value, index) => { shift = Math.max(shift, series(index / samples * Math.PI * 2) - value); });
+  return theta => (series(theta) - shift) * margin;
+}
 export function interpolatePose(from, to, progress) {
   const t = eased(Math.max(0, Math.min(1, progress)));
   if (t === 0) return structuredClone(from);

@@ -3,6 +3,7 @@ import { renderArchitecture } from './presentation-architecture.mjs';
 import { TECHNICAL_SCENES } from './presentation-technical.mjs';
 import { PERSONAS, PERSONA_ORDER, avatar } from './personas.mjs';
 import { portfolioFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE, VERIFIER_REPORT_IMPORTS, eur, percent } from './presentation-figures.mjs';
+import { PREPARED_LABEL, PREPARED_EXPLANATION, fallbackSentence } from './demo-fallback.mjs';
 
 const live = (scene, workspace, role, review, extra = {}) => ({ kind: 'live', workspace, role, review, ...extra, ...scene });
 
@@ -76,7 +77,7 @@ const GROWTH = [
     cue: 'Prepare the offer for the top opportunity and submit it to Finance.',
     note: 'The customer view is assembled only from approved fields: price, volume, delivery and the verified emissions statement. The agent rationale, our supplier and our margin stay internal. Ines can prepare and submit, not approve.' }, 'Growth', 'commercial', 'offer'),
   live({ id: 'offer-approval', section: 'Growth', title: 'Finance approves the margin. The offer is ready.',
-    cue: 'Approve the offer. The demo never sends it.',
+    cue: 'Approve the offer.',
     note: 'Sofia approves the exact offer version. Changed evidence or supply would make it stale. Sending stays a separate human action outside the demo.' }, 'Growth', 'finance', 'offer-approval'),
   { id: 'growth-result', section: 'Growth', title: 'Lower cost and new revenue, from one foundation.',
     lead: 'The evidence you need for compliance is also a sales argument.', visual: 'growth-result',
@@ -170,12 +171,15 @@ const tiles = (entries, className = '') => `<div class="presentation-tiles ${cla
 const note = text => `<p class="presentation-qualification">${escape(text)}</p>`;
 const hours = value => `${value < 10 ? value.toFixed(1) : Math.round(value)} h`;
 
-function castVisual() {
+function castVisual(business) {
+  const snapshot = business?.snapshot, loaded = snapshot?.shipments?.length ?? 0;
+  const state = !snapshot ? '' : loaded ? `Demo data: ${loaded} imports loaded${snapshot.declaration ? `, declaration ${snapshot.declaration.status}` : ''}. Use Start fresh demo below to begin from an empty state.`
+    : 'Demo data: empty, ready to start.';
   return `<div class="presentation-goal"><strong>Goal</strong><span>2026 annual CBAM declaration: raw supplier files to a filed declaration, on verified data wherever possible.</span></div>
     <div class="presentation-cast">${PERSONA_ORDER.map(role => {
       const person = PERSONAS[role];
       return `<div class="presentation-person${role === 'commercial' ? ' later' : ''}">${avatar(person)}<div><strong>${escape(person.name)}</strong><em>${escape(person.title)}</em><span>${escape(person.duty)}</span><small>${escape(person.ai)}</small></div></div>`;
-    }).join('')}</div>`;
+    }).join('')}</div>${state ? `<p class="presentation-demo-state">${escape(state)}</p>` : ''}`;
 }
 function resultsVisual(business) {
   const figures = portfolioFigures(business?.snapshot);
@@ -184,9 +188,9 @@ function resultsVisual(business) {
   return tiles([
     [`CBAM cost -${percent(figures.savingShare)}`, `${eur(figures.baselineEUR, 2)} on default values to ${eur(figures.achievedEUR, 2)} with verified data`],
     ['Verified coverage', `${figures.verified} of ${figures.imports} imports, ${percent(figures.verifiedTonnes / figures.tonnes)} of tonnes`],
-    [`Effort (modelled) about -${percent(effort.reduction)}`, `~${hours(effort.manualHours)} manual to ~${hours(effort.assistedHours)} assisted`, 'Time-model estimate, not a measurement'],
+    [`Effort (modelled) about -${percent(effort.reduction)}`, `~${hours(effort.manualHours)} manual to ~${hours(effort.assistedHours)} assisted`, 'Time model, not a measurement'],
     ['People stay in control', `${figures.resolved} exceptions decided, 2 approvals, ${figures.filed ? 'receipt recorded' : 'filing pending'}`],
-  ], 'four') + note('Synthetic pilot data. Cost figures are this run\'s persisted calculations.');
+  ], 'four');
 }
 function businessCaseVisual(business) {
   const figures = portfolioFigures(business?.snapshot), plan = businessCase(figures?.unitReduction);
@@ -198,7 +202,7 @@ function businessCaseVisual(business) {
     [plan.cashPositiveInFirstCycle ? 'Cash-positive in the first cycle' : 'Not cash-positive in the first cycle',
       `Net ${eur(plan.firstCycleNetEUR)} when 2026 certificates are bought (Feb-Sep 2027); ${eur(plan.year2NetEUR)} next cycle`,
       `Not counted: ${eur(BUSINESS_CASE.capacityFreedEUR)} of freed team capacity`],
-  ]) + note(`Even with 5% of exposure verified: ${eur(plan.stressSavingsEUR)} a year. Estimate: brief exposure, measured reduction, stated cost assumptions.`);
+  ]) + note(`Even with only 5% of exposure verified: ${eur(plan.stressSavingsEUR)} a year.`);
 }
 function growthResultVisual(business) {
   const figures = portfolioFigures(business?.snapshot), growth = growthFigures(business?.growth?.snapshot);
@@ -206,7 +210,7 @@ function growthResultVisual(business) {
     ['Lower cost', figures?.savingEUR != null ? `${eur(figures.savingEUR, 2)} less CBAM on this run's imports` : 'Verified evidence lowers the certificate bill'],
     ['Qualified pipeline', growth ? `${growth.opportunities} opportunities, ${eur(growth.revenueEUR)} revenue, ${eur(growth.marginEUR)} margin` : 'The radar turns verified evidence into qualified opportunities'],
     ['Controlled', growth ? `${growth.approvedOffers} offer approved by Finance; nothing sent automatically` : 'People approve every commitment'],
-  ]) + (growth ? note('Synthetic market signals and prices; pipeline, not booked revenue.') : '');
+  ]) + (growth ? note('Pipeline, not booked revenue.') : '');
 }
 
 export function renderPresentationScene(scene, business = null) {
@@ -214,7 +218,7 @@ export function renderPresentationScene(scene, business = null) {
     opening: () => tiles([['Protect margin', 'Defensible CBAM numbers'], ['Reduce effort', 'AI prepares, people decide'], ['Enable growth', 'Evidence that wins business']]),
     economics: () => tiles([['EUR 40m / year', 'CBAM exposure on default values'], ['EUR 4-6m', 'Achievable with verified supplier data'], ['70% less effort', 'Target for declaration work']]) + note('Figures from your brief.'),
     foundation: () => `<div class="presentation-two-uses"><div>Prepare the declaration</div><div>Win new business</div></div><div class="presentation-shared">Traceable evidence / controlled calculations / accountable people</div>`,
-    cast: castVisual,
+    cast: () => castVisual(business),
     results: () => resultsVisual(business),
     'business-case': () => businessCaseVisual(business),
     'next-level': () => tiles([['Win low-carbon tenders', 'Documented emissions below the threshold'], ['Beat default-value pricing', 'Lower CBAM cost per tonne than the same supply on default values'], ['Earn Scope 3 premiums', 'Where customers reward documented emissions']]),
@@ -234,116 +238,200 @@ export function renderPresentationScene(scene, business = null) {
     <div class="presentation-visual">${render()}</div></div>`;
 }
 
-const report = (status, label, text, target = null, cue = null) => ({ status, label, text, target, cue });
-const processing = item => ['AwaitingEvidence', 'EvidenceQueued', 'CalculationQueued'].includes(item.status);
+const NEXT = '#context [data-presentation="next"]', GUIDE_ACTION = '#presentation-guide [data-guide-action]';
+const DEMO_IMPORTS = 6, GAP = 'SHP-034', RUNNING = ['Queued', 'Scanning', 'Investigating'];
+const report = (status, label, text, target = null, extra = {}) => ({ status, label, text, target, ...extra });
+const processing = item => Boolean(item.document) && ['EvidenceQueued', 'CalculationQueued'].includes(item.status);
+// A demo import is loaded once both its customs record and its supplier file are retained.
+const loadedImport = item => Boolean(item.document && item.shipment.customs?.document);
+const firstName = role => PERSONAS[role].name.split(' ')[0];
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+const hasIndirect = item => Boolean(item?.evidence?.facts?.indirect != null && item.evidence.fields?.some(field => field.name === 'indirect' && field.value != null && field.anchor));
+// Every live state names the one real control to click; it is outlined automatically. A completed step points at
+// the presentation's own Next scene control, so the highlight always moves on.
+const done = (text, target = NEXT, click = 'Next scene') => report('recorded', 'Done', text, target, { click });
+const click = (text, target, label) => report('attention', 'Next step', text, target, { click: label });
+const wait = (label, text) => report('pending', label, `${text} Nothing to click yet.`);
+// A guide button runs the same business command as the workspace control: a skipped earlier step or a fallback.
+const guideAction = (text, label, business, id = '', extra = {}) =>
+  report('attention', extra.title ?? 'Earlier step needed', text, GUIDE_ACTION, { click: label, action: { label, business, id }, ...extra });
+const fallback = (items, business = 'prepared-result', id = null) => {
+  const ids = items.map(item => item.shipment?.id).filter(Boolean);
+  return guideAction(`${fallbackSentence(items[0].demoFallback, ids.length > 2 ? `${ids.length} imports` : ids.join(', '))} ${PREPARED_EXPLANATION}`,
+    PREPARED_LABEL, business, id ?? ids.join(','), { title: 'Step did not finish', fallback: true });
+};
+const DIALOGS = {
+  customs: ['Review the prefilled mass from the supplier record, then record it.', '#detail [data-business="save-customs"]', 'Record reviewed correction'],
+  replace: ['Replacing the draft clears both approvals; nothing is filed.', '#detail [data-business="prepare-replace"]', 'Prepare replacement and clear approvals'],
+  reset: ['The demo starts empty. Nothing is deleted: earlier runs stay in the audit history.', '#detail [data-business="demo-reset-confirm"]', 'Start fresh demo'],
+  export: ['The evidence pack is ready to download for verifiers and auditors. Close this window to continue.', '#detail [data-action="close-dialog"]', 'Close'],
+};
 
-function personaCheck(scene, business) {
-  if (!scene.role) return null;
-  const person = PERSONAS[scene.role];
-  if (business.config.mode === 'local') return business.role === scene.role ? null : report('handoff', `Hand over to ${person.name}`,
-    `This step belongs to ${person.title}. Switch to ${person.name} to continue.`, `#presentation-guide [data-business="role-${scene.role}"]`);
-  return business.principal.roles?.includes(`${business.importer}.${scene.role}`) ? null : report('attention', `${person.title} role required`,
-    `Sign in with an account that holds the ${person.title} role. The presentation cannot grant it.`, '[data-action="account"]');
+function personaCheck(role, business, reason = '') {
+  const person = PERSONAS[role];
+  if (business.config.mode === 'local') return business.role === role ? null : report('handoff', `Hand over to ${person.name}`,
+    `${reason}This step belongs to ${person.title}.`, `#presentation-guide [data-business="role-${role}"]`, { click: `Switch to ${firstName(role)}` });
+  return business.principal.roles?.includes(`${business.importer}.${role}`) ? null : report('attention', `${person.title} role required`,
+    `${reason}Sign in with an account that holds the ${person.title} role. The presentation cannot grant it.`, '[data-action="account"]', { click: 'Pilot account' });
+}
+// A skipped step that needs another person: hand over first, then run it from the guide.
+function asRole(business, role, text, label, command, id = '', extra = {}) {
+  if (business.config.mode === 'local' && business.role !== role)
+    return guideAction(`${text} Switch to ${PERSONAS[role].name}, complete it, then continue.`, `Switch to ${firstName(role)}`, `role-${role}`);
+  return personaCheck(role, business, `${text} `) ?? guideAction(text, label, command, id, extra);
 }
 
-function complianceReport(scene, business, snapshot, item) {
-  const review = business.declarationReview(), figures = portfolioFigures(snapshot);
-  const recorded = (text, target, cue) => report('recorded', 'Done', text, target, cue);
-  const next = (text, target, cue) => report('attention', 'Next step', text, target, cue);
-  switch (scene.review) {
-    case 'arrive': {
-      if (!snapshot.shipments.length) return next('Load the six synthetic imports with their supplier files and customs records.', '#workspace [data-business="seed"]');
-      const busy = snapshot.shipments.filter(processing).length;
-      if (busy) return report('pending', 'AI is reading supplier files', `${busy} of ${snapshot.shipments.length} imports are still being extracted and calculated.`);
-      return report('observed', 'Evidence read', `${figures.extracted} of ${figures.imports} supplier files read automatically. ${figures.imports - figures.ready} import needs attention.`,
-        '#workspace [data-business-id="SHP-034"]');
-    }
-    case 'gap':
-      if (item.evidence?.fields?.some(field => field.name === 'indirect' && field.value != null && field.anchor))
-        return recorded(`${scene.shipment} already has its corrected source. Its history keeps the original gap.`, '#inspector [data-business="trace"]');
-      if (item.clarification) return recorded('Request for the missing value recorded for the supplier (simulated; no message sent).', '#workspace .source-lines');
-      return report('observed', 'Gap found', item.exception?.message ?? `${scene.shipment} has no complete evidence yet.`, '#workspace [data-business="clarify"]');
-    case 'repair':
-      if (processing(item)) return report('pending', 'Processing the corrected file', 'Extraction and recalculation are running. Do not upload again.');
-      if (item.evidence?.facts?.indirect != null && item.evidence.fields.some(field => field.name === 'indirect' && field.value != null && field.anchor))
-        return recorded('Indirect emissions are now extracted with their source anchor.', '#inspector [data-business="source"]');
-      return next('Choose the corrected supplier file and upload it.', '#business-upload');
-    case 'customs': return item.reconciliation?.status === 'Matched'
-      ? recorded(`Customs and supplier records match. ${figures.matched} of ${figures.imports} imports reconciled.`, '#inspector [data-business="trace"]')
-      : processing(item) ? report('pending', 'Recalculating', 'The reviewed correction is being applied.')
-        : next(`Customs: ${item.reconciliation?.status ?? 'not reconciled'}. Record the reviewed mass.`, '#inspector [data-business="customs"]');
-    case 'verified': {
-      const rows = VERIFIER_REPORT_IMPORTS.map(id => snapshot.shipments.find(row => row.shipment.id === id)).filter(Boolean);
-      if (rows.some(processing)) return report('pending', 'Recalculating with verified data', 'Verified installation data is replacing default values.');
-      const missing = rows.filter(row => !row.evidence?.verification);
-      if (!missing.length && rows.length) return recorded(`Exposure on these imports: ${eur(figures.baselineEUR, 2)} on default values, ${eur(figures.achievedEUR, 2)} verified.`, '#workspace .savings-card');
-      if (missing.some(row => !row.evidence?.facts)) return next('Finish the open evidence first; verification needs extracted installation data.', '#workspace');
-      return next(`${missing.length} verification reports are waiting to be attached.`, '#workspace [data-business="verify-received"]');
-    }
-    case 'draft':
-      if (review.artifact && !review.stale) return recorded(`Annual draft prepared for ${review.artifact.lines.length} imports.`, '#workspace .declaration-summary');
-      if (snapshot.shipments.some(row => row.status !== 'Ready' || row.reconciliation?.status !== 'Matched'))
-        return next('Every import must be ready and reconciled before the annual draft.', '#workspace');
-      return next(review.stale ? 'Inputs changed. Prepare a replacement draft.' : 'Prepare the annual draft.', '#workspace [data-business="prepare"]');
-    case 'funding':
-    case 'declarant': {
-      const finance = scene.review === 'funding';
-      if (review.stale) return next('Inputs changed. Prepare a replacement draft; both approvals are needed again.', '#workspace [data-business="prepare"]');
-      if (!review.artifact) return next('Prepare the annual draft first.', '#workspace [data-business="prepare"]');
-      if (finance ? review.finance : review.approval) return recorded(`${finance ? 'Funding' : 'Declarant'} approval recorded for this exact draft.`,
-        `.declaration-step[aria-label="${finance ? 'Finance approval' : 'Declarant approval'}"]`);
-      if (!finance && !review.finance) return next('Finance approval comes first.', '#workspace .declaration-summary');
-      return report('observed', 'Decision', finance ? `Funding need ${eur(Number(review.artifact.financeProposal?.fundingEUR), 2)}, purchase window February to September 2027.`
-        : 'Exact draft, separate Finance approval, hash-bound signature.', `#workspace [data-business="${finance ? 'finance' : 'approve'}"]`);
-    }
-    case 'receipt':
-      if (review.stale) return next('Inputs changed after this artifact. Prepare and approve a replacement.', '#workspace .declaration-summary');
-      if (review.filed) return recorded(`Receipt ${review.declaration.receipt.id} recorded. Export the evidence pack.`, '#workspace [data-business="export"]');
-      if (review.locked) return report('pending', 'Waiting for the receipt', 'The filing is being acknowledged. Do not submit again.', '#workspace .declaration-summary');
-      if (!review.approval) return next('Both approvals are needed before filing.', '#workspace .declaration-summary');
-      return report('observed', 'Ready to file', 'File to the registry (simulated), then inspect the receipt.', '#workspace [data-business="file"]');
-    default: throw new Error(`Unknown presentation review ${scene.review}`);
-  }
+function context(business) {
+  const snapshot = business.snapshot, rows = snapshot.shipments, find = id => rows.find(row => row.shipment.id === id);
+  const growth = business.growth?.snapshot ?? null;
+  return { business, snapshot, rows, find, gap: find(GAP), review: business.declarationReview(), figures: portfolioFigures(snapshot),
+    growth, run: growth ? business.growth.currentRun?.() ?? growth.runs?.[0] ?? null : null };
+}
+function processed(rows) {
+  const stuck = rows.filter(row => row.demoFallback);
+  if (stuck.length) return fallback(stuck);
+  const busy = rows.filter(processing);
+  return busy.length ? wait('Processing', `${busy.map(row => row.shipment.id).join(', ')} ${busy.length === 1 ? 'is' : 'are'} still being read and calculated.`) : null;
+}
+function scanState(run, inWorkspace) {
+  const start = ['Start the agent: it reads every signal and evaluates each match with deterministic tools.', 'Start AI opportunity scan'];
+  if (!run) return inWorkspace ? click(start[0], '#workspace [data-business="growth-scan"]', start[1]) : guideAction('The AI opportunity scan was not started yet (skipped earlier).', start[1], 'growth-scan');
+  if (run.demoFallback) return fallback([run], 'growth-prepared', run.id);
+  if (RUNNING.includes(run.status)) return wait('Agent investigating', `${run.progress?.toolCalls ?? run.toolCalls ?? 0} tool calls so far. Every number comes from a deterministic tool.`);
+  if (run.status === 'Concluded') return null;
+  const text = `The last scan ended ${run.status}${run.message ? `: ${run.message}` : ''}. Start a new scan on the current evidence.`;
+  return inWorkspace ? click(text, '#workspace [data-business="growth-scan"]', 'Run a new scan') : guideAction(text, 'Run a new scan', 'growth-scan');
 }
 
-function growthReport(scene, business) {
-  const growth = business.growth?.snapshot;
-  if (!growth) return report('attention', 'Loading', 'The growth read-back has not loaded yet.');
-  const next = (text, target) => report('attention', 'Next step', text, target);
-  const run = business.growth.currentRun?.() ?? growth.runs?.[0];
-  const opportunities = run?.artifact?.opportunities ?? [];
-  switch (scene.review) {
-    case 'radar':
-      if (!growth.catalog) return next('Load the eight synthetic market signals.', '#workspace [data-business="growth-seed"]');
-      if (!run) return next('Start the AI opportunity scan.', '#workspace [data-business="growth-scan"]');
-      return report('observed', 'Scan started', `${growth.catalog.signals.length} signals, ${growth.supply.length} supply options from the compliance portfolio.`, '#workspace .growth-progress');
-    case 'scan':
-      if (!run) return next('Start the AI opportunity scan.', '#workspace [data-business="growth-scan"]');
-      if (['Queued', 'Scanning', 'Investigating'].includes(run.status)) return report('pending', 'Agent investigating',
-        `${run.progress?.toolCalls ?? run.toolCalls ?? 0} tool calls so far. Every number comes from a deterministic tool.`, '#workspace .growth-progress');
-      return report('recorded', 'Scan complete', `${run.turns} model turns, ${run.toolCalls} tool calls. Status: ${run.status}.`, '#workspace .growth-trace');
-    case 'opportunities':
-      if (!opportunities.length) return run && !['Queued', 'Scanning', 'Investigating'].includes(run.status)
-        ? report('observed', 'No opportunity qualified', run.message ?? 'Nothing met the margin and evidence rules.', '#workspace .growth-declined')
-        : report('pending', 'Waiting for the scan', 'Opportunities appear when the agent concludes.');
-      return report('observed', 'Opportunities', `${opportunities.length} qualified, ${run.artifact.declined?.length ?? 0} declined, ${run.artifact.needsFacts?.length ?? 0} need facts.`, '#workspace .growth-opportunities');
-    case 'offer': {
-      const offer = growth.offers?.[0];
-      if (!opportunities.length) return next('Complete the opportunity scan first.', '#workspace [data-business="growth-scan"]');
-      if (!offer) return next('Prepare the offer for the top opportunity.', `#workspace [data-business="growth-offer"]`);
-      if (offer.status === 'Draft') return next('Submit the offer to Finance.', '#workspace [data-business="growth-submit"]');
-      return report('recorded', 'Submitted', `${offer.id} submitted for Finance approval.`, '#workspace .growth-offer');
-    }
-    case 'offer-approval': {
-      const offer = growth.offers?.[0];
-      if (!offer) return next('Prepare and submit an offer first.', '#workspace [data-business="growth-offer"]');
-      if (offer.status === 'Approved') return report('recorded', 'Approved', `${offer.id} approved. Ready to send; nothing was sent.`, '#workspace .growth-offer');
-      if (offer.status !== 'Submitted') return next('Commercial must submit the offer first.', '#workspace .growth-offer');
-      return report('observed', 'Decision', `Margin ${eur(Number(offer.internal?.marginEUR))} on ${eur(Number(offer.totalEUR))}.`, '#workspace [data-business="growth-approve"]');
-    }
-    default: throw new Error(`Unknown presentation review ${scene.review}`);
-  }
-}
+// Earlier steps in demo order; each returns guidance while that step is still open, otherwise null.
+const STEPS = {
+  loaded: ({ rows }) => {
+    const loaded = rows.filter(loadedImport).length;
+    return loaded >= DEMO_IMPORTS ? null : guideAction(rows.length ? `Only ${loaded} of ${DEMO_IMPORTS} demo imports are fully loaded.`
+      : 'The demo imports are not loaded yet (skipped earlier).', rows.length ? 'Load the remaining demo imports' : 'Load the six demo imports', 'seed');
+  },
+  processed: ({ rows }) => processed(rows),
+  repaired: ({ gap, business }) => {
+    if (!gap || gap.evidence?.facts) return null;
+    const file = business.preparedFile?.(gap);
+    return file ? guideAction(`The corrected supplier file for ${GAP} was not uploaded yet (skipped earlier).`, `Upload corrected file (prepared: ${file})`, 'upload-prepared', GAP) : null;
+  },
+  customs: ({ gap }) => gap?.reconciliation?.status === 'Exception'
+    ? guideAction(`The customs difference on ${GAP} was not reviewed yet (skipped earlier).`, 'Review customs correction', 'customs', GAP) : null,
+  verified: ({ find }) => {
+    const open = VERIFIER_REPORT_IMPORTS.map(find).filter(row => row?.evidence?.facts && !row.evidence.verification);
+    return open.length ? guideAction(`${plural(open.length, 'received verification report')} ${open.length === 1 ? 'is' : 'are'} not attached yet (skipped earlier), so default values would still apply.`,
+      `Attach ${plural(open.length, 'received report')}`, 'verify-received') : null;
+  },
+  draft: ({ review }) => review.artifact && !review.stale ? null : guideAction(review.stale ? 'Inputs changed after the draft; a replacement draft is needed.'
+    : 'The annual draft was not prepared yet (skipped earlier).', review.stale ? 'Prepare replacement draft' : 'Prepare annual draft', 'prepare'),
+  finance: ({ review, business }) => review.finance ? null : asRole(business, 'finance', 'Funding approval was skipped earlier.', 'Approve funding / finance', 'finance'),
+  declarant: ({ review, business }) => review.approval ? null : asRole(business, 'declarant', 'Declarant approval was skipped earlier.', 'Approve exact draft / declarant', 'approve'),
+  catalog: ({ growth, business }) => growth.catalog ? null : asRole(business, 'commercial', 'The market signals were not loaded yet (skipped earlier).', 'Load market signals', 'growth-seed'),
+  scan: ({ run, business }) => {
+    const state = scanState(run, false), action = state?.action;
+    return action ? asRole(business, 'commercial', state.text, action.label, action.business, action.id, state.fallback ? { title: state.label, fallback: true } : {}) : state;
+  },
+  offer: ({ growth, run, business }) => {
+    const offer = growth.offers?.[0], top = run?.artifact?.opportunities?.[0];
+    if (offer && offer.status !== 'Draft') return null;
+    if (!offer) return top ? asRole(business, 'commercial', 'The offer was not prepared yet (skipped earlier).', 'Prepare offer', 'growth-offer', `${run.id}:${top.id}`) : null;
+    return asRole(business, 'commercial', 'The offer was not submitted to Finance yet (skipped earlier).', 'Submit to Finance', 'growth-submit', offer.id);
+  },
+};
+const ROLE_STEPS = new Set(['finance', 'declarant', 'catalog', 'scan', 'offer']);
+const COMPLIANCE_STEPS = ['loaded', 'processed', 'repaired', 'customs', 'verified'];
+const EVIDENCE = ['loaded', 'processed', 'repaired', 'verified'];
+const SCENES = {
+  arrive: { steps: [], own: ({ rows, figures }) => {
+    if (!rows.length) return click('Load the six imports with their supplier files and customs records. AI extraction starts automatically.',
+      '#workspace [data-business="seed"]', 'Load the six demo imports');
+    const open = STEPS.loaded({ rows }) ?? processed(rows);
+    if (open) return open.status === 'pending' ? wait('AI is reading supplier files', `${rows.filter(processing).length} of ${rows.length} imports are still being extracted and calculated.`) : open;
+    return done(`${figures.extracted} of ${figures.imports} supplier files read and anchored automatically. ${figures.imports - figures.ready} import needs a look: ${GAP}.`);
+  } },
+  gap: { steps: ['loaded'], own: ({ gap }) => {
+    if (gap.demoFallback) return fallback([gap]);
+    if (processing(gap)) return wait(`Reading ${GAP}`, 'The supplier file is still being read.');
+    if (hasIndirect(gap)) return done(`${GAP} already has its corrected source. Its history keeps the original gap.`);
+    if (gap.clarification) return done('Request for the missing value recorded for the supplier.');
+    if (gap.exception) return click(`${gap.exception.message} Nothing is guessed or defaulted; ask the supplier.`, '#workspace [data-business="clarify"]', 'Request missing value from supplier');
+    return wait(`Reading ${GAP}`, 'The extraction result is not recorded yet.');
+  } },
+  repair: { steps: ['loaded'], own: ({ gap, business }) => {
+    if (gap.demoFallback) return fallback([gap]);
+    if (processing(gap)) return wait('Processing the corrected file', 'Extraction, validation and recalculation are running; do not upload again.');
+    if (hasIndirect(gap)) return done('Indirect emissions are now extracted with their source anchor.');
+    const file = business.preparedFile?.(gap);
+    return file ? click('Upload the corrected supplier file.',
+      '#workspace [data-business="upload-prepared"]', `Upload corrected file (prepared: ${file})`)
+      : report('attention', 'Prepared file unavailable', 'The prepared corrected file is not available in this build; skip this live step.');
+  } },
+  customs: { steps: ['loaded'], own: context => {
+    const { gap, figures } = context;
+    if (gap.demoFallback) return fallback([gap]);
+    if (processing(gap)) return wait('Recalculating', 'The reviewed correction is being applied.');
+    if (gap.reconciliation?.status === 'Matched') return done(`Customs and supplier records match. ${figures.matched} of ${figures.imports} imports reconciled.`);
+    if ((gap.shipment.customs?.revision ?? 1) > 1 && !gap.evidence?.facts) return STEPS.repaired(context) ?? wait('Waiting for evidence', `${GAP} reconciles once its evidence is calculated.`);
+    return click(`Supplier says ${Number(gap.shipment.mass).toLocaleString('en-GB')} t, customs says ${Number(gap.shipment.customs?.mass).toLocaleString('en-GB')} t. Review the difference; nothing is corrected silently.`,
+      '#inspector [data-business="customs"]', 'Review customs correction');
+  } },
+  verified: { steps: ['loaded', 'processed', 'repaired'], own: ({ find, figures }) => {
+    const rows = VERIFIER_REPORT_IMPORTS.map(find).filter(Boolean);
+    const open = processed(rows);
+    if (open) return open.status === 'pending' ? wait('Recalculating with verified data', 'Verified installation data is replacing default values.') : open;
+    const missing = rows.filter(row => !row.evidence?.verification);
+    if (!missing.length && rows.length) return done(`Exposure on these imports: ${eur(figures.baselineEUR, 2)} on default values, ${eur(figures.achievedEUR, 2)} verified.`);
+    return click(`${plural(missing.length, 'supplier verification report')} received and waiting to be attached.`, '#workspace [data-business="verify-received"]', `Attach ${plural(missing.length, 'received report')}`);
+  } },
+  draft: { steps: COMPLIANCE_STEPS, own: ({ review, rows }) => {
+    if (review.artifact && !review.stale) return done(`Annual draft prepared for ${review.artifact.lines.length} imports. Sofia approves the funding next.`);
+    const open = rows.filter(row => row.status !== 'Ready' || row.reconciliation?.status !== 'Matched');
+    if (open.length) return report('attention', 'Not ready yet', `${open.map(row => row.shipment.id).join(', ')} must be ready and reconciled before the annual draft.`);
+    return click(review.stale ? 'Inputs changed. Prepare a replacement draft; both approvals are needed again.' : 'Every import is ready and reconciled.',
+      '#workspace [data-business="prepare"]', review.stale ? 'Prepare replacement draft' : 'Prepare annual draft');
+  } },
+  funding: { steps: [...COMPLIANCE_STEPS, 'draft'], own: ({ review }) => review.finance ? done('Funding approval recorded for this exact draft. Miguel signs next.')
+    : click(`Funding need ${eur(Number(review.artifact.financeProposal?.fundingEUR), 2)}, purchase window February to September 2027.`,
+      '#workspace [data-business="finance"]', 'Approve funding / finance') },
+  sign: { steps: [...COMPLIANCE_STEPS, 'draft', 'finance'], own: ({ review }) => review.approval ? done('Declarant approval recorded for this exact draft.')
+    : click('Exact draft, separate Finance approval, hash-bound signature.', '#workspace [data-business="approve"]', 'Approve exact draft / declarant') },
+  file: { steps: [...COMPLIANCE_STEPS, 'draft', 'finance', 'declarant'], own: ({ review, business }) => {
+    const receipt = review.filed && `Receipt ${review.declaration.receipt.id} recorded${review.declaration.receipt.completion ? ' (prepared result, marked in the trace)' : ''}.`;
+    if (receipt && business.exportedDigest === review.artifact.digest) return done(`${receipt} Evidence pack exported for auditors.`);
+    if (receipt) return report('recorded', 'Done', `${receipt} Export the evidence pack for auditors, then continue.`, '#workspace [data-business="export"]', { click: 'Export evidence pack' });
+    if (review.declaration?.demoFallback) return fallback([review.declaration], 'filing-prepared', '');
+    if (review.locked) return wait('Waiting for the receipt', 'The registry is acknowledging the filing; do not submit again.');
+    return click('Both approvals are recorded for this exact draft. File it to the registry.', '#workspace [data-business="file"]', 'File to mock registry');
+  } },
+  radar: { steps: EVIDENCE, own: ({ growth, run }) => {
+    if (!growth.catalog) return click('Load eight tenders, customer requests and sustainability programmes.', '#workspace [data-business="growth-seed"]', 'Load market signals');
+    if (!run) return scanState(null, true);
+    return done(`Scan started: ${growth.catalog.signals.length} signals, ${growth.supply.length} supply options from the compliance portfolio.`);
+  } },
+  scan: { steps: [...EVIDENCE, 'catalog'], own: ({ run }) => scanState(run, true)
+    ?? done(`${run.turns} model turns, ${run.toolCalls} tool calls${run.preparedResult ? ', completed with the prepared result' : ''}. Every number came from a tool.`) },
+  opportunities: { steps: [...EVIDENCE, 'catalog'], own: ({ run }) => {
+    const state = scanState(run, true);
+    if (state) return state;
+    const artifact = run.artifact ?? {}, count = artifact.opportunities?.length ?? 0;
+    return done(count ? `${count} qualified, ${artifact.declined?.length ?? 0} declined, ${artifact.needsFacts?.length ?? 0} need facts.` : run.message ?? 'Nothing met the margin and evidence rules.');
+  } },
+  offer: { steps: [...EVIDENCE, 'catalog', 'scan'], own: ({ growth, run }) => {
+    const offer = growth.offers?.[0], top = run?.artifact?.opportunities?.[0];
+    if (!offer) return top ? click('Prepare the offer for the top opportunity.', `#workspace [data-business="growth-offer"][data-business-id="${run.id}:${top.id}"]`, 'Prepare offer')
+      : report('attention', 'No opportunity', 'The scan found no qualified opportunity, so there is nothing to offer; skip this live step.');
+    if (offer.status === 'Draft') return click('Check the customer view, then submit it for Finance approval.', '#workspace [data-business="growth-submit"]', 'Submit to Finance');
+    if (offer.status === 'Stale') return click('Evidence changed after this offer. Start a new scan on the current evidence.', '#workspace [data-business="growth-scan"]', 'Run a new scan');
+    return done(`${offer.id} submitted for Finance approval.`);
+  } },
+  'offer-approval': { steps: [...EVIDENCE, 'catalog', 'scan', 'offer'], own: ({ growth }) => {
+    const offer = growth.offers?.[0];
+    if (!offer) return report('attention', 'No offer', 'There is no submitted offer to approve; skip this live step.');
+    if (offer.status === 'Approved') return done(`${offer.id} approved. Ready to send.`);
+    return click(`Margin ${eur(Number(offer.internal?.marginEUR))} on ${eur(Number(offer.totalEUR))}.`, '#workspace [data-business="growth-approve"]', 'Approve offer');
+  } },
+};
 
 export function presentationReport(scene, business, state, workspaces) {
   if (scene.kind !== 'live') return report('narrative', 'Story', 'Navigation changes views only.');
@@ -351,19 +439,32 @@ export function presentationReport(scene, business, state, workspaces) {
   if (!workspaces.includes(scene.workspace)) return report('unavailable', 'Not integrated in this build', `The ${scene.workspace} workspace is not available in this build.`);
   if (!business.principal || !business.snapshot) return report('unavailable', 'Sign-in required',
     'Use the normal account control. The presentation cannot select an Entra identity or grant permissions.', '[data-action="account"]');
+  const dialog = DIALOGS[business.dialogKind];
+  if (dialog) return report('attention', 'Next step', dialog[0], dialog[1], { click: dialog[2] });
   if (state.mode !== 'work' || state.workspace !== scene.workspace) return report('attention', 'Outside the guided view',
-    'Your work context is preserved. Return to the guided view; nothing will be repeated.');
+    'Your work context is preserved. Return to the guided view; nothing will be repeated.', '#presentation-guide [data-presentation="return"]', { click: 'Return to guided view' });
   if (business.busy) return report('pending', 'Working', 'A real action is in progress. Wait for its recorded result.');
-  if (business.feedback?.kind === 'error') return report('attention', 'Action needs attention', business.feedback.message, '#business-feedback');
-  const handoff = personaCheck(scene, business);
+  if (business.feedback?.kind === 'error') return report('attention', business.feedback.title ?? 'Action needs attention',
+    `${business.feedback.message}${business.feedback.hint ? ` ${business.feedback.hint}` : ''}`, '#business-feedback [data-business="refresh"]', { click: 'Refresh recorded state' });
+  const definition = SCENES[scene.id];
+  if (!definition) throw new Error(`Unknown presentation scene ${scene.id}`);
+  if (scene.workspace === 'Growth' && !business.growth?.snapshot) return report('attention', 'Loading', 'The growth read-back has not loaded yet.');
+  const facts = context(business);
+  let open = null;
+  for (const step of definition.steps) {
+    const result = STEPS[step](facts);
+    if (result) { open = { step, result }; break; }
+  }
+  if (open && ROLE_STEPS.has(open.step)) return open.result;
+  const handoff = personaCheck(scene.role, business);
   if (handoff) return handoff;
-  if (scene.workspace === 'Growth') return growthReport(scene, business);
-  const snapshot = business.snapshot;
-  const item = scene.shipment ? snapshot.shipments.find(row => row.shipment.id === scene.shipment) : null;
-  if (scene.shipment && !item) return report('attention', 'Next step', `${scene.shipment} is not loaded yet. Load the six synthetic imports first.`, '#workspace [data-business="seed"]');
-  if (item && business.item(state)?.shipment.id !== scene.shipment) return report('attention', 'Another import is selected',
-    `Return to ${scene.shipment} to follow this step.`);
-  return complianceReport(scene, business, snapshot, item);
+  if (open) return open.result;
+  if (scene.shipment) {
+    if (!facts.find(scene.shipment)) return STEPS.loaded({ rows: [] });
+    if (business.item(state)?.shipment.id !== scene.shipment) return report('attention', 'Another import is selected',
+      `Return to ${scene.shipment} to follow this step.`, '#presentation-guide [data-presentation="return"]', { click: 'Return to guided view' });
+  }
+  return definition.own(facts);
 }
 
 export function presentationValue(scene, business) {
@@ -398,22 +499,24 @@ export function renderPresentationGuide(scene, result, business) {
     ? 'Local demo people' : business?.config?.mode === 'azure' ? 'Entra-assigned permissions' : 'No connected backend';
   const person = scene.role ? PERSONAS[scene.role] : null, value = presentationValue(scene, business);
   const handoff = result.status === 'handoff' && business?.config?.mode === 'local';
+  const action = result.action;
   return `<div class="presentation-guide-copy">${person ? `<div class="presentation-persona">${avatar(person)}<span><strong>${escape(person.name)}</strong><small>${escape(person.title)}</small></span></div>` : ''}
     <div class="eyebrow">${escape(scene.section)}</div>
     <h1 tabindex="-1" id="presentation-heading">${escape(scene.title)}</h1>
-    <p id="presentation-cue">${escape(result.cue ?? scene.cue)}</p>
-    ${scene.id === 'repair' && business?.config?.mode === 'local' && result.status !== 'recorded'
-      ? '<a class="presentation-fixture" href="./demo/SHP-034-clean.xlsx" download>Get the corrected supplier file</a>' : ''}</div>
+    <p id="presentation-cue">${escape(scene.cue)}</p></div>
     ${handoff ? `<div class="presentation-handoff">${avatar(person)}<div><strong>Hand over to ${escape(person.name)}</strong><span>${escape(person.title)}: ${escape(person.duty.toLowerCase())}</span></div>
       <button class="primary" data-business="role-${scene.role}"${business.busy ? ' disabled' : ''}>Switch to ${escape(person.name.split(' ')[0])}</button></div>` : ''}
     ${value && !handoff ? `<div class="presentation-value"><strong>Why it matters</strong><p>${escape(value)}</p></div>` : ''}
-    <div class="presentation-guide-status" data-status="${result.status}"><strong>${escape(result.label)}</strong>
-    <p role="status">${escape(result.text)}</p><small>${escape(identity)} / synthetic pilot data</small>
+    <div class="presentation-guide-status" data-status="${result.status}"${result.fallback ? ' data-fallback="true"' : ''}><strong>${escape(result.label)}</strong>
+    <p role="status">${escape(result.text)}</p>
+    ${result.click ? `<p class="presentation-click">Click <strong>${escape(result.click)}</strong></p>` : ''}
+    ${action ? `<button class="primary${result.fallback ? ' fallback' : ''}" data-business="${escape(action.business)}" data-business-id="${escape(action.id ?? '')}" data-guide-action${business?.busy ? ' disabled' : ''}>${escape(action.label)}</button>` : ''}
+    <small>${escape(identity)}</small>
     <div class="presentation-guide-actions">${control('Show next action', 'focus', !result.target)}
     ${result.label === 'Outside the guided view' || result.label === 'Another import is selected' ? control('Return to guided view', 'return') : ''}</div></div>`;
 }
 
-export function renderPresentationControls(session, result, busy = false, motion = {}) {
+export function renderPresentationControls(session, result, busy = false, motion = {}, demo = {}) {
   const scene = session.scene, index = PRESENTATION_SCENES.indexOf(scene);
   const skip = scene.kind === 'live' && ['unavailable', 'attention', 'pending', 'handoff'].includes(result.status);
   return `<div class="presentation-controls" aria-label="Presentation navigation">
@@ -422,6 +525,7 @@ export function renderPresentationControls(session, result, busy = false, motion
       `<option value="${item.id}"${item === scene ? ' selected' : ''}>${escape(item.section)} / ${escape(item.title)}</option>`).join('')}</select></label>
     <span class="presentation-counter">${index + 1} / ${PRESENTATION_SCENES.length}${session.skipped.size ? ` / ${session.skipped.size} skipped` : ''}</span>
     ${motion.available ? control(motion.reduced ? 'Motion reduced' : motion.paused ? 'Resume 3D' : 'Pause 3D', 'motion', motion.reduced, 'quiet') : ''}
+    ${scene.id === 'cast' && demo.reset ? control('Start fresh demo', 'reset', busy, 'quiet') : ''}
     ${index < PRESENTATION_SCENES.length - 1 ? control(skip ? 'Skip live step' : 'Next scene', skip ? 'skip' : 'next', busy, 'primary') : ''}
     ${control('Exit presentation', 'exit', busy, 'quiet')}</div>`;
 }

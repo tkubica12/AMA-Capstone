@@ -14,6 +14,8 @@ from carbon_harbor import workflows
 from carbon_harbor.activities import Activities
 from carbon_harbor.api import create_app
 from carbon_harbor.auth import Actor
+from carbon_harbor.demo import SOURCE as PREPARED
+from carbon_harbor.demo import WAIT_SECONDS, Demo
 from carbon_harbor.domain import DomainError, decimal
 from carbon_harbor.fixtures import fixture
 from carbon_harbor.growth import (
@@ -1044,3 +1046,68 @@ def test_customer_offer_never_carries_internal_economics_from_agent_text(portfol
         ):
             assert secret not in text, secret
     assert offer["internal"]["agentRationale"] == opportunity["pitch"]
+
+
+def test_prepared_scan_after_a_timeout_equals_the_reference_classification(portfolios, tmp_path, monkeypatch):
+    harness = portfolio(portfolios, tmp_path / "prepared")
+    growth, result, _ = admit(harness, "radar-prepared-timeout")
+    demo = Demo(harness.store, harness.documents)
+    run = growth.snapshot(SCOPE, actor())["runs"][0]
+    assert "demoFallback" not in demo.annotate_growth(growth.snapshot(SCOPE, actor()))["runs"][0]
+    arguments = (SCOPE, result["id"], actor("commercial"), run["revision"])
+    rejected("FALLBACK_NOT_OFFERED", demo.complete_scan, *arguments)
+    monkeypatch.setitem(WAIT_SECONDS, "scan", 0)
+    offer = demo.annotate_growth(growth.snapshot(SCOPE, actor()))["runs"][0]["demoFallback"]
+    assert offer["reason"] == "timeout" and offer["label"] == "Complete with prepared result"
+    rejected("FORBIDDEN", demo.complete_scan, SCOPE, result["id"], actor(), run["revision"])
+    rejected(
+        "STALE_REVISION", demo.complete_scan, SCOPE, result["id"], actor("commercial"), run["revision"] + 1
+    )
+    assert demo.complete_scan(*arguments)["source"] == PREPARED
+    assert demo.complete_scan(*arguments)["duplicate"] is True
+
+    def forbidden(*args):
+        pytest.fail("A scan completed with a prepared result must not call the model.")
+
+    harness.activities.growth_model = forbidden
+    harness.drain()
+    run = growth.snapshot(SCOPE, actor())["runs"][0]
+    assert run["status"] == "Concluded" and run["preparedResult"]["source"] == PREPARED
+    assert "demoFallback" not in demo.annotate_growth(growth.snapshot(SCOPE, actor()))["runs"][0]
+    artifact = run["artifact"]
+    assert {value["signalId"]: value["supplyId"] for value in artifact["opportunities"]} == DEMO_SHORTLIST
+    assert {value["signalId"] for value in artifact["declined"]} == DEMO_DECLINED
+    assert {value["signalId"]: value["fields"] for value in artifact["needsFacts"]} == NEEDS_FACTS
+    assert all(value["pitch"].startswith("Prepared demo result") for value in artifact["opportunities"])
+    _, _, reference, _ = concluded(portfolios, tmp_path / "reference")
+    assert artifact["totals"] == reference["artifact"]["totals"]
+    for ours, theirs in zip(artifact["opportunities"], reference["artifact"]["opportunities"], strict=True):
+        assert {key: value for key, value in ours.items() if key != "pitch"} == {
+            key: value for key, value in theirs.items() if key != "pitch"
+        }
+    offer = growth.prepare_offer(
+        SCOPE, run["id"], "OPP-SIG-LIS-METRO", artifact["digest"], actor("commercial")
+    )["offer"]
+    growth.submit_offer(SCOPE, offer["id"], offer["digest"], actor("commercial"))
+    assert growth.approve_offer(SCOPE, offer["id"], offer["digest"], actor("finance"))["approved"] is True
+
+
+def test_prepared_scan_after_a_failed_model_and_never_for_a_stale_scan(portfolios, tmp_path):
+    harness = portfolio(portfolios, tmp_path)
+    growth, result, _ = admit(harness, "radar-prepared-error")
+    demo = Demo(harness.store, harness.documents)
+
+    def broken(context, envelope):
+        raise DomainError("MODEL_RESPONSE", "Foundry request failed (500); no fallback was substituted.", 502)
+
+    harness.activities.growth_model = broken
+    harness.drain()
+    run = growth.snapshot(SCOPE, actor())["runs"][0]
+    assert run["status"] == "Failed"
+    offer = demo.annotate_growth(growth.snapshot(SCOPE, actor()))["runs"][0]["demoFallback"]
+    assert offer["reason"] == "error" and offer["code"] == "MODEL_RESPONSE"
+    verify(harness, "SHP-042")
+    assert "demoFallback" not in demo.annotate_growth(growth.snapshot(SCOPE, actor()))["runs"][0]
+    rejected(
+        "FALLBACK_NOT_OFFERED", demo.complete_scan, SCOPE, result["id"], actor("commercial"), run["revision"]
+    )

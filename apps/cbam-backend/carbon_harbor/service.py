@@ -8,17 +8,21 @@ from .domain import (
     PILOT_RULES,
     decimal,
     digest,
+    importer_of,
     mass_tonnes,
     now,
     reconcile,
     require,
     text,
+    valid_partition,
     validate_rules,
     validate_shipment,
 )
 from .insights import build_insights
 from .process import ProcessManager
 from .store import Store, Transaction
+
+DEMO_FAULTS = ("stall-processing", "stall-filing", "extraction-error", "scan-error")
 
 
 def dependencies(shipments: list[dict], rules: dict) -> str:
@@ -66,7 +70,10 @@ class Service:
         authorize(actor, scope)
         validate_shipment(shipment)
         require(
-            scope == shipment["importer"], "IMPORTER_MISMATCH", "Shipment belongs to another importer.", 403
+            importer_of(scope) == shipment["importer"],
+            "IMPORTER_MISMATCH",
+            "Shipment belongs to another importer.",
+            403,
         )
         reconcile(shipment, shipment.get("customs"))
         with self.store.transaction(scope) as transaction:
@@ -208,7 +215,7 @@ class Service:
             total_mass = sum(mass_tonnes(item["shipment"]) for item in shipments)
             exempt = total_mass <= decimal(rules["thresholdTonnes"])
             contract = {
-                "importer": scope,
+                "importer": importer_of(scope),
                 "year": 2026,
                 "qualification": rules["status"],
                 "dependencies": dependencies(shipments, rules),
@@ -333,13 +340,22 @@ class Service:
                 transaction,
                 "declaration/2026",
                 "DispatchClaimed",
-                {"digest": artifact_digest, "idempotencyKey": f"{scope}-{artifact_digest}"},
+                {"digest": artifact_digest, "idempotencyKey": f"{scope}-{artifact_digest}", "at": now()},
                 expected,
             )
             return {"queued": True, "adapter": "MOCK_REGISTRY_NOT_REAL_FILING"}
 
     def arm_fault(self, scope: str, actor: Actor, fault: str) -> dict:
         authorize(actor, scope)
+        if fault in (*DEMO_FAULTS, "clear"):
+            with self.store.transaction(scope) as transaction:
+                if fault == "clear":
+                    transaction.append("demo/faults", "DemoFaultsCleared", {"actor": actor.id, "at": now()})
+                else:
+                    transaction.append(
+                        "demo/faults", "DemoFaultArmed", {"fault": fault, "actor": actor.id, "at": now()}
+                    )
+            return {"armed": fault, "simulated": True, "faults": self.store.demo_faults(scope)}
         require(fault in ("before-effect", "after-effect"), "INVALID_FAULT", "Unknown synthetic fault.")
         with self.store.transaction(scope) as transaction:
             require(
@@ -353,7 +369,7 @@ class Service:
             isinstance(message, dict)
             and isinstance(message.get("id"), str)
             and 0 < len(message["id"]) <= 160
-            and message.get("scope") in ("importer-a", "importer-b")
+            and valid_partition(message.get("scope"))
             and isinstance(message.get("body"), dict),
             "BUS_SCHEMA",
             "Invalid business message envelope.",
@@ -439,6 +455,7 @@ class Service:
                     {
                         "digest": body["digest"],
                         "recovery": "Reconcile the durable mock registry by the same effect key.",
+                        "at": now(),
                     },
                 )
                 transaction.enqueue(
@@ -494,7 +511,7 @@ class Service:
                 declaration = state if state["revision"] else None
         cutoff = cutoff or now()
         return {
-            "importer": scope,
+            "importer": importer_of(scope),
             "snapshotCutoff": cutoff,
             "qualification": PILOT_RULES["status"],
             "shipments": shipments,

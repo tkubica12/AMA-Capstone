@@ -4,9 +4,12 @@ import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_PREVIEW_ENVELOPE, vesselProfileForShi
 import { terminalGround } from './terminal-ground.mjs';
 import { packPreviewTiles } from './preview-layout.mjs';
 import { waterReflection } from './water-reflection.mjs';
-import { previewCameraMotion } from './motion.mjs';
+import { previewCameraMotion, portPreviewMotion, smoothOrbitFit } from './motion.mjs';
 import { portPreviewEnvelope } from './preview-envelope.mjs';
 import { portSpatialProfile } from './port-profiles.mjs';
+import { animatePort, animalVisit, ANIMAL_VISITS, sampleRoute } from './ambient.mjs';
+import { createAnimal, poseAnimal, disposeAnimal, ANIMAL_SPECIES } from './animals.mjs';
+import { dressAnimal, contactShadow, contactShadowTexture } from './animal-dress.mjs';
 
 function release(scene) {
   const geometries = new Set(), materials = new Set();
@@ -81,6 +84,13 @@ export class MiniatureViews {
       if (!this.placements[index]) throw new Error(`Missing miniature berth placement ${id}`);
       model = portModel({ ...this.source.ports[index], position: [0, 0, 0] }, { ...this.placements[index], scale: 1, rotation: 0 });
       model.userData.ring.visible = false;
+      // Preview shadows are baked once: parts that move with harbour life (gantry trolleys and spreaders,
+      // carried boxes, the slewing crane, radar scanners) receive but do not cast, so no stale shadow lingers.
+      model.traverse(object => {
+        if (!object.isMesh) return;
+        if (object.name === 'crane-box-steel' || object.name.startsWith('harbour-crane-') && object.name !== 'harbour-crane-taper-paint' ||
+            object.parent?.name === 'container-crane-loads' || object.parent?.name === 'radar-rotor') object.castShadow = false;
+      });
       const ground = terminalGround(id), scale = portSpatialProfile(id).localScale;
       ground.scale.setScalar(scale); ground.position.y = .055 * (1 - scale);
       scene.add(ground);
@@ -97,7 +107,139 @@ export class MiniatureViews {
     for (const x of [bounds.min.x, bounds.max.x]) for (const y of [bounds.min.y, bounds.max.y]) for (const z of [bounds.min.z, bounds.max.z]) corners.push(new THREE.Vector3(x, y, z));
     const entry = { scene, model, water, sun, target: sphere.center, radius: sphere.radius, corners, camera: new THREE.PerspectiveCamera(34, 1, .05, 500) };
     entry.reflection = waterReflection(water);
+    if (kind === 'port') { entry.portId = id; entry.fits = new Map(); if (this.baked) this.addAnimal(entry); }
     this.scenes.set(key, entry); return entry;
+  }
+  /** Build-baked animal data (decodeAnimals); each port preview then gets its local animal on the quay walk. */
+  setAnimals(baked) {
+    if (this.disposed || this.baked || !baked) return;
+    this.baked = baked;
+    for (const rig of this.scenes.values()) if (rig.portId) this.addAnimal(rig);
+  }
+  addAnimal(rig) {
+    const speciesId = Object.keys(ANIMAL_SPECIES).find(id => ANIMAL_SPECIES[id].port === rig.portId);
+    if (!speciesId || rig.animal) return;
+    const holder = new THREE.Group(), animal = createAnimal(THREE, speciesId, { baked: this.baked });
+    holder.position.copy(rig.model.position); holder.quaternion.copy(rig.model.quaternion); holder.scale.copy(rig.model.scale);
+    const { fade } = dressAnimal(animal, speciesId), blob = contactShadow(THREE, this.contactTexture ??= contactShadowTexture(THREE));
+    // Previews ground the animal with its contact shadow only: no skinned shadow pass, no shadow refresh per step.
+    animal.traverse(object => { if (object.isMesh) object.castShadow = false; });
+    animal.visible = false; holder.add(animal, blob);
+    rig.animal = { speciesId, holder, animal, blob, fade, opacity: 1, route: null, ready: false, visible: false };
+    // Shaders compile and the quay walk is checked against this model off the frame path; until then no visit.
+    const prepare = async () => {
+      const route = await this.quayRoute(rig, speciesId, () => this.disposed || rig.animal?.animal !== animal);
+      if (!route || this.disposed || rig.animal?.animal !== animal) return;
+      this.initialize();
+      // Compile what the first visit will draw (compilation skips hidden objects), before joining the scene.
+      animal.visible = blob.visible = true;
+      await this.compileQuietly(holder, rig.camera, rig.scene);
+      if (this.disposed || !this.available || rig.animal?.animal !== animal) return;
+      // One tiny draw now: the driver finishes the skinned program on first use, at load rather than mid-walk.
+      if (!this.animalWarm) {
+        const hidden = rig.scene.children.filter(child => child.visible && !child.isLight);
+        for (const child of hidden) child.visible = false;
+        rig.scene.add(holder);
+        const viewport = this.renderer.getViewport(new THREE.Vector4()), scissor = this.renderer.getScissor(new THREE.Vector4()), test = this.renderer.getScissorTest();
+        const shadows = this.renderer.shadowMap.autoUpdate;
+        this.renderer.shadowMap.autoUpdate = false; this.renderer.shadowMap.needsUpdate = false;
+        this.renderer.setScissorTest(true); this.renderer.setViewport(0, 0, 1, 1); this.renderer.setScissor(0, 0, 1, 1);
+        try {
+          this.renderer.render(rig.scene, rig.camera);
+          // The water reflection draws into a linear half-float target: a second program variant.
+          const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+          try { this.renderer.setRenderTarget(target); this.renderer.render(rig.scene, rig.camera); } finally { this.renderer.setRenderTarget(null); target.dispose(); }
+        } finally {
+          this.renderer.shadowMap.autoUpdate = shadows;
+          this.renderer.setViewport(viewport); this.renderer.setScissor(scissor); this.renderer.setScissorTest(test);
+          rig.scene.remove(holder); for (const child of hidden) child.visible = true;
+        }
+        this.animalWarm = true;
+      }
+      animal.visible = blob.visible = false;
+      if (this.disposed || rig.animal?.animal !== animal) return;
+      rig.scene.add(holder); rig.animal.route = route;
+      rig.animal.ready = true; this.metrics.animalsReady = (this.metrics.animalsReady ?? 0) + 1;
+      for (const entry of this.entries.values()) entry.dirty = true;
+      this.wake();
+    };
+    setTimeout(() => prepare().catch(error => console.warn(`Preview animal unavailable: ${error.message}`)), 0);
+  }
+  // compileAsync, but abandoned quietly if the renderer is disposed or its context lost while programs link.
+  async compileQuietly(object, camera, scene) {
+    const materials = this.renderer.compile(object, camera, scene);
+    await new Promise(resolve => {
+      const check = () => {
+        if (this.disposed || !this.available) { resolve(); return; }
+        for (const material of materials) if (this.renderer.properties.get(material).currentProgram?.isReady() === false) { setTimeout(check, 10); return; }
+        resolve();
+      };
+      check();
+    });
+  }
+  // The authored quay walk, if nothing on this model stands in the animal's way (feet, body and head height).
+  // Checked in short slices between frames.
+  async quayRoute(rig, speciesId, cancelled) {
+    const display = ANIMAL_VISITS.display[speciesId], ray = new THREE.Raycaster(), model = rig.model;
+    const samples = sampleRoute(ANIMAL_VISITS.path, .1), point = local => model.localToWorld(new THREE.Vector3(...local));
+    for (let index = 1; index < samples.length; index++) {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      if (cancelled()) return null;
+      const started = performance.now();
+      model.updateMatrixWorld(true);
+      const [ax, az] = samples[index - 1].point, [bx, bz] = samples[index].point;
+      const direction = new THREE.Vector3(bx - ax, 0, bz - az); direction.normalize();
+      const side = [direction.z * .12, -direction.x * .12];
+      for (const lift of [.05, display * .55, display * 1.05]) for (const offset of [-1, 0, 1]) {
+        const from = point([ax + side[0] * offset, ANIMAL_VISITS.deck + lift, az + side[1] * offset]);
+        const to = point([bx + side[0] * offset, ANIMAL_VISITS.deck + lift, bz + side[1] * offset]);
+        ray.set(from, to.clone().sub(from).normalize()); ray.far = from.distanceTo(to);
+        if (ray.intersectObject(model, true).length) return null;
+      }
+      this.metrics.longestAnimalSliceMs = Math.max(this.metrics.longestAnimalSliceMs ?? 0, Math.round(performance.now() - started));
+    }
+    return ANIMAL_VISITS.path;
+  }
+  // Pure function of the preview clock: the port's animal strolls the quay now and then, greeting the camera.
+  placeAnimal(rig, clock = this.time) {
+    const state = rig.animal;
+    if (!state?.ready) return false;
+    const { animal, blob, holder, speciesId } = state, species = ANIMAL_SPECIES[speciesId];
+    const visit = animalVisit(clock, rig.portId, speciesId, species, state.route);
+    const visible = Boolean(visit && visit.opacity > .001), was = state.visible;
+    animal.visible = blob.visible = state.visible = visible;
+    if (!visible) return was;
+    animal.position.set(visit.position[0], ANIMAL_VISITS.deck, visit.position[1]); animal.scale.setScalar(visit.scale);
+    holder.updateMatrixWorld(); const camera = holder.worldToLocal(rig.camera.position.clone());
+    const toCamera = Math.atan2(camera.x - visit.position[0], camera.z - visit.position[1]);
+    animal.rotation.y = visit.heading + Math.atan2(Math.sin(toCamera - visit.heading), Math.cos(toCamera - visit.heading)) * .5 * visit.lookWeight;
+    animal.updateMatrixWorld(true);
+    poseAnimal(animal, { walk: visit.walk, cycle: visit.cycle, rest: visit.rest, look: rig.camera.position, lookWeight: visit.lookWeight, time: clock });
+    const opacity = Math.min(1, visit.opacity);
+    blob.position.set(visit.position[0], ANIMAL_VISITS.deck + .004, visit.position[1]); blob.rotation.y = animal.rotation.y;
+    blob.scale.set(species.heightMetres * .62 * visit.scale, 1, species.lengthMetres * (1.05 - .3 * visit.rest) * visit.scale);
+    blob.material.opacity = .42 * opacity;
+    if (state.opacity !== opacity) { state.fade.value = opacity; state.opacity = opacity; }
+    return true;
+  }
+  // A rotation-invariant-in-spirit fit for the endless orbit: the whole-model fit around the turn, smoothed.
+  orbitFit(rig, harbor) {
+    const key = `${harbor}|${rig.camera.aspect.toFixed(5)}`;
+    if (rig.fits.has(key)) return rig.fits.get(key);
+    if (rig.fits.size > 8) rig.fits.clear();
+    const camera = rig.camera.clone(), fov = THREE.MathUtils.degToRad(camera.fov), point = new THREE.Vector3();
+    camera.zoom = 1; camera.clearViewOffset(); camera.updateProjectionMatrix();
+    const distance = rig.radius / Math.sin(Math.atan(Math.tan(fov / 2) * Math.min(1, camera.aspect))) * 1.04;
+    const elevation = harbor ? .32 : .54, horizontal = harbor ? Math.sqrt(1 - elevation ** 2) : .84;
+    const fit = smoothOrbitFit(theta => {
+      camera.position.copy(rig.target).add(new THREE.Vector3(Math.sin(theta) * distance * horizontal, distance * elevation, Math.cos(theta) * distance * horizontal));
+      camera.lookAt(rig.target); camera.updateMatrixWorld();
+      let x = 0, y = 0;
+      for (const corner of rig.corners) { point.copy(corner).project(camera); x = Math.max(x, Math.abs(point.x)); y = Math.max(y, Math.abs(point.y)); }
+      return harbor ? Math.min(2.4, .55 / x, .82 / y) : Math.min(2, .87 / Math.max(x, y));
+    });
+    rig.fits.set(key, fit);
+    return fit;
   }
   sync(root, reduced, presentationPaused = null) {
     if (this.disposed) return;
@@ -148,11 +290,13 @@ export class MiniatureViews {
     this.last = now;
     try {
       this.initialize();
-      const renderCount = this.metrics.renders;
+      const renderCount = this.metrics.renders, started = performance.now();
       const dpr = Math.min(devicePixelRatio, 2);
       if (!moving && !entries.some(entry => entry.dirty)) return;
       const sizes = entries.map(entry => { const box = entry.canvas.getBoundingClientRect(); return { entry, width: Math.max(1, Math.round(box.width * dpr)), height: Math.max(1, Math.round(box.height * dpr)) }; });
       const batches = packPreviewTiles(sizes, this.limits);
+      const lively = new Set(entries.filter(entry => entry.canvas.dataset.modelKind === 'port' && !entry.figure.classList.contains('compact'))
+        .map(entry => entry.canvas.dataset.modelId));
       if (!batches.length) return;
       const width = Math.max(...batches.map(batch => batch.width)), height = Math.max(...batches.map(batch => batch.height));
       if (this.renderer.domElement.width !== width || this.renderer.domElement.height !== height) this.renderer.setSize(width, height, false);
@@ -171,20 +315,33 @@ export class MiniatureViews {
           const halfAngle = Math.atan(Math.tan(fov / 2) * Math.min(1, rig.camera.aspect));
           const distance = rig.radius / Math.sin(halfAngle) * 1.04;
           if (icon && !Number.isFinite(baseTheta)) throw new Error(`Missing vessel icon angle for ${canvas.dataset.modelId}`);
-          const { theta, zoomFactor } = previewCameraMotion(this.time, harbor, baseTheta);
+          const port = canvas.dataset.modelKind === 'port';
+          const { theta, zoomFactor } = port ? portPreviewMotion(this.time, baseTheta) : previewCameraMotion(this.time, harbor, baseTheta);
+          const orbitFit = port ? this.orbitFit(rig, harbor) : null;
           const elevation = harbor ? .32 : .54, horizontal = harbor ? Math.sqrt(1 - elevation ** 2) : .84;
           rig.camera.position.copy(rig.target).add(new THREE.Vector3(Math.sin(theta) * distance * horizontal, distance * elevation, Math.cos(theta) * distance * horizontal));
           rig.camera.lookAt(rig.target); rig.camera.updateMatrixWorld();
-          const projected = rig.corners.map(corner => corner.clone().project(rig.camera));
-          const xExtent = Math.max(...projected.map(point => Math.abs(point.x))), yExtent = Math.max(...projected.map(point => Math.abs(point.y)));
-          const fitZoom = harbor ? Math.min(2.4, .55 / xExtent, .82 / yExtent) : Math.min(2, .87 / Math.max(xExtent, yExtent));
+          let fitZoom;
+          if (orbitFit) fitZoom = orbitFit(theta);
+          else {
+            const projected = rig.corners.map(corner => corner.clone().project(rig.camera));
+            const xExtent = Math.max(...projected.map(point => Math.abs(point.x))), yExtent = Math.max(...projected.map(point => Math.abs(point.y)));
+            fitZoom = harbor ? Math.min(2.4, .55 / xExtent, .82 / yExtent) : Math.min(2, .87 / Math.max(xExtent, yExtent));
+          }
           rig.camera.zoom = fitZoom * zoomFactor;
           if (harbor) rig.camera.setViewOffset(width, height, -width * .19, -height * .05, width, height);
           else rig.camera.updateProjectionMatrix();
           entry.camera = { kind: canvas.dataset.modelKind, id: canvas.dataset.modelId, framing: harbor ? 'harbor' : icon ? 'icon' : 'inset', baseTheta,
-            position: rig.camera.position.toArray(), target: rig.target.toArray(), zoom: rig.camera.zoom, fitZoom, zoomFactor, fov: rig.camera.fov,
+            motion: port ? 'orbit' : 'sway', position: rig.camera.position.toArray(), target: rig.target.toArray(), zoom: rig.camera.zoom, fitZoom, zoomFactor, fov: rig.camera.fov,
             aspect: rig.camera.aspect, view: rig.camera.view?.enabled ? { ...rig.camera.view } : null, time: this.time };
           rig.water.userData.time.value = this.time;
+          if (port) {
+            // Harbour life (cranes, swell, radars, the local animal) on the preview's own clock, only where it can be
+            // seen: thumbnails keep the resting diorama. The baked shadow map is never re-rendered for it.
+            const clock = lively.has(canvas.dataset.modelId) ? this.time : 0;
+            animatePort(THREE, rig.model, clock);
+            this.placeAnimal(rig, clock);
+          }
           this.renderer.setViewport(0, y, width, height); this.renderer.setScissor(0, y, width, height);
           if (rig.reflection.update(this.renderer, rig.scene, rig.camera, width, height)) this.metrics.reflectionRenders++;
           this.renderer.render(rig.scene, rig.camera);
@@ -200,7 +357,7 @@ export class MiniatureViews {
           entry.dirty = false; this.metrics.renders++;
         }
       }
-      this.metrics.frames.push({ at: now, time: this.time, count: this.metrics.renders - renderCount });
+      this.metrics.frames.push({ at: now, time: this.time, count: this.metrics.renders - renderCount, ms: +(performance.now() - started).toFixed(2) });
       if (this.metrics.frames.length > 600) this.metrics.frames.shift();
     } catch (error) {
       this.fail(error); return;
@@ -211,14 +368,23 @@ export class MiniatureViews {
     return { ...this.metrics, available: this.available, time: this.time, paused: this.motionPaused, reduced: this.reduced, rafActive: Boolean(this.raf),
       visible: [...this.entries.values()].filter(entry => entry.visible && entry.canvas.getClientRects().length).length,
       cameras: [...this.entries.values()].filter(entry => entry.visible && entry.canvas.getClientRects().length && entry.camera).map(entry => entry.camera),
-      models: [...this.scenes.keys()] };
+      models: [...this.scenes.keys()],
+      animals: [...this.scenes.values()].filter(rig => rig.animal).map(rig => ({ portId: rig.portId, speciesId: rig.animal.speciesId,
+        ready: rig.animal.ready, route: Boolean(rig.animal.route), visible: rig.animal.visible })) };
   }
   dispose() {
     if (this.disposed) return;
     this.stop(); this.observer.disconnect(); this.resizeObserver.disconnect();
     document.removeEventListener('visibilitychange', this.visibility);
     if (this.renderer && this.contextLost) this.renderer.domElement.removeEventListener('webglcontextlost', this.contextLost);
-    for (const rig of this.scenes.values()) { release(rig.scene); rig.sun.shadow.dispose(); rig.reflection.dispose(); }
+    for (const rig of this.scenes.values()) {
+      if (rig.animal) {
+        rig.animal.holder.removeFromParent(); disposeAnimal(rig.animal.animal);
+        rig.animal.blob.geometry.dispose(); rig.animal.blob.material.dispose(); rig.animal = null;
+      }
+      release(rig.scene); rig.sun.shadow.dispose(); rig.reflection.dispose();
+    }
+    this.contactTexture?.dispose();
     this.scenes.clear(); this.entries.clear(); this.environment?.dispose(); this.renderer?.dispose();
     this.disposed = true; this.metrics.disposed = true; this.metrics.contexts = 0;
   }

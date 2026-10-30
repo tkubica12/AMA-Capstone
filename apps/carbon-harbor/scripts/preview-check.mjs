@@ -48,12 +48,21 @@ const assertPreviewCameraMotion = async expectedTime => {
     const iconAngles = { 'shipment-026': -.9, 'shipment-031': .95, 'shipment-034': -1.35 };
     const baseTheta = harbor ? -.55 : camera.framing === 'icon' ? iconAngles[camera.id] : -.9;
     assert.equal(camera.baseTheta, baseTheta);
-    const expectedTheta = baseTheta + Math.sin(phase) * (harbor ? .12 : .28);
     const actualTheta = Math.atan2(camera.position[0] - camera.target[0], camera.position[2] - camera.target[2]);
     assert.equal(camera.time, expectedTime);
-    assert.ok(Math.abs(actualTheta - expectedTheta) < 1e-12, 'Actual camera must use the faster bounded orbit');
-    assert.equal(camera.zoomFactor, 1 - .0125 * (1 - Math.cos(phase)));
-    assert.ok(camera.zoomFactor >= .975 && camera.zoomFactor <= 1);
+    if (camera.kind === 'port') {
+      // Ports orbit endlessly (one turn per 96 s) with an incommensurate breathing zoom-out (37 s, 14% deep).
+      assert.equal(camera.motion, 'orbit');
+      const expectedTheta = baseTheta + Math.PI * 2 * (expectedTime % 96) / 96;
+      assert.ok(Math.abs(Math.atan2(Math.sin(actualTheta - expectedTheta), Math.cos(actualTheta - expectedTheta))) < 1e-12, 'Actual camera must use the endless orbit');
+      assert.equal(camera.zoomFactor, 1 - .14 / 2 * (1 - Math.cos(Math.PI * 2 * (expectedTime % 37) / 37)));
+      assert.ok(camera.zoomFactor >= .86 && camera.zoomFactor <= 1);
+    } else {
+      const expectedTheta = baseTheta + Math.sin(phase) * (harbor ? .12 : .28);
+      assert.ok(Math.abs(actualTheta - expectedTheta) < 1e-12, 'Actual camera must use the faster bounded orbit');
+      assert.equal(camera.zoomFactor, 1 - .0125 * (1 - Math.cos(phase)));
+      assert.ok(camera.zoomFactor >= .975 && camera.zoomFactor <= 1);
+    }
     assert.ok(camera.fitZoom > 0 && camera.zoom <= camera.fitZoom, 'Zoom must never exceed the complete-model fit');
     assert.equal(camera.zoom, camera.fitZoom * camera.zoomFactor);
   }
@@ -1000,9 +1009,9 @@ try {
   await capture(frame('presentation-evidence-journey', 'shipment-026', 12), 'story-evidence-later');
   report.checks.previewCameraMotion.harborLater = await assertPreviewCameraMotion(12);
   assert.notEqual(await pixels(storyPreview), storyStartPixels);
-  await capture(frame('presentation-evidence-journey', 'shipment-026', Math.PI / .36), 'story-evidence-wide');
-  report.checks.previewCameraMotion.harborWide = await assertPreviewCameraMotion(Math.PI / .36);
-  assert.ok(report.checks.previewCameraMotion.harborWide.every(camera => camera.zoomFactor === .975));
+  await capture(frame('presentation-evidence-journey', 'shipment-026', 37 / 2), 'story-evidence-wide');
+  report.checks.previewCameraMotion.harborWide = await assertPreviewCameraMotion(37 / 2);
+  assert.ok(report.checks.previewCameraMotion.harborWide.every(camera => Math.abs(camera.zoomFactor - .86) < 1e-12), 'Harbour breathes out to its widest framing');
   await capture(frame('presentation-evidence-journey', 'shipment-026'), 'story-evidence-repeat');
   assert.equal(await pixels(storyPreview), storyStartPixels, 'Actual 3D canvas must repeat exactly at time zero');
   const hiddenAtlasRenders = (await page.evaluate(() => window.cityFramework.getState())).renderCount;

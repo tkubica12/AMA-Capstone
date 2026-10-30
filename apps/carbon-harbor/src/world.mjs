@@ -21,13 +21,11 @@ import { containerTerminalSite } from './container-terminal-site.mjs';
 import { waterSurfaceMaterial } from './water-surface.mjs';
 import { atmosphereClouds } from './atmosphere.mjs';
 import { animatePort, voyageHeading, animalVisit, animalVisitIndex, ANIMAL_VISITS, ANIMAL_ROUTES, sampleRoute } from './ambient.mjs';
+import { addPortMachines } from './harbour-machines.mjs';
 import { createAnimal, poseAnimal, disposeAnimal, ANIMAL_SPECIES } from './animals.mjs';
+import { dressAnimal, contactShadow as animalContactShadow, contactShadowTexture } from './animal-dress.mjs';
 
 const vector = values => new THREE.Vector3(...values);
-// Constant indirect fill for ambient animals, in linear albedo units (keeps shaded sides readable).
-const ANIMAL_FILL = .2;
-// Coat tints applied in the world: a caramel dromedary stays readable against pale desert sand.
-const ANIMAL_TINT = { dromedary: '#b3a08f' };
 const pointToWorld = ([lon, lat], y = .25) => new THREE.Vector3(2 * (lon - 15), y, -2 * (lat - 36));
 const material = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: .8, ...extra });
 function disposeModelResources(model) {
@@ -370,6 +368,8 @@ export function portModel(port, placement, { detail = true, vesselDetail = detai
   }
   }
   batchDetails(group);
+  // Ambient machinery (ship and VTS radars, carried containers, slewing harbour crane): see ambient.mjs.
+  addPortMachines(THREE, group, { portId: port.id, berth, hatches: vesselProfileForPort(port.id).hatches, detail });
   return group;
 }
 function terrain(data, detail) {
@@ -857,38 +857,17 @@ export class SpatialViewport {
       if (!speciesId) return [];
       const holder = new THREE.Group(), coarse = this.portLevels[index].coarse, animal = createAnimal(THREE, speciesId, { baked });
       holder.position.copy(coarse.position); holder.quaternion.copy(coarse.quaternion); holder.scale.copy(coarse.scale);
-      const materials = new Set();
-      animal.traverse(object => { if (object.material) for (const item of [object.material].flat()) materials.add(item); });
       // A soft character fill: animals often face the camera from their shaded side; terrain does not need it.
       // Fading uses an ordered dither on opaque materials: no see-through limbs and no program switch.
-      const fade = { value: 1 };
-      for (const material of materials) {
-        const compile = material.onBeforeCompile, key = material.customProgramCacheKey;
-        material.onBeforeCompile = (shader, renderer) => {
-          compile?.call(material, shader, renderer);
-          shader.uniforms.animalFade = fade;
-          shader.fragmentShader = shader.fragmentShader
-            .replace('#include <common>', `#include <common>
-uniform float animalFade;
-float animalDither(vec2 p) { return fract(52.9829189 * fract(dot(floor(p), vec2(.06711056, .00583715)))); }`)
-            .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (animalFade < .999 && animalDither(gl_FragCoord.xy) >= animalFade) discard;')
-            .replace('#include <aomap_fragment>',
-              `reflectedLight.indirectDiffuse += diffuseColor.rgb * ${ANIMAL_FILL.toFixed(3)};\n#include <aomap_fragment>`);
-        };
-        material.customProgramCacheKey = () => `${key.call(material)}|${compile?.toString() ?? ''}|animal-fill-dither`;
-        if (ANIMAL_TINT[speciesId] && material.userData.furUniforms) material.color.set(ANIMAL_TINT[speciesId]);
-      }
-      holder.userData = { portId: port.id, speciesId, animal, materials: [...materials], fade, opacity: 1, choice: null };
+      const { materials, fade } = dressAnimal(animal, speciesId);
+      holder.userData = { portId: port.id, speciesId, animal, materials, fade, opacity: 1, choice: null };
       // Soft contact shadow: keeps thin legs grounded when the sun shadow falls away from the camera.
-      const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({
-        color: '#1b1a16', alphaMap: this.contactShadowTexture(), transparent: true, opacity: .42, depthWrite: false,
-        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-      blob.name = 'animal-contact-shadow'; blob.renderOrder = 1; blob.visible = false; holder.userData.blob = blob;
+      const blob = animalContactShadow(THREE, this.contactShadowTexture()); holder.userData.blob = blob;
       holder.add(animal, blob); return [holder];
     });
     const staging = new THREE.Group(); staging.add(...holders);
     const started = performance.now();
-    await this.renderer.compileAsync(staging, this.camera, this.scene);
+    await this.compileQuietly(staging);
     // Berthed vessels fade in and out on a voyage: prepare that program variant too.
     for (const levels of this.portLevels) await this.precompileFade(levels.coarse.userData.berth);
     if (this.disposed) { for (const holder of holders) disposeAnimal(holder.userData.animal); return 0; }
@@ -929,15 +908,23 @@ float animalDither(vec2 p) { return fract(52.9829189 * fract(dot(floor(p), vec2(
     });
     proxy.traverse(child => { child.visible = true; });
     (this.fadePrograms ??= []).push(...copies);
-    await this.renderer.compileAsync(proxy, this.camera, this.scene);
+    await this.compileQuietly(proxy);
+  }
+  // compileAsync that stops waiting (rather than throwing from its polling timer) once the viewport is disposed.
+  async compileQuietly(object) {
+    if (this.disposed) return;
+    const materials = this.renderer.compile(object, this.camera, this.scene);
+    await new Promise(resolve => {
+      const check = () => {
+        if (this.disposed) { resolve(); return; }
+        for (const material of materials) if (this.renderer.properties.get(material).currentProgram?.isReady() === false) { setTimeout(check, 10); return; }
+        resolve();
+      };
+      check();
+    });
   }
   contactShadowTexture() {
-    if (this.contactShadow) return this.contactShadow;
-    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 64;
-    const context = canvas.getContext('2d'), gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gradient.addColorStop(0, '#fff'); gradient.addColorStop(.45, '#bbb'); gradient.addColorStop(1, '#000');
-    context.fillStyle = gradient; context.fillRect(0, 0, 64, 64);
-    this.contactShadow = new THREE.CanvasTexture(canvas); return this.contactShadow;
+    return this.contactShadow ??= contactShadowTexture(THREE);
   }
   // Valid candidate routes for one port, with ground heights in the port's local units.
   animalRoutes(holder) {

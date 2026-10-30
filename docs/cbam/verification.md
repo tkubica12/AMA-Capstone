@@ -1,5 +1,28 @@
 # Verification
 
+## Revision 2026-10-30: resettable guided demo, prepared fallback, visible harbour life
+
+Status: **automated checks PASS as stated below; owner hands-on acceptance is pending.**
+These checks are local. The Azure roll-forward is recorded separately below once it is done.
+
+| Check | Result |
+|---|---|
+| Backend `pytest` | 193 passed, 14 skipped (new `test_demo.py`: epochs, partitioned documents and receipts, closed-epoch work, rehearsal faults, prepared results only after failure or timeout); ruff check and format clean |
+| Frontend `node --test apps/carbon-harbor/tests/*.test.mjs` | 561 passed (new `harbour-machines.test.mjs`, `preview-orbit.test.mjs`) |
+| `presentation-check.mjs` | PASS at 1920x1080, 2560x1440, 3840x2160, 1366x768 and 390x844. Guided journeys: normal 202 s / 35 clicks / no fallback; forced faults (extraction error, filing timeout, scan error) 175 s / 38 clicks with the same exposures, certificates, funding, pipeline and approved offer. Three fresh-start epochs. Prepared files only; fallback offered only after a failure or timeout and marked in the trace; one outlined control per live state. Paused frames: maximum channel delta 0. |
+| `preview-check.mjs` | PASS with the endless port orbit (96 s per turn, 37 s breathing zoom); the whole port stays in frame. |
+| Harbour life | Container cranes carry a container between the quay edge and the truck lane (32 s half cycle); a slewing harbour crane at Sines, Odesa, Ain Sokhna and Tangier moves big bags between a landside stack and the ship's hatch; ship and port radars rotate; berthed ships also sway, surge and yaw. Everything is at rest at ambient time 0 and frozen by Pause 3D and Reduce motion (unit tests). Animals visit each port every 40 s (was 95 s) and are 25% smaller. Checked visually by the coordinator in captures; not judged by an independent model in this round. |
+| UI wording | Repeated disclaimers removed; one persistent "Synthetic pilot data" badge remains, and prepared results stay explicitly marked. |
+
+The independent code review found one issue, fixed with a regression test: rehearsal faults
+of a closed epoch could hold its filing messages in the outbox forever (nothing can clear
+them after a reset), eventually starving the relay. Closed epochs now ignore their faults.
+
+Risks: Azure SQL paths of the epoch partition are exercised only through SQLite locally (the
+partition reuses the existing `scope` column; no schema change). Render cost of the new life
+was within run-to-run noise on this shared machine; verify smoothness on the presenter's
+machine.
+
 ## Revision 2026-10-29 (later): slide canvas, ambient life and local animals
 
 Status: **automated checks and AI-judged visual loops PASS as stated below; owner

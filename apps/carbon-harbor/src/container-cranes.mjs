@@ -1,3 +1,5 @@
+import { cargoContainers } from './cargo-containers.mjs';
+
 const FOOT_Z = [-.29, .01];
 // Original six-sided diagonal ends project beyond the 1.65-unit boom chords.
 // Connected end plates retain that production footprint without lengthening rails.
@@ -266,17 +268,43 @@ export function containerCranes(THREE, fixtures, { detail = true } = {}) {
   return group;
 }
 
-// Ambient duty cycle in seconds: lower over the vessel, raise, travel landside, set down on the
-// truck lane, raise, return. Offsets are zero at t <= 0, so a resting capture keeps the built pose.
-export const CRANE_CYCLE = Object.freeze({ period: 56, travel: -1, shipDrop: .2, quayDrop: .18, delays: [3, 23] });
-const ease = value => value <= 0 ? 0 : value >= 1 ? 1 : value * value * (3 - 2 * value);
+// Ambient duty cycle in seconds. An even half lowers to a container on the waterside apron, locks it, hoists,
+// trolleys landside, sets it down on the truck lane under the portal, releases and trolleys back; an odd half
+// brings it back. Offsets are zero at t <= 0, so a resting capture keeps the built pose.
+export const CRANE_CYCLE = Object.freeze({
+  period: 64, half: 32, travel: -.975, drop: .64, idle: 1.5, lower: 4, lock: 1, trolley: 6.5, delays: Object.freeze([2, 21]),
+  // Carried box (a stylised 20-foot container under the .2-square spreader), bottom-centred in crane space.
+  load: Object.freeze({ width: .16, height: .11, depth: .2, position: Object.freeze([0, 0, .86]) }),
+});
+const ease = value => value <= 0 ? 0 : value >= 1 ? 1 : Math.min(1, value * value * value * (value * (value * 6 - 15) + 10));
+/** Trolley travel (crane +Z), spreader drop and where the box is: 'apron' | 'spreader' | 'lane'. */
 export function craneMotion(time, fixtureIndex = 0) {
   const local = time - CRANE_CYCLE.delays[fixtureIndex % CRANE_CYCLE.delays.length];
-  if (!(local > 0)) return { travel: 0, drop: 0 };
-  const t = local % CRANE_CYCLE.period, span = (from, to) => ease((t - from) / (to - from));
-  const drop = CRANE_CYCLE.shipDrop * (span(0, 6) - span(8, 14)) + CRANE_CYCLE.quayDrop * (span(26, 31) - span(33, 38));
-  const travel = CRANE_CYCLE.travel * (span(14, 26) - span(38, 50));
-  return { travel, drop };
+  if (!(local > 0)) return { travel: 0, drop: 0, load: 'apron' };
+  const { period, half, travel: T, drop: D, idle, lower, lock, trolley } = CRANE_CYCLE;
+  const t = local % period, u = t % half, span = (from, duration) => ease((u - from) / duration);
+  const a = idle, b = a + lower, c = b + lock, d = c + lower, e = d + trolley, f = e + lower, g = f + lock, h = g + lower;
+  if (t < half) {
+    if (u < a) return { travel: 0, drop: 0, load: 'apron' };
+    if (u < b) return { travel: 0, drop: D * span(a, lower), load: 'apron' };
+    if (u < c) return { travel: 0, drop: D, load: u < b + lock / 2 ? 'apron' : 'spreader' };
+    if (u < d) return { travel: 0, drop: D * (1 - span(c, lower)), load: 'spreader' };
+    if (u < e) return { travel: T * span(d, trolley), drop: 0, load: 'spreader' };
+    if (u < f) return { travel: T, drop: D * span(e, lower), load: 'spreader' };
+    if (u < g) return { travel: T, drop: D, load: u < f + lock / 2 ? 'spreader' : 'lane' };
+    if (u < h) return { travel: T, drop: D * (1 - span(g, lower)), load: 'lane' };
+    return { travel: T * (1 - span(h, half - h)), drop: 0, load: 'lane' };
+  }
+  const p = a + trolley, q = p + lower, r = q + lock, s = r + lower, v = s + trolley, w = v + lower, x = w + lock;
+  if (u < a) return { travel: 0, drop: 0, load: 'lane' };
+  if (u < p) return { travel: T * span(a, trolley), drop: 0, load: 'lane' };
+  if (u < q) return { travel: T, drop: D * span(p, lower), load: 'lane' };
+  if (u < r) return { travel: T, drop: D, load: u < q + lock / 2 ? 'lane' : 'spreader' };
+  if (u < s) return { travel: T, drop: D * (1 - span(r, lower)), load: 'spreader' };
+  if (u < v) return { travel: T * (1 - span(s, trolley)), drop: 0, load: 'spreader' };
+  if (u < w) return { travel: 0, drop: D * span(v, lower), load: 'spreader' };
+  if (u < x) return { travel: 0, drop: D, load: u < w + lock / 2 ? 'spreader' : 'apron' };
+  return { travel: 0, drop: D * (1 - span(x, half - x)), load: 'apron' };
 }
 const MOVING_ROLES = new Set(['trolley', 'spreader-end', 'twistlock', 'spreader-side', 'spreader-pickup', 'hoist-rope']);
 const ROPE_LENGTH = 1.294 - .83;
@@ -288,19 +316,69 @@ export function animateContainerCranes(THREE, group, time) {
       mesh, parts: mesh.userData.parts.flatMap((part, index) => MOVING_ROLES.has(part.role)
         ? [{ index, role: part.role, fixtureIndex: part.fixtureIndex, base: (() => { const m = new THREE.Matrix4(); mesh.getMatrixAt(index, m); return m; })() }] : []),
     })).filter(entry => entry.parts.length);
+    data.scratch = { offset: new THREE.Vector3(), matrix: new THREE.Matrix4(), stretch: new THREE.Matrix4(), up: new THREE.Vector3(0, 1, 0) };
     data.motionTime = 0;
   }
   if (data.motionTime === time) return false;
-  const offset = new THREE.Vector3(), matrix = new THREE.Matrix4(), stretch = new THREE.Matrix4();
+  const { offset, matrix, stretch, up } = data.scratch;
   const motions = data.fixtures.map((fixture, index) => ({ ...craneMotion(time, index), rotation: fixture.rotation ?? 0 }));
   for (const { mesh, parts } of data.motion) {
     for (const part of parts) {
       const { travel, drop, rotation } = motions[part.fixtureIndex];
       const rope = part.role === 'hoist-rope', lowered = part.role === 'trolley' ? 0 : rope ? drop / 2 : drop;
-      offset.set(0, -lowered, travel).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotation);
+      offset.set(0, -lowered, travel).applyAxisAngle(up, rotation);
       matrix.makeTranslation(offset.x, offset.y, offset.z).multiply(part.base);
       if (rope) matrix.multiply(stretch.makeScale(1, (ROPE_LENGTH + drop) / ROPE_LENGTH, 1));
       mesh.setMatrixAt(part.index, matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+  data.motionTime = time;
+  return true;
+}
+
+/** The box each crane carries, resting on the waterside apron below its spreader (port-local, like the cranes). */
+export function containerCraneLoads(THREE, cranes, { detail = true, colors = ['#3d6f8e', '#b4643c'] } = {}) {
+  const fixtures = cranes.userData.fixtures, { width, height, depth, position } = CRANE_CYCLE.load;
+  const group = cargoContainers(THREE, fixtures.map((fixture, index) => {
+    const rotation = fixture.rotation ?? 0, [x, , z] = position;
+    return { position: [fixture.position[0] + Math.cos(rotation) * x + Math.sin(rotation) * z, fixture.position[1],
+      fixture.position[2] - Math.sin(rotation) * x + Math.cos(rotation) * z], rotation, width, height, depth, color: colors[index % colors.length] };
+  }), { detail });
+  group.name = 'container-crane-loads';
+  group.userData.ambient = 'crane-loads';
+  group.userData.craneFixtures = structuredClone(fixtures);
+  for (const mesh of group.children) {
+    // Carried boxes travel the boom and the hoist height: widen culling bounds once.
+    mesh.computeBoundingSphere(); mesh.boundingSphere.radius += 1.1;
+  }
+  return group;
+}
+
+/** Places each crane's box (apron, spreader or truck lane) at ambient time `time`; idempotent. */
+export function animateCraneLoads(THREE, group, time) {
+  const data = group.userData;
+  if (!data.motion) {
+    data.motion = group.children.filter(mesh => mesh.isInstancedMesh).map(mesh => ({ mesh, parts: mesh.userData.parts.map((part, index) => {
+      const base = new THREE.Matrix4(); mesh.getMatrixAt(index, base); return { index, fixtureIndex: part.fixtureIndex, base };
+    }) }));
+    data.scratch = { offset: new THREE.Vector3(), matrix: new THREE.Matrix4(), up: new THREE.Vector3(0, 1, 0),
+      offsets: data.craneFixtures.map(() => new THREE.Vector3()) };
+    data.motionTime = 0;
+  }
+  if (data.motionTime === time) return false;
+  const { offset, matrix, up, offsets } = data.scratch, rise = CRANE_CYCLE.drop;
+  data.craneFixtures.forEach((fixture, index) => {
+    const { travel, drop, load } = craneMotion(time, index), target = offsets[index];
+    if (load === 'apron') target.set(0, 0, 0);
+    else if (load === 'lane') target.set(0, 0, CRANE_CYCLE.travel);
+    else target.set(0, rise - drop, travel);
+    target.applyAxisAngle(up, fixture.rotation ?? 0);
+  });
+  for (const { mesh, parts } of data.motion) {
+    for (const part of parts) {
+      offset.copy(offsets[part.fixtureIndex]);
+      mesh.setMatrixAt(part.index, matrix.makeTranslation(offset.x, offset.y, offset.z).multiply(part.base));
     }
     mesh.instanceMatrix.needsUpdate = true;
   }

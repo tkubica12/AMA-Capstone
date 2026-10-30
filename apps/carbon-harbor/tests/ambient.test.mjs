@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { containerCranes, craneMotion, animateContainerCranes, CRANE_CYCLE } from '../src/container-cranes.mjs';
-import { berthMotion, animatePort, berthVoyage, voyageHeading, VOYAGE, animalVisit, animalVisitIndex, ANIMAL_VISITS, ANIMAL_ROUTES, sampleRoute, routeLength } from '../src/ambient.mjs';
+import { containerCranes, craneMotion, animateContainerCranes, CRANE_CYCLE, containerCraneLoads, animateCraneLoads } from '../src/container-cranes.mjs';
+import { berthMotion, animatePort, berthVoyage, voyageHeading, voyageOverlaps, VOYAGE, animalVisit, animalVisitIndex, ANIMAL_VISITS, ANIMAL_ROUTES, sampleRoute, routeLength } from '../src/ambient.mjs';
+import { ANIMAL_SPECIES } from '../src/animals.mjs';
 
 const THREE = createRequire(new URL('../../../tools/ui-framework-tools/package.json', import.meta.url))('three');
 const fixtures = [{ position: [-.95, .14, .49] }, { position: [.95, .14, .49], rotation: .4 }];
@@ -19,27 +20,43 @@ const partWorld = (group, role, fixtureIndex, point) => {
   throw new Error(`No ${role}`);
 };
 
-test('ambient crane motion is zero at rest, bounded and periodic', () => {
-  assert.deepEqual(craneMotion(0, 0), { travel: 0, drop: 0 });
-  assert.deepEqual(craneMotion(-5, 1), { travel: 0, drop: 0 });
-  for (let t = 0; t < 200; t += .37) for (const index of [0, 1]) {
-    const { travel, drop } = craneMotion(t, index);
-    assert.ok(travel <= 0 && travel >= CRANE_CYCLE.travel - 1e-9);
-    assert.ok(drop >= 0 && drop <= Math.max(CRANE_CYCLE.shipDrop, CRANE_CYCLE.quayDrop) + 1e-9);
-    // Hoisting happens only at the travel ends; the load never travels lowered.
-    if (drop > 1e-6) assert.ok(Math.abs(travel) < 1e-6 || Math.abs(travel - CRANE_CYCLE.travel) < 1e-6, `travelling while lowered at ${t}`);
+test('ambient crane work is zero at rest, bounded, continuous and periodic, and only hoists at the travel ends', () => {
+  assert.deepEqual(craneMotion(0, 0), { travel: 0, drop: 0, load: 'apron' });
+  assert.deepEqual(craneMotion(-5, 1), { travel: 0, drop: 0, load: 'apron' });
+  const loads = new Set();
+  for (const index of [0, 1]) {
+    let previous = craneMotion(0, index);
+    for (let t = .05; t < 200; t += .05) {
+      const now = craneMotion(t, index), { travel, drop, load } = now;
+      assert.ok(travel <= 0 && travel >= CRANE_CYCLE.travel - 1e-9);
+      assert.ok(drop >= 0 && drop <= CRANE_CYCLE.drop + 1e-9);
+      // Hoisting happens only at the travel ends; the box never travels lowered.
+      if (drop > 1e-6) assert.ok(Math.abs(travel) < 1e-6 || Math.abs(travel - CRANE_CYCLE.travel) < 1e-6, `travelling while lowered at ${t}`);
+      assert.ok(Math.abs(travel - previous.travel) < .03 && Math.abs(drop - previous.drop) < .03, `smooth at ${t}`);
+      if (load !== previous.load) {
+        // The box changes hands only with the spreader fully lowered onto it, at the matching end.
+        assert.ok(Math.abs(drop - CRANE_CYCLE.drop) < 1e-9, `${previous.load} -> ${load} at ${t}`);
+        assert.equal(Math.abs(travel) < 1e-9 ? 'apron' : 'lane', load === 'spreader' ? previous.load : load);
+      }
+      if (load !== 'spreader') assert.ok(load === 'apron' || load === 'lane');
+      loads.add(load);
+      previous = now;
+    }
   }
+  assert.deepEqual([...loads].sort(), ['apron', 'lane', 'spreader']);
   const delay = CRANE_CYCLE.delays[0];
   assert.deepEqual(craneMotion(delay + 3, 0), craneMotion(delay + 3 + CRANE_CYCLE.period, 0));
-  assert.ok(craneMotion(delay + 20, 0).travel < -.3, 'the trolley visibly travels landside');
+  assert.ok(CRANE_CYCLE.half >= 25 && CRANE_CYCLE.half <= 35, 'a full move every 25-35 s');
+  assert.ok(CRANE_CYCLE.drop >= .6, 'clear vertical moves at presentation size');
+  assert.ok(craneMotion(delay + 14, 0).travel < -.3 && craneMotion(delay + 14, 0).load === 'spreader', 'the box visibly travels landside');
 });
 
 test('crane animation moves only trolley, spreader and ropes, keeps ropes attached and restores exactly', () => {
   const group = containerCranes(THREE, fixtures, { detail: true }), rest = matrices(group);
   assert.equal(animateContainerCranes(THREE, group, 0), false, 'the built pose is time zero; no work');
   assert.deepEqual(matrices(group), rest, 'time zero is the built pose');
-  const t = CRANE_CYCLE.delays[0] + 6.5, { travel, drop } = craneMotion(t, 0);
-  assert.ok(drop > .19);
+  const t = CRANE_CYCLE.delays[0] + CRANE_CYCLE.idle + CRANE_CYCLE.lower + CRANE_CYCLE.lock / 2, { travel, drop } = craneMotion(t, 0);
+  assert.equal(drop, CRANE_CYCLE.drop);
   animateContainerCranes(THREE, group, t);
   const changed = matrices(group).filter((matrix, index) => JSON.stringify(matrix) !== JSON.stringify(rest[index])).length;
   assert.ok(changed > 0 && changed < rest.length / 4, `${changed} instances moved`);
@@ -60,22 +77,86 @@ test('crane animation moves only trolley, spreader and ropes, keeps ropes attach
   assert.equal(animateContainerCranes(THREE, group, 0), false, 'unchanged time does no work');
 });
 
-test('berthed vessels swell gently from rest and ports animate cranes and berth together', () => {
-  assert.deepEqual(berthMotion(0, 'port-sines'), { heave: 0, roll: 0, pitch: 0 });
-  for (let t = 0; t < 120; t += .5) {
-    const { heave, roll, pitch } = berthMotion(t, 'port-odesa');
-    assert.ok(Math.abs(heave) <= .023 && Math.abs(roll) <= .027 && Math.abs(pitch) <= .011);
+test('each crane carries one container: on the apron, under the spreader, on the truck lane, never apart', () => {
+  for (const detail of [false, true]) {
+    const cranes = containerCranes(THREE, fixtures, { detail }), loads = containerCraneLoads(THREE, cranes, { detail }), rest = matrices(loads);
+    const { width, height, depth } = CRANE_CYCLE.load;
+    // Box bottom-centre of crane `index`, from the actual cargo-container side wall instances.
+    const box = index => {
+      const bounds = new THREE.Box3(), matrix = new THREE.Matrix4();
+      for (const mesh of loads.children) mesh.userData.parts.forEach((part, slot) => {
+        if (part.fixtureIndex !== index) return;
+        mesh.getMatrixAt(slot, matrix);
+        mesh.geometry.computeBoundingBox();
+        bounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(matrix));
+      });
+      return bounds;
+    };
+    const spreaderPlane = index => partWorld(cranes, 'twistlock', index, [0, -.5, 0]).y;
+    for (const index of [0, 1]) {
+      const bounds = box(index), size = bounds.getSize(new THREE.Vector3());
+      assert.ok(Math.abs(bounds.min.y - .14) < 1e-6, 'rests on the quay');
+      assert.ok(Math.abs(size.y - height) < 1e-6 && Math.max(size.x, size.z) <= Math.hypot(width, depth) + 1e-6);
+    }
+    for (let t = .5; t < CRANE_CYCLE.period + 25; t += .5) {
+      animateContainerCranes(THREE, cranes, t); animateCraneLoads(THREE, loads, t);
+      for (const index of [0, 1]) {
+        const { load, travel } = craneMotion(t, index), bounds = box(index), centre = bounds.getCenter(new THREE.Vector3());
+        const pickup = partWorld(cranes, 'trolley', index, [0, 0, 0]);
+        if (load === 'spreader') {
+          assert.ok(Math.abs(bounds.max.y - spreaderPlane(index)) < 1e-6, `box hangs from the twistlocks at ${t}`);
+          assert.ok(Math.hypot(centre.x - pickup.x, centre.z - pickup.z) < 1e-6, `box centred under the spreader at ${t}`);
+        } else {
+          assert.ok(Math.abs(bounds.min.y - .14) < 1e-6, `${load} box stands on the quay at ${t}`);
+          const along = load === 'lane' ? CRANE_CYCLE.travel : 0;
+          if (Math.abs(travel - along) < 1e-9) assert.ok(Math.hypot(centre.x - pickup.x, centre.z - pickup.z) < 1e-6, `spreader above its box at ${t}`);
+        }
+      }
+    }
+    animateContainerCranes(THREE, cranes, 0); animateCraneLoads(THREE, loads, 0);
+    assert.deepEqual(matrices(loads), rest, 'returning to zero restores the boxes');
+    assert.equal(animateCraneLoads(THREE, loads, 0), false);
   }
+});
+
+test('berthed vessels swell, roll and sway gently from rest and ports animate cranes and berth together', () => {
+  assert.deepEqual(berthMotion(0, 'port-sines'), { heave: 0, roll: 0, pitch: 0, sway: 0, surge: 0, yaw: 0 });
+  let previous = berthMotion(0, 'port-odesa'), swayRange = [0, 0];
+  for (let t = .05; t < 240; t += .05) {
+    const motion = berthMotion(t, 'port-odesa');
+    assert.ok(Math.abs(motion.heave) <= .014 && Math.abs(motion.roll) <= .03 && Math.abs(motion.pitch) <= .006, `${t}`);
+    assert.ok(Math.abs(motion.sway) <= .04 && Math.abs(motion.surge) <= .014 && Math.abs(motion.yaw) <= .014, `${t}`);
+    for (const key of Object.keys(motion)) assert.ok(Math.abs(motion[key] - previous[key]) < .002, `${key} continuous at ${t}`);
+    swayRange = [Math.min(swayRange[0], motion.sway), Math.max(swayRange[1], motion.sway)];
+    previous = motion;
+  }
+  assert.ok(swayRange[0] < -.025 && swayRange[1] > .025, 'a visible sideways sway both ways');
+  // Fades in from rest with zero speed.
+  assert.ok(Math.abs(berthMotion(.05, 'port-sines').roll) < 1e-4);
   assert.notDeepEqual(berthMotion(30, 'port-sines'), berthMotion(30, 'port-tangier'), 'ports do not bob in unison');
   const port = new THREE.Group(), berth = new THREE.Group();
-  berth.position.set(.2, -.3, 1.4); berth.rotation.y = 1.2; port.add(berth, containerCranes(THREE, fixtures));
+  berth.position.set(.2, -.3, 1.4); berth.rotation.y = Math.PI / 2; berth.add(new THREE.Group()); port.add(berth, containerCranes(THREE, fixtures));
   port.userData = { entityId: 'port-barcelona', berth };
   animatePort(THREE, port, 40);
   assert.equal(berth.rotation.order, 'YXZ');
-  assert.equal(berth.rotation.y, 1.2);
-  assert.notEqual(berth.position.y, -.3);
+  const { sway, surge, yaw, heave } = berthMotion(40, 'port-barcelona');
+  assert.ok(Math.abs(berth.rotation.y - (Math.PI / 2 + yaw)) < 1e-12);
+  assert.ok(Math.abs(berth.position.y - (-.3 + heave)) < 1e-12);
+  // Beam is the hull's local +x: with the bow along +x it points to -z (towards the quay).
+  assert.ok(Math.abs(berth.position.z - (1.4 - Math.sin(Math.PI / 2 + yaw) * sway + Math.cos(Math.PI / 2 + yaw) * surge)) < 1e-12);
   animatePort(THREE, port, 0);
-  assert.equal(berth.position.y, -.3); assert.equal(berth.rotation.x, 0); assert.equal(berth.rotation.z, 0);
+  assert.equal(berth.position.y, -.3); assert.equal(berth.position.x, .2); assert.equal(berth.position.z, 1.4);
+  assert.equal(berth.rotation.x, 0); assert.equal(berth.rotation.z, 0); assert.equal(berth.rotation.y, Math.PI / 2);
+});
+
+test('voyage windows are known ahead, so harbour work never waits on a departed ship', () => {
+  const start = VOYAGE.starts['port-odesa'];
+  assert.equal(voyageOverlaps('port-odesa', 0, start - 10), false);
+  assert.equal(voyageOverlaps('port-odesa', start - 3, start + 1), true, 'leaving');
+  assert.equal(voyageOverlaps('port-odesa', start + 200, start + 220), true, 'away');
+  assert.equal(voyageOverlaps('port-odesa', start + 320, start + 380), false, 'berthed again');
+  assert.equal(voyageOverlaps('port-odesa', start + VOYAGE.period + 300, start + VOYAGE.period + 330), true, 'next voyage');
+  assert.equal(voyageOverlaps('port-unknown', 0, 1e6), false);
 });
 
 test('a berthed vessel occasionally departs along an open-water lane and returns continuously', () => {

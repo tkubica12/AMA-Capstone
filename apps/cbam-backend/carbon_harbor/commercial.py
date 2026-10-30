@@ -7,7 +7,19 @@ import re
 from copy import deepcopy
 
 from .auth import Actor, authorize
-from .domain import PILOT_RULES, SCALE, calculate, decimal, digest, multiply, now, require, text, valid_date
+from .domain import (
+    PILOT_RULES,
+    SCALE,
+    calculate,
+    decimal,
+    digest,
+    importer_of,
+    multiply,
+    now,
+    require,
+    text,
+    valid_date,
+)
 from .process import ProcessManager
 from .service import expected_revision
 from .store import Store
@@ -241,8 +253,8 @@ def evaluate_offer(order: dict, value: dict, rules: dict, scope: str) -> dict:
         return result
     shipment = {
         "id": "SHP-900001",
-        "importer": scope,
-        "eori": "PTDEMO000001" if scope == "importer-a" else "PTDEMO000002",
+        "importer": importer_of(scope),
+        "eori": "PTDEMO000001" if importer_of(scope) == "importer-a" else "PTDEMO000002",
         "supplier": value["supplier"],
         "installation": value["installation"],
         "cn": value["cn"],
