@@ -102,6 +102,8 @@ resource "azurerm_mssql_server" "pilot" {
   version                       = "12.0"
   minimum_tls_version           = "1.2"
   public_network_access_enabled = false
+  # Enabled by the subscription's security governance; declared so applies keep it on.
+  express_vulnerability_assessment_enabled = true
   azuread_administrator {
     login_username              = azurerm_user_assigned_identity.app["bootstrap"].name
     object_id                   = azurerm_user_assigned_identity.app["bootstrap"].principal_id
