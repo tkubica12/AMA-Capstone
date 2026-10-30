@@ -3,7 +3,15 @@
 ## Revision 2026-10-30: resettable guided demo, prepared fallback, visible harbour life
 
 Status: **automated checks PASS as stated below; owner hands-on acceptance is pending.**
-These checks are local. The Azure roll-forward is recorded separately below once it is done.
+Azure run `harbor-1029` was rolled forward to `136fd47` (image
+`sha256:92397ab9faa5d8a7a552abf2d8dfdf77a879b6ad4071d672127281e3eb56a957`; api, business
+and execution revisions `0000003` healthy; `/data/animals.bin` served with the expected
+bytes). Deployed reset check against Azure SQL: `GET /api/demo` 200 (epoch 0), `POST
+/api/demo/reset` 200 (epoch 1, partition `importer-a-e1`, nothing deleted), portfolio 200
+and empty, repeated reset 409 `STALE_EPOCH`; no errors in the logs. The follow-up guide
+wording fix `ca55e40` is local only. A plan from the repo's Terraform would switch off SQL
+express vulnerability assessment, which a governance principal enabled outside Terraform;
+the roll-forward ignored that one setting. The other checks are local.
 
 | Check | Result |
 |---|---|
