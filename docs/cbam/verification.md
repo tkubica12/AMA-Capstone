@@ -13,6 +13,15 @@ wording fix `ca55e40` is local only. SQL express vulnerability assessment, enabl
 subscription's security governance, is now declared in Terraform (`3a5187d`); a read-only
 plan of the repo config against the live state reports no changes. The other checks are local.
 
+Ledger checkpoint fix (`044e533`, Azure image
+`sha256:960c4aa7f232979b0ee2ba99162acaa65b9fe7e3fefdc30394a10cd3bab5200d`, revisions
+`0000004` healthy): the hourly ledger job had failed every run since 29 Oct 15:07 UTC (25
+runs) after eight successes. Once the retained digests made the JSON long, pyodbc bound it as
+`ntext` and `sp_verify_database_ledger` rejected it. The digest set is now cast to
+`NVARCHAR(MAX)`; a regression test fails without the fix. A manual run in Azure
+(`ch-d9e41e-ledger-0t3qt3r`) succeeded: status Verified, 9 prior checkpoints verified
+together, new digest exported to `ledger-digests`. Job failures raise no alert yet.
+
 | Check | Result |
 |---|---|
 | Backend `pytest` | 193 passed, 14 skipped (new `test_demo.py`: epochs, partitioned documents and receipts, closed-epoch work, rehearsal faults, prepared results only after failure or timeout); ruff check and format clean |
