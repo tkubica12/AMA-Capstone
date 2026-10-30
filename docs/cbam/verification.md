@@ -22,6 +22,13 @@ runs) after eight successes. Once the retained digests made the JSON long, pyodb
 (`ch-d9e41e-ledger-0t3qt3r`) succeeded: status Verified, 9 prior checkpoints verified
 together, new digest exported to `ledger-digests`. Job failures raise no alert yet.
 
+Rolling verification window (`b5be53d`, Azure image
+`sha256:58cd534f80d04510fb7142905a0dfdd19bcc250698642b9ca3a4fba0a048015d`, revisions
+`0000005` healthy): the hard 500-checkpoint bound, which would have stopped the job after
+about three weeks, is replaced by verifying the 48 most recent checkpoints; all stay
+retained. Manual run `ch-d9e41e-ledger-bysnyau` succeeded: Verified, 12 retained, 11 prior
+verified.
+
 | Check | Result |
 |---|---|
 | Backend `pytest` | 193 passed, 14 skipped (new `test_demo.py`: epochs, partitioned documents and receipts, closed-epoch work, rehearsal faults, prepared results only after failure or timeout); ruff check and format clean |
