@@ -65,9 +65,10 @@ def verify(store: Store, digests: list[dict]) -> int:
     for value in digests:
         validate_digest(value, store.database)
     with store.connection(autocommit=True) as connection:
+        # pyodbc binds a long JSON string as ntext, which the procedure parameter rejects implicitly.
         results = connection.result_sets(
-            "SET NOCOUNT ON; DECLARE @rc INT; EXEC @rc=sys.sp_verify_database_ledger @digests=?; "
-            "SELECT @rc AS return_code;",
+            "SET NOCOUNT ON; DECLARE @digests NVARCHAR(MAX)=CAST(? AS NVARCHAR(MAX)); DECLARE @rc INT; "
+            "EXEC @rc=sys.sp_verify_database_ledger @digests=@digests; SELECT @rc AS return_code;",
             (canonical(digests),),
         )
     require(

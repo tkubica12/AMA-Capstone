@@ -51,6 +51,9 @@ class SQL:
         if "sp_generate_database_ledger_digest" in sql:
             return [[{"latest_digest": canonical(DIGEST)}], [{"return_code": 0}]]
         assert "sp_verify_database_ledger" in sql
+        if len(params[0]) > 2000 and "CAST(? AS NVARCHAR(MAX))" not in sql:
+            # pyodbc binds long strings as ntext; SQL Server rejects ntext for this procedure parameter.
+            raise RuntimeError("Implicit conversion from data type ntext to nvarchar is not allowed.")
         digests = json.loads(params[0])
         invalid = any(value["hash"] != DIGEST["hash"] for value in digests)
         return [
@@ -128,6 +131,14 @@ def test_checkpoint_exports_reads_back_and_verifies_the_original_external_anchor
     assert "sp_verify_database_ledger" in store.calls[1][0]
     assert "sp_generate_database_ledger_digest" in store.calls[2][0]
     assert first["blob"] != second["blob"]
+
+
+def test_checkpoints_keep_verifying_once_the_anchor_set_is_long():
+    store, container = SQL(), Container()
+    for _ in range(12):
+        result = ledger.checkpoint(store, "", None, client=container)
+    assert result["priorCheckpointsVerified"] == 11
+    assert len(canonical([DIGEST] * 11)) > 2000
 
 
 def test_a_tampered_prior_anchor_fails_before_generating_a_replacement():
