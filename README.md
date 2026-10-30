@@ -2,6 +2,14 @@
 
 Local knowledge base and capstone workspace.
 
+## Local Copilot usage
+
+Run `python tools\copilot-usage\refresh.py` to refresh an offline HTML report with
+credits, model/token breakdowns, weekly trends, observed agent time and git
+activity. Open `artifacts\copilot-usage\report.standalone.html`. The incremental
+cache and all usage data are gitignored; live multi-day sessions are refreshed
+without rescanning their whole history. [Usage and metric limitations](tools/copilot-usage/README.md).
+
 ## Carbon Harbor
 
 [Architecture](ARCHITECTURE.md): an event-sourced business process manager outside,
