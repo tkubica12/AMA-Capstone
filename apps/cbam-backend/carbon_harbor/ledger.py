@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-from itertools import islice
 from uuid import UUID, uuid4
 
 from azure.core.exceptions import ResourceExistsError
@@ -14,7 +13,8 @@ from .domain import canonical, require
 from .store import Store
 
 CONTAINER = "ledger-digests"
-MAX_ANCHORS = 500
+# Verifying one digest recomputes the whole block chain up to it; the recent window adds redundancy.
+VERIFY_WINDOW = 48
 QUALIFICATION = (
     "SQL-native ledger integrity against exported digests; disposable, versioned Blob storage, "
     "not locked WORM, a per-event digital signature, legal compliance or proof of factual truth."
@@ -58,7 +58,7 @@ def generate(store: Store) -> dict:
 def verify(store: Store, digests: list[dict]) -> int:
     require(store.sql, "LEDGER_SQL_REQUIRED", "SQLite is not a cryptographic SQL ledger.")
     require(
-        isinstance(digests, list) and 0 < len(digests) <= MAX_ANCHORS + 1,
+        isinstance(digests, list) and 0 < len(digests) <= VERIFY_WINDOW + 1,
         "LEDGER_ANCHOR_BOUND",
         "Verification needs a nonempty bounded set of independently retained digests.",
     )
@@ -115,18 +115,15 @@ def _checkpoint(store: Store, container, prefix: str, identity: dict) -> dict:
         "External checkpoint identity differs from this database. Do not silently re-anchor a reset or restore.",
         409,
     )
-    names = list(islice(container.list_blobs(name_starts_with=prefix + "digests/"), MAX_ANCHORS + 1))
-    require(
-        len(names) < MAX_ANCHORS,
-        "LEDGER_ANCHOR_BOUND",
-        "Checkpoint bound reached. Review retention/verification before adding more checkpoints.",
-        409,
+    checkpoints = sorted(
+        container.list_blobs(name_starts_with=prefix + "digests/"),
+        key=lambda item: (item.creation_time or item.last_modified, item.name),
     )
     prior = [
         validate_digest(
             json.loads(container.get_blob_client(item.name).download_blob().readall()), store.database
         )
-        for item in names
+        for item in checkpoints[-VERIFY_WINDOW:]
     ]
     if prior:
         verify(store, prior)
@@ -145,6 +142,7 @@ def _checkpoint(store: Store, container, prefix: str, identity: dict) -> dict:
         "identity": identity,
         "digest": latest,
         "blob": name,
+        "retainedCheckpoints": len(checkpoints) + 1,
         "priorCheckpointsVerified": len(prior),
         "lastVerifiedBlock": verified,
         "qualification": QUALIFICATION,

@@ -65,6 +65,7 @@ class SQL:
 class Container:
     def __init__(self):
         self.data = {}
+        self.created = {}
         self.corrupt_export = False
 
     def get_blob_client(self, name):
@@ -77,6 +78,7 @@ class Container:
                 if name in container.data:
                     raise ResourceExistsError("Already retained")
                 container.data[name] = b"{}" if container.corrupt_export and "/digests/" in name else data
+                container.created[name] = len(container.created)
 
             def download_blob(self):
                 return SimpleNamespace(readall=lambda: container.data[name])
@@ -84,7 +86,11 @@ class Container:
         return Blob()
 
     def list_blobs(self, *, name_starts_with):
-        return (SimpleNamespace(name=name) for name in sorted(self.data) if name.startswith(name_starts_with))
+        return (
+            SimpleNamespace(name=name, creation_time=self.created.get(name, -1))
+            for name in sorted(self.data)
+            if name.startswith(name_starts_with)
+        )
 
 
 @pytest.mark.parametrize(
@@ -198,13 +204,20 @@ def test_digest_validation_rejects_wrong_identity_or_incomplete_evidence(change)
     assert error.value.code == "LEDGER_DIGEST"
 
 
-def test_checkpoint_limit_is_explicit_not_a_truncated_verification(monkeypatch):
+def test_checkpoints_never_stop_and_verify_the_most_recent_window(monkeypatch):
     store, container = SQL(), Container()
-    monkeypatch.setattr(ledger, "MAX_ANCHORS", 1)
-    ledger.checkpoint(store, "", None, client=container)
+    monkeypatch.setattr(ledger, "VERIFY_WINDOW", 2)
+    blobs = [ledger.checkpoint(store, "", None, client=container)["blob"] for _ in range(4)]
+    result = ledger.checkpoint(store, "", None, client=container)
+    assert result["retainedCheckpoints"] == 5
+    assert result["priorCheckpointsVerified"] == 2
+    altered = canonical({**DIGEST, "hash": "0x" + "00" * 32}).encode()
+    container.data[blobs[0]] = altered
+    assert ledger.checkpoint(store, "", None, client=container)["status"] == "Verified"
+    container.data[result["blob"]] = altered
     with pytest.raises(DomainError) as error:
         ledger.checkpoint(store, "", None, client=container)
-    assert error.value.code == "LEDGER_ANCHOR_BOUND"
+    assert error.value.code == "LEDGER_VERIFICATION"
 
 
 @pytest.mark.parametrize("ledger_type", [0, 2, 3])

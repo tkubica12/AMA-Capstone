@@ -113,7 +113,7 @@ verification procedure, including against an appropriately restored database.
 a backup, or automatic AI Act/CBAM compliance.** The digest covers protected
 ledger rows, not every mutable operation record or original blob in the system.
 
-The audit job first verifies older exported digests, then generates a new one,
+The audit job first verifies the 48 most recent exported digests, then generates a new one,
 writes it without overwrite, reads it back and checks verified-block coverage.
 An external incarnation manifest prevents silently accepting a different history
 under the same database name. API/execution identities cannot write the digest

@@ -40,10 +40,13 @@ Use a separate audit identity and an hourly scale-to-zero Container Apps job.
 The identity can read events and generate/verify ledger digests; it cannot
 insert or modify business data. Its Blob writer scope is only `ledger-digests`.
 API/execution Blob roles are restricted to the separate `evidence` container.
-The audit job verifies every earlier retained checkpoint before generating a
+The audit job verifies the 48 most recent retained checkpoints before generating a
 new one, uploads without overwrite, downloads it again and verifies it with
 SQL's native procedure. SQL return codes and verified block coverage are checked.
-There is an explicit 500-checkpoint bound, not silent history truncation.
+Verifying any digest recomputes the whole block chain up to it, so the window
+bounds the hourly work without leaving older history unchecked; every checkpoint
+stays retained. (2026-10-30: replaced an earlier hard 500-checkpoint bound,
+which would have stopped the hourly job after about three weeks.)
 
 An immutable system event identifies the database incarnation. The external
 manifest must agree with it, so a same-name reset cannot silently establish a
