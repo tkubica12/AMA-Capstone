@@ -545,8 +545,9 @@ three years than EUR 1.19m (build plus three years of platform and operations), 
 if our week-4 gate fails. Manual with an adviser remains the first-declaration fallback.
 
 `decision`: "A 12-week pilot with hard go/no-go gates." Approve up to
-about EUR 200k (estimate), proposed as the first tranche of the EUR 650k build rather
-than an additional cost; sponsor CFO office. Weeks 1-4 real imports and baseline,
+about EUR 200k (estimate) of platform work, proposed as the first tranche of the EUR
+650k build rather than an additional cost; supplier verification co-funding is decided
+separately at the week-8 gate; sponsor CFO office. Weeks 1-4 real imports and baseline,
 5-8 top suppliers into verification, 9-12 the radar on real demand, only after the
 week-8 gate and compared with a deterministic baseline. Gates (`PILOT_GATES` in
 `presentation.mjs`; thresholds are proposals to agree):
