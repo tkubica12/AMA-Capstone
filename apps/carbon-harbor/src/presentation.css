@@ -335,7 +335,7 @@
   .presentation-hook strong{display:block;margin-bottom:4px}
 }
 @media(max-width:700px){
-  .presentation-table{display:block;overflow-x:auto;font-size:14px}
+  .presentation-table{display:block;overflow-x:auto;font-size:14px;min-width:0;max-width:100%}
   .presentation-table th,.presentation-table td{padding:8px 10px;min-width:110px}
   .presentation-chart figcaption strong{font-size:17px}
 }

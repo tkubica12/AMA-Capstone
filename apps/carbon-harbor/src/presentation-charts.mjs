@@ -68,7 +68,7 @@ export function renderBridgeChart(plan, figures) {
       text(left, labelY, `${escape(caption[index])}<tspan class="chart-basis" data-basis="${step.basis}"> \u00b7 ${escape(basis[step.basis])}</tspan>`, 'chart-row-label'),
       index === 2 ? rect(left + low * scale, barY - 6, (high - low) * scale, 48, 'chart-band') : '',
       rect(left, barY, size, 36, 'chart-bridge', ` data-basis="${step.basis}"`),
-      label(left + size + 12, barY + 27, index === 2 ? `${eur(step.valueEUR)} a year` : eur(step.valueEUR), 'chart-value small'),
+      label(left + Math.max(size, index === 2 ? high * scale : 0) + 12, barY + 27, index === 2 ? `${eur(step.valueEUR)} a year` : eur(step.valueEUR), 'chart-value small'),
     ].join('');
   }).join('');
   const share = label(left, 30 + 2 * 92 + 70, `= ${percent(plan.shareOfExposure, 1)} of exposure (brief: ${percent(BUSINESS_CASE.briefRange[0])}-${percent(BUSINESS_CASE.briefRange[1])}, the band)`, 'chart-small muted');

@@ -34,7 +34,9 @@ evidence says so. Commercial and radar runs always use real Foundry calls.
 A loopback Durable emulator is supported explicitly, but does not count as the
 managed-service proof. Different stores/worker registrations must never run
 concurrently on one task hub. Azure uses the separate `carbonharbor-<data_epoch>`
-business hub. Use a new `CBAM_DATA` folder for every rehearsal.
+business hub. Between rehearsals use **Start fresh demo** (Present mode `cast` slide
+or the account panel): it starts a new data epoch and deletes nothing, so a new
+`CBAM_DATA` folder is no longer needed.
 
 Data is under `apps\cbam-backend\var`; built static assets under `public`.
 Neither is image source or committed runtime state. Never reset a paid ledger

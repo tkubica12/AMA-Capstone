@@ -77,7 +77,8 @@ verified-block checks is not sufficient verification.
 
 No immutable-storage policy or legal hold is created. Versioning and
 `overwrite=False` are not WORM. A production independent anchor needs a separate
-authority and an approved locked destination. The seven-day cleanup remains
+authority and an approved locked destination. Removal at expiry (the automatic
+cleanup, or the manual teardown when it is disabled, as for the current run) remains
 able to remove this entire demo.
 
 Only after explicit owner approval to erase synthetic data: set
