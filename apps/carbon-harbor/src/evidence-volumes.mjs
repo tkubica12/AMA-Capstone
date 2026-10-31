@@ -6,6 +6,8 @@ import { STACK, EVIDENCE_COLOURS, blockSegments, stackHeight, transitionProgress
 
 const SPACING = .46, FOOT = .3, MAX_BLOCKS = 64;
 // Cluster offsets around the port in cluster units (x: screen right, y: up, z: toward the camera).
+// Clearance above the port's highest structure (silos, cranes), in cluster units.
+const LIFT = .55;
 export const PLACEMENTS = Object.freeze([[0, 0, 0], [1.25, 0, 0], [-1.25, 0, 0], [1.3, -.5, .6], [-1.3, -.5, .6], [0, -.3, 1.4]]);
 
 function blockGeometry(THREE) {
@@ -142,7 +144,7 @@ export class EvidenceLayer {
       // A cluster mostly hidden behind product panels moves to the next free side of its port (above, right,
       // left, in front); if every side is covered it is not drawn half-cut: the panels carry the data there.
       cluster.root.visible = !this.covered.has(cluster.port);
-      const lift = .3 * scale, [ox, oy, oz] = PLACEMENTS[this.placement.get(cluster.port) ?? 0], cos = Math.cos(yaw), sin = Math.sin(yaw);
+      const lift = LIFT * scale, [ox, oy, oz] = PLACEMENTS[this.placement.get(cluster.port) ?? 0], cos = Math.cos(yaw), sin = Math.sin(yaw);
       cluster.root.position.set(anchor.position[0] + (ox * cos + oz * sin) * scale, anchor.position[1] + lift + oy * scale, anchor.position[2] + (oz * cos - ox * sin) * scale);
       cluster.root.rotation.y = yaw; cluster.root.scale.setScalar(scale);
       const count = cluster.stacks.length, width = (count - 1) * SPACING + FOOT + .2;
@@ -225,7 +227,7 @@ export class EvidenceLayer {
       const scale = cluster.root.scale.x, half = ((cluster.stacks.length - 1) * SPACING + FOOT + .2) / 2 * scale, yaw = cluster.root.rotation.y;
       const tallest = Math.max(STACK.blockHeight * 2.2, ...cluster.stacks.map(view => Math.max(stackHeight(view.shown?.exposureEUR), stackHeight(view.to?.defaultEUR)))) * scale;
       const anchor = this.anchors.get(cluster.port).position, [ox, oy, oz] = PLACEMENTS[index ?? this.placement.get(cluster.port) ?? 0];
-      const p = new THREE.Vector3(anchor[0] + (ox * Math.cos(yaw) + oz * Math.sin(yaw)) * scale, anchor[1] + (.3 + oy) * scale, anchor[2] + (oz * Math.cos(yaw) - ox * Math.sin(yaw)) * scale);
+      const p = new THREE.Vector3(anchor[0] + (ox * Math.cos(yaw) + oz * Math.sin(yaw)) * scale, anchor[1] + (LIFT + oy) * scale, anchor[2] + (oz * Math.cos(yaw) - ox * Math.sin(yaw)) * scale);
       return { port: cluster.port, box: new THREE.Box3(new THREE.Vector3(p.x - half, p.y - .05 * scale, p.z - half), new THREE.Vector3(p.x + half, p.y + tallest, p.z + half)) };
     });
   }
