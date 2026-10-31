@@ -239,3 +239,103 @@
 @keyframes presentation-target-pulse{0%,100%{box-shadow:0 0 0 5px #d9985822}50%{box-shadow:0 0 0 10px #d9985838}}
 .presentation-target{animation:presentation-target-pulse 1.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.presentation-target{animation:none}}
+
+/* Decision visuals: reference-run hook, results and business-case charts, options and pilot-gate tables.
+   Authored in pixels of the 1920x1080 slide canvas (zoomed by --slide-scale from 1001 px); narrower windows reflow. */
+.presentation-hook{display:flex;gap:18px;align-items:baseline;padding:14px 22px;margin:0 0 18px;border:1px dashed #f2a04a99;border-left:3px solid var(--warning);border-radius:7px;background:#08283ae8;font-size:19px;line-height:1.45}
+.presentation-hook strong{flex:0 0 auto;color:var(--warning);font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+.presentation-hook em{font-style:normal;color:var(--warning)}
+.presentation-hook b{font-weight:600;color:var(--text)}
+.presentation-chart{margin:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#061b2ae0;backdrop-filter:blur(5px);min-width:0}
+.presentation-chart figcaption{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin:0 0 6px}
+.presentation-chart figcaption strong{font-size:20px;font-weight:500;color:var(--text)}
+.chart-tag{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--muted);white-space:nowrap}
+.chart-tag[data-basis=reference]{border:1px dashed var(--warning);color:var(--warning)}
+.chart-tag[data-basis=measured]{border-color:var(--success);color:var(--success)}
+.chart-svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-svg text{fill:var(--text);font-size:15px}
+.chart-svg .chart-value{font-size:28px;font-weight:500}
+.chart-svg .chart-value.small{font-size:22px}
+.chart-svg .chart-delta{font-size:28px;font-weight:600;fill:var(--success)}
+.chart-svg .chart-small{font-size:15px}
+.chart-svg .chart-row-label{font-size:17px}
+.chart-svg .chart-axis-label{font-size:16px;fill:var(--muted)}
+.chart-svg .chart-tick{font-size:14px;fill:var(--muted)}
+.chart-svg .chart-inside{font-size:15px;fill:#061b2a}
+.chart-svg .strong{font-weight:600}
+.chart-svg .muted{fill:var(--muted)}
+.chart-svg .warning{fill:var(--warning)}
+.chart-svg .success{fill:var(--success)}
+.chart-svg .copper{fill:var(--copper)}
+.chart-bar-default{fill:var(--copper)}
+.chart-bar-verified{fill:var(--success)}
+.chart-bar-unchanged{fill:#5d7f93}
+.chart-guide{stroke:#aec6d380;stroke-width:1.5;stroke-dasharray:5 5}
+.chart-gauge{stroke:var(--success);stroke-width:3}
+.chart-axis{stroke:#aec6d3aa;stroke-width:1.5}
+.chart-grid{stroke:#244b64;stroke-width:1}
+.chart-band{fill:#55b8f01f;stroke:var(--cyan);stroke-width:1.5;stroke-dasharray:4 4}
+.chart-bridge[data-basis=brief]{fill:var(--cyan)}
+.chart-bridge[data-basis=assumption]{fill:var(--copper)}
+.chart-bridge[data-basis=measured],.chart-bridge[data-basis=reference]{fill:var(--success)}
+.chart-svg .chart-basis{fill:var(--muted)}
+.chart-svg .chart-basis[data-basis=brief]{fill:var(--cyan)}
+.chart-svg .chart-basis[data-basis=assumption]{fill:var(--copper)}
+.chart-svg .chart-basis[data-basis=measured],.chart-svg .chart-basis[data-basis=reference]{fill:var(--success)}
+.chart-svg .chart-basis[data-basis=validate]{fill:var(--warning)}
+.chart-loss{fill:#f2a04a33}
+.chart-cost{stroke:var(--copper);stroke-width:3;stroke-dasharray:9 6}
+.chart-saving{stroke:var(--success);stroke-width:4}
+.chart-marker{stroke:var(--warning);stroke-width:2;stroke-dasharray:3 4}
+.chart-leader{stroke:#aec6d3aa;stroke-width:1.5}
+.chart-point{fill:var(--success);stroke:#061b2a;stroke-width:2}
+.chart-point.warning{fill:var(--warning)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:4px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.chart-legend li::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:2px;vertical-align:-1px}
+.chart-legend [data-series=default]::before{background:var(--copper)}
+.chart-legend [data-series=verified]::before{background:var(--success)}
+.chart-legend [data-series=unchanged]::before{background:#5d7f93}
+.chart-foot{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.presentation-results{display:grid;grid-template-columns:minmax(0,704px) minmax(0,1fr);gap:22px;align-items:start}
+.presentation-results-side{display:grid;gap:14px}
+.chart-held{padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:7px;background:#08283ae8}
+.chart-held strong{display:block;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.chart-held ul{margin:4px 0 10px;padding-left:20px;font-size:17px}
+.chart-held ul:last-child{margin-bottom:0}
+.presentation-stats{display:grid;gap:10px;margin:0}
+.presentation-stats>div{padding:10px 16px;border:1px solid var(--line);border-top:2px solid var(--copper);border-radius:7px;background:#08283ae8}
+.presentation-stats dt{font-size:19px;color:var(--copper)}
+.presentation-stats dd{margin:2px 0 0;font-size:15px;color:var(--muted);line-height:1.4}
+.presentation-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.presentation-table{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.35;background:#061b2ae0;border:1px solid var(--line);border-radius:8px;overflow:hidden;backdrop-filter:blur(5px)}
+.presentation-table th,.presentation-table td{padding:11px 14px;border-bottom:1px solid #244b6488;vertical-align:top;text-align:left}
+.presentation-table tbody tr:last-child>*{border-bottom:0}
+.presentation-table thead th{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--copper);font-weight:500}
+.presentation-table tbody th{font-size:17px;text-transform:none;letter-spacing:0;color:var(--text);font-weight:500}
+.presentation-table td small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.presentation-options td[data-basis=validate]{color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 9px,#f2a04a0d 9px 11px);outline:1px dashed #f2a04a88;outline-offset:-5px}
+.presentation-options td[data-basis=validate] small{color:var(--warning)}
+.presentation-options th[data-recommended]{color:var(--success)}
+.presentation-options th small{display:block;font-size:12px;letter-spacing:.04em;color:var(--success);text-transform:none}
+.presentation-options tr.shared td{color:var(--text);background:#70c8ae14}
+.presentation-gates td:first-child{font-size:22px;color:var(--copper);width:64px}
+.presentation-gates td:nth-child(3){color:var(--text)}
+.presentation-gates td:nth-child(4),.presentation-gates td:nth-child(5){color:var(--muted)}
+@media(min-width:1001px){
+  .presentation-mode #story .presentation-chart-scene h1,.presentation-mode #story .presentation-table-scene h1{font-size:50px;margin:0 0 14px}
+  .presentation-mode #story .presentation-chart-scene .story-lead,.presentation-mode #story .presentation-table-scene .story-lead{font-size:23px;margin:0 0 20px}
+  .presentation-mode #story .presentation-chart-scene>.eyebrow,.presentation-mode #story .presentation-table-scene>.eyebrow{margin-bottom:12px}
+  .presentation-mode #story .presentation-cast-scene .presentation-goal{margin-bottom:12px}
+  .presentation-mode #story .presentation-hook{font-size:19px;padding:12px 24px;margin-bottom:16px}
+  .presentation-mode #story .presentation-qualification{margin-top:14px}
+}
+@media(max-width:1000px){
+  .presentation-results,.presentation-charts{grid-template-columns:1fr}
+  .presentation-hook{display:block}
+  .presentation-hook strong{display:block;margin-bottom:4px}
+}
+@media(max-width:700px){
+  .presentation-table{display:block;overflow-x:auto;font-size:14px}
+  .presentation-table th,.presentation-table td{padding:8px 10px;min-width:110px}
+  .presentation-chart figcaption strong{font-size:17px}
+}
