@@ -57,6 +57,24 @@ are not rendered. Presentation terrain uses
 a small raster depth bias against shoreline flicker, without moving land, water or
 vessel geometry. The shadow projection stays fixed for each scene instead of
 following the camera; ordinary work rendering is unchanged.
+**Cinematic render pipeline** (`render-pipeline.mjs`, `render-quality.mjs`): the main
+atlas renders into a 4x MSAA half-float target with a depth texture, then adds
+ground-truth ambient occlusion (three's `GTAOPass` at half resolution, quarter above
+4.2 MP, with a depth-rebuilt normal buffer and depth-aware upsampling; full weight at
+port range, half on the regional atlas), a miniature depth of field only for port
+close-ups (camera target on a port, never the regional atlas and never behind a
+slide; it eases in and out with motion, snaps when held) and a filmic finish (the
+renderer's ACES tone mapping and sRGB, slight contrast/saturation, vignette, ordered
+dither). `?fx=off|low|high` pins a level; without it the level is `auto`: it starts at
+`high` and steps down one level at a time (high, low, off; never back up) when the median of 45 GPU frame times
+(`EXT_disjoint_timer_query_webgl2`; otherwise intervals of continuously rendered frames)
+exceeds the budget. `fx=off` is the unchanged direct render path, pixel-identical to the
+pre-pipeline frames. Captures stay pixel-stable across repeats and reloads (no temporal
+accumulation; GTAO's random denoise texture is replaced by a seeded one). Render-on-demand,
+the 30 fps ambient budget, Pause 3D and Reduce motion are unchanged; `worldMetrics.fx`
+reports the level, downgrades, GPU frame times and the current frame's focus and AO radius.
+SMAA (softened texture detail on top of MSAA) and bloom (no pixel above threshold in the
+daylight scene) were evaluated and dropped. Previews (`miniatures.mjs`) are unchanged.
 Ten connected vector diagrams explain the architecture chapter, including benefits
 and limitations. Regenerate matching SVG and editable Excalidraw files in
 `docs\cbam\diagrams` with `node apps\carbon-harbor\scripts\presentation-diagrams.mjs`.

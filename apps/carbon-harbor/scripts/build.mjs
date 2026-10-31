@@ -37,6 +37,13 @@ await mkdir(path.join(artifact, 'vendor', 'lines'), { recursive: true });
 for (const file of ['Line2.js', 'LineGeometry.js', 'LineMaterial.js', 'LineSegments2.js', 'LineSegmentsGeometry.js']) {
   await cp(path.join(root, 'tools', 'ui-framework-tools', 'node_modules', 'three', 'examples', 'jsm', 'lines', file), path.join(artifact, 'vendor', 'lines', file));
 }
+// Cinematic render pipeline: three r185 post-processing addons, keeping their relative layout.
+for (const file of ['postprocessing/Pass.js', 'postprocessing/GTAOPass.js',
+  'shaders/GTAOShader.js', 'shaders/PoissonDenoiseShader.js', 'shaders/CopyShader.js',
+  'math/SimplexNoise.js']) {
+  await mkdir(path.join(artifact, 'vendor', path.dirname(file)), { recursive: true });
+  await cp(path.join(root, 'tools', 'ui-framework-tools', 'node_modules', 'three', 'examples', 'jsm', ...file.split('/')), path.join(artifact, 'vendor', ...file.split('/')));
+}
 await cp(path.join(root, 'tools', 'ui-framework-tools', 'src', 'labels.mjs'), path.join(artifact, 'vendor', 'labels.mjs'));
 for (const file of ['scene.json', 'scenarios.json']) {
   await cp(path.join(project, 'scene', file), path.join(artifact, 'data', file));

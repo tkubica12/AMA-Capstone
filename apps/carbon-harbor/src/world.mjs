@@ -24,6 +24,8 @@ import { animatePort, voyageHeading, animalVisit, animalVisitIndex, ANIMAL_VISIT
 import { addPortMachines } from './harbour-machines.mjs';
 import { createAnimal, poseAnimal, disposeAnimal, ANIMAL_SPECIES } from './animals.mjs';
 import { dressAnimal, contactShadow as animalContactShadow, contactShadowTexture } from './animal-dress.mjs';
+import { CinematicPipeline, GpuFrameTimer } from './render-pipeline.mjs';
+import { fxRequest, nextLowerLevel, closeUpFocus, createFrameGovernor } from './render-quality.mjs';
 
 const vector = values => new THREE.Vector3(...values);
 const pointToWorld = ([lon, lat], y = .25) => new THREE.Vector3(2 * (lon - 15), y, -2 * (lat - 36));
@@ -449,7 +451,8 @@ export function studioEnvironment(renderer) {
 }
 
 export class SpatialViewport {
-  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false, coverRects = () => [] }, waterways, terrainDetail = null) {
+  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false, coverRects = () => [] }, waterways, terrainDetail = null,
+    { fx = fxRequest(globalThis.location?.search ?? '') } = {}) {
     this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused, coverRects };
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color('#0a2639');
     // Restrained maritime aerial perspective: distant relief softens toward a pale haze.
@@ -538,6 +541,14 @@ export class SpatialViewport {
       portDetail: { allocations: 0, switches: 0, ports: [] } };
     const gl = this.renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
     this.backend = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+    // Cinematic pipeline (`?fx=off|low|high`, otherwise auto from high). `off` keeps the direct render path.
+    this.gpuTimer = new GpuFrameTimer(gl);
+    this.fx = { requested: fx.requested, pinned: fx.pinned, level: fx.level, downgrades: [] };
+    this.governor = createFrameGovernor({ pinned: fx.pinned });
+    this.portSpheres = this.portBounds.map(bounds => bounds.getBoundingSphere(new THREE.Sphere()));
+    this.focusStrength = 0;
+    this.metrics.fx = { requested: fx.requested, level: fx.level, pinned: fx.pinned, downgrades: this.fx.downgrades, gpu: [], gpuTimer: this.gpuTimer.supported, frame: null };
+    this.setFxLevel(fx.level);
     this.listeners = []; this.paused = true; this.visible = true; this.disposed = false; this.time = 0; this.ambient = 0; this.ambientHeld = false;
     this.setPose(source.cameraConventions.presets.overview);
     this.listen(canvas, 'contextmenu', event => event.preventDefault());
@@ -586,8 +597,44 @@ export class SpatialViewport {
     if (width < 1 || height < 1 || this.disposed) return;
     if (this.viewportSize?.width === width && this.viewportSize.height === height) return;
     this.viewportSize = { width, height };
-    this.renderer.setSize(width, height, false); this.camera.aspect = width / height; this.camera.updateProjectionMatrix(); this.invalidate();
+    this.renderer.setSize(width, height, false); this.camera.aspect = width / height; this.camera.updateProjectionMatrix();
+    this.sizePipeline(); this.invalidate();
     this.presentationFraming();
+  }
+  sizePipeline() {
+    if (!this.pipeline) return;
+    const size = this.renderer.getDrawingBufferSize(new THREE.Vector2());
+    this.pipeline.setSize(size.x, size.y);
+  }
+  /** Switches the render path; `off` disposes the pipeline and renders directly, exactly as before it existed. */
+  setFxLevel(level) {
+    this.pipeline?.dispose(); this.pipeline = null;
+    this.fx.level = level; this.metrics.fx.level = level;
+    if (level !== 'off') { this.pipeline = new CinematicPipeline(this.renderer, this.scene, this.camera, { level }); this.sizePipeline(); }
+    this.governor.reset(); this.invalidate();
+  }
+  // Depth of field only for a port close-up (never the regional atlas, never behind a slide), focused on the camera target.
+  closeUpFocus() {
+    if (!this.pipeline?.profile.dof) return null;
+    const forward = this.camera.getWorldDirection(new THREE.Vector3()), toTarget = this.target.clone().sub(this.camera.position);
+    let nearest = null;
+    for (const sphere of this.portSpheres) {
+      const gap = sphere.center.distanceTo(this.target);
+      if (!nearest || gap / sphere.radius < nearest.gap / nearest.sphere.radius) nearest = { sphere, gap };
+    }
+    return nearest ? closeUpFocus({ distance: toTarget.dot(forward), zoom: this.camera.zoom, targetToPort: nearest.gap,
+      portRadius: nearest.sphere.radius, slide: (this.flight?.offset ?? 0) > .3 }) : null;
+  }
+  // Frame times feed the auto governor; one step down per decision, never back up.
+  measureFrame(intervalMs) {
+    const gpu = this.gpuTimer.poll();
+    for (const ms of gpu) { this.metrics.fx.gpu.push(+ms.toFixed(3)); if (this.metrics.fx.gpu.length > 600) this.metrics.fx.gpu.shift(); }
+    const samples = this.gpuTimer.supported ? gpu.map(gpuMs => ({ gpuMs })) : intervalMs == null ? [] : [{ intervalMs }];
+    for (const sample of samples) if (this.fx.level !== 'off' && this.governor.sample(sample)) {
+      const from = this.fx.level, to = nextLowerLevel(from);
+      this.fx.downgrades.push({ at: performance.now(), from, to, ...sample });
+      this.setFxLevel(to); return;
+    }
   }
   presentationFraming() {
     if (this.flight && this.viewportSize) {
@@ -831,8 +878,24 @@ export class SpatialViewport {
       projection: this.sun.shadow.camera.projectionMatrix.toArray(), target: this.sun.target.position.toArray(),
       light: this.sun.position.toArray(),
     }, terrainDepthBias: this.land.children[0].material.polygonOffset } : null;
-    const start = performance.now(); this.renderer.render(this.scene, this.camera);
-    this.metrics.renderCount++; this.metrics.renders.push({ at: now, duration: performance.now() - start, triangles: this.renderer.info.render.triangles });
+    const focus = this.closeUpFocus(), focusTarget = focus?.strength ?? 0;
+    // Depth of field eases in and out while things move; held, paused or reduced frames take the exact value.
+    this.focusStrength = ambient || settling || this.transition ? this.focusStrength + (focusTarget - this.focusStrength) * Math.min(1, delta * 2.5) : focusTarget;
+    if (Math.abs(this.focusStrength - focusTarget) < .002) this.focusStrength = focusTarget;
+    if (this.focusStrength !== focusTarget) this.schedule();
+    const interval = this.lastRender != null ? now - this.lastRender : null;
+    this.gpuTimer.begin();
+    const start = performance.now();
+    let triangles;
+    if (this.pipeline) {
+      triangles = this.pipeline.render({ focus: focus && this.focusStrength > .001 ? { ...focus, strength: this.focusStrength } : null,
+        distance: this.camera.position.distanceTo(this.target) / this.camera.zoom });
+      this.metrics.fx.frame = this.pipeline.lastFrame;
+    } else { this.renderer.render(this.scene, this.camera); triangles = this.renderer.info.render.triangles; this.metrics.fx.frame = null; }
+    this.gpuTimer.end();
+    this.metrics.renderCount++; this.metrics.renders.push({ at: now, duration: performance.now() - start, triangles });
+    // Interval samples (without a GPU timer) only from frames rendered back to back.
+    this.measureFrame(this.continuous && interval != null ? interval : null);
     if (this.lastRender) this.metrics.intervals.push(now - this.lastRender);
     this.lastRender = now;
     if (this.metrics.renders.length > 20000) this.metrics.renders.shift();
@@ -843,6 +906,7 @@ export class SpatialViewport {
       this.callbacks.labelsChanged(this.source.ports.map((port, index) => ({ ...this.project(this.portAnchor(port.id)), bounds: this.projectBounds(this.portBounds[index]), id: port.id, name: port.name })),
         this.ship.visible ? { progress: this.time / 22 % 1, elapsed: this.time % 22, loopIndex: Math.floor(this.time / 22), marker: { ...this.project(this.ship.position.toArray()), bounds: this.projectBounds(new THREE.Box3().setFromObject(this.ship)) } } : null);
     this.labelCameraKey = cameraKey; this.dirty = false;
+    this.continuous = Boolean(this.transition || ambient || simulating);
     if (this.transition || ambient || simulating) this.schedule();
   }
   holdAmbient(held, reset = false) {
@@ -1204,6 +1268,7 @@ export class SpatialViewport {
     this.sun.shadow.dispose();
     this.terrainDetail?.dispose(); this.terrainDetail = null;
     this.environment.dispose(); this.scene.environment = null;
+    this.pipeline?.dispose(); this.pipeline = null; this.gpuTimer.dispose();
     this.renderer.dispose(); this.metrics.rendererDisposed = true; this.disposed = true;
   }
 }

@@ -194,6 +194,10 @@ always have different shots. Slides shift the 3D focus into the right third
 **Pause 3D**, **Reduce motion** and the system preference stop all movement.
 Growth scenes add demand beacons at customer locations and supply arcs from
 supplier origins; they are illustrative, not live tracking.
+The atlas renders through a cinematic pipeline (ambient occlusion, a filmic grade
+and, for port close-ups in live scenes and Work, a miniature depth of field; never
+behind slides). `?fx=off|low|high` pins its level; the default steps down
+automatically on a slow GPU. See the Carbon Harbor README.
 
 ### Slide canvas
 
