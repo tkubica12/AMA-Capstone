@@ -438,7 +438,9 @@ def run_commercial(trial: Trial, activities, case: str, key: str) -> dict:
     )
     if case == "cancelled-run":
         commercial.cancel(SCOPE, admitted["id"], ACTOR)
+    clock = time.perf_counter()
     trial.drain(activities)
+    elapsed = time.perf_counter() - clock
     run = next(value for value in commercial.snapshot(SCOPE, ACTOR)["runs"] if value["id"] == admitted["id"])
     expected_status, expected_offer = COMMERCIAL_ORACLE[case]
     selected = (run.get("artifact") or {}).get("selectedOfferId")
@@ -459,6 +461,7 @@ def run_commercial(trial: Trial, activities, case: str, key: str) -> dict:
         "turns": run.get("turns", 0),
         "toolCalls": run.get("toolCalls", 0),
         "tools": [tool["name"] for tool in tools],
+        "seconds": elapsed,
     }
 
 
@@ -562,7 +565,9 @@ def enumerate_radar(context: dict) -> tuple[dict, float, int]:
 def run_radar(trial: Trial, activities, key: str) -> dict:
     growth, admitted, context = radar_context(trial, key)
     reference, _, pairs = enumerate_radar(context)
+    clock = time.perf_counter()
     trial.drain(activities)
+    elapsed = time.perf_counter() - clock
     run = next(value for value in growth.snapshot(SCOPE, ACTOR)["runs"] if value["id"] == admitted["id"])
     tools = [tool for turn in run.get("trace") or [] for tool in turn["tools"]]
     evaluated = [
@@ -595,6 +600,7 @@ def run_radar(trial: Trial, activities, key: str) -> dict:
             products.get(signal) != supply.get(option) for signal, option in set(evaluated)
         ),
         "samePairs": pairs,
+        "seconds": elapsed,
     }
 
 
@@ -1022,7 +1028,8 @@ def summarize(records: list[dict], prices: dict) -> dict:
         outcome = record["outcome"] or {}
         group["trials"] += 1
         group["errors"] += bool(record["error"])
-        group["runSeconds"].append(record["seconds"])
+        # Agent work only where measured; radar trials also build their compliance portfolio first.
+        group["runSeconds"].append(outcome.get("seconds", record["seconds"]))
         chat = record["calls"]
         group["modelCalls"] += len(chat)
         group["callSeconds"] += [call["seconds"] for call in chat if call.get("status") == 200]
@@ -1239,7 +1246,7 @@ def markdown(summary: dict, economics: list[dict], records: list[dict], prices: 
             f"| {record['label']} | {record['workload']} | {record['case']} | {record['trial']} | {status} | "
             f"{correct} | {outcome.get('rejections', 0) or 0}{f' ({codes})' if codes else ''} | "
             f"{outcome.get('turns', '-')} | {outcome.get('toolCalls', '-')} | {len(record['calls'])} | "
-            f"{record['seconds']:.1f} | {money(record_cost(record, prices), 5)} | "
+            f"{outcome.get('seconds', record['seconds']):.1f} | {money(record_cost(record, prices), 5)} | "
             f"`{Path(record['directory']).relative_to(Path(record['directory']).parents[4])}` |"
         )
     failures = [
