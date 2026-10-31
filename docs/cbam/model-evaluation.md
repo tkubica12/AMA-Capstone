@@ -10,14 +10,18 @@ the repository (see [Evidence](#evidence)).
 
 **Why `gpt-4.1-mini`?** Because the architecture makes model capability a minor
 factor: Python tools own every number, and deterministic validators (extraction
-provenance, conclusion checks) own acceptance. The arena confirms the *tier*
-choice: a model costing about 24-30 times more per agentic run (`gpt-5.6-terra`)
-bought no decision accuracy on any frozen workload (100% vs 100%, zero accepted
-wrong conclusions for both). It does not prove `gpt-4.1-mini` is the best small
-model: the newer `gpt-6-luna` matched decision quality at a quarter to a third of
-`gpt-4.1-mini`'s token prices, but needs a request change and fabricated a
-missing field in 2 of 3 holdout trials (caught by the validator). `gpt-4.1-mini`
-is `Legacy` in the Foundry catalog, with inference retirement on 2027-04-14.
+provenance, conclusion checks) own acceptance. The arena is consistent with that
+*tier* choice, though the incumbent itself was not measured: a larger model
+(`gpt-5.6-terra`), costing about 24-30 times more per agentic run than
+`gpt-6-luna` at as-run prices (22-27 times at Data Zone prices, and about 4-5
+times the `gpt-4.1-mini` estimate), bought no decision accuracy on any frozen
+workload (100% vs 100%, zero accepted wrong conclusions for both). It does not
+prove `gpt-4.1-mini` is the best small model: the newer `gpt-6-luna` matched
+decision quality at a quarter to a third of `gpt-4.1-mini`'s input and output
+token prices (a tenth for cached input), but needs a request change and
+fabricated a missing field in 2 of 3 holdout trials (caught by the validator).
+`gpt-4.1-mini` is `Legacy` in the Foundry catalog, with inference retirement on
+2027-04-14.
 
 **Is the radar just a slow enumeration wrapped in an LLM?** On this synthetic
 catalog, yes. The deterministic enumeration (the radar's prepared fallback)
@@ -36,8 +40,9 @@ here. Enumeration stays the oracle and the visible fallback.
 1. **Keep `gpt-4.1-mini` for the pilot and the defence.** It is the verified,
    deployed configuration; switching now would change a live-verified system for
    a saving below one US cent per declaration.
-2. **Do not adopt the larger tier.** `gpt-5.6-terra` costs about 24-30 times more per
-   agentic run with no measured quality gain; its only advantage was correct
+2. **Do not adopt the larger tier.** `gpt-5.6-terra` costs about 24-30 times
+   more per agentic run than `gpt-6-luna` (about 4-5 times the `gpt-4.1-mini`
+   estimate) with no measured quality gain; its only advantage was correct
    null handling of the one missing-field document (3/3 vs 1/3), which the
    validator already contains.
 3. **Plan the post-pilot move to a current small model (`gpt-6-luna` is the
@@ -76,15 +81,16 @@ returned HTTP 200; there were no 429s, timeouts or unknown outcomes.
 Quality is exact agreement with the frozen oracle: ground-truth facts and
 expected ACCEPT/REVIEW for documents; the outcome and selected offer of the
 production test table for commercial cases (the two control cases, zero-turn
-`Capped` and pre-start `Cancelled`, need no model call and passed in every arm);
+`Capped` and pre-start `Cancelled`, need no model call and passed in both model
+arms; the baseline does not run them);
 the enumeration classification for the radar; and a `FiledSimulated` declaration
 whose funding equals the parser baseline for the journey. Both agents evaluated
 exactly the 17 same-product radar pairs, with no duplicate or cross-product
 evaluation. "Accepted wrong" counts accepted documents with wrong facts or
 accepted conclusions that differ from the oracle. Prices: USD at GlobalStandard
 retail as run; EUR and every other figure are in the
-[all-trials report](model-evaluation-trials.md). p95 is nearest-rank, so with 3
-or 10 samples it is the slowest or second slowest run.
+[all-trials report](model-evaluation-trials.md). p95 is nearest-rank; with the
+3 or 10 runs of the declaration and radar arms it is the slowest run.
 
 Historical `gpt-4.1-mini` evidence, not like-for-like (single runs through the
 managed scheduler, earlier code): three live radar scans on 29 October took 7
@@ -106,19 +112,20 @@ read their text layer, so OCR is modelled from page counts, not measured).
 
 | Unit (denominator) | gpt-6-luna | gpt-5.6-terra | gpt-4.1-mini estimate | Uncached upper bound, gpt-4.1-mini estimate |
 |---|---|---|---|---|
-| Accepted document (24 accepted of 36 holdout runs) | 0.00145 | 0.00790 | 0.00227 | 0.00309 |
+| Accepted document (24 accepted of 36 holdout runs) | 0.00145 | 0.00790 | 0.00227 | 0.00308-0.00309 |
 | Completed annual declaration, 6 imports (3) | 0.01203 | 0.04298 | 0.01623 | 0.02170 |
 | Radar scan (10) | 0.00127 | 0.03438 | 0.00675-0.00797 | 0.02012-0.02096 |
 | Commercial investigation, decision cases (70) | 0.00039 | 0.00871 | 0.00155-0.00166 | 0.00265-0.00271 |
 
 The `gpt-4.1-mini` columns are an **estimate, not a measurement**: each arm's
 token volumes repriced at `gpt-4.1-mini` Data Zone meters (USD 0.44 input, 0.11
-cached input, 1.76 output per million tokens). Both arms sent identical input
-token counts for identical documents, so the tokenizer appears shared, but
-`gpt-4.1-mini` took 7 radar turns on 29 October against 5 here, so its radar
-figure is a lower bound. Prompt caching matters: almost all agentic input was
-served from cache (the system prompt, tools and previous turns repeat), so the
-uncached column is the bound for a cold start.
+cached input, 1.76 output per million tokens). The two arms sent identical input
+token counts for identical documents, which shows they share a tokenizer; the
+repricing *assumes* `gpt-4.1-mini` would count the same tokens. It took 7 radar
+turns on 29 October against 5 here, so its radar figure is a lower bound.
+Prompt caching matters: 93-99.9% of radar input and 60-68% of commercial input
+was served from cache (the system prompt, tools and previous turns repeat), so
+the uncached column is the bound for a cold start.
 
 What drives the cost:
 - **OCR, not the model, dominates a declaration** for small models: 7 PDF pages
@@ -130,7 +137,8 @@ What drives the cost:
   rule (one action per orchestration start, two per activity, one per timer) a
   declaration needs 158 actions, a scan 81, an investigation 27-33 and a holdout
   document about 15.5. The retail meter `Durable Task Scheduler Consumption
-  Action` lists USD 0.0039 with unit "1" (retrieved 31 October). Read per
+  Action` lists USD 0.0039 with unit "1" (meter `8e7f384f-1181-5b55-b13f-ee52c1238a73`,
+  retrieved 31 October, retained in `scheduler-price.json`). Read per
   action, a scan would cost about USD 0.32 and a declaration about USD 0.62,
   far above their model cost; read per million actions, both are negligible.
   The [seven-day planning envelope](../../ARCHITECTURE.md#seven-day-planning-envelope)
@@ -200,10 +208,13 @@ Observed (all listed in the generated report):
   of the accurate `MISSING_FIELD`. `gpt-5.6-terra` and the parser returned null
   3/3. In all six journey runs the first extraction of the same gap returned
   `MISSING_FIELD`.
-- **Premature radar conclusion** (`gpt-6-luna`, 1 of 10): concluded before
-  recording the missing price fact; the recorded rejection
-  (`GROWTH_FACT_REQUEST`) listed the problem and the next call concluded
-  correctly within five turns.
+- **Invalid extra fact request** (`gpt-6-luna`, 1 of 10 radar scans): besides
+  correctly recording the missing price for SIG-LIS-INFRA, it asked to record a
+  "delivery window date ambiguity" for SIG-BIO-UREA, which no evaluation
+  reported missing. The tool rejected it (`GROWTH_FACT_REQUEST`, "Only a
+  genuinely missing evaluated field can be recorded") and the next turn
+  concluded correctly, within five turns. No conclusion was rejected in any of
+  the 20 scans.
 - **Historical** (`gpt-4.1-mini`): an unsupported `NoGo` with missing freight,
   now a recoverable rejection; one evaluator-rejected radar conclusion per live
   scan on 29 October.
@@ -236,8 +247,9 @@ tool caps.
    production or GlobalStandard, about 100K TPM; pay per token, no fixed fee)
    so the harness can add the incumbent like-for-like:
    `--deployment <name> --shape production --price-model gpt-4.1-mini`.
-   Expected cost for the same 106 model trials: about USD 0.22 at Data Zone
-   prices, at most USD 0.47 without prompt caching.
+   Estimated cost for the same 106 model trials: about USD 0.22-0.24 at Data
+   Zone prices with prompt caching, about USD 0.47-0.48 without; more if it
+   again needs extra radar turns.
 2. Decide whether the post-pilot migration (request shape behind configuration,
    missing-field prompt fix, live re-verification) is in scope.
 3. Reconcile Durable Task Scheduler billing for `harbor-1029` once Cost
@@ -252,13 +264,18 @@ tool caps.
   (later commits change only reporting).
 - Raw outputs:
   `C:\Users\tokubica\.copilot\session-state\2d8e65d6-b5b1-42f0-8c27-31f50525f205\files\arena\run-20261031`
-  (`results-*.jsonl`, `prices.json`, `fixtures-check.json`, run logs,
-  `summary.md/json`, and per trial an `events.sqlite` paid ledger with raw
-  provider responses, `executions.json` and `result.json`). A pre-run harness
+  (`results-*.jsonl`, `prices.json`, `scheduler-price.json`, `fixtures-check.json`,
+  run logs, `summary.md/json`, and per trial an `events.sqlite` paid ledger with
+  raw provider responses, `executions.json` and `result.json`). A pre-run harness
   check (one radar and nine commercial trials with `gpt-6-luna`, all correct,
   USD 0.0069) is in `...\arena\smoke1`; request-shape probes in `...\arena`.
-- Spend: USD 1.147 (arena) + 0.007 (smoke) + under 0.001 (probes), observed
-  usage at retail; cap USD 25.
+- Spend: USD 1.147 (arena) + 0.007 (smoke) + about 0.001 (probes), about USD
+  1.155 at retail from observed usage; cap USD 25.
+- Independent check: a fresh reviewer recomputed every table value, count and
+  failure mode from the raw outputs with its own scripts (`...\arena\review`),
+  found no selective reporting (242 records, 242 trial directories, all log
+  lines and ledger request IDs matched) and listed wording corrections, all
+  applied.
 
 Reproduce from `apps\cbam-backend` with an authenticated Azure CLI:
 
