@@ -27,7 +27,7 @@ uniform float focusDistance;
 uniform float focusRange;
 uniform float maxBlur;
 float circleOfConfusion(const in float z) {
-  return clamp((abs(z - focusDistance) - focusRange) / (focusDistance * .6), 0.0, 1.0) * maxBlur;
+  return clamp((abs(z - focusDistance) - focusRange) / focusDistance, 0.0, 1.0) * maxBlur;
 }`;
 
 // AO multiplies the linear HDR scene; the reduced-resolution AO is upsampled with depth-aware weights.
@@ -74,7 +74,7 @@ void main() {
   fragColor = vec4(color / weights, 1.0);
 }`;
 
-// Tone mapping and sRGB as the renderer would, then a restrained grade, vignette and ordered dither.
+// Tone mapping and sRGB as the renderer would, then a restrained grade and vignette.
 const FINISH = `precision highp float;
 #include <packing>
 #include <tonemapping_pars_fragment>
@@ -85,29 +85,17 @@ uniform float vignette;
 uniform float contrast;
 uniform float saturation;
 ${DEPTH}
-#ifdef USE_AO
 ${AO}
-#endif
 #ifdef USE_DOF
 uniform sampler2D tBlur;
 ${COC}
 #endif
 in vec2 vUv;
 out vec4 fragColor;
-float bayer4(vec2 p) {
-  ivec2 q = ivec2(mod(p, 4.0));
-  int index = q.x + q.y * 4;
-  int pattern[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
-  return (float(pattern[index]) + .5) / 16.0;
-}
 void main() {
   vec3 color = texture(tColor, vUv).rgb;
-  #if defined(USE_AO) || defined(USE_DOF)
-    float z = viewDistance(vUv);
-  #endif
-  #ifdef USE_AO
-    color *= ambientOcclusion(vUv, z);
-  #endif
+  float z = viewDistance(vUv);
+  color *= ambientOcclusion(vUv, z);
   #ifdef USE_DOF
     color = mix(color, texture(tBlur, vUv).rgb, smoothstep(.6, 2.2, circleOfConfusion(z)));
   #endif
@@ -118,7 +106,6 @@ void main() {
   color = clamp(color + contrast * (color - .5) * (1.0 - abs(2.0 * color - 1.0)), 0.0, 1.0);
   vec2 centred = (vUv - .5) * vec2(resolution.x / resolution.y, 1.0);
   color *= 1.0 - vignette * smoothstep(.55, 1.25, length(centred));
-  color += (bayer4(gl_FragCoord.xy) - .5) / 255.0;
   fragColor = vec4(color, 1.0);
 }`;
 
@@ -190,8 +177,8 @@ export class CinematicPipeline {
     this.gtao.output = GTAOPass.OUTPUT.Off;
     this.gtao.pdNoiseTexture.dispose(); this.gtao.pdNoiseTexture = seededNoise();
     this.gtao.pdMaterial.uniforms.tNoise.value = this.gtao.pdNoiseTexture;
-    this.gtao.updateGtaoMaterial({ samples: this.profile.ao.samples, distanceExponent: 1.2, distanceFallOff: .6, scale: 2.2 });
-    this.gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: this.profile.ao.denoise });
+    this.gtao.updateGtaoMaterial({ samples: this.profile.ao.samples, distanceExponent: 1.2, distanceFallOff: 1, scale: 1.4 });
+    this.gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 9, rings: 2, samples: this.profile.ao.denoise });
     const aoUniforms = { tAO: { value: this.gtao.pdRenderTarget.texture }, aoIntensity: { value: this.profile.ao.intensity } };
     if (this.profile.dof) {
       this.blurTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
@@ -235,7 +222,7 @@ export class CinematicPipeline {
   render({ focus = null, distance = 30 } = {}) {
     const { renderer, camera } = this, previous = renderer.getRenderTarget();
     const radius = aoRadius(distance);
-    this.gtao.updateGtaoMaterial({ radius, thickness: radius * 2 });
+    this.gtao.updateGtaoMaterial({ radius, thickness: radius });
     this.finishUniforms.aoIntensity.value = this.profile.ao.intensity * aoWeight(distance);
     for (const material of [this.dofGather, ...this.finishVariants.values()]) {
       if (!material) continue;
@@ -252,7 +239,7 @@ export class CinematicPipeline {
     if (dof) {
       this.dofUniforms.focusDistance.value = focus.distance;
       this.dofUniforms.focusRange.value = focus.range;
-      this.dofUniforms.maxBlur.value = 6 * this.height / 1080 * focus.strength;
+      this.dofUniforms.maxBlur.value = 3.5 * this.height / 1080 * focus.strength;
       this.pass(this.dofGather, this.blurTarget);
     }
     this.finishUniforms.toneMappingExposure.value = renderer.toneMappingExposure;
