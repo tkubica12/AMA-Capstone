@@ -113,13 +113,17 @@ function fullyVisible(element) {
 function presentationResult() { return presentationReport(presentation.scene, business, state, WORKSPACES); }
 // Compact key for the data layers, appended to the 3D caption only when a layer is on screen (classes, not inline styles: CSP).
 const RADAR_LEGEND = { signal: 'market signal', read: 'read by agent', checking: 'being evaluated', opportunity: 'opportunity', declined: 'declined', needs: 'needs facts' };
-function storyLegend(evidenceShown, radar) {
+function storyLegend(evidenceShown, radar, stacks = []) {
   const swatch = (key, label) => `<span><i class="swatch-${key}"></i>${escape(label)}</span>`;
-  if (evidenceShown) return `<span class="story-legend evidence">${swatch('default', EVIDENCE_LABELS.default)}${swatch('verified', EVIDENCE_LABELS.verified)}${swatch('outline', 'outline = cost on default values')}${swatch('missing', `? ${EVIDENCE_LABELS.missing}`)}<strong>1 block = EUR ${STACK.blockEUR / 1000}k CBAM</strong></span>`;
+  if (evidenceShown) {
+    // Only the encodings actually on the map.
+    const statuses = new Set(stacks.map(stack => stack.status)), outline = stacks.some(stack => stack.status === 'verified' && stack.defaultEUR > stack.exposureEUR);
+    return `<span class="story-legend evidence">${statuses.has('default') ? swatch('default', EVIDENCE_LABELS.default) : ''}${statuses.has('verified') ? swatch('verified', EVIDENCE_LABELS.verified) : ''}${outline ? swatch('outline', 'outline = before verification') : ''}${statuses.has('missing') ? swatch('missing', `? ${EVIDENCE_LABELS.missing}`) : ''}<strong>1 block = EUR ${STACK.blockEUR / 1000}k CBAM</strong></span>`;
+  }
   if (!radar?.beacons?.length) return '';
   const states = new Set(radar.beacons.map(beacon => beacon.status));
   if (radar.running) for (const key of ['signal', 'read', 'checking']) states.add(key);
-  return `<span class="story-legend radar">${radar.running ? swatch('agent', 'AI agent') : ''}${Object.keys(RADAR_LEGEND).filter(key => states.has(key)).map(key => swatch(key, RADAR_LEGEND[key])).join('')}${radar.beacons.some(beacon => beacon.hostile) ? swatch('hostile', 'ignored instruction') : ''}<strong>height = tonnes</strong></span>`;
+  return `<span class="story-legend radar">${radar.running ? swatch('agent', 'AI agent') : ''}${Object.keys(RADAR_LEGEND).filter(key => states.has(key)).map(key => swatch(key, RADAR_LEGEND[key])).join('')}${radar.beacons.some(beacon => beacon.hostile) ? swatch('hostile', 'hidden instruction ignored') : ''}<strong>taller = more tonnes</strong></span>`;
 }
 // Places the short data tags of the 3D storytelling layers beside their anchors, never over panels or slides.
 function placeStoryTags(tags) {
@@ -269,7 +273,7 @@ function render({ resetTime = false } = {}) {
   app.dataset.presentationScene = presenting ? presentation.scene.id : '';
   $('#navigation').inert = $('#map-labels').inert = presenting && !live;
   $('#presentation-backdrop-caption').hidden = !presenting;
-  markup('#presentation-backdrop-caption', `${escape(backdrop ? backdrop.label : '3D unavailable')}${backdrop ? storyLegend(evidenceMap, growthOverlay) : ''}`);
+  markup('#presentation-backdrop-caption', `${escape(backdrop ? backdrop.label : '3D unavailable')}${backdrop ? storyLegend(evidenceMap, growthOverlay, evidence) : ''}`);
   $('#header [data-action="work"]').setAttribute('aria-pressed', !presenting && state.mode === 'work');
   $('#header [data-action="story"]').setAttribute('aria-pressed', presenting || state.mode === 'story');
   $('#story').hidden = state.mode !== 'story';

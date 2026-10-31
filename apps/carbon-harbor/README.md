@@ -56,7 +56,7 @@ supply arcs. It is illustrative geometry, not live tracking. Two data storytelli
 persisted read-backs: CBAM exposure stacks per import at its destination port (one block per EUR 100k;
 amber default values, teal verified with a frame at the default-value height, an open frame for a
 missing value) from `arrive` to `business-case`, and radar beacons that follow the agent's recorded
-tool calls with a small probe, an `Instruction ignored` shield and short decline tags. Details:
+tool calls with a small probe, a hidden-instruction-ignored shield and short decline tags. Details:
 `docs\cbam\presentation-story.md` (Data storytelling layers). Presenter-only notes
 are not rendered. Presentation terrain uses
 a small raster depth bias against shoreline flicker, without moving land, water or

@@ -47,7 +47,7 @@ export class RadarLayer {
     const burst = new THREE.Mesh(g.burst, basic({ opacity: 0, side: THREE.DoubleSide })); burst.position.y = .06;
     const shield = new THREE.Group(), plate = new THREE.Mesh(g.shield, new THREE.MeshStandardMaterial({ color: RADAR_COLOURS.hostile, emissive: RADAR_COLOURS.hostile, emissiveIntensity: .7, roughness: .4 }));
     const bar = new THREE.Mesh(g.bar, new THREE.MeshBasicMaterial({ color: '#ffffff' })); bar.position.z = .04;
-    shield.add(plate, bar); shield.position.set(.42, height + .1, 0); shield.visible = false;
+    shield.add(plate, bar); shield.position.set(.52, height * .62, 0); shield.visible = false;
     const dots = new THREE.Group();
     root.add(beam, cap, ring, halo, burst, shield, dots);
     this.group.add(root);
@@ -211,7 +211,7 @@ export class RadarLayer {
       const point = view.root.position.clone(); point.y += (view.height + .25) * (this.symbol ?? 1);
       // Text-free anchor: lets the app show the radar key only while a beacon is actually on screen.
       tags.push({ id: `radar-anchor-${view.marker.id}`, kind: 'anchor', position: point.toArray(), text: '' });
-      if (view.shieldShown && view.shield.visible) tags.push({ id: `radar-hostile-${view.marker.id}`, kind: 'hostile', position: point.toArray(), text: 'Instruction ignored' });
+      if (view.shieldShown && view.shield.visible) tags.push({ id: `radar-hostile-${view.marker.id}`, kind: 'hostile', position: point.toArray(), text: `${view.marker.city}: hidden instruction ignored` });
       if (['declined', 'needs'].includes(view.display) && view.marker.tag) tags.push({ id: `radar-${view.marker.id}`, kind: view.display, position: point.toArray(), text: `${view.marker.city}: ${view.marker.tag}` });
     }
     return tags;

@@ -250,7 +250,7 @@ test('radar layer shows the probe only while the scan runs, marks the ignored in
   const bilbao = layer.beacons.get('SIG-BIO-UREA');
   assert.ok(bilbao.shield.visible);
   const texts = () => layer.tags().filter(tag => tag.kind !== 'anchor').map(tag => tag.text);
-  assert.deepEqual(texts(), ['Instruction ignored']);
+  assert.deepEqual(texts(), ['Bilbao: hidden instruction ignored']);
   assert.equal(layer.tags().filter(tag => tag.kind === 'anchor').length, SIGNALS.length, 'one text-free anchor per beacon for the key');
   // A new live tool call is choreographed: the probe travels before the beacon changes state.
   const next = { ...scanning, progress: { lastTools: [...scanning.progress.lastTools, { turn: 3, id: 'e9', name: 'evaluate_match', signalId: 'SIG-VLC-PORT', supplyId: 'SUP-TANGIER', status: 'infeasible' }] } };
@@ -265,7 +265,7 @@ test('radar layer shows the probe only while the scan runs, marks the ignored in
     needsFacts: [{ signalId: 'SIG-LIS-INFRA', fields: ['priceEURPerTonne'] }] } };
   layer.setData(data(concluded)); layer.update({});
   assert.equal(layer.probe.visible, false);
-  assert.deepEqual(texts().sort(), ['Bilbao: Misses delivery date', 'Instruction ignored', 'Lisbon: Needs price', 'Valencia: Above carbon cap']);
+  assert.deepEqual(texts().sort(), ['Bilbao: Misses delivery date', 'Bilbao: hidden instruction ignored', 'Lisbon: Needs price', 'Valencia: Above carbon cap']);
   assert.ok([...layer.arcs.values()].some(arc => arc.final && arc.mesh.visible), 'the shortlisted supply route is drawn');
   layer.hidden = new Set(['SIG-VLC-PORT', 'SIG-LIS-METRO']); layer.update({});
   assert.equal(layer.beacons.get('SIG-VLC-PORT').root.visible, false, 'a beacon behind panels is not drawn half-cut');

@@ -852,7 +852,7 @@ export class SpatialViewport {
       }
       if (this.radar?.group.visible && (!this.flight || this.flight.settled) && (cameraKey !== this.radarCoverageKey || this.storyChanged)) {
         const covers = this.callbacks.coverRects(), viewport = this.canvas.getBoundingClientRect();
-        const hidden = new Set(this.radar.beaconBounds().filter(({ box }) => coveredShare(this.projectBounds(box), covers, viewport) > .25).map(({ id }) => id));
+        const hidden = new Set(this.radar.beaconBounds().filter(({ box }) => coveredShare(this.projectBounds(box), covers, viewport) > .12).map(({ id }) => id));
         if ([...hidden].join() !== [...this.radar.hidden].join()) { this.radar.hidden = hidden; this.invalidate(); }
         this.radarCoverageKey = cameraKey;
       }
