@@ -69,6 +69,13 @@ and an altered digest must fail. Verification checks prior external checkpoints
 before generating a fresh one; do not "repair" an integrity failure by deleting
 the checkpoint or substituting a newly generated digest.
 
+A failed `ledger_job` execution (after its replica retries) fires the metric
+alert `ch-<suffix>-ledger-failed` (job `Executions` with `state=Failed`) to
+`budget_email` through the `ch-<suffix>-operations` action group. A job that is
+no longer scheduled emits no failed execution and is not covered by that alert.
+The rule is validated with `terraform validate` only until it is applied and a
+deliberate failed execution is observed to notify.
+
 Azure SQL's native verification procedure must run outside a user transaction.
 Use an autocommit connection and consume its native result set plus the separate
 procedure return-code result set. `INSERT ... EXEC` also creates a transaction

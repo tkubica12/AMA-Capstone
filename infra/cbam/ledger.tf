@@ -44,6 +44,50 @@ resource "azurerm_container_app_job" "ledger" {
   ]
 }
 
+# The hourly checkpoint once failed 25 runs in a row with no signal. A failed execution (after the replica
+# retries) now notifies the owner. A job that stops being scheduled emits no failed execution; that residual
+# gap is covered by the manual verification runs, not by this rule.
+resource "azurerm_monitor_action_group" "operations" {
+  count               = length(azurerm_container_app_job.ledger)
+  name                = "ch-${random_id.suffix.hex}-operations"
+  resource_group_name = azurerm_resource_group.pilot.name
+  short_name          = "ch-ops"
+  email_receiver {
+    name                    = "owner"
+    email_address           = var.budget_email
+    use_common_alert_schema = true
+  }
+  tags = local.tags
+}
+
+resource "azurerm_monitor_metric_alert" "ledger_failed" {
+  count               = length(azurerm_container_app_job.ledger)
+  name                = "ch-${random_id.suffix.hex}-ledger-failed"
+  resource_group_name = azurerm_resource_group.pilot.name
+  scopes              = [azurerm_container_app_job.ledger[0].id]
+  description         = "A ledger digest checkpoint execution failed: retained digests are no longer being verified. Inspect the job execution logs."
+  severity            = 1
+  frequency           = "PT15M"
+  window_size         = "PT1H"
+  auto_mitigate       = true
+  criteria {
+    metric_namespace = "Microsoft.App/jobs"
+    metric_name      = "Executions"
+    aggregation      = "Total"
+    operator         = "GreaterThan"
+    threshold        = 0
+    dimension {
+      name     = "state"
+      operator = "Include"
+      values   = ["Failed"]
+    }
+  }
+  action {
+    action_group_id = azurerm_monitor_action_group.operations[0].id
+  }
+  tags = local.tags
+}
+
 output "ledger_job" {
   value = try(azurerm_container_app_job.ledger[0].name, null)
 }
