@@ -764,10 +764,13 @@ def results(out: Path) -> list[dict]:
     ]
 
 
-def record_cost(record: dict, prices: dict, currency: str = "USD", zone: str = "Global") -> Decimal:
+def record_cost(
+    record: dict, prices: dict, currency: str = "USD", zone: str = "Global", model: str | None = None
+) -> Decimal:
+    """Measured usage at the arm's own meters, or (model=...) the same token volumes at another model's."""
     if not record.get("priceModel"):
         return Decimal(0)
-    rate = rates(prices, currency, record["priceModel"], zone)
+    rate = rates(prices, currency, model or record["priceModel"], zone)
     return sum((usage_cost(call.get("usage"), rate) for call in record["calls"]), Decimal(0))
 
 
@@ -996,6 +999,15 @@ def percentile(values: list[float], fraction: float) -> float | None:
     return ordered[max(0, math.ceil(fraction * len(ordered)) - 1)]
 
 
+def activity_calls(record: dict) -> int | None:
+    """Durable activity executions the managed scheduler would bill per trial (unpriced: see ARCHITECTURE.md)."""
+    path = Path(record["directory"]) / "executions.json"
+    if not path.exists():
+        return None
+    executions = json.loads(path.read_text(encoding="utf-8"))
+    return sum("activity" in entry for execution in executions for entry in execution["history"])
+
+
 def summarize(records: list[dict], prices: dict) -> dict:
     summary = {}
     for record in records:
@@ -1030,6 +1042,7 @@ def summarize(records: list[dict], prices: dict) -> dict:
         group["errors"] += bool(record["error"])
         # Agent work only where measured; radar trials also build their compliance portfolio first.
         group["runSeconds"].append(outcome.get("seconds", record["seconds"]))
+        group.setdefault("activities", []).append(activity_calls(record))
         chat = record["calls"]
         group["modelCalls"] += len(chat)
         group["callSeconds"] += [call["seconds"] for call in chat if call.get("status") == 200]
@@ -1099,7 +1112,7 @@ def summarize(records: list[dict], prices: dict) -> dict:
                     "p50": percentile(values, 0.5),
                     "p95": percentile(values, 0.95),
                 }
-        for name in ("turns", "toolCalls"):
+        for name in ("turns", "toolCalls", "activities"):
             values = [value for value in group[name] if value is not None]
             group[name] = {
                 "n": len(values),
@@ -1109,20 +1122,29 @@ def summarize(records: list[dict], prices: dict) -> dict:
     return summary
 
 
-def unit_economics(records: list[dict], prices: dict) -> list[dict]:
-    """Variable AI cost per business unit: measured arms repriced per zone, plus Document Intelligence pages."""
+def unit_economics(records: list[dict], prices: dict, estimate: str = "gpt-4.1-mini") -> list[dict]:
+    """Variable AI cost per business unit plus Document Intelligence pages.
+
+    Each measured arm is priced at its own Global (as run) and Data Zone (production SKU) meters, and its token
+    volumes are also repriced at the ``estimate`` model's Data Zone meters: an estimate, not a measurement.
+    """
     rows = []
     for label in sorted({record["label"] for record in records}):
         mine = [record for record in records if record["label"] == label]
         model = mine[0]["priceModel"]
-        for zone in ("Global", "DataZone") if model else (None,):
+        variants = (
+            [("Global", model), ("DataZone", model), ("DataZone", estimate)] if model else [(None, None)]
+        )
+        for zone, priced in variants:
             for currency in ("USD", "EUR"):
 
-                def cost(items, ocr=True, zone=zone, currency=currency, model=model):
-                    total = sum((record_cost(item, prices, currency, zone) for item in items), Decimal(0))
+                def cost(items, ocr=True, zone=zone, currency=currency, priced=priced):
+                    total = sum(
+                        (record_cost(item, prices, currency, zone, priced) for item in items), Decimal(0)
+                    )
                     # Azure sends PDFs through Document Intelligence before the model; the parser baseline
                     # reads the retained text layer only.
-                    if ocr and model:
+                    if ocr and priced:
                         total += page_price(prices, currency) * sum(
                             (item["outcome"] or {}).get("pdfPages") or 0 for item in items
                         )
@@ -1142,6 +1164,8 @@ def unit_economics(records: list[dict], prices: dict) -> list[dict]:
                     {
                         "label": label,
                         "zone": zone,
+                        "pricedAs": priced,
+                        "estimate": bool(priced and priced != model),
                         "currency": currency,
                         "perAcceptedDocument": cost(documents) / accepted if accepted else None,
                         "acceptedDocuments": accepted,
@@ -1177,8 +1201,9 @@ def markdown(summary: dict, economics: list[dict], records: list[dict], prices: 
         f"Prices: {prices['source']} ({prices['region']}), retrieved {prices['retrievedAt']}.",
         "",
         "| Arm | Workload | Trials | Quality | Accepted wrong | Rejections / recovered | Turns mean (max) "
-        "| Tool calls mean | Model calls | Run s p50 / p95 | Call s p50 / p95 | Tokens in (cached) / out | USD | EUR |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Tool calls mean | Model calls | Run s p50 / p95 | Call s p50 / p95 | Tokens in (cached) / out "
+        "| Durable activities mean | USD | EUR |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for group in sorted(summary.values(), key=lambda value: (value["workload"], value["label"])):
         if group["workload"] == "documents":
@@ -1203,17 +1228,19 @@ def markdown(summary: dict, economics: list[dict], records: list[dict], prices: 
             f"{seconds(group['runSeconds']['p50'])} / {seconds(group['runSeconds']['p95'])} | "
             f"{seconds(group['callSeconds']['p50'])} / {seconds(group['callSeconds']['p95'])} | "
             f"{group['tokens']['prompt']} ({group['tokens']['cached']}) / {group['tokens']['completion']} | "
-            f"{money(group['usd'])} | {money(group['eur'])} |"
+            f"{seconds(group['activities']['mean'])} | {money(group['usd'])} | {money(group['eur'])} |"
         )
     lines += [
         "",
-        "| Arm | Zone | Currency | Per accepted document | Per completed declaration | Per radar scan "
-        "| Per correct radar scan | Per commercial investigation |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Arm | Zone | Priced as | Currency | Per accepted document | Per completed declaration "
+        "| Per radar scan | Per correct radar scan | Per commercial investigation |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for row in economics:
+        priced = row["pricedAs"] or "-"
         lines.append(
-            f"| {row['label']} | {row['zone'] or '-'} | {row['currency']} | "
+            f"| {row['label']} | {row['zone'] or '-'} | {priced}{' (estimate)' if row['estimate'] else ''} | "
+            f"{row['currency']} | "
             f"{money(row['perAcceptedDocument'], 5)} ({row['acceptedDocuments']} accepted / {row['documentRuns']} runs) | "
             f"{money(row['perCompletedDeclaration'], 5)} ({row['completedDeclarations']}/{row['journeyRuns']}) | "
             f"{money(row['perRadarScan'], 5)} ({row['radarRuns']}) | {money(row['perCorrectRadarScan'], 5)} | "
