@@ -195,6 +195,40 @@ always have different shots. Slides shift the 3D focus into the right third
 Growth scenes add demand beacons at customer locations and supply arcs from
 supplier origins; they are illustrative, not live tracking.
 
+### Data storytelling layers (2026-10-31)
+
+The 3D carries the business argument, not only orientation. Both layers read only the
+persisted read-backs (`story-data.mjs` maps them; unit-tested); without a backend nothing is shown.
+
+- **Carbon made visible** (`evidence-volumes.mjs`; scenes `arrive` to `business-case`): one stack per
+  import at its destination port (PT: Sines, ES: Barcelona). Height is the persisted CBAM exposure,
+  one block per EUR 100k (constant footprint, so the height reads linearly and can be counted).
+  Amber hatched blocks are default values, teal blocks verified data; a verified import keeps a
+  translucent amber frame at its default-value height, so the saving stays visible at rest. A missing
+  value (SHP-034 at `arrive`) is an open coral frame with a question mark and no blocks. While an
+  import recalculates, its last persisted value is held and pulses; new evidence shrinks the stacks
+  one after another (eased, staggered). `results` replays that change once the camera rests. One short
+  tag per port gives the persisted total (`Sines CBAM: EUR 1.43m -> EUR 0.64m`); the caption carries
+  the key. Stacks are map symbols: their size follows the camera distance (about 14 px per block at
+  1080p), equal for all stacks in a frame. A cluster mostly behind product panels moves to a free
+  side of its port, otherwise it is skipped (at 1080p the live compliance panels cover the 3D; the
+  beat lands on `results` and `business-case`, and on live scenes at 4K).
+- **Radar choreography** (`radar-choreography.mjs`; growth scenes and the Growth workspace): beacon
+  state follows the agent's recorded tool calls (`run.trace` plus the live `progress.lastTools`):
+  blue open, haloed when read, amber pulsing while evaluated, with one dot per evaluated supply
+  option (feasible, infeasible, missing fact). A small procedural probe flies to each signal the
+  agent touches (new calls only, queued and staggered; never a replay of history on entry) and a
+  pulse runs along the evaluated supply route. A read flagged as hostile source text raises a red
+  shield and the tag `Instruction ignored`. The conclusion colours every beacon: opportunity (with
+  its supply arc), declined with a short reason tag (`Above carbon cap`, `Supplier unverified`,
+  `Misses delivery date`), needs facts (`Needs price`). Co-located signals (the two Lisbon RFQs) are
+  spread apart for display only.
+
+Resting shots changed for these layers: `results` frames Sines and Barcelona in the right third
+(Iberian view) instead of the whole network, and `radar`, `scan` and `opportunities` pull back so all
+eight signals sit between the 1080p product panels. Pause 3D, Reduce motion and deterministic
+capture show the final recorded state without animation.
+
 ### Slide canvas
 
 Narrative and technical slides are authored in pixels of the 1920x1080 story area
