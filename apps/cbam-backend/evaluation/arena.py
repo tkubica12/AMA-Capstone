@@ -1058,7 +1058,8 @@ def summarize(records: list[dict], prices: dict) -> dict:
         group["trials"] += 1
         group["errors"] += bool(record["error"])
         # Agent work only where measured; radar trials also build their compliance portfolio first.
-        group["runSeconds"].append(outcome.get("seconds", record["seconds"]))
+        if record["workload"] != "commercial" or record["case"] not in CONTROL_CASES:
+            group["runSeconds"].append(outcome.get("seconds", record["seconds"]))
         group.setdefault("actions", []).append(scheduler_actions(record))
         chat = record["calls"]
         group["modelCalls"] += len(chat)

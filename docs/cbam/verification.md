@@ -1,5 +1,28 @@
 # Verification
 
+## Revision 2026-10-31: model arena, unit economics and ledger-failure alert
+
+Status: **local harness with real Foundry calls PASS as stated; the incumbent
+`gpt-4.1-mini` is not measured like-for-like; the alert is validated, not
+applied.** Branch `tkubica12-automatic-garbanzo`; trials ran on `97d06ed`.
+Details, all trials and limitations: [model evaluation](model-evaluation.md),
+[all trials](model-evaluation-trials.md).
+
+| Check | Result |
+|---|---|
+| Arena harness (`evaluation/arena.py`): production workflows, activities, validators and paid ledger in-process, no task hub | 106 trials per model arm with `gpt-6-luna` and `gpt-5.6-terra` on `tomaskubica-foundry-resource` (769 calls, all HTTP 200) plus 30 deterministic baseline trials; fixtures byte-identical to the built manifest |
+| Decision quality | Both arms: holdout 24/24 clean accepted and 12/12 bad escalated with zero accepted critical errors; commercial 90/90; radar 10/10; declaration journey 3/3. Zero accepted wrong conclusions |
+| Failure modes | `gpt-6-luna` fabricated the absent `Indirect` field in 2/3 holdout trials (rejected as `UNSOURCED_FIELD`, not accepted); one radar conclusion rejected and corrected. Production request shape is rejected by both alternatives (needs `max_completion_tokens`, `reasoning_effort: "none"`) |
+| Baselines | Label parser, commercial enumeration and radar enumeration equal the oracles on every synthetic case at zero model cost (radar about 7 ms vs 12-16 s for the agents) |
+| Unit economics | Data Zone retail, observed usage: per declaration USD 0.0120 (`gpt-6-luna`), 0.0430 (`gpt-5.6-terra`), 0.0162 `gpt-4.1-mini` estimate; per radar scan 0.0013 / 0.0344 / at least 0.0068; OCR dominates small-model declaration cost; scheduler billing unit unresolved (USD 0.0039 per "1" action) |
+| Spend | About USD 1.15 at retail (arena, smoke run and probes) against a USD 25 cap; Azure billing not yet available, not zero |
+| Ledger alert (`infra/cbam/ledger.tf`) | Metric alert on failed `ledger_job` executions to `budget_email`; `terraform validate` and `fmt -check` pass; not planned or applied against `harbor-1029` |
+| Backend `pytest`, `ruff check`, `ruff format --check` | 199 passed, 14 skipped; ruff clean (now also `evaluation`). New `tests/test_arena.py` (adapter, costing, baselines equal oracles, scripted model through the production workflow and ledger, holdout scoring) |
+
+Owner decisions: approve a `gpt-4.1-mini` deployment on the permitted Foundry
+resource for the like-for-like column; decide on the post-pilot migration;
+reconcile Durable Task Scheduler billing; apply the alert.
+
 ## Revision 2026-10-30: resettable guided demo, prepared fallback, visible harbour life
 
 Status: **automated checks PASS as stated below; owner hands-on acceptance is pending.**

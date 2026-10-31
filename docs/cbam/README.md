@@ -7,7 +7,8 @@ database, storage, broker and Durable execution are real when running Azure mode
 No real supplier communication, order, purchase or filing is possible.
 
 Start with [ARCHITECTURE.md](../../ARCHITECTURE.md) and its six ADRs. See
-[deployment/recovery](deployment.md) and [actual verification status](verification.md).
+[deployment/recovery](deployment.md), [actual verification status](verification.md)
+and the [model evaluation and unit economics](model-evaluation.md).
 Old Node workers and design documents were removed, not migrated or archived.
 
 ## Start locally

@@ -9,8 +9,11 @@ From the repository root, with Python 3.12 and `uv` already available:
 ```powershell
 uv sync --directory apps\cbam-backend --locked
 uv run --directory apps\cbam-backend python -m pytest
-uv run --directory apps\cbam-backend ruff check carbon_harbor tests
+uv run --directory apps\cbam-backend ruff check carbon_harbor tests evaluation
 ```
+
+`evaluation/arena.py` is the offline model arena (not in the runtime image); see
+[model evaluation](../../docs/cbam/model-evaluation.md).
 
 The manifest and lock use the approved Microsoft package feed. Do not replace
 the lock or switch to a public registry to work around availability.
