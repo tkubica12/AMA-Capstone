@@ -229,9 +229,16 @@ def test_holdout_scoring_escalates_a_fabricated_missing_field_without_accepting_
     summary = arena.summarize([record], prices())["unit|documents"]
     assert (summary["fieldsCorrect"], summary["fieldsTotal"], summary["missingDetected"]) == (164, 165, 0)
     economics = arena.unit_economics([record], prices())
-    usd = next(row for row in economics if row["zone"] == "Global" and row["currency"] == "USD")
+    measured = next(row for row in economics if row["zone"] == "Global")
     # 11 calls x (1000 input x 1 + 50 output x 4) per million, plus 6 PDF pages at 1.5 per thousand.
-    assert usd["perAcceptedDocument"] == (Decimal("0.0132") + Decimal("0.009")) / 8
+    assert measured["USD"]["perAcceptedDocument"] == (Decimal("0.0132") + Decimal("0.009")) / 8
+    assert [(row["zone"], row["pricedAs"], row["uncached"], row["estimate"]) for row in economics] == [
+        ("Global", "gpt-6-luna", False, False),
+        ("DataZone", "gpt-6-luna", False, False),
+        ("DataZone", "gpt-6-luna", True, False),
+        ("DataZone", "gpt-4.1-mini", False, True),
+        ("DataZone", "gpt-4.1-mini", True, True),
+    ]
     assert "| unit | documents | 1 |" in arena.markdown(
         arena.summarize([record], prices()), economics, [record], prices()
     )
