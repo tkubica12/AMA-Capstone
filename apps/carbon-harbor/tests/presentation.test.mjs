@@ -177,13 +177,14 @@ test('live figures come from persisted read-back and stated assumptions', () => 
   assert.match(reference, /What the reference run delivered\./);
   assert.match(reference, /Reference run, recorded 29 Oct 2026\. Not this session/);
   assert.doesNotMatch(reference, /Measured in this session/);
+  assert.match(reference, /4 of 6 imports, 89% of default-value exposure/);
   assert.match(presentationValue(scene('verified'), business), /EUR 150 on defaults, EUR 90 verified/);
   assert.match(presentationValue(scene('customs'), business), /1 matched automatically, 1 after a reviewed decision: 2 of 2 reconciled/);
   assert.match(presentationValue(scene('arrive'), business), /Estimated manual entry saved.*time model/);
   assert.match(measured, /Time model, not a measurement/);
   assert.match(renderPresentationScene(scene('business-case'), business), /Cash-positive in the first declaration cycle, if 20% of exposure is verified\..*Feb-Sep 2027/s);
   assert.doesNotMatch(renderPresentationScene(scene('business-case'), business), /[Pp]ayback/);
-  assert.match(renderPresentationScene(scene('decision')), /Approve up to EUR 200k \(estimate\), the first tranche of the EUR 650k build\. Sponsor: CFO office\./);
+  assert.match(renderPresentationScene(scene('decision')), /Approve up to EUR 200k \(estimate\), proposed as the first tranche of the EUR 650k build\. Sponsor: CFO office\./);
 });
 
 test('reference run and business-case figures are computed from recorded calculations and stated assumptions', async () => {
@@ -220,6 +221,10 @@ test('reference run and business-case figures are computed from recorded calcula
   assert.ok(Math.abs(curve.stress.netEUR - plan.stressNetEUR) < 1e-6 && Math.abs(curve.plan.netEUR - plan.firstCycleNetEUR) < 1e-6);
   assert.equal(businessCase(0).breakEvenCoverage, null);
   assert.ok(BUSINESS_CASE.pilotInOneOff && BUSINESS_CASE.pilotCapEUR < BUSINESS_CASE.oneOffEUR, 'The pilot is the first tranche of the build.');
+  assert.equal(plan.verificationNetEUR, plan.year1SavingsEUR - BUSINESS_CASE.runEUR.verification, 'Verified data earns the saving in any option.');
+  assert.equal(plan.platformFirstCycleEUR, BUSINESS_CASE.oneOffEUR + BUSINESS_CASE.runEUR.platform + BUSINESS_CASE.runEUR.operations);
+  assert.equal(plan.platformRunEUR, BUSINESS_CASE.runEUR.platform + BUSINESS_CASE.runEUR.operations);
+  assert.deepEqual([eur(plan.verificationNetEUR), eur(plan.platformFirstCycleEUR)], ['EUR 4.7m', 'EUR 830k']);
 });
 
 test('the business-case claim follows the computed first-cycle result', () => {
@@ -235,7 +240,7 @@ test('the business-case claim follows the computed first-cycle result', () => {
     evidence: { facts: {}, verification: {} } })] };
   const weak = renderPresentationScene(scene('business-case'), business);
   assert.match(weak, /<h1[^>]*>Not cash-positive in the first declaration cycle at this reduction\.<\/h1>/);
-  assert.match(weak, /−10% per verified euro, 1 imports/);
+  assert.match(weak, /−10% per verified euro, 1 import\./);
   assert.doesNotMatch(weak, /<h1[^>]*>Cash-positive/);
   assert.match(renderPresentationScene(scene('business-case')), /<h1[^>]*>Cash-positive in the first declaration cycle, if 20% of exposure is verified\.<\/h1>/);
 });
@@ -274,7 +279,8 @@ test('decision charts draw computed figures inside their canvas and label refere
   assert.match(higher, />\+EUR 219k</, 'A higher verified exposure is shown as higher, never as a saving.');
   const business = renderPresentationScene(scene('business-case'));
   assert.ok(business.indexOf('data-chart="bridge"') < business.indexOf('data-chart="break-even"'));
-  assert.match(business, /If a pilot gate fails, spending stops at EUR 200k, the proposed first tranche of the EUR 650k build\./);
+  assert.match(business, /If a pilot gate fails, spending stops at EUR 200k, proposed as the first tranche of the EUR 650k build\./);
+  assert.match(business, /Who earns it<\/strong><span>Verified supplier data earns the saving in any option:\s+EUR 4\.7m net of its programme in the first cycle\. The platform adds EUR 830k;\s+its case is effort \(EUR 210k a year, not cash\), control and reuse/);
 });
 
 test('the demo intro lands the outcome early as a labelled reference run, never as live', () => {
@@ -283,7 +289,7 @@ test('the demo intro lands the outcome early as a labelled reference run, never 
     const hook = html.indexOf('data-reference="true"');
     assert.ok(html.indexOf('presentation-goal') < hook && hook < html.indexOf('presentation-cast"'), 'Goal, then outcome, then the people.');
     assert.match(html, /Reference run<\/strong><span><em>Recorded 29 Oct 2026, not live\.<\/em>/);
-    assert.match(html, /Same imports, rules and prices: <b>EUR 2\.78m<\/b> on default values vs <b>EUR 1\.26m<\/b> verified\./);
+    assert.match(html, /Same imports, rules and prices: <b>EUR 2\.78m<\/b> on default values vs <b>EUR 1\.26m<\/b> with 4 of 6 imports verified\./);
     assert.match(html, /AI did not verify it and bought nothing/);
   }
   assert.match(scene('cast').note, /reference run recorded on 29 Oct 2026, not live.*Now we do it live\. Mariana starts/s);
@@ -329,7 +335,7 @@ test('copy and notes avoid absolute or unsupported claims', () => {
   const copy = PRESENTATION_SCENES.flatMap(item => [item.title, item.lead, item.cue, item.note]).filter(Boolean)
     .concat(PRESENTATION_SCENES.filter(item => item.kind !== 'live' && !item.technical).map(item => renderPresentationScene(item).replace(/<[^>]+>/g, ' ')));
   const banned = [/only our/i, /cannot prove/i, /\bWe can\./, /[Pp]ayback/, /cost stays?\b/i, /effort and the default-value cost stay/i,
-    /unlocks new revenue/i, /new revenue, from/i, /usually (lose|cost)/i, /guarantee[sd]? (a )?saving/i, /One also grows/i, /it becomes a sales asset/i];
+    /unlocks new revenue/i, /new revenue, from/i, /usually (lose|cost)/i, /every cost/i, /Stop when one fails/, /costs money if/, /guarantee[sd]? (a )?saving/i, /One also grows/i, /it becomes a sales asset/i];
   for (const text of copy) for (const pattern of banned) assert.doesNotMatch(text, pattern);
 });
 

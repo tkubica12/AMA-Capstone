@@ -316,9 +316,10 @@ configured cron, is required evidence. That path was proven on the earlier run
 
 Current state: run `harbor-1029` was deployed with `enable_automatic_cleanup=false`
 because tenant-admin consent was unavailable. It has no cleanup job, identity or
-Graph grant, so nothing deletes it automatically. The application still refuses
-paid work after `expires_at`, and the operator removes the run with the reviewed
-manual teardown in [deployment](docs/cbam/deployment.md).
+Graph grant, so nothing deletes it automatically. Its expiry tag is
+2026-11-30T18:00:00Z ([verification](docs/cbam/verification.md)). The application
+still refuses paid work after `expires_at`, and the operator removes the run with the
+reviewed manual teardown in [deployment](docs/cbam/deployment.md).
 
 The owner authorized at most USD 1,500 and seven days of demo availability after
 verified handoff. Azure budget notifications are delayed native-currency alerts,

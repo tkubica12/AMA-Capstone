@@ -307,6 +307,8 @@
 .presentation-stats dt{font-size:19px;color:var(--copper)}
 .presentation-stats dd{margin:2px 0 0;font-size:15px;color:var(--muted);line-height:1.4}
 .presentation-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.presentation-split{display:flex;gap:18px;align-items:baseline;margin:14px 0 0;padding:12px 20px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:7px;background:#08283ae8;font-size:17px;line-height:1.45}
+.presentation-split strong{flex:0 0 auto;color:var(--cyan);font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
 .presentation-table{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.35;background:#061b2ae0;border:1px solid var(--line);border-radius:8px;overflow:hidden;backdrop-filter:blur(5px)}
 .presentation-table th,.presentation-table td{padding:11px 14px;border-bottom:1px solid #244b6488;vertical-align:top;text-align:left}
 .presentation-table tbody tr:last-child>*{border-bottom:0}
@@ -331,8 +333,8 @@
 }
 @media(max-width:1000px){
   .presentation-results,.presentation-charts{grid-template-columns:1fr}
-  .presentation-hook{display:block}
-  .presentation-hook strong{display:block;margin-bottom:4px}
+  .presentation-hook,.presentation-split{display:block}
+  .presentation-hook strong,.presentation-split strong{display:block;margin-bottom:4px}
 }
 @media(max-width:700px){
   .presentation-table{display:block;overflow-x:auto;font-size:14px;min-width:0;max-width:100%}

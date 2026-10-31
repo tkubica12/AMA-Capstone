@@ -49,7 +49,7 @@ Azure, Entra assigns roles; the presentation cannot grant any.
 
 | Scene | Person | Presenter action | What the audience sees | Value shown |
 |---|---|---|---|---|
-| `cast` | - | Explain the goal, state the reference-run outcome, introduce the four people | Goal strip, a **Reference run** strip (recorded 29 Oct 2026, not live: EUR 2.78m on default values vs EUR 1.26m verified) and four role cards | The "so what" lands before the live demo; each role has only the authority it needs |
+| `cast` | - | Explain the goal, state the reference-run outcome, introduce the four people | Goal strip, a **Reference run** strip (recorded 29 Oct 2026, not live: EUR 2.78m on default values vs EUR 1.26m with 4 of 6 imports verified) and four role cards | The "so what" lands before the live demo; each role has only the authority it needs |
 | `arrive` | Mariana | **Load the six demo imports** | Imports appear; AI (Document Intelligence + Foundry) reads supplier files; five calculate, SHP-034 stops | Files read and anchored automatically; hours of retyping avoided (estimate) |
 | `gap` | Mariana | **Request missing value from supplier** | Retained supplier file with line anchors; the indirect-emissions line is absent; nothing is calculated or defaulted | A gap is caught, not guessed |
 | `repair` | Mariana | **Upload corrected file (prepared: SHP-034-clean.xlsx)** | New source revision extracted with cell anchors | One upload reruns extraction, validation and calculation |
@@ -59,7 +59,7 @@ Azure, Entra assigns roles; the presentation cannot grant any.
 | `funding` | Sofia | **Switch to Sofia**, **Approve funding / finance** | Funding need and purchase window | Funding EUR 1.52m below the default-value case |
 | `sign` | Miguel | **Switch to Miguel**, **Approve exact draft / declarant** | Hash-bound declarant approval | Any later change voids the signature |
 | `file` | Miguel | **File to mock registry**, **Export evidence pack**, **Close** | Simulated receipt and evidence pack | Audit-ready pack in one export |
-| `radar` | Ines | **Switch to Inês**, **Load market signals**, **Start AI opportunity scan** | Eight Iberian signals as beacons on the map; supply options inherit verified status from compliance | Compliance evidence becomes a sales asset |
+| `radar` | Ines | **Switch to Inês**, **Load market signals**, **Start AI opportunity scan** | Eight Iberian signals as beacons on the map; supply options inherit verified status from compliance | Compliance evidence can become a sales asset |
 | `scan` | Ines | Watch | Live tool calls: list, read (one hostile tender flagged), evaluate, record missing fact, conclude | The model chooses; tools own every euro |
 | `opportunities` | Ines | Explain | Four opportunities, about EUR 6.0m revenue and EUR 0.9m margin; two of them lose money on default values; three declines and one needs-facts with reasons | Verified evidence qualifies opportunities (pipeline, not revenue) |
 | `offer` | Ines | **Prepare offer**, **Submit to Finance** | Offer with price, volume and embedded-emissions statement | Evidence-backed offer in one step |
@@ -73,12 +73,13 @@ approves or starts a model on the presenter's behalf.
 The rubric asks the demo to land its "so what" within two minutes. `cast` therefore
 states the outcome right after the goal and before the people: a strip labelled
 **Reference run**, "Recorded 29 Oct 2026, not live", with the same six imports
-costing EUR 2.78m on default values and EUR 1.26m with verified supplier data, and
+costing EUR 2.78m on default values and EUR 1.26m with 4 of 6 imports verified, and
 "The difference is eligible evidence; AI did not verify it and bought nothing."
 The figures come from `REFERENCE_RUN` in `presentation-figures.mjs`. The owner
 decision stands: goal and people first, then the live demo starts as Mariana; the
 reference outcome is part of the goal statement, never shown as a live result. If
-the owner prefers the earlier intro, remove the strip in `castVisual` only.
+the owner prefers the earlier intro, remove the strip in `castVisual`, the reference
+sentences in the `cast` note and the cast-hook test in `presentation.test.mjs`.
 
 ### Fresh start (2026-10-30)
 
@@ -150,7 +151,8 @@ authored in pixels of the 1920x1080 slide canvas and scaled with the slide.
 one with verified supplier data, each split into the imports with verifier reports
 and the imports without (identical in both bars). Held constant: imports, tonnes,
 rules and import-quarter prices; changed: the attached verifier reports. Beside it:
-verified coverage, effort and the people's decisions. It reads this session's
+verified coverage (imports and share of default-value exposure: 4 of 6, 89% in the
+reference run), effort and the people's decisions. It reads this session's
 persisted calculations. If the session has none it shows the **reference run**
 (recorded 29 Oct 2026: the six demo imports, four verified), labelled "Reference
 run, recorded 29 Oct 2026. Not this session" with the title "What the reference run
@@ -172,6 +174,14 @@ and 60), not an observed timing: about 80% lower on the demo run.
   first-cycle cost of EUR 1.08m (build EUR 650k + one year's run EUR 430k). Break-even
   at 4.4% of default-value exposure verified; at 5% the first cycle saves EUR 1.23m
   and nets only EUR 145k; at the planned 20% it nets EUR 3.8m.
+
+Below the charts a **Who earns it** strip separates the two investments: verified
+supplier data earns the saving in any option (EUR 4.7m in the first cycle net of the
+EUR 250k verification programme); the platform adds EUR 830k in the first cycle (build
+plus a year of platform and operations) and EUR 180k a year after, and its own case is
+effort (EUR 210k a year of freed capacity, not cash), control and reuse, tested at the
+pilot gates. The lead names "the stated cost estimates", not every cost: internal
+staff time, adviser fees during the transition and ongoing legal review are not modelled.
 
 The title is computed from the same figures: "Cash-positive in the first declaration
 cycle, if 20% of exposure is verified." only when first-cycle savings exceed
@@ -201,7 +211,9 @@ and only if verified 2026 supplier data arrives in time (to validate with suppli
 From 2027 imports, quarterly holdings spread the cash across the year. The next cycle
 at 40% coverage nets about EUR 9.4m on run costs only. The brief's EUR 4-6m needs about
 16-24% coverage at this reduction. If a pilot gate fails, spending stops at the pilot
-cap. Spoken caveats: default values are not always higher; the pilot portfolio is
+cap. Against manual work with an adviser and the same verification programme, the
+platform is not cash-positive in the first cycle on its own (EUR 830k against EUR 210k
+a year of freed capacity, plus adviser fees avoided, to validate); say so when asked. Spoken caveats: default values are not always higher; the pilot portfolio is
 synthetic and its product mix is not proven to match the customer's.
 
 ## Growth story
@@ -513,7 +525,8 @@ Repository evidence governs what this application actually implements.
 ## Close
 
 Revision 2026-10-31 (candidate; thresholds, owners and the pilot tranche need the
-owner's decision).
+owner's decision). Both scene notes start with the spoken talk track (about 2-3
+minutes together) and end with "Q&A detail" that is not read out.
 
 `options` compares three ways to meet CBAM **at equal evidence quality**: manual
 with an adviser, an off-the-shelf CBAM product with integration, and the own
@@ -529,7 +542,7 @@ reduction, exports evidence and approvals in an open format and costs less over
 three years than EUR 1.19m (build plus three years of platform and operations), or
 if our week-4 gate fails. Manual with an adviser remains the first-declaration fallback.
 
-`decision`: "A 12-week pilot with hard gates. Stop when one fails." Approve up to
+`decision`: "A 12-week pilot with hard go/no-go gates." Approve up to
 about EUR 200k (estimate), proposed as the first tranche of the EUR 650k build rather
 than an additional cost; sponsor CFO office. Weeks 1-4 real imports and baseline,
 5-8 top suppliers into verification, 9-12 the radar on real demand, only after the
@@ -538,8 +551,8 @@ week-8 gate and compared with a deterministic baseline. Gates (`PILOT_GATES` in
 
 | Week | Gate | Baseline (how measured) | Proposed threshold | Owner | If missed |
 |---|---|---|---|---|---|
-| 4 | Critical-field extraction | Today's keying error rate, double-entry sample of real supplier files, weeks 1-2 | At least 98% of critical fields correct; no silent error | Operations lead | Keep manual entry; stop automation |
-| 4 | Human effort, incl. exceptions | Time study of today's process, weeks 1-2: hours per import, exception, declaration | At least 50% below today's measured hours | Operations lead | Re-scope, or trial an off-the-shelf product |
+| 4 | Critical-field extraction | Today's keying error rate, double-entry sample of real supplier files, weeks 1-2 | At least 98% of critical fields correct and no worse than today; no silent error | Operations lead | Keep manual entry; stop automation |
+| 4 | Human effort, incl. exceptions | Time study of today's process, weeks 1-2: hours per import, exception, declaration | At least 50% below today's measured hours (the brief targets 70% at scale) | Operations lead | Re-scope, or trial an off-the-shelf product |
 | 8 | Verified coverage committed | Assumed 0% today (brief: EUR 40m on default values), confirmed in weeks 1-4 | At least 10% of default-value exposure (break-even 4.4%) | Procurement, supplier onboarding | No build tranche; the supplier programme can continue alone |
 | 10 | Control tests and evidence pack | Written control list: missing evidence stops, no silent default, changed inputs void approvals, no blind retry of unknown paid outcomes, separate Finance and Declarant people, reproducible evidence pack | All pass; verifier and legal accept the pack | Legal counsel with an accredited verifier | No filing use; fix or stop |
 | 12 | Unit cost at your volume | Measured Azure and model cost per import and per declaration, scaled to annual volume | Platform and AI at most EUR 60k a year | IT platform owner | Re-plan, or buy instead |

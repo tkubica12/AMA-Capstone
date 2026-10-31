@@ -73,7 +73,7 @@ export function renderBridgeChart(plan, figures) {
   }).join('');
   const share = label(left, 30 + 2 * 92 + 70, `= ${percent(plan.shareOfExposure, 1)} of exposure (brief: ${percent(BUSINESS_CASE.briefRange[0])}-${percent(BUSINESS_CASE.briefRange[1])}, the band)`, 'chart-small muted');
   const notes = [
-    text(left, 316, `<tspan class="chart-basis" data-basis="${steps[2].basis}">Synthetic result:</tspan> ${escape(`${minus(plan.reduction)}${percent(Math.abs(plan.reduction))} per verified euro, ${figures.verified} imports${figures.reference ? ', reference run' : ''}.`)}`, 'chart-small'),
+    text(left, 316, `<tspan class="chart-basis" data-basis="${steps[2].basis}">Synthetic result:</tspan> ${escape(`${minus(plan.reduction)}${percent(Math.abs(plan.reduction))} per verified euro, ${plural(figures.verified, 'import')}${figures.reference ? ', reference run' : ''}.`)}`, 'chart-small'),
     text(left, 342, `<tspan class="chart-basis" data-basis="validate">To validate:</tspan> ${escape('the same reduction on your suppliers\u2019 data.')}`, 'chart-small'),
   ].join('');
   const title = `${eur(steps[0].valueEUR)} exposure, ${percent(steps[1].factor)} verified, ${percent(steps[2].factor)} lower per verified euro: ${eur(steps[2].valueEUR)} a year.`;

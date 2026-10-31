@@ -55,6 +55,7 @@ export function referenceFigures() {
 export const BUSINESS_CASE = Object.freeze({
   annualDefaultExposureEUR: 40_000_000,
   briefRange: [.1, .15],
+  briefEffortReduction: .7,
   coverage: { year1: .2, year2: .4, stress: .05 },
   // Reduction per verified euro on the reference run (synthetic pilot), used when this session has no measurement.
   referenceReduction: referenceFigures().unitReduction,
@@ -120,6 +121,11 @@ export function businessCase(unitReduction = null) {
     breakEvenCoverage: reduction > 0 ? year1Cost / (exposure * reduction) : null,
     // Share of exposure that must be verified to reach the brief's 10-15% (EUR 4-6m) lower certificate cost.
     coverageForBrief: reduction > 0 ? BUSINESS_CASE.briefRange.map(share => share / reduction) : null,
+    // Who earns it: verified supplier data earns the saving in any option (net of its programme); the platform adds its own
+    // build and run cost, justified by effort (freed capacity, not cash), control and reuse rather than by the saving itself.
+    verificationNetEUR: year1SavingsEUR - BUSINESS_CASE.runEUR.verification,
+    platformFirstCycleEUR: year1Cost - BUSINESS_CASE.runEUR.verification,
+    platformRunEUR: run - BUSINESS_CASE.runEUR.verification,
   };
 }
 
