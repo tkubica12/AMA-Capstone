@@ -279,8 +279,8 @@ test('decision charts draw computed figures inside their canvas and label refere
   assert.match(higher, />\+EUR 219k</, 'A higher verified exposure is shown as higher, never as a saving.');
   const business = renderPresentationScene(scene('business-case'));
   assert.ok(business.indexOf('data-chart="bridge"') < business.indexOf('data-chart="break-even"'));
-  assert.match(business, /If a pilot gate fails, spending stops at EUR 200k, proposed as the first tranche of the EUR 650k build\./);
-  assert.match(business, /Who earns it<\/strong><span>Verified supplier data earns the saving in any option:\s+EUR 4\.7m net of its programme in the first cycle\. The platform adds EUR 830k;\s+its case is effort \(EUR 210k a year, not cash\), control and reuse/);
+  assert.match(business, /If a pilot gate fails, platform spending stops at EUR 200k, proposed as the first tranche of the EUR 650k build; supplier verification is decided separately\./);
+  assert.match(business, /Who earns it<\/strong><span>Verified supplier data earns the saving in any option:\s+EUR 4\.7m net of its programme in the first cycle\. The platform adds EUR 830k;\s+its case is effort \(EUR 210k a year, assumed, not cash\) and control, tested at the gates, and reuse, tested in weeks 9-12\./);
 });
 
 test('the demo intro lands the outcome early as a labelled reference run, never as live', () => {
@@ -321,7 +321,7 @@ test('the pilot ends in hard gates with a baseline, proposed threshold, owner, w
     for (const field of ['metric', 'baseline', 'threshold', 'owner', 'missed']) assert.ok(gate[field]?.length > 3, `${gate.metric} needs ${field}`);
   }
   const owners = PILOT_GATES.map(gate => gate.owner).join(' / ');
-  for (const owner of [/Procurement, supplier onboarding/, /Legal counsel with an accredited verifier/, /Operations lead/]) assert.match(owners, owner);
+  for (const owner of [/Procurement, supplier onboarding/, /Compliance and legal counsel/, /Operations lead/]) assert.match(owners, owner);
   assert.ok(PILOT_THRESHOLDS.coverage > businessCase().breakEvenCoverage, 'The coverage gate sits above break-even.');
   const html = renderPresentationScene(scene('decision'));
   assert.match(html, /<th scope="col">Proposed threshold<\/th>.*<th scope="col">If missed<\/th>/s);

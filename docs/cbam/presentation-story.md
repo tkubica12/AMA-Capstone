@@ -179,8 +179,8 @@ Below the charts a **Who earns it** strip separates the two investments: verifie
 supplier data earns the saving in any option (EUR 4.7m in the first cycle net of the
 EUR 250k verification programme); the platform adds EUR 830k in the first cycle (build
 plus a year of platform and operations) and EUR 180k a year after, and its own case is
-effort (EUR 210k a year of freed capacity, not cash), control and reuse, tested at the
-pilot gates. The lead names "the stated cost estimates", not every cost: internal
+effort (EUR 210k a year of freed capacity, assumed, not cash) and control, tested at the
+pilot gates, and reuse, tested in weeks 9-12. The lead names "the stated cost estimates", not every cost: internal
 staff time, adviser fees during the transition and ongoing legal review are not modelled.
 
 The title is computed from the same figures: "Cash-positive in the first declaration
@@ -198,7 +198,7 @@ on stated assumptions."
 | Reduction per verified euro | measured live; otherwise 61.3% from the reference run | Synthetic pilot calculation |
 | Freed team capacity | EUR 210k per year, not counted as cash | Assumption: 70% target on a 4-person team |
 | Build and roll-out | EUR 650k one-off | Assumption: about 6 months, 4-5 people incl. integration, security, domain and legal review |
-| Pilot cap | about EUR 200k, proposed as the first tranche of the EUR 650k, not additional | Estimate; owner to confirm |
+| Pilot cap | about EUR 200k of platform work, proposed as the first tranche of the EUR 650k, not additional; supplier verification co-funding decided separately at week 8 | Estimate; owner to confirm |
 | Platform and AI | EUR 60k per year | Assumption scaled from pilot unit costs |
 | Support and operations | EUR 120k per year | Assumption |
 | Supplier verification programme | EUR 250k per year | Assumption: co-funding about 10 installations; needed in every option |
@@ -209,11 +209,13 @@ period is claimed. Cash: certificates for 2026 imports are bought from February 
 and surrendered by 30 September 2027, so first-cycle savings settle in that window,
 and only if verified 2026 supplier data arrives in time (to validate with suppliers).
 From 2027 imports, quarterly holdings spread the cash across the year. The next cycle
-at 40% coverage nets about EUR 9.4m on run costs only. The brief's EUR 4-6m needs about
-16-24% coverage at this reduction. If a pilot gate fails, spending stops at the pilot
+at 40% coverage nets about EUR 9.4m on run costs only, assuming the verification
+programme still costs EUR 250k a year at that coverage. The brief's EUR 4-6m needs about
+16-24% coverage at this reduction. If a pilot gate fails, platform spending stops at the pilot
 cap. Against manual work with an adviser and the same verification programme, the
 platform is not cash-positive in the first cycle on its own (EUR 830k against EUR 210k
-a year of freed capacity, plus adviser fees avoided, to validate); say so when asked. Spoken caveats: default values are not always higher; the pilot portfolio is
+a year of freed capacity, plus adviser fees avoided, to validate); the business-case
+notes carry this sentence for Q&A. Spoken caveats: default values are not always higher; the pilot portfolio is
 synthetic and its product mix is not proven to match the customer's.
 
 ## Growth story
@@ -553,8 +555,8 @@ week-8 gate and compared with a deterministic baseline. Gates (`PILOT_GATES` in
 |---|---|---|---|---|---|
 | 4 | Critical-field extraction | Today's keying error rate, double-entry sample of real supplier files, weeks 1-2 | At least 98% of critical fields correct and no worse than today; no silent error | Operations lead | Keep manual entry; stop automation |
 | 4 | Human effort, incl. exceptions | Time study of today's process, weeks 1-2: hours per import, exception, declaration | At least 50% below today's measured hours (the brief targets 70% at scale) | Operations lead | Re-scope, or trial an off-the-shelf product |
-| 8 | Verified coverage committed | Assumed 0% today (brief: EUR 40m on default values), confirmed in weeks 1-4 | At least 10% of default-value exposure (break-even 4.4%) | Procurement, supplier onboarding | No build tranche; the supplier programme can continue alone |
-| 10 | Control tests and evidence pack | Written control list: missing evidence stops, no silent default, changed inputs void approvals, no blind retry of unknown paid outcomes, separate Finance and Declarant people, reproducible evidence pack | All pass; verifier and legal accept the pack | Legal counsel with an accredited verifier | No filing use; fix or stop |
+| 8 | Verified coverage committed | Assumed 0% today (brief: EUR 40m on default values), confirmed in weeks 1-4 | At least 10% of default-value exposure (break-even 4.4%) | Procurement, supplier onboarding with accredited verifiers | No build tranche; the supplier programme can continue alone |
+| 10 | Control tests and evidence pack | Written control list: missing evidence stops, no silent default, changed inputs void approvals, no blind retry of unknown paid outcomes, separate Finance and Declarant people, reproducible evidence pack | All pass; legal accepts the evidence pack | Compliance and legal counsel | No filing use; fix or stop |
 | 12 | Unit cost at your volume | Measured Azure and model cost per import and per declaration, scaled to annual volume | Platform and AI at most EUR 60k a year | IT platform owner | Re-plan, or buy instead |
 
 Recommendation, not a commitment by the customer.

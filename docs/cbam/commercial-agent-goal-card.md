@@ -13,7 +13,9 @@ Card: GC-CBAM-02 | Version: 2.0 | Readiness: Draft - not ready to run
 Type: Build | Mode: bounded repair loop | Owner: Tomas Kubica
 
 Continuation prerequisites: usable Computer Use browser access and owner
-hands-on acceptance remain blocked. Tenant-admin cleanup consent is resolved;
+hands-on acceptance remain blocked. Tenant-admin cleanup consent was resolved for
+the October 20-21 run `durable-python` (the current run `harbor-1029` was deployed
+without it; see [verification](verification.md));
 the repaired real deletion canary passed with independent group/app/SP absence,
 and the disposable probe was retired. Existing implementation evidence is retained; this status does not
 authorize a new environment or manufacture acceptance.
