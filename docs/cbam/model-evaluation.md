@@ -1,12 +1,69 @@
 # Model evaluation and unit economics
 
-Status: **measured on 31 October 2026 with real Foundry deployments; synthetic data only.**
-The incumbent `gpt-4.1-mini` could not be measured like-for-like (see
-[Owner decisions](#owner-decisions)). Every trial is listed in the generated
-[all-trials report](model-evaluation-trials.md); raw outputs are retained outside
-the repository (see [Evidence](#evidence)).
+Status: **decision taken 1 November 2026: the production model path is `gpt-6-luna`
+in code (not yet rolled out to Azure).** Arena measured on 31 October 2026 and the
+production path re-verified on 1 November with real Foundry deployments; synthetic
+data only. The previous model `gpt-4.1-mini` was not measured like-for-like; the
+owner declined an extra deployment for it. Every trial is listed in the generated
+[arena report](model-evaluation-trials.md) and
+[production-path report](model-evaluation-production-trials.md); raw outputs are
+retained outside the repository (see [Evidence](#evidence)).
 
-## Answers first
+## Decision, 1 November 2026
+
+**Production uses `gpt-6-luna` (`2026-09-22`).** Owner decision after the arena:
+switch in code, verify locally, then decide the Azure rollout separately.
+
+Rationale:
+- **Accuracy equal where measured.** `gpt-6-luna` matched every frozen oracle:
+  holdout, commercial, radar and the six-import declaration, with zero accepted
+  wrong conclusions, as did `gpt-5.6-terra` and the historical single runs of
+  `gpt-4.1-mini` (8/8 clean and 4/4 bad documents, nine commercial cases, radar).
+- **Cost lower.** A quarter to a third of `gpt-4.1-mini`'s input and output token
+  prices (USD 0.12 vs 0.44 input, 0.60 vs 1.76 output per million, Data Zone).
+  On the production path a declaration costs about USD 0.0123 of model and OCR
+  at Data Zone prices (OCR is USD 0.0105 of it) against an estimated 0.0164 for
+  `gpt-4.1-mini` from the same token volumes.
+- **Lifecycle.** `gpt-4.1-mini` is `Legacy` with inference retirement on
+  2027-04-14; `gpt-6-luna` is generally available until 2028-03-11.
+- **Failure mode found and guarded.** In the arena `gpt-6-luna` invented the
+  absent `Indirect` value in 2 of 3 holdout trials (rejected as
+  `UNSOURCED_FIELD`). Now (a) the strict extraction schema admits only lines that
+  declare a field's label, so an absent label can only be returned as null, with
+  a stronger prompt; and (b) the validator discards any value returned for a
+  label no source line declares, so an invented value produces the same
+  `MISSING_FIELD` "Missing critical field indirect." gap, supplier request and
+  corrected-file path as a genuinely missing one (regression test). In the
+  re-run the model returned null 3/3.
+
+What changed in code: `MODEL_FAMILY` (default `gpt-6-luna`) selects explicit,
+tested request semantics (`max_completion_tokens`, no temperature,
+`reasoning_effort: "none"`); `gpt-4.1-mini` (`max_tokens`, temperature 0) remains
+only as an explicit rollback; any other value stops start-up, and a response
+whose model identity differs from the configured family is rejected
+(`MODEL_IDENTITY`). Terraform defaults are `gpt-6-luna` / `2026-09-22` with a
+validation, and every role receives `MODEL_FAMILY`.
+
+Production-path verification on 1 November (in-process harness, real
+`gpt-6-luna` on `tomaskubica-foundry-resource`, PDFs read from their text layer,
+no Document Intelligence, no Durable task hub), three trials each:
+
+| Workload | Result | Model calls | USD (retail, GlobalStandard) |
+|---|---|---|---|
+| Holdout, 12 documents | 24/24 clean accepted, 12/12 bad escalated, 495/495 fields and anchors, missing value returned as null 3/3, zero accepted critical errors | 33 | 0.0069 |
+| Commercial, 9 cases | 27/27 (21 decision cases + 6 controls), no rejections | 87 | 0.0065 |
+| Radar | 3/3 exactly 4 shortlisted, 3 declined, 1 needs facts; 5 turns, 29 tools, no rejections | 15 | 0.0033 |
+| Six-import declaration | 3/3: SHP-034 stops as `MISSING_FIELD` with nothing calculated or defaulted, supplier request recorded, corrected file closes the gap; exposure EUR 2,780,643.20 on default values, EUR 1,262,214.01 after four verifier reports; mock filing | 24 | 0.0046 |
+
+The first attempt (commit `aacfc2e`) found a regression the unit tests had not:
+the reworded prompt made the model return values with a leading space and three
+clean PDFs were escalated. The validator now treats surrounding whitespace as
+layout (content must still match exactly) and the prompt asks for trimmed values
+(`47fa46f`); both attempts are reported. The managed-scheduler browser journey
+could not run: the signed-in identity has no data role on the integration task
+hub (see [verification](verification.md)).
+
+## Answers first (31 October)
 
 **Why `gpt-4.1-mini`?** Because the architecture makes model capability a minor
 factor: Python tools own every number, and deterministic validators (extraction
@@ -35,7 +92,10 @@ choice, missing-fact requests and readable rationale under hard bounds; value on
 unstructured real-world signals or supplier documents is **not** demonstrated
 here. Enumeration stays the oracle and the visible fallback.
 
-## Recommendation
+## Recommendation of 31 October (superseded by the decision above)
+
+The owner chose to switch now instead of keeping `gpt-4.1-mini` for the pilot, and
+declined a like-for-like `gpt-4.1-mini` deployment. Items 3 and 4 still apply.
 
 1. **Keep `gpt-4.1-mini` for the pilot and the defence.** It is the verified,
    deployed configuration; switching now would change a live-verified system for
@@ -177,7 +237,9 @@ used. Business acceptance runs through the normal outbox and process manager.
   `max_completion_tokens` with the same limit and `reasoning_effort: "none"`,
   and the paid ledger records the request actually sent. Their temperature is
   fixed at the default 1, so trials vary more than `gpt-4.1-mini` at 0 would.
-  This is the code change a migration needs; probes are retained.
+  This is the code change a migration needs; probes are retained. Since
+  1 November these semantics are production code (`MODEL_FAMILY`), and the
+  harness passes `--family` instead of overriding the request.
 - **Workloads and oracles.** The 12-document frozen holdout regenerated by
   `fixtures.generate` (byte-identical to the built manifest, SHA-256 checked);
   per-field values and anchors scored against ground truth with the variant
@@ -204,10 +266,12 @@ Observed (all listed in the generated report):
   urea document without an `Indirect` line): it returned `"Indirect: 0.4"`
   anchored to another line, and `"Indirect"` anchored to the `Precursor
   indirect` line. The provenance validator rejected both (`UNSOURCED_FIELD`), so
-  nothing wrong was accepted, but the operator sees a provenance error instead
+  nothing wrong was accepted, but the operator saw a provenance error instead
   of the accurate `MISSING_FIELD`. `gpt-5.6-terra` and the parser returned null
   3/3. In all six journey runs the first extraction of the same gap returned
-  `MISSING_FIELD`.
+  `MISSING_FIELD`. **Guarded since 1 November** (label-constrained schema,
+  stronger prompt, invented value for an undeclared label treated as absent);
+  the production-path re-run returned null 3/3.
 - **Invalid extra fact request** (`gpt-6-luna`, 1 of 10 radar scans): besides
   correctly recording the missing price for SIG-LIS-INFRA, it asked to record a
   "delivery window date ambiguity" for SIG-BIO-UREA, which no evaluation
@@ -242,20 +306,19 @@ tool caps.
 
 ## Owner decisions
 
-1. **Approve a `gpt-4.1-mini` (2025-04-14) deployment on
-   `tomaskubica-foundry-resource`** (Sweden Central, DataZoneStandard to mirror
-   production or GlobalStandard, about 100K TPM; pay per token, no fixed fee)
-   so the harness can add the incumbent like-for-like:
-   `--deployment <name> --shape production --price-model gpt-4.1-mini`.
-   Estimated cost for the same 106 model trials: about USD 0.22-0.24 at Data
-   Zone prices with prompt caching, about USD 0.47-0.48 without; more if it
-   again needs extra radar turns.
-2. Decide whether the post-pilot migration (request shape behind configuration,
-   missing-field prompt fix, live re-verification) is in scope.
+Taken 1 November: switch the code to `gpt-6-luna` (done), no extra
+`gpt-4.1-mini` deployment (item 1 below declined, item 2 approved). Open:
+
+1. ~~Approve a `gpt-4.1-mini` deployment for a like-for-like column~~ (declined).
+2. ~~Decide on the migration~~ (approved; code switched, Azure rollout pending
+   approval of the deployment change described in [verification](verification.md)).
 3. Reconcile Durable Task Scheduler billing for `harbor-1029` once Cost
    Management posts it (per action or per million actions).
 4. Apply the new ledger-failure alert (`infra/cbam/ledger.tf`); only
    `terraform validate` was run.
+5. Grant the verifying identity a data role on the integration task hub (or run
+   the browser check as the configured operator) so the managed-scheduler
+   guided journey can be re-run with `gpt-6-luna`.
 
 ## Evidence
 
@@ -271,13 +334,19 @@ tool caps.
   USD 0.0069) is in `...\arena\smoke1`; request-shape probes in `...\arena`.
 - Spend: USD 1.147 (arena) + 0.007 (smoke) + about 0.001 (probes), about USD
   1.155 at retail from observed usage; cap USD 25.
+- Production path, 1 November: attempt 2 (accepted, `47fa46f`) in
+  `...\arena\run-20261101-luna-production-2`, USD 0.0213; attempt 1 (regression,
+  `aacfc2e`) in `...\arena\run-20261101-luna-production`, USD 0.0118 recorded plus
+  about USD 0.0014 of unrecorded claims in its aborted holdout trial 2.
 - Independent check: a fresh reviewer recomputed every table value, count and
   failure mode from the raw outputs with its own scripts (`...\arena\review`),
   found no selective reporting (242 records, 242 trial directories, all log
   lines and ledger request IDs matched) and listed wording corrections, all
   applied.
 
-Reproduce from `apps\cbam-backend` with an authenticated Azure CLI:
+Reproduce from `apps\cbam-backend` with an authenticated Azure CLI (the
+31 October arena used a since-removed request adapter, `--shape reasoning-none`,
+which `--family gpt-6-luna` now reproduces through production code):
 
 ```powershell
 $out = "<directory outside the repository>"
@@ -285,8 +354,8 @@ uv run python -m evaluation.arena prepare --out $out --reference-manifest <built
 uv run python -m evaluation.arena prices --out $out
 uv run python -m evaluation.arena baseline --out $out --trials 3
 uv run python -m evaluation.arena run --out $out --endpoint https://<foundry>.openai.azure.com `
-  --deployment gpt-6-luna --shape reasoning-none --trials 3
+  --deployment gpt-6-luna --family gpt-6-luna --trials 3
 uv run python -m evaluation.arena run --out $out --endpoint https://<foundry>.openai.azure.com `
-  --deployment gpt-6-luna --shape reasoning-none --workloads commercial,radar --trials 10
+  --deployment gpt-6-luna --family gpt-6-luna --workloads commercial,radar --trials 10
 uv run python -m evaluation.arena report --out $out
 ```

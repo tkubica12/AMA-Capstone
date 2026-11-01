@@ -1,5 +1,52 @@
 # Verification
 
+## Revision 2026-11-01: production model path switched to gpt-6-luna (code only)
+
+Status: **code switched and verified locally with real `gpt-6-luna`; the managed-
+scheduler browser journey was NOT run (access denied, below); nothing changed in
+Azure.** Commits `aacfc2e` (switch), `47fa46f` (whitespace regression fix) on
+branch `tkubica12-automatic-garbanzo`. Rationale and all trials:
+[model evaluation](model-evaluation.md#decision-1-november-2026),
+[production-path trials](model-evaluation-production-trials.md).
+
+| Check | Result |
+|---|---|
+| Mode | In-process harness (production workflows, activities, validators and paid ledger; no task hub), Foundry `gpt-6-luna` (`gpt-6-luna-2026-09-22`) on `tomaskubica-foundry-resource`, `MODEL_FAMILY=gpt-6-luna`; no `DOCUMENT_ENDPOINT`, so PDFs were read from their text layer and the evidence says "Local PDF text layer (no OCR) + Foundry" |
+| Holdout x3 | 24/24 clean accepted, 12/12 bad escalated (missing `MISSING_FIELD`, period `EVIDENCE_PERIOD`, classification `SOURCE_MISMATCH`, hostile `HOSTILE_DOCUMENT`), 495/495 fields and anchors, absent value returned as null 3/3, zero accepted critical errors |
+| SHP-034 journey x3 | Each run: SHP-034 stops as `MISSING_FIELD` "Missing critical field indirect." with no evidence and no calculation (nothing defaulted); "Request missing value from supplier" recorded (`MOCK_SUPPLIER_REQUEST_NO_MESSAGE_SENT`); customs correction and the corrected workbook close the gap; exposure EUR 2,780,643.20 on default values, EUR 1,262,214.01 after four verifier reports; Finance and Declarant approvals; `FiledSimulated` |
+| Radar x3, commercial x3 | Radar exactly 4 shortlisted / 3 declined / 1 needs facts each time (5 turns, 29 tools, no rejection); commercial 27/27 including zero-turn `Capped` and pre-start `Cancelled` |
+| Invented-value regression | `tests/test_models.py`: a value returned for a label no source line declares yields the same `MISSING_FIELD` code, message, status, empty evidence and calculation as a genuinely absent value, then the same supplier request and corrected-file path to `Ready`; a forged value for a declared label stays `UNSOURCED_FIELD`; the schema admits only null for an undeclared label |
+| Family semantics | `gpt-6-luna` sends `max_completion_tokens`, no temperature, `reasoning_effort: "none"`; `gpt-4.1-mini` kept as explicit rollback (`max_tokens`, temperature 0); unknown `MODEL_FAMILY` fails start-up; a response from another model is rejected as `MODEL_IDENTITY` |
+| Gap UI path | `node --test` presentation and business tests: 40 passed (for `MISSING_FIELD` the gap scene and guide offer "Request missing value from supplier"); the frontend is unchanged and keys on the same code and message |
+| Regression found and fixed | First run (`aacfc2e`): prompt v4 produced values with a leading space and three clean PDFs were escalated; the journey stopped. Fixed in `47fa46f` (trimmed values, prompt v5, test); both runs reported |
+| Backend `pytest`, `ruff check`, `ruff format --check`; `terraform validate`, `fmt -check` | 204 passed, 14 skipped; ruff clean; Terraform valid and formatted; Terraform defaults `gpt-6-luna` / `2026-09-22` with validation, `MODEL_FAMILY` to every role; not planned or applied |
+| Spend | About USD 0.035 at retail (accepted run 0.0213, regressed run 0.0118 plus about 0.0014 unrecorded), cap USD 15 |
+
+**Not run: `presentation-check.mjs` with the managed scheduler.** The integration
+hub `carbonharbor-integration` on `ch-harbor-1029-d9e41e`
+(`https://ch-harbor-1029--f4e5e7cz.swedencentral.durabletask.io`) exists, but the
+signed-in identity `admin@tomasonline.net` has no Durable Task data role on it
+(the hub's only direct Durable Task Data Contributor assignment is `tomas@tomasonline.net`; no inherited data role for the signed-in identity); a read probe
+returned `NOT_FOUND: The Task Hub does not exist or the token is not allowed to
+access it`. No role was assigned and nothing was created. The normal and
+forced-fault browser journeys therefore have no new evidence; the prepared
+fallbacks (failed extraction, stalled filing, failed scan) are deterministic and
+covered by `tests/test_demo.py`, which passes. Docker is not running, so no local
+emulator was used either.
+
+**Azure rollout (pending owner approval)** for `harbor-1029`: build an image from
+this branch into the run's registry; in the private variables set the new
+`image_digest` and keep the new defaults `model_name = "gpt-6-luna"`,
+`model_version = "2026-09-22"`; review the plan, which should replace
+`azurerm_cognitive_deployment.extraction` (deployment `evidence` on
+`ch-harbor-1029-d9e41e-foundry`, Sweden Central, DataZoneStandard, capacity 100 =
+100K TPM; subscription Data Zone quota for `gpt-6-luna` there is 100, 0 used) and
+update the apps and jobs (image, `MODEL_FAMILY`). Expect a few minutes without
+model calls during the replacement. Then re-run the live holdout and commercial
+suites and the guided journey in Azure. Rollback: set `model_name =
+"gpt-4.1-mini"`, `model_version = "2025-04-14"` (same image; `MODEL_FAMILY`
+follows) or redeploy the previous image digest; plan and apply.
+
 ## Revision 2026-10-31: model arena, unit economics and ledger-failure alert
 
 Status: **local harness with real Foundry calls PASS as stated; the incumbent
