@@ -485,8 +485,9 @@ async function start() {
         if (getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)' && alpha >= .5) return [{ left, top, right, bottom }];
         return depth ? [...element.children].flatMap(child => opaque(child, depth - 1)) : [];
       };
-      return ['#workspace', '#inspector', '#register', '#story .presentation-content', '#presentation-backdrop-caption']
-        .flatMap(selector => { const element = document.querySelector(selector); return element ? opaque(element, 3) : []; });
+      // Slide cards nest deeper than product panels (chart scenes: content > visual > layout > column > card).
+      return [['#workspace', 3], ['#inspector', 3], ['#register', 3], ['#story .presentation-content', 6], ['#presentation-backdrop-caption', 3]]
+        .flatMap(([selector, depth]) => { const element = document.querySelector(selector); return element ? opaque(element, depth) : []; });
     },
     cameraChanged: pose => {
       state.camera = pose;
