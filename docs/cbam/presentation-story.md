@@ -243,7 +243,8 @@ Reference run (local, real Foundry gpt-4.1-mini and managed Durable scheduler,
 Sokhna 21.6%, Seville urea via Anatolia 10.0%, Porto Scope 3 via Sokhna 19.7%,
 Madrid precast via Tangier 8.6%), declines for Valencia (0.70 threshold), Barcelona
 (white clinker supplier unverified) and Bilbao (delivery window), Lisbon
-infrastructure needs a price.
+infrastructure needs a price. Since 2026-11-01 the model is gpt-6-luna; its local
+and Azure runs reach the same 4 / 3 / 1 outcome (see [model evaluation](model-evaluation.md)).
 
 ## Motion and 3D
 
