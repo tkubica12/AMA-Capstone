@@ -55,9 +55,35 @@ def test_each_family_has_explicit_request_semantics_and_unknown_families_fail_cl
 
 def test_a_deployment_answering_as_another_model_is_not_used():
     model_identity("gpt-6-luna", {"model": LUNA})
+    model_identity("gpt-6-luna", {"model": "gpt-6-luna"})
     model_identity("gpt-4.1-mini", {"model": "gpt-4.1-mini-2025-04-14"})
-    for identity in ("gpt-5.6-luna-2026-07-09", "gpt-4.1-mini-2025-04-14", None, "gpt-6-lunatic"):
+    for identity in (
+        "gpt-5.6-luna-2026-07-09",
+        "gpt-4.1-mini-2025-04-14",
+        None,
+        "gpt-6-lunatic",
+        "gpt-6-luna-mini-2026-09-22",
+    ):
         assert rejected("MODEL_IDENTITY", model_identity, "gpt-6-luna", {"model": identity}).status == 502
+
+
+def test_evidence_names_how_the_source_was_read_including_older_payloads():
+    item = fixture(0)
+    data = render_document(item["shipment"], item["facts"])
+    lines = pdf_lines(data)
+    fields = local_fields(lines["lines"])
+    pdf, xlsx = {"digest": "unit", "type": "pdf"}, {"digest": "unit", "type": "xlsx"}
+    model = {"model": LUNA, "usage": {}, "id": "unit"}
+    cases = (
+        (pdf, {**lines, "reader": "pdf-text"}, "Local PDF text layer (no OCR) + Foundry"),
+        (pdf, lines, "Local PDF text layer (no OCR) + Foundry"),
+        (pdf, {**lines, "ready": True}, "Document Intelligence + Foundry"),
+        (pdf, {**lines, "ready": True, "reader": "document-intelligence"}, "Document Intelligence + Foundry"),
+        (xlsx, {"lines": lines["lines"], "documentPages": None}, "XLSX parser + Foundry"),
+    )
+    for document, opened, label in cases:
+        evidence = validate_extraction(document, item["shipment"], opened, fields, mode="local", model=model)
+        assert evidence["extractor"] == label
 
 
 def model(sent: list, identity: str = LUNA, invent: bool = False):

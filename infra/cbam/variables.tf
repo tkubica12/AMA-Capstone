@@ -58,8 +58,14 @@ variable "model_name" {
   }
 }
 variable "model_version" {
-  type    = string
-  default = "2026-09-22"
+  type        = string
+  default     = "2026-09-22"
+  description = "Pinned version tested with the family's request semantics."
+  validation {
+    condition = (var.model_name == "gpt-6-luna" && var.model_version == "2026-09-22") || (
+    var.model_name == "gpt-4.1-mini" && var.model_version == "2025-04-14")
+    error_message = "Use gpt-6-luna 2026-09-22, or gpt-4.1-mini 2025-04-14 for rollback; change name and version together."
+  }
 }
 variable "budget_native_currency" {
   type        = number

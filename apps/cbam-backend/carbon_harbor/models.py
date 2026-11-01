@@ -8,6 +8,8 @@ model is rejected rather than used.
 
 from __future__ import annotations
 
+import re
+
 from .domain import require
 
 FAMILIES = {
@@ -39,7 +41,8 @@ def model_request(family: str, body: dict, limit: int) -> dict:
 def model_identity(family: str, model: dict) -> None:
     identity = model.get("model")
     require(
-        isinstance(identity, str) and (identity == family or identity.startswith(family + "-")),
+        isinstance(identity, str)
+        and re.fullmatch(rf"{re.escape(family)}(-\d{{4}}-\d{{2}}-\d{{2}})?", identity),
         "MODEL_IDENTITY",
         f"The deployment answered as {identity!r}, not the configured {family}; the response was not used.",
         502,

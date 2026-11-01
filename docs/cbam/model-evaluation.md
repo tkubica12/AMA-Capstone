@@ -15,15 +15,20 @@ retained outside the repository (see [Evidence](#evidence)).
 switch in code, verify locally, then decide the Azure rollout separately.
 
 Rationale:
-- **Accuracy equal where measured.** `gpt-6-luna` matched every frozen oracle:
-  holdout, commercial, radar and the six-import declaration, with zero accepted
-  wrong conclusions, as did `gpt-5.6-terra` and the historical single runs of
-  `gpt-4.1-mini` (8/8 clean and 4/4 bad documents, nine commercial cases, radar).
+- **Decision accuracy equal where measured.** `gpt-6-luna` matched every frozen
+  oracle (accept/escalate decisions, commercial and radar conclusions, the
+  six-import declaration) with zero accepted wrong conclusions, as did
+  `gpt-5.6-terra` and the historical single runs of `gpt-4.1-mini` (8/8 clean and
+  4/4 bad documents, nine commercial cases, radar). At field level on 31 October,
+  before the guard below, `gpt-6-luna` scored 493/495 fields and returned the
+  absent value as null 1/3, against 495/495 and 3/3 for `gpt-5.6-terra`.
 - **Cost lower.** A quarter to a third of `gpt-4.1-mini`'s input and output token
   prices (USD 0.12 vs 0.44 input, 0.60 vs 1.76 output per million, Data Zone).
-  On the production path a declaration costs about USD 0.0123 of model and OCR
-  at Data Zone prices (OCR is USD 0.0105 of it) against an estimated 0.0164 for
-  `gpt-4.1-mini` from the same token volumes.
+  On the production path a declaration costs about USD 0.0123 at Data Zone prices
+  against an estimated 0.0164 for `gpt-4.1-mini` from the same token volumes; of
+  that, USD 0.0105 is Document Intelligence for 7 PDF pages, modelled at the
+  retail page price (not measured), so the model alone is about USD 0.0018 vs an
+  estimated 0.0059.
 - **Lifecycle.** `gpt-4.1-mini` is `Legacy` with inference retirement on
   2027-04-14; `gpt-6-luna` is generally available until 2028-03-11.
 - **Failure mode found and guarded.** In the arena `gpt-6-luna` invented the
@@ -33,16 +38,24 @@ Rationale:
   a stronger prompt; and (b) the validator discards any value returned for a
   label no source line declares, so an invented value produces the same
   `MISSING_FIELD` "Missing critical field indirect." gap, supplier request and
-  corrected-file path as a genuinely missing one (regression test). In the
-  re-run the model returned null 3/3.
+  corrected-file path as a genuinely missing one. In the re-run the absent value
+  came back null 3/3, which the schema now forces, so it shows the schema working
+  rather than model restraint; the discard path (b) never triggered live and is
+  covered by the regression test only. Side effect: a value under a variant
+  label (for example "Indirect emissions:") is now a missing-value gap rather
+  than a provenance error; no wrong fact is accepted either way.
 
 What changed in code: `MODEL_FAMILY` (default `gpt-6-luna`) selects explicit,
 tested request semantics (`max_completion_tokens`, no temperature,
 `reasoning_effort: "none"`); `gpt-4.1-mini` (`max_tokens`, temperature 0) remains
 only as an explicit rollback; any other value stops start-up, and a response
-whose model identity differs from the configured family is rejected
-(`MODEL_IDENTITY`). Terraform defaults are `gpt-6-luna` / `2026-09-22` with a
-validation, and every role receives `MODEL_FAMILY`.
+whose model identity is not the configured family (optionally with a date
+version) is rejected (`MODEL_IDENTITY`). Terraform defaults are `gpt-6-luna` /
+`2026-09-22`, validated as a pair (`gpt-4.1-mini` / `2025-04-14` for rollback),
+and every role receives `MODEL_FAMILY`. **Until the new image is rolled out,
+pin `model_name = "gpt-4.1-mini"` and `model_version = "2025-04-14"` in the
+private variables**: any apply of the new defaults with the old image would
+replace the deployment under code that still sends `max_tokens`.
 
 Production-path verification on 1 November (in-process harness, real
 `gpt-6-luna` on `tomaskubica-foundry-resource`, PDFs read from their text layer,
@@ -271,7 +284,7 @@ Observed (all listed in the generated report):
   3/3. In all six journey runs the first extraction of the same gap returned
   `MISSING_FIELD`. **Guarded since 1 November** (label-constrained schema,
   stronger prompt, invented value for an undeclared label treated as absent);
-  the production-path re-run returned null 3/3.
+  in the production-path re-run the schema forced null 3/3.
 - **Invalid extra fact request** (`gpt-6-luna`, 1 of 10 radar scans): besides
   correctly recording the missing price for SIG-LIS-INFRA, it asked to record a
   "delivery window date ambiguity" for SIG-BIO-UREA, which no evaluation
@@ -323,8 +336,11 @@ Taken 1 November: switch the code to `gpt-6-luna` (done), no extra
 ## Evidence
 
 - Harness and tests: `apps/cbam-backend/evaluation/arena.py`,
-  `apps/cbam-backend/tests/test_arena.py`. Trials ran on commit `97d06ed`
-  (later commits change only reporting).
+  `apps/cbam-backend/tests/test_arena.py`. The 31 October trials ran on commit
+  `97d06ed`; later commits up to `b1b56e9` changed only reporting. From `aacfc2e`
+  the extraction prompt, schema and validator changed and families without
+  tested request semantics (such as `gpt-5.6-terra`) are rejected, so reproduce
+  the 31 October arena at `97d06ed`.
 - Raw outputs:
   `C:\Users\tokubica\.copilot\session-state\2d8e65d6-b5b1-42f0-8c27-31f50525f205\files\arena\run-20261031`
   (`results-*.jsonl`, `prices.json`, `scheduler-price.json`, `fixtures-check.json`,
@@ -337,16 +353,19 @@ Taken 1 November: switch the code to `gpt-6-luna` (done), no extra
 - Production path, 1 November: attempt 2 (accepted, `47fa46f`) in
   `...\arena\run-20261101-luna-production-2`, USD 0.0213; attempt 1 (regression,
   `aacfc2e`) in `...\arena\run-20261101-luna-production`, USD 0.0118 recorded plus
-  about USD 0.0014 of unrecorded claims in its aborted holdout trial 2.
-- Independent check: a fresh reviewer recomputed every table value, count and
-  failure mode from the raw outputs with its own scripts (`...\arena\review`),
-  found no selective reporting (242 records, 242 trial directories, all log
-  lines and ledger request IDs matched) and listed wording corrections, all
+  about USD 0.0011 for six completed and one in-flight (unknown) unrecorded
+  claims in its aborted holdout trial 2; about USD 0.034 in total.
+- Independent checks: fresh reviewers recomputed the 31 October and 1 November
+  numbers from the raw outputs with their own scripts (`...\arena\review`,
+  `...\arena\review-luna`), found no selective reporting (31 October: 242
+  records and trial directories, all log lines and ledger request IDs matched;
+  1 November: 36 + 12 records, the aborted directory disclosed, all 219 ledger
+  request bodies with the `gpt-6-luna` semantics) and listed corrections, all
   applied.
 
-Reproduce from `apps\cbam-backend` with an authenticated Azure CLI (the
-31 October arena used a since-removed request adapter, `--shape reasoning-none`,
-which `--family gpt-6-luna` now reproduces through production code):
+Reproduce the production path from `apps\cbam-backend` with an authenticated
+Azure CLI (the 31 October arena used a since-removed request adapter,
+`--shape reasoning-none`, at `97d06ed`):
 
 ```powershell
 $out = "<directory outside the repository>"

@@ -257,7 +257,8 @@ def reader(document: dict, opened: dict) -> str:
         return opened["reader"]
     if document["type"] == "xlsx":
         return "xlsx"
-    return "document-intelligence" if opened.get("documentPages") else "pdf-text"
+    # Document Intelligence results come from the polling activity, which marks them ready.
+    return "document-intelligence" if opened.get("ready") else "pdf-text"
 
 
 def validate_extraction(

@@ -19,8 +19,10 @@ branch `tkubica12-automatic-garbanzo`. Rationale and all trials:
 | Family semantics | `gpt-6-luna` sends `max_completion_tokens`, no temperature, `reasoning_effort: "none"`; `gpt-4.1-mini` kept as explicit rollback (`max_tokens`, temperature 0); unknown `MODEL_FAMILY` fails start-up; a response from another model is rejected as `MODEL_IDENTITY` |
 | Gap UI path | `node --test` presentation and business tests: 40 passed (for `MISSING_FIELD` the gap scene and guide offer "Request missing value from supplier"); the frontend is unchanged and keys on the same code and message |
 | Regression found and fixed | First run (`aacfc2e`): prompt v4 produced values with a leading space and three clean PDFs were escalated; the journey stopped. Fixed in `47fa46f` (trimmed values, prompt v5, test); both runs reported |
-| Backend `pytest`, `ruff check`, `ruff format --check`; `terraform validate`, `fmt -check` | 204 passed, 14 skipped; ruff clean; Terraform valid and formatted; Terraform defaults `gpt-6-luna` / `2026-09-22` with validation, `MODEL_FAMILY` to every role; not planned or applied |
-| Spend | About USD 0.035 at retail (accepted run 0.0213, regressed run 0.0118 plus about 0.0014 unrecorded), cap USD 15 |
+| Backend `pytest`, `ruff check`, `ruff format --check`; `terraform validate`, `fmt -check` | See the review-fix row below; Terraform defaults `gpt-6-luna` / `2026-09-22` validated as a pair (checked with a scratch plan: mismatched pairs and other families rejected), `MODEL_FAMILY` to every role; not planned or applied |
+| Spend | About USD 0.034 at retail (accepted run 0.0213, regressed run 0.0118 plus about 0.0011 for unrecorded claims, one of them in flight with unknown outcome), cap USD 15 |
+| Backend after review fixes | 205 passed, 14 skipped; ruff check and format clean; `terraform validate` and `fmt -check` pass |
+| Independent review | Fresh reviewer: no blocking findings, all evidence numbers recomputed from raw outputs, no omitted trials. Applied: rollout/pre-rollout warnings, stricter identity match (family plus optional date version), Document Intelligence label for older payloads keyed on the polling result, name/version pairing, wording on field-level accuracy, modelled OCR and schema-forced nulls |
 
 **Not run: `presentation-check.mjs` with the managed scheduler.** The integration
 hub `carbonharbor-integration` on `ch-harbor-1029-d9e41e`
@@ -34,18 +36,28 @@ fallbacks (failed extraction, stalled filing, failed scan) are deterministic and
 covered by `tests/test_demo.py`, which passes. Docker is not running, so no local
 emulator was used either.
 
+**Before rollout:** the new Terraform defaults must not reach `harbor-1029` with
+the old image. Pin `model_name = "gpt-4.1-mini"` and `model_version =
+"2025-04-14"` in its private variables for any other apply (for example the
+ledger alert) until the image below is ready.
+
 **Azure rollout (pending owner approval)** for `harbor-1029`: build an image from
 this branch into the run's registry; in the private variables set the new
-`image_digest` and keep the new defaults `model_name = "gpt-6-luna"`,
-`model_version = "2026-09-22"`; review the plan, which should replace
+`image_digest`, `model_name = "gpt-6-luna"` and `model_version = "2026-09-22"`;
+quiesce first (no extraction, scan or investigation in flight: a re-executed
+paid step would fail closed with `IDEMPOTENCY_CONFLICT` or `MODEL_IDENTITY`, and
+calls during the replacement fail as `MODEL_RESPONSE`; affected cases need a new
+revision); review the plan, which should replace
 `azurerm_cognitive_deployment.extraction` (deployment `evidence` on
 `ch-harbor-1029-d9e41e-foundry`, Sweden Central, DataZoneStandard, capacity 100 =
 100K TPM; subscription Data Zone quota for `gpt-6-luna` there is 100, 0 used) and
 update the apps and jobs (image, `MODEL_FAMILY`). Expect a few minutes without
 model calls during the replacement. Then re-run the live holdout and commercial
 suites and the guided journey in Azure. Rollback: set `model_name =
-"gpt-4.1-mini"`, `model_version = "2025-04-14"` (same image; `MODEL_FAMILY`
-follows) or redeploy the previous image digest; plan and apply.
+"gpt-4.1-mini"` and `model_version = "2025-04-14"` together (same image;
+`MODEL_FAMILY` follows; the deployment is replaced again) and re-run the live
+holdout, because `gpt-4.1-mini` with the new prompt and schema has only unit
+tests; or redeploy the previous image digest with the same model variables.
 
 ## Revision 2026-10-31: model arena, unit economics and ledger-failure alert
 
