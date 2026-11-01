@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { Business } from '../src/business.mjs';
 import { WORKSPACES } from '../src/model.mjs';
-import { PRESENTATION_SCENES, PresentationSession, presentationReport, presentationValue, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop, slideScale, SLIDE_REFERENCE } from '../src/presentation.mjs';
+import { PRESENTATION_SCENES, PresentationSession, presentationReport, presentationValue, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop, slideScale, SLIDE_REFERENCE,
+  businessCaseTitle, OPTIONS, PILOT_GATES, PILOT_THRESHOLDS } from '../src/presentation.mjs';
 import { PRESENTATION_ARCHITECTURE, renderArchitectureSvg } from '../src/presentation-architecture.mjs';
 import { settleProgress, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } from '../src/motion.mjs';
-import { portfolioFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE } from '../src/presentation-figures.mjs';
+import { portfolioFigures, referenceFigures, effortEstimate, businessCase, businessBridge, breakEvenCurve, growthFigures, BUSINESS_CASE, REFERENCE_RUN, eur, percent } from '../src/presentation-figures.mjs';
+import { renderEvidenceChart, renderBridgeChart, renderBreakEvenChart } from '../src/presentation-charts.mjs';
 
 const scene = id => PRESENTATION_SCENES.find(item => item.id === id);
 const shipment = (id, extra = {}) => ({ shipment: { id, mass: '1000', massUnit: 't', customs: { revision: 1, document: { name: `${id}-customs.xlsx` } } }, status: 'Ready', inputRevision: 3,
@@ -165,16 +168,175 @@ test('live figures come from persisted read-back and stated assumptions', () => 
     totals: { revenueEUR: '1000.00', marginEUR: '100.00' } } }] }), { runId: 'r', opportunities: 2, declined: 1, needsFacts: 0, revenueEUR: 1000, marginEUR: 100, approvedOffers: 1 });
   const { business } = businessFixture();
   business.snapshot = snapshot;
-  assert.match(renderPresentationScene(scene('results'), business), /CBAM cost -40%/);
-  assert.match(renderPresentationScene(scene('business-case'), business), /measured in this run/);
-  assert.match(renderPresentationScene(scene('results')), /Not measured yet/);
+  const measured = renderPresentationScene(scene('results'), business);
+  assert.match(measured, /Measured in this session/);
+  assert.match(measured, /−EUR 60<\/text>.*−40% in total.*−60% per verified euro/s);
+  assert.match(measured, /What this run delivered\./);
+  assert.match(renderPresentationScene(scene('business-case'), business), /the reduction measured in this session/);
+  const reference = renderPresentationScene(scene('results'));
+  assert.match(reference, /What the reference run delivered\./);
+  assert.match(reference, /Reference run, recorded 29 Oct 2026\. Not this session/);
+  assert.doesNotMatch(reference, /Measured in this session/);
+  assert.match(reference, /4 of 6 imports, 89% of default-value exposure/);
   assert.match(presentationValue(scene('verified'), business), /EUR 150 on defaults, EUR 90 verified/);
   assert.match(presentationValue(scene('customs'), business), /1 matched automatically, 1 after a reviewed decision: 2 of 2 reconciled/);
   assert.match(presentationValue(scene('arrive'), business), /Estimated manual entry saved.*time model/);
-  assert.match(renderPresentationScene(scene('results'), business), /Effort \(modelled\)/);
-  assert.match(renderPresentationScene(scene('business-case'), business), /Cash-positive in the first cycle.*Feb-Sep 2027/s);
+  assert.match(measured, /Time model, not a measurement/);
+  assert.match(renderPresentationScene(scene('business-case'), business), /Cash-positive in the first declaration cycle, if 20% of exposure is verified\..*Feb-Sep 2027/s);
   assert.doesNotMatch(renderPresentationScene(scene('business-case'), business), /[Pp]ayback/);
-  assert.match(renderPresentationScene(scene('decision')), /Approve a 12-week pilot.*Owner: CFO office/);
+  assert.match(renderPresentationScene(scene('decision')), /Approve up to EUR 200k \(estimate\), proposed as the first tranche of the EUR 650k build\. Sponsor: CFO office\./);
+});
+
+test('reference run and business-case figures are computed from recorded calculations and stated assumptions', async () => {
+  const reference = referenceFigures();
+  assert.equal(reference.reference, true);
+  assert.deepEqual([reference.imports, reference.verified, reference.calculated, reference.tonnes], [6, 4, 6, 40_400]);
+  for (const row of REFERENCE_RUN.imports.filter(item => !item.verified)) assert.equal(row.achievedEUR, row.defaultEUR, `${row.id} stays on default values`);
+  assert.ok(Math.abs(reference.baselineEUR - 2_780_643.20) < .005 && Math.abs(reference.achievedEUR - 1_262_214.01) < .005);
+  assert.deepEqual([eur(reference.baselineEUR, 2), eur(reference.achievedEUR, 2), eur(reference.savingEUR, 2)], ['EUR 2.78m', 'EUR 1.26m', 'EUR 1.52m']);
+  assert.equal(percent(reference.savingShare), '55%');
+  assert.equal(BUSINESS_CASE.referenceReduction, reference.unitReduction, 'The reference reduction is derived, not typed.');
+  assert.equal(percent(reference.unitReduction), '61%');
+  const verification = await readFile(new URL('../../../docs/cbam/verification.md', import.meta.url), 'utf8');
+  assert.ok(verification.includes(`${eur(reference.baselineEUR, 2)} on default values to ${eur(reference.achievedEUR, 2)}`), 'Matches the recorded local run.');
+  const plan = businessCase(), exposure = BUSINESS_CASE.annualDefaultExposureEUR;
+  const run = BUSINESS_CASE.runEUR.platform + BUSINESS_CASE.runEUR.operations + BUSINESS_CASE.runEUR.verification;
+  assert.equal(plan.year1Cost, BUSINESS_CASE.oneOffEUR + run);
+  assert.equal(eur(plan.year1Cost, 2), 'EUR 1.08m');
+  assert.equal(plan.year1SavingsEUR, exposure * BUSINESS_CASE.coverage.year1 * plan.reduction);
+  assert.equal(eur(plan.year1SavingsEUR), 'EUR 4.9m');
+  assert.equal(plan.stressSavingsEUR, exposure * BUSINESS_CASE.coverage.stress * plan.reduction);
+  assert.equal(plan.stressNetEUR, plan.stressSavingsEUR - plan.year1Cost);
+  assert.deepEqual([eur(plan.stressSavingsEUR, 2), eur(plan.stressNetEUR), eur(plan.firstCycleNetEUR), eur(plan.year2NetEUR)], ['EUR 1.23m', 'EUR 145k', 'EUR 3.8m', 'EUR 9.4m']);
+  assert.ok(Math.abs(exposure * plan.breakEvenCoverage * plan.reduction - plan.year1Cost) < 1e-6, 'Savings at break-even equal the first-cycle cost.');
+  assert.equal(percent(plan.breakEvenCoverage, 1), '4.4%');
+  assert.ok(plan.breakEvenCoverage < BUSINESS_CASE.coverage.stress && BUSINESS_CASE.coverage.stress < plan.coverage);
+  assert.deepEqual(plan.briefSavingEUR, BUSINESS_CASE.briefRange.map(share => share * exposure));
+  assert.ok(plan.coverageForBrief.every((coverage, index) => Math.abs(exposure * coverage * plan.reduction - plan.briefSavingEUR[index]) < 1e-6));
+  assert.deepEqual(businessBridge(plan).map(step => [step.id, step.valueEUR, step.basis]),
+    [['exposure', exposure, 'brief'], ['verified', exposure * plan.coverage, 'assumption'], ['saving', plan.year1SavingsEUR, 'reference']]);
+  const curve = breakEvenCurve(plan);
+  assert.equal(curve.costEUR, plan.year1Cost);
+  assert.equal(curve.stress.netEUR, curve.stress.savingsEUR - plan.year1Cost);
+  assert.ok(Math.abs(curve.stress.netEUR - plan.stressNetEUR) < 1e-6 && Math.abs(curve.plan.netEUR - plan.firstCycleNetEUR) < 1e-6);
+  assert.equal(businessCase(0).breakEvenCoverage, null);
+  assert.ok(BUSINESS_CASE.pilotInOneOff && BUSINESS_CASE.pilotCapEUR < BUSINESS_CASE.oneOffEUR, 'The pilot is the first tranche of the build.');
+  assert.equal(plan.verificationNetEUR, plan.year1SavingsEUR - BUSINESS_CASE.runEUR.verification, 'Verified data earns the saving in any option.');
+  assert.equal(plan.platformFirstCycleEUR, BUSINESS_CASE.oneOffEUR + BUSINESS_CASE.runEUR.platform + BUSINESS_CASE.runEUR.operations);
+  assert.equal(plan.platformRunEUR, BUSINESS_CASE.runEUR.platform + BUSINESS_CASE.runEUR.operations);
+  assert.deepEqual([eur(plan.verificationNetEUR), eur(plan.platformFirstCycleEUR)], ['EUR 4.7m', 'EUR 830k']);
+});
+
+test('the business-case claim follows the computed first-cycle result', () => {
+  assert.equal(businessCaseTitle(businessCase()), 'Cash-positive in the first declaration cycle, if 20% of exposure is verified.');
+  for (const reduction of [.1, 0, -.2]) {
+    const plan = businessCase(reduction);
+    assert.equal(plan.cashPositiveInFirstCycle, false, `${reduction} cannot pay for the first cycle`);
+    assert.equal(businessCaseTitle(plan), 'Not cash-positive in the first declaration cycle at this reduction.');
+  }
+  assert.doesNotMatch(scene('business-case').title, /cash-positive/i, 'The scene picker never states an unconditional result.');
+  const { business } = businessFixture();
+  business.snapshot = { shipments: [shipment('SHP-001', { calculation: { exposureEUR: '90.00' }, comparison: { default: { exposureEUR: '100.00' } },
+    evidence: { facts: {}, verification: {} } })] };
+  const weak = renderPresentationScene(scene('business-case'), business);
+  assert.match(weak, /<h1[^>]*>Not cash-positive in the first declaration cycle at this reduction\.<\/h1>/);
+  assert.match(weak, /−10% per verified euro, 1 import\./);
+  assert.doesNotMatch(weak, /<h1[^>]*>Cash-positive/);
+  assert.match(renderPresentationScene(scene('business-case')), /<h1[^>]*>Cash-positive in the first declaration cycle, if 20% of exposure is verified\.<\/h1>/);
+});
+
+test('decision charts draw computed figures inside their canvas and label reference data', () => {
+  const inside = svg => {
+    const [, width, height] = svg.match(/viewBox="0 0 (\d+) (\d+)"/).map(Number);
+    for (const [, tag, attributes] of svg.matchAll(/<(rect|text|line|circle)\b([^>]*)>/g)) {
+      const value = name => Number(attributes.match(new RegExp(`\\b${name}="(-?[\\d.]+)"`))?.[1] ?? 0);
+      const xs = tag === 'line' ? [value('x1'), value('x2')] : tag === 'circle' ? [value('cx')] : [value('x'), value('x') + value('width')];
+      const ys = tag === 'line' ? [value('y1'), value('y2')] : tag === 'circle' ? [value('cy')] : [value('y'), value('y') + value('height')];
+      assert.ok(xs.every(x => x >= 0 && x <= width) && ys.every(y => y >= 0 && y <= height), `${tag} ${attributes} outside ${width}x${height}`);
+    }
+  };
+  const reference = referenceFigures(), plan = businessCase();
+  const evidence = renderEvidenceChart(reference);
+  assert.match(evidence, /Reference run, recorded 29 Oct 2026\. Not this session/);
+  assert.match(evidence, />EUR 2\.78m<.*>EUR 1\.26m</s);
+  assert.match(evidence, />−EUR 1\.52m<.*>−55% in total<.*>−61% per verified euro</s);
+  assert.equal((evidence.match(/>EUR 303k</g) ?? []).length, 2, 'Imports without reports are identical in both bars.');
+  assert.match(evidence, /4 imports with verifier reports.*Same 4, verified actual emissions.*2 without reports: unchanged/s);
+  const bridge = renderBridgeChart(plan, reference);
+  assert.match(bridge, />EUR 40\.0m<.*× 20% of it verified in year 1.*>EUR 8\.0m<.*× 61% lower per verified euro.*>EUR 4\.9m a year</s);
+  assert.match(bridge, /= 12\.3% of exposure \(brief: 10%-15%, the band\)/);
+  assert.match(bridge, /data-basis="brief"> · Brief.*data-basis="assumption"> · Assumption.*data-basis="reference"> · Reference run/s);
+  assert.match(bridge, /Synthetic result:.*−61% per verified euro, 4 imports, reference run\..*To validate:.*same reduction on your suppliers/s);
+  const breakEven = renderBreakEvenChart(plan);
+  for (const part of [/>Cost EUR 1\.08m</, />4\.4%</, />break-even</, />5% verified: net only EUR 145k</, />20% \(plan\): net EUR 3\.8m</]) assert.match(breakEven, part);
+  assert.match(breakEven, /Cost: build EUR 650k \+ one year&#39;s run EUR 430k/);
+  for (const svg of [evidence, bridge, breakEven]) inside(svg);
+  const loss = renderBreakEvenChart(businessCase(0));
+  assert.match(loss, /No break-even: no reduction/);
+  inside(loss);
+  const higher = renderEvidenceChart({ ...reference, reference: false, achievedEUR: 3e6, savingEUR: reference.baselineEUR - 3e6, savingShare: (reference.baselineEUR - 3e6) / reference.baselineEUR });
+  assert.match(higher, /Measured in this session/);
+  assert.match(higher, />\+EUR 219k</, 'A higher verified exposure is shown as higher, never as a saving.');
+  const business = renderPresentationScene(scene('business-case'));
+  assert.ok(business.indexOf('data-chart="bridge"') < business.indexOf('data-chart="break-even"'));
+  assert.match(business, /If a pilot gate fails, platform spending stops at EUR 200k, proposed as the first tranche of the EUR 650k build; supplier verification is decided separately\./);
+  assert.match(business, /Who earns it<\/strong><span>Verified supplier data earns the saving in any option:\s+EUR 4\.7m net of its programme in the first cycle\. The platform adds EUR 830k;\s+its case is effort \(EUR 210k a year, assumed, not cash\) and control, tested at the gates, and reuse, tested in weeks 9-12\./);
+});
+
+test('the demo intro lands the outcome early as a labelled reference run, never as live', () => {
+  const { business } = businessFixture();
+  for (const html of [renderPresentationScene(scene('cast')), renderPresentationScene(scene('cast'), business)]) {
+    const hook = html.indexOf('data-reference="true"');
+    assert.ok(html.indexOf('presentation-goal') < hook && hook < html.indexOf('presentation-cast"'), 'Goal, then outcome, then the people.');
+    assert.match(html, /Reference run<\/strong><span><em>Recorded 29 Oct 2026, not live\.<\/em>/);
+    assert.match(html, /Same imports, rules and prices: <b>EUR 2\.78m<\/b> on default values vs <b>EUR 1\.26m<\/b> with 4 of 6 imports verified\./);
+    assert.match(html, /AI did not verify it and bought nothing/);
+  }
+  assert.match(scene('cast').note, /reference run recorded on 29 Oct 2026, not live.*Now we do it live\. Mariana starts/s);
+});
+
+test('options are compared at equal evidence quality and unevidenced claims are marked', () => {
+  assert.deepEqual(OPTIONS.columns, ['Manual + adviser', 'Off-the-shelf CBAM product', 'Own controlled platform']);
+  assert.match(OPTIONS.shared[1], /Same lever in all three.*drives the saving, not the tool/);
+  for (const [, ...cells] of OPTIONS.rows) assert.equal(cells.length, 3);
+  const vendor = OPTIONS.rows.map(([, , cell]) => cell);
+  assert.ok(vendor.every(([, basis]) => basis === 'validate'), 'Every off-the-shelf comparison is marked to validate.');
+  const validate = OPTIONS.rows.flatMap(([, ...cells]) => cells).filter(([, basis]) => basis === 'validate').length;
+  const html = renderPresentationScene(scene('options'));
+  assert.equal((html.match(/data-basis="validate"/g) ?? []).length, validate);
+  assert.match(html, /Recommended, gated/);
+  assert.match(html, /About 80% lower<small>time model<\/small>/);
+  assert.match(html, /EUR 650k build \+ EUR 180k a year; about 6 months<small>estimate<\/small>/);
+  assert.match(html, /Built; added value not yet proven<small>to validate<\/small>/);
+  assert.match(scene('options').note, /Off-the-shelf is the better choice if .*EUR 1\.19m/);
+  assert.match(scene('options').note, /drives the euro saving.*whichever option you choose/);
+});
+
+test('the pilot ends in hard gates with a baseline, proposed threshold, owner, week and consequence', () => {
+  assert.equal(PILOT_GATES.length, 5);
+  const metrics = PILOT_GATES.map(gate => gate.metric).join(' / ');
+  for (const topic of [/extraction/i, /effort.*exceptions/i, /coverage/i, /control tests/i, /unit cost/i]) assert.match(metrics, topic);
+  for (const gate of PILOT_GATES) {
+    assert.ok(Number.isInteger(gate.week) && gate.week >= 1 && gate.week <= 12);
+    for (const field of ['metric', 'baseline', 'threshold', 'owner', 'missed']) assert.ok(gate[field]?.length > 3, `${gate.metric} needs ${field}`);
+  }
+  const owners = PILOT_GATES.map(gate => gate.owner).join(' / ');
+  for (const owner of [/Procurement, supplier onboarding/, /Compliance and legal counsel/, /Operations lead/]) assert.match(owners, owner);
+  assert.ok(PILOT_THRESHOLDS.coverage > businessCase().breakEvenCoverage, 'The coverage gate sits above break-even.');
+  const html = renderPresentationScene(scene('decision'));
+  assert.match(html, /<th scope="col">Proposed threshold<\/th>.*<th scope="col">If missed<\/th>/s);
+  assert.equal((html.match(/<tr><td>\d+<\/td>/g) ?? []).length, 5);
+  assert.match(html, /≥10% of default-value exposure \(break-even 4\.4%\)/);
+  assert.match(scene('decision').note, /part of the EUR 650k one-off build rather than an additional cost/);
+  for (const gate of PILOT_GATES) assert.ok(scene('decision').note.includes(`baseline is ${gate.baseline}`));
+});
+
+test('copy and notes avoid absolute or unsupported claims', () => {
+  const copy = PRESENTATION_SCENES.flatMap(item => [item.title, item.lead, item.cue, item.note]).filter(Boolean)
+    .concat(PRESENTATION_SCENES.filter(item => item.kind !== 'live' && !item.technical).map(item => renderPresentationScene(item).replace(/<[^>]+>/g, ' ')));
+  const banned = [/only our/i, /cannot prove/i, /\bWe can\./, /[Pp]ayback/, /cost stays?\b/i, /effort and the default-value cost stay/i,
+    /unlocks new revenue/i, /new revenue, from/i, /usually (lose|cost)/i, /every cost/i, /Stop when one fails/, /costs money if/, /guarantee[sd]? (a )?saving/i, /One also grows/i, /it becomes a sales asset/i];
+  for (const text of copy) for (const pattern of banned) assert.doesNotMatch(text, pattern);
 });
 
 test('technical diagrams connect real responsibilities and describe benefits and limitations', () => {

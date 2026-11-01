@@ -11,17 +11,61 @@ export const EFFORT_MODEL = Object.freeze({
   basis: 'Manual: retype and check supplier data, calculate, reconcile customs, assemble the declaration. Assisted: review AI extraction and decide exceptions.',
 });
 
+// Reference run: the six demo imports at the end of the guided journey, four of them with (synthetic) verifier reports.
+// Exposures are the deterministic calculator's results; they equal the independent Decimal oracle in
+// apps/cbam-backend/carbon_harbor/fixtures.py and the local run recorded on 2026-10-29 (docs/cbam/verification.md).
+// A recorded reference, never presented as live: same imports, rules and import-quarter prices on both routes.
+export const REFERENCE_RUN = Object.freeze({
+  recorded: '29 Oct 2026',
+  decisions: 2, approvals: 2, filed: true,
+  imports: Object.freeze([
+    ['SHP-026', 18_000, 569_736.00, 245_736.00, true],
+    ['SHP-031', 7_600, 939_086.40, 375_263.07, true],
+    ['SHP-034', 5_200, 726_564.80, 256_758.94, true],
+    ['SHP-040', 6_000, 242_712.00, 81_912.00, true],
+    ['SHP-041', 2_400, 134_875.20, 134_875.20, false],
+    ['SHP-042', 1_200, 167_668.80, 167_668.80, false],
+  ].map(([id, tonnes, defaultEUR, achievedEUR, verified]) => Object.freeze({ id, tonnes, defaultEUR, achievedEUR, verified }))),
+});
+
+// Totals over calculated rows: default-value baseline, achieved exposure, and the reduction per verified euro.
+function exposureTotals(rows) {
+  const calculated = rows.filter(row => row.achieved != null), verified = rows.filter(row => row.verified);
+  const baseline = calculated.length ? sum(calculated.map(row => row.baseline)) : null;
+  const achieved = calculated.length ? sum(calculated.map(row => row.achieved)) : null;
+  const verifiedBaseline = sum(verified.map(row => row.baseline)), verifiedAchieved = sum(verified.map(row => row.achieved));
+  return {
+    calculated: calculated.length, verified: verified.length,
+    tonnes: sum(rows.map(row => row.tonnes)), verifiedTonnes: sum(verified.map(row => row.tonnes)),
+    baselineEUR: baseline, achievedEUR: achieved, savingEUR: baseline == null ? null : baseline - achieved,
+    savingShare: baseline ? (baseline - achieved) / baseline : null,
+    verifiedBaselineEUR: verifiedBaseline, verifiedAchievedEUR: verifiedAchieved,
+    unitReduction: verifiedBaseline ? (verifiedBaseline - verifiedAchieved) / verifiedBaseline : null,
+  };
+}
+
+export function referenceFigures() {
+  const rows = REFERENCE_RUN.imports.map(row => ({ id: row.id, tonnes: row.tonnes, baseline: row.defaultEUR, achieved: row.achievedEUR, verified: row.verified }));
+  return { reference: true, recorded: REFERENCE_RUN.recorded, imports: rows.length, exceptions: 0, resolved: REFERENCE_RUN.decisions,
+    approvals: REFERENCE_RUN.approvals, filed: REFERENCE_RUN.filed, ...exposureTotals(rows) };
+}
+
 // Business-case assumptions. The EUR 40m exposure comes from the brief; the rest are stated estimates.
 // Coverage is the share of default-value EXPOSURE (not volume) covered by verified data.
 export const BUSINESS_CASE = Object.freeze({
   annualDefaultExposureEUR: 40_000_000,
   briefRange: [.1, .15],
+  briefEffortReduction: .7,
   coverage: { year1: .2, year2: .4, stress: .05 },
-  referenceReduction: .613,
+  // Reduction per verified euro on the reference run (synthetic pilot), used when this session has no measurement.
+  referenceReduction: referenceFigures().unitReduction,
   capacityFreedEUR: 210_000,
   oneOffEUR: 650_000,
+  buildMonths: 6,
   runEUR: { platform: 60_000, operations: 120_000, verification: 250_000 },
+  // Proposed (owner to confirm): the pilot is the first tranche of the one-off build, not an additional cost.
   pilotCapEUR: 200_000,
+  pilotInOneOff: true,
 });
 
 export function portfolioFigures(snapshot) {
@@ -34,22 +78,17 @@ export function portfolioFigures(snapshot) {
       extracted: Boolean(item.evidence?.facts), verified: Boolean(item.evidence?.verification && item.comparison),
       ready: item.status === 'Ready', matched: item.reconciliation?.status === 'Matched' };
   });
-  const calculated = rows.filter(row => row.achieved != null), verified = rows.filter(row => row.verified);
-  const baseline = calculated.length ? sum(calculated.map(row => row.baseline)) : null;
-  const achieved = calculated.length ? sum(calculated.map(row => row.achieved)) : null;
-  const verifiedBaseline = sum(verified.map(row => row.baseline)), verifiedAchieved = sum(verified.map(row => row.achieved));
   const exceptions = shipments.filter(item => item.exception || ['NeedsReview', 'Rejected'].includes(item.status)).length;
   // Human decisions taken in this run: reviewed customs corrections and replaced supplier sources.
   const resolved = sum(shipments.map(item => Number((item.shipment.customs?.revision ?? 1) > 1)
     + Number(Boolean(item.document?.name) && item.document.name !== `${item.shipment.id}.pdf`)));
+  const review = snapshot?.declaration ?? {}, digest = review.artifact?.digest;
   return {
+    reference: false,
     imports: rows.length, extracted: rows.filter(row => row.extracted).length, ready: rows.filter(row => row.ready).length,
-    matched: rows.filter(row => row.matched).length, calculated: calculated.length, verified: verified.length,
-    tonnes: sum(rows.map(row => row.tonnes)), verifiedTonnes: sum(verified.map(row => row.tonnes)),
-    baselineEUR: baseline, achievedEUR: achieved, savingEUR: baseline == null ? null : baseline - achieved,
-    savingShare: baseline ? (baseline - achieved) / baseline : null,
-    unitReduction: verifiedBaseline ? (verifiedBaseline - verifiedAchieved) / verifiedBaseline : null,
-    exceptions, resolved, filed: snapshot?.declaration?.status === 'FiledSimulated',
+    matched: rows.filter(row => row.matched).length, ...exposureTotals(rows),
+    exceptions, resolved, approvals: digest ? Number(review.finance?.digest === digest) + Number(review.approval?.digest === digest) : 0,
+    filed: review.status === 'FiledSimulated',
   };
 }
 
@@ -63,20 +102,48 @@ export function businessCase(unitReduction = null) {
   // A measured zero or negative reduction is reported as measured, never replaced by the reference.
   const measured = Number.isFinite(unitReduction);
   const reduction = measured ? unitReduction : BUSINESS_CASE.referenceReduction;
-  const exposure = BUSINESS_CASE.annualDefaultExposureEUR;
-  const savings = coverage => exposure * coverage * reduction;
+  const exposure = BUSINESS_CASE.annualDefaultExposureEUR, { coverage } = BUSINESS_CASE;
+  const savings = share => exposure * share * reduction;
   const run = Object.values(BUSINESS_CASE.runEUR).reduce((total, value) => total + value, 0);
-  const year1SavingsEUR = savings(BUSINESS_CASE.coverage.year1), year1Cost = BUSINESS_CASE.oneOffEUR + run;
+  const year1SavingsEUR = savings(coverage.year1), year1Cost = BUSINESS_CASE.oneOffEUR + run;
   return {
     reduction, measured, run, year1Cost, year1SavingsEUR,
-    shareOfExposure: BUSINESS_CASE.coverage.year1 * reduction,
+    coverage: coverage.year1, verifiedExposureEUR: exposure * coverage.year1,
+    briefSavingEUR: BUSINESS_CASE.briefRange.map(share => share * exposure),
+    shareOfExposure: coverage.year1 * reduction,
     // Certificates for 2026 imports are bought February-September 2027: the first cycle settles there.
     firstCycleNetEUR: year1SavingsEUR - year1Cost,
     cashPositiveInFirstCycle: year1SavingsEUR > year1Cost,
-    year2NetEUR: savings(BUSINESS_CASE.coverage.year2) - run,
-    stressSavingsEUR: savings(BUSINESS_CASE.coverage.stress),
-    coverageForBrief: reduction > 0 ? [4e6, 6e6].map(target => target / (exposure * reduction)) : null,
+    year2NetEUR: savings(coverage.year2) - run,
+    stressSavingsEUR: savings(coverage.stress),
+    stressNetEUR: savings(coverage.stress) - year1Cost,
+    // Share of default-value exposure that must be verified for first-cycle savings to cover first-cycle cost.
+    breakEvenCoverage: reduction > 0 ? year1Cost / (exposure * reduction) : null,
+    // Share of exposure that must be verified to reach the brief's 10-15% (EUR 4-6m) lower certificate cost.
+    coverageForBrief: reduction > 0 ? BUSINESS_CASE.briefRange.map(share => share / reduction) : null,
+    // Who earns it: verified supplier data earns the saving in any option (net of its programme); the platform adds its own
+    // build and run cost, justified by effort (freed capacity, not cash), control and reuse rather than by the saving itself.
+    verificationNetEUR: year1SavingsEUR - BUSINESS_CASE.runEUR.verification,
+    platformFirstCycleEUR: year1Cost - BUSINESS_CASE.runEUR.verification,
+    platformRunEUR: run - BUSINESS_CASE.runEUR.verification,
   };
+}
+
+// Bridge from the pilot to the business case: brief exposure x assumed verified share x reduction per verified euro.
+export function businessBridge(plan) {
+  return [
+    { id: 'exposure', valueEUR: BUSINESS_CASE.annualDefaultExposureEUR, basis: 'brief' },
+    { id: 'verified', factor: plan.coverage, valueEUR: plan.verifiedExposureEUR, basis: 'assumption' },
+    { id: 'saving', factor: plan.reduction, valueEUR: plan.year1SavingsEUR, basis: plan.measured ? 'measured' : 'reference' },
+  ];
+}
+
+// First-cycle saving against first-cycle cost as verified coverage grows; the downside view of the business case.
+export function breakEvenCurve(plan, maxCoverage = .25) {
+  const perCoverage = BUSINESS_CASE.annualDefaultExposureEUR * plan.reduction;
+  const point = coverage => ({ coverage, savingsEUR: perCoverage * coverage, netEUR: perCoverage * coverage - plan.year1Cost });
+  return { maxCoverage, costEUR: plan.year1Cost, breakEven: plan.breakEvenCoverage, end: point(maxCoverage),
+    stress: point(BUSINESS_CASE.coverage.stress), plan: point(plan.coverage) };
 }
 
 export function growthFigures(growth) {

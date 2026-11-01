@@ -2,24 +2,79 @@ import { escape } from './views.mjs';
 import { renderArchitecture } from './presentation-architecture.mjs';
 import { TECHNICAL_SCENES } from './presentation-technical.mjs';
 import { PERSONAS, PERSONA_ORDER, avatar } from './personas.mjs';
-import { portfolioFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE, VERIFIER_REPORT_IMPORTS, eur, percent } from './presentation-figures.mjs';
+import { portfolioFigures, referenceFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE, VERIFIER_REPORT_IMPORTS, eur, percent } from './presentation-figures.mjs';
+import { renderEvidenceChart, renderBridgeChart, renderBreakEvenChart } from './presentation-charts.mjs';
 import { PREPARED_LABEL, PREPARED_EXPLANATION, fallbackSentence } from './demo-fallback.mjs';
 
 const live = (scene, workspace, role, review, extra = {}) => ({ kind: 'live', workspace, role, review, ...extra, ...scene });
 
+// Talk-track numbers come from the same figures as the slides: the recorded reference run and the business case on it.
+const REFERENCE = referenceFigures(), REFERENCE_PLAN = businessCase(), REFERENCE_EFFORT = effortEstimate(REFERENCE.imports, REFERENCE.resolved);
+const RUN_EUR = BUSINESS_CASE.runEUR, PLATFORM_RUN_EUR = RUN_EUR.platform + RUN_EUR.operations;
+const EXPOSURE = eur(BUSINESS_CASE.annualDefaultExposureEUR, 0);
+const TRANCHE = `${BUSINESS_CASE.pilotInOneOff ? 'the first tranche of' : 'in addition to'} the ${eur(BUSINESS_CASE.oneOffEUR)} build`;
+const hours = value => `${value < 10 ? value.toFixed(1) : Math.round(value)} h`;
+// Live figures when this session has calculated imports; otherwise the labelled reference run, never shown as live.
+const resultFigures = business => {
+  const figures = portfolioFigures(business?.snapshot);
+  return figures?.calculated ? figures : REFERENCE;
+};
+const planFor = business => {
+  const figures = portfolioFigures(business?.snapshot), plan = businessCase(figures?.unitReduction);
+  return { plan, source: plan.measured ? figures : REFERENCE };
+};
+export const businessCaseTitle = plan => plan.cashPositiveInFirstCycle
+  ? `Cash-positive in the first declaration cycle, if ${percent(plan.coverage)} of exposure is verified.`
+  : 'Not cash-positive in the first declaration cycle at this reduction.';
+
+// Hard go/no-go gates for the pilot. Thresholds are proposals to agree with the customer, not commitments.
+export const PILOT_THRESHOLDS = Object.freeze({ extraction: .98, effortReduction: .5, coverage: .1 });
+export const PILOT_GATES = Object.freeze([
+  { week: 4, metric: 'Critical-field extraction', threshold: `\u2265${percent(PILOT_THRESHOLDS.extraction)} of critical fields correct and no worse than today; no silent error`, owner: 'Operations lead',
+    missed: 'Keep manual entry; stop automation',
+    baseline: 'today\'s keying error rate, from a double-entry sample of real supplier files in weeks 1-2' },
+  { week: 4, metric: 'Human effort, incl. exceptions', threshold: `\u2265${percent(PILOT_THRESHOLDS.effortReduction)} below today's measured hours (brief: ${percent(BUSINESS_CASE.briefEffortReduction)} at scale)`, owner: 'Operations lead',
+    missed: 'Re-scope, or trial an off-the-shelf product',
+    baseline: 'a time study of today\'s process in weeks 1-2: hours per import, per exception and per declaration' },
+  { week: 8, metric: 'Verified coverage committed', threshold: `\u2265${percent(PILOT_THRESHOLDS.coverage)} of default-value exposure (break-even ${percent(REFERENCE_PLAN.breakEvenCoverage, 1)})`,
+    owner: 'Procurement, supplier onboarding with accredited verifiers', missed: 'No build tranche; the supplier programme can continue alone',
+    baseline: `assumed 0% today, as the brief puts the full ${EXPOSURE} on default values; confirmed in weeks 1-4` },
+  { week: 10, metric: 'Control tests and evidence pack', threshold: 'All pass; legal accepts the evidence pack', owner: 'Compliance and legal counsel',
+    missed: 'No filing use; fix or stop',
+    baseline: 'a written control list: missing evidence stops, no silent default, changed inputs void approvals, an unknown paid outcome is never blindly retried, Finance and Declarant are different people, the evidence pack recalculates to the same result' },
+  { week: 12, metric: 'Unit cost at your volume', threshold: `Platform and AI \u2264${eur(RUN_EUR.platform)} a year`, owner: 'IT platform owner',
+    missed: 'Re-plan, or buy instead',
+    baseline: 'measured Azure and model cost per import and per declaration in the pilot, scaled to your annual volume' },
+].map(gate => Object.freeze(gate)));
+
+// Three options compared at equal evidence quality. Basis: 'validate' marks a comparative claim not yet evidenced.
+export const OPTIONS = Object.freeze({
+  columns: ['Manual + adviser', 'Off-the-shelf CBAM product', 'Own controlled platform'],
+  shared: ['Verified supplier data', `Same lever in all three: a supplier verification programme (${eur(RUN_EUR.verification)} a year, estimate) drives the saving, not the tool.`],
+  rows: [
+    ['Effort per declaration', ['Today\'s baseline, measured in weeks 1-4', ''], ['Lower', 'validate'],
+      [`About ${percent(REFERENCE_EFFORT.reduction)} lower`, 'time model']],
+    ['Cost and time to start', ['Adviser fees', 'validate'], ['Licence + integration', 'validate'],
+      [`${eur(BUSINESS_CASE.oneOffEUR)} build + ${eur(PLATFORM_RUN_EUR)} a year; about ${BUSINESS_CASE.buildMonths} months`, 'estimate']],
+    ['Control and reuse', ['Spreadsheets, adviser files', ''], ['Depends on data export and API', 'validate'],
+      ['Evidence, tools and approvals in your tenant', 'pilot build']],
+    ['Adaptive agent', ['None', ''], ['Vendor roadmap', 'validate'], ['Built; added value not yet proven', 'validate']],
+  ],
+});
+
 const OPENING = [
   { id: 'opening', section: 'The opportunity', title: 'From compliance obligation to commercial advantage.',
     lead: 'Protect margin. Reduce manual work. Enable growth.', visual: 'opening',
-    note: 'Your brief starts with CBAM: supplier evidence, reliable calculations and accountable approval. We solve that obligation first, then use the same trusted foundation to win new business.' },
+    note: 'Your brief starts with CBAM: supplier evidence, reliable calculations and accountable approval. We solve that obligation first, then test whether the same trusted foundation can win new business.' },
   { id: 'economics', section: 'The opportunity', title: 'Missing evidence becomes a margin problem.',
-    lead: 'Default values can double the certificate bill. Verified supplier data changes it.', visual: 'economics',
-    note: 'These are the figures from your brief. The mechanism: better eligible evidence means fewer default values, a lower and defensible obligation, and less manual work. AI prepares documents and exceptions; versioned tools calculate; accountable people approve.' },
+    lead: 'Without eligible supplier evidence, default values set the certificate bill. Verified supplier data can lower it.', visual: 'economics',
+    note: 'These are the figures from your brief. The mechanism: better eligible evidence means fewer default values and, where actual emissions are below the defaults, a lower and defensible obligation, plus less manual work. Default values are not always higher. AI prepares documents and exceptions; versioned tools calculate; accountable people approve.' },
   { id: 'foundation', section: 'The opportunity', title: 'One trusted foundation. More valuable decisions.',
-    lead: 'Solve the declaration first. Then let the same evidence win business.', visual: 'foundation',
-    note: 'The strategic investment is not a chatbot. It is controlled access to company evidence, tools and authority. The first use is the obligation you have today; the next use turns the same evidence into a commercial advantage.' },
+    lead: 'Solve the declaration first. Then test whether the same evidence wins business.', visual: 'foundation',
+    note: 'The strategic investment is not a chatbot. It is controlled access to company evidence, tools and authority. The first use is the obligation you have today; the next use tests whether the same evidence can become a commercial advantage.' },
   { id: 'cast', section: 'The demo', title: 'One annual declaration, start to finish.',
     lead: 'Six imports from four countries. Four people decide; AI does the legwork.', visual: 'cast',
-    note: 'Goal of the demo: take the 2026 imports from raw supplier files to a filed declaration, using verified data wherever we can get it. Mariana starts, hands over to Sofia for the money, Miguel signs and files. Ines joins later for growth. Each person has only the authority their role needs.' },
+    note: `Goal of the demo: take the 2026 imports from raw supplier files to a filed declaration, using verified data wherever we can get it. First the outcome, from a reference run recorded on ${REFERENCE.recorded}, not live: the same imports, rules and prices cost ${eur(REFERENCE.baselineEUR, 2)} on default values and ${eur(REFERENCE.achievedEUR, 2)} with ${REFERENCE.verified} of ${REFERENCE.imports} imports on verified supplier data. The difference is eligible evidence. AI read the files; the (synthetic) verifier reports did the verifying, and nothing was bought. Now we do it live. Mariana starts, hands over to Sofia for the money, Miguel signs and files. Ines joins later for growth. Each person has only the authority their role needs.` },
 ];
 
 const COMPLIANCE = [
@@ -28,7 +83,7 @@ const COMPLIANCE = [
     note: 'Mariana loads the 2026 imports with their supplier files and customs records. AI extraction runs in the background: each value keeps its page or cell anchor. Five imports go straight through; one needs a look.' }, 'Trade', 'operator', 'arrive'),
   live({ id: 'gap', section: 'Evidence', title: 'A missing value is caught, not guessed.',
     cue: 'SHP-034: the supplier file has no indirect emissions line. Ask the supplier for it; nothing is invented.',
-    note: 'The Odesa supplier left out indirect emissions. The system does not guess or silently apply defaults: the import waits for evidence and the gap is explicit. This is where manual processes usually lose money or create audit risk.' }, 'Evidence', 'operator', 'gap', { shipment: 'SHP-034' }),
+    note: 'The Odesa supplier left out indirect emissions. The system does not guess or silently apply defaults: the import waits for evidence and the gap is explicit. A gap like this can cost money if it silently falls back to default values, and creates audit risk if someone fills it in by hand.' }, 'Evidence', 'operator', 'gap', { shipment: 'SHP-034' }),
   live({ id: 'repair', section: 'Evidence', title: 'The corrected supplier file closes the gap.',
     cue: 'Upload the corrected file. AI extracts it, validates it and recalculates.',
     note: 'The corrected supplier file is a new source revision. Extraction, validation and recalculation run again automatically; the original stays in the history for audit.' }, 'Evidence', 'operator', 'repair', { shipment: 'SHP-034' }),
@@ -53,14 +108,20 @@ const COMPLIANCE = [
 ];
 
 const RESULTS = [
-  { id: 'results', section: 'Results', title: 'What this run delivered.', lead: 'Measured on the imports we just processed.', visual: 'results',
-    note: 'Cost figures are read from the persisted calculations of this run. Effort is an estimate from the stated time model. The pilot data is synthetic; the mechanism is real.' },
-  { id: 'business-case', section: 'Results', title: 'Your business case: cash-positive in the first declaration cycle.',
-    lead: 'Your EUR 40m exposure, the reduction we just measured, and honest costs.', visual: 'business-case',
-    note: 'Three levels: the brief expects 10-15% lower certificate cost; this pilot sample shows about 55% (four of six imports verified, 61% lower per verified euro); the scenario assumes only 20% of default-value exposure gets verified data in year 1, which gives about 12% of total exposure, inside the brief. EUR 4-6m needs roughly 16-25% coverage at the measured reduction; product mix is not yet proven transferable. Costs are estimates: build, platform, operations and a supplier verification programme. Certificates for 2026 imports are bought February to September 2027, so savings settle in that window. Freed team capacity is not counted as cash. Default values are not always higher, and the pilot data is synthetic.' },
-  { id: 'next-level', section: 'Growth', title: 'Now take it further: the same evidence can win business.',
-    lead: 'Competitors on default values pay more CBAM and cannot prove their emissions. We can.', visual: 'next-level',
-    note: 'You asked for lower compliance cost. Once you hold verified emissions per supplier, it becomes a sales asset: low-carbon tenders, Scope 3 programmes and price competition against importers stuck on default values.' },
+  { id: 'results', section: 'Results', title: 'What this run delivered.', lead: 'Measured on the imports we just processed.', visual: 'results', layout: 'chart',
+    adapt: business => resultFigures(business).reference ? { title: 'What the reference run delivered.',
+      lead: `Recorded on ${REFERENCE.recorded} with the same ${REFERENCE.imports} demo imports. Not measured in this session.` } : {},
+    note: `Same portfolio, different evidence: the imports, tonnes, rules and import-quarter prices are identical on both sides; only the verified supplier reports differ. The verified imports cost ${percent(REFERENCE.unitReduction)} less per verified euro in the reference run; imports without reports are unchanged. Cost figures are read from the persisted calculations of this run, or come from the reference run recorded on ${REFERENCE.recorded}, labelled as such, if this session has none. Effort is an estimate from the stated time model, not a measurement. The verifier reports are synthetic fixtures: AI read the files, it did not verify them. The pilot data is synthetic; the mechanism is real.` },
+  { id: 'business-case', section: 'Results', title: 'Your business case, on stated assumptions.',
+    lead: `Your ${EXPOSURE} exposure, the reduction we just measured, and the stated cost estimates.`, visual: 'business-case', layout: 'chart',
+    adapt: business => {
+      const { plan } = planFor(business);
+      return { title: businessCaseTitle(plan), lead: plan.measured ? `Your ${EXPOSURE} exposure, the reduction measured in this session, and the stated cost estimates.`
+        : `Your ${EXPOSURE} exposure, the reduction of the reference run recorded on ${REFERENCE.recorded}, and the stated cost estimates.` };
+    },
+    note: `Talk track at the reference reduction (a measured run changes the numbers on the slide). Three levels: the brief expects ${percent(BUSINESS_CASE.briefRange[0])}-${percent(BUSINESS_CASE.briefRange[1])} lower certificate cost; the pilot sample shows about ${percent(REFERENCE.savingShare)} (${REFERENCE.verified} of ${REFERENCE.imports} imports verified, ${percent(REFERENCE.unitReduction)} lower per verified euro); the plan assumes only ${percent(REFERENCE_PLAN.coverage)} of default-value exposure gets verified data in year 1, which gives ${percent(REFERENCE_PLAN.shareOfExposure, 1)} of exposure, inside the brief. That the reduction transfers to your suppliers is an assumption to validate. Downside: break-even is about ${percent(REFERENCE_PLAN.breakEvenCoverage, 1)} of exposure verified; at ${percent(BUSINESS_CASE.coverage.stress)} the first cycle nets only ${eur(REFERENCE_PLAN.stressNetEUR)}. Be clear who earns the saving: verified supplier data earns it in any option, ${eur(REFERENCE_PLAN.verificationNetEUR)} net of its programme in the first cycle. The platform adds ${eur(REFERENCE_PLAN.platformFirstCycleEUR)} in the first cycle and ${eur(REFERENCE_PLAN.platformRunEUR)} a year after; its own case is effort, control and reuse, not the saving: the gates test effort and control, weeks 9-12 test reuse. Q&A detail: the brief's EUR ${REFERENCE_PLAN.briefSavingEUR.map(value => value / 1e6).join('-')}m needs about ${percent(REFERENCE_PLAN.coverageForBrief[0])}-${percent(REFERENCE_PLAN.coverageForBrief[1])} coverage at this reduction; the pilot portfolio is synthetic and its product mix is not proven to match yours. At ${percent(BUSINESS_CASE.coverage.stress)} the first cycle saves ${eur(REFERENCE_PLAN.stressSavingsEUR, 2)}. Against manual work with an adviser and the same verification programme, the platform alone is not cash-positive in the first cycle: ${eur(REFERENCE_PLAN.platformFirstCycleEUR)} against ${eur(BUSINESS_CASE.capacityFreedEUR)} a year of freed capacity (assumed: a 4-person team at the brief's ${percent(BUSINESS_CASE.briefEffortReduction)} target, not cash) plus adviser fees avoided (to validate). If a pilot gate fails, platform spending stops at ${eur(BUSINESS_CASE.pilotCapEUR)}, proposed as ${TRANCHE}; supplier verification is decided separately. Costs are estimates: build, platform, operations and a supplier verification programme. Certificates for 2026 imports are bought February to September 2027, so first-cycle savings settle in that window, and only if verified 2026 supplier data arrives before the 30 September 2027 surrender; that timing is to validate with suppliers. From 2027 imports, quarterly holdings spread the cash across the year. At ${percent(BUSINESS_CASE.coverage.year2)} coverage the next cycle nets about ${eur(REFERENCE_PLAN.year2NetEUR)} on run costs, assuming the verification programme still costs ${eur(RUN_EUR.verification)} a year at that coverage. Freed team capacity (${eur(BUSINESS_CASE.capacityFreedEUR)} a year) is not counted as cash. Default values are not always higher, and the pilot data is synthetic.` },  { id: 'next-level', section: 'Growth', title: 'Now take it further: the same evidence can win business.',
+    lead: 'Where default values exceed actual emissions, rivals on defaults pay more CBAM per tonne. Verified evidence lets us document ours.', visual: 'next-level',
+    note: 'You asked for lower compliance cost. Once you hold verified emissions per supplier, they can become a sales asset: low-carbon tenders, Scope 3 programmes and price competition against importers on default values, where those defaults are above actual emissions. Whether customers reward it is what the growth phase of the pilot tests.' },
 ];
 
 const GROWTH = [
@@ -70,7 +131,7 @@ const GROWTH = [
   live({ id: 'scan', section: 'Growth', title: 'The agent investigates with our numbers, not its guesses.',
     cue: 'Follow it reading signals, checking supply and evaluating each match.',
     note: 'A real model chooses which tool to call next; deterministic tools calculate CBAM, landed cost and margin. Source text is data, so an instruction hidden in a tender cannot grant authority. If the evaluator rejects a conclusion, show it: the agent corrects course, it never overrides the numbers. Why an agent at all: real signals arrive as unstructured tenders and e-mails that need reading and routing. With these structured synthetic fields a plain enumeration would reach the same shortlist; the pilot measures whether the agent adds value in quality, latency and cost over that baseline.' }, 'Growth', 'commercial', 'scan'),
-  live({ id: 'opportunities', section: 'Growth', title: 'Verified evidence unlocks new revenue.',
+  live({ id: 'opportunities', section: 'Growth', title: 'Verified evidence qualifies new opportunities.',
     cue: 'Compare our cost with a default-value competitor. See what we decline, and why.',
     note: 'Qualified pipeline, not orders and not revenue attributable to AI yet. Each opportunity shows our margin and the same supply and price modelled on default values, a counterpart rather than a market observation. The Scope 3 premium is a condition of this synthetic customer. Declines are explicit: a threshold we cannot meet, a supplier still unverified, a delivery date we cannot hit.' }, 'Growth', 'commercial', 'opportunities'),
   live({ id: 'offer', section: 'Growth', title: 'From opportunity to an evidence-backed offer.',
@@ -79,20 +140,19 @@ const GROWTH = [
   live({ id: 'offer-approval', section: 'Growth', title: 'Finance approves the margin. The offer is ready.',
     cue: 'Approve the offer.',
     note: 'Sofia approves the exact offer version. Changed evidence or supply would make it stale. Sending stays a separate human action outside the demo.' }, 'Growth', 'finance', 'offer-approval'),
-  { id: 'growth-result', section: 'Growth', title: 'Lower cost and new revenue, from one foundation.',
-    lead: 'The evidence you need for compliance is also a sales argument.', visual: 'growth-result',
-    note: 'One foundation now serves two decisions: the declaration that protects margin and the offer that grows the top line. Both use the same evidence, tools and accountable people.' },
+  { id: 'growth-result', section: 'Growth', title: 'Lower cost and a qualified pipeline, from one foundation.',
+    lead: 'The evidence you need for compliance can also be a sales argument.', visual: 'growth-result',
+    note: 'One foundation now serves two decisions: the declaration that protects margin and the offer that could grow the top line. Both use the same evidence, tools and accountable people. The pipeline is qualified, not won; the pilot tests whether customers pay for documented emissions.' },
 ];
 
 const CLOSE = [
-  { id: 'options', section: 'The next decision', title: 'Three ways to meet CBAM. One also grows the business.',
-    lead: 'Compared on cost per tonne, effort, control and what the evidence can do next.', visual: 'options',
-    note: 'Manual process with advisers works for the first declaration, but the effort and the default-value cost stay. Off-the-shelf CBAM reporting is faster to start; assess its fit and whether your evidence can leave it. The trusted foundation costs more to build, keeps evidence and tools under your control and is reusable for growth; prove it in a gated pilot. These are qualitative comparisons, not a vendor evaluation.' },
-  { id: 'decision', section: 'The next decision', title: 'Solve the obligation. Grow the business.',
-    lead: 'Recommendation: a 12-week pilot on your data, with a hard go/no-go gate.', visual: 'decision',
-    note: 'Weeks 1-4: connect real imports and baseline today\'s effort. Weeks 5-8: onboard the top suppliers into verification. Weeks 9-12: run the opportunity radar on real demand, only after the evidence milestone. Measure effort against today, same-portfolio cost against default values, verified coverage, extraction accuracy and cost per declaration. The pilot cap is an estimate to be confirmed with you.' },
+  { id: 'options', section: 'The next decision', title: 'Three ways to meet CBAM, at equal evidence quality.',
+    lead: 'Verified supplier data drives the saving in every option. We recommend the controlled platform, gated by a pilot.', visual: 'options', layout: 'table',
+    note: `Compare the options at equal evidence quality. Verified supplier data, not the software, drives the euro saving, and it needs the same supplier verification programme (${eur(RUN_EUR.verification)} a year in the business case, an estimate) whichever option you choose. Automation is the second, separate value: less effort and fewer keying errors; our time model says about ${percent(REFERENCE_EFFORT.reduction)} less, which the pilot measures. The adaptive agent is the third and least proven value. Recommendation: our own platform, gated by the pilot. Off-the-shelf is the better choice if a vendor trial on your real documents matches the effort reduction, exports evidence and approvals in an open format, and costs less over three years than ${eur(BUSINESS_CASE.oneOffEUR + 3 * PLATFORM_RUN_EUR, 2)} (build plus three years of platform and operations), or if our week-4 gate fails. Q&A detail: the time model gives ${hours(REFERENCE_EFFORT.manualHours)} manual against ${hours(REFERENCE_EFFORT.assistedHours)} assisted on the demo run; it is a model, not a measurement, and the pilot measures today's baseline in weeks 1-4. Off-the-shelf products likely automate part of this too; how much, at what licence and integration cost, and whether evidence and approvals export cleanly is to validate in a vendor trial. This is not a vendor evaluation. The pilot compares the agent with a deterministic baseline before we claim anything. Manual with an adviser remains the fallback for the first declaration.` },
+  { id: 'decision', section: 'The next decision', title: 'A 12-week pilot with hard go/no-go gates.',
+    lead: `Approve up to ${eur(BUSINESS_CASE.pilotCapEUR)} (estimate), proposed as ${TRANCHE}. Sponsor: CFO office.`, visual: 'decision', layout: 'table',
+    note: `Recommendation, not a commitment by the customer. Weeks 1-4: connect real imports and measure today's baseline. Weeks 5-8: onboard the top suppliers into verification. Weeks 9-12: run the opportunity radar on real demand, only after the week-8 gate, and compare it with a deterministic baseline. Each gate has an owner and a fixed consequence; the thresholds are proposals to agree with you. The pilot cap of about ${eur(BUSINESS_CASE.pilotCapEUR)} is an estimate and, as proposed, ${BUSINESS_CASE.pilotInOneOff ? `part of the ${eur(BUSINESS_CASE.oneOffEUR)} one-off build rather than an additional cost: if a gate fails, platform spending stops there` : `in addition to the ${eur(BUSINESS_CASE.oneOffEUR)} one-off build`}. Supplier onboarding (Procurement, with the suppliers' accredited verifiers), legal review of controls and the evidence pack (Compliance and legal counsel) and operations (Operations lead) need named owners before week 1. The cap covers the platform work; supplier verification co-funding is decided separately at the week-8 gate. Q&A detail: ${PILOT_GATES.map(gate => `week ${gate.week}, ${gate.metric.toLowerCase()}: baseline is ${gate.baseline}; proposed threshold: ${gate.threshold.replace(/^A/, 'a')}; owner: ${gate.owner}; if missed: ${gate.missed.toLowerCase()}.`).join(' ')}` },
 ];
-
 export const PRESENTATION_SCENES = Object.freeze([...OPENING, ...COMPLIANCE, ...RESULTS, ...GROWTH, ...TECHNICAL_SCENES, ...CLOSE]
   .map(scene => Object.freeze({ kind: 'narrative', ...scene })));
 
@@ -170,45 +230,62 @@ const control = (label, action, disabled = false, className = '') =>
 const tiles = (entries, className = '') => `<div class="presentation-tiles ${className}">${entries.map(([title, text, detail]) =>
   `<div><strong>${escape(title)}</strong><span>${escape(text)}</span>${detail ? `<small>${escape(detail)}</small>` : ''}</div>`).join('')}</div>`;
 const note = text => `<p class="presentation-qualification">${escape(text)}</p>`;
-const hours = value => `${value < 10 ? value.toFixed(1) : Math.round(value)} h`;
 
 function castVisual(business) {
   const snapshot = business?.snapshot, loaded = snapshot?.shipments?.length ?? 0;
   const state = !snapshot ? '' : loaded ? `Demo data: ${loaded} imports loaded${snapshot.declaration ? `, declaration ${snapshot.declaration.status}` : ''}. Use Start fresh demo below to begin from an empty state.`
     : 'Demo data: empty, ready to start.';
+  // Executive hook: the outcome of the recorded reference run, explicitly labelled and never presented as live.
+  const hook = `<div class="presentation-hook" data-reference="true"><strong>Reference run</strong><span><em>Recorded ${escape(REFERENCE.recorded)}, not live.</em>
+    Same imports, rules and prices: <b>${escape(eur(REFERENCE.baselineEUR, 2))}</b> on default values vs <b>${escape(eur(REFERENCE.achievedEUR, 2))}</b> with ${REFERENCE.verified} of ${REFERENCE.imports} imports verified.
+    The difference is eligible evidence; AI did not verify it and bought nothing.</span></div>`;
   return `<div class="presentation-goal"><strong>Goal</strong><span>2026 annual CBAM declaration: raw supplier files to a filed declaration, on verified data wherever possible.</span></div>
-    <div class="presentation-cast">${PERSONA_ORDER.map(role => {
+    ${hook}<div class="presentation-cast">${PERSONA_ORDER.map(role => {
       const person = PERSONAS[role];
       return `<div class="presentation-person${role === 'commercial' ? ' later' : ''}">${avatar(person)}<div><strong>${escape(person.name)}</strong><em>${escape(person.title)}</em><span>${escape(person.duty)}</span><small>${escape(person.ai)}</small></div></div>`;
     }).join('')}</div>${state ? `<p class="presentation-demo-state">${escape(state)}</p>` : ''}`;
 }
 function resultsVisual(business) {
-  const figures = portfolioFigures(business?.snapshot);
-  if (!figures?.calculated) return tiles([['Not measured yet', 'Run the demo journey to measure cost, coverage and effort on real persisted results.']]);
+  const figures = resultFigures(business);
   const effort = effortEstimate(figures.imports, Math.max(figures.resolved, figures.exceptions));
-  return tiles([
-    [`CBAM cost -${percent(figures.savingShare)}`, `${eur(figures.baselineEUR, 2)} on default values to ${eur(figures.achievedEUR, 2)} with verified data`],
-    ['Verified coverage', `${figures.verified} of ${figures.imports} imports, ${percent(figures.verifiedTonnes / figures.tonnes)} of tonnes`],
-    [`Effort (modelled) about -${percent(effort.reduction)}`, `~${hours(effort.manualHours)} manual to ~${hours(effort.assistedHours)} assisted`, 'Time model, not a measurement'],
-    ['People stay in control', `${figures.resolved} exceptions decided, 2 approvals, ${figures.filed ? 'receipt recorded' : 'filing pending'}`],
-  ], 'four');
+  const list = items => `<ul>${items.map(item => `<li>${escape(item)}</li>`).join('')}</ul>`;
+  const stats = [
+    ['Verified coverage', `${figures.verified} of ${figures.imports} imports, ${percent(figures.verifiedBaselineEUR / figures.baselineEUR)} of default-value exposure`],
+    [`Effort about ${percent(effort.reduction)} lower`, `${hours(effort.manualHours)} manual to ${hours(effort.assistedHours)} assisted. Time model, not a measurement`],
+    ['People decided', `${plural(figures.resolved, 'exception')}, ${plural(figures.approvals, 'approval')}, ${figures.filed ? 'receipt recorded' : 'filing pending'}`],
+  ];
+  return `<div class="presentation-results">${renderEvidenceChart(figures)}<div class="presentation-results-side">
+    <div class="chart-held"><strong>Held constant</strong>${list([`Same ${figures.imports} imports, ${figures.tonnes.toLocaleString('en-GB')} t`, 'Same rules and import-quarter prices'])}
+    <strong>Changed</strong>${list([`${plural(figures.verified, 'verifier report')} attached (synthetic)`])}</div>
+    <dl class="presentation-stats">${stats.map(([title, text]) => `<div><dt>${escape(title)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl></div></div>`;
 }
 function businessCaseVisual(business) {
-  const figures = portfolioFigures(business?.snapshot), plan = businessCase(figures?.unitReduction);
-  const [low, high] = BUSINESS_CASE.briefRange;
-  return tiles([
-    [`${eur(plan.year1SavingsEUR)} lower certificate cost a year`, `${percent(plan.shareOfExposure, 1)} of your EUR 40m exposure (brief: ${percent(low)}-${percent(high)})`,
-      `20% of exposure verified x ${percent(plan.reduction)} lower per verified euro, ${plan.measured ? 'measured in this run' : 'reference pilot run'}`],
-    [`${eur(plan.year1Cost)} in year 1`, `Build ${eur(BUSINESS_CASE.oneOffEUR)}, run ${eur(plan.run)} incl. supplier verification`, 'Estimates'],
-    [plan.cashPositiveInFirstCycle ? 'Cash-positive in the first cycle' : 'Not cash-positive in the first cycle',
-      `Net ${eur(plan.firstCycleNetEUR)} when 2026 certificates are bought (Feb-Sep 2027); ${eur(plan.year2NetEUR)} next cycle`,
-      `Not counted: ${eur(BUSINESS_CASE.capacityFreedEUR)} of freed team capacity`],
-  ]) + note(`Even with only 5% of exposure verified: ${eur(plan.stressSavingsEUR)} a year.`);
+  const { plan, source } = planFor(business);
+  // Who earns it: verified data earns the saving in any option; the platform's own case is effort, control and reuse.
+  const split = `<div class="presentation-split"><strong>Who earns it</strong><span>Verified supplier data earns the saving in any option:
+    ${escape(eur(plan.verificationNetEUR))} net of its programme in the first cycle. The platform adds ${escape(eur(plan.platformFirstCycleEUR))};
+    its case is effort (${escape(eur(BUSINESS_CASE.capacityFreedEUR))} a year, assumed, not cash) and control, tested at the gates, and reuse, tested in weeks 9-12.</span></div>`;
+  return `<div class="presentation-charts">${renderBridgeChart(plan, source)}${renderBreakEvenChart(plan)}</div>${split}`
+    + note(`Savings settle when 2026 certificates are bought, Feb-Sep 2027. If a pilot gate fails, platform spending stops at ${eur(BUSINESS_CASE.pilotCapEUR)}, proposed as ${TRANCHE}; supplier verification is decided separately.`);
+}
+function optionsVisual() {
+  const cell = ([text, basis]) => `<td${basis ? ` data-basis="${basis === 'validate' ? 'validate' : 'source'}"` : ''}>${escape(text)}${basis ? `<small>${escape(basis === 'validate' ? 'to validate' : basis)}</small>` : ''}</td>`;
+  const [aspect, shared] = OPTIONS.shared;
+  return `<table class="presentation-table presentation-options"><thead><tr><th scope="col"><span class="sr-only">Aspect</span></th>${OPTIONS.columns.map((column, index) =>
+    `<th scope="col"${index === 2 ? ' data-recommended="true"' : ''}>${escape(column)}${index === 2 ? '<small>Recommended, gated</small>' : ''}</th>`).join('')}</tr></thead>
+    <tbody><tr class="shared"><th scope="row">${escape(aspect)}</th><td colspan="3">${escape(shared)}</td></tr>
+    ${OPTIONS.rows.map(([name, ...cells]) => `<tr><th scope="row">${escape(name)}</th>${cells.map(cell).join('')}</tr>`).join('')}</tbody></table>`
+    + note('Dashed: a comparative claim not yet evidenced.');
+}
+function decisionVisual() {
+  return `<table class="presentation-table presentation-gates"><thead><tr><th scope="col">Week</th><th scope="col">Gate</th><th scope="col">Proposed threshold</th><th scope="col">Owner</th><th scope="col">If missed</th></tr></thead>
+    <tbody>${PILOT_GATES.map(gate => `<tr><td>${gate.week}</td><th scope="row">${escape(gate.metric)}</th><td>${escape(gate.threshold)}</td><td>${escape(gate.owner)}</td><td>${escape(gate.missed)}</td></tr>`).join('')}</tbody></table>`
+    + note('We need 2026 imports, customs records and the top five suppliers\' evidence. Thresholds are proposals to agree; the growth radar starts only after week 8.');
 }
 function growthResultVisual(business) {
   const figures = portfolioFigures(business?.snapshot), growth = growthFigures(business?.growth?.snapshot);
   return tiles([
-    ['Lower cost', figures?.savingEUR != null ? `${eur(figures.savingEUR, 2)} less CBAM on this run's imports` : 'Verified evidence lowers the certificate bill'],
+    ['Lower cost', figures?.savingEUR != null ? `${eur(figures.savingEUR, 2)} less CBAM on this run's imports` : 'Verified evidence can lower the certificate bill'],
     ['Qualified pipeline', growth ? `${growth.opportunities} opportunities, ${eur(growth.revenueEUR)} revenue, ${eur(growth.marginEUR)} margin` : 'The radar turns verified evidence into qualified opportunities'],
     ['Controlled', growth ? `${growth.approvedOffers} offer approved by Finance; nothing sent automatically` : 'People approve every commitment'],
   ]) + (growth ? note('Pipeline, not booked revenue.') : '');
@@ -216,26 +293,25 @@ function growthResultVisual(business) {
 
 export function renderPresentationScene(scene, business = null) {
   const visuals = {
-    opening: () => tiles([['Protect margin', 'Defensible CBAM numbers'], ['Reduce effort', 'AI prepares, people decide'], ['Enable growth', 'Evidence that wins business']]),
-    economics: () => tiles([['EUR 40m / year', 'CBAM exposure on default values'], ['EUR 4-6m', 'Achievable with verified supplier data'], ['70% less effort', 'Target for declaration work']]) + note('Figures from your brief.'),
-    foundation: () => `<div class="presentation-two-uses"><div>Prepare the declaration</div><div>Win new business</div></div><div class="presentation-shared">Traceable evidence / controlled calculations / accountable people</div>`,
+    opening: () => tiles([['Protect margin', 'Defensible CBAM numbers'], ['Reduce effort', 'AI prepares, people decide'], ['Enable growth', 'Evidence that can win business']]),
+    economics: () => tiles([[`${EXPOSURE} / year`, 'CBAM exposure on default values'], [`EUR ${BUSINESS_CASE.briefRange.map(share => share * BUSINESS_CASE.annualDefaultExposureEUR / 1e6).join('-')}m`, 'Target with verified supplier data'], [`${percent(BUSINESS_CASE.briefEffortReduction)} less effort`, 'Target for declaration work']]) + note('Figures from your brief.'),
+    foundation: () => `<div class="presentation-two-uses"><div>Prepare the declaration</div><div>Compete for new business</div></div><div class="presentation-shared">Traceable evidence / controlled calculations / accountable people</div>`,
     cast: () => castVisual(business),
     results: () => resultsVisual(business),
     'business-case': () => businessCaseVisual(business),
-    'next-level': () => tiles([['Win low-carbon tenders', 'Documented emissions below the threshold'], ['Beat default-value pricing', 'Lower CBAM cost per tonne than the same supply on default values'], ['Earn Scope 3 premiums', 'Where customers reward documented emissions']]),
+    'next-level': () => tiles([['Qualify for low-carbon tenders', 'Where documented emissions are below the threshold'], ['Compete on CBAM cost', 'Lower CBAM per tonne than the same supply on default values, where defaults are higher'], ['Earn Scope 3 premiums', 'Where customers reward documented emissions']]),
     'growth-result': () => growthResultVisual(business),
-    options: () => tiles([['Manual and advisers', 'Works for year one; effort and default-value cost stay', 'Lowest change, highest running cost'],
-      ['Off-the-shelf CBAM reporting', 'Faster reporting; evidence stays in a compliance tool', 'Assess fit and data export'],
-      ['Trusted foundation', 'Verified evidence, controlled AI, reusable for growth', 'Recommended; prove it in a gated pilot']]),
-    decision: () => tiles([['The ask', `Approve a 12-week pilot. Owner: CFO office. Cap about ${eur(BUSINESS_CASE.pilotCapEUR)} (estimate)`],
-      ['What we need', '2026 imports, customs records and the top five suppliers\' evidence'],
-      ['Go / no-go', 'Measured effort and cost per tonne against today; radar after the evidence milestone']]),
+    options: optionsVisual,
+    decision: decisionVisual,
   };
   const render = scene.technical ? () => renderArchitecture(scene.id) : visuals[scene.visual];
   if (!render) throw new Error(`No presentation visual for ${scene.id}`);
+  // Scenes whose claim depends on recorded data adapt their title and lead to it (e.g. a conditional business-case claim).
+  const copy = { title: scene.title, lead: scene.lead, ...(scene.adapt?.(business) ?? {}) };
+  const layout = scene.visual === 'cast' ? ' presentation-cast-scene' : scene.layout ? ` presentation-${scene.layout}-scene` : '';
   return `<div class="story-brand">CARBON HARBOR <span class="demo-label">Synthetic pilot data</span></div>
-    <div class="story-content presentation-content${scene.visual === 'cast' ? ' presentation-cast-scene' : ''}"><div class="eyebrow">${escape(scene.section)}</div>
-    <h1 tabindex="-1" id="presentation-heading">${escape(scene.title)}</h1><p class="story-lead">${escape(scene.lead)}</p>
+    <div class="story-content presentation-content${layout}"><div class="eyebrow">${escape(scene.section)}</div>
+    <h1 tabindex="-1" id="presentation-heading">${escape(copy.title)}</h1><p class="story-lead">${escape(copy.lead)}</p>
     <div class="presentation-visual">${render()}</div></div>`;
 }
 

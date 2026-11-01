@@ -51,3 +51,15 @@ This observation does not establish a universal Graph defect; it invalidates
 our former response-code-only completion rule.
 
 Implementation: `infra/cbam`, `bootstrap.py`, `cleanup.py`, `runtime.py`.
+
+## Current state (2026-10-31)
+
+The decision above remains the design and the Terraform default. Its automatic
+deletion depends on tenant-admin Graph consent, so `enable_automatic_cleanup` makes
+it optional. The current run `harbor-1029` was deployed with it disabled because
+that consent was unavailable: it has no cleanup job, cleanup identity or Graph
+grant, and nothing deletes it automatically. Paid work is still refused after
+`expires_at`; the operator removes the run with the reviewed manual teardown in
+[deployment](../deployment.md). The verified canary and scheduled cleanup described
+above belong to the earlier run `durable-python`, which that cleanup removed after
+its expiry ([verification](../verification.md), historical).

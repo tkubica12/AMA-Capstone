@@ -13,7 +13,9 @@ Card: GC-CBAM-02 | Version: 2.0 | Readiness: Draft - not ready to run
 Type: Build | Mode: bounded repair loop | Owner: Tomas Kubica
 
 Continuation prerequisites: usable Computer Use browser access and owner
-hands-on acceptance remain blocked. Tenant-admin cleanup consent is resolved;
+hands-on acceptance remain blocked. Tenant-admin cleanup consent was resolved for
+the October 20-21 run `durable-python` (run `harbor-1029`, deployed on 29 October,
+has automatic cleanup disabled; see [verification](verification.md));
 the repaired real deletion canary passed with independent group/app/SP absence,
 and the disposable probe was retired. Existing implementation evidence is retained; this status does not
 authorize a new environment or manufacture acceptance.
@@ -233,7 +235,7 @@ retry look new or free. Unavailable billing stays unknown.
 | Original case and interpretation | `inputs\capstone-assignment.txt`; `.agents\skills\azure-master-architect\references\internal\capstone-playbook.md`. |
 | Existing implementation and limits | `docs\cbam\README.md`, `verification.md`, `deployment.md`; backend, UI, fixture and test sources. |
 | Azure target | Subscription `tokubica`, `673af34d-6b28-41dc-bc7b-f507418045e6`; tenant `6ce4f237-667f-43f5-aafd-cbef954adf97`; Sweden Central. Owner explicitly approved this isolated target. |
-| Current run | `durable-python`, group `ch-durable-python-c825cc`; isolated private CLI profile, state and variables. Do not recreate obsolete deployments. |
+| Current run | `durable-python`, group `ch-durable-python-c825cc`; isolated private CLI profile, state and variables. Do not recreate obsolete deployments. (Current when this card was written; removed after its 27 October expiry and superseded by `harbor-1029`, see verification.md.) |
 | Owner decisions | USD 1,500 Azure/model maximum; real Azure implementation; seven days after accepted handoff, then complete automatic deletion. |
 | Current authority and results | `ARCHITECTURE.md`, `deployment.md`, `verification.md`; local acceptance from a previous implementation does not transfer. |
 

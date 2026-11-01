@@ -21,7 +21,7 @@ buy anything; filing and supplier clarification use explicitly simulated adapter
 | Persistence | Azure SQL event streams and folded projections; original files in Blob | Managed scheduler execution history |
 | Recovery | Rebuild projections from business events without external calls | Replay deterministic control flow using recorded activity outcomes |
 | Authority | Accept results, reject stale work, choose next business stage, enforce human gates | Execute only the exact case authorized by the outer process |
-| Retention | Application policy; this disposable demo is removed after seven days | Consumption history is retention-limited, not a regulatory archive |
+| Retention | Application policy; this disposable demo is removed at its expiry (automatic cleanup, or the manual teardown when that is disabled) | Consumption history is retention-limited, not a regulatory archive |
 
 Durable Task uses execution-history/event-sourcing techniques under the hood.
 That removes our need to build a task-execution journal, timer service and replay
@@ -44,7 +44,7 @@ acceptance metadata, not a copy of every Durable activity event.
 | Business transport | Result notifications and mock filing commands | One Service Bus Standard queue, `business` |
 | Managed execution | Durable dispatch, history, timers, replay and instance identities | Durable Task Scheduler Consumption |
 | Model/OCR | Structured extraction and adaptive tool selection; no financial authority | Pinned Foundry deployment; Document Intelligence prebuilt read |
-| Bootstrap / cleanup | Schema and contained-user grants / expiry-gated owned-resource removal | Separate Container Apps jobs and managed identities |
+| Bootstrap / cleanup | Schema and contained-user grants / expiry-gated owned-resource removal | Separate Container Apps jobs and managed identities; the cleanup job exists only with `enable_automatic_cleanup` (disabled for the current run, see below) |
 | Ledger audit | Verify historical external checkpoints, generate/export/read back a new native SQL digest | Hourly Container Apps job; separate audit identity and private `ledger-digests` container, no locked retention |
 
 SQL and Blob are private. Scheduler, Service Bus and AI endpoints are publicly
@@ -302,7 +302,7 @@ are each bounded at five attempts. Dead outbox redrive requires an authenticated
 scoped operator, a recorded repair reason and the original payload/instance ID.
 It cannot clear a paid-call unknown or replace a scheduler instance.
 
-The scheduled cleanup runs every 15 minutes, does nothing before expiry, then
+With `enable_automatic_cleanup` (the default), the scheduled cleanup runs every 15 minutes, does nothing before expiry, then
 checks exact resource IDs, run/expiry tags and Entra ownership. It deletes the
 owned application first, allows its home-service-principal deletion cascade,
 and independently verifies both active objects return 404 before requesting
@@ -310,7 +310,16 @@ resource-group deletion. A 204 alone is insufficient: if removal fails or an
 object remains visible, the cleanup identity/job remains available to retry.
 Graph `Application.ReadWrite.OwnedBy` needs tenant-admin consent; Azure resource
 group ownership alone is insufficient. Actual probe deletion, not tags or a
-configured cron, is required evidence.
+configured cron, is required evidence. That path was proven on the earlier run
+`durable-python`, which its cleanup removed after expiry (historical evidence in
+[verification](docs/cbam/verification.md)).
+
+Current state: run `harbor-1029` was deployed with `enable_automatic_cleanup=false`
+because tenant-admin consent was unavailable. It has no cleanup job, identity or
+Graph grant, so nothing deletes it automatically. Its expiry tag is
+2026-11-30T18:00:00Z ([verification](docs/cbam/verification.md)). The application
+still refuses paid work after `expires_at`, and the operator removes the run with the
+reviewed manual teardown in [deployment](docs/cbam/deployment.md).
 
 The owner authorized at most USD 1,500 and seven days of demo availability after
 verified handoff. Azure budget notifications are delayed native-currency alerts,
@@ -356,7 +365,7 @@ the local verification evidence, not inferred from a pricing calculator.
 | Cross-importer access or stale approval | Exact Entra tenant/audience/delegated scope, object/importer allowlists, revision/digest checks and atomic paid admission | The pilot owner spans roles; this is not independent human segregation |
 | Duplicate or uncertain external effect | Paid ledger, inbox/outbox, stable workflow/effect IDs, retained raw responses and explicit unknown outcomes | A provider can finish an authorized in-flight call after cancellation; unknown outcomes may require manual investigation |
 | Data exposure or evidence loss | Private SQL/Blob, managed identities, minimal SQL grants and source/history retention | Other service endpoints are authenticated public endpoints; no legal WORM archive, multi-region recovery or production HA is claimed |
-| Unexpected consumption or orphaned resources | Replica/document/agent/paid-call bounds, expiry checks, budget alerts and exact-owned scheduled cleanup; tenant-admin consent and actual canary deletion verified | Alerts are delayed, static requests/other services still cost money; accepted seven-day expiry and independent post-expiry absence/billing remain separate gates |
+| Unexpected consumption or orphaned resources | Replica/document/agent/paid-call bounds, expiry checks, budget alerts; exact-owned scheduled cleanup when tenant-admin consent exists (canary deletion verified on the earlier run). The current run has no automatic cleanup and relies on the manual teardown by expiry | Alerts are delayed, static requests/other services still cost money; a missed manual teardown leaves the current run running after expiry; independent post-expiry absence/billing remains a separate gate |
 
 ## Decisions and evidence
 

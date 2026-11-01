@@ -1,6 +1,7 @@
 # Carbon Harbor: presentation story
 
-Revision 2026-10-29. This file is the durable source of truth for the Present
+Revision 2026-10-31 (candidate on a worktree branch, see "Results and business case",
+"Close" and "Executive hook"). This file is the durable source of truth for the Present
 mode built into Carbon Harbor (`apps\carbon-harbor\src\presentation.mjs`). Continue
 here after compaction. The opening argument approved on 2026-10-16 is kept; the
 demo, results, growth and motion were reworked on the owner's direction below.
@@ -35,9 +36,9 @@ The architecture chapter is unchanged and will be tuned jointly with the owner.
 | Results | `results`, `business-case` | 3-4 min |
 | Growth | `next-level`, `radar`, `scan`, `opportunities`, `offer`, `offer-approval`, `growth-result` | 7-8 min |
 | Architecture | 10 technical scenes | 8-10 min, expandable in Q&A |
-| Close | `proof`, `decision` | 2 min |
+| Close | `options`, `decision` | 2-3 min |
 
-Total about 36-44 minutes, leaving at least 15 minutes for questions.
+Total about 36-45 minutes, leaving at least 15 minutes for questions.
 
 ## Demo script
 
@@ -48,7 +49,7 @@ Azure, Entra assigns roles; the presentation cannot grant any.
 
 | Scene | Person | Presenter action | What the audience sees | Value shown |
 |---|---|---|---|---|
-| `cast` | - | Explain the goal and introduce the four people | Goal strip and four role cards | Each role has only the authority it needs |
+| `cast` | - | Explain the goal, state the reference-run outcome, introduce the four people | Goal strip, a **Reference run** strip (recorded 29 Oct 2026, not live: EUR 2.78m on default values vs EUR 1.26m with 4 of 6 imports verified) and four role cards | The "so what" lands before the live demo; each role has only the authority it needs |
 | `arrive` | Mariana | **Load the six demo imports** | Imports appear; AI (Document Intelligence + Foundry) reads supplier files; five calculate, SHP-034 stops | Files read and anchored automatically; hours of retyping avoided (estimate) |
 | `gap` | Mariana | **Request missing value from supplier** | Retained supplier file with line anchors; the indirect-emissions line is absent; nothing is calculated or defaulted | A gap is caught, not guessed |
 | `repair` | Mariana | **Upload corrected file (prepared: SHP-034-clean.xlsx)** | New source revision extracted with cell anchors | One upload reruns extraction, validation and calculation |
@@ -58,14 +59,27 @@ Azure, Entra assigns roles; the presentation cannot grant any.
 | `funding` | Sofia | **Switch to Sofia**, **Approve funding / finance** | Funding need and purchase window | Funding EUR 1.52m below the default-value case |
 | `sign` | Miguel | **Switch to Miguel**, **Approve exact draft / declarant** | Hash-bound declarant approval | Any later change voids the signature |
 | `file` | Miguel | **File to mock registry**, **Export evidence pack**, **Close** | Simulated receipt and evidence pack | Audit-ready pack in one export |
-| `radar` | Ines | **Switch to Inês**, **Load market signals**, **Start AI opportunity scan** | Eight Iberian signals as beacons on the map; supply options inherit verified status from compliance | Compliance evidence becomes a sales asset |
+| `radar` | Ines | **Switch to Inês**, **Load market signals**, **Start AI opportunity scan** | Eight Iberian signals as beacons on the map; supply options inherit verified status from compliance | Compliance evidence can become a sales asset |
 | `scan` | Ines | Watch | Live tool calls: list, read (one hostile tender flagged), evaluate, record missing fact, conclude | The model chooses; tools own every euro |
-| `opportunities` | Ines | Explain | Four opportunities, about EUR 6.0m revenue and EUR 0.9m margin; two of them lose money on default values; three declines and one needs-facts with reasons | Verified evidence unlocks revenue |
+| `opportunities` | Ines | Explain | Four opportunities, about EUR 6.0m revenue and EUR 0.9m margin; two of them lose money on default values; three declines and one needs-facts with reasons | Verified evidence qualifies opportunities (pipeline, not revenue) |
 | `offer` | Ines | **Prepare offer**, **Submit to Finance** | Offer with price, volume and embedded-emissions statement | Evidence-backed offer in one step |
 | `offer-approval` | Sofia | **Switch to Sofia**, **Approve offer** | Approved, ready to send; nothing sent | Finance owns the margin |
 
 Live state drives the guide: it reads persisted results and never clicks, uploads,
 approves or starts a model on the presenter's behalf.
+
+### Executive hook (candidate, 2026-10-31, owner to confirm)
+
+The rubric asks the demo to land its "so what" within two minutes. `cast` therefore
+states the outcome right after the goal and before the people: a strip labelled
+**Reference run**, "Recorded 29 Oct 2026, not live", with the same six imports
+costing EUR 2.78m on default values and EUR 1.26m with 4 of 6 imports verified, and
+"The difference is eligible evidence; AI did not verify it and bought nothing."
+The figures come from `REFERENCE_RUN` in `presentation-figures.mjs`. The owner
+decision stands: goal and people first, then the live demo starts as Mariana; the
+reference outcome is part of the goal statement, never shown as a live result. If
+the owner prefers the earlier intro, remove the strip in `castVisual`, the reference
+sentences in the `cast` note and the cast-hook test in `presentation.test.mjs`.
 
 ### Fresh start (2026-10-30)
 
@@ -129,38 +143,88 @@ hold durable work or the filing receipt until `clear`. A fresh start clears them
 
 ## Results and business case
 
-`results` reads this run's persisted calculations: default-value baseline,
-achieved exposure, verified coverage, and the people's decisions. Effort is an
-estimate from the stated time model in `presentation-figures.mjs` (manual 80
-minutes per import, 30 per exception, 8 hours for the declaration; assisted 13,
-20 and 60), not an observed timing.
+Revision 2026-10-31 (candidate). Every number on both slides is computed in
+`presentation-figures.mjs`; the charts are inline SVG (`presentation-charts.mjs`)
+authored in pixels of the 1920x1080 slide canvas and scaled with the slide.
 
-`business-case` uses:
+`results` shows **Same portfolio, different evidence**: one bar on default values,
+one with verified supplier data, each split into the imports with verifier reports
+and the imports without (identical in both bars). Held constant: imports, tonnes,
+rules and import-quarter prices; changed: the attached verifier reports. Beside it:
+verified coverage (imports and share of default-value exposure: 4 of 6, 89% in the
+reference run), effort and the people's decisions. It reads this session's
+persisted calculations. If the session has none it shows the **reference run**
+(recorded 29 Oct 2026: the six demo imports, four verified), labelled "Reference
+run, recorded 29 Oct 2026. Not this session" with the title "What the reference run
+delivered.", never as live. `REFERENCE_RUN` stores the per-import exposures; they
+equal the backend's independent Decimal oracle (`fixtures.py`): EUR 2,780,643.20 on
+default values, EUR 1,262,214.01 with verified data (55% lower in total, 61.3% lower
+per verified euro). Effort is an estimate from the stated time model (manual 80
+minutes per import, 30 per exception, 8 hours for the declaration; assisted 13, 20
+and 60), not an observed timing: about 80% lower on the demo run.
+
+`business-case` shows two charts:
+
+- **From the pilot to your business case**: EUR 40m exposure (brief) x 20% of it
+  verified in year 1 (assumption) x 61% lower per verified euro (synthetic result:
+  measured in this session, otherwise the reference run) = EUR 4.9m a year, 12.3% of
+  exposure, inside the brief's 10-15% (EUR 4-6m). That the reduction transfers to the
+  customer's suppliers is marked **to validate**.
+- **Downside: what if fewer suppliers verify?** First-cycle saving against the
+  first-cycle cost of EUR 1.08m (build EUR 650k + one year's run EUR 430k). Break-even
+  at 4.4% of default-value exposure verified; at 5% the first cycle saves EUR 1.23m
+  and nets only EUR 145k; at the planned 20% it nets EUR 3.8m.
+
+Below the charts a **Who earns it** strip separates the two investments: verified
+supplier data earns the saving in any option (EUR 4.7m in the first cycle net of the
+EUR 250k verification programme); the platform adds EUR 830k in the first cycle (build
+plus a year of platform and operations) and EUR 180k a year after, and its own case is
+effort (EUR 210k a year of freed capacity, assumed, not cash) and control, tested at the
+pilot gates, and reuse, tested in weeks 9-12. The lead names "the stated cost estimates", not every cost: internal
+staff time, adviser fees during the transition and ongoing legal review are not modelled.
+
+The title is computed from the same figures: "Cash-positive in the first declaration
+cycle, if 20% of exposure is verified." only when first-cycle savings exceed
+first-cycle cost, otherwise "Not cash-positive in the first declaration cycle at this
+reduction." A measured zero or negative reduction is shown as measured, never
+replaced by the reference. The scene picker shows the neutral "Your business case,
+on stated assumptions."
 
 | Input | Value | Basis |
 |---|---|---|
 | Annual CBAM exposure on default values | EUR 40m | Brief |
-| Share of volume with verified data, year 1 / year 2 | 20% / 40% | Assumption: largest suppliers first |
-| Reduction per verified tonne | measured live (about 61% on the pilot portfolio) | Synthetic pilot calculation; reference value used when no run exists |
-| Effort saving | EUR 210k per year | Assumption: 70% target on a 4-person team |
+| Expected reduction | 10-15% of exposure (EUR 4-6m) | Brief |
+| Share of default-value exposure covered by verified data: year 1 / year 2 / stress | 20% / 40% / 5% | Assumption: largest suppliers first |
+| Reduction per verified euro | measured live; otherwise 61.3% from the reference run | Synthetic pilot calculation |
+| Freed team capacity | EUR 210k per year, not counted as cash | Assumption: 70% target on a 4-person team |
 | Build and roll-out | EUR 650k one-off | Assumption: about 6 months, 4-5 people incl. integration, security, domain and legal review |
+| Pilot cap | about EUR 200k of platform work, proposed as the first tranche of the EUR 650k, not additional; supplier verification co-funding decided separately at week 8 | Estimate; owner to confirm |
 | Platform and AI | EUR 60k per year | Assumption scaled from pilot unit costs |
 | Support and operations | EUR 120k per year | Assumption |
-| Supplier verification programme | EUR 250k per year | Assumption: co-funding about 10 installations |
+| Supplier verification programme | EUR 250k per year | Assumption: co-funding about 10 installations; needed in every option |
 
-Result with the measured reduction: about EUR 4.9m saving in year 1 (inside the
-brief's EUR 4-6m), EUR 1.1m year-1 cost, payback in about 3 months, year-2 net
-about EUR 9.6m; even 5% verified volume yields about EUR 1.2m per year.
-Spoken caveats: certificates for 2026 imports are bought from February 2027 and
-surrendered by 30 September 2027, so cash savings arrive then; default values are
-not always higher; the pilot portfolio is synthetic.
+Result at the reference reduction: EUR 4.9m lower certificate cost in the first
+cycle (12.3% of exposure), EUR 1.08m first-cycle cost, net about EUR 3.8m. No payback
+period is claimed. Cash: certificates for 2026 imports are bought from February 2027
+and surrendered by 30 September 2027, so first-cycle savings settle in that window,
+and only if verified 2026 supplier data arrives in time (to validate with suppliers).
+From 2027 imports, quarterly holdings spread the cash across the year. The next cycle
+at 40% coverage nets about EUR 9.4m on run costs only, assuming the verification
+programme still costs EUR 250k a year at that coverage. The brief's EUR 4-6m needs about
+16-24% coverage at this reduction. If a pilot gate fails, platform spending stops at the pilot
+cap. Against manual work with an adviser and the same verification programme, the
+platform is not cash-positive in the first cycle on its own (EUR 830k against EUR 210k
+a year of freed capacity, plus adviser fees avoided, to validate); the business-case
+notes carry this sentence for Q&A. Spoken caveats: default values are not always higher; the pilot portfolio is
+synthetic and its product mix is not proven to match the customer's.
 
 ## Growth story
 
-You asked for lower compliance cost. Verified emissions per supplier are also a
+You asked for lower compliance cost. Verified emissions per supplier can also be a
 commercial advantage: low-carbon tenders with intensity thresholds, Scope 3
 programmes that pay a premium for documented data, and price competition against
-importers stuck on default values (higher CBAM cost per tonne).
+importers on default values where those defaults exceed actual emissions (higher
+CBAM cost per tonne). The growth phase of the pilot tests whether customers reward it.
 
 The Opportunity radar (`apps\cbam-backend\carbon_harbor\growth.py`) is a bounded
 agent on the same durable runtime as the order investigation. The model chooses
@@ -503,16 +567,48 @@ Repository evidence governs what this application actually implements.
 
 ## Close
 
-`proof`: what a customer pilot measures (effort, cost per tonne, verified
-coverage, won margin; extraction accuracy, control tests, recoveries; cost per
-declaration and per investigation). `decision`: a 12-week pilot (weeks 1-4 real
-imports and baseline, 5-8 top suppliers into verification, 9-12 radar on real
-demand). Recommendation, not a commitment by the customer.
+Revision 2026-10-31 (candidate; thresholds, owners and the pilot tranche need the
+owner's decision). Both scene notes start with the spoken talk track (about 2-3
+minutes together) and end with "Q&A detail" that is not read out.
+
+`options` compares three ways to meet CBAM **at equal evidence quality**: manual
+with an adviser, an off-the-shelf CBAM product with integration, and the own
+controlled platform (recommended, gated). Verified supplier data is the same lever
+in all three: the euro saving needs the supplier verification programme (EUR 250k a
+year in the business case), not a tool. The table therefore separates three values:
+supplier verification (shared row), automation (effort: about 80% lower by the time
+model, measured in the pilot) and the adaptive agent (built; incremental value not
+yet proven). Every comparative claim without evidence is marked **to validate**
+(dashed cell); this is not a vendor evaluation. Talk track: off-the-shelf is the
+better recommendation if a vendor trial on real documents matches the effort
+reduction, exports evidence and approvals in an open format and costs less over
+three years than EUR 1.19m (build plus three years of platform and operations), or
+if our week-4 gate fails. Manual with an adviser remains the first-declaration fallback.
+
+`decision`: "A 12-week pilot with hard go/no-go gates." Approve up to
+about EUR 200k (estimate) of platform work, proposed as the first tranche of the EUR
+650k build rather than an additional cost; supplier verification co-funding is decided
+separately at the week-8 gate; sponsor CFO office. Weeks 1-4 real imports and baseline,
+5-8 top suppliers into verification, 9-12 the radar on real demand, only after the
+week-8 gate and compared with a deterministic baseline. Gates (`PILOT_GATES` in
+`presentation.mjs`; thresholds are proposals to agree):
+
+| Week | Gate | Baseline (how measured) | Proposed threshold | Owner | If missed |
+|---|---|---|---|---|---|
+| 4 | Critical-field extraction | Today's keying error rate, double-entry sample of real supplier files, weeks 1-2 | At least 98% of critical fields correct and no worse than today; no silent error | Operations lead | Keep manual entry; stop automation |
+| 4 | Human effort, incl. exceptions | Time study of today's process, weeks 1-2: hours per import, exception, declaration | At least 50% below today's measured hours (the brief targets 70% at scale) | Operations lead | Re-scope, or trial an off-the-shelf product |
+| 8 | Verified coverage committed | Assumed 0% today (brief: EUR 40m on default values), confirmed in weeks 1-4 | At least 10% of default-value exposure (break-even 4.4%) | Procurement, supplier onboarding with accredited verifiers | No build tranche; the supplier programme can continue alone |
+| 10 | Control tests and evidence pack | Written control list: missing evidence stops, no silent default, changed inputs void approvals, no blind retry of unknown paid outcomes, separate Finance and Declarant people, reproducible evidence pack | All pass; legal accepts the evidence pack | Compliance and legal counsel | No filing use; fix or stop |
+| 12 | Unit cost at your volume | Measured Azure and model cost per import and per declaration, scaled to annual volume | Platform and AI at most EUR 60k a year | IT platform owner | Re-plan, or buy instead |
+
+Recommendation, not a commitment by the customer.
 
 ## Evidence rules
 
 - Keep assignment economics, synthetic calculated outcomes and real customer
   results separate. The business case is an estimate on stated assumptions.
+- The reference run is recorded data, always labelled "Reference run" with its date
+  and never presented as this session's live result.
 - The radar and order investigation use real model calls on synthetic data. They
   never invent prices, verification, win probability or willingness to pay.
 - Verifier reports and registry filing are simulated; extraction is not accredited
