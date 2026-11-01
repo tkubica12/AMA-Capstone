@@ -222,7 +222,7 @@ def extraction_request(lines: list[dict]) -> dict:
                 "label exists: Indirect is not Precursor indirect and not Direct. Never copy a value from "
                 "another line and never fill a gap from context. "
                 "Anchor must be ONLY the bare supplied ID of the line that declares the label. "
-                "Value is the exact complete text after the colon, without the label.",
+                "Value is the exact text after the colon with surrounding spaces removed, without the label.",
             },
             {"role": "user", "content": f"Names and labels: {LABELS}\nSOURCE:\n{content}"},
         ],
@@ -285,6 +285,9 @@ def validate_extraction(
         matches = declaring(lines, LABELS[name])
         require(len(matches) <= 1, "AMBIGUOUS_FIELD", f"More than one source line declares {name}.")
         value, anchor = field["value"], field["anchor"]
+        if isinstance(value, str):
+            # Surrounding whitespace is layout, not a fact; the content must still match the source exactly.
+            value = value.strip()
         if not matches and (value is not None or anchor is not None):
             # No source line declares this label, so whatever was returned is not evidence. The field is absent
             # exactly as if it had been returned as null: a critical field becomes the same MISSING_FIELD gap,
@@ -373,7 +376,7 @@ def validate_extraction(
         },
         "modelIdentity": (model or {}).get("model"),
         "requestId": (model or {}).get("id"),
-        "promptVersion": "evidence-fields-v4",
+        "promptVersion": "evidence-fields-v5",
         "qualification": "Technical extraction, not accredited verification.",
         "verification": None,
     }

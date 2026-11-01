@@ -123,7 +123,7 @@ def test_extraction_requests_use_the_family_semantics_and_reject_another_model(t
     assert sent[0]["max_completion_tokens"] == 1800 and sent[0]["reasoning_effort"] == "none"
     assert "max_tokens" not in sent[0] and "temperature" not in sent[0]
     evidence = harness.store.read(SCOPE, "shipment/SHP-026")["evidence"]
-    assert evidence["modelIdentity"] == LUNA and evidence["promptVersion"] == "evidence-fields-v4"
+    assert evidence["modelIdentity"] == LUNA and evidence["promptVersion"] == "evidence-fields-v5"
     assert evidence["extractor"] == "Local PDF text layer (no OCR) + Foundry"
     other = foundry(Harness(tmp_path / "other"), model([], identity="gpt-5.6-luna-2026-07-09"))
     other.ingest(fixture(0))
@@ -204,3 +204,21 @@ def test_an_invented_absent_value_is_the_same_evidence_gap_as_a_missing_value(tm
     state = harness.store.read(SCOPE, "shipment/SHP-034")
     assert state["status"] == "Ready" and state["evidence"]["facts"] == item["facts"]
     assert state["evidence"]["discardedWithoutSource"] == []
+
+
+def test_surrounding_whitespace_is_layout_but_content_must_match_exactly():
+    item = fixture(0)
+    opened = {**pdf_lines(render_document(item["shipment"], item["facts"])), "reader": "pdf-text"}
+    document = {"digest": "unit", "type": "pdf"}
+    padded = [
+        {**field, "value": f" {field['value']} " if field["value"] is not None else None}
+        for field in local_fields(opened["lines"])
+    ]
+    evidence = validate_extraction(document, item["shipment"], opened, padded, mode="local")
+    assert evidence["facts"] == item["facts"]
+    assert all(field["value"] == field["value"].strip() for field in evidence["fields"] if field["value"])
+    altered = deepcopy(padded)
+    next(field for field in altered if field["name"] == "direct")["value"] = " 0.75 "
+    rejected(
+        "UNSOURCED_FIELD", validate_extraction, document, item["shipment"], opened, altered, mode="local"
+    )
