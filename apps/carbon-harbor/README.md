@@ -52,7 +52,12 @@ and return where the coastline allows, and occasional local animals (procedural
 skinned 3D, baked at build time into `data\animals.bin`) walking past a port.
 **Pause 3D**, global **Reduce motion** and the system preference freeze movement;
 hidden tabs suspend rendering; `cityFramework.capture` holds ambient life at rest. Growth scenes add illustrative demand beacons and
-supply arcs. It is illustrative geometry, not live tracking. Presenter-only notes
+supply arcs. It is illustrative geometry, not live tracking. Two data storytelling layers read only
+persisted read-backs: CBAM exposure stacks per import at its destination port (one block per EUR 100k;
+amber default values, teal verified with a frame at the default-value height, an open frame for a
+missing value) from `arrive` to `business-case`, and radar beacons that follow the agent's recorded
+tool calls with a small probe, a hidden-instruction-ignored shield and short decline tags. Details:
+`docs\cbam\presentation-story.md` (Data storytelling layers). Presenter-only notes
 are not rendered. Presentation terrain uses
 a small raster depth bias against shoreline flicker, without moving land, water or
 vessel geometry. The shadow projection stays fixed for each scene instead of
@@ -85,7 +90,7 @@ and limitations. Regenerate matching SVG and editable Excalidraw files in
 `docs\cbam\diagrams` with `node apps\carbon-harbor\scripts\presentation-diagrams.mjs`.
 
 Focused presentation checks use the existing Node runner:
-`node --test apps\carbon-harbor\tests\presentation.test.mjs apps\carbon-harbor\tests\ambient.test.mjs apps\carbon-harbor\tests\animals.test.mjs apps\carbon-harbor\tests\business.test.mjs apps\carbon-harbor\tests\model.test.mjs`.
+`node --test apps\carbon-harbor\tests\presentation.test.mjs apps\carbon-harbor\tests\ambient.test.mjs apps\carbon-harbor\tests\animals.test.mjs apps\carbon-harbor\tests\business.test.mjs apps\carbon-harbor\tests\model.test.mjs apps\carbon-harbor\tests\story-data.test.mjs`.
 The browser check is
 `node apps\carbon-harbor\scripts\presentation-check.mjs "<absolute fixture root>" "<new absolute output directory>" "<absolute isolated presentation-* runtime>"`.
 Stage only a copy of the freshly built `apps\cbam-backend\public` folder under

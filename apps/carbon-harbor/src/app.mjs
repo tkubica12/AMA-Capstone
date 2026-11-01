@@ -9,6 +9,7 @@ import { MiniatureViews } from './miniatures.mjs';
 import terrainDetailSource from './terrain-detail.json' with { type: 'json' };
 import { Business } from './business.mjs';
 import { PresentationSession, presentationReport, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop, slideScale } from './presentation.mjs';
+import { evidenceStacks, EVIDENCE_SCENES, EVIDENCE_LABELS, STACK } from './story-data.mjs';
 
 // Optional illustrative terrain detail; the atlas keeps its legacy surface if it is unavailable.
 async function loadTerrainDetail() {
@@ -46,6 +47,7 @@ const inputLog = [], intents = [];
 const renderedMarkup = new WeakMap();
 let state, scene, scenarios, world, miniatures, savedWork = null, savedStory = null, notificationTimer, disposed = false;
 let business, presentation, presentationTarget, presentationMotionPaused = false, lastPresentationTarget = null, lastPresentationElement = null, restartGuide = false;
+let evidence = [], spatialCallbacks;
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const storyDesktop = matchMedia('(min-width:1200px)');
 const listeners = [];
@@ -109,6 +111,69 @@ function fullyVisible(element) {
   return true;
 }
 function presentationResult() { return presentationReport(presentation.scene, business, state, WORKSPACES); }
+// Compact key for the data layers, appended to the 3D caption only when a layer is on screen (classes, not inline styles: CSP).
+const RADAR_LEGEND = { signal: 'market signal', read: 'read by agent', checking: 'being evaluated', opportunity: 'opportunity', declined: 'declined', needs: 'needs facts' };
+function storyLegend(evidenceShown, radar, stacks = []) {
+  const swatch = (key, label) => `<span><i class="swatch-${key}"></i>${escape(label)}</span>`;
+  if (evidenceShown) {
+    // Only the encodings actually on the map.
+    const statuses = new Set(stacks.map(stack => stack.status)), outline = stacks.some(stack => stack.status === 'verified' && stack.defaultEUR > stack.exposureEUR);
+    return `<span class="story-legend evidence">${statuses.has('default') ? swatch('default', EVIDENCE_LABELS.default) : ''}${statuses.has('verified') ? swatch('verified', EVIDENCE_LABELS.verified) : ''}${outline ? swatch('outline', 'outline = before verification') : ''}${statuses.has('missing') ? swatch('missing', `? ${EVIDENCE_LABELS.missing}`) : ''}<strong>1 block = EUR ${STACK.blockEUR / 1000}k CBAM</strong></span>`;
+  }
+  if (!radar?.beacons?.length) return '';
+  const states = new Set(radar.beacons.map(beacon => beacon.status));
+  if (radar.running) for (const key of ['signal', 'read', 'checking']) states.add(key);
+  return `<span class="story-legend radar">${radar.running ? swatch('agent', 'AI agent') : ''}${Object.keys(RADAR_LEGEND).filter(key => states.has(key)).map(key => swatch(key, RADAR_LEGEND[key])).join('')}${radar.beacons.some(beacon => beacon.hostile) ? swatch('hostile', 'hidden instruction ignored') : ''}<strong>taller = more tonnes</strong></span>`;
+}
+// Places the short data tags of the 3D storytelling layers beside their anchors, never over panels or slides.
+function placeStoryTags(tags) {
+  const container = $('#story-tags'), rect = container?.getBoundingClientRect();
+  if (!container || !rect.width || !rect.height) return;
+  const leaders = $('#story-tag-leaders'); leaders.replaceChildren();
+  const local = box => ({ left: box.left - rect.left, right: box.right - rect.left, top: box.top - rect.top, bottom: box.bottom - rect.top });
+  const covers = spatialCallbacks.coverRects().map(local);
+  // Narrative slides keep only the evidence totals; radar reason tags belong to the live growth scenes.
+  if (document.body.classList.contains('presentation-mode')) tags = tags.filter(tag => !tag.id.startsWith('radar-') || tag.kind === 'anchor');
+  const obstacles = [...covers, ...[...document.querySelectorAll('#map-labels .port-label:not([hidden])')].filter(item => item.getClientRects().length).map(item => local(item.getBoundingClientRect()))];
+  const existing = new Map([...container.querySelectorAll('.story-tag')].map(item => [item.dataset.tag, item]));
+  const viewport = { width: rect.width, height: rect.height }, used = new Set();
+  let evidenceShown = false, radarShown = false;
+  for (const tag of tags) {
+    const anchor = { x: tag.x - rect.left, y: tag.y - rect.top };
+    // Tags need open 3D around their anchor: none squeezed into a thin strip between product panels.
+    const free = (axis, sign) => {
+      const [along, across, low, high, size] = axis === 'y' ? ['y', 'x', 'top', 'bottom', rect.height] : ['x', 'y', 'left', 'right', rect.width];
+      const [acrossLow, acrossHigh] = axis === 'y' ? ['left', 'right'] : ['top', 'bottom'];
+      let distance = sign < 0 ? anchor[along] : size - anchor[along];
+      for (const cover of covers) if (anchor[across] >= cover[acrossLow] && anchor[across] <= cover[acrossHigh]) {
+        if (sign < 0 && cover[high] <= anchor[along]) distance = Math.min(distance, anchor[along] - cover[high]);
+        if (sign > 0 && cover[low] >= anchor[along]) distance = Math.min(distance, cover[low] - anchor[along]);
+      }
+      return distance;
+    };
+    const open = free('y', -1) + free('y', 1) >= 150 && free('x', -1) + free('x', 1) >= 220;
+    const inside = tag.visible && open && anchor.x > 8 && anchor.y > 8 && anchor.x < rect.width - 8 && anchor.y < rect.height - 8
+      && !covers.some(cover => anchor.x >= cover.left - 8 && anchor.x <= cover.right + 8 && anchor.y >= cover.top - 8 && anchor.y <= cover.bottom + 8);
+    if (tag.kind === 'anchor') { radarShown ||= tag.visible && !covers.some(cover => anchor.x >= cover.left && anchor.x <= cover.right && anchor.y >= cover.top && anchor.y <= cover.bottom) && anchor.x > 0 && anchor.x < rect.width; continue; }
+    if (inside && tag.id.startsWith('evidence-')) evidenceShown = true;
+    let item = existing.get(tag.id);
+    if (!inside) { if (item) item.hidden = true; continue; }
+    if (!item) { item = document.createElement('span'); item.className = 'story-tag'; item.dataset.tag = tag.id; container.append(item); }
+    if (item.textContent !== tag.text) item.textContent = tag.text;
+    item.dataset.kind = tag.kind; item.hidden = false;
+    const placement = placeBadge([anchor], { width: item.offsetWidth, height: item.offsetHeight }, obstacles, viewport, 110);
+    if (!placement) { item.hidden = true; continue; }
+    used.add(tag.id); obstacles.push(placement);
+    item.style.left = `${placement.left}px`; item.style.top = `${placement.top}px`;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', anchor.x); line.setAttribute('y1', anchor.y); line.setAttribute('x2', placement.end.x); line.setAttribute('y2', placement.end.y);
+    line.dataset.kind = tag.kind; leaders.append(line);
+  }
+  for (const [id, item] of existing) if (!used.has(id)) { if (tags.some(tag => tag.id === id)) item.hidden = true; else item.remove(); }
+  // Each key is shown only while its layer is actually on screen.
+  $('#presentation-backdrop-caption').classList.toggle('evidence-off', !evidenceShown);
+  $('#presentation-backdrop-caption').classList.toggle('radar-off', !radarShown);
+}
 function markPresentationTarget() {
   clearPresentationTarget();
   if (!presentation?.active || presentation.scene.kind !== 'live') { lastPresentationTarget = null; return; }
@@ -191,7 +256,12 @@ function render({ resetTime = false } = {}) {
   const backdrop = presenting && world.available ? presentationBackdrop(presentation.scene, scene, id => world.portViewAnchor(id)) : null;
   world.setPresentationFlight?.(backdrop);
   const growthMap = state.workspace === 'Growth' && (!presenting || live) || presenting && ['next-level', 'growth-result'].includes(presentation.scene.id);
-  world.setGrowthOverlay?.(growthMap ? business?.growth?.overlay() ?? null : null);
+  const growthOverlay = growthMap ? business?.growth?.overlay() ?? null : null;
+  world.setGrowthOverlay?.(growthOverlay);
+  // Evidence stacks read the persisted portfolio only; the last persisted value is held while an import recalculates.
+  evidence = evidenceStacks(business?.snapshot, evidence);
+  const evidenceMap = presenting && EVIDENCE_SCENES.includes(presentation.scene.id) && evidence.length > 0;
+  world.setEvidenceStacks?.(evidenceMap ? evidence : null, { replay: evidenceMap && presentation.scene.id === 'results' ? 'results' : null });
   document.body.classList.toggle('story-mode', state.mode === 'story');
   document.body.classList.toggle('presentation-mode', presenting && !live);
   document.body.classList.toggle('guided-live', live);
@@ -203,7 +273,7 @@ function render({ resetTime = false } = {}) {
   app.dataset.presentationScene = presenting ? presentation.scene.id : '';
   $('#navigation').inert = $('#map-labels').inert = presenting && !live;
   $('#presentation-backdrop-caption').hidden = !presenting;
-  $('#presentation-backdrop-caption').textContent = backdrop ? backdrop.label : '3D unavailable';
+  markup('#presentation-backdrop-caption', `${escape(backdrop ? backdrop.label : '3D unavailable')}${backdrop ? storyLegend(evidenceMap, growthOverlay, evidence) : ''}`);
   $('#header [data-action="work"]').setAttribute('aria-pressed', !presenting && state.mode === 'work');
   $('#header [data-action="story"]').setAttribute('aria-pressed', presenting || state.mode === 'story');
   $('#story').hidden = state.mode !== 'story';
@@ -401,9 +471,10 @@ async function start() {
   scene = validateScene(responses[0]); scenarios = responses[1];
   if (!Array.isArray(scenarios) || scenarios.length !== 20) throw new Error('Twenty canonical views are required');
   state = initialState(scene, scenarios); state.reducedMotion = preference.matches;
-  const spatialCallbacks = {
+  spatialCallbacks = {
     select, reducedMotion: () => state.reducedMotion,
     presentationPaused: () => presentationMotionPaused,
+    storyTagsChanged: tags => placeStoryTags(tags),
     // Opaque UI over the 3D view; ambient animals only perform where the audience can see them.
     coverRects: () => {
       const opaque = (element, depth) => {

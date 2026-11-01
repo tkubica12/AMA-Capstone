@@ -1,6 +1,7 @@
 import { escape } from './views.mjs';
 import { eur } from './presentation-figures.mjs';
 import { PREPARED_LABEL, PREPARED_EXPLANATION, fallbackSentence, preparedNote } from './demo-fallback.mjs';
+import { radarBeacons, scanEvents, separateMarkers } from './story-data.mjs';
 
 const money = value => value == null ? 'Unknown' : `EUR ${Number(value).toLocaleString('en-GB', { maximumFractionDigits: 0 })}`;
 const compact = value => value == null ? 'Unknown' : eur(Number(value), 2);
@@ -41,13 +42,9 @@ export class GrowthWorkspace {
   overlay() {
     const catalog = this.snapshot?.catalog;
     if (!catalog) return null;
-    const run = this.currentRun(), status = this.signalStatus(run), active = new Set((run?.progress?.lastTools ?? []).map(tool => tool.signalId).filter(Boolean));
-    const opportunities = run?.artifact?.opportunities ?? [];
-    return {
-      markers: catalog.signals.map(signal => ({ id: signal.id, lon: signal.lon, lat: signal.lat, tonnes: Number(signal.tonnes),
-        status: status[signal.id] ?? (RUNNING.includes(run?.status) && active.has(signal.id) ? 'active' : 'signal') })),
-      arcs: opportunities.filter(item => SUPPLY_ORIGINS[item.supplyId]).map(item => ({ id: item.id, from: SUPPLY_ORIGINS[item.supplyId], to: [item.signal.lon, item.signal.lat] })),
-    };
+    const run = this.currentRun();
+    // Beacon state, recorded tool calls and supply origins for the radar choreography (world.setGrowthOverlay).
+    return { beacons: separateMarkers(radarBeacons(catalog, run), 1.2), events: scanEvents(run), running: RUNNING.includes(run?.status), origins: SUPPLY_ORIGINS };
   }
   supplyPanel() {
     const supply = this.snapshot?.supply ?? [];

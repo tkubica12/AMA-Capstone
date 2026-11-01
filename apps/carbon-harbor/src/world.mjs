@@ -26,6 +26,9 @@ import { createAnimal, poseAnimal, disposeAnimal, ANIMAL_SPECIES } from './anima
 import { dressAnimal, contactShadow as animalContactShadow, contactShadowTexture } from './animal-dress.mjs';
 import { CinematicPipeline, GpuFrameTimer } from './render-pipeline.mjs';
 import { fxRequest, nextLowerLevel, closeUpFocus, createFrameGovernor } from './render-quality.mjs';
+import { EvidenceLayer, PLACEMENTS } from './evidence-volumes.mjs';
+import { RadarLayer } from './radar-choreography.mjs';
+import { coveredShare } from './story-data.mjs';
 
 const vector = values => new THREE.Vector3(...values);
 const pointToWorld = ([lon, lat], y = .25) => new THREE.Vector3(2 * (lon - 15), y, -2 * (lat - 36));
@@ -451,9 +454,9 @@ export function studioEnvironment(renderer) {
 }
 
 export class SpatialViewport {
-  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false, coverRects = () => [] }, waterways, terrainDetail = null,
+  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false, coverRects = () => [], storyTagsChanged = () => {} }, waterways, terrainDetail = null,
     { fx = fxRequest(globalThis.location?.search ?? '') } = {}) {
-    this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused, coverRects };
+    this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused, coverRects, storyTagsChanged };
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color('#0a2639');
     // Restrained maritime aerial perspective: distant relief softens toward a pale haze.
     this.scene.fog = new THREE.Fog('#3c5262', 95, 255);
@@ -498,6 +501,12 @@ export class SpatialViewport {
     this.scene.updateMatrixWorld(true);
     this.portBounds = this.ports.map(port => new THREE.Box3().setFromObject(port));
     this.portLevels = this.ports.map(coarse => ({ coarse, detail: null, tier: 'coarse' }));
+    // Data storytelling layers (evidence-volumes.mjs, radar-choreography.mjs): driven only by persisted read-backs.
+    this.evidence = new EvidenceLayer(THREE); this.evidence.group.visible = false; this.scene.add(this.evidence.group);
+    this.evidence.setAnchors(Object.fromEntries(source.ports.map((port, index) => {
+      const bounds = this.portBounds[index], center = bounds.getCenter(new THREE.Vector3());
+      return [port.id, { name: port.name, position: [center.x, bounds.max.y, center.z] }];
+    })));
     const lookup = id => {
       const port = this.ports.find(port => port.userData.entityId === id);
       return port ? port.userData.berth.getWorldPosition(new THREE.Vector3()).toArray() : source.routeWaypoints.find(point => point.id === id)?.position;
@@ -646,6 +655,8 @@ export class SpatialViewport {
     if (profile?.id === this.flight?.id) return;
     // Each scene starts moving from the current view and settles into its resting shot; ambient time carries over.
     this.flight = profile ? { ...profile, from: this.pose(), elapsed: 0, ambient: this.ambient, settled: false } : null;
+    this.evidence.covered = new Set(); this.evidence.placement = new Map(); this.coverageKey = null; this.coverageResult = null;
+    if (this.radar) this.radar.hidden = new Set(); this.radarCoverageKey = null;
     this.metrics.presentationShadow = null;
     // Separate near-sea-level land from water without changing either geometry.
     this.land.traverse(object => {
@@ -659,47 +670,33 @@ export class SpatialViewport {
     else this.invalidate();
   }
   pose() { return { position: this.camera.position.toArray(), target: this.target.toArray(), zoom: this.camera.zoom }; }
-  // Illustrative demand beacons (customer sites) and supply arcs for the opportunity radar.
+  // Opportunity radar: demand beacons whose state follows the agent's recorded tool calls (radar-choreography.mjs).
   setGrowthOverlay(data) {
     const key = data ? JSON.stringify(data) : '';
     if (key === this.growthKey) return;
     this.growthKey = key;
-    if (this.growthOverlay) {
-      this.scene.remove(this.growthOverlay);
-      const released = disposeModelResources(this.growthOverlay);
-      this.metrics.geometryDisposed += released.geometryDisposed; this.metrics.materialDisposed += released.materialDisposed;
-      this.growthOverlay = null;
+    if (!data) { if (this.radar) this.radar.group.visible = false; this.storyChanged = true; this.invalidate(); return; }
+    if (!this.radar) {
+      this.radar = new RadarLayer(THREE, (lon, lat) => {
+        const point = pointToWorld([lon, lat], 60), ray = new THREE.Raycaster(point, new THREE.Vector3(0, -1, 0), 0, 120);
+        const hit = ray.intersectObject(this.land, true)[0];
+        return new THREE.Vector3(point.x, Math.max(hit?.point.y ?? WATER_LEVEL, WATER_LEVEL) + .02, point.z);
+      });
+      this.growthOverlay = this.radar.group; this.scene.add(this.radar.group);
     }
-    if (!data) { this.invalidate(); return; }
-    const group = new THREE.Group(); group.name = 'growth-overlay';
-    const colors = { signal: '#55b8f0', active: '#f2a04a', opportunity: '#70c8ae', declined: '#6f7f88', needs: '#f2a04a' };
-    const ground = (lon, lat) => {
-      const point = pointToWorld([lon, lat], 60), ray = new THREE.Raycaster(point, new THREE.Vector3(0, -1, 0), 0, 120);
-      const hit = ray.intersectObject(this.land, true)[0];
-      return new THREE.Vector3(point.x, Math.max(hit?.point.y ?? WATER_LEVEL, WATER_LEVEL) + .02, point.z);
-    };
-    for (const marker of data.markers) {
-      const base = ground(marker.lon, marker.lat), color = colors[marker.status] ?? colors.signal;
-      const height = .9 + Math.min(2.2, Math.sqrt(marker.tonnes / 1000) * .55), dim = marker.status === 'declined';
-      const beam = new THREE.Mesh(new THREE.CylinderGeometry(.07, .11, height, 12, 1, true),
-        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: dim ? .35 : .82, depthWrite: false }));
-      beam.position.copy(base).setY(base.y + height / 2);
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(dim ? .13 : .2, 16, 12), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: dim ? .5 : 1 }));
-      cap.position.copy(base).setY(base.y + height);
-      const ring = new THREE.Mesh(new THREE.RingGeometry(.28, .42, 40), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: dim ? .25 : .7, side: THREE.DoubleSide, depthWrite: false }));
-      ring.rotation.x = -Math.PI / 2; ring.position.copy(base).setY(base.y + .03);
-      ring.userData.pulse = ['active', 'opportunity'].includes(marker.status);
-      const beacon = new THREE.Group(); beacon.add(beam, cap, ring); beacon.userData.signalId = marker.id; group.add(beacon);
-    }
-    for (const arc of data.arcs) {
-      const from = ground(...arc.from), to = ground(...arc.to), distance = from.distanceTo(to);
-      const middle = from.clone().lerp(to, .5).setY(Math.max(from.y, to.y) + 1.2 + distance * .22);
-      const curve = new THREE.QuadraticBezierCurve3(from, middle, to);
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, .06, 8, false),
-        new THREE.MeshBasicMaterial({ color: '#d99858', transparent: true, opacity: .85, depthWrite: false }));
-      tube.userData.arcId = arc.id; group.add(tube);
-    }
-    this.growthOverlay = group; this.scene.add(group); this.invalidate();
+    this.radar.setData(data); this.radar.group.visible = true; this.storyChanged = true; this.invalidate();
+  }
+  // "Carbon made visible": CBAM exposure stacks per import at its destination port (evidence-volumes.mjs).
+  // `replay` names a scene that re-plays the default-to-verified change once per entry, after the camera settles.
+  setEvidenceStacks(stacks, { replay = null } = {}) {
+    const key = stacks ? JSON.stringify(stacks) : '';
+    const replaying = Boolean(stacks?.length && replay && replay !== this.evidenceReplay);
+    this.evidenceReplay = stacks?.length ? replay : null;
+    if (key === this.evidenceKey && !replaying) return;
+    this.evidenceKey = key;
+    if (stacks) this.evidence.setStacks(stacks);
+    if (replaying) this.evidence.replay(PRESENTATION_SETTLE_SECONDS - 1.5);
+    this.evidence.group.visible = Boolean(stacks?.length); this.storyChanged = true; this.invalidate();
   }
   interrupt(event) {
     if (!this.transition) return;
@@ -852,13 +849,9 @@ export class SpatialViewport {
     for (const levels of this.portLevels) animatePort(THREE, levels[levels.tier], clock, { lane: this.voyageHeadings.get(levels.coarse.userData.entityId) });
     this.animateAnimals(clock);
     this.sea.userData.time.value = this.time + this.ambient;
-    if (this.growthOverlay) {
-      const phase = this.sea.userData.time.value * .7 % 1;
-      for (const beacon of this.growthOverlay.children) {
-        const ring = beacon.children?.[2];
-        if (ring?.userData.pulse) { ring.scale.setScalar(1 + phase * .6); ring.material.opacity = .75 * (1 - phase); }
-      }
-    }
+    let storyMoving = false;
+    if (this.radar?.group.visible) { storyMoving = this.radar.update({ dt: delta, animate: ambient, clock, camera: this.camera, target: this.target }); this.radar.face(this.camera); }
+    if (this.evidence.group.visible) storyMoving = this.evidence.update({ camera: this.camera, target: this.target, dt: delta, animate: ambient, clock }) || storyMoving;
     if (this.ship.visible) {
       const curve = this.simulationCurve, progress = this.time / 22 % 1;
       this.ship.position.copy(curve.getPoint(progress)).setY(WATER_LEVEL - VESSEL_DRAFT * this.ship.scale.y);
@@ -905,6 +898,33 @@ export class SpatialViewport {
     if (this.dirty || this.ship.visible || cameraKey !== this.labelCameraKey)
       this.callbacks.labelsChanged(this.source.ports.map((port, index) => ({ ...this.project(this.portAnchor(port.id)), bounds: this.projectBounds(this.portBounds[index]), id: port.id, name: port.name })),
         this.ship.visible ? { progress: this.time / 22 % 1, elapsed: this.time % 22, loopIndex: Math.floor(this.time / 22), marker: { ...this.project(this.ship.position.toArray()), bounds: this.projectBounds(new THREE.Box3().setFromObject(this.ship)) } } : null);
+    // Short data tags for the storytelling layers, placed in the DOM by the app (screen positions).
+    if (this.dirty || storyMoving || this.storyChanged || cameraKey !== this.labelCameraKey) {
+      // Evidence clusters mostly hidden behind product panels move to a free side of their port, else are skipped
+      // (checked once the camera rests).
+      if (this.evidence.group.visible && (!this.flight || this.flight.settled) && (cameraKey !== this.coverageKey || this.storyChanged)) {
+        const covers = this.callbacks.coverRects(), viewport = this.canvas.getBoundingClientRect(), covered = new Set(), placement = new Map();
+        const shares = PLACEMENTS.map((_, index) => new Map(this.evidence.clusterBounds(index).map(({ port, box }) => [port, coveredShare(this.projectBounds(box), covers, viewport)])));
+        for (const port of shares[0].keys()) {
+          const index = shares.findIndex(share => share.get(port) <= .04);
+          if (index < 0) covered.add(port); else placement.set(port, index);
+        }
+        const key = JSON.stringify([[...covered], [...placement]]);
+        if (key !== this.coverageResult) { this.evidence.covered = covered; this.evidence.placement = placement; this.coverageResult = key; this.invalidate(); }
+        this.coverageKey = cameraKey;
+      }
+      if (this.radar?.group.visible && (!this.flight || this.flight.settled) && (cameraKey !== this.radarCoverageKey || this.storyChanged)) {
+        const covers = this.callbacks.coverRects(), viewport = this.canvas.getBoundingClientRect();
+        const hidden = new Set(this.radar.beaconBounds().filter(({ box }) => coveredShare(this.projectBounds(box), covers, viewport) > .12).map(({ id }) => id));
+        if ([...hidden].join() !== [...this.radar.hidden].join()) { this.radar.hidden = hidden; this.invalidate(); }
+        this.radarCoverageKey = cameraKey;
+      }
+      const tags = [...this.evidence.group.visible ? this.evidence.tags() : [], ...this.radar?.group.visible ? this.radar.tags() : []];
+      this.callbacks.storyTagsChanged?.(tags.map(tag => ({ ...tag, ...this.project(tag.position) })));
+      this.metrics.story = { evidenceStacks: this.evidence.group.visible ? this.evidence.stacks.size : 0, radarBeacons: this.radar?.group.visible ? this.radar.beacons.size : 0,
+        probe: Boolean(this.radar?.probe.visible), moving: storyMoving, tags: tags.filter(tag => tag.text).map(tag => tag.text) };
+      this.storyChanged = false;
+    }
     this.labelCameraKey = cameraKey; this.dirty = false;
     this.continuous = Boolean(this.transition || ambient || simulating);
     if (this.transition || ambient || simulating) this.schedule();
@@ -1263,6 +1283,7 @@ export class SpatialViewport {
     }
     this.contactShadow?.dispose();
     for (const copy of this.fadePrograms ?? []) copy.dispose();
+    for (const layer of [this.evidence, this.radar].filter(Boolean)) { this.scene.remove(layer.group); layer.dispose(); }
     const released = disposeModelResources(this.scene);
     this.metrics.geometryDisposed += released.geometryDisposed; this.metrics.materialDisposed += released.materialDisposed;
     this.sun.shadow.dispose();
