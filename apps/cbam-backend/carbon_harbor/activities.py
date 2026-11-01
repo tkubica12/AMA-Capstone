@@ -28,6 +28,7 @@ from .growth import TOOLS as GROWTH_TOOLS
 from .growth import ConclusionRejected, progress_tool_entry, progress_update
 from .growth import current_dependencies as growth_dependencies
 from .growth import execute_tool as growth_execute
+from .models import model_identity, model_request
 from .store import Store, Transaction
 
 LOG = logging.getLogger("carbon_harbor.activities")
@@ -222,9 +223,10 @@ class Activities:
         document = work["input"]["document"]
         data = self.documents.read(document)
         if document["type"] == "xlsx":
-            return {"lines": workbook_lines(data), "documentPages": None}
+            return {"lines": workbook_lines(data), "documentPages": None, "reader": "xlsx"}
         if self.config.mode == "local" and not self.config.document_endpoint:
-            return pdf_lines(data)
+            # Local verification without Document Intelligence reads the PDF text layer; evidence says so.
+            return {**pdf_lines(data), "reader": "pdf-text"}
         endpoint = self.config.document_endpoint.rstrip("/")
         response = self.paid_post(
             work,
@@ -283,7 +285,7 @@ class Activities:
             for page in pages
             for index, line in enumerate(page.get("lines", []), 1)
         ]
-        return {"ready": True, "lines": lines, "documentPages": len(pages)}
+        return {"ready": True, "lines": lines, "documentPages": len(pages), "reader": "document-intelligence"}
 
     def document_model(self, context, envelope: dict) -> dict:
         work, opened = envelope["work"], envelope["opened"]
@@ -291,7 +293,7 @@ class Activities:
         self.demo_fault(
             work, "extraction-error", "Injected demo fault: the AI extraction service did not answer."
         )
-        request = extraction_request(opened["lines"])
+        request = model_request(self.config.model_family, extraction_request(opened["lines"]), 1800)
         if self.config.mode == "local" and not self.config.foundry_endpoint:
             return {"fields": local_fields(opened["lines"]), "model": None}
         response = self.paid_post(work, "evidence-model", self.model_url(), body=request)
@@ -351,14 +353,16 @@ class Activities:
             "Configure a real Foundry model; no local agent fallback.",
             503,
         )
-        request = {
-            "messages": envelope["messages"],
-            "tools": TOOLS,
-            "tool_choice": "auto",
-            "parallel_tool_calls": True,
-            "max_tokens": 1800,
-            "temperature": 0,
-        }
+        request = model_request(
+            self.config.model_family,
+            {
+                "messages": envelope["messages"],
+                "tools": TOOLS,
+                "tool_choice": "auto",
+                "parallel_tool_calls": True,
+            },
+            1800,
+        )
         require(
             len(json.dumps(request)) <= 160_000,
             "COMMERCIAL_CONTEXT_CAP",
@@ -415,14 +419,16 @@ class Activities:
             "Configure a real Foundry model; no local agent fallback.",
             503,
         )
-        request = {
-            "messages": envelope["messages"],
-            "tools": GROWTH_TOOLS,
-            "tool_choice": "auto",
-            "parallel_tool_calls": True,
-            "max_tokens": 4000,
-            "temperature": 0,
-        }
+        request = model_request(
+            self.config.model_family,
+            {
+                "messages": envelope["messages"],
+                "tools": GROWTH_TOOLS,
+                "tool_choice": "auto",
+                "parallel_tool_calls": True,
+            },
+            4000,
+        )
         require(
             len(json.dumps(request)) <= 240_000,
             "GROWTH_CONTEXT_CAP",
@@ -481,8 +487,7 @@ class Activities:
             + f"/openai/deployments/{self.config.model_deployment}/chat/completions?api-version=2024-10-21"
         )
 
-    @staticmethod
-    def valid_model(response: dict, finish_reasons: tuple[str, ...]) -> dict:
+    def valid_model(self, response: dict, finish_reasons: tuple[str, ...]) -> dict:
         require(
             response["status"] == 200,
             "MODEL_RESPONSE",
@@ -500,4 +505,5 @@ class Activities:
             "Model response was refused, incomplete or malformed.",
             502,
         )
+        model_identity(self.config.model_family, model)
         return model

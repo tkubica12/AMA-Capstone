@@ -7,6 +7,7 @@ locals {
     SERVICEBUS_NAMESPACE  = "${azurerm_servicebus_namespace.pilot.name}.servicebus.windows.net"
     BLOB_URL              = "https://${azapi_resource.storage.name}.blob.core.windows.net/"
     FOUNDRY_ENDPOINT      = azurerm_cognitive_account.foundry.endpoint
+    MODEL_FAMILY          = var.model_name
     DOCUMENT_ENDPOINT     = azurerm_cognitive_account.documents.endpoint
     ENTRA_TENANT_ID       = var.tenant_id
     ENTRA_CLIENT_ID       = azuread_application.pilot.client_id

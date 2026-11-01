@@ -59,6 +59,21 @@ Keep the ARM service's canonical ingress casing/probe ordering and declare the
 jobs' Consumption profile explicitly. Suppressing broad configuration drift is
 not a substitute for a true no-op plan.
 
+## Change the model
+
+`model_name`/`model_version` (validated pair: `gpt-6-luna`/`2026-09-22`, or
+`gpt-4.1-mini`/`2025-04-14` for rollback) set both the `evidence` deployment and
+every role's `MODEL_FAMILY`. A model change replaces the deployment (it was
+absent for about 30 s on 1 November), so change it only together with an image
+that has the matching request semantics, after reading operations and confirming
+no extraction, scan or investigation is in flight. Use a targeted plan listing
+`azurerm_cognitive_deployment.extraction`, the three `azapi_resource.app`
+instances and the bootstrap/ledger jobs when other configuration (for example an
+unapproved alert) must stay out; then run a targeted no-op plan and a full plan
+and read back the deployment model, revision images and `MODEL_FAMILY`.
+`apps\carbon-harbor\scripts\build.mjs` needs `npm ci` in
+`tools\ui-framework-tools` (approved feed) for its vendored three.js.
+
 ## Ledger checkpoints and a clean synthetic reset
 
 The hourly `ledger_job` uses its own identity, private connectivity and
@@ -68,6 +83,13 @@ inspect the exported digest. Native verification must cover the supplied block,
 and an altered digest must fail. Verification checks prior external checkpoints
 before generating a fresh one; do not "repair" an integrity failure by deleting
 the checkpoint or substituting a newly generated digest.
+
+A failed `ledger_job` execution (after its replica retries) fires the metric
+alert `ch-<suffix>-ledger-failed` (job `Executions` with `state=Failed`) to
+`budget_email` through the `ch-<suffix>-operations` action group. A job that is
+no longer scheduled emits no failed execution and is not covered by that alert.
+The rule is validated with `terraform validate` only until it is applied and a
+deliberate failed execution is observed to notify.
 
 Azure SQL's native verification procedure must run outside a user transaction.
 Use an autocommit connection and consume its native result set plus the separate

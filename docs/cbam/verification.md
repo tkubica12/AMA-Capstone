@@ -1,5 +1,123 @@
 # Verification
 
+## Revision 2026-11-01 (later): harbor-1029 rolled forward to gpt-6-luna
+
+Status: **deployed and verified live; owner-approved rollout (image, deployment
+`evidence` to `gpt-6-luna`, apply, live checks).** Branch commit `8b316c6`, image
+`chharbor1029d9e41e.azurecr.io/carbon-harbor@sha256:50a530fb0b1e25474d6ca6484d586bfb6f8941e508e2e678a5d7623e0d85b82b`
+(ACR run `dt7`, tag `8b316c6`). Previous image `sha256:58cd534f...` (b5be53d).
+
+| Check | Result |
+|---|---|
+| Pre-flight | No other backend or browser check running; harbor-1029 API ready (200); importer-a epoch 1 (`importer-a-e1`) had no outbox, executions or paid operations, so nothing was in flight. State and variables backed up as `*.backup-20261101-113634` |
+| Local browser check first (`presentation-check.mjs`) | **PASS** with `gpt-6-luna` on `tomaskubica-foundry-resource` and the managed scheduler `ch-harbor-1029-d9e41e`, hub `carbonharbor-integration` only, as `tomas@tomasonline.net`; no Document Intelligence (evidence: "Local PDF text layer (no OCR) + Foundry"). 34 scenes at five viewports; normal guided journey 210 s / 35 clicks / no fallback; forced faults 178 s / 38 clicks with fallbacks after extraction error, filing timeout and scan error; same outcome; three fresh epochs. Read back from its store: every model extraction answered as `gpt-6-luna-2026-09-22`; SHP-034 `MISSING_FIELD` "Missing critical field indirect." in each journey; declaration funding EUR 1,262,214.01 in both guided journeys; radar 4 shortlisted / 3 declined / 1 needs facts (EUR 6.04m revenue) live and after the prepared fallback |
+| Plan (`rollforward7.tfplan`, targeted) | 1 to add, 5 to change, 1 to destroy: replace `azurerm_cognitive_deployment.extraction` (`evidence`: `gpt-4.1-mini` `2025-04-14` to `gpt-6-luna` `2026-09-22`, DataZoneStandard 100 unchanged); `azapi_resource.app` api/business/execution and jobs bootstrap/ledger: new image and `MODEL_FAMILY=gpt-6-luna` only. No SQL, storage, Service Bus, identity, Entra or resource-group change. The ledger alert was excluded (not approved) |
+| Apply | `Apply complete! Resources: 1 added, 5 changed, 1 destroyed`; the deployment was absent for about 32 s (13 s destroy, 19 s create) |
+| Post-apply plans | Targeted: no changes. Full: only `azurerm_monitor_action_group.operations[0]` and `azurerm_monitor_metric_alert.ledger_failed[0]` to add (the separate alert decision) |
+| Read-back | Deployment `evidence`: `gpt-6-luna` `2026-09-22`, DataZoneStandard, capacity 100, Succeeded. Active revisions `ch-d9e41e-api--0000006` (Healthy, 1 replica), `ch-d9e41e-business--0000006` and `ch-d9e41e-execution--0000006` (Healthy, scaled to zero when idle), all on the new image with `MODEL_FAMILY=gpt-6-luna`; bootstrap and ledger jobs on the new image; no errors in the API log tail |
+| Live suite (`tests\test_live.py`, importer-a epoch 1) | **12 passed in 472.55 s**: compliance intake with real Document Intelligence and `gpt-6-luna` (SHP-034 gap, repair, approvals, mock filing, zero-call rebuild), already-filed identity, all nine commercial cases, frozen holdout 8/8 clean accepted and 4/4 bad detected (`MISSING_FIELD`, `EVIDENCE_PERIOD`, `SOURCE_MISMATCH`, `HOSTILE_DOCUMENT`) with zero accepted critical errors. Every evidence and commercial turn read back reports `gpt-6-luna-2026-09-22`; extractor "Document Intelligence + Foundry" for PDFs |
+| `cloud-browser.mjs` | **FAILED, stale script, not a model regression**: it stops at its first static check, before any model step, expecting the Trade text "all vessel positions unknown", which the UI dropped in `6e7d4d1`; a one-line correction still did not match the role-based UI, so it was reverted. The script needs a separate update |
+| Spend (estimate from retained usage at retail) | Live suite about USD 0.03 (model about USD 0.01, Document Intelligence 13 pages about USD 0.02), browser check below USD 0.02; Azure billing not yet available |
+
+After the live suite, `importer-a-e1` holds the filed six-import test declaration,
+twelve holdout imports and nine commercial runs (paid operations 59, one mock
+effect). Nothing was reset or deleted; start a fresh demo epoch from the guided
+demo before presenting. Rollback (not needed): `model_name = "gpt-4.1-mini"`,
+`model_version = "2025-04-14"` and `image_digest = sha256:58cd534f...` together,
+targeted plan and apply as above. Open decision: the ledger-failure alert
+(2 resources, plan-only so far).
+
+Raw evidence: `...\22c5d096-...\files\azure` (`rollforward7-plan.log`,
+`rollforward7-apply.log`, `rollforward7-post-targeted-plan.log`,
+`rollforward7-post-full-plan.log`, `rollforward7-deployment.json`,
+`rollforward7-revisions.json`, `image-build-8b316c6.json/.err`,
+`image-context-8b316c6`); `...\2d8e65d6-...\files\arena`
+(`presentation-check-20261101-114005\presentation-proof.json` and store,
+`live-harbor-20261101.log/.xml`, `live-harbor-20261101-readback.json`,
+`cloud-browser-20261101*.log`).
+
+## Revision 2026-11-01: production model path switched to gpt-6-luna (code only)
+
+Status: **code switched and verified locally with real `gpt-6-luna`; the managed-
+scheduler browser journey was NOT run (access denied, below); nothing changed in
+Azure.** Commits `aacfc2e` (switch), `47fa46f` (whitespace regression fix) on
+branch `tkubica12-automatic-garbanzo`. Rationale and all trials:
+[model evaluation](model-evaluation.md#decision-1-november-2026),
+[production-path trials](model-evaluation-production-trials.md).
+
+| Check | Result |
+|---|---|
+| Mode | In-process harness (production workflows, activities, validators and paid ledger; no task hub), Foundry `gpt-6-luna` (`gpt-6-luna-2026-09-22`) on `tomaskubica-foundry-resource`, `MODEL_FAMILY=gpt-6-luna`; no `DOCUMENT_ENDPOINT`, so PDFs were read from their text layer and the evidence says "Local PDF text layer (no OCR) + Foundry" |
+| Holdout x3 | 24/24 clean accepted, 12/12 bad escalated (missing `MISSING_FIELD`, period `EVIDENCE_PERIOD`, classification `SOURCE_MISMATCH`, hostile `HOSTILE_DOCUMENT`), 495/495 fields and anchors, absent value returned as null 3/3, zero accepted critical errors |
+| SHP-034 journey x3 | Each run: SHP-034 stops as `MISSING_FIELD` "Missing critical field indirect." with no evidence and no calculation (nothing defaulted); "Request missing value from supplier" recorded (`MOCK_SUPPLIER_REQUEST_NO_MESSAGE_SENT`); customs correction and the corrected workbook close the gap; exposure EUR 2,780,643.20 on default values, EUR 1,262,214.01 after four verifier reports; Finance and Declarant approvals; `FiledSimulated` |
+| Radar x3, commercial x3 | Radar exactly 4 shortlisted / 3 declined / 1 needs facts each time (5 turns, 29 tools, no rejection); commercial 27/27 including zero-turn `Capped` and pre-start `Cancelled` |
+| Invented-value regression | `tests/test_models.py`: a value returned for a label no source line declares yields the same `MISSING_FIELD` code, message, status, empty evidence and calculation as a genuinely absent value, then the same supplier request and corrected-file path to `Ready`; a forged value for a declared label stays `UNSOURCED_FIELD`; the schema admits only null for an undeclared label |
+| Family semantics | `gpt-6-luna` sends `max_completion_tokens`, no temperature, `reasoning_effort: "none"`; `gpt-4.1-mini` kept as explicit rollback (`max_tokens`, temperature 0); unknown `MODEL_FAMILY` fails start-up; a response from another model is rejected as `MODEL_IDENTITY` |
+| Gap UI path | `node --test` presentation and business tests: 40 passed (for `MISSING_FIELD` the gap scene and guide offer "Request missing value from supplier"); the frontend is unchanged and keys on the same code and message |
+| Regression found and fixed | First run (`aacfc2e`): prompt v4 produced values with a leading space and three clean PDFs were escalated; the journey stopped. Fixed in `47fa46f` (trimmed values, prompt v5, test); both runs reported |
+| Backend `pytest`, `ruff check`, `ruff format --check`; `terraform validate`, `fmt -check` | See the review-fix row below; Terraform defaults `gpt-6-luna` / `2026-09-22` validated as a pair (checked with a scratch plan: mismatched pairs and other families rejected), `MODEL_FAMILY` to every role; not planned or applied |
+| Spend | About USD 0.034 at retail (accepted run 0.0213, regressed run 0.0118 plus about 0.0011 for unrecorded claims, one of them in flight with unknown outcome), cap USD 15 |
+| Backend after review fixes | 205 passed, 14 skipped; ruff check and format clean; `terraform validate` and `fmt -check` pass |
+| Independent review | Fresh reviewer: no blocking findings, all evidence numbers recomputed from raw outputs, no omitted trials. Applied: rollout/pre-rollout warnings, stricter identity match (family plus optional date version), Document Intelligence label for older payloads keyed on the polling result, name/version pairing, wording on field-level accuracy, modelled OCR and schema-forced nulls |
+
+**Not run: `presentation-check.mjs` with the managed scheduler.** The integration
+hub `carbonharbor-integration` on `ch-harbor-1029-d9e41e`
+(`https://ch-harbor-1029--f4e5e7cz.swedencentral.durabletask.io`) exists, but the
+signed-in identity `admin@tomasonline.net` has no Durable Task data role on it
+(the hub's only direct Durable Task Data Contributor assignment is `tomas@tomasonline.net`; no inherited data role for the signed-in identity); a read probe
+returned `NOT_FOUND: The Task Hub does not exist or the token is not allowed to
+access it`. No role was assigned and nothing was created. The normal and
+forced-fault browser journeys therefore have no new evidence; the prepared
+fallbacks (failed extraction, stalled filing, failed scan) are deterministic and
+covered by `tests/test_demo.py`, which passes. Docker is not running, so no local
+emulator was used either.
+
+**Before rollout** (done later the same day, see the entry above): the new Terraform defaults must not reach `harbor-1029` with
+the old image. Pin `model_name = "gpt-4.1-mini"` and `model_version =
+"2025-04-14"` in its private variables for any other apply (for example the
+ledger alert) until the image below is ready.
+
+**Azure rollout (pending owner approval)** for `harbor-1029`: build an image from
+this branch into the run's registry; in the private variables set the new
+`image_digest`, `model_name = "gpt-6-luna"` and `model_version = "2026-09-22"`;
+quiesce first (no extraction, scan or investigation in flight: a re-executed
+paid step would fail closed with `IDEMPOTENCY_CONFLICT` or `MODEL_IDENTITY`, and
+calls during the replacement fail as `MODEL_RESPONSE`; affected cases need a new
+revision); review the plan, which should replace
+`azurerm_cognitive_deployment.extraction` (deployment `evidence` on
+`ch-harbor-1029-d9e41e-foundry`, Sweden Central, DataZoneStandard, capacity 100 =
+100K TPM; subscription Data Zone quota for `gpt-6-luna` there is 100, 0 used) and
+update the apps and jobs (image, `MODEL_FAMILY`). Expect a few minutes without
+model calls during the replacement. Then re-run the live holdout and commercial
+suites and the guided journey in Azure. Rollback: set `model_name =
+"gpt-4.1-mini"` and `model_version = "2025-04-14"` together (same image;
+`MODEL_FAMILY` follows; the deployment is replaced again) and re-run the live
+holdout, because `gpt-4.1-mini` with the new prompt and schema has only unit
+tests; or redeploy the previous image digest with the same model variables.
+
+## Revision 2026-10-31: model arena, unit economics and ledger-failure alert
+
+Status: **local harness with real Foundry calls PASS as stated; the incumbent
+`gpt-4.1-mini` is not measured like-for-like; the alert is validated, not
+applied.** Branch `tkubica12-automatic-garbanzo`; trials ran on `97d06ed`.
+Details, all trials and limitations: [model evaluation](model-evaluation.md),
+[all trials](model-evaluation-trials.md).
+
+| Check | Result |
+|---|---|
+| Arena harness (`evaluation/arena.py`): production workflows, activities, validators and paid ledger in-process, no task hub | 106 trials per model arm with `gpt-6-luna` and `gpt-5.6-terra` on `tomaskubica-foundry-resource` (769 calls, all HTTP 200) plus 30 deterministic baseline trials; fixtures byte-identical to the built manifest |
+| Decision quality | Both arms: holdout 24/24 clean accepted and 12/12 bad escalated with zero accepted critical errors; commercial 90/90; radar 10/10; declaration journey 3/3. Zero accepted wrong conclusions |
+| Failure modes | `gpt-6-luna` fabricated the absent `Indirect` field in 2/3 holdout trials (rejected as `UNSOURCED_FIELD`, not accepted); one invalid radar fact request rejected (`GROWTH_FACT_REQUEST`) and corrected; no conclusion rejected in 20 scans. Production request shape is rejected by both alternatives (needs `max_completion_tokens`, `reasoning_effort: "none"`) |
+| Baselines | Label parser, commercial enumeration and radar enumeration equal the oracles on every synthetic case at zero model cost (radar about 7 ms vs 12-16 s for the agents) |
+| Unit economics | Data Zone retail, observed usage: per declaration USD 0.0120 (`gpt-6-luna`), 0.0430 (`gpt-5.6-terra`), 0.0162 `gpt-4.1-mini` estimate; per radar scan 0.0013 / 0.0344 / at least 0.0068; OCR dominates small-model declaration cost; scheduler billing unit unresolved (USD 0.0039 per "1" action) |
+| Spend | About USD 1.15 at retail (arena, smoke run and probes) against a USD 25 cap; Azure billing not yet available, not zero |
+| Ledger alert (`infra/cbam/ledger.tf`) | Metric alert on failed `ledger_job` executions to `budget_email`; `terraform validate` and `fmt -check` pass; not planned or applied against `harbor-1029` |
+| Backend `pytest`, `ruff check`, `ruff format --check` | 199 passed, 14 skipped; ruff clean (now also `evaluation`). New `tests/test_arena.py` (adapter, costing, baselines equal oracles, scripted model through the production workflow and ledger, holdout scoring) |
+
+Owner decisions: approve a `gpt-4.1-mini` deployment on the permitted Foundry
+resource for the like-for-like column; decide on the post-pilot migration;
+reconcile Durable Task Scheduler billing; apply the alert.
+
 ## Revision 2026-10-30: resettable guided demo, prepared fallback, visible harbour life
 
 Status: **automated checks PASS as stated below; owner hands-on acceptance is pending.**

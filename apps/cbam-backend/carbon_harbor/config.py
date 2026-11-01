@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .domain import require
+from .models import DEFAULT_FAMILY, FAMILIES, supported
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,7 @@ class Config:
     foundry_endpoint: str = ""
     document_endpoint: str = ""
     model_deployment: str = "evidence"
+    model_family: str = DEFAULT_FAMILY
     tenant_id: str = ""
     client_id: str = ""
     permissions: dict[str, list[str]] = field(default_factory=dict)
@@ -47,6 +49,7 @@ class Config:
             foundry_endpoint=os.getenv("FOUNDRY_ENDPOINT", ""),
             document_endpoint=os.getenv("DOCUMENT_ENDPOINT", ""),
             model_deployment=os.getenv("MODEL_DEPLOYMENT", "evidence"),
+            model_family=os.getenv("MODEL_FAMILY", DEFAULT_FAMILY),
             tenant_id=os.getenv("ENTRA_TENANT_ID", ""),
             client_id=os.getenv("ENTRA_CLIENT_ID", ""),
             permissions=json.loads(os.getenv("ENTRA_PERMISSIONS", "{}")),
@@ -62,6 +65,11 @@ class Config:
             "Unknown deployment mode or role.",
         )
         require(0 < config.max_paid_calls <= 2500, "CONFIGURATION", "Paid-operation cap must be 1-2500.")
+        require(
+            supported(config.model_family),
+            "CONFIGURATION",
+            f"MODEL_FAMILY must be one of {', '.join(FAMILIES)}; unknown request semantics fail closed.",
+        )
         if config.mode == "azure":
             for key in (
                 "sql_server",
