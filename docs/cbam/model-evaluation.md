@@ -1,7 +1,7 @@
 # Model evaluation and unit economics
 
-Status: **decision taken 1 November 2026: the production model path is `gpt-6-luna`
-in code (not yet rolled out to Azure).** Arena measured on 31 October 2026 and the
+Status: **decision taken 1 November 2026: the production model path is `gpt-6-luna`;
+rolled out to `harbor-1029` the same day and verified live** ([verification](verification.md)). Arena measured on 31 October 2026 and the
 production path re-verified on 1 November with real Foundry deployments; synthetic
 data only. The previous model `gpt-4.1-mini` was not measured like-for-like; the
 owner declined an extra deployment for it. Every trial is listed in the generated
@@ -73,8 +73,9 @@ the reworded prompt made the model return values with a leading space and three
 clean PDFs were escalated. The validator now treats surrounding whitespace as
 layout (content must still match exactly) and the prompt asks for trimmed values
 (`47fa46f`); both attempts are reported. The managed-scheduler browser journey
-could not run: the signed-in identity has no data role on the integration task
-hub (see [verification](verification.md)).
+could not run under the first identity (no data role on the integration task
+hub); later that day it passed under the configured operator identity, and the
+rollout to `harbor-1029` passed the live suite (see [verification](verification.md)).
 
 ## Answers first (31 October)
 
@@ -323,15 +324,15 @@ Taken 1 November: switch the code to `gpt-6-luna` (done), no extra
 `gpt-4.1-mini` deployment (item 1 below declined, item 2 approved). Open:
 
 1. ~~Approve a `gpt-4.1-mini` deployment for a like-for-like column~~ (declined).
-2. ~~Decide on the migration~~ (approved; code switched, Azure rollout pending
-   approval of the deployment change described in [verification](verification.md)).
+2. ~~Decide on the migration~~ (approved; code switched and rolled out to
+   `harbor-1029` on 1 November, see [verification](verification.md)).
 3. Reconcile Durable Task Scheduler billing for `harbor-1029` once Cost
    Management posts it (per action or per million actions).
-4. Apply the new ledger-failure alert (`infra/cbam/ledger.tf`); only
-   `terraform validate` was run.
-5. Grant the verifying identity a data role on the integration task hub (or run
-   the browser check as the configured operator) so the managed-scheduler
-   guided journey can be re-run with `gpt-6-luna`.
+4. Apply the new ledger-failure alert (`infra/cbam/ledger.tf`); only planned
+   (two resources to add), not applied.
+5. ~~Run the managed-scheduler browser check with `gpt-6-luna`~~ (passed under the
+   configured operator identity). `cloud-browser.mjs` is stale since `6e7d4d1`
+   and needs updating before it can verify the Azure UI.
 
 ## Evidence
 

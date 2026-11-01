@@ -1,5 +1,41 @@
 # Verification
 
+## Revision 2026-11-01 (later): harbor-1029 rolled forward to gpt-6-luna
+
+Status: **deployed and verified live; owner-approved rollout (image, deployment
+`evidence` to `gpt-6-luna`, apply, live checks).** Branch commit `8b316c6`, image
+`chharbor1029d9e41e.azurecr.io/carbon-harbor@sha256:50a530fb0b1e25474d6ca6484d586bfb6f8941e508e2e678a5d7623e0d85b82b`
+(ACR run `dt7`, tag `8b316c6`). Previous image `sha256:58cd534f...` (b5be53d).
+
+| Check | Result |
+|---|---|
+| Pre-flight | No other backend or browser check running; harbor-1029 API ready (200); importer-a epoch 1 (`importer-a-e1`) had no outbox, executions or paid operations, so nothing was in flight. State and variables backed up as `*.backup-20261101-113634` |
+| Local browser check first (`presentation-check.mjs`) | **PASS** with `gpt-6-luna` on `tomaskubica-foundry-resource` and the managed scheduler `ch-harbor-1029-d9e41e`, hub `carbonharbor-integration` only, as `tomas@tomasonline.net`; no Document Intelligence (evidence: "Local PDF text layer (no OCR) + Foundry"). 34 scenes at five viewports; normal guided journey 210 s / 35 clicks / no fallback; forced faults 178 s / 38 clicks with fallbacks after extraction error, filing timeout and scan error; same outcome; three fresh epochs. Read back from its store: every model extraction answered as `gpt-6-luna-2026-09-22`; SHP-034 `MISSING_FIELD` "Missing critical field indirect." in each journey; declaration funding EUR 1,262,214.01 in both guided journeys; radar 4 shortlisted / 3 declined / 1 needs facts (EUR 6.04m revenue) live and after the prepared fallback |
+| Plan (`rollforward7.tfplan`, targeted) | 1 to add, 5 to change, 1 to destroy: replace `azurerm_cognitive_deployment.extraction` (`evidence`: `gpt-4.1-mini` `2025-04-14` to `gpt-6-luna` `2026-09-22`, DataZoneStandard 100 unchanged); `azapi_resource.app` api/business/execution and jobs bootstrap/ledger: new image and `MODEL_FAMILY=gpt-6-luna` only. No SQL, storage, Service Bus, identity, Entra or resource-group change. The ledger alert was excluded (not approved) |
+| Apply | `Apply complete! Resources: 1 added, 5 changed, 1 destroyed`; the deployment was absent for about 32 s (13 s destroy, 19 s create) |
+| Post-apply plans | Targeted: no changes. Full: only `azurerm_monitor_action_group.operations[0]` and `azurerm_monitor_metric_alert.ledger_failed[0]` to add (the separate alert decision) |
+| Read-back | Deployment `evidence`: `gpt-6-luna` `2026-09-22`, DataZoneStandard, capacity 100, Succeeded. Active revisions `ch-d9e41e-api--0000006` (Healthy, 1 replica), `ch-d9e41e-business--0000006` and `ch-d9e41e-execution--0000006` (Healthy, scaled to zero when idle), all on the new image with `MODEL_FAMILY=gpt-6-luna`; bootstrap and ledger jobs on the new image; no errors in the API log tail |
+| Live suite (`tests\test_live.py`, importer-a epoch 1) | **12 passed in 472.55 s**: compliance intake with real Document Intelligence and `gpt-6-luna` (SHP-034 gap, repair, approvals, mock filing, zero-call rebuild), already-filed identity, all nine commercial cases, frozen holdout 8/8 clean accepted and 4/4 bad detected (`MISSING_FIELD`, `EVIDENCE_PERIOD`, `SOURCE_MISMATCH`, `HOSTILE_DOCUMENT`) with zero accepted critical errors. Every evidence and commercial turn read back reports `gpt-6-luna-2026-09-22`; extractor "Document Intelligence + Foundry" for PDFs |
+| `cloud-browser.mjs` | **FAILED, stale script, not a model regression**: it stops at its first static check, before any model step, expecting the Trade text "all vessel positions unknown", which the UI dropped in `6e7d4d1`; a one-line correction still did not match the role-based UI, so it was reverted. The script needs a separate update |
+| Spend (estimate from retained usage at retail) | Live suite about USD 0.03 (model about USD 0.01, Document Intelligence 13 pages about USD 0.02), browser check below USD 0.02; Azure billing not yet available |
+
+After the live suite, `importer-a-e1` holds the filed six-import test declaration,
+twelve holdout imports and nine commercial runs (paid operations 59, one mock
+effect). Nothing was reset or deleted; start a fresh demo epoch from the guided
+demo before presenting. Rollback (not needed): `model_name = "gpt-4.1-mini"`,
+`model_version = "2025-04-14"` and `image_digest = sha256:58cd534f...` together,
+targeted plan and apply as above. Open decision: the ledger-failure alert
+(2 resources, plan-only so far).
+
+Raw evidence: `...\22c5d096-...\files\azure` (`rollforward7-plan.log`,
+`rollforward7-apply.log`, `rollforward7-post-targeted-plan.log`,
+`rollforward7-post-full-plan.log`, `rollforward7-deployment.json`,
+`rollforward7-revisions.json`, `image-build-8b316c6.json/.err`,
+`image-context-8b316c6`); `...\2d8e65d6-...\files\arena`
+(`presentation-check-20261101-114005\presentation-proof.json` and store,
+`live-harbor-20261101.log/.xml`, `live-harbor-20261101-readback.json`,
+`cloud-browser-20261101*.log`).
+
 ## Revision 2026-11-01: production model path switched to gpt-6-luna (code only)
 
 Status: **code switched and verified locally with real `gpt-6-luna`; the managed-
@@ -36,7 +72,7 @@ fallbacks (failed extraction, stalled filing, failed scan) are deterministic and
 covered by `tests/test_demo.py`, which passes. Docker is not running, so no local
 emulator was used either.
 
-**Before rollout:** the new Terraform defaults must not reach `harbor-1029` with
+**Before rollout** (done later the same day, see the entry above): the new Terraform defaults must not reach `harbor-1029` with
 the old image. Pin `model_name = "gpt-4.1-mini"` and `model_version =
 "2025-04-14"` in its private variables for any other apply (for example the
 ledger alert) until the image below is ready.
