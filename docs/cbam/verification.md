@@ -1,5 +1,41 @@
 # Verification
 
+## Revision 2026-11-01 (latest): main image rolled out to harbor-1029; cloud browser check repaired
+
+Status: **deployed and verified live; owner-approved image-only rollout of `main`
+plus the `cloud-browser.mjs` repair.** Source `main` at `b51bd9a` (merge of the
+render pipeline with `?fx`, 3D data storytelling, deck repairs and the
+`gpt-6-luna` switch), static assets rebuilt with `tools\cbam-tests\build.mjs`.
+Image `chharbor1029d9e41e.azurecr.io/carbon-harbor@sha256:1159c3343dc728fbeeb5231fc04a7594a65c9340c5f37eb2e76ab6a7ed49c5f4`
+(ACR run `dt8`, tag `b51bd9a`). Previous image `sha256:50a530fb...` (`8b316c6`).
+The backend package, `pyproject.toml`, `uv.lock` and `Dockerfile` are identical to
+`8b316c6` (`git diff 8b316c6 b51bd9a` is empty for them); only the browser UI and docs changed.
+
+| Check | Result |
+|---|---|
+| Pre-flight | No other backend or browser check running; API ready (200); importer-a epoch 1: the latest 100 outbox entries (the API's page) all published, none dead; 107 operations Completed; every execution terminal; paid operations 59. State and variables backed up as `*.backup-20261101-122722`. The ignored `image.auto.tfvars`/`pilot.auto.tfvars` in `infra\cbam` set only variables that `harbor.tfvars` overrides |
+| Plan (`rollforward8.tfplan`, targeted to the three apps and two jobs) | **0 to add, 5 to change, 0 to destroy**: only the container image `sha256:50a530fb...` to `sha256:1159c334...` on `azapi_resource.app` api/business/execution and jobs bootstrap/ledger (plus the api app's computed `output` re-read). No Foundry deployment, SQL, storage, Service Bus, identity, Entra or resource-group change; the ledger alert stayed excluded |
+| Apply | `Apply complete! Resources: 0 added, 5 changed, 0 destroyed` (18-25 s per resource) |
+| Post-apply plans | Targeted: no changes. Full: only `azurerm_monitor_action_group.operations[0]` and `azurerm_monitor_metric_alert.ledger_failed[0]` to add (still an open decision) |
+| Read-back | Active revisions `ch-d9e41e-api--0000007` (Healthy, 1 replica, 100 % traffic), `ch-d9e41e-business--0000007` and `ch-d9e41e-execution--0000007` (Healthy, scaled to zero when idle); jobs on the new image; deployment `evidence` unchanged (`gpt-6-luna` `2026-09-22`, DataZoneStandard 100, Succeeded); no errors in the API log tail |
+| Static assets | 200 for `/`, `/data/animals.bin` (1,668,064 bytes), `/render-pipeline.mjs`, `/story-data.mjs`, `/presentation-charts.mjs`, `/presentation.mjs`, `/business.mjs`; sizes equal the fresh local build. `/healthz`, `/readyz`, `/api/config` 200 |
+| `cloud-browser.mjs` (repaired, CLI-issued delegated token, not PKCE) | **PASS**, 0 page errors. Trade lists all 18 persisted imports. SHP-208 (`MISSING_FIELD`, holdout) shows "Evidence gap: nothing calculated, nothing defaulted" and "Request missing value from supplier" with no calculation (read-only, not clicked). SHP-026 evidence shows `p1:` source anchors and "Document Intelligence + Foundry". The receipt `SIMULATED-` is shown; the summary correctly reads "Inputs changed / new review required" because the live suite added 12 imports after the six-import filing. Customs review, event trace, exact original download (SHA-256 match) and evidence export made **0** mutation POSTs. The commercial journey ran 17 commands, all 2xx: 6 real `gpt-6-luna` investigations (feasible order Recommended, then Stale after a source change; missing freight NeedsFacts, then Recommended after the fact; exhausted budget Capped; Cancelled; feasible order Recommended again); every model identity in the commercial read-back is `gpt-6-luna-2026-09-22` |
+| Backend smoke instead of `tests\test_live.py` | No backend code changed since the image verified by the full live suite on the same day, so the paid suite was not repeated. The browser run exercised authenticated reads, Durable commercial investigations on the new worker revisions and Foundry. Paid operations 59 to 77 (18 model calls), outbox fully published, no dead letters, no execution left pending |
+| Spend | Model calls about USD 0.003 (6 investigations at the measured USD 0.0004 each, [model evaluation](model-evaluation.md)); no Document Intelligence. ACR build a few cents. Azure billing not yet posted |
+
+Rollback (not needed): `image_digest = sha256:50a530fb0b1e25474d6ca6484d586bfb6f8941e508e2e678a5d7623e0d85b82b`,
+the same targeted plan and apply. Data was neither reset nor deleted; `importer-a-e1`
+now also holds the extra commercial runs. Start a fresh demo epoch from the guided demo before presenting.
+
+Raw evidence: `...\22c5d096-...\files\azure` (`image-build-b51bd9a.json/.err`,
+`image-context-b51bd9a`, `rollforward8-init.log`, `rollforward8-plan.log`,
+`rollforward8-apply.log`, `rollforward8-post-targeted-plan.log`,
+`rollforward8-post-full-plan.log`, `rollforward8-revisions.json`);
+`...\2d8e65d6-...\files\arena\cloud-browser-20261101-123556` (`cloud-browser.json`,
+screenshots) and the first, pre-repair failure `cloud-browser-20261101-123459`
+(`cloud-browser-failure.json`: the filed-title assumption, fixed by deriving the
+expected title from persisted inputs exactly as the UI does).
+
 ## Revision 2026-11-01 (later): harbor-1029 rolled forward to gpt-6-luna
 
 Status: **deployed and verified live; owner-approved rollout (image, deployment

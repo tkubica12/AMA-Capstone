@@ -331,8 +331,8 @@ Taken 1 November: switch the code to `gpt-6-luna` (done), no extra
 4. Apply the new ledger-failure alert (`infra/cbam/ledger.tf`); only planned
    (two resources to add), not applied.
 5. ~~Run the managed-scheduler browser check with `gpt-6-luna`~~ (passed under the
-   configured operator identity). `cloud-browser.mjs` is stale since `6e7d4d1`
-   and needs updating before it can verify the Azure UI.
+   configured operator identity). ~~Update `cloud-browser.mjs`~~ (repaired and
+   passing against `harbor-1029` on 1 November, see [verification](verification.md)).
 
 ## Evidence
 
