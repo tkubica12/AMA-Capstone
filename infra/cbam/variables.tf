@@ -49,12 +49,17 @@ variable "enable_cleanup_probe" {
   description = "Temporary owned resource-group/Entra deletion proof. Disable after verifying actual deletion. Ignored unless enable_automatic_cleanup is true."
 }
 variable "model_name" {
-  type    = string
-  default = "gpt-4.1-mini"
+  type        = string
+  default     = "gpt-6-luna"
+  description = "Model of the `evidence` deployment; also the application's MODEL_FAMILY request semantics. gpt-4.1-mini (2025-04-14) is the explicit rollback."
+  validation {
+    condition     = contains(["gpt-6-luna", "gpt-4.1-mini"], var.model_name)
+    error_message = "Only model families with explicit, tested request semantics are supported."
+  }
 }
 variable "model_version" {
   type    = string
-  default = "2025-04-14"
+  default = "2026-09-22"
 }
 variable "budget_native_currency" {
   type        = number

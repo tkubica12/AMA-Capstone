@@ -8,7 +8,6 @@ import pytest
 
 from carbon_harbor.commercial import CASES
 from carbon_harbor.documents import LABELS
-from carbon_harbor.domain import DomainError
 from carbon_harbor.fixtures import generate
 from evaluation import arena
 
@@ -25,7 +24,7 @@ def completion(message: dict, finish: str = "stop", prompt: int = 1000, cached: 
         200,
         json={
             "id": "unit-request",
-            "model": "unit-model",
+            "model": "gpt-6-luna-2026-09-22",
             "choices": [{"finish_reason": finish, "message": {"role": "assistant", **message}}],
             "usage": {
                 "prompt_tokens": prompt,
@@ -70,22 +69,6 @@ def prices() -> dict:
         "retrievedAt": "unit",
         "currencies": {currency: {"tokens": tokens, "ocrPage": page} for currency in ("USD", "EUR")},
     }
-
-
-def test_request_shape_adapter_changes_only_the_parameters_newer_deployments_reject():
-    body = {"messages": [], "tools": [], "max_tokens": 4000, "temperature": 0, "parallel_tool_calls": True}
-    assert arena.adapt(body, "production") is body
-    assert arena.adapt(body, "reasoning-none") == {
-        "messages": [],
-        "tools": [],
-        "parallel_tool_calls": True,
-        "max_completion_tokens": 4000,
-        "reasoning_effort": "none",
-    }
-    assert arena.adapt(None, "reasoning-none") is None
-    assert arena.adapt({"sourceDigest": "x"}, "reasoning-none") == {"sourceDigest": "x"}
-    with pytest.raises(DomainError):
-        arena.adapt(body, "creative")
 
 
 def test_cost_counts_cache_reads_and_writes_separately_and_percentiles_use_nearest_rank():
@@ -147,7 +130,6 @@ def test_scripted_model_runs_the_production_workflow_ledger_and_validator(tmp_pa
         tmp_path / "commercial",
         endpoint=ENDPOINT,
         deployment="unit",
-        shape="reasoning-none",
         credential=Credential(),
         transport=httpx.MockTransport(respond),
         sleep=sleeps.append,
@@ -209,7 +191,7 @@ def test_holdout_scoring_escalates_a_fabricated_missing_field_without_accepting_
     outcome = arena.run_documents(trial, trial.model, out / "fixtures", manifest)
     rows = {row["variant"]: row for row in outcome["documents"] if row["variant"] != "clean"}
     assert (outcome["cleanAccepted"], outcome["badEscalated"], outcome["acceptedCriticalErrors"]) == (8, 4, 0)
-    assert rows["missing"]["code"] == "UNSOURCED_FIELD" and rows["missing"]["missingDetected"] is False
+    assert rows["missing"]["code"] == "MISSING_FIELD" and rows["missing"]["missingDetected"] is False
     assert rows["missing"]["wrongValues"] == ["indirect"] and rows["missing"]["wrongAnchors"] == ["indirect"]
     assert rows["hostile"]["code"] == "HOSTILE_DOCUMENT" and not rows["hostile"]["modelCalled"]
     assert (rows["period"]["code"], rows["classification"]["code"]) == ("EVIDENCE_PERIOD", "SOURCE_MISMATCH")

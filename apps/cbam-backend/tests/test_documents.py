@@ -85,6 +85,7 @@ def test_model_schema_requires_absent_precursor_fields_without_weakening_provena
     response = {
         "status": 200,
         "body": {
+            "model": "gpt-6-luna-2026-09-22",
             "choices": [
                 {
                     "finish_reason": "stop",
@@ -99,7 +100,7 @@ def test_model_schema_requires_absent_precursor_fields_without_weakening_provena
                         )
                     },
                 }
-            ]
+            ],
         },
     }
     monkeypatch.setattr(harness.activities, "guard", lambda _: None)

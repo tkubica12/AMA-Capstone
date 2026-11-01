@@ -43,7 +43,7 @@ acceptance metadata, not a copy of every Durable activity event.
 | Originals | Digest-addressed PDF/XLSX retention and read-back | Private, no-key, versioned Cool Blob |
 | Business transport | Result notifications and mock filing commands | One Service Bus Standard queue, `business` |
 | Managed execution | Durable dispatch, history, timers, replay and instance identities | Durable Task Scheduler Consumption |
-| Model/OCR | Structured extraction and adaptive tool selection; no financial authority | Pinned Foundry deployment; Document Intelligence prebuilt read |
+| Model/OCR | Structured extraction and adaptive tool selection; no financial authority | Pinned Foundry deployment (`gpt-6-luna`, explicit request semantics per model family, response identity checked; [model evaluation](docs/cbam/model-evaluation.md)); Document Intelligence prebuilt read |
 | Bootstrap / cleanup | Schema and contained-user grants / expiry-gated owned-resource removal | Separate Container Apps jobs and managed identities |
 | Ledger audit | Verify historical external checkpoints, generate/export/read back a new native SQL digest | Hourly Container Apps job; separate audit identity and private `ledger-digests` container, no locked retention |
 

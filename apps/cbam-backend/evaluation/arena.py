@@ -9,7 +9,7 @@ baselines make no model call. Synthetic data only; outputs are written outside t
     python -m evaluation.arena prepare  --out DIR [--reference-manifest PATH]
     python -m evaluation.arena prices   --out DIR
     python -m evaluation.arena baseline --out DIR [--trials 3]
-    python -m evaluation.arena run      --out DIR --endpoint URL --deployment NAME [--shape reasoning-none]
+    python -m evaluation.arena run      --out DIR --endpoint URL --deployment NAME [--family gpt-6-luna]
     python -m evaluation.arena report   --out DIR
 """
 
@@ -43,6 +43,7 @@ from carbon_harbor.documents import LABELS, Documents
 from carbon_harbor.domain import PILOT_RULES, DomainError, decimal, require
 from carbon_harbor.fixtures import fixture, generate, render_document
 from carbon_harbor.growth import TURN_LIMIT, Growth
+from carbon_harbor.models import DEFAULT_FAMILY, FAMILIES
 from carbon_harbor.service import Service
 from carbon_harbor.store import Store
 
@@ -53,7 +54,6 @@ ACTOR = Actor(
     "Synthetic arena identity",
 )
 WORKLOADS = ("documents", "commercial", "radar", "journey")
-SHAPES = ("production", "reasoning-none")
 CONCLUDED = ("Recommended", "NeedsFacts", "NoGo")
 CONTROL_CASES = ("exhausted-budget", "cancelled-run")
 COMMERCIAL_ORACLE = {
@@ -119,15 +119,6 @@ TOKEN_METERS = {
 OCR_METER = "S0 Read Pages"
 
 
-def adapt(body: dict | None, shape: str) -> dict | None:
-    """The only request change: newer deployments reject max_tokens/temperature and need reasoning off for tools."""
-    require(shape in SHAPES, "ARENA_SHAPE", "Unknown request shape.")
-    if shape == "production" or not isinstance(body, dict) or "messages" not in body:
-        return body
-    adapted = {key: value for key, value in body.items() if key not in ("max_tokens", "temperature")}
-    return {**adapted, "max_completion_tokens": body["max_tokens"], "reasoning_effort": "none"}
-
-
 class MeteredClient(httpx.Client):
     """Records provider latency and response meters of every request the production activities send."""
 
@@ -162,19 +153,6 @@ class MeteredClient(httpx.Client):
             )
         self.calls.append(record)
         return response
-
-
-class ArenaActivities(Activities):
-    """Production activities; the only override adapts the request shape before the paid claim records it."""
-
-    def __init__(self, *args, shape: str = "production", **kwargs):
-        super().__init__(*args, **kwargs)
-        self.shape = shape
-
-    def paid_post(self, work, step, url, *, body=None, data=None, content_type="application/json"):
-        return super().paid_post(
-            work, step, url, body=adapt(body, self.shape), data=data, content_type=content_type
-        )
 
 
 @dataclass
@@ -254,7 +232,7 @@ class Trial:
         *,
         endpoint: str = "",
         deployment: str = "evidence",
-        shape: str = "production",
+        family: str = DEFAULT_FAMILY,
         credential=None,
         transport: httpx.BaseTransport | None = None,
         sleep=time.sleep,
@@ -266,14 +244,15 @@ class Trial:
             public=directory / "public",
             foundry_endpoint=endpoint,
             model_deployment=deployment,
+            model_family=family,
         )
         self.directory, self.sleep = directory, sleep
         self.store = Store(directory / "events.sqlite")
         self.store.initialize()
         self.documents, self.service = Documents(config), Service(self.store)
         self.http = MeteredClient(transport=transport)
-        self.model = ArenaActivities(config, self.store, self.documents, credential, self.http, shape=shape)
-        self.parser = ArenaActivities(
+        self.model = Activities(config, self.store, self.documents, credential, self.http)
+        self.parser = Activities(
             replace(config, foundry_endpoint=""), self.store, self.documents, None, MeteredClient()
         )
         self.executions: list[dict] = []
@@ -615,7 +594,17 @@ def run_journey(trial: Trial, activities) -> dict:
         trial.service.attach(SCOPE, identifier, document, ACTOR, 1)
         trial.drain(activities)
     gap = trial.store.read(SCOPE, "shipment/SHP-034")
-    result = {"gapStatus": gap["status"], "gapCode": (gap.get("exception") or {}).get("code")}
+    result = {
+        "gapStatus": gap["status"],
+        "gapCode": (gap.get("exception") or {}).get("code"),
+        "gapMessage": (gap.get("exception") or {}).get("message"),
+        "gapCalculated": gap.get("calculation") is not None,
+        "gapEvidence": gap.get("evidence") is not None,
+    }
+    if gap["status"] == "NeedsReview":
+        # The guided demo's next step at the gap: "Request missing value from supplier" (simulated, no message).
+        result["supplierRequest"] = trial.service.clarify(SCOPE, "SHP-034", ACTOR, gap["revision"])["adapter"]
+        gap = trial.store.read(SCOPE, "shipment/SHP-034")
     row = fixture(2)
     customs = deepcopy(gap["shipment"]["customs"])
     customs.update(
@@ -630,6 +619,15 @@ def run_journey(trial: Trial, activities) -> dict:
     document = trial.documents.retain(SCOPE, "SHP-034", "SHP-034-clean.xlsx", clean)
     trial.service.attach(SCOPE, "SHP-034", document, ACTOR, gap["revision"])
     trial.drain(activities)
+    closed = trial.store.read(SCOPE, "shipment/SHP-034")
+    result["gapClosed"] = (
+        closed["status"] == "Ready" and (closed.get("evidence") or {}).get("facts") == row["facts"]
+    )
+    portfolio = trial.store.list(SCOPE, "shipment/")
+    if all(item.get("calculation") for item in portfolio):
+        result["exposureBeforeVerificationEUR"] = str(
+            sum(Decimal(item["calculation"]["exposureEUR"]) for item in portfolio)
+        )
     try:
         for identifier in DEMO_VERIFIED:
             state = trial.store.read(SCOPE, f"shipment/{identifier}")
@@ -851,7 +849,7 @@ def command_run(args) -> int:
                     directory,
                     endpoint=args.endpoint,
                     deployment=args.deployment,
-                    shape=args.shape,
+                    family=args.family,
                     credential=credential,
                 )
                 key = f"arena-{workload}-{number}-{int(time.time())}"
@@ -863,7 +861,7 @@ def command_run(args) -> int:
                 record = {
                     "label": label,
                     "deployment": args.deployment,
-                    "shape": args.shape,
+                    "family": args.family,
                     "priceModel": price_model,
                     "workload": workload,
                     "case": case,
@@ -944,7 +942,7 @@ def command_baseline(args) -> int:
                 record = {
                     "label": label,
                     "deployment": None,
-                    "shape": None,
+                    "family": None,
                     "priceModel": None,
                     "workload": workload,
                     "case": case,
@@ -1355,7 +1353,7 @@ def main(argv: list[str] | None = None) -> int:
         if name == "run":
             command.add_argument("--endpoint", required=True)
             command.add_argument("--deployment", required=True)
-            command.add_argument("--shape", choices=SHAPES, default="production")
+            command.add_argument("--family", choices=list(FAMILIES), default=DEFAULT_FAMILY)
             command.add_argument("--price-model")
             command.add_argument("--label")
             command.add_argument("--workloads", default=",".join(WORKLOADS))

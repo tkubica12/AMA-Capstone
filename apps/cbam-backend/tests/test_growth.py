@@ -931,11 +931,13 @@ def test_growth_model_requires_foundry_and_records_model_progress(portfolios, tm
     def respond(request):
         body = json.loads(request.content)
         assert {item["function"]["name"] for item in body["tools"]} >= {"evaluate_match", "conclude"}
+        assert body["max_completion_tokens"] == 4000 and body["reasoning_effort"] == "none"
+        assert "max_tokens" not in body and "temperature" not in body
         return httpx.Response(
             200,
             json={
                 "id": "chatcmpl-unit",
-                "model": "unit-mock-transport",
+                "model": "gpt-6-luna-2026-09-22",
                 "usage": {"total_tokens": 3},
                 "choices": [
                     {"finish_reason": "tool_calls", "message": {"role": "assistant", "tool_calls": calls}}

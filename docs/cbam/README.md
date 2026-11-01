@@ -24,14 +24,21 @@ $env:AZURE_CONFIG_DIR = "<isolated profile authenticated to the intended tenant>
 $env:DURABLE_TASK_ENDPOINT = "<managed scheduler HTTPS endpoint>"
 $env:DURABLE_TASK_HUB = "carbonharbor-integration"
 $env:FOUNDRY_ENDPOINT = "<Foundry endpoint>"
+$env:MODEL_DEPLOYMENT = "<deployment name; Azure uses evidence>"
+$env:MODEL_FAMILY = "gpt-6-luna"   # explicit request semantics; gpt-4.1-mini only for rollback
 uv run --directory apps\cbam-backend python -m carbon_harbor
 ```
 
 Open `http://127.0.0.1:8080`. Local mode uses SQLite and retained files with real
 managed Durable scheduling. When `DOCUMENT_ENDPOINT` and `FOUNDRY_ENDPOINT` are set,
 supplier documents are read exactly as in Azure (Document Intelligence OCR for PDF,
-Foundry extraction); without them a deterministic local parser is used and the
-evidence says so. Commercial and radar runs always use real Foundry calls.
+Foundry extraction); with `FOUNDRY_ENDPOINT` only, PDFs are read from their text
+layer and the extractor says "Local PDF text layer (no OCR) + Foundry"; without
+either a deterministic local parser is used and the evidence says so. Commercial
+and radar runs always use real Foundry calls. `MODEL_FAMILY` selects the request
+semantics (`gpt-6-luna`: `max_completion_tokens`, no temperature,
+`reasoning_effort: "none"`); an unknown family stops at start-up, and a response
+from a different model is rejected.
 A loopback Durable emulator is supported explicitly, but does not count as the
 managed-service proof. Different stores/worker registrations must never run
 concurrently on one task hub. Azure uses the separate `carbonharbor-<data_epoch>`
