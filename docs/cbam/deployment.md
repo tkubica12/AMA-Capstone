@@ -157,7 +157,10 @@ paid counter; do not truncate test records into an apparently free demo.
 
 `cloud-browser.mjs` reads the actual deployment with a CLI-issued delegated
 token. That is browser/projection proof, not PKCE login, Computer Use or human
-acceptance. It also exercises explicit synthetic commercial commands and leaves
+acceptance. It expects a filed annual declaration in the current demo epoch,
+derives the expected declaration view from the persisted inputs, and checks a
+`MISSING_FIELD` evidence gap read-only when the epoch has one. It also exercises
+explicit synthetic commercial commands and leaves
 a persisted recommendation for inspection. The cloud owner has all pilot roles,
 so this run does not prove a Finance denial or independent segregation.
 Local `browser.mjs` and `commercial-browser.mjs` launch the direct
