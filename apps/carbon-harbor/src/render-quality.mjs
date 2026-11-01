@@ -14,7 +14,7 @@ export const FX_AO_FULL_RESOLUTION_LIMIT = 4.2e6;
 // full-resolution GTAO costs more than the whole scene.
 const PROFILES = Object.freeze({
   low: Object.freeze({ msaa: 4, ao: Object.freeze({ samples: 8, denoise: 8, intensity: .85, scale: .5 }), dof: false, grade: true }),
-  high: Object.freeze({ msaa: 4, ao: Object.freeze({ samples: 12, denoise: 12, intensity: 1, scale: .5 }), dof: true, grade: true }),
+  high: Object.freeze({ msaa: 4, ao: Object.freeze({ samples: 16, denoise: 16, intensity: .9, scale: .5 }), dof: true, grade: true }),
 });
 
 /** Effect settings for one level and drawing-buffer size; `off` means the direct renderer path (null). */
@@ -42,6 +42,14 @@ export function aoWeight(distance) {
   return 1 - .5 * smoothstep(20, 80, distance);
 }
 
+/**
+ * View depth beyond which occlusion fades out (to none at this depth, from half of it): the radius is sized for
+ * the subject, and on far relief it would only leave isolated specks on sub-pixel ridges.
+ */
+export function aoFadeDepth(distance) {
+  return distance > 0 ? distance * 2.5 : 1e4;
+}
+
 const smoothstep = (edge0, edge1, x) => { const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0))); return t * t * (3 - 2 * t); };
 
 /**
@@ -55,7 +63,7 @@ export function closeUpFocus({ distance, zoom = 1, targetToPort, portRadius, sli
   const effective = distance / Math.max(.1, zoom), ratio = effective / portRadius;
   const strength = smoothstep(9, 5.5, ratio);
   if (strength <= .001) return null;
-  return { distance, range: portRadius * .75, strength: +strength.toFixed(4) };
+  return { distance, range: portRadius * 1.1, strength: +strength.toFixed(4) };
 }
 
 /**

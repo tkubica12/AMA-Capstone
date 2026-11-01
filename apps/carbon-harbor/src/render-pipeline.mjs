@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { FullScreenQuad } from './vendor/postprocessing/Pass.js';
 import { GTAOPass } from './vendor/postprocessing/GTAOPass.js';
 import { SimplexNoise } from './vendor/math/SimplexNoise.js';
-import { fxProfile, aoRadius, aoWeight } from './render-quality.mjs';
+import { fxProfile, aoRadius, aoWeight, aoFadeDepth } from './render-quality.mjs';
 
 const VERTEX = `precision highp float;
 uniform mat4 modelViewMatrix;
@@ -34,6 +34,7 @@ float circleOfConfusion(const in float z) {
 const AO = `
 uniform sampler2D tAO;
 uniform float aoIntensity;
+uniform float aoFade;
 float ambientOcclusion(const in vec2 uv, const in float z) {
   vec2 size = vec2(textureSize(tAO, 0));
   vec2 p = uv * size - .5, base = floor(p), f = p - base;
@@ -47,7 +48,7 @@ float ambientOcclusion(const in vec2 uv, const in float z) {
     sum += textureLod(tAO, tap, 0.0).r * weight; weights += weight;
   }
   float ao = weights > 1e-5 ? sum / weights : 1.0;
-  return mix(1.0, ao, aoIntensity);
+  return mix(1.0, ao, aoIntensity * (1.0 - smoothstep(aoFade * .5, aoFade, z)));
 }`;
 
 // Golden-angle gather at half resolution; nearer in-focus samples never smear into a blurred background.
@@ -178,8 +179,8 @@ export class CinematicPipeline {
     this.gtao.pdNoiseTexture.dispose(); this.gtao.pdNoiseTexture = seededNoise();
     this.gtao.pdMaterial.uniforms.tNoise.value = this.gtao.pdNoiseTexture;
     this.gtao.updateGtaoMaterial({ samples: this.profile.ao.samples, distanceExponent: 1.2, distanceFallOff: 1, scale: 1.4 });
-    this.gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 9, rings: 2, samples: this.profile.ao.denoise });
-    const aoUniforms = { tAO: { value: this.gtao.pdRenderTarget.texture }, aoIntensity: { value: this.profile.ao.intensity } };
+    this.gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 12, rings: 3, samples: this.profile.ao.denoise });
+    const aoUniforms = { tAO: { value: this.gtao.pdRenderTarget.texture }, aoIntensity: { value: this.profile.ao.intensity }, aoFade: { value: 1e4 } };
     if (this.profile.dof) {
       this.blurTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
       this.blurTarget.texture.name = 'fx.dof';
@@ -224,6 +225,7 @@ export class CinematicPipeline {
     const radius = aoRadius(distance);
     this.gtao.updateGtaoMaterial({ radius, thickness: radius });
     this.finishUniforms.aoIntensity.value = this.profile.ao.intensity * aoWeight(distance);
+    this.finishUniforms.aoFade.value = aoFadeDepth(distance);
     for (const material of [this.dofGather, ...this.finishVariants.values()]) {
       if (!material) continue;
       material.uniforms.cameraNear.value = camera.near; material.uniforms.cameraFar.value = camera.far;
@@ -239,7 +241,7 @@ export class CinematicPipeline {
     if (dof) {
       this.dofUniforms.focusDistance.value = focus.distance;
       this.dofUniforms.focusRange.value = focus.range;
-      this.dofUniforms.maxBlur.value = 3.5 * this.height / 1080 * focus.strength;
+      this.dofUniforms.maxBlur.value = 2.5 * this.height / 1080 * focus.strength;
       this.pass(this.dofGather, this.blurTarget);
     }
     this.finishUniforms.toneMappingExposure.value = renderer.toneMappingExposure;

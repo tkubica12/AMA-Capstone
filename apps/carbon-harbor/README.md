@@ -61,9 +61,10 @@ following the camera; ordinary work rendering is unchanged.
 atlas renders into a 4x MSAA half-float target with a depth texture, then adds
 ground-truth ambient occlusion (three's `GTAOPass` at half resolution, quarter above
 4.2 MP, with a depth-rebuilt normal buffer and depth-aware upsampling; full weight at
-port range, half on the regional atlas), a miniature depth of field only for port
+port range, half on the regional atlas, fading out beyond 2.5x the camera-target depth
+so far relief gets no specks), a miniature depth of field only for port
 close-ups (camera target on a port, never the regional atlas and never behind a
-slide; at most 3.5 px of blur at 1080p, it eases in and out with motion and snaps when
+slide; at most 2.5 px of blur at 1080p, it eases in and out with motion and snaps when
 held) and a filmic finish (the renderer's ACES tone mapping and sRGB, slight
 contrast/saturation, vignette). `low` keeps occlusion (fewer samples) and the finish;
 `high` adds denser occlusion and the depth of field.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire, registerHooks } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import { fxRequest, fxProfile, FX_LEVELS, FX_AO_FULL_RESOLUTION_LIMIT, nextLowerLevel, aoRadius, aoWeight, closeUpFocus, createFrameGovernor } from '../src/render-quality.mjs';
+import { fxRequest, fxProfile, FX_LEVELS, FX_AO_FULL_RESOLUTION_LIMIT, nextLowerLevel, aoRadius, aoWeight, aoFadeDepth, closeUpFocus, createFrameGovernor } from '../src/render-quality.mjs';
 
 // Same vendored addons as the browser build (three/examples/jsm), without an artifact or WebGL.
 const require = createRequire(new URL('../../../tools/ui-framework-tools/package.json', import.meta.url));
@@ -51,6 +51,9 @@ test('occlusion radius grows with viewing distance inside fixed bounds; its weig
   assert.equal(aoRadius(1), .06); assert.equal(aoRadius(500), 1.1); assert.equal(aoRadius(NaN), .12);
   assert.equal(aoWeight(8), 1); assert.equal(aoWeight(95), .5); assert.equal(aoWeight(NaN), 1);
   assert.ok(aoWeight(40) < 1 && aoWeight(40) > .5);
+  assert.equal(aoFadeDepth(8), 20, 'occlusion fades out beyond the subject depth range');
+  assert.ok(aoFadeDepth(95) > 200, 'the atlas keeps occlusion across the visible relief');
+  assert.equal(aoFadeDepth(NaN), 1e4);
 });
 
 test('depth of field: port close-ups only, never the atlas or behind slides, fading in continuously', () => {
@@ -59,7 +62,7 @@ test('depth of field: port close-ups only, never the atlas or behind slides, fad
   assert.equal(closeUpFocus({ distance: 8, slide: true, ...port }), null, 'behind a slide');
   assert.equal(closeUpFocus({ distance: 8, targetToPort: 3, portRadius: 2 }), null, 'target away from every port');
   const near = closeUpFocus({ distance: 8, ...port });
-  assert.deepEqual(near, { distance: 8, range: 1.5, strength: 1 });
+  assert.deepEqual(near, { distance: 8, range: 2.2, strength: 1 });
   const strengths = [8, 10, 12, 14, 16, 18].map(distance => closeUpFocus({ distance, ...port })?.strength ?? 0);
   for (let i = 1; i < strengths.length; i++) assert.ok(strengths[i] <= strengths[i - 1], 'weaker as the camera backs off');
   assert.ok(strengths[2] > 0 && strengths[2] < 1, 'continuous ramp, no pop');
