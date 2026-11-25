@@ -1,6 +1,31 @@
 # Verification
 
-## Revision 2026-11-01 (latest): main image rolled out to harbor-1029; cloud browser check repaired
+## Revision 2026-11-25 (latest): rendering and presentation fixes rolled out
+
+Status: **deployed and verified live; Terraform state for this run is missing.**
+Runtime source commit `feceba47618da3a77fdfc87310176d232e0fad51` was built as
+ACR run `dt9`, tag `feceba4-20261125084139`, and deployed by immutable image
+`chharbor1029d9e41e.azurecr.io/carbon-harbor@sha256:84aafb8805e9aed90b326c5d1ba3ba582bb6c87ca800e7a35460874c18acebdb`.
+Only the image was changed directly in the existing Azure resources; data and
+the configured expiry were not reset or extended.
+
+| Check | Result |
+|---|---|
+| Before rollout | API ready; 130 completed operations, no unpublished or dead outbox entries, all executions terminal, 77 paid operations; bootstrap and ledger jobs idle |
+| Image read-back | API, business and execution revisions `0000008` healthy; API has 100% of traffic. Both jobs use the same digest. The workers were scaled to zero; their wake-up was not exercised |
+| Configuration | Resource identity, tags, ingress, environment, scalers, probes and job configuration matched the pre-rollout read-back, excluding the intended image and revision changes |
+| Live endpoints and assets | Health, readiness, configuration and authenticated portfolio/growth reads passed. All 16 changed frontend modules and styles matched the local build by SHA-256; the HTML entrypoint matched after API metadata injection. Paid operations remained 77 |
+| Read-only browser | The deployed atlas rendered with WebGL on Intel Iris Xe, displayed 18 persisted imports, and produced no page, console or HTTP errors and no mutation requests. This used a CLI-issued delegated token, not an interactive PKCE login or human acceptance. Browser shutdown hung after the assertions passed, so its owned process was stopped |
+| Local regression | Frontend suite passed; backend: 205 passed, 14 live/scheduler tests skipped |
+
+The original private Terraform state and variables for `harbor-1029` were not
+found. The older `infra\cbam\terraform.tfstate.1791819754.backup` belongs to
+`ch-cbam-20261012-80a717`, not this run, and must not be used for it. No Terraform
+plan or reconciliation was possible; recover or reconstruct the correct state
+and reconcile the image digest before any Terraform apply or teardown. Expiry
+remains `2026-11-30T18:00:00Z`, and automatic cleanup remains disabled.
+
+## Revision 2026-11-01: main image rolled out to harbor-1029; cloud browser check repaired
 
 Status: **deployed and verified live; owner-approved image-only rollout of `main`
 plus the `cloud-browser.mjs` repair.** Source `main` at `b51bd9a` (merge of the
