@@ -172,11 +172,11 @@ test('factory owns one physical material, not geometry/textures/the caller clock
     assert.notEqual(a[key], b[key], `Independent ${key}`);
   }
   for (const material of [a, b]) {
-    assert.equal(material.color.getHex(), 0x084b70);
+    assert.equal(material.color.getHex(), 0x063d5c);
     assert.equal(material.metalness, 0);
     assert.equal(material.ior, 1.333);
-    assert.equal(material.specularIntensity, .72);
-    assert.equal(material.envMapIntensity, .48);
+    assert.equal(material.specularIntensity, .88);
+    assert.equal(material.envMapIntensity, .82);
     assert.equal(material.transparent, false);
     assert.equal(material.opacity, 1);
     assert.equal(material.depthWrite, true);
@@ -188,12 +188,12 @@ test('factory owns one physical material, not geometry/textures/the caller clock
     assert.equal(input.uniforms, uniforms);
     assert.equal(input.uniforms.waterTime, clock);
   }
-  assert.equal(a.roughness, .28); assert.equal(b.roughness, .28);
+  assert.equal(a.roughness, .15); assert.equal(b.roughness, .15);
   let disposedA = 0, disposedB = 0;
   a.addEventListener('dispose', () => disposedA++); b.addEventListener('dispose', () => disposedB++);
   a.color.set(0); a.dispose();
   assert.equal(disposedA, 1); assert.equal(disposedB, 0);
-  assert.equal(b.color.getHex(), 0x084b70); assert.deepEqual(clock, { value: 0 });
+  assert.equal(b.color.getHex(), 0x063d5c); assert.deepEqual(clock, { value: 0 });
   b.dispose();
 });
 
@@ -218,12 +218,12 @@ test('source identity is exact, versioned, and independent of clock identity/val
 test('regional water is an explicit restrained finish without changing preview defaults or resources', () => {
   const clock = time(), local = waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, surfaceScale: 3 });
   const regional = waterSurfaceMaterial(THREE, noiseGLSL, { time: clock, surfaceScale: 3, regional: true });
-  assert.equal(local.roughness, .28);
-  assert.equal(local.specularIntensity, .72);
-  assert.equal(regional.roughness, .38);
-  assert.equal(regional.specularIntensity, .45);
-  assert.equal(regional.envMapIntensity, .28);
-  assert.equal(regional.color.getHex(), 0x0a4563);
+  assert.equal(local.roughness, .15);
+  assert.equal(local.specularIntensity, .88);
+  assert.equal(regional.roughness, .26);
+  assert.equal(regional.specularIntensity, .56);
+  assert.equal(regional.envMapIntensity, .48);
+  assert.equal(regional.color.getHex(), 0x083f5e);
   assert.notEqual(local.customProgramCacheKey(), regional.customProgramCacheKey());
   const localShader = shader(), regionalShader = shader();
   local.onBeforeCompile(localShader); regional.onBeforeCompile(regionalShader);
@@ -392,20 +392,20 @@ test('projected filtering measures the full largest footprint, including shear a
 test('field filtering, mean color, slope and unresolved roughness are bounded and smooth (CPU, not visual proof)', () => {
   const { common, roughness, normal } = parts();
   const { visibility } = projectedFilter(common);
-  let lastField = 1, lastRoughness = .28;
+  let lastField = 1, lastRoughness = .15;
   for (let footprint = 0; footprint <= 4; footprint += .001) {
     const f = visibility(footprint);
     assert.ok(f >= 0 && f <= lastField + 1e-12);
     assert.ok(lastField - f < .005);
     const value = expression(roughness, 'roughnessFactor', {
-      roughnessFactor: .28, waterBodyVisibility: f, waterFineVisibility: visibility(footprint * 2.4)
+      roughnessFactor: .15, waterBodyVisibility: f, waterFineVisibility: visibility(footprint * 2.4)
     });
-    assert.ok(value >= lastRoughness - 1e-12 && value <= .370001);
+    assert.ok(value >= lastRoughness - 1e-12 && value <= .300001);
     assert.ok(value - lastRoughness < .001);
     lastField = f; lastRoughness = value;
   }
   assert.equal(lastField, 0);
-  assert.ok(Math.abs(lastRoughness - .37) < 1e-12);
+  assert.ok(Math.abs(lastRoughness - .30) < 1e-12);
   for (const boundary of [.08, .45]) {
     assert.ok(Math.abs(visibility(boundary - 1e-6) - visibility(boundary + 1e-6)) < 1e-9);
   }
@@ -509,7 +509,7 @@ test('reflection compositing stays finite/bounded at zero alpha and grazing view
     assert.ok(fresnel >= .0204 && fresnel <= 1);
     for (const alpha of [0, .01, .3, 1]) for (const mirrorEdge of [0, .001, .01]) {
       const weight = expression(source, 'reflectionWeight', { reflected: { a: alpha }, fresnel, mirrorEdge });
-      assert.ok(Number.isFinite(weight) && weight >= 0 && weight <= .820001);
+      assert.ok(Number.isFinite(weight) && weight >= 0 && weight <= .900001);
       if (alpha === 0 || mirrorEdge === 0) assert.equal(weight, 0);
     }
   }

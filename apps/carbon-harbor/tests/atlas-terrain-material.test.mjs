@@ -567,6 +567,9 @@ test('illustrative detail texture binds caller-owned map, bounds and strength wi
   assert.equal(shader.uniforms.atlasDetailStrength, material.userData.detailStrength);
   assert.match(shader.fragmentShader, /uniform sampler2D atlasDetailMap;/);
   assert.match(shader.fragmentShader, /normal = normalize\(mat3\(viewMatrix\) \* atlasSurfaceNormal\);/);
+  assert.match(shader.fragmentShader, /atlasWetShore/, 'Detail terrain adds natural coastal wet-shoreline transition.');
+  assert.match(shader.fragmentShader, /atlasScree[\s\S]*smoothstep\(\.04, \.22, atlasSlope\)/, 'Close-range scree is slope-gated rather than flat desert blotches.');
+  assert.match(shader.fragmentShader, /roughnessFactor = clamp\(mix\(\.95, \.82, atlasRockExposure\)/, 'Detail terrain modulates surface roughness across sand, rock, shore and snow.');
   assert.doesNotMatch(shader.fragmentShader, /atlasReliefMap/);
   material.dispose();
   assert.equal(disposed, 0, 'The caller disposes the shared detail texture.');

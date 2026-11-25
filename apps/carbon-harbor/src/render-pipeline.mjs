@@ -75,7 +75,7 @@ void main() {
   fragColor = vec4(color / weights, 1.0);
 }`;
 
-// Tone mapping and sRGB as the renderer would, then a restrained grade and vignette.
+// Tone mapping and sRGB as the renderer would, then depth-aware local clarity, subtle maritime split-tone and vignette.
 const FINISH = `precision highp float;
 #include <packing>
 #include <tonemapping_pars_fragment>
@@ -96,17 +96,36 @@ out vec4 fragColor;
 void main() {
   vec3 color = texture(tColor, vUv).rgb;
   float z = viewDistance(vUv);
+  float clarityWeight = 1.0;
+  #ifdef USE_DOF
+    float coc = circleOfConfusion(z);
+    clarityWeight = 1.0 - smoothstep(.2, .8, coc);
+  #endif
+  // Subtle depth-aware unsharp clarity on in-focus architectural detail; skips depth discontinuities to avoid halos.
+  vec2 stepUv = 1.25 / resolution;
+  vec3 localAvg = vec3(0.0); float localW = 0.0;
+  for (int i = 0; i < 4; i++) {
+    vec2 dir = vec2(i < 2 ? -1.0 : 1.0, (i == 0 || i == 2) ? -1.0 : 1.0);
+    vec2 tap = vUv + dir * stepUv;
+    float w = 1.0 / (1.0 + abs(viewDistance(tap) - z) / max(z, 1e-3) * 45.0);
+    localAvg += textureLod(tColor, tap, 0.0).rgb * w; localW += w;
+  }
+  if (localW > 1e-4) color = max(vec3(0.0), color + (color - localAvg / localW) * (.13 * clarityWeight));
   color *= ambientOcclusion(vUv, z);
   #ifdef USE_DOF
-    color = mix(color, texture(tBlur, vUv).rgb, smoothstep(.6, 2.2, circleOfConfusion(z)));
+    color = mix(color, texture(tBlur, vUv).rgb, smoothstep(.6, 2.2, coc));
   #endif
   color = ACESFilmicToneMapping(color);
   color = sRGBTransferOETF(vec4(color, 1.0)).rgb;
   float luma = dot(color, vec3(.2126, .7152, .0722));
   color = mix(vec3(luma), color, saturation);
   color = clamp(color + contrast * (color - .5) * (1.0 - abs(2.0 * color - 1.0)), 0.0, 1.0);
+  // Restrained maritime split-toning: cool deep-navy shadow nuance, gentle warm sunlit highlight polish.
+  float shadowBand = (1.0 - smoothstep(.05, .42, luma)) * smoothstep(0.0, .06, luma);
+  float hiBand = smoothstep(.55, .95, luma);
+  color = clamp(color + shadowBand * vec3(-.006, .001, .011) + hiBand * vec3(.010, .005, -.004), 0.0, 1.0);
   vec2 centred = (vUv - .5) * vec2(resolution.x / resolution.y, 1.0);
-  color *= 1.0 - vignette * smoothstep(.55, 1.25, length(centred));
+  color *= 1.0 - vignette * smoothstep(.58, 1.28, length(centred));
   fragColor = vec4(color, 1.0);
 }`;
 
@@ -164,7 +183,7 @@ const raw = (fragmentShader, uniforms, defines = {}) => new THREE.RawShaderMater
 export class CinematicPipeline {
   constructor(renderer, scene, camera, { level = 'high' } = {}) {
     Object.assign(this, { renderer, scene, camera, level, width: 0, height: 0, disposed: false });
-    this.profile = fxProfile(level, renderer.getDrawingBufferSize(new THREE.Vector2()));
+    this.profile = fxProfile(level);
     if (!this.profile) throw new RangeError('The off level renders directly; it has no pipeline');
     const depthTexture = new THREE.DepthTexture(1, 1, THREE.UnsignedIntType);
     this.sceneTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: this.profile.msaa, depthTexture });
@@ -191,7 +210,7 @@ export class CinematicPipeline {
     const finishDefines = { ACES_FILMIC_TONE_MAPPING: '', SRGB_TRANSFER: '', USE_AO: '' };
     this.finishVariants = new Map();
     this.finishUniforms = { tColor: { value: this.sceneTarget.texture }, resolution: { value: new THREE.Vector2() },
-      toneMappingExposure: { value: renderer.toneMappingExposure }, vignette: { value: .16 }, contrast: { value: .12 }, saturation: { value: 1.06 },
+      toneMappingExposure: { value: renderer.toneMappingExposure }, vignette: { value: .13 }, contrast: { value: .13 }, saturation: { value: 1.07 },
       ...depth(), ...aoUniforms, ...(this.profile.dof ? { tBlur: { value: this.blurTarget.texture }, ...this.dofUniforms } : {}) };
     this.finish = dof => {
       const key = dof ? 'dof' : 'plain';
@@ -204,6 +223,7 @@ export class CinematicPipeline {
     width = Math.max(1, Math.floor(width)); height = Math.max(1, Math.floor(height));
     if (width === this.width && height === this.height) return;
     this.width = width; this.height = height;
+    this.profile = fxProfile(this.level, { width, height });
     this.sceneTarget.setSize(width, height);
     const ao = this.profile.ao.scale, aoWidth = Math.max(1, Math.ceil(width * ao)), aoHeight = Math.max(1, Math.ceil(height * ao));
     this.normalTarget.setSize(aoWidth, aoHeight);
@@ -248,7 +268,7 @@ export class CinematicPipeline {
     this.pass(this.finish(dof), null);
     renderer.info.autoReset = autoReset;
     renderer.setRenderTarget(previous);
-    this.lastFrame = { dof, focus: dof ? { ...focus } : null, aoRadius: +radius.toFixed(4) };
+    this.lastFrame = { dof, focus: dof ? { ...focus } : null, aoRadius: +radius.toFixed(4), aoSize: [this.normalTarget.width, this.normalTarget.height] };
     return triangles;
   }
   dispose() {

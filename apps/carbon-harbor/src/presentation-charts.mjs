@@ -14,7 +14,7 @@ const svg = (id, width, height, title, body) => `<svg class="chart-svg" viewBox=
 const tag = (content, basis) => `<span class="chart-tag" data-basis="${basis}">${escape(content)}</span>`;
 const figure = (id, heading, source, body, foot = '') =>
   `<figure class="presentation-chart" data-chart="${id}"><figcaption><strong>${escape(heading)}</strong>${source}</figcaption>${body}${foot}</figure>`;
-const minus = value => `${value < 0 ? '+' : '\u2212'}`;
+const minus = value => value === 0 ? '' : value < 0 ? '+' : '\u2212';
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 export const sourceTag = figures => figures.reference
   ? tag(`Reference run, recorded ${figures.recorded}. Not this session`, 'reference') : tag('Measured in this session', 'measured');
@@ -34,19 +34,19 @@ export function renderEvidenceChart(figures) {
     base - split[index] >= 24 ? label(x + bar / 2, base - (base - split[index]) / 2 + 6, eur(unchanged[index], 2), 'chart-inside', 'middle') : '',
     split[index] - tops[index] >= 30 ? label(x + bar / 2, tops[index] + (split[index] - tops[index]) / 2 + 7, eur(verified[index], 2), 'chart-inside strong', 'middle') : '',
     label(x + bar / 2, tops[index] - 14, eur(totals[index], 2), 'chart-value', 'middle'),
-    label(x + bar / 2, base + 28, index ? 'With verified data' : 'On default values', 'chart-axis-label', 'middle'),
+    label(x + bar / 2, base + 28, index ? 'With current evidence' : 'On default values', 'chart-axis-label', 'middle'),
   ].join('')).join('');
   const middle = (tops[0] + tops[1]) / 2;
   const delta = [
     line(xs[0] + bar, tops[0], gauge, tops[0], 'chart-guide'), line(xs[1] + bar, tops[1], gauge, tops[1], 'chart-guide'),
     line(gauge, tops[0], gauge, tops[1], 'chart-gauge'),
-    label(gauge + 14, middle - 10, `${minus(saving)}${eur(Math.abs(saving), 2)}`, 'chart-delta'),
-    label(gauge + 14, middle + 18, `${minus(saving)}${percent(Math.abs(figures.savingShare ?? 0))} in total`, 'chart-small'),
+    label(gauge + 14, middle - 10, `${minus(saving)}${eur(Math.abs(saving), 2)}`, `chart-delta${saving < 0 ? ' warning' : ''}`),
+    figures.savingShare == null ? '' : label(gauge + 14, middle + 18, `${minus(saving)}${percent(Math.abs(figures.savingShare))} in total`, 'chart-small'),
     figures.unitReduction == null ? '' : label(gauge + 14, middle + 42, `${minus(figures.unitReduction)}${percent(Math.abs(figures.unitReduction))} per verified euro`, 'chart-small muted'),
     unverified > 0 ? line(xs[0] + bar, split[0], xs[1], split[1], 'chart-guide') : '',
     line(30, base, width - 20, base, 'chart-axis'),
   ].join('');
-  const title = `Exposure on the same imports: ${eur(totals[0], 2)} on default values, ${eur(totals[1], 2)} with verified supplier data.`;
+  const title = `Exposure on the same calculated imports: ${eur(totals[0], 2)} on default values, ${eur(totals[1], 2)} with current evidence.`;
   const legend = `<ul class="chart-legend">${figures.verified ? `<li data-series="default">${plural(figures.verified, 'import')} with ${figures.verified === 1 ? 'a verifier report' : 'verifier reports'}, on default values</li>
     <li data-series="verified">Same ${figures.verified}, verified actual emissions</li>` : ''}${unverified ? `<li data-series="unchanged">${unverified} without reports: unchanged</li>` : ''}</ul>`;
   return figure('evidence', 'Same portfolio, different evidence', sourceTag(figures), svg('evidence', width, height, title, bars + delta), legend);

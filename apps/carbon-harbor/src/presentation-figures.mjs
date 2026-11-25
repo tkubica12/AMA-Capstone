@@ -30,13 +30,14 @@ export const REFERENCE_RUN = Object.freeze({
 
 // Totals over calculated rows: default-value baseline, achieved exposure, and the reduction per verified euro.
 function exposureTotals(rows) {
-  const calculated = rows.filter(row => row.achieved != null), verified = rows.filter(row => row.verified);
+  const calculated = rows.filter(row => row.achieved != null), verified = calculated.filter(row => row.verified);
+  const tonnes = subset => subset.every(row => Number.isFinite(row.tonnes)) ? sum(subset.map(row => row.tonnes)) : null;
   const baseline = calculated.length ? sum(calculated.map(row => row.baseline)) : null;
   const achieved = calculated.length ? sum(calculated.map(row => row.achieved)) : null;
   const verifiedBaseline = sum(verified.map(row => row.baseline)), verifiedAchieved = sum(verified.map(row => row.achieved));
   return {
     calculated: calculated.length, verified: verified.length,
-    tonnes: sum(rows.map(row => row.tonnes)), verifiedTonnes: sum(verified.map(row => row.tonnes)),
+    tonnes: tonnes(calculated), verifiedTonnes: tonnes(verified),
     baselineEUR: baseline, achievedEUR: achieved, savingEUR: baseline == null ? null : baseline - achieved,
     savingShare: baseline ? (baseline - achieved) / baseline : null,
     verifiedBaselineEUR: verifiedBaseline, verifiedAchievedEUR: verifiedAchieved,
@@ -74,14 +75,15 @@ export function portfolioFigures(snapshot) {
   const rows = shipments.map(item => {
     const achieved = number(item.calculation?.exposureEUR);
     const baseline = number(item.comparison?.default?.exposureEUR) ?? achieved;
-    return { id: item.shipment.id, tonnes: number(item.shipment.mass) ?? 0, achieved, baseline,
+    return { id: item.shipment.id, tonnes: number(item.calculation?.massTonnes), achieved, baseline,
       extracted: Boolean(item.evidence?.facts), verified: Boolean(item.evidence?.verification && item.comparison),
       ready: item.status === 'Ready', matched: item.reconciliation?.status === 'Matched' };
   });
   const exceptions = shipments.filter(item => item.exception || ['NeedsReview', 'Rejected'].includes(item.status)).length;
-  // Human decisions taken in this run: reviewed customs corrections and replaced supplier sources.
+  // Count an answered supplier request only after a different retained source supplied validated facts.
   const resolved = sum(shipments.map(item => Number((item.shipment.customs?.revision ?? 1) > 1)
-    + Number(Boolean(item.document?.name) && item.document.name !== `${item.shipment.id}.pdf`)));
+    + Number(Boolean(item.clarification?.sourceHash && item.document?.digest && item.evidence?.facts)
+      && item.clarification.sourceHash !== item.document.digest)));
   const review = snapshot?.declaration ?? {}, digest = review.artifact?.digest;
   return {
     reference: false,
@@ -167,3 +169,9 @@ export const eur = (value, digits = 1) => {
   return `${sign}EUR ${Math.round(absolute).toLocaleString('en-GB')}`;
 };
 export const percent = (value, digits = 0) => value == null || !Number.isFinite(value) ? 'Unknown' : `${(value * 100).toFixed(digits)}%`;
+
+export function exposureChange(saving) {
+  if (saving == null || !Number.isFinite(saving)) return 'Unknown';
+  if (saving === 0) return 'No change';
+  return `${eur(Math.abs(saving), 2)} ${saving > 0 ? 'less' : 'more'}`;
+}

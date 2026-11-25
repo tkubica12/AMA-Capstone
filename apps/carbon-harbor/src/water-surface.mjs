@@ -1,4 +1,4 @@
-export const WATER_SURFACE_MATERIAL_VERSION = 'water-projected-detail-v3';
+export const WATER_SURFACE_MATERIAL_VERSION = 'water-projected-detail-v4';
 
 const VERTEX_COMMON = '\nvarying vec3 waterPosition;';
 const WORLD_ANCHOR = '\nwaterPosition = (modelMatrix * vec4(transformed, 1.)).xyz;';
@@ -46,15 +46,15 @@ waterDepth = mix(waterDepth, max(-sign(waterShelf) * waterShelf * waterShelf * 6
 waterDepth = mix(waterDepth, max(-sign(waterBroad) * waterBroad * waterBroad * 6000., 0.), .2);
 // Break contour-like bands with a gentle depth wobble before the colour ramp.
 waterDepth *= .8 + .4 * waterCurrent;
-vec3 waterDeep = pow(vec3(.04, .15, .27), vec3(2.2));
-vec3 waterOpen = pow(vec3(.05, .22, .35), vec3(2.2));
-vec3 waterShelfColor = pow(vec3(.09, .32, .42), vec3(2.2));
-vec3 waterShallow = pow(vec3(.20, .47, .50), vec3(2.2));
-vec3 waterTint = mix(waterShallow, waterShelfColor, smoothstep(2., 90., waterDepth));
-waterTint = mix(waterTint, waterOpen, smoothstep(40., 900., waterDepth));
+vec3 waterDeep = pow(vec3(.025, .12, .24), vec3(2.2));
+vec3 waterOpen = pow(vec3(.045, .20, .34), vec3(2.2));
+vec3 waterShelfColor = pow(vec3(.08, .31, .43), vec3(2.2));
+vec3 waterShallow = pow(vec3(.18, .48, .53), vec3(2.2));
+vec3 waterTint = mix(waterShallow, waterShelfColor, smoothstep(2., 95., waterDepth));
+waterTint = mix(waterTint, waterOpen, smoothstep(45., 920., waterDepth));
 waterTint = mix(waterTint, waterDeep, smoothstep(700., 3600., waterDepth));
 // Soft coastal rim: very shallow water near land lifts slightly, illustrative not surveyed.
-waterTint = mix(waterTint, pow(vec3(.36, .60, .58), vec3(2.2)), (1. - smoothstep(0., 9., waterDepth)) * .45);
+waterTint = mix(waterTint, pow(vec3(.34, .63, .62), vec3(2.2)), (1. - smoothstep(0., 13., waterDepth)) * .42);
 waterTint *= 1. + (waterPatch - .5) * .16;
 diffuseColor.rgb = mix(diffuseColor.rgb, waterTint, waterDetailWeight);`;
 
@@ -64,8 +64,8 @@ uniform vec4 waterDetailBounds;`;
 
 const roughnessSource = regional => `
 // Unresolved ripples become roughness, rather than flickering point highlights.
-roughnessFactor = clamp(roughnessFactor + .07 * (1. - waterBodyVisibility)
-  + .02 * (1. - waterFineVisibility), ${regional ? '.38, .52' : '.28, .4'});`;
+roughnessFactor = clamp(roughnessFactor + .11 * (1. - waterBodyVisibility)
+  + .04 * (1. - waterFineVisibility), ${regional ? '.26, .44' : '.15, .32'});`;
 
 const normalSource = regional => `
 // Transform each noise gradient back to world XZ; no globally phase-locked wave crests.
@@ -206,9 +206,9 @@ export function waterSurfaceMaterial(THREE, noiseGLSL, options = {}) {
     throw new TypeError('waterSurfaceMaterial requires THREE.MeshPhysicalMaterial.');
   }
   const material = new THREE.MeshPhysicalMaterial({
-    color: regional ? '#0a4563' : '#084b70', roughness: regional ? .38 : .28, metalness: 0, ior: 1.333,
-    specularIntensity: regional ? .45 : .72, envMapIntensity: regional ? .28 : .48,
-    emissive: '#032538', emissiveIntensity: .06
+    color: regional ? '#083f5e' : '#063d5c', roughness: regional ? .26 : .15, metalness: 0, ior: 1.333,
+    specularIntensity: regional ? .56 : .88, envMapIntensity: regional ? .48 : .82,
+    emissive: '#021f30', emissiveIntensity: .05
   });
   material.onBeforeCompile = shader => {
     const transformed = transformWaterSurfaceShader(shader, noiseGLSL, { surfaceScale, time, regional, detail });

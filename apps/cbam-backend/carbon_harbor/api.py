@@ -99,14 +99,16 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
     @app.middleware("http")
     async def response_headers(request, call_next):
         response = await call_next(request)
-        response.headers.update(
-            {
-                "X-Content-Type-Options": "nosniff",
-                "Referrer-Policy": "no-referrer",
-                "Content-Security-Policy": CSP,
-                "Cache-Control": "no-store",
-            }
-        )
+        headers = {
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "no-referrer",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+            "Content-Security-Policy": CSP,
+        }
+        if "cache-control" not in response.headers:
+            headers["Cache-Control"] = "no-store"
+        response.headers.update(headers)
         return response
 
     @app.get("/healthz")
@@ -208,7 +210,7 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                 return Response(
                     documents.read(document),
                     media_type=MIME[document["type"]],
-                    headers={"Content-Disposition": f'inline; filename="{document["name"]}"'},
+                    headers={"Content-Disposition": f'inline; filename="{Path(document["name"]).name}"'},
                 )
             require(method == "POST", "METHOD", "This action requires POST.", 405)
             if action in ("document", "customs-document"):
@@ -364,6 +366,10 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
             )
         suffix = target.suffix
         media_type = "text/javascript" if suffix in (".mjs", ".js") else None
-        return FileResponse(Path(target), media_type=media_type)
+        return FileResponse(
+            Path(target),
+            media_type=media_type,
+            headers={"Cache-Control": "public, max-age=300, must-revalidate"},
+        )
 
     return app

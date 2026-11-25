@@ -30,8 +30,20 @@ test('offscreen, far and behind-camera boxes leave the detailed tier safely', ()
   const box = (a, b) => new THREE.Box3(new THREE.Vector3(...a), new THREE.Vector3(...b));
   for (const bounds of [
     box([100, 0, -10], [101, 1, -9]), box([-1, -1, 1], [1, 1, 2]),
-    box([-1, -1, -101], [1, 1, -100]), box([-1, -1, -2], [1, 1, 0]),
+    box([-1, -1, -101], [1, 1, -100]), box([100, -1, -2], [101, 1, 2]),
   ]) assert.equal(projectedBoundsPixels(THREE, bounds, camera, 1000, 1000), 0);
   assert.throws(() => projectedBoundsPixels(THREE, new THREE.Box3(), camera, 1000, 1000), /bounds/);
   assert.throws(() => projectedBoundsPixels(THREE, box([0, 0, -5], [1, 1, -4]), camera, 0, 1000), /dimensions/);
+});
+test('a visible port does not lose detail when its bounds cross the near plane or contain the camera', () => {
+  const camera = new THREE.PerspectiveCamera(90, 1, 1, 100);
+  const box = new THREE.Box3(new THREE.Vector3(-.4, -.2, -4), new THREE.Vector3(.4, .2, -.5));
+  // At the near plane the 0.8-unit wide slice covers 40% of the viewport, not the narrower far-face span.
+  const pixels = projectedBoundsPixels(THREE, box, camera, 1000, 1000);
+  assert.ok(Math.abs(pixels - 400) < 1e-8);
+  assert.equal(screenDetailTier(pixels), 'detail');
+  box.min.set(-20, -20, -4); box.max.set(20, 20, 4);
+  assert.equal(projectedBoundsPixels(THREE, box, camera, 1000, 1000), 1000);
+  camera.rotation.y = Math.PI; camera.updateMatrixWorld(); camera.setViewOffset(2000, 1000, 1000, 0, 1000, 1000);
+  assert.equal(projectedBoundsPixels(THREE, box, camera, 1000, 1000), 1000);
 });

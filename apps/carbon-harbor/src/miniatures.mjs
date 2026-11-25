@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { vessel, portModel, ocean, studioEnvironment } from './world.mjs';
+import { vessel, portModel, ocean } from './world.mjs';
+import { studioEnvironment } from './maritime-light.mjs';
 import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_PREVIEW_ENVELOPE, vesselProfileForShipment } from './vessel-contract.mjs';
 import { terminalGround } from './terminal-ground.mjs';
 import { packPreviewTiles } from './preview-layout.mjs';
@@ -10,6 +11,8 @@ import { portSpatialProfile } from './port-profiles.mjs';
 import { animatePort, animalVisit, ANIMAL_VISITS, sampleRoute } from './ambient.mjs';
 import { createAnimal, poseAnimal, disposeAnimal, ANIMAL_SPECIES } from './animals.mjs';
 import { dressAnimal, contactShadow, contactShadowTexture } from './animal-dress.mjs';
+
+const PREVIEW_SUN = new THREE.Vector3(-5, 7, -3), PREVIEW_FILL = new THREE.Vector3(5, 4, 4);
 
 function release(scene) {
   const geometries = new Set(), materials = new Set();
@@ -49,8 +52,8 @@ export class MiniatureViews {
     this.renderer.domElement.addEventListener('webglcontextlost', this.contextLost);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.environment = studioEnvironment(this.renderer);
+    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.environment = studioEnvironment(this.renderer, PREVIEW_SUN, PREVIEW_FILL);
     const gl = this.renderer.getContext(), viewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
     const maximum = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_TEXTURE_SIZE));
     this.limits = { width: Math.min(maximum, viewport[0]), height: Math.min(maximum, viewport[1]) };
@@ -60,16 +63,22 @@ export class MiniatureViews {
     const key = `${kind}:${id}`;
     if (this.scenes.has(key)) return this.scenes.get(key);
     const scene = new THREE.Scene(); scene.background = new THREE.Color('#092b40');
-    scene.environment = this.environment.texture; scene.environmentIntensity = .4;
-    scene.add(new THREE.HemisphereLight('#dceaf1', '#566b6a', .8));
-    const sun = new THREE.DirectionalLight('#fff0d8', 3.1); sun.position.set(-5, 7, -3); sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: .1, far: 20 });
+    if (kind === 'port') scene.fog = new THREE.Fog('#0c3147', 16, 52);
+    scene.environment = this.environment.texture; scene.environmentIntensity = .62;
+    scene.add(new THREE.HemisphereLight('#dcecf7', '#566968', .74));
+    const fill = new THREE.DirectionalLight('#8ec3e6', .42); fill.position.copy(PREVIEW_FILL); scene.add(fill);
+    const sun = new THREE.DirectionalLight('#ffefd6', 3.2); sun.position.copy(PREVIEW_SUN); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    if (kind === 'vessel') {
+      Object.assign(sun.shadow.camera, { left: -2.2, right: 2.2, top: 2.2, bottom: -2.2, near: .1, far: 20 });
+    } else {
+      Object.assign(sun.shadow.camera, { left: -4.4, right: 4.4, top: 4.4, bottom: -4.4, near: .1, far: 22 });
+    }
     if (kind === 'port' && id === 'port-ain-sokhna') {
       sun.shadow.mapSize.set(4096, 4096);
       Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: .1, far: 45 });
     }
-    sun.shadow.normalBias = .008; sun.shadow.bias = -.0002; scene.add(sun);
+    sun.shadow.normalBias = kind === 'vessel' ? .004 : .006; sun.shadow.bias = -.00015; scene.add(sun);
     if (kind === 'port' && id === 'port-ain-sokhna') sun.shadow.bias *= 19.9 / 44.9;
     sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
     let model;

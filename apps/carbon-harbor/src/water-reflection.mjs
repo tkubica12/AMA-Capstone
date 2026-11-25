@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Reflector } from './vendor/Reflector.js';
 
-export const WATER_REFLECTION_VERSION = 'harbor-planar-coherent-v2';
+export const WATER_REFLECTION_VERSION = 'harbor-planar-coherent-v3';
 
 const attached = new WeakSet();
 const UNIFORMS = `
@@ -28,7 +28,7 @@ if (harborReflectionEnabled > .5) {
       vec4 reflected = texture2D(harborReflection, clamp(mirrorUv, vec2(.5 / 768.), vec2(1. - .5 / 768.)));
       float facing = clamp(dot(normal, normalize(vViewPosition)), 0., 1.);
       float fresnel = .0204 + .9796 * pow(1. - facing, 5.);
-      float reflectionWeight = clamp(reflected.a, 0., 1.) * (.16 + .66 * fresnel)
+      float reflectionWeight = clamp(reflected.a, 0., 1.) * (.22 + .68 * fresnel)
         * smoothstep(0., 2. / 768., mirrorEdge);
       vec3 reflectedColor = reflected.rgb / max(reflected.a, .001);
       outgoingLight = mix(outgoingLight, reflectedColor * vec3(.94, .98, 1.), reflectionWeight);

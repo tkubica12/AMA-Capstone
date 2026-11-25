@@ -19,10 +19,10 @@ export function terminalGround(portId) {
   const easternCourt = portId === 'port-odesa';
   const ground = terminalGroundMaterial(THREE, SURFACE_NOISE, { dry });
   ground.color.set(spatial.groundColor);
-  const concrete = weatheredMaterial('#aaa594', { scale: 32, strength: .07, roughness: .91 });
-  const wall = weatheredMaterial('#8e948b', { scale: 24, strength: .1, roughness: .82 });
-  const roof = weatheredMaterial('#536976', { scale: 20, strength: .12, metalness: .2, roughness: .56 });
-  const pavement = weatheredMaterial('#444f51', { scale: 24, roughness: .9 });
+  const concrete = weatheredMaterial('#a39e8d', { scale: 32, strength: .13, roughness: .9, waterline: true });
+  const wall = weatheredMaterial('#8e948b', { scale: 24, strength: .14, roughness: .82 });
+  const roof = weatheredMaterial('#536976', { scale: 20, strength: .15, metalness: .22, roughness: .54 });
+  const pavement = weatheredMaterial('#424d50', { scale: 24, strength: .14, roughness: .9 });
   const paint = new THREE.MeshStandardMaterial({ color: '#b5b5a4', roughness: .9 });
   const joints = new THREE.MeshStandardMaterial({ color: '#777970', roughness: .95 });
   const addBox = (size, position, mat) => {

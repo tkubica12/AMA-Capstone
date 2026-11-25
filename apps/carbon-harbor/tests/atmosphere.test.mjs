@@ -22,6 +22,7 @@ test('edge clouds are a non-interactive, non-shadowing overlay sharing the calle
   clouds.raycast(new THREE.Raycaster(), hits);
   assert.equal(hits.length, 0, 'Clouds never intercept picking.');
   assert.match(clouds.material.fragmentShader, /cloudMask = 1\. - smoothstep\(/, 'Clouds are restricted to the frame edges.');
+  assert.match(clouds.material.fragmentShader, /cloudSun = cloudDensity\(/, 'Clouds sample directional sun self-shadowing.');
   assert.match(worldSource, /atmosphereClouds\(THREE, SURFACE_NOISE, \{ time: this\.sea\.userData\.time \}\)/);
   clouds.geometry.dispose(); clouds.material.dispose();
 });

@@ -20,12 +20,14 @@ import { bulkTerminalSite } from './bulk-terminal-site.mjs';
 import { containerTerminalSite } from './container-terminal-site.mjs';
 import { waterSurfaceMaterial } from './water-surface.mjs';
 import { atmosphereClouds } from './atmosphere.mjs';
+import { studioEnvironment } from './maritime-light.mjs';
+export { studioEnvironment };
 import { animatePort, voyageHeading, animalVisit, animalVisitIndex, ANIMAL_VISITS, ANIMAL_ROUTES, sampleRoute } from './ambient.mjs';
 import { addPortMachines } from './harbour-machines.mjs';
 import { createAnimal, poseAnimal, disposeAnimal, ANIMAL_SPECIES } from './animals.mjs';
 import { dressAnimal, contactShadow as animalContactShadow, contactShadowTexture } from './animal-dress.mjs';
 import { CinematicPipeline, GpuFrameTimer } from './render-pipeline.mjs';
-import { fxRequest, nextLowerLevel, closeUpFocus, createFrameGovernor } from './render-quality.mjs';
+import { FX_LEVELS, fxRequest, nextLowerLevel, closeUpFocus, createFrameGovernor } from './render-quality.mjs';
 import { EvidenceLayer, PLACEMENTS } from './evidence-volumes.mjs';
 import { RadarLayer } from './radar-choreography.mjs';
 import { coveredShare } from './story-data.mjs';
@@ -44,17 +46,54 @@ function disposeModelResources(model) {
   for (const mat of materials) mat.dispose();
   return { geometryDisposed: geometries.size, materialDisposed: materials.size };
 }
-export function weatheredMaterial(color, { scale = 18, strength = .18, ...properties } = {}) {
+export function weatheredMaterial(color, { scale = 18, strength = .18, waterline = false, ...properties } = {}) {
   const mat = material(color, properties);
   mat.onBeforeCompile = shader => {
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 surfacePosition;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nsurfacePosition = position;');
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 surfacePosition;\n${SURFACE_NOISE}`)
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 surfacePosition;\nvarying vec3 surfaceWorldPos;\nvarying vec3 surfaceWorldNorm;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nsurfacePosition = position;')
+      .replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
+        vec4 weatheredWorld = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          weatheredWorld = instanceMatrix * weatheredWorld;
+        #endif
+        weatheredWorld = modelMatrix * weatheredWorld;
+        surfaceWorldPos = weatheredWorld.xyz;
+        surfaceWorldNorm = normalize(transformNormalByInverseViewMatrix(transformedNormal, viewMatrix));`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\nvarying vec3 surfacePosition;\nvarying vec3 surfaceWorldPos;\nvarying vec3 surfaceWorldNorm;\n${SURFACE_NOISE}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        float wear = surfaceFbm(surfacePosition.xz * ${scale.toFixed(2)} + surfacePosition.y * vec2(4.7, 11.3));
-        diffuseColor.rgb *= ${ (1 - strength).toFixed(3) } + ${ (strength * 1.6).toFixed(3) } * wear;`);
+        vec2 wearCoord = surfacePosition.xz * ${scale.toFixed(2)} + surfacePosition.y * vec2(4.7, 11.3);
+        vec2 wearBroadCoord = surfacePosition.xz * ${(scale * .22).toFixed(2)} + surfacePosition.y * vec2(1.1, 2.3);
+        float wearFineFilter = 1. - smoothstep(.35, 1.15, length(fwidth(wearCoord)) * 2.03);
+        float wearBroadFilter = 1. - smoothstep(.35, 1.15, length(fwidth(wearBroadCoord)) * 2.03);
+        float wearFine = surfaceFbm(wearCoord) / .8288;
+        float wearBroad = surfaceFbm(wearBroadCoord + vec2(17.3, 9.1)) / .8288;
+        float wear = mix(.5, clamp(wearFine, 0., 1.), wearFineFilter) * .68 + mix(.5, clamp(wearBroad, 0., 1.), wearBroadFilter) * .32;
+        float wearVertical = 1. - abs(normalize(surfaceWorldNorm).y);
+        float wearStreak = mix(.5, clamp(surfaceFbm(vec2(surfacePosition.x * ${(scale * .85).toFixed(2)} + surfacePosition.z * ${(scale * .85).toFixed(2)}, surfacePosition.y * ${(scale * .14).toFixed(2)})) / .8288, 0., 1.), wearBroadFilter);
+        float wearCombined = mix(wear, wear * .72 + wearStreak * .28, wearVertical * .65);
+        diffuseColor.rgb *= ${(1 - strength * .95).toFixed(3)} + ${(strength * 1.9).toFixed(3)} * wearCombined;${waterline ? `
+        float wlWave = (surfaceNoise(surfaceWorldPos.xz * 3.2) - .5) * .016;
+        float wlAbove = surfaceWorldPos.y - (${Number(WATER_LEVEL).toFixed(4)} + wlWave);
+        float wlWet = 1. - smoothstep(.003, .052, wlAbove);
+        float wlSalt = smoothstep(.024, .052, wlAbove) * (1. - smoothstep(.052, .088, wlAbove)) * wearVertical;
+        diffuseColor.rgb *= mix(1., .56, wlWet);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.07 + vec3(.01), wlSalt * .42);` : ''}`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = clamp(roughnessFactor + (.5 - wearCombined) * ${(strength * .85).toFixed(3)}, .12, .99);${waterline ? `
+        roughnessFactor = mix(roughnessFactor, .16, wlWet * .88);` : ''}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        float wearH = wearFine * .0016;
+        vec2 wearDh = vec2(dFdx(wearH), dFdy(wearH)) * wearFineFilter;
+        vec3 wearDx = dFdx(-vViewPosition), wearDy = dFdy(-vViewPosition);
+        vec3 wearR1 = cross(wearDy, normal), wearR2 = cross(normal, wearDx);
+        float wearDet = dot(wearDx, wearR1);
+        vec3 wearGrad = sign(wearDet) * (wearDh.x * wearR1 + wearDh.y * wearR2);
+        wearGrad *= min(1., abs(wearDet) * .055 / max(length(wearGrad), 1e-10));
+        if (abs(wearDet) > 1e-10) normal = normalize(abs(wearDet) * normal - wearGrad);`);
   };
-  mat.customProgramCacheKey = () => `weathered-v1-${scale}-${strength}`;
+  mat.customProgramCacheKey = () => waterline ? `weathered-v1-${scale}-${strength}-wl` : `weathered-v1-${scale}-${strength}`;
   return mat;
 }
 function box(group, size, position, mat, rotation = 0) {
@@ -318,8 +357,8 @@ function bulkLoader(group, berth, { pale, metal, copper, dark }, detail, vesselD
 export function portModel(port, placement, { detail = true, vesselDetail = detail } = {}) {
   placement = { ...placement, scale: placement.scale * portSpatialProfile(port.id).localScale };
   const profile = portProfile(port.id), isBulk = profile.kind === 'bulk';
-  const surface = detail ? weatheredMaterial : (color, { scale, strength, ...properties } = {}) => material(color, properties);
-  const group = new THREE.Group(), stone = surface('#9b9686', { roughness: .9, scale: 35, strength: .12 }), pale = surface('#b6b8b1', { roughness: .62, strength: .1 }),
+  const surface = detail ? weatheredMaterial : (color, { scale, strength, waterline, ...properties } = {}) => material(color, properties);
+  const group = new THREE.Group(), stone = surface('#9b9686', { roughness: .9, scale: 35, strength: .14, waterline: true }), pale = surface('#b6b8b1', { roughness: .62, strength: .11 }),
     metal = isBulk || detail ? surface('#536b76', { roughness: .37, metalness: .6 }) : null,
     copper = surface('#b18046', { roughness: .4, metalness: .45 }), dark = material('#263f4a', { roughness: .48 });
   group.position.set(...port.position); group.position.y = .055;
@@ -355,8 +394,8 @@ export function portModel(port, placement, { detail = true, vesselDetail = detai
   if (isBulk) bulkLoader(group, berth, { pale, metal, copper, dark }, detail, vesselDetail);
   if (['port-sines', 'port-barcelona', 'port-tangier', 'port-odesa'].includes(port.id))
     group.add(portLandmarks(THREE, port.id, { detail }));
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(.65, .033, 8, 48), new THREE.MeshBasicMaterial({ color: '#55b8f0' }));
-  ring.rotation.x = -Math.PI / 2; ring.position.set(0, .21, 0); group.add(ring);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.65, .018, 8, 48), new THREE.MeshBasicMaterial({ color: '#55b8f0', transparent: true, opacity: .62, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(0, .152, 0); ring.renderOrder = 2; group.add(ring);
   group.userData.ring = ring;
   group.userData.berth = berth;
   batchDetails(berthDetail(group, berth, vesselDetail), { named: true });
@@ -389,7 +428,7 @@ function terrain(data, detail) {
   mesh.receiveShadow = true; mesh.castShadow = false;
   const coastGeometry = new THREE.BufferGeometry();
   coastGeometry.setAttribute('position', new THREE.BufferAttribute(walls, 3)); coastGeometry.computeVertexNormals();
-  const coast = new THREE.Mesh(coastGeometry, material('#7c755f', { side: THREE.DoubleSide })); coast.receiveShadow = true;
+  const coast = new THREE.Mesh(coastGeometry, weatheredMaterial('#7c755f', { scale: 14, strength: .18, roughness: .92, waterline: true, side: THREE.DoubleSide })); coast.receiveShadow = true;
   const group = new THREE.Group(); group.add(mesh, coast); return group;
 }
 export const SURFACE_NOISE = `
@@ -437,22 +476,6 @@ export function ocean(surfaceScale = 1, { regional = false, detail } = {}) {
   const mesh = new THREE.Mesh(geometry, mat);
   mesh.position.y = WATER_LEVEL; mesh.receiveShadow = true; mesh.userData.time = time; return mesh;
 }
-export function studioEnvironment(renderer) {
-  const width = 128, height = 64, pixels = new Float32Array(width * height * 4);
-  const sky = new THREE.Color('#7da6b5'), horizon = new THREE.Color('#bdd1d4'), ground = new THREE.Color('#768c91');
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    const elevation = Math.cos(Math.PI * (y + .5) / height);
-    const color = horizon.clone().lerp(elevation > 0 ? sky : ground, Math.abs(elevation));
-    const light = 1 + .75 * Math.exp(-(((x / width - .18) / .11) ** 2 + ((y / height - .3) / .16) ** 2));
-    const index = (y * width + x) * 4;
-    pixels[index] = color.r * light; pixels[index + 1] = color.g * light; pixels[index + 2] = color.b * light; pixels[index + 3] = 1;
-  }
-  const texture = new THREE.DataTexture(pixels, width, height, THREE.RGBAFormat, THREE.FloatType);
-  texture.mapping = THREE.EquirectangularReflectionMapping; texture.needsUpdate = true;
-  const generator = new THREE.PMREMGenerator(renderer), target = generator.fromEquirectangular(texture);
-  texture.dispose(); generator.dispose(); return target;
-}
-
 export class SpatialViewport {
   constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false, coverRects = () => [], storyTagsChanged = () => {} }, waterways, terrainDetail = null,
     { fx = fxRequest(globalThis.location?.search ?? '') } = {}) {
@@ -468,12 +491,13 @@ export class SpatialViewport {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1;
     this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
-    this.environment = studioEnvironment(this.renderer); this.scene.environment = this.environment.texture; this.scene.environmentIntensity = .32;
-    this.scene.add(new THREE.HemisphereLight('#cfe1ee', '#8a8f78', .55));
-    const sun = new THREE.DirectionalLight('#ffe6c2', 3.3); sun.position.set(-50, 38, -35);
+    this.scene.add(new THREE.HemisphereLight('#cfe4f4', '#7e8470', .52));
+    const fill = new THREE.DirectionalLight('#8ec3e6', .38); fill.position.set(45, 22, 42); this.scene.add(fill);
+    const sun = new THREE.DirectionalLight('#ffecd0', 3.25); sun.position.set(-50, 38, -35);
+    this.environment = studioEnvironment(this.renderer, sun.position, fill.position); this.scene.environment = this.environment.texture; this.scene.environmentIntensity = .54;
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 40, bottom: -40, near: 1, far: 180 });
-    sun.shadow.bias = -.00015; sun.shadow.normalBias = .012; sun.shadow.radius = 2.5; this.scene.add(sun, sun.target);
+    sun.shadow.bias = -.00012; sun.shadow.normalBias = .012; sun.shadow.radius = 2; this.scene.add(sun, sun.target);
     this.sun = sun; this.sunDirection = sun.position.clone().normalize();
     const placements = source.ports.map(port => portPlacement(port, land.polygons));
     let detail;
@@ -594,6 +618,30 @@ export class SpatialViewport {
       this.camera.updateProjectionMatrix(); this.callbacks.cameraChanged(this.pose());
       this.metrics.inputs.push({ type: 'wheel', delta: event.deltaY, at: performance.now() }); this.invalidate();
     }, { passive: false });
+    this.listen(canvas, 'keydown', event => {
+      if (this.flight || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault(); this.interrupt(event);
+        const dx = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+        const dy = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
+        if (event.shiftKey) {
+          const right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 0);
+          const forward = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 1); forward.y = 0; forward.normalize();
+          const offset = right.multiplyScalar(dx * 1.4 / this.camera.zoom).add(forward.multiplyScalar(-dy * 1.4 / this.camera.zoom));
+          this.target.add(offset); this.camera.position.add(offset);
+        } else {
+          const spherical = new THREE.Spherical().setFromVector3(this.camera.position.clone().sub(this.target));
+          spherical.theta -= dx * .1; spherical.phi = THREE.MathUtils.clamp(spherical.phi + dy * .08, 25 * Math.PI / 180, 70 * Math.PI / 180);
+          this.camera.position.copy(this.target).add(new THREE.Vector3().setFromSpherical(spherical));
+        }
+        this.camera.lookAt(this.target); this.callbacks.cameraChanged(this.pose()); this.invalidate();
+      } else if (event.key === '+' || event.key === '=' || event.key === '-' || event.key === '_') {
+        event.preventDefault(); this.interrupt(event);
+        const factor = event.key === '-' || event.key === '_' ? 1 / 1.15 : 1.15;
+        this.camera.zoom = THREE.MathUtils.clamp(this.camera.zoom * factor, .7, 3);
+        this.camera.updateProjectionMatrix(); this.callbacks.cameraChanged(this.pose()); this.invalidate();
+      }
+    });
     this.resizeObserver = new ResizeObserver(() => this.resize()); this.resizeObserver.observe(canvas.parentElement);
     this.listen(document, 'visibilitychange', () => { this.lastRAF = null; this.invalidate(); });
     this.resize(); this.invalidate();
@@ -615,7 +663,17 @@ export class SpatialViewport {
     const size = this.renderer.getDrawingBufferSize(new THREE.Vector2());
     this.pipeline.setSize(size.x, size.y);
   }
-  /** Switches the render path; `off` disposes the pipeline and renders directly, exactly as before it existed. */
+  requestFx(choice) {
+    if (choice !== 'auto' && !FX_LEVELS.includes(choice)) throw new RangeError(`Unknown fx request ${choice}`);
+    if (choice === this.fx.requested) return;
+    const pinned = choice !== 'auto', level = pinned ? choice : 'high';
+    Object.assign(this.fx, { requested: choice, pinned });
+    Object.assign(this.metrics.fx, { requested: choice, pinned });
+    this.governor = createFrameGovernor({ pinned });
+    if (level !== this.fx.level) this.setFxLevel(level);
+    else this.governor.reset();
+  }
+  /** Switches the render path; `off` disposes the pipeline and renders directly. */
   setFxLevel(level) {
     this.pipeline?.dispose(); this.pipeline = null;
     this.fx.level = level; this.metrics.fx.level = level;
@@ -845,6 +903,18 @@ export class SpatialViewport {
       if (this.flight.elapsed >= PRESENTATION_SETTLE_SECONDS) { this.flight.settled = true; this.warmSettledShot(); }
     }
     this.updatePortDetail();
+    // Fade port indicator rings smoothly out at close port zoom so they frame overview ports without cutting through close-up cargo/cranes.
+    const camDist = this.camera.position.distanceTo(this.target) / Math.max(.1, this.camera.zoom);
+    for (const [index, levels] of this.portLevels.entries()) {
+      const portDist = this.camera.position.distanceTo(this.portSpheres[index].center) / Math.max(.1, this.camera.zoom);
+      const fade = THREE.MathUtils.smoothstep(Math.min(camDist, portDist), 10, 22);
+      for (const port of [levels.coarse, levels.detail].filter(Boolean)) {
+        const ring = port.userData.ring;
+        const selected = ring.material.color.getHex() === 0xd99858;
+        ring.visible = fade > .01;
+        ring.material.opacity = fade * (selected ? .82 : .52);
+      }
+    }
     const clock = this.ambient;
     for (const levels of this.portLevels) animatePort(THREE, levels[levels.tier], clock, { lane: this.voyageHeadings.get(levels.coarse.userData.entityId) });
     this.animateAnimals(clock);
@@ -862,9 +932,10 @@ export class SpatialViewport {
     const shadowDistance = this.flight
       ? vector(shadowPose.position).distanceTo(vector(shadowPose.target)) / shadowPose.zoom
       : this.camera.position.distanceTo(this.target) / this.camera.zoom;
-    const shadowRange = THREE.MathUtils.clamp(shadowDistance * .7, 8, 80);
+    const shadowRange = THREE.MathUtils.clamp(shadowDistance * .6, 2.2, 80);
     this.sun.target.position.fromArray(shadowPose.target);
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.sunDirection, 110);
+    this.sun.shadow.normalBias = THREE.MathUtils.clamp(shadowRange * .00045, .0025, .014);
     Object.assign(this.sun.shadow.camera, { left: -shadowRange, right: shadowRange, top: shadowRange, bottom: -shadowRange, far: 230 });
     this.sun.shadow.camera.updateProjectionMatrix();
     this.metrics.presentationShadow = this.flight ? { frame: {

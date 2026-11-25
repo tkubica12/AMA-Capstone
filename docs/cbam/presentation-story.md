@@ -143,6 +143,14 @@ hold durable work or the filing receipt until `clear`. A fresh start clears them
 
 ## Results and business case
 
+When some imports still lack calculations, Results shows **Results so far**.
+Both bars, verified coverage and the displayed tonnage use the same calculated
+imports. Tonnes come from the calculator's `massTonnes`, not from a raw `kg` or
+`t` shipment field. Pending imports are excluded, not counted as zero exposure.
+If actual emissions cost more than defaults, Insights and the guide show the
+increase; the business case shows the additional cost and the absence of break-even.
+No live calculations still means a clearly labelled reference slide, not a live saving.
+
 Revision 2026-10-31 (candidate). Every number on both slides is computed in
 `presentation-figures.mjs`; the charts are inline SVG (`presentation-charts.mjs`)
 authored in pixels of the 1920x1080 slide canvas and scaled with the slide.

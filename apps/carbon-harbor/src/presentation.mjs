@@ -2,7 +2,7 @@ import { escape } from './views.mjs';
 import { renderArchitecture } from './presentation-architecture.mjs';
 import { TECHNICAL_SCENES } from './presentation-technical.mjs';
 import { PERSONAS, PERSONA_ORDER, avatar } from './personas.mjs';
-import { portfolioFigures, referenceFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE, VERIFIER_REPORT_IMPORTS, eur, percent } from './presentation-figures.mjs';
+import { portfolioFigures, referenceFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE, VERIFIER_REPORT_IMPORTS, eur, percent, exposureChange } from './presentation-figures.mjs';
 import { renderEvidenceChart, renderBridgeChart, renderBreakEvenChart } from './presentation-charts.mjs';
 import { PREPARED_LABEL, PREPARED_EXPLANATION, fallbackSentence } from './demo-fallback.mjs';
 
@@ -109,8 +109,13 @@ const COMPLIANCE = [
 
 const RESULTS = [
   { id: 'results', section: 'Results', title: 'What this run delivered.', lead: 'Measured on the imports we just processed.', visual: 'results', layout: 'chart',
-    adapt: business => resultFigures(business).reference ? { title: 'What the reference run delivered.',
-      lead: `Recorded on ${REFERENCE.recorded} with the same ${REFERENCE.imports} demo imports. Not measured in this session.` } : {},
+    adapt: business => {
+      const figures = resultFigures(business);
+      if (figures.reference) return { title: 'What the reference run delivered.',
+        lead: `Recorded on ${REFERENCE.recorded} with the same ${REFERENCE.imports} demo imports. Not measured in this session.` };
+      return figures.calculated < figures.imports ? { title: 'Results so far.',
+        lead: `Calculated imports: ${figures.calculated} of ${figures.imports}. The chart excludes the rest; their exposure is unknown.` } : {};
+    },
     note: `Same portfolio, different evidence: the imports, tonnes, rules and import-quarter prices are identical on both sides; only the verified supplier reports differ. The verified imports cost ${percent(REFERENCE.unitReduction)} less per verified euro in the reference run; imports without reports are unchanged. Cost figures are read from the persisted calculations of this run, or come from the reference run recorded on ${REFERENCE.recorded}, labelled as such, if this session has none. Effort is an estimate from the stated time model, not a measurement. The verifier reports are synthetic fixtures: AI read the files, it did not verify them. The pilot data is synthetic; the mechanism is real.` },
   { id: 'business-case', section: 'Results', title: 'Your business case, on stated assumptions.',
     lead: `Your ${EXPOSURE} exposure, the reduction we just measured, and the stated cost estimates.`, visual: 'business-case', layout: 'chart',
@@ -250,17 +255,25 @@ function resultsVisual(business) {
   const effort = effortEstimate(figures.imports, Math.max(figures.resolved, figures.exceptions));
   const list = items => `<ul>${items.map(item => `<li>${escape(item)}</li>`).join('')}</ul>`;
   const stats = [
-    ['Verified coverage', `${figures.verified} of ${figures.imports} imports, ${percent(figures.verifiedBaselineEUR / figures.baselineEUR)} of default-value exposure`],
+    ['Verified coverage', `${figures.verified} of ${plural(figures.calculated, figures.calculated < figures.imports ? 'calculated import' : 'import')}${figures.baselineEUR > 0 ? `, ${percent(figures.verifiedBaselineEUR / figures.baselineEUR)} of default-value exposure` : '; default-value exposure is zero'}`],
     [`Effort about ${percent(effort.reduction)} lower`, `${hours(effort.manualHours)} manual to ${hours(effort.assistedHours)} assisted. Time model, not a measurement`],
     ['People decided', `${plural(figures.resolved, 'exception')}, ${plural(figures.approvals, 'approval')}, ${figures.filed ? 'receipt recorded' : 'filing pending'}`],
   ];
   return `<div class="presentation-results">${renderEvidenceChart(figures)}<div class="presentation-results-side">
-    <div class="chart-held"><strong>Held constant</strong>${list([`Same ${figures.imports} imports, ${figures.tonnes.toLocaleString('en-GB')} t`, 'Same rules and import-quarter prices'])}
+    <div class="chart-held"><strong>Held constant</strong>${list([`Same ${plural(figures.calculated, 'import')}, ${figures.tonnes == null ? 'mass unavailable' : `${figures.tonnes.toLocaleString('en-GB', { maximumFractionDigits: 6 })} t`}`, 'Same rules and import-quarter prices'])}
     <strong>Changed</strong>${list([`${plural(figures.verified, 'verifier report')} attached (synthetic)`])}</div>
     <dl class="presentation-stats">${stats.map(([title, text]) => `<div><dt>${escape(title)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl></div></div>`;
 }
 function businessCaseVisual(business) {
   const { plan, source } = planFor(business);
+  if (plan.reduction <= 0) {
+    // The usual bridge explains a saving. With no saving, show the signed economics instead.
+    return tiles([
+      ['Measured in this session', `${exposureChange(source.savingEUR)} vs default values on the calculated imports.`],
+      ['Year 1 assumption', `${percent(plan.coverage)} of exposure verified at that rate: ${eur(Math.abs(plan.year1SavingsEUR))} ${plan.reduction < 0 ? 'additional certificate cost' : 'certificate savings'}.`],
+      ['First-cycle net', `${eur(plan.firstCycleNetEUR)} after ${eur(plan.year1Cost)} in build and running costs. No break-even at this rate.`],
+    ]) + note('These are scenario costs, not a purchase. Accurate evidence is still required even when it does not lower exposure.');
+  }
   // Who earns it: verified data earns the saving in any option; the platform's own case is effort, control and reuse.
   const split = `<div class="presentation-split"><strong>Who earns it</strong><span>Verified supplier data earns the saving in any option:
     ${escape(eur(plan.verificationNetEUR))} net of its programme in the first cycle. The platform adds ${escape(eur(plan.platformFirstCycleEUR))};
@@ -285,7 +298,7 @@ function decisionVisual() {
 function growthResultVisual(business) {
   const figures = portfolioFigures(business?.snapshot), growth = growthFigures(business?.growth?.snapshot);
   return tiles([
-    ['Lower cost', figures?.savingEUR != null ? `${eur(figures.savingEUR, 2)} less CBAM on this run's imports` : 'Verified evidence can lower the certificate bill'],
+    ['Certificate cost', figures?.savingEUR != null ? `${exposureChange(figures.savingEUR)} vs default values on ${plural(figures.calculated, 'calculated import')}` : 'Verified evidence can lower the certificate bill'],
     ['Qualified pipeline', growth ? `${growth.opportunities} opportunities, ${eur(growth.revenueEUR)} revenue, ${eur(growth.marginEUR)} margin` : 'The radar turns verified evidence into qualified opportunities'],
     ['Controlled', growth ? `${growth.approvedOffers} offer approved by Finance; nothing sent automatically` : 'People approve every commitment'],
   ]) + (growth ? note('Pipeline, not booked revenue.') : '');
@@ -553,11 +566,11 @@ export function presentationValue(scene, business) {
     case 'arrive': return figures && `${figures.extracted} of ${figures.imports} supplier files read and anchored automatically. Estimated manual entry saved: about ${hours(figures.extracted * 67 / 60)} (time model).`;
     case 'gap': return 'Caught before any calculation: no default value applied, no number invented.';
     case 'repair': return 'One upload: extraction, validation and recalculation run again; the original stays in the audit trail.';
-    case 'customs': { if (!figures) return null; const reviewed = business.snapshot.shipments.filter(row => (row.shipment.customs?.revision ?? 1) > 1).length;
+    case 'customs': { if (!figures) return null; const reviewed = business.snapshot.shipments.filter(row => row.reconciliation?.status === 'Matched' && (row.shipment.customs?.revision ?? 1) > 1).length;
       return `${figures.matched - reviewed} matched automatically, ${reviewed} after a reviewed decision: ${figures.matched} of ${figures.imports} reconciled.`; }
-    case 'verified': return figures?.savingEUR ? `CBAM exposure ${eur(figures.baselineEUR, 2)} on defaults, ${eur(figures.achievedEUR, 2)} verified: ${eur(figures.savingEUR, 2)} less (-${percent(figures.savingShare)}).` : 'Verified actual emissions replace default values on the same imports and prices.';
+    case 'verified': return figures?.savingEUR != null ? `CBAM exposure on ${plural(figures.calculated, 'calculated import')}: ${eur(figures.baselineEUR, 2)} on defaults, ${eur(figures.achievedEUR, 2)} with current evidence. ${exposureChange(figures.savingEUR)}.` : 'Verified actual emissions replace default values on the same imports and prices.';
     case 'draft': return figures && `${figures.imports} imports in one draft, every line bound to its source hash and calculation.`;
-    case 'funding': return review?.artifact && figures?.savingEUR != null ? `Funding need ${eur(Number(review.artifact.financeProposal?.fundingEUR), 2)}: ${eur(figures.savingEUR, 2)} less than on default values.` : 'Funding is approved for an exact draft, never for a moving target.';
+    case 'funding': return review?.artifact && !review.stale && figures?.savingEUR != null ? `Funding need ${eur(Number(review.artifact.financeProposal?.fundingEUR ?? NaN), 2)}. ${exposureChange(figures.savingEUR)} vs default values.` : 'Funding is approved for an exact draft, never for a moving target.';
     case 'sign': return 'Hash-bound approval: any later change requires a new signature.';
     case 'file': return 'Sources, calculations, approvals and receipt in one evidence pack.';
     case 'radar': return 'Supply options inherit verified or default status straight from the compliance evidence.';

@@ -11,11 +11,15 @@ const threeUrl = pathToFileURL(require.resolve('three')).href.replace('three.cjs
 registerHooks({
   resolve(specifier, context, next) {
     if (specifier === 'three') return { url: threeUrl, shortCircuit: true };
+    if (specifier === './vendor/BufferGeometryUtils.js') return { url: new URL('../examples/jsm/utils/BufferGeometryUtils.js', threeUrl).href, shortCircuit: true };
     if (specifier.startsWith('./vendor/')) return { url: new URL(`../examples/jsm/${specifier.slice(9)}`, threeUrl).href, shortCircuit: true };
     return next(specifier, context);
   },
 });
-const { GpuFrameTimer } = await import('../src/render-pipeline.mjs');
+const { CinematicPipeline, GpuFrameTimer } = await import('../src/render-pipeline.mjs');
+const { SpatialViewport } = await import('../src/world.mjs');
+const { maritimeSky } = await import('../src/maritime-light.mjs');
+const THREE = await import(threeUrl);
 const source = name => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8');
 
 test('fx query pins off, low or high; anything else is auto starting at high', () => {
@@ -44,6 +48,47 @@ test('automatic steps go high, low, off and stop there', () => {
   assert.equal(nextLowerLevel('high'), 'low');
   assert.equal(nextLowerLevel('low'), 'off');
   assert.equal(nextLowerLevel('off'), 'off');
+});
+
+test('AO targets follow the drawing buffer through a 4K resize and back without downsampling the scene', () => {
+  const pipeline = new CinematicPipeline({ toneMappingExposure: 1 }, new THREE.Scene(), new THREE.PerspectiveCamera());
+  try {
+    for (const [width, height, aoWidth, aoHeight] of [[1600, 900, 800, 450], [3840, 2160, 960, 540], [1601, 901, 801, 451]]) {
+      pipeline.setSize(width, height);
+      assert.deepEqual([pipeline.sceneTarget.width, pipeline.sceneTarget.height], [width, height]);
+      for (const target of [pipeline.normalTarget, pipeline.gtao.gtaoRenderTarget, pipeline.gtao.pdRenderTarget])
+        assert.deepEqual([target.width, target.height], [aoWidth, aoHeight]);
+    }
+  } finally { pipeline.dispose(); }
+});
+
+test('switching high/auto while high is active changes how real frame samples are handled', () => {
+  const viewport = Object.assign(Object.create(SpatialViewport.prototype), {
+    fx: { requested: 'auto', level: 'high', pinned: false, downgrades: [] },
+    metrics: { fx: { gpu: [] } }, gpuTimer: { supported: false, poll: () => [] },
+    setFxLevel(level) { this.fx.level = level; this.governor.reset(); },
+  });
+  const slow = () => { for (let i = 0; i < 80; i++) viewport.measureFrame(75); };
+  viewport.requestFx('high'); slow();
+  assert.equal(viewport.fx.level, 'high'); assert.deepEqual(viewport.fx.downgrades, []);
+  viewport.requestFx('auto'); slow();
+  assert.equal(viewport.fx.level, 'low'); assert.equal(viewport.fx.downgrades.length, 1);
+  viewport.requestFx('low'); slow();
+  assert.equal(viewport.fx.level, 'low');
+});
+
+test('both lighting rigs put reflected sunlight above the horizon toward their direct light', () => {
+  for (const sun of [new THREE.Vector3(-50, 38, -35), new THREE.Vector3(-5, 7, -3)]) {
+    const texture = maritimeSky(sun, new THREE.Vector3(5, 4, 4)), { data, width, height } = texture.image;
+    const sample = dir => {
+      const u = Math.atan2(dir.z, dir.x) / (2 * Math.PI) + .5;
+      const v = Math.asin(dir.y / dir.length()) / Math.PI + .5;
+      const y = Math.min(height - 1, Math.floor((texture.flipY ? 1 - v : v) * height));
+      return data[4 * (y * width + Math.floor(u * width))];
+    };
+    try { assert.ok(sample(sun) > 5 * sample(new THREE.Vector3(sun.x, -sun.y, sun.z))); }
+    finally { texture.dispose(); }
+  }
 });
 
 test('occlusion radius grows with viewing distance inside fixed bounds; its weight halves on the atlas', () => {
@@ -114,4 +159,5 @@ test('fx=off keeps the original direct render and renderer settings; the pipelin
     assert.ok(build.includes(`'${file}'`), `build vendors ${file}`);
   assert.doesNotMatch(pipeline, /Math\.random|performance\.now|Date\.now/, 'no per-load or per-frame randomness in the image path');
   assert.match(pipeline, /new SimplexNoise\(\{ random \}\)/, 'seeded denoise noise replaces GTAO\'s Math.random texture');
+  assert.match(world, /Number\(WATER_LEVEL\)\.toFixed\(4\)/, 'waterline shader emits GLSL float literal, never an integer');
 });

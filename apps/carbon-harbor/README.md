@@ -17,7 +17,8 @@ node apps\carbon-harbor\scripts\serve.mjs
 ```
 
 Open the loopback URL printed by the server. Drag the atlas to orbit, right-drag to
-pan and scroll to zoom. The entity register provides keyboard-equivalent selection.
+pan and scroll to zoom. With the atlas focused, arrow keys orbit, Shift+arrows
+pan, and `+`/`-` zoom. The entity register provides keyboard-equivalent selection.
 Workspaces without geographic content hide the atlas. **Present** opens the local
 integrated presentation: business opening, guided real workspaces, logical
 architecture, brief Azure mapping and a closing decision. The working narrative is
@@ -71,20 +72,25 @@ so far relief gets no specks), a miniature depth of field only for port
 close-ups (camera target on a port, never the regional atlas and never behind a
 slide; at most 2.5 px of blur at 1080p, it eases in and out with motion and snaps when
 held) and a filmic finish (the renderer's ACES tone mapping and sRGB, slight
-contrast/saturation, vignette). `low` keeps occlusion (fewer samples) and the finish;
+contrast/saturation, vignette). The occlusion target follows the actual drawing buffer
+on resize: at 3840x2160 it is 960x540 while the scene stays native resolution.
+`low` keeps occlusion (fewer samples) and the finish;
 `high` adds denser occlusion and the depth of field.
-`?fx=off|low|high` pins a level; without it the level is `auto`: it starts at
+**Settings → 3D graphics quality** changes the policy for the running page without
+reloading. `?fx=off|low|high` pins the initial level; without it the level is `auto`: it starts at
 `high` and steps down one level at a time (high, low, off; never back up) when the
 median of 45 GPU frame times
 (`EXT_disjoint_timer_query_webgl2`; otherwise intervals of continuously rendered frames)
-exceeds the budget. `fx=off` is the unchanged direct render path, pixel-identical to the
-pre-pipeline frames. Captures stay pixel-stable across repeats and reloads (no temporal
-accumulation; GTAO's random denoise texture is replaced by a seeded one). Render-on-demand,
+exceeds the budget. `fx=off` skips post-processing; lighting and material changes
+apply to all levels. The procedural sky puts its brightest reflection in the direction
+of each scene's sun, including the separate miniature lighting rig.
+Captures use no temporal accumulation; GTAO's random denoise texture is replaced
+by a seeded one. Render-on-demand,
 the 30 fps ambient budget, Pause 3D and Reduce motion are unchanged; `worldMetrics.fx`
-reports the level, downgrades, GPU frame times and the current frame's focus and AO radius.
+reports the level, downgrades, GPU frame times and the current frame's focus, AO radius and AO target size.
 SMAA (softened texture detail on top of MSAA), bloom (no pixel above threshold in the
-daylight scene) and an ordered dither were evaluated and dropped. Previews
-(`miniatures.mjs`) are unchanged.
+daylight scene) and an ordered dither were evaluated and dropped. The miniature
+previews use the shared sky but do not run the atlas post-processing passes.
 Ten connected vector diagrams explain the architecture chapter, including benefits
 and limitations. Regenerate matching SVG and editable Excalidraw files in
 `docs\cbam\diagrams` with `node apps\carbon-harbor\scripts\presentation-diagrams.mjs`.
@@ -225,7 +231,10 @@ a proposed authoring policy, not an active or approved selection threshold.
 An unpublished atlas candidate uses `screen-detail.mjs` to select terminal detail at
 256 drawing-buffer pixels and return to coarse below 192, using stable model bounds
 and the actual camera, viewport and DPR. It lazily caches at most one alternate per
-port; overview ports stay coarse. The detailed tier uses the complete illustrative
+port; overview ports stay coarse. At close range the projection clips the box
+against the camera's near/far planes before measuring its visible extent: a corner
+behind the camera no longer makes a screen-filling terminal switch back to coarse.
+The detailed tier uses the complete illustrative
 vessel profile. Each tier transforms its own deck frame into the loading outlet
 and berth hardware, preserving contact when detail changes during a zoom.
 Preview defaults remain detailed. Picking and selection address the active tier,

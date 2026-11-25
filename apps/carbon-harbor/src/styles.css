@@ -171,3 +171,9 @@ button.fallback{background:#3d2a14;border-color:var(--warning);color:#ffe1bd}
 .other-file{margin:12px 0}.other-file summary{cursor:pointer;color:var(--muted);font-size:13px}.other-file[open] summary{margin-bottom:8px}.other-file label{display:block;margin-bottom:8px}
 .evidence-gap .inspector-actions{margin-top:12px}
 .demo-reset{display:grid;gap:8px;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:7px;background:#0b2436}.demo-reset>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.demo-reset span,.demo-reset small{color:var(--muted);font-size:13px}.demo-reset button{justify-self:start}
+/* Refined maritime chrome depth, dark scrollbars, settings controls and loading mark */
+#register,#inspector,#atlas-controls,.floating-summary,.installation-showcase,.port-label{backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 #e5f1f514,0 12px 35px #03121c66}
+.port-label{box-shadow:inset 0 1px 0 #e5f1f518,0 4px 14px #03121c77}
+#register,#inspector,#workspace,dialog,.growth-tools,.architecture-scroll{scrollbar-width:thin;scrollbar-color:#244b64 transparent}
+.settings-group{margin:18px 0;padding-top:14px;border-top:1px solid var(--line)}.settings-group .segmented{flex-wrap:wrap;gap:4px}
+.loading-mark{display:flex;flex-direction:column;align-items:center;gap:14px;letter-spacing:.06em}.loading-mark svg{width:46px;height:46px;fill:none;stroke:var(--copper);stroke-width:1.4}

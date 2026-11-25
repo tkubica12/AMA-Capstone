@@ -203,7 +203,9 @@ try {
         const state = window.cityFramework.getState();
         return window.cityFramework.capture({ scenarioId: state.viewId, camera: state.camera, selectedId: state.selectedId, time: 22.2 });
       });
-      assert.ok((await page.locator('#simulation-progress').innerText()).includes('Rehearsal restarted'));
+      const progress = page.locator('#simulation-progress');
+      assert.equal(await progress.isVisible(), true);
+      assert.match(await progress.innerText(), /^Restarted \/ Illustrative route: 1%$/);
       await page.screenshot({ path: path.join(output, 'route-replay-cue.png') });
     }
     assert.equal(await page.locator('#story-spatial-context').isVisible(), id === 'presentation-evidence-journey', 'The linked installation caption belongs only to its evidence chapter');

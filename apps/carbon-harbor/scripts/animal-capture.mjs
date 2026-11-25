@@ -30,6 +30,7 @@ const REST_TIME = { 'portuguese-water-dog': .35, 'ginger-cat': 2.1, 'barbary-mac
 const PAGE = /* js */`
 import * as THREE from 'three';
 import { ANIMAL_SPECIES, createAnimal, poseAnimal, disposeAnimal, decodeAnimals } from './animals.mjs';
+import { studioEnvironment } from './maritime-light.mjs';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1);
@@ -37,25 +38,8 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 
-// Same studio environment as world.mjs studioEnvironment.
-function studioEnvironment() {
-  const width = 128, height = 64, pixels = new Float32Array(width * height * 4);
-  const sky = new THREE.Color('#7da6b5'), horizon = new THREE.Color('#bdd1d4'), ground = new THREE.Color('#768c91');
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    const elevation = Math.cos(Math.PI * (y + .5) / height);
-    const color = horizon.clone().lerp(elevation > 0 ? sky : ground, Math.abs(elevation));
-    const light = 1 + .75 * Math.exp(-(((x / width - .18) / .11) ** 2 + ((y / height - .3) / .16) ** 2));
-    const index = (y * width + x) * 4;
-    pixels[index] = color.r * light; pixels[index + 1] = color.g * light; pixels[index + 2] = color.b * light; pixels[index + 3] = 1;
-  }
-  const texture = new THREE.DataTexture(pixels, width, height, THREE.RGBAFormat, THREE.FloatType);
-  texture.mapping = THREE.EquirectangularReflectionMapping; texture.needsUpdate = true;
-  const generator = new THREE.PMREMGenerator(renderer), target = generator.fromEquirectangular(texture);
-  texture.dispose(); generator.dispose(); return target;
-}
-
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#8fa6b0');
-const environment = studioEnvironment(); scene.environment = environment.texture; scene.environmentIntensity = .32;
+const environment = studioEnvironment(renderer); scene.environment = environment.texture; scene.environmentIntensity = .32;
 scene.add(new THREE.HemisphereLight('#cfe1ee', '#8a8f78', .55));
 const sunDirection = new THREE.Vector3(-50, 38, -35).normalize();
 const sun = new THREE.DirectionalLight('#ffe6c2', 3.3);
@@ -219,7 +203,8 @@ await rm(site, { recursive: true, force: true });
 await mkdir(path.join(site, 'vendor'), { recursive: true });
 for (const file of ['three.module.js', 'three.core.js'])
   await copyFile(path.join(tools, 'node_modules', 'three', 'build', file), path.join(site, 'vendor', file));
-await copyFile(path.join(root, 'apps', 'carbon-harbor', 'src', 'animals.mjs'), path.join(site, 'animals.mjs'));
+for (const file of ['animals.mjs', 'maritime-light.mjs'])
+  await copyFile(path.join(root, 'apps', 'carbon-harbor', 'src', file), path.join(site, file));
 await writeFile(path.join(site, 'capture-page.mjs'), PAGE);
 // The page assembles animals from the same build-time bake the app ships (data/animals.bin).
 const THREE = createRequire(path.join(tools, 'package.json'))('three');

@@ -2,7 +2,7 @@ import { escape } from './views.mjs';
 import { CommercialWorkspace } from './commercial.mjs';
 import { GrowthWorkspace } from './growth.mjs';
 import { PERSONAS, PERSONA_ORDER, avatar } from './personas.mjs';
-import { VERIFIER_REPORT_IMPORTS, portfolioFigures, eur, percent } from './presentation-figures.mjs';
+import { VERIFIER_REPORT_IMPORTS, portfolioFigures, eur, percent, exposureChange } from './presentation-figures.mjs';
 import { PREPARED_LABEL, PREPARED_EXPLANATION, fallbackSentence, preparedMarker, preparedNote } from './demo-fallback.mjs';
 
 const button = (title, action, id = '', disabled = false, className = '') => `<button${className ? ` class="${className}"` : ''} data-business="${action}" data-business-id="${escape(id)}"${disabled ? ' disabled' : ''}>${title}</button>`;
@@ -284,7 +284,7 @@ export class Business {
     return `<section class="card savings-card"><h2>CBAM exposure: default values versus verified evidence</h2>
       <div class="savings-tiles">${tile('On default values', figures?.baselineEUR != null ? eur(figures.baselineEUR, 2) : 'Unknown', `${figures?.calculated ?? 0} calculated imports`)}
       ${tile('With current evidence', figures?.achievedEUR != null ? eur(figures.achievedEUR, 2) : 'Unknown', `${figures?.verified ?? 0} of ${figures?.imports ?? 0} imports verified`)}
-      ${tile('Difference', figures?.savingEUR ? `-${eur(figures.savingEUR, 2)}` : 'EUR 0', figures?.savingShare ? `${percent(figures.savingShare)} lower` : 'Attach verified data to compare', 'savings-delta')}</div>
+      ${tile('Difference', exposureChange(figures?.savingEUR), figures?.savingEUR == null ? 'No calculation yet' : figures.savingEUR === 0 ? 'Same calculated exposure' : figures.savingShare == null ? 'Zero default-value baseline' : `${percent(Math.abs(figures.savingShare))} ${figures.savingEUR > 0 ? 'lower' : 'higher'}`, figures?.savingEUR > 0 ? 'savings-delta' : '')}</div>
       <div class="verification-inbox"><div><strong>Verification reports received</strong><span>${received.map(item => `${item.shipment.id} ${item.evidence?.verification ? '(attached)' : item.evidence?.facts ? '(waiting)' : '(evidence pending)'}`).join(' / ') || 'Load the demo imports first'}</span></div>
       ${button(pending.length ? `Attach ${pending.length} received report${pending.length === 1 ? '' : 's'}` : 'All received reports attached', 'verify-received', '', this.busy || !pending.length)}</div>
       <p class="qualifier">Same imports, rules and import-quarter prices; only the evidence differs.</p></section>`;

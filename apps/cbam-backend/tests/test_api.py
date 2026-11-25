@@ -96,8 +96,14 @@ def test_static_paths_and_security_headers(client, harness):
         page = client.get(path)
         assert page.status_code == 200 and page.text.count('name="cbam-api"') == 1
         assert "<title>Pilot</title>" in page.text and page.headers["Content-Type"].startswith("text/html")
-    assert client.get("/app.mjs").headers["Content-Type"].startswith("text/javascript")
+        assert page.headers["Cache-Control"] == "no-store"
+    static_js = client.get("/app.mjs")
+    assert static_js.headers["Content-Type"].startswith("text/javascript")
+    assert static_js.headers["Cache-Control"] == "public, max-age=300, must-revalidate"
     response = client.get("/healthz")
     assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert response.headers["Permissions-Policy"] == "camera=(), microphone=(), geolocation=()"
+    assert response.headers["Cache-Control"] == "no-store"
     assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
     assert client.get("/%2e%2e/pyproject.toml").status_code == 404

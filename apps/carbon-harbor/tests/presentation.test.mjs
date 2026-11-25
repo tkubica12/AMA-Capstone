@@ -137,8 +137,9 @@ test('scene motion launches briskly, decelerates smoothly and stops at the resti
 test('live figures come from persisted read-back and stated assumptions', () => {
   assert.equal(portfolioFigures({ shipments: [] }), null);
   const snapshot = { declaration: { status: 'FiledSimulated' }, shipments: [
-    shipment('SHP-001', { calculation: { exposureEUR: '40.00' }, comparison: { default: { exposureEUR: '100.00' } }, evidence: { facts: {}, verification: {} } }),
-    shipment('SHP-002', { calculation: { exposureEUR: '50.00' }, shipment: { id: 'SHP-002', mass: '3000', massUnit: 't', customs: { revision: 2 } }, document: { name: 'SHP-002-clean.xlsx' } }),
+    shipment('SHP-001', { calculation: { exposureEUR: '40.00', massTonnes: '1000' }, comparison: { default: { exposureEUR: '100.00' } }, evidence: { facts: {}, verification: {} } }),
+    shipment('SHP-002', { calculation: { exposureEUR: '50.00', massTonnes: '3000' }, shipment: { id: 'SHP-002', mass: '3000', massUnit: 't', customs: { revision: 2 } },
+      clarification: { sourceHash: 'original' }, document: { name: 'SHP-002-clean.xlsx', digest: 'replacement' } }),
   ] };
   const figures = portfolioFigures(snapshot);
   assert.equal(figures.baselineEUR, 150); assert.equal(figures.achievedEUR, 90); assert.equal(figures.savingEUR, 60);
@@ -178,13 +179,52 @@ test('live figures come from persisted read-back and stated assumptions', () => 
   assert.match(reference, /Reference run, recorded 29 Oct 2026\. Not this session/);
   assert.doesNotMatch(reference, /Measured in this session/);
   assert.match(reference, /4 of 6 imports, 89% of default-value exposure/);
-  assert.match(presentationValue(scene('verified'), business), /EUR 150 on defaults, EUR 90 verified/);
+  assert.match(presentationValue(scene('verified'), business), /EUR 150 on defaults, EUR 90 with current evidence/);
   assert.match(presentationValue(scene('customs'), business), /1 matched automatically, 1 after a reviewed decision: 2 of 2 reconciled/);
   assert.match(presentationValue(scene('arrive'), business), /Estimated manual entry saved.*time model/);
   assert.match(measured, /Time model, not a measurement/);
   assert.match(renderPresentationScene(scene('business-case'), business), /Cash-positive in the first declaration cycle, if 20% of exposure is verified\..*Feb-Sep 2027/s);
   assert.doesNotMatch(renderPresentationScene(scene('business-case'), business), /[Pp]ayback/);
   assert.match(renderPresentationScene(scene('decision')), /Approve up to EUR 200k \(estimate\), proposed as the first tranche of the EUR 650k build\. Sponsor: CFO office\./);
+});
+
+test('a live results chart compares only calculated imports and uses their normalized tonnes', () => {
+  const { business } = businessFixture();
+  const kg = shipment('SHP-001', { shipment: { id: 'SHP-001', mass: '2500', massUnit: 'kg' },
+    calculation: { massTonnes: '2.5', exposureEUR: '125.00' }, evidence: { verification: {} },
+    comparison: { default: { exposureEUR: '100.00' } } });
+  const pending = shipment('SHP-002', { status: 'CalculationQueued', calculation: null });
+  business.snapshot = { shipments: [kg, pending] };
+  const html = renderPresentationScene(scene('results'), business);
+  assert.match(html, /Results so far\./); assert.match(html, /Calculated imports: 1 of 2/);
+  assert.match(html, /Same 1 import, 2\.5 t/);
+  assert.match(business.savingsPanel(), /EUR 25 more.*25% higher/s);
+  assert.match(presentationValue(scene('verified'), business), /EUR 25 more/);
+  const downside = renderPresentationScene(scene('business-case'), business);
+  assert.match(downside, /EUR 2\.0m additional certificate cost/);
+  assert.match(downside, /No break-even at this rate/);
+  assert.doesNotMatch(downside, /-25% lower|Verified supplier data earns the saving/);
+  kg.calculation.exposureEUR = '100.00';
+  assert.match(business.savingsPanel(), /No change/);
+  business.snapshot = { shipments: [pending] };
+  assert.match(business.savingsPanel(), /Difference<\/span><strong>Unknown/);
+  assert.match(renderPresentationScene(scene('results'), business), /Reference run, recorded .*Not this session/);
+});
+
+test('a different filename is not a resolved exception, and a pending customs match is not an approval', () => {
+  const { business } = businessFixture();
+  const item = shipment('SHP-001', { status: 'CalculationQueued', reconciliation: null,
+    document: { name: 'original-delivery.xlsx', digest: 'v1' } });
+  item.shipment.customs.revision = 2;
+  business.snapshot = { shipments: [item] };
+  assert.equal(portfolioFigures(business.snapshot).resolved, 1, 'Only the customs revision was reviewed');
+  assert.match(presentationValue(scene('customs'), business), /^0 matched automatically, 0 after/);
+  item.clarification = { sourceHash: 'v1' };
+  assert.equal(portfolioFigures(business.snapshot).resolved, 1);
+  item.document.digest = 'v2'; item.evidence = null;
+  assert.equal(portfolioFigures(business.snapshot).resolved, 1);
+  item.evidence = { facts: {} };
+  assert.equal(portfolioFigures(business.snapshot).resolved, 2);
 });
 
 test('reference run and business-case figures are computed from recorded calculations and stated assumptions', async () => {

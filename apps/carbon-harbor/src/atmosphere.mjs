@@ -1,4 +1,4 @@
-export const ATMOSPHERE_CLOUDS_VERSION = 'edge-clouds-v1';
+export const ATMOSPHERE_CLOUDS_VERSION = 'edge-clouds-v2';
 
 const VERTEX = `
 varying vec3 cloudWorld;
@@ -14,22 +14,30 @@ uniform vec2 cloudViewport;
 uniform float cloudOpacity;
 varying vec3 cloudWorld;
 ${noiseGLSL}
-void main() {
-  vec2 cloudP = cloudWorld.xz * .085 + vec2(.0045, .0018) * cloudTime;
-  float cloudField = 0., cloudAmplitude = .5;
-  mat2 cloudTurn = mat2(.8, -.6, .6, .8);
+float cloudDensity(vec2 p) {
+  float value = 0., amp = .5;
+  mat2 turn = mat2(.8, -.6, .6, .8);
   for (int i = 0; i < 5; i++) {
-    cloudField += cloudAmplitude * surfaceNoise(cloudP);
-    cloudP = cloudTurn * cloudP * 2.07 + vec2(3.1, 1.7); cloudAmplitude *= .5;
+    value += amp * surfaceNoise(p);
+    p = turn * p * 2.07 + vec2(3.1, 1.7); amp *= .5;
   }
-  float cloudCover = smoothstep(.5, .74, cloudField);
+  return value;
+}
+void main() {
+  vec2 drift = vec2(.0045, .0018) * cloudTime;
+  vec2 cloudP = cloudWorld.xz * .085 + drift;
+  float cloudField = cloudDensity(cloudP);
+  float cloudSun = cloudDensity(cloudP + vec2(-.07, -.05));
+  float cloudWisp = surfaceNoise(cloudP * 3.4 - drift * 1.3);
+  float cloudCover = smoothstep(.47, .76, cloudField + (cloudWisp - .5) * .08);
   vec2 cloudScreen = gl_FragCoord.xy / cloudViewport;
   float cloudEdge = min(min(cloudScreen.x, 1. - cloudScreen.x), min(cloudScreen.y, 1. - cloudScreen.y));
   // Clouds frame the atlas edges only; the working centre and nearby ports stay clear.
-  float cloudMask = 1. - smoothstep(.02, .13, cloudEdge);
-  cloudMask *= smoothstep(14., 34., distance(cloudWorld, cameraPosition));
-  float cloudLight = smoothstep(.5, .9, cloudField);
-  gl_FragColor = vec4(mix(vec3(.62, .69, .76), vec3(.96, .97, .98), cloudLight), cloudCover * cloudMask * cloudOpacity);
+  float cloudMask = 1. - smoothstep(.015, .15, cloudEdge);
+  cloudMask *= smoothstep(14., 36., distance(cloudWorld, cameraPosition));
+  float cloudLit = clamp(.52 + (cloudField - cloudSun) * 2.6 + smoothstep(.52, .88, cloudField) * .35, 0., 1.);
+  vec3 cloudColor = mix(vec3(.52, .63, .74), vec3(.99, .97, .94), cloudLit);
+  gl_FragColor = vec4(cloudColor, cloudCover * cloudCover * .35 * cloudMask * cloudOpacity + cloudCover * .65 * cloudMask * cloudOpacity);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;

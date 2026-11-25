@@ -66,7 +66,7 @@ function announce(text) {
 }
 function showDetail(title, content) {
   $('#detail-content').innerHTML = `<div class="eyebrow">View-only demo preview</div><h2>${title}</h2>${content}`;
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
 }
 function select(id, source = 'control') {
   const known = scene.ports.some(item => item.id === id) || scene.syntheticFixtures.shipments.some(item => item.id === id || item.installationId === id || item.vesselId === id) ||
@@ -452,12 +452,27 @@ function action(name, element) {
     case 'close-dialog': dialog.close(); break;
     case 'legacy-chapter': emit('story.chapter', { chapterId: element.dataset.chapter }); $('#legacy-claim').textContent = ({ exposure: 'Annual hypothesis, not payable liability.', cause: 'Verifier evidence is missing.', repair: 'Preview evidence request; not sent.', value: 'EUR 6m / 15% conditional annual potential.', control: 'Finance review is not declarant sign-off.', trust: 'Source to version to calculation to approval to receipt.' })[element.dataset.chapter]; break;
     case 'inspector-overview': break;
-    case 'help': showDetail('Explore Carbon Harbor', '<p>Drag the atlas to orbit. Right-drag to pan. Scroll to zoom. Every map selection has a keyboard-accessible register equivalent.</p><p>Story uses Arrow keys, Space to pause and Escape to exit. Inspect context returns to the same fixtures.</p><p>All business actions are explicit view-only previews.</p>'); break;
+    case 'help': showDetail('Explore Carbon Harbor', '<p>Drag or use Arrow keys on the atlas to orbit. Right-drag or Shift+Arrows to pan. Scroll or press + / - to zoom. Every map selection has a keyboard-accessible register equivalent.</p><p>Story uses Arrow keys, Space to pause and Escape to exit. Inspect context returns to the same fixtures.</p><p>All business actions are explicit view-only previews.</p>'); break;
     case 'account':
       if (business && state.mode === 'work') business.showAccount();
       else showDetail('Demo account / no production authority', '<p>Demo Iberia Imports / synthetic Lisbon importer.</p><p>The framework Story is view-only, not a business approval.</p>');
       break;
-    case 'settings': showDetail('Presentation and accessibility', `<p>Motion ${state.reducedMotion ? 'reduced' : 'enabled'}.</p><button data-action="motion" aria-pressed="${state.reducedMotion}">${state.reducedMotion ? 'Enable illustrative motion' : 'Reduce motion'}</button><p>Preferences apply only to this running demo. They do not change source data, approvals or the frozen evaluation contract.</p>`); break;
+    case 'fx-level': {
+      if (world.available) {
+        world.requestFx(element.dataset.fx);
+        action('settings');
+        dialog.querySelector('[data-action="fx-level"][aria-pressed="true"]').focus();
+      }
+      break;
+    }
+    case 'settings': {
+      const fx = world?.fx;
+      const fxControl = world?.available && fx
+        ? `<div class="settings-group"><p>3D graphics quality (active: <strong>${escape(fx.level)}</strong>${fx.pinned ? ' / pinned' : ' / auto'}).</p><div class="segmented">${[['auto', 'Auto'], ['high', 'High (AO + DOF)'], ['low', 'Low (AO)'], ['off', 'Direct (Off)']].map(([id, label]) => `<button data-action="fx-level" data-fx="${id}" aria-pressed="${fx.requested === id}">${label}</button>`).join('')}</div>${world.backend ? `<p class="qualifier">Renderer: ${escape(world.backend)}</p>` : ''}</div>`
+        : '';
+      showDetail('Presentation and accessibility', `<p>Motion ${state.reducedMotion ? 'reduced' : 'enabled'}.</p><button data-action="motion" aria-pressed="${state.reducedMotion}">${state.reducedMotion ? 'Enable illustrative motion' : 'Reduce motion'}</button>${fxControl}<p>Preferences apply only to this running demo. They do not change source data, approvals or the frozen evaluation contract.</p>`);
+      break;
+    }
     default: throw new Error(`Unknown control ${name}`);
   }
 }
@@ -523,15 +538,19 @@ async function start() {
       }
       const container = $('#map-labels'), rect = container.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
+      const leaders = $('#label-leaders'); leaders.replaceChildren();
+      if (state.mode === 'work' && state.workspace === 'Installations' && !state.focus) {
+        for (const item of container.querySelectorAll('button')) item.hidden = true;
+        return;
+      }
       const localRect = box => ({ left: box.left - rect.left, right: box.right - rect.left, top: box.top - rect.top, bottom: box.bottom - rect.top });
-      const obstacles = ['#register', '#inspector', '#atlas-controls', '.floating-summary', '#simulation-progress', '.presentation-content'].flatMap(selector =>
+      const obstacles = ['#register', '#inspector', '#atlas-controls', '.floating-summary', '.installation-showcase', '#simulation-progress', '.presentation-content'].flatMap(selector =>
         [...document.querySelectorAll(selector)].filter(item => item.getClientRects().length).map(item => localRect(item.getBoundingClientRect())));
       obstacles.push(...labels.filter(point => point.visible && point.bounds).map(point => localRect(point.bounds)));
       if (simulation?.marker.bounds) obstacles.push(localRect(simulation.marker.bounds));
       const left = Math.max(18, $('#register').getClientRects().length ? $('#register').getBoundingClientRect().right - rect.left + 18 : 18);
       const right = Math.min(rect.width - 18, $('#inspector').getClientRects().length ? $('#inspector').getBoundingClientRect().left - rect.left - 18 : rect.width - 18);
       const labelById = new Map([...container.querySelectorAll('button')].map(item => [item.dataset.select, item]));
-      const leaders = $('#label-leaders'); leaders.replaceChildren();
       const viewport = { width: rect.width, height: rect.height };
       const ordered = [...labels].sort((a, b) => Number([route?.from, route?.to].includes(b.id)) - Number([route?.from, route?.to].includes(a.id)));
       for (const point of ordered) {

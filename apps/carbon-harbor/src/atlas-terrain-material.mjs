@@ -1,6 +1,6 @@
 import { createReliefNormalData } from './elevation.mjs';
 
-export const ATLAS_TERRAIN_MATERIAL_VERSION = 'illustrative-terrain-detail-v9';
+export const ATLAS_TERRAIN_MATERIAL_VERSION = 'illustrative-terrain-detail-v10';
 
 const VARYINGS = `
 varying vec3 atlasWorldPosition;
@@ -83,11 +83,11 @@ vec2 atlasDetailXZ = atlasDetail.rg * 2. - 1.;
 float atlasHighGround = smoothstep(400., 2000., atlasMetres);
 vec3 atlasDetailNormal = vec3(atlasDetailXZ.x * atlasDetailStrength * (1. + .45 * atlasHighGround),
   sqrt(max(1. - dot(atlasDetailXZ, atlasDetailXZ), 0.)), atlasDetailXZ.y * atlasDetailStrength * (1. + .45 * atlasHighGround));
-// Illustrative sub-texel ridges, derivative-filtered so overview pixels stay calm.
+// Illustrative sub-texel ridges and close-range micro-relief, derivative-filtered so overview pixels stay calm.
 float atlasRugged = smoothstep(150., 1400., atlasMetres) * .65 + .35;
-vec2 atlasFine = surfaceGradient(atlasP * 23.) * .5 + surfaceGradient(atlasP * 61. + vec2(5.3, 1.7)) * .35
-  + surfaceGradient(atlasP * 157. + vec2(2.1, 9.7)) * .25;
-atlasDetailNormal.xz += atlasFine * atlasRugged * atlasDetailWeight * .55;
+vec2 atlasFine = surfaceGradient(atlasP * 23.) * .52 + surfaceGradient(atlasP * 61. + vec2(5.3, 1.7)) * .36
+  + surfaceGradient(atlasP * 157. + vec2(2.1, 9.7)) * .26;
+atlasDetailNormal.xz += atlasFine * atlasRugged * atlasDetailWeight * .58;
 // Broad illustrative climate: arid south/east, Mediterranean scrub, temperate and boreal north.
 float atlasRegionNoise = clamp(surfaceFbm(atlasP * .35) / .8288, 0., 1.);
 float atlasAtlantic = (1. - smoothstep(-6., -2., atlasLongitude)) * smoothstep(40.5, 43., atlasLatitude);
@@ -100,57 +100,70 @@ float atlasArid = 1. - smoothstep(.08, .45, atlasHumid);
 float atlasWindTurn = (atlasRegionNoise - .5) * 1.6;
 vec2 atlasWind = mat2(cos(atlasWindTurn + .64), sin(atlasWindTurn + .64), -sin(atlasWindTurn + .64), cos(atlasWindTurn + .64)) * atlasP;
 float atlasFlat = 1. - smoothstep(.05, .25, 1. - clamp(atlasDetailNormal.y, 0., 1.));
-atlasDetailNormal.xz += (surfaceGradient(atlasWind * vec2(9., 34.)) * vec2(.6, .2)
-  + surfaceGradient(atlasWind * vec2(27., 96.) + vec2(4.4, 8.1)) * vec2(.22, .07)) * atlasArid * atlasFlat * atlasDetailWeight;
+atlasDetailNormal.xz += (surfaceGradient(atlasWind * vec2(9., 34.)) * vec2(.58, .20)
+  + surfaceGradient(atlasWind * vec2(27., 96.) + vec2(4.4, 8.1)) * vec2(.18, .06)) * atlasArid * atlasFlat * atlasDetailWeight;
+// Subtle vegetated/soil micro-relief on close-up temperate and Mediterranean coastal hills.
+atlasDetailNormal.xz += (surfaceGradient(atlasP * 44. + vec2(8.1, 3.4)) * .16
+  + surfaceGradient(atlasP * 118. + vec2(2.7, 11.9)) * .1) * (1. - atlasArid) * atlasDetailWeight;
 vec3 atlasMeshNormal = normalize(atlasWorldNormal);
 // Partial-derivative blend keeps the mesh's broad slope and adds baked detail slope.
 vec3 atlasSurfaceNormal = normalize(mix(atlasMeshNormal,
   vec3(atlasMeshNormal.x * .55 + atlasDetailNormal.x, atlasMeshNormal.y * atlasDetailNormal.y, atlasMeshNormal.z * .55 + atlasDetailNormal.z),
-  atlasDetailWeight * smoothstep(.02, .08, atlasWorldPosition.y)));
+  atlasDetailWeight * smoothstep(.015, .075, atlasWorldPosition.y)));
 float atlasSlope = 1. - clamp(atlasSurfaceNormal.y, 0., 1.);
 float atlasPatchNoise = mix(.5, clamp(surfaceFbm(atlasP * 2.1 + vec2(31.7, 8.3)) / .8288, 0., 1.), atlasTerrainFilter(atlasP * 2.1));
 float atlasGrainNoise = mix(.5, clamp(surfaceFbm(atlasP * 9. + vec2(3.1, 17.)) / .8288, 0., 1.), atlasTerrainFilter(atlasP * 9.));
 float atlasCloseNoise = mix(.5, clamp(surfaceFbm(atlasP * 37. + vec2(9.4, 2.2)) / .8288, 0., 1.), atlasTerrainFilter(atlasP * 37.));
 float atlasBoreal = smoothstep(56., 63., atlasLatitude);
-vec3 atlasSand = mix(atlasLinear(vec3(.80, .60, .37)), atlasLinear(vec3(.86, .70, .48)), atlasPatchNoise);
+vec3 atlasSand = mix(atlasLinear(vec3(.82, .62, .38)), atlasLinear(vec3(.88, .72, .49)), atlasPatchNoise);
 // Illustrative desert palette: ochre ergs, rust plateaus and dark hamada around measured uplands.
 float atlasOchre = clamp(surfaceFbm(atlasP * .28 + vec2(11.2, 4.6)) / .8288, 0., 1.);
-atlasSand = mix(atlasSand, atlasLinear(vec3(.76, .50, .29)), smoothstep(.4, .85, atlasOchre) * .5);
-atlasSand = mix(atlasSand, atlasLinear(vec3(.50, .36, .25)), smoothstep(250., 900., atlasMetres) * smoothstep(.35, .65, atlasRegionNoise) * .5);
-atlasSand = mix(atlasSand, atlasLinear(vec3(.88, .76, .56)), smoothstep(.55, .9, 1. - atlasOchre) * .3);
-vec3 atlasDesertRock = mix(atlasLinear(vec3(.55, .35, .21)), atlasLinear(vec3(.42, .28, .19)), atlasGrainNoise);
-vec3 atlasScrub = mix(atlasLinear(vec3(.62, .55, .37)), atlasLinear(vec3(.47, .48, .29)), atlasPatchNoise);
-vec3 atlasTemperate = mix(atlasLinear(vec3(.36, .43, .22)), atlasLinear(vec3(.25, .33, .17)), atlasPatchNoise);
-// Mixed farmland, brown uplands and darker forest instead of one uniform green.
-atlasTemperate = mix(atlasTemperate, atlasLinear(vec3(.45, .43, .27)), smoothstep(.45, .85, atlasOchre) * .4);
-atlasTemperate = mix(atlasTemperate, atlasLinear(vec3(.17, .25, .14)), smoothstep(.5, .75, atlasGrainNoise) * smoothstep(200., 900., atlasMetres) * .7);
-atlasTemperate = mix(atlasTemperate, atlasLinear(vec3(.20, .27, .18)), atlasBoreal);
+atlasSand = mix(atlasSand, atlasLinear(vec3(.78, .51, .28)), smoothstep(.38, .85, atlasOchre) * .54);
+atlasSand = mix(atlasSand, atlasLinear(vec3(.49, .35, .24)), smoothstep(250., 900., atlasMetres) * smoothstep(.35, .65, atlasRegionNoise) * .52);
+atlasSand = mix(atlasSand, atlasLinear(vec3(.90, .78, .57)), smoothstep(.55, .9, 1. - atlasOchre) * .32);
+vec3 atlasDesertRock = mix(atlasLinear(vec3(.56, .36, .22)), atlasLinear(vec3(.41, .28, .19)), atlasGrainNoise);
+vec3 atlasScrub = mix(atlasLinear(vec3(.63, .55, .36)), atlasLinear(vec3(.44, .47, .28)), atlasPatchNoise);
+vec3 atlasTemperate = mix(atlasLinear(vec3(.34, .44, .22)), atlasLinear(vec3(.23, .34, .17)), atlasPatchNoise);
+// Mixed farmland, warm uplands and deeper forest instead of one uniform green.
+atlasTemperate = mix(atlasTemperate, atlasLinear(vec3(.48, .44, .27)), smoothstep(.45, .85, atlasOchre) * .38);
+atlasTemperate = mix(atlasTemperate, atlasLinear(vec3(.16, .26, .14)), smoothstep(.48, .76, atlasGrainNoise) * smoothstep(180., 850., atlasMetres) * .72);
+atlasTemperate = mix(atlasTemperate, atlasLinear(vec3(.19, .28, .18)), atlasBoreal);
 vec3 atlasGround = mix(atlasSand, atlasScrub, smoothstep(.05, .5, atlasHumid));
 atlasGround = mix(atlasGround, atlasTemperate, smoothstep(.45, .9, atlasHumid));
 float atlasStreak = mix(.5, clamp(surfaceFbm(atlasWind * vec2(1.4, 7.)) / .8288, 0., 1.), atlasTerrainFilter(atlasWind * vec2(1.4, 7.)));
-atlasGround *= 1. + ((atlasStreak - .5) * .22 + (atlasCloseNoise - .5) * .12) * atlasArid * (1. - smoothstep(.05, .25, atlasSlope));
-atlasGround *= 1. + (atlasCloseNoise - .5) * .1 * (1. - atlasArid);
-vec3 atlasRock = mix(atlasLinear(vec3(.47, .44, .40)), atlasLinear(vec3(.33, .31, .29)), atlasGrainNoise);
+atlasGround *= 1. + ((atlasStreak - .5) * .20 + (atlasCloseNoise - .5) * .09) * atlasArid * (1. - smoothstep(.05, .25, atlasSlope));
+atlasGround *= 1. + (atlasCloseNoise - .5) * .12 * (1. - atlasArid);
+vec3 atlasRock = mix(atlasLinear(vec3(.48, .45, .41)), atlasLinear(vec3(.32, .31, .29)), atlasGrainNoise);
 atlasRock = mix(atlasDesertRock, atlasRock, smoothstep(.2, .6, atlasHumid));
-float atlasRockExposure = smoothstep(.12, .5, atlasSlope + (atlasGrainNoise - .5) * .2)
-  * (.55 + .45 * smoothstep(300., 1500., atlasMetres));
+float atlasRockExposure = smoothstep(.11, .48, atlasSlope + (atlasGrainNoise - .5) * .18)
+  * (.55 + .45 * smoothstep(280., 1450., atlasMetres));
 vec3 atlasAlbedo = mix(atlasGround, atlasRock, atlasRockExposure);
-// Close-range illustrative outcrops and gravel; filtered to the mean at overview scale.
+// Continuous slope-and-grain close-range surface texture (no hard blotchy spots on flat sand).
 float atlasSpeckle = mix(.5, surfaceNoise(atlasP * 150. + vec2(7.3, 3.9)), atlasTerrainFilter(atlasP * 150.));
-float atlasOutcrop = smoothstep(.56, .72, atlasCloseNoise + (atlasSpeckle - .5) * .25) * atlasTerrainFilter(atlasP * 37.);
-atlasAlbedo = mix(atlasAlbedo, atlasRock * .85, atlasOutcrop * .55 * (.4 + .6 * atlasArid));
-atlasAlbedo *= 1. + (atlasSpeckle - .5) * .16;
+float atlasMicroDrift = mix(.5, clamp(surfaceFbm(atlasWind * vec2(16., 48.) + vec2(4.2, 1.8)) / .8288, 0., 1.), atlasTerrainFilter(atlasWind * vec2(16., 48.)));
+float atlasScree = smoothstep(.46, .84, atlasCloseNoise + (atlasSpeckle - .5) * .2) * smoothstep(.04, .22, atlasSlope) * atlasTerrainFilter(atlasP * 37.);
+atlasAlbedo = mix(atlasAlbedo, atlasRock * .88, atlasScree * .42);
+atlasAlbedo *= 1. + (atlasMicroDrift - .5) * .09 * atlasArid + (atlasSpeckle - .5) * .11;
 // Illustrative snow line: lower and broader so the Atlas and Taurus crests also carry caps.
 float atlasSnowLine = 2350. - 55. * (atlasLatitude - 46.);
 float atlasSnow = smoothstep(atlasSnowLine - 450., atlasSnowLine + 300., atlasMetres + (atlasGrainNoise - .5) * 600.)
   * (1. - smoothstep(.4, .8, atlasSlope));
-atlasAlbedo = mix(atlasAlbedo, atlasLinear(vec3(.90, .93, .95)), atlasSnow);
+atlasAlbedo = mix(atlasAlbedo, atlasLinear(vec3(.92, .94, .96)), atlasSnow);
+// Natural littoral coast rim and wet waterline edge transitioning cleanly into shallow sea.
+float atlasCoastShore = 1. - smoothstep(.008, .052, atlasWorldPosition.y);
+float atlasWetShore = 1. - smoothstep(-.012, .016, atlasWorldPosition.y);
+vec3 atlasLittoral = mix(atlasLinear(vec3(.74, .61, .43)), atlasLinear(vec3(.50, .48, .39)), atlasHumid);
+atlasAlbedo = mix(atlasAlbedo, atlasLittoral, atlasCoastShore * .52);
+atlasAlbedo *= mix(1., .74, atlasWetShore);
 // Baked cavity: valleys below their surroundings darken, crests lift slightly.
-float atlasCavity = clamp((atlasMetres - atlasBroadMetres) / 700. + (atlasMetres - atlasValleyMetres) / 350., -1., 1.);
-float atlasOcclusion = mix(1., clamp(1. + atlasCavity * .42, .55, 1.14), atlasDetailWeight);
+float atlasCavity = clamp((atlasMetres - atlasBroadMetres) / 680. + (atlasMetres - atlasValleyMetres) / 340., -1., 1.);
+float atlasOcclusion = mix(1., clamp(1. + atlasCavity * .46, .50, 1.15), atlasDetailWeight);
 atlasAlbedo *= atlasOcclusion * (1. + (atlasRegionNoise - .5) * .12);
 vec3 atlasLegacy = mix(vec3(.32, .235, .135), vec3(.145, .20, .105), clamp(smoothstep(34., 48., atlasLatitude), 0., 1.));
 diffuseColor.rgb *= mix(atlasLegacy, atlasAlbedo, atlasDetailWeight);`;
+
+const DETAIL_ROUGHNESS = `
+roughnessFactor = clamp(mix(.95, .82, atlasRockExposure) - atlasSnow * .34 - atlasWetShore * .38 + (atlasGrainNoise - .5) * .06, .38, .98);`;
 
 const RELIEF_UNIFORMS = `
 uniform sampler2D atlasReliefMap;
@@ -236,6 +249,9 @@ export function transformAtlasTerrainShader(shader, noiseGLSL, measuredRelief = 
   let fragmentShader = insertAfterChunk(shader.fragmentShader, 'color_fragment', color);
   fragmentShader = insertAfterChunk(fragmentShader, 'common',
     `${VARYINGS}\n${measuredRelief ? RELIEF_UNIFORMS : ''}\n${noiseGLSL}\n${FILTER}\n${detail ? DETAIL_UNIFORMS : ''}`);
+  if (detail && shaderCode(fragmentShader).includes('#include <roughnessmap_fragment>')) {
+    fragmentShader = insertAfterChunk(fragmentShader, 'roughnessmap_fragment', DETAIL_ROUGHNESS);
+  }
   if (measuredRelief || detail) fragmentShader = insertAfterChunk(fragmentShader, 'normal_fragment_maps', RELIEF_NORMAL);
   return {
     ...shader,
