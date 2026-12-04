@@ -60,45 +60,73 @@ try {
     return outPath;
   };
 
-  // 1. Live Work Mode: Trade workspace + 3D ports
-  await page.locator('[data-workspace="Trade"]').click();
+  // 1. Live Work Mode: 3D Atlas Hero + Trade workspace
+  await page.locator('button[data-workspace="World"]').click();
+  await page.waitForTimeout(900);
+  await snap('00-hero-3d.jpg');
+
+  await page.locator('button[data-workspace="Trade"]').click();
   await page.waitForTimeout(800);
   await snap('02-work-trade.jpg');
 
   // 2. Live Work Mode: Evidence provenance for SHP-026
-  await page.locator('[data-workspace="Evidence"]').click();
+  await page.locator('button[data-workspace="Evidence"]').click();
   await page.waitForTimeout(800);
   await snap('03-evidence.jpg');
 
-  // 3. Enter Present mode and capture key slides + ALL deck slides for 16:9 PDF
+  // 3. Enter Present mode and capture key slides + ALL deck slides (including mid-video Teams hero frames) for 16:9 PDF
   await page.locator('#header [data-action="story"]').click();
-  await page.waitForFunction(() => document.getElementById('app')?.getAttribute('data-presentation-scene') === 'opening');
-  await page.waitForTimeout(1000);
+  await page.waitForFunction(() => document.getElementById('app')?.getAttribute('data-presentation-scene') === 'title');
+  await page.waitForTimeout(900);
 
   const selectScene = async (id) => {
-    await page.locator('[data-presentation-picker]').selectOption(id);
+    await page.evaluate(target => {
+      const picker = document.querySelector('[data-presentation-picker]');
+      picker.value = target;
+      picker.dispatchEvent(new Event('change', { bubbles: true }));
+    }, id);
     await page.waitForFunction(target => document.getElementById('app')?.getAttribute('data-presentation-scene') === target, id, { timeout: 30000 });
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(700);
   };
 
-  // Named showcase screenshots for README & dossier
+  // Named showcase screenshots for README & docs
   const showcaseMap = [
-    ['opening', '01-opening.jpg'],
+    ['title', '01-opening.jpg'],
     ['results', '04-results.jpg'],
     ['business-case', '05-business-case.jpg'],
     ['radar', '06b-radar-3d.jpg'],
     ['opportunities', '06-radar.jpg'],
-    ['ledger', '07-arch-mechanisms.jpg'],
+    ['mechanisms', '07-arch-mechanisms.jpg'],
     ['two-patterns', '08-arch-two-patterns.jpg'],
     ['alternatives', '09-arch-alternatives.jpg'],
     ['decision', '10-decision.jpg'],
   ];
 
-  // Capture streamlined narrative/architecture/close slides + key live scenes for the 16:9 landscape deck PDF!
+  // Exact mid-video hero timestamps (seconds) so PDF shows the sharpest Teams widget / Adaptive Card / Markdown frame
+  const videoFrames = new Map([
+    ['dw-01-video', 9.5],
+    ['dw-02-video', 35.0],
+    ['dw-03-video', 21.5],
+    ['dw-04-video', 30.0],
+    ['dw-05-video', 27.0],
+    ['dw-06-video', 9.5],
+    ['dw-07-video', 10.5],
+  ]);
+
+  // Complete 16:9 presentation PDF sequence (narratives + key walkthrough screens + Teams video hero frames + architecture + proof + close)
   const deckSceneIds = [
     'title', 'opening', 'axis-value', 'axis-work', 'cast',
-    'arrive', 'verified', 'file', 'results',
+    'arrive', 'gap',
+    'dw-01-intro', 'dw-01-video',
+    'dw-02-intro', 'dw-02-video',
+    'dw-03-intro', 'dw-03-video',
+    'repair', 'customs', 'verified', 'draft', 'funding', 'sign', 'file', 'results',
     'radar', 'opportunities',
+    'dw-04-intro', 'dw-04-video',
+    'dw-05-intro', 'dw-05-video',
+    'dw-06-intro', 'dw-06-video',
+    'dw-07-intro', 'dw-07-video',
+    'offer', 'offer-approval',
     'two-patterns', 'mechanisms', 'ledger', 'agent-runtime', 'azure', 'azure-proof-infra', 'azure-proof-durable', 'hermes-arch', 'alternatives',
     'business-case', 'summary-value', 'decision', 'closing',
   ];
@@ -108,7 +136,20 @@ try {
 
   for (const id of deckSceneIds) {
     await selectScene(id);
-    const bytes = await page.screenshot({ type: 'jpeg', quality: 88 });
+    if (videoFrames.has(id)) {
+      const targetSec = videoFrames.get(id);
+      await page.waitForFunction(() => {
+        const v = document.getElementById('presentation-video');
+        return v && v.readyState >= 2 && v.videoWidth > 0;
+      }, null, { timeout: 25000 });
+      await page.evaluate(sec => {
+        const v = document.getElementById('presentation-video');
+        v.pause();
+        v.currentTime = Math.min(sec, Math.max(0, (v.duration || sec) - 0.5));
+      }, targetSec);
+      await page.waitForTimeout(450);
+    }
+    const bytes = await page.screenshot({ type: 'jpeg', quality: 86 });
     if (showcaseByScene.has(id)) {
       const fname = showcaseByScene.get(id);
       await writeFile(path.join(shotsDir, fname), bytes);
@@ -117,7 +158,7 @@ try {
     deckDataUrls.push({ id, dataUrl: `data:image/jpeg;base64,${bytes.toString('base64')}` });
   }
 
-  // Export crisp 16:9 landscape slide deck PDF (1 real 1920x1080 3D-backed slide per page!)
+  // Export crisp 16:9 landscape slide deck PDF (1 real 1920x1080 frame per page!)
   const deckPage = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   const deckHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     @page { size: 13.333in 7.5in; margin: 0; }
@@ -133,24 +174,12 @@ try {
   console.log(`Exported 16:9 presentation PDF (${deckDataUrls.length} slides) -> ${slidesPdf}`);
   await deckPage.close();
 
-  // Build updated self-contained executive handout HTML (with embedded screenshots) and print to A4 PDF!
+  // Refresh self-contained executive handout HTML (stays synced for handout.test.mjs)
   const { buildHandoutHtml } = await import('./export-handout.mjs');
   const handoutHtml = await buildHandoutHtml();
   const handoutPath = path.join(root, 'docs', 'cbam', 'executive-handout.html');
   await writeFile(handoutPath, handoutHtml, 'utf8');
   console.log(`Exported standalone HTML dossier (${handoutHtml.length} bytes) -> ${handoutPath}`);
-
-  const dossierPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await dossierPage.setContent(handoutHtml, { waitUntil: 'load' });
-  const dossierPdf = path.join(root, 'docs', 'cbam', 'carbon-harbor-dossier.pdf');
-  await dossierPage.pdf({
-    path: dossierPdf,
-    format: 'A4',
-    printBackground: true,
-    margin: { top: '12mm', right: '10mm', bottom: '12mm', left: '10mm' },
-  });
-  console.log(`Exported A4 executive dossier PDF -> ${dossierPdf}`);
-  await dossierPage.close();
 } finally {
   if (browser) await browser.close();
   server.kill();

@@ -461,9 +461,9 @@ test('technical narrative leads with principles and keeps Azure products at the 
   assert.doesNotMatch(renderPresentationScene(scene('two-patterns')), /Workers never write ledger state|architecture-benefits|messy/i);
   assert.doesNotMatch(renderPresentationScene(scene('ledger')), /Hashes, not signatures/);
   assert.doesNotMatch(renderPresentationScene(scene('agent-runtime')), /Not exactly-once/);
-  assert.match(renderPresentationScene(scene('azure-proof-infra')), /01-resources\.jpg.*02-scale-to-zero\.jpg.*03-ledger-audit\.jpg/s);
-  assert.match(renderPresentationScene(scene('azure-proof-durable')), /04-durable-orchestrations\.jpg.*05-durable-timeline\.jpg/s);
-  assert.match(renderPresentationScene(scene('hermes-arch')), /ACA Sandbox MicroVM.*Private MCP.*Sandbox.*Governed Learning PR/s);
+  assert.match(renderPresentationScene(scene('azure-proof-infra')), /01-resources\.jpg.*02-scale-to-zero\.jpg.*03-ledger-audit\.jpg.*04-durable-orchestrations\.jpg/s);
+  assert.match(renderPresentationScene(scene('azure-proof-durable')), /05-durable-timeline\.jpg.*06-appinsights-agents\.jpg/s);
+  assert.match(renderPresentationScene(scene('hermes-arch')), /Gateway Bridge.*Service Bus.*Hermes Sandbox/s);
   assert.match(scene('agent-runtime').note, /nondeterministic.*different from idempotency/i);
   assert.match(scene('agent-runtime').note, /at-least-once.*OutcomeUnknown.*must not blindly/i);
   assert.match(scene('agent-runtime').note, /not proof of uninterrupted/i);
