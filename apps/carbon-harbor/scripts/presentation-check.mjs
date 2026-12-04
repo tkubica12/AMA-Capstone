@@ -87,7 +87,8 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
       assert.equal(await page.locator('#world').isVisible(), true, `No actual 3D world: ${scene.id}`);
       const flight = await page.evaluate(() => window.cityFramework.getState().presentationFlight);
       assert.equal(flight.id, scene.id);
-      if (scene.technical) {
+      const hasDiagram = Boolean(scene.technical && PRESENTATION_ARCHITECTURE[scene.id]);
+      if (hasDiagram) {
         assert.equal(await page.locator('[data-architecture] svg').count(), 1);
         const overflow = await page.locator('[data-architecture] svg').evaluate(svg =>
           [...svg.querySelectorAll('[data-architecture-node]')].flatMap(node => {
@@ -109,7 +110,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
       if (viewport.width > 700) {
         assert.ok(bounds.heading.bottom <= bounds.footer.top, `Claim is covered by footer: ${scene.id}`);
         assert.ok(bounds.footer.bottom <= viewport.height + 1, `Footer is clipped: ${scene.id}`);
-        if (scene.technical) {
+        if (hasDiagram) {
           const benefits = await page.locator('.architecture-benefits > div').evaluateAll(elements =>
             elements.map(element => element.getBoundingClientRect().bottom));
           assert.ok(benefits.every(bottom => bottom <= bounds.footer.top), `Technical benefits are covered by footer: ${scene.id}`);
@@ -136,7 +137,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
         await page.screenshot({ path: path.join(destination, name), fullPage: true });
         frames.push(name);
       }
-      if (scene.technical && viewport.width === 390) {
+      if (hasDiagram && viewport.width === 390) {
         const scroller = page.locator('.architecture-scroll');
         assert.equal(await page.locator('.architecture-pan-hint').isVisible(), true);
         await scroller.hover();
@@ -173,10 +174,10 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   // Slide canvas: the same slide covers the same share of 1080p, 1440p and 4K screens.
   const slideCanvas = [...slideShares].map(([id, shares]) => {
     const large = ['1920x1080', '2560x1440', '3840x2160'].map(key => shares[key]);
-    const technical = PRESENTATION_SCENES.find(scene => scene.id === id).technical;
-    const values = large.map(share => technical ? share.svg : share.content);
+    const hasDiagram = Boolean(PRESENTATION_ARCHITECTURE[id]);
+    const values = large.map(share => hasDiagram ? share.svg : share.content);
     assert.ok(Math.max(...values) - Math.min(...values) <= .03, `Slide share varies with resolution: ${id} / ${values}`);
-    assert.ok(Math.min(...values) >= (technical ? .8 : .6), `Slide is too small: ${id} / ${values}`);
+    assert.ok(Math.min(...values) >= (hasDiagram ? .8 : .6), `Slide is too small: ${id} / ${values}`);
     return { id, share: +values[0].toFixed(3), spread: +(Math.max(...values) - Math.min(...values)).toFixed(3) };
   });
   await page.setViewportSize({ width: 1440, height: 900 });

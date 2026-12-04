@@ -77,6 +77,12 @@ variable "budget_email" {
   description = "Private operator email for cost alerts. Pass through ignored tfvars or TF_VAR; never commit it."
   sensitive   = true
 }
+variable "extra_permissions" {
+  description = "Additional Entra object ID -> scoped role allowlist entries (e.g., read-only Agent User OIDs for Barnacle and Albatross)."
+  type        = map(list(string))
+  default     = {}
+}
+
 variable "data_epoch" {
   description = "Disposable SQL database and business task-hub generation. Changing it destroys synthetic data/history."
   type        = string

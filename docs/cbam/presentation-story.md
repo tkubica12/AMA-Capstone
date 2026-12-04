@@ -26,19 +26,32 @@ The architecture chapter is unchanged and will be tuned jointly with the owner.
 
 ## Structure and target timing
 
-34 scenes. Timings are targets for rehearsal, not observed results.
+36 scenes + 2 concise Teams cutaways (**Barnacle** & **Albatross** reusing live Entra accounts **Adam** as Procurement & Supplier Onboarding Lead and **Emma** as Iberia Key Account Manager — no directory edits needed). Timings are targets for rehearsal, not observed results.
 
-| Part | Scenes | Target |
-|---|---|---|
-| Opening | `opening`, `economics`, `foundation` | 4-5 min |
-| Demo intro | `cast` | 1-1.5 min |
-| Compliance demo (live) | `arrive`, `gap`, `repair`, `customs`, `verified`, `draft`, `funding`, `sign`, `file` | 11-13 min |
-| Results | `results`, `business-case` | 3-4 min |
-| Growth | `next-level`, `radar`, `scan`, `opportunities`, `offer`, `offer-approval`, `growth-result` | 7-8 min |
-| Architecture | 10 technical scenes | 8-10 min, expandable in Q&A |
-| Close | `options`, `decision` | 2-3 min |
+| Part | Scenes / Surface | Target | Hard checkpoint (60-min slot) |
+|---|---|---|---|
+| Opening & demo intro | `opening`, `economics`, `foundation`, `cast` (hook < 2 min) | 4.5–5 min | Min 5 |
+| Compliance demo (3D) | `arrive`, `gap` → *(Cutaway #1)* → `repair`, `customs`, `verified`, `draft`, `funding`, `sign`, `file` | 8–9 min | — |
+| **Teams Cutaway #1 (Barnacle)** | Shared group `Carbon Harbor — CBAM 2026` (`@Barnacle` + 👀 + funding refusal) + proactive 1:1 DM to **Adam (Procurement)** on `SHP-034` / `SHP-041` / `SHP-042` + 20 s glance at 1:1 Private Playbook | **2–2.5 min** | Min 17 (if behind: show pre-staged thread + Adam DM in 45 s) |
+| Results & business case | `results`, `business-case` | 3 min | Min 20 |
+| Growth demo (3D) | `next-level`, `radar`, `scan`, `opportunities` → *(Cutaway #2)* → `offer`, `offer-approval`, `growth-result` | 5.5–6.5 min | — |
+| **Teams Cutaway #2 (Albatross)** | 1:1 interactive HTML widget click → autonomous 1:1 DM to **Emma (Iberia Sales)** on Lisbon `SIG-LIS-INFRA` pricing + group update connecting **@Adam (Procurement)** & **@Emma (Sales)** on `SHP-041` / Barcelona `SIG-BCN-GREEN` + 10 s `/learning` digest | **2–2.5 min** | Min 28 (if behind: show pre-staged widget + sent outreach in 45 s) |
+| Architecture | 12 technical scenes (brisk pass on `T01`–`T10`, dwell on `ledger`, `paid-io`, `two-patterns`, `alternatives`; expand rest in Q&A) | 7–8 min | Min 36 |
+| Close | `options`, `decision` (never compress) | 2.5 min | Min 39 |
 
-Total about 36-45 minutes, leaving at least 15 minutes for questions.
+Total talk **36–40 minutes**, leaving **20–24 minutes** for Q&A inside a 60-minute panel.
+
+### Teams cutaways cast & time-boxed choreography (Barnacle & Albatross)
+
+Reuses existing live Entra accounts in `tomasonline.net` with demo roles aligned cleanly to the real CBAM bottlenecks outside Carbon Harbor (zero overlap with Carbon Harbor's 4 in-app roles Mariana/Sofia/Miguel/Inês; no Entra directory changes needed; dedicated Teams group **`Carbon Harbor — CBAM 2026`**, keeping `Javorna Budget Season` untouched):
+
+- **Tomas (`tomas@tomasonline.net`):** Operations / Commercial lead presenting Carbon Harbor and directing the workers.
+- **Adam (`adam.vavra@tomasonline.net`) — Procurement & Supplier Onboarding Lead:** owns supplier follow-ups and accredited verifier onboarding (Week-8 Gate owner: `SHP-034` Odesa indirect-emissions gap + `SHP-041` White Cement & `SHP-042` Dnipro Urea).
+- **Emma (`emma@tomasonline.net`) — Iberia Key Account Manager (Sales):** owns Iberian customer relationships (`SIG-LIS-INFRA` Tejo Infrastructure missing target EUR/t price + `SIG-BCN-GREEN` Barcelona green white-clinker tender).
+
+**Why this cast lands with executives:** Procurement (**Adam**) and Sales (**Emma**) intersect on the exact same bottleneck (`SHP-041` White Cement verification) — **Barnacle** flags it to Adam for compliance savings, and **Albatross** connects Adam's verification queue to Emma's declined Barcelona tender while chasing Emma 1:1 for Lisbon pricing, all under their own `Agent User` identities without write access to Carbon Harbor.
+
+**Visual craft & pacing rule (B3/B5):** Both Barnacle and Albatross share the Carbon Harbor dark maritime visual system (`#061b2a` / `#08283a` / `#d99858` copper / `#55b8f0` cyan): in 1:1 personal chats they default to interactive `<HTML_WIDGET_REQUEST>` cards matching Carbon Harbor's UI, while in the shared group and proactive 1:1 DMs (where Teams widgets are unsupported) they use structured Markdown tables, status badges and explicit authority footers — never bare text walls. Pre-stage background messages, the 1:1 Private Playbook, the rendered HTML widgets, and `/learning` before the panel. Run **at most one live trigger per cutaway** (narrating during the ~2 s Memory resume + ~20 s turn while the bridge shows 👀) and keep a recorded 2-minute clip as fallback. Full copy-paste prompts live in [`docs/cbam/teams-demo-playbook.md`](teams-demo-playbook.md) (and blueprints + read-only MCP in `apps/digital-workers/`).
 
 ## Demo script
 

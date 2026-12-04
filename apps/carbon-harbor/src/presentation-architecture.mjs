@@ -248,8 +248,36 @@ export const PRESENTATION_ARCHITECTURE = {
       ['Durable Task', 'Managed replay.'],
       ['Foundry / OCR', 'Bounded activities.'],
     ],
-    boundary: 'API: 1. Business: 0-1. Execution: 0-2.',
+    boundary: 'API: 0-1. Business: 0-1. Execution: 0-2.',
     sources: ['infra/cbam/apps.tf', 'infra/cbam/durable.tf', 'apps/cbam-backend/carbon_harbor/runtime.py'],
+  },
+  'two-patterns': {
+    title: 'Two agent patterns separated by a read-only trust boundary',
+    description: 'Carbon Harbor owns regulated state, deterministic arithmetic and hash-bound approvals in SQL Ledger. Autonomous Teams digital workers (Barnacle for compliance coordination, Albatross for exploratory growth) read scoped snapshots through read-only MCP profiles and never mutate ledger state.',
+    width: 1240, height: 360,
+    groups: [
+      { x: 12, y: 8, width: 610, height: 336, label: 'CARBON HARBOR' },
+      { x: 678, y: 8, width: 550, height: 336, label: 'TEAMS WORKERS' },
+    ],
+    nodes: [
+      node('ledger', 46, 134, 240, 'SQL Ledger', 'store'),
+      node('api', 350, 134, 240, 'Read-only API'),
+      node('barnacle', 910, 56, 280, 'Barnacle', 'model'),
+      node('albatross', 910, 220, 280, 'Albatross', 'model'),
+    ],
+    edges: [
+      edge('ledger', 'api', [[286, 177], [350, 177]], '', 0, 0),
+      edge('barnacle', 'api', [[910, 99], [730, 99], [730, 158], [590, 158]], 'compliance', 750, 86),
+      edge('albatross', 'api', [[910, 263], [730, 263], [730, 196], [590, 196]], 'growth', 750, 250),
+      edge('api', 'ledger', [[350, 206], [286, 206]], 'no writes', 318, 240, true),
+    ],
+    benefits: [
+      ['Compliance', 'Barnacle chases gaps.'],
+      ['Growth', 'Albatross explores.'],
+      ['Boundary', 'GET only.'],
+    ],
+    boundary: 'Workers never write ledger state.',
+    sources: ['apps/cbam-backend/carbon_harbor/auth.py', 'apps/cbam-backend/carbon_harbor/api.py'],
   },
 };
 

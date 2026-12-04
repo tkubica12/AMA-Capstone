@@ -1,0 +1,14 @@
+[servers.carbon-harbor]
+display_name = "Carbon Harbor Compliance MCP (Barnacle)"
+source_directory = "carbon-harbor-mcp"
+package = "carbon_harbor_mcp"
+required_role = "CarbonHarbor.Compliance.Read"
+
+[servers.carbon-harbor.environment]
+CARBON_HARBOR_MCP_PROFILE = "compliance"
+CARBON_HARBOR_API_BASE_URL = "https://ch-d9e41e-api.redsmoke-968680e5.swedencentral.azurecontainerapps.io"
+CARBON_HARBOR_DEFAULT_IMPORTER = "importer-a"
+CARBON_HARBOR_TIMEOUT_SECONDS = "45"
+
+[servers.carbon-harbor.agent_user_token_headers]
+x-carbon-harbor-token = "api://f866203d-e1fd-4b6c-a1a9-82577baf7c18/access_as_user"

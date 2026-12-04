@@ -1340,20 +1340,85 @@ def command_report(args) -> int:
     return 0
 
 
+def command_unstructured(args) -> int:
+    from evaluation.unstructured import (
+        run_unstructured_doc_baseline,
+        run_unstructured_model_arm,
+        run_unstructured_rfq_baseline,
+    )
+
+    output: dict = {
+        "date": datetime.now(UTC).isoformat(),
+        "baselines": {
+            "documents": run_unstructured_doc_baseline(),
+            "rfqs": run_unstructured_rfq_baseline(),
+        },
+        "trials": [],
+    }
+    if args.endpoint:
+        from azure.identity import AzureCliCredential
+
+        from carbon_harbor.runtime import CachedCliCredential
+
+        require(
+            "ch-harbor" not in args.endpoint, "ARENA_ENDPOINT", "The deployed demo resource is out of scope."
+        )
+        credential = CachedCliCredential(AzureCliCredential(process_timeout=90))
+        try:
+            for number in range(1, args.trials + 1):
+                res = run_unstructured_model_arm(
+                    endpoint=args.endpoint,
+                    deployment=args.deployment,
+                    credential=credential,
+                    family=args.family,
+                )
+                output["trials"].append({"trial": number, **res})
+                print(
+                    json.dumps(
+                        {
+                            "trial": number,
+                            "arm": args.family,
+                            "docsClean": f"{res['documents']['cleanAccepted']}/{res['documents']['cleanTotal']}",
+                            "docsBad": f"{res['documents']['badEscalated']}/{res['documents']['badTotal']}",
+                            "criticalErrors": res["documents"]["acceptedCriticalErrors"],
+                            "rfqs": f"{res['rfqs']['correct']}/{res['rfqs']['total']}",
+                            "modelCalls": res["modelCalls"],
+                            "promptTokens": res["promptTokens"],
+                            "completionTokens": res["completionTokens"],
+                        }
+                    ),
+                    flush=True,
+                )
+        finally:
+            credential.close()
+    (args.out / "unstructured.json").write_text(json.dumps(output, indent=2), encoding="utf-8")
+    print(
+        json.dumps(
+            {
+                "baselineDocs": f"{output['baselines']['documents']['cleanAccepted']}/{output['baselines']['documents']['cleanTotal']} clean, {output['baselines']['documents']['badEscalated']}/{output['baselines']['documents']['badTotal']} bad",
+                "baselineRfqs": f"{output['baselines']['rfqs']['correct']}/{output['baselines']['rfqs']['total']}",
+                "trials": len(output["trials"]),
+            }
+        )
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m evaluation.arena", description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("prepare", "prices", "baseline", "run", "report"):
+    for name in ("prepare", "prices", "baseline", "run", "report", "unstructured"):
         command = commands.add_parser(name)
         command.add_argument("--out", type=Path, required=True)
         if name == "prepare":
             command.add_argument("--reference-manifest", type=Path)
-        if name in ("baseline", "run"):
+        if name in ("baseline", "run", "unstructured"):
             command.add_argument("--trials", type=int, default=3)
-        if name == "run":
-            command.add_argument("--endpoint", required=True)
-            command.add_argument("--deployment", required=True)
+        if name in ("run", "unstructured"):
+            command.add_argument("--endpoint", required=(name == "run"))
+            command.add_argument("--deployment", required=(name == "run"), default="gpt-6-luna")
             command.add_argument("--family", choices=list(FAMILIES), default=DEFAULT_FAMILY)
+        if name == "run":
             command.add_argument("--price-model")
             command.add_argument("--label")
             command.add_argument("--workloads", default=",".join(WORKLOADS))
@@ -1366,6 +1431,7 @@ def main(argv: list[str] | None = None) -> int:
         "baseline": command_baseline,
         "run": command_run,
         "report": command_report,
+        "unstructured": command_unstructured,
     }[args.command](args)
 
 

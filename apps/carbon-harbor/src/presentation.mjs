@@ -1,5 +1,5 @@
 import { escape } from './views.mjs';
-import { renderArchitecture } from './presentation-architecture.mjs';
+import { PRESENTATION_ARCHITECTURE, renderArchitecture } from './presentation-architecture.mjs';
 import { TECHNICAL_SCENES } from './presentation-technical.mjs';
 import { PERSONAS, PERSONA_ORDER, avatar } from './personas.mjs';
 import { portfolioFigures, referenceFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE, VERIFIER_REPORT_IMPORTS, eur, percent, exposureChange } from './presentation-figures.mjs';
@@ -47,6 +47,45 @@ export const PILOT_GATES = Object.freeze([
     baseline: 'measured Azure and model cost per import and per declaration in the pilot, scaled to your annual volume' },
 ].map(gate => Object.freeze(gate)));
 
+// Explicit architecture trade-offs: what we chose, what we deliberately omitted in the pilot, and when production adds it.
+export const ARCHITECTURE_TRADEOFFS = Object.freeze([
+  {
+    area: 'System of record & audit',
+    chosen: 'Azure SQL append-only Ledger + outbox',
+    omitted: 'Microsoft Fabric / Cosmos DB as core store',
+    why: 'Single ACID boundary for event, projection, revision and outbox plus DB-enforced tamper evidence.',
+    when: 'Add Fabric downstream (CDC / event topic) for CSRD & Scope 3 analytics.',
+  },
+  {
+    area: 'Agent orchestration',
+    chosen: 'ProcessManager + Durable Task Python',
+    omitted: 'Foundry Agent Service / LangGraph',
+    why: 'Full control over Store.claim paid ledger, OutcomeUnknown stops and zero hidden SDK retries.',
+    when: 'Keep durable outer/inner split; swap model or activity adapters by config.',
+  },
+  {
+    area: 'Tool & agent boundary',
+    chosen: 'Typed in-process Python tool allowlists',
+    omitted: 'MCP / A2A servers for internal math',
+    why: 'Zero extra network hop or auth surface for regulated CBAM and margin tools.',
+    when: 'Add MCP / A2A when federating external systems or autonomous digital workers.',
+  },
+  {
+    area: 'Model tier',
+    chosen: 'Small model (gpt-6-luna) + validators',
+    omitted: 'Frontier reasoning model (gpt-5.6-terra)',
+    why: 'Measured 100% oracle match at 24–30× lower cost; beats parsers on messy prose (~USD 0.0015/run).',
+    when: 'Re-run arena before any model upgrade; reserve larger tiers only if evals diverge.',
+  },
+  {
+    area: 'IaC & observability',
+    chosen: 'Terraform (AzAPI) + OpenTelemetry / App Insights',
+    omitted: 'Bicep-only / ad-hoc console logs',
+    why: 'AzAPI supports Durable scaler cleanly; W3C traceparent correlates API, Service Bus and Foundry.',
+    when: 'Add locked immutable WORM anchor and multi-region failover for production SLA.',
+  },
+].map(row => Object.freeze(row)));
+
 // Three options compared at equal evidence quality. Basis: 'validate' marks a comparative claim not yet evidenced.
 export const OPTIONS = Object.freeze({
   columns: ['Manual + adviser', 'Off-the-shelf CBAM product', 'Own controlled platform'],
@@ -83,7 +122,7 @@ const COMPLIANCE = [
     note: 'Mariana loads the 2026 imports with their supplier files and customs records. AI extraction runs in the background: each value keeps its page or cell anchor. Five imports go straight through; one needs a look.' }, 'Trade', 'operator', 'arrive'),
   live({ id: 'gap', section: 'Evidence', title: 'A missing value is caught, not guessed.',
     cue: 'SHP-034: the supplier file has no indirect emissions line. Ask the supplier for it; nothing is invented.',
-    note: 'The Odesa supplier left out indirect emissions. The system does not guess or silently apply defaults: the import waits for evidence and the gap is explicit. A gap like this can cost money if it silently falls back to default values, and creates audit risk if someone fills it in by hand.' }, 'Evidence', 'operator', 'gap', { shipment: 'SHP-034' }),
+    note: 'The Odesa supplier left out indirect emissions. The system does not guess or silently apply defaults: the import waits for evidence and the gap is explicit. A gap like this can cost money if it silently falls back to default values, and creates audit risk if someone fills it in by hand. Teams cutaway #1 (2–2.5 min): in the shared Carbon Harbor Teams group (Tomas, Adam as Procurement & Supplier Onboarding Lead, Emma as Iberia Account Manager), @Barnacle reads SHP-034 via read-only MCP, posts a privacy-safe group status (keeping its supplier Private Playbook strictly in 1:1), schedules a Thursday cron check, refuses funding approval (Sofia owns Finance), and proactively messages Adam directly in 1:1 Teams with the SHP-034 Odesa gap and SHP-041/SHP-042 verification priority.' }, 'Evidence', 'operator', 'gap', { shipment: 'SHP-034' }),
   live({ id: 'repair', section: 'Evidence', title: 'The corrected supplier file closes the gap.',
     cue: 'Upload the corrected file. AI extracts it, validates it and recalculates.',
     note: 'The corrected supplier file is a new source revision. Extraction, validation and recalculation run again automatically; the original stays in the history for audit.' }, 'Evidence', 'operator', 'repair', { shipment: 'SHP-034' }),
@@ -138,7 +177,7 @@ const GROWTH = [
     note: 'A real model chooses which tool to call next; deterministic tools calculate CBAM, landed cost and margin. Source text is data, so an instruction hidden in a tender cannot grant authority. If the evaluator rejects a conclusion, show it: the agent corrects course, it never overrides the numbers. Why an agent at all: real signals arrive as unstructured tenders and e-mails that need reading and routing. With these structured synthetic fields a plain enumeration would reach the same shortlist; the pilot measures whether the agent adds value in quality, latency and cost over that baseline.' }, 'Growth', 'commercial', 'scan'),
   live({ id: 'opportunities', section: 'Growth', title: 'Verified evidence qualifies new opportunities.',
     cue: 'Compare our cost with a default-value competitor. See what we decline, and why.',
-    note: 'Qualified pipeline, not orders and not revenue attributable to AI yet. Each opportunity shows our margin and the same supply and price modelled on default values, a counterpart rather than a market observation. The Scope 3 premium is a condition of this synthetic customer. Declines are explicit: a threshold we cannot meet, a supplier still unverified, a delivery date we cannot hit.' }, 'Growth', 'commercial', 'opportunities'),
+    note: 'Qualified pipeline, not orders and not revenue attributable to AI yet. Each opportunity shows our margin and the same supply and price modelled on default values, a counterpart rather than a market observation. The Scope 3 premium is a condition of this synthetic customer. Declines are explicit: a threshold we cannot meet, a supplier still unverified, a delivery date we cannot hit. Teams cutaway #2 (2–2.5 min): in 1:1 Teams chat, Albatross shows the interactive HTML prioritization widget; one click triggers autonomous 1:1 outreach to Emma (Iberia Account Manager, confirming Tejo Infrastructure target pricing for Lisbon SIG-LIS-INFRA) plus a shared group update connecting Adam (Procurement) and Emma (Sales) around expediting SHP-041 White Cement verification to unblock Barcelona SIG-BCN-GREEN, while keeping offer approval strictly with Sofia in Carbon Harbor, followed by a 10-second /learning digest view.' }, 'Growth', 'commercial', 'opportunities'),
   live({ id: 'offer', section: 'Growth', title: 'From opportunity to an evidence-backed offer.',
     cue: 'Prepare the offer for the top opportunity and submit it to Finance.',
     note: 'The customer view is assembled only from approved fields: price, volume, delivery and the verified emissions statement. The agent rationale, our supplier and our margin stay internal. Ines can prepare and submit, not approve.' }, 'Growth', 'commercial', 'offer'),
@@ -200,6 +239,8 @@ const SHOTS = {
   resilience: port('port-barcelona', 'Barcelona / durable progress', .7),
   'azure-data': preset('reverse-network', 'Azure / data and delivery'),
   azure: preset('reverse-network', 'Same network / different perspective', .3, 1.06),
+  'two-patterns': geo('Iberia / system of record and coworkers', -3.7, 40.4, 38, .4, .92),
+  alternatives: port('port-tangier', 'Tangier / deliberate boundaries', 2.0, 4.4, .64),
   options: port('port-barcelona', 'Barcelona / three options', 1.5, 4.6, .6),
   decision: preset('overview', 'One foundation / next decision', 0, 1.02),
 };
@@ -281,6 +322,11 @@ function businessCaseVisual(business) {
   return `<div class="presentation-charts">${renderBridgeChart(plan, source)}${renderBreakEvenChart(plan)}</div>${split}`
     + note(`Savings settle when 2026 certificates are bought, Feb-Sep 2027. If a pilot gate fails, platform spending stops at ${eur(BUSINESS_CASE.pilotCapEUR)}, proposed as ${TRANCHE}; supplier verification is decided separately.`);
 }
+function alternativesVisual() {
+  return `<table class="presentation-table presentation-alternatives"><thead><tr><th scope="col">Boundary</th><th scope="col">Chosen for pilot</th><th scope="col">Deliberately omitted</th><th scope="col">Why &amp; when production adds it</th></tr></thead>
+    <tbody>${ARCHITECTURE_TRADEOFFS.map(row => `<tr><th scope="row">${escape(row.area)}</th><td data-chosen="true">${escape(row.chosen)}</td><td>${escape(row.omitted)}</td><td>${escape(row.why)}<small>${escape(row.when)}</small></td></tr>`).join('')}</tbody></table>`
+    + note('Every choice is documented in ADRs 0001–0006 and backed by measured evaluation runs.');
+}
 function optionsVisual() {
   const cell = ([text, basis]) => `<td${basis ? ` data-basis="${basis === 'validate' ? 'validate' : 'source'}"` : ''}>${escape(text)}${basis ? `<small>${escape(basis === 'validate' ? 'to validate' : basis)}</small>` : ''}</td>`;
   const [aspect, shared] = OPTIONS.shared;
@@ -314,10 +360,11 @@ export function renderPresentationScene(scene, business = null) {
     'business-case': () => businessCaseVisual(business),
     'next-level': () => tiles([['Qualify for low-carbon tenders', 'Where documented emissions are below the threshold'], ['Compete on CBAM cost', 'Lower CBAM per tonne than the same supply on default values, where defaults are higher'], ['Earn Scope 3 premiums', 'Where customers reward documented emissions']]),
     'growth-result': () => growthResultVisual(business),
+    alternatives: alternativesVisual,
     options: optionsVisual,
     decision: decisionVisual,
   };
-  const render = scene.technical ? () => renderArchitecture(scene.id) : visuals[scene.visual];
+  const render = scene.technical && PRESENTATION_ARCHITECTURE[scene.id] ? () => renderArchitecture(scene.id) : visuals[scene.visual];
   if (!render) throw new Error(`No presentation visual for ${scene.id}`);
   // Scenes whose claim depends on recorded data adapt their title and lead to it (e.g. a conditional business-case claim).
   const copy = { title: scene.title, lead: scene.lead, ...(scene.adapt?.(business) ?? {}) };

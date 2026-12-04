@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import re
 
-from .auth import Actor, authorize
+from .auth import Actor, authorize, authorize_any
 from .commercial import tool
 from .domain import (
     PILOT_RULES,
@@ -1747,7 +1747,7 @@ class Growth:
         return {"approved": True, "simulated": True, "delivery": "Ready to send - simulated; no message sent"}
 
     def snapshot(self, scope: str, actor: Actor) -> dict:
-        authorize(actor, scope)
+        authorize_any(actor, scope, ("operator", "growth_reader"))
         with self.store.transaction(scope) as transaction:
             catalog, _, options, current = current_state(transaction)
             runs, offers = transaction.list("growth/run/"), transaction.list("growth/offer/")

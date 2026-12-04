@@ -23,6 +23,7 @@ from durabletask.worker import (
     VersioningOptions,
     VersionMatchStrategy,
 )
+from opentelemetry.trace import SpanKind, Status, StatusCode
 
 from . import workflows
 from .activities import Activities, FailureProperties
@@ -31,6 +32,7 @@ from .documents import Documents
 from .domain import DomainError, canonical, digest, importer_of, require, valid_partition
 from .service import Service
 from .store import SCOPES, Store
+from .telemetry import extract_context, get_instruments, inject_traceparent
 
 LOG = logging.getLogger("carbon_harbor.runtime")
 VERSION = "1.0.0"
@@ -177,48 +179,60 @@ class Runtime:
 
     def schedule(self, message: dict) -> None:
         body, scope = message["body"], message["scope"]
-        if body["action"] == "terminate":
-            state = self.client.get_orchestration_state(body["instanceId"], fetch_payloads=False)
-            if state and state.runtime_status in (
-                OrchestrationStatus.RUNNING,
-                OrchestrationStatus.PENDING,
-                OrchestrationStatus.SUSPENDED,
-            ):
-                self.client.terminate_orchestration(body["instanceId"], recursive=True)
-            return
-        require(body["action"] == "start", "WORK_ACTION", "Unknown Durable intent.")
-        work = body["work"]
-        require(work["scope"] == scope, "EXECUTION_SCOPE", "Work belongs to another importer.", 403)
-        execution = self.store.read(scope, f"execution/{work['instanceId']}")
-        require(
-            execution and execution["payloadHash"] == digest(work),
-            "EXECUTION_SCOPE",
-            "Durable intent has no exact business owner.",
-            403,
-        )
-        if execution["status"] != "Requested":
-            return
-        state = self.client.get_orchestration_state(work["instanceId"])
-        if state is None:
-            try:
-                self.client.schedule_new_orchestration(
-                    work["kind"],
-                    input=work,
-                    instance_id=work["instanceId"],
-                    version=VERSION,
-                    reuse_id_policy=OrchestrationIdReusePolicy(replaceableStatus=[]),
-                )
+        instruments = get_instruments()
+        with instruments.tracer.start_as_current_span(
+            f"durable.schedule {body.get('action', 'unknown')}",
+            kind=SpanKind.PRODUCER,
+            attributes={
+                "cbam.scope": scope,
+                "cbam.action": str(body.get("action", "")),
+                "cbam.instance_id": str(
+                    body.get("instanceId") or (body.get("work") or {}).get("instanceId") or ""
+                ),
+            },
+        ):
+            if body["action"] == "terminate":
+                state = self.client.get_orchestration_state(body["instanceId"], fetch_payloads=False)
+                if state and state.runtime_status in (
+                    OrchestrationStatus.RUNNING,
+                    OrchestrationStatus.PENDING,
+                    OrchestrationStatus.SUSPENDED,
+                ):
+                    self.client.terminate_orchestration(body["instanceId"], recursive=True)
                 return
-            except grpc.RpcError as error:
-                if error.code() != grpc.StatusCode.ALREADY_EXISTS:
-                    raise
-                state = self.client.get_orchestration_state(work["instanceId"])
-        require(
-            state and state.name == work["kind"] and digest(state.get_input()) == digest(work),
-            "EXECUTION_ID_CONFLICT",
-            "A scheduler instance exists with different work.",
-            409,
-        )
+            require(body["action"] == "start", "WORK_ACTION", "Unknown Durable intent.")
+            work = body["work"]
+            require(work["scope"] == scope, "EXECUTION_SCOPE", "Work belongs to another importer.", 403)
+            execution = self.store.read(scope, f"execution/{work['instanceId']}")
+            require(
+                execution and execution["payloadHash"] == digest(work),
+                "EXECUTION_SCOPE",
+                "Durable intent has no exact business owner.",
+                403,
+            )
+            if execution["status"] != "Requested":
+                return
+            state = self.client.get_orchestration_state(work["instanceId"])
+            if state is None:
+                try:
+                    self.client.schedule_new_orchestration(
+                        work["kind"],
+                        input=work,
+                        instance_id=work["instanceId"],
+                        version=VERSION,
+                        reuse_id_policy=OrchestrationIdReusePolicy(replaceableStatus=[]),
+                    )
+                    return
+                except grpc.RpcError as error:
+                    if error.code() != grpc.StatusCode.ALREADY_EXISTS:
+                        raise
+                    state = self.client.get_orchestration_state(work["instanceId"])
+            require(
+                state and state.name == work["kind"] and digest(state.get_input()) == digest(work),
+                "EXECUTION_ID_CONFLICT",
+                "A scheduler instance exists with different work.",
+                409,
+            )
 
     def held(self, message: dict, cache: dict[str, tuple[bool, list[str]]]) -> str | None:
         """Closed epochs start no new work; rehearsal faults hold work unpublished to simulate a stall."""
@@ -243,40 +257,64 @@ class Runtime:
     def relay(self) -> None:
         sender = self.bus.get_queue_sender("business") if self.bus else None
         last_reconciliation = 0
+        instruments = get_instruments()
         try:
             while not self.stopping.is_set():
                 cache: dict[str, tuple[bool, list[str]]] = {}
                 for message in self.store.pending(100):
-                    try:
-                        hold = self.held(message, cache)
-                        if hold == "stalled":
-                            continue
-                        if hold == "closed":
-                            self.store.published(message["id"])
-                            continue
-                        if message["target"] == "durable":
-                            self.schedule(message)
-                        elif sender:
-                            sender.send_messages(
-                                ServiceBusMessage(
-                                    canonical(
-                                        {
-                                            "id": message["id"],
-                                            "scope": message["scope"],
-                                            "body": message["body"],
-                                        }
-                                    ),
-                                    message_id=message["id"],
-                                    content_type="application/json",
+                    with instruments.tracer.start_as_current_span(
+                        f"outbox.relay {message['target']}",
+                        kind=SpanKind.PRODUCER,
+                        attributes={
+                            "cbam.delivery_id": message["id"],
+                            "cbam.scope": message["scope"],
+                            "cbam.target": message["target"],
+                        },
+                    ) as span:
+                        try:
+                            hold = self.held(message, cache)
+                            if hold == "stalled":
+                                instruments.outbox_deliveries.add(
+                                    1, {"target": message["target"], "outcome": "held"}
                                 )
+                                continue
+                            if hold == "closed":
+                                self.store.published(message["id"])
+                                instruments.outbox_deliveries.add(
+                                    1, {"target": message["target"], "outcome": "closed"}
+                                )
+                                continue
+                            if message["target"] == "durable":
+                                self.schedule(message)
+                            elif sender:
+                                sender.send_messages(
+                                    ServiceBusMessage(
+                                        canonical(
+                                            {
+                                                "id": message["id"],
+                                                "scope": message["scope"],
+                                                "body": message["body"],
+                                            }
+                                        ),
+                                        message_id=message["id"],
+                                        content_type="application/json",
+                                        application_properties=inject_traceparent(),
+                                    )
+                                )
+                            else:
+                                self.service.process(message)
+                            self.store.published(message["id"])
+                            instruments.outbox_deliveries.add(
+                                1, {"target": message["target"], "outcome": "published"}
                             )
-                        else:
-                            self.service.process(message)
-                        self.store.published(message["id"])
-                    except (AzureError, grpc.RpcError, DomainError) as error:
-                        self.store.failed(message["id"], error)
-                        LOG.exception("outbox_delivery_failed id=%s", message["id"])
-                        self.stopping.wait(min(2 ** message["attempts"], 16))
+                        except (AzureError, grpc.RpcError, DomainError) as error:
+                            span.set_status(Status(StatusCode.ERROR, type(error).__name__))
+                            self.store.failed(message["id"], error)
+                            instruments.outbox_deliveries.add(
+                                1, {"target": message["target"], "outcome": "failed"}
+                            )
+                            LOG.exception("outbox_delivery_failed id=%s", message["id"])
+                            self.stopping.wait(min(2 ** message["attempts"], 16))
                 if time.monotonic() - last_reconciliation >= 30:
                     self.reconcile_executions()
                     last_reconciliation = time.monotonic()
@@ -318,37 +356,48 @@ class Runtime:
                     )
 
     def consume(self) -> None:
+        instruments = get_instruments()
         with self.bus.get_queue_receiver("business", max_wait_time=5, prefetch_count=0) as receiver:
             while not self.stopping.is_set():
                 for message in receiver.receive_messages(max_message_count=1, max_wait_time=5):
-                    try:
-                        value = json.loads(str(message))
-                        require(
-                            isinstance(value, dict)
-                            and set(value) == {"id", "scope", "body"}
-                            and isinstance(value["id"], str)
-                            and len(value["id"]) <= 160
-                            and valid_partition(value["scope"])
-                            and isinstance(value["body"], dict),
-                            "BUS_SCHEMA",
-                            "Invalid business message envelope.",
-                        )
-                        self.service.process(value)
-                        receiver.complete_message(message)
-                    except (ValueError, DomainError) as error:
-                        LOG.exception("business_message_rejected id=%s", message.message_id)
-                        if isinstance(error, DomainError) and error.status >= 500:
-                            self.stopping.wait(min(2**message.delivery_count, 20))
-                            receiver.abandon_message(message)
-                        else:
-                            receiver.dead_letter_message(
-                                message,
-                                reason=getattr(error, "code", "BUS_SCHEMA"),
-                                error_description=str(error)[:2000],
+                    parent_context = extract_context(message.application_properties)
+                    with instruments.tracer.start_as_current_span(
+                        "servicebus.consume business",
+                        context=parent_context,
+                        kind=SpanKind.CONSUMER,
+                        attributes={"messaging.message.id": str(message.message_id or "")},
+                    ) as span:
+                        try:
+                            value = json.loads(str(message))
+                            require(
+                                isinstance(value, dict)
+                                and set(value) == {"id", "scope", "body"}
+                                and isinstance(value["id"], str)
+                                and len(value["id"]) <= 160
+                                and valid_partition(value["scope"])
+                                and isinstance(value["body"], dict),
+                                "BUS_SCHEMA",
+                                "Invalid business message envelope.",
                             )
-                    except ServiceBusError:
-                        LOG.exception("business_settlement_failed id=%s", message.message_id)
-                        raise
+                            span.set_attribute("cbam.scope", value["scope"])
+                            self.service.process(value)
+                            receiver.complete_message(message)
+                        except (ValueError, DomainError) as error:
+                            span.set_status(Status(StatusCode.ERROR, getattr(error, "code", "BUS_SCHEMA")))
+                            LOG.exception("business_message_rejected id=%s", message.message_id)
+                            if isinstance(error, DomainError) and error.status >= 500:
+                                self.stopping.wait(min(2**message.delivery_count, 20))
+                                receiver.abandon_message(message)
+                            else:
+                                receiver.dead_letter_message(
+                                    message,
+                                    reason=getattr(error, "code", "BUS_SCHEMA"),
+                                    error_description=str(error)[:2000],
+                                )
+                        except ServiceBusError:
+                            span.set_status(Status(StatusCode.ERROR, "ServiceBusError"))
+                            LOG.exception("business_settlement_failed id=%s", message.message_id)
+                            raise
 
     def run_worker(self) -> None:
         for name in ("SIGINT", "SIGTERM"):

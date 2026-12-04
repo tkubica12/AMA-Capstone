@@ -1,8 +1,56 @@
-# AMA-Capstone
+# Carbon Harbor — Agentic CBAM Compliance & Opportunity Radar
 
-Local knowledge base and capstone workspace.
+> **Azure Master Architect Capstone (Case Study 8)** · Synthetic technical pilot (fictional imports, verifiers, tenders & mock receipts).  
+> **Live Azure pilot (scale-to-zero, active through 2026-12-18):** [`ch-d9e41e-api.redsmoke-968680e5.swedencentral.azurecontainerapps.io`](https://ch-d9e41e-api.redsmoke-968680e5.swedencentral.azurecontainerapps.io)
 
-## Local Copilot usage
+**Two-level architecture:** event-sourced **Azure SQL Ledger** outside + managed **Durable Task Python** inside — turning CBAM compliance into commercial margin, paired with autonomous Teams digital workers (**Barnacle** & **Albatross**) across a read-only trust boundary.
+
+| 3D Data Storytelling: *Carbon made visible* | CFO Business Case & 3D Sines Terminal |
+|---|---|
+| ![Results 3D](docs/cbam/screenshots/04-results.jpg) | ![Business Case](docs/cbam/screenshots/05-business-case.jpg) |
+
+| Line-Anchored Provenance (`SHP-026`) | 3D Opportunity Radar over Iberia |
+|---|---|
+| ![Evidence Provenance](docs/cbam/screenshots/03-evidence.jpg) | ![Radar 3D](docs/cbam/screenshots/06b-radar-3d.jpg) |
+
+| Two Agent Patterns (Carbon Harbor + Barnacle & Albatross) | Architecture Trade-Offs (Chosen vs. Omitted) |
+|---|---|
+| ![Two Agent Patterns](docs/cbam/screenshots/08-arch-two-patterns.jpg) | ![Trade-Offs](docs/cbam/screenshots/09-arch-alternatives.jpg) |
+
+## Quick Links for Panelists
+
+| Artifact | Purpose |
+|---|---|
+| **[Presentation Deck PDF (27 slides, 16:9)](docs/cbam/carbon-harbor-slides.pdf)** | Full 3D-backed slide deck ready to flip through offline. |
+| **[Executive Dossier PDF](docs/cbam/carbon-harbor-dossier.pdf)** · **[HTML](docs/cbam/executive-handout.html)** | Concise brief: screenshots, Built vs. Target, diagrams, evals & SLOs. |
+| **[Architecture & Trade-Offs](ARCHITECTURE.md)** · **[ADRs](docs/cbam/adr/)** | SQL Ledger, Durable Task, `Store.claim`, OTel/App Insights & read-only worker roles. |
+| **[Model Evaluation](docs/cbam/model-evaluation.md)** | 769-call structured arena + 3 Dec unstructured prose/RFQ proof (`gpt-6-luna`). |
+| **[Run & Demo](docs/cbam/README.md)** · **[Teams Playbook](docs/cbam/teams-demo-playbook.md)** · **[Verification](docs/cbam/verification.md)** | Local/Azure runbook, 36-scene Present mode, Barnacle & Albatross Teams cutaways & live proofs. |
+| **[Digital Workers (`apps/digital-workers/`)](apps/digital-workers/carbon-harbor-mcp/README.md)** | Barnacle & Albatross `5.1.0` role blueprints, `carbon-harbor-visual-ui` HTML widgets & read-only `carbon-harbor-mcp` (deployed via generic `autopilots-on-azure` platform). |
+| **[Thought Leadership (Section D)](https://tomaskubica.cz/en/2026/digital-worker-hermes-na-azure/)** | Published article on *Digital Worker Hermes on Azure* (ACA Sandboxes, `SKILL.md`, `system.dream`, Agent 365). |
+
+## Key Numbers (Synthetic Pilot)
+
+- **Compliance saving:** **EUR 2.78m → EUR 1.26m** (−55% total / −61% per verified € on 4/6 verified imports); Year-1 net **EUR 3.8m** at 20% coverage (break-even 4.4%, pilot cap EUR 200k).
+- **Compliance → Revenue:** **EUR 6.0m qualified pipeline** (EUR 0.9m margin) from the same verified portfolio.
+- **Model & unstructured proof:** `gpt-6-luna` costs **USD 0.012 / declaration**; on unstructured supplier notices & free-text RFQs it scores **9/9 docs & 12/12 RFQs (0 critical errors, ~USD 0.0015/run)** vs. **0/3 & 1/4** for deterministic parsers, with Prompt Shield blocking hostile injections fail-closed.
+- **Two agent patterns:** **Barnacle** (`compliance_reader`) & **Albatross** (`growth_reader`) read live Azure Carbon Harbor via scoped MCP; every `POST` returns server-enforced `403 FORBIDDEN`.
+
+## Verification Commands
+
+```powershell
+uv run --directory apps\cbam-backend python -m pytest -q && uv run --directory apps\cbam-backend ruff check .
+node --test "apps/carbon-harbor/tests/*.test.mjs"
+node apps\carbon-harbor\scripts\capture-docs-media.mjs   # screenshots + slides PDF + dossier HTML/PDF
+terraform -chdir=infra\cbam fmt -check && terraform -chdir=infra\cbam validate
+```
+
+---
+
+<details>
+<summary><strong>Workspace tooling, Behind the Build, skills &amp; internal authorization notices</strong></summary>
+
+### Local Copilot usage
 
 Run `python tools\copilot-usage\refresh.py` to refresh an offline HTML report with
 credits, model/token breakdowns, weekly trends, observed agent time and git
@@ -10,22 +58,7 @@ activity. Open `artifacts\copilot-usage\report.standalone.html`. The incremental
 cache and all usage data are gitignored; live multi-day sessions are refreshed
 without rescanning their whole history. [Usage and metric limitations](tools/copilot-usage/README.md).
 
-## Carbon Harbor
-
-[Architecture](ARCHITECTURE.md): an event-sourced business process manager outside,
-managed Durable Task Python execution inside. The compliance journey and adaptive
-commercial investigation share deterministic financial tools, retained evidence
-and explicit human authority. All production backend functionality is Python;
-the browser, 3D rendering and build/browser tools use JavaScript.
-
-[Run and demonstrate](docs/cbam/README.md),
-[deploy and recover](docs/cbam/deployment.md), and
-[actual verification status](docs/cbam/verification.md).
-Architecture Decision Records are linked from the architecture document.
-This is a synthetic technical pilot, not production legal certification,
-real purchase/filing, demonstrated customer ROI or human acceptance.
-
-## Behind the Build
+### Behind the Build
 
 [Carbon Harbor: Engineering the Loops](behind-the-build/README.md) is the
 English making-of research and storyboard package for interested judges and
@@ -170,3 +203,5 @@ access control. Credentials and local environment files remain excluded.
 
 Public format reference:
 [GitHub agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills).
+
+</details>

@@ -14,7 +14,7 @@ import logging
 import re
 from datetime import UTC, datetime
 
-from .auth import Actor, authorize
+from .auth import Actor, authorize, authorize_any
 from .documents import Documents, local_fields, pdf_lines, validate_extraction, workbook_lines
 from .domain import DomainError, calculation_result, digest, now, require
 from .fixtures import fixture
@@ -166,7 +166,7 @@ class Demo:
 
     # Fresh start -----------------------------------------------------------------------------------------
     def status(self, importer: str, actor: Actor) -> dict:
-        authorize(actor, importer)
+        authorize_any(actor, importer, ("operator", "compliance_reader", "growth_reader"))
         info = self.store.epoch(importer)
         return {
             **info,

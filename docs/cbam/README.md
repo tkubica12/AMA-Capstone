@@ -111,9 +111,9 @@ discovery; no claim is made that it beats deterministic arithmetic or proves ROI
 
 ## Presentation and diagrams
 
-**Present** opens 34 scenes: opening, cast, nine live compliance steps, results
+**Present** opens 35 scenes: opening, cast, nine live compliance steps, results
 and business case, the growth bridge and five live radar steps, the architecture
-chapter and the close. See [the presentation story](presentation-story.md) for
+chapter (including the Chosen vs. Deliberately Omitted trade-offs table) and the close. See [the presentation story](presentation-story.md) for
 the script, timings and business-case assumptions. Each scene's camera starts
 briskly and settles in about 5.5 s; then only water and clouds move. Guidance
 reads persisted state and offers a hand-over button when another person must act;

@@ -30,6 +30,8 @@ class Config:
     permissions: dict[str, list[str]] = field(default_factory=dict)
     expires_at: str = ""
     max_paid_calls: int = 500
+    appinsights_connection_string: str = ""
+    otlp_endpoint: str = ""
     public: Path = Path("public")
     port: int = 8080
 
@@ -55,6 +57,8 @@ class Config:
             permissions=json.loads(os.getenv("ENTRA_PERMISSIONS", "{}")),
             expires_at=os.getenv("CBAM_EXPIRES_AT", ""),
             max_paid_calls=int(os.getenv("CBAM_MAX_PAID_CALLS", "500")),
+            appinsights_connection_string=os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING", ""),
+            otlp_endpoint=os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", ""),
             public=Path(os.getenv("CBAM_PUBLIC", "public")),
             port=int(os.getenv("PORT", "8080")),
         )

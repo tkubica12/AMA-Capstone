@@ -6,14 +6,16 @@ import ipaddress
 import json
 import logging
 import re
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from opentelemetry.trace import SpanKind, Status, StatusCode
 from starlette.concurrency import run_in_threadpool
 
-from .auth import Auth, authorize
+from .auth import Auth, authorize, authorize_any
 from .commercial import Commercial
 from .config import Config
 from .demo import Demo
@@ -23,6 +25,7 @@ from .growth import TURN_LIMIT as GROWTH_TURN_LIMIT
 from .growth import Growth
 from .service import Service, expected_revision
 from .store import Store
+from .telemetry import active_telemetry, current_trace_id, extract_context, get_instruments
 
 LOG = logging.getLogger("carbon_harbor.api")
 MIME = {"pdf": "application/pdf", "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
@@ -98,18 +101,47 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
 
     @app.middleware("http")
     async def response_headers(request, call_next):
-        response = await call_next(request)
-        headers = {
-            "X-Content-Type-Options": "nosniff",
-            "X-Frame-Options": "DENY",
-            "Referrer-Policy": "no-referrer",
-            "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-            "Content-Security-Policy": CSP,
-        }
-        if "cache-control" not in response.headers:
-            headers["Cache-Control"] = "no-store"
-        response.headers.update(headers)
-        return response
+        instruments = get_instruments()
+        parent_context = extract_context(request.headers)
+        started = time.perf_counter()
+        route_label = re.sub(r"SHP-\d{3,6}|[a-f0-9]{32}", ":id", request.url.path)
+        with instruments.tracer.start_as_current_span(
+            f"http {request.method} {route_label}",
+            context=parent_context,
+            kind=SpanKind.SERVER,
+            attributes={
+                "http.request.method": request.method,
+                "url.path": route_label,
+                "cbam.role": config.role,
+            },
+        ) as span:
+            response = await call_next(request)
+            elapsed_ms = (time.perf_counter() - started) * 1000.0
+            span.set_attribute("http.response.status_code", response.status_code)
+            if response.status_code >= 500:
+                span.set_status(Status(StatusCode.ERROR))
+            instruments.api_duration.record(
+                elapsed_ms,
+                {
+                    "http.request.method": request.method,
+                    "url.path": route_label,
+                    "status": response.status_code,
+                },
+            )
+            trace_id = current_trace_id()
+            headers = {
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "DENY",
+                "Referrer-Policy": "no-referrer",
+                "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+                "Content-Security-Policy": CSP,
+            }
+            if trace_id:
+                headers["X-Trace-Id"] = trace_id
+            if "cache-control" not in response.headers:
+                headers["Cache-Control"] = "no-store"
+            response.headers.update(headers)
+            return response
 
     @app.get("/healthz")
     def health():
@@ -161,7 +193,10 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
         if path == "me" and method == "GET":
             return principal.json()
         require(scope in ("importer-a", "importer-b"), "IMPORTER", "Unknown importer.", 404)
-        authorize(principal, scope)
+        if method != "GET":
+            authorize(principal, scope)
+        else:
+            authorize_any(principal, scope, ("operator", "compliance_reader", "growth_reader"))
         if path == "demo" and method == "GET":
             return demo.status(scope, principal)
         if path == "demo/reset" and method == "POST":
@@ -187,8 +222,10 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
             item = store.read(scope, f"shipment/{identifier}")
             require(item, "NOT_FOUND", "Shipment not found.", 404)
             if action == "trace" and method == "GET":
+                authorize_any(principal, scope, ("operator", "compliance_reader"))
                 return store.history(scope, f"shipment/{identifier}")
             if action == "source-lines" and method == "GET":
+                authorize_any(principal, scope, ("operator", "compliance_reader"))
                 document = item.get("document")
                 require(document, "SOURCE_MISSING", "No retained source.", 404)
                 data = documents.read(document)
@@ -201,6 +238,7 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                     "qualification": "Local text view of the retained original; no paid call.",
                 }
             if action == "source" and method == "GET":
+                authorize(principal, scope)
                 document = (
                     item["shipment"]["customs"].get("document")
                     if query.get("kind") == "customs"
@@ -259,6 +297,7 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                     status_code=202,
                 )
         if path == "evidence-pack" and method == "GET":
+            authorize(principal, scope)
             snapshot = service.snapshot(scope, principal)
             return {
                 "qualification": "Synthetic evidence pack; no real filing or accredited verification.",
@@ -270,6 +309,7 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                 "operations": store.operations(scope),
             }
         if path == "operations" and method == "GET":
+            authorize_any(principal, scope, ("operator", "compliance_reader"))
             operations = store.operations(scope)
             return {
                 **operations,
@@ -279,6 +319,7 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                 "effects": len(store.effects(scope)),
                 "limits": {"paidOperations": config.max_paid_calls},
                 "execution": store.list(scope, "execution/"),
+                "observability": active_telemetry().summary(),
             }
         if path == "operations/redrive" and method == "POST":
             return service.redrive(scope, value, principal)

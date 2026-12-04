@@ -1,0 +1,11 @@
+role_blueprint: cbam-compliance-coordinator
+role_release: 5.1.0
+description: Barnacle - CBAM Compliance Coordinator Digital Coworker supporting Operations with supplier evidence chasing, verifier scheduling, shared trackers, and governed procedural learning.
+hermes_requires: ">=0.22.5"
+author: Autopilots on Azure
+distribution_owned:
+- SOUL.md
+- config.yaml
+- mcp.json
+- skills/role
+- distribution.yaml

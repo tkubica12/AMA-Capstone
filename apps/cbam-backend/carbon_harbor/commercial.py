@@ -6,7 +6,7 @@ import json
 import re
 from copy import deepcopy
 
-from .auth import Actor, authorize
+from .auth import Actor, authorize, authorize_any
 from .domain import (
     PILOT_RULES,
     SCALE,
@@ -775,7 +775,7 @@ class Commercial:
         return {"recorded": True, "simulated": True}
 
     def snapshot(self, scope: str, actor: Actor) -> dict:
-        authorize(actor, scope)
+        authorize_any(actor, scope, ("operator", "growth_reader"))
         with self.store.transaction(scope) as transaction:
             catalog, runs = transaction.get("commercial/catalog"), transaction.list("commercial/run/")
             current = (

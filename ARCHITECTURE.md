@@ -36,7 +36,7 @@ acceptance metadata, not a copy of every Durable activity event.
 | Component | Responsibility | Azure deployment |
 |---|---|---|
 | Browser | 3D atlas, authoritative business workspaces, guided presentation, PKCE login | Static assets served by the API |
-| API | Authentication, scoped commands/read-back, source retention, outbox relay, terminal execution reconciliation | Container App; minimum 1, maximum 1 |
+| API | Authentication, scoped commands/read-back (incl. read-only digital worker profiles), source retention, outbox relay, terminal execution reconciliation | Container App; HTTP scaler, 0-1 replicas (300 s cooldown) |
 | Business consumer | Accept retained results and advance the central business process; reconcile simulated filing effects | Container App; Service Bus scaler, 0-1 replicas |
 | Execution worker | Run `document_case`, `calculation_case`, `commercial_case`, `growth_scan` and their activities | Container App; Durable orchestration/activity scalers, 0-2 replicas |
 | SQL | Append-only ledger business events; mutable projections, inbox/outbox, paid-call records, counters and mock receipts | Entra-only Azure SQL Basic, private endpoint |
@@ -46,6 +46,7 @@ acceptance metadata, not a copy of every Durable activity event.
 | Model/OCR | Structured extraction and adaptive tool selection; no financial authority | Pinned Foundry deployment (`gpt-6-luna`, explicit request semantics per model family, response identity checked; [model evaluation](docs/cbam/model-evaluation.md)); Document Intelligence prebuilt read |
 | Bootstrap / cleanup | Schema and contained-user grants / expiry-gated owned-resource removal | Separate Container Apps jobs and managed identities; the cleanup job exists only with `enable_automatic_cleanup` (disabled for the current run, see below) |
 | Ledger audit | Verify historical external checkpoints, generate/export/read back a new native SQL digest | Hourly Container Apps job; separate audit identity and private `ledger-digests` container, no locked retention |
+| Observability | W3C `traceparent` correlation across API, Service Bus, Durable scheduling and Foundry; token/latency histograms and structured JSON logs | Application Insights backed by Log Analytics (`azurerm_application_insights.pilot`) + OpenTelemetry SDK (`carbon_harbor/telemetry.py`), plus Azure Monitor `ledger-failed` metric alert |
 
 SQL and Blob are private. Scheduler, Service Bus and AI endpoints are publicly
 reachable over authenticated TLS; the design does not claim an all-private
@@ -366,6 +367,68 @@ the local verification evidence, not inferred from a pricing calculator.
 | Duplicate or uncertain external effect | Paid ledger, inbox/outbox, stable workflow/effect IDs, retained raw responses and explicit unknown outcomes | A provider can finish an authorized in-flight call after cancellation; unknown outcomes may require manual investigation |
 | Data exposure or evidence loss | Private SQL/Blob, managed identities, minimal SQL grants and source/history retention | Other service endpoints are authenticated public endpoints; no legal WORM archive, multi-region recovery or production HA is claimed |
 | Unexpected consumption or orphaned resources | Replica/document/agent/paid-call bounds, expiry checks, budget alerts; exact-owned scheduled cleanup when tenant-admin consent exists (canary deletion verified on the earlier run). The current run has no automatic cleanup and relies on the manual teardown by expiry | Alerts are delayed, static requests/other services still cost money; a missed manual teardown leaves the current run running after expiry; independent post-expiry absence/billing remains a separate gate |
+
+## Two agent patterns, one trust boundary
+
+One enterprise needs two complementary agent architectures separated by a hard
+read-only trust boundary (`two-patterns` slide and [diagram](docs/cbam/diagrams/two-patterns.svg)):
+
+- **Carbon Harbor (System of Record — bounded, deterministic):** owns regulated
+  CBAM calculations, append-only SQL Ledger events, `Store.claim` paid-call
+  idempotency, Durable Task replay and hash-bound human approvals.
+- **Digital Workers in Microsoft Teams (Barnacle & Albatross — autonomous,
+  learning coworkers on ACA Sandboxes / Microsoft Agent 365):** handle open-ended
+  human coordination and exploration outside the compliance ledger via scoped
+  read-only MCP profiles (`compliance_reader` for **Barnacle**, `growth_reader`
+  for **Albatross**). Both authenticate with dedicated Entra Agent Identities and
+  Agent User OIDs; Carbon Harbor enforces server-side `403 FORBIDDEN` on every
+  `POST` from either worker and isolates their `GET` scopes (`auth.py`, `api.py`).
+
+## Chosen vs. deliberately omitted alternatives
+
+Every omitted Azure or agentic service is a deliberate boundary decision rather
+than an oversight; the table below summarizes the pilot choice, the rejected
+alternative and the explicit trigger for adopting it in production (also
+presented on the `alternatives` architecture slide):
+
+| Boundary | Chosen for pilot | Deliberately omitted in pilot | Why & when production adds it |
+|---|---|---|---|
+| System of record & audit | Azure SQL append-only Ledger + transactional outbox | Microsoft Fabric / Cosmos DB as core transactional store | Single ACID transaction binds event, projection, concurrency revision and outbox plus DB-enforced append-only hashes. Production adds Microsoft Fabric as a read-only downstream CSRD / Scope 3 analytics consumer via CDC or a semantic event topic. |
+| Agent orchestration | Two-level event-sourced `ProcessManager` + Durable Task Scheduler Python | Foundry Agent Service / LangGraph | Keeps multi-month business history separate from short-lived execution replay, owns `Store.claim` paid-call ledger and `OutcomeUnknown` stops, and eliminates hidden SDK retry loops. |
+| Tool & agent boundary | Typed in-process Python tool allowlists | MCP / A2A servers for internal math | Eliminates extra network hops and auth surfaces around regulated CBAM arithmetic and margin checks. Production adds MCP / A2A when federating external/cross-organization systems or connecting long-lived digital workers. |
+| Model tier | Small model (`gpt-6-luna`) + deterministic validators | Frontier reasoning model (`gpt-5.6-terra`) | Measured 100% oracle match at 24–30× lower variable cost per agentic run; unstructured benchmark (3 Dec 2026) confirms 9/9 clean docs & 12/12 free-text RFQs vs. 0/3 & 1/4 for naive deterministic parsers at ~USD 0.0015 per 9-case run. |
+| IaC & observability | Terraform (`azurerm` + `azapi`) + OpenTelemetry / App Insights | Bicep-only / ad-hoc console logs | AzAPI natively configures the `azure-durabletask-scheduler` scaler alongside explicit plan review gates; OpenTelemetry correlates W3C `traceparent` across API, Service Bus, Durable scheduling and Foundry without logging document contents. |
+
+## Observability, tracing and SLO targets
+
+`carbon_harbor/telemetry.py` instruments every role (`carbon-harbor-<role>`)
+with OpenTelemetry tracing, metrics and single-line structured JSON logs
+enriched with `trace_id` and `span_id`. No document text, bearer tokens or
+personal data are written to spans or logs.
+
+- **Distributed trace propagation:** FastAPI middleware extracts incoming W3C
+  `traceparent` headers (or starts a root span) and returns `X-Trace-Id`; the
+  outbox relay injects `traceparent` into Service Bus `application_properties`
+  and wraps Durable scheduling; the business consumer extracts `traceparent`
+  into a child span; `Activities.paid_post` records per-step AI latency, cache
+  hits, HTTP status and token counters (`cbam.ai.tokens`, `cbam.ai.paid_calls`,
+  `cbam.ai.call.duration_ms`).
+- **Exporters:** Azure Container Apps roles receive
+  `APPLICATIONINSIGHTS_CONNECTION_STRING` (backed by Log Analytics) and
+  `Monitoring Metrics Publisher` RBAC; local setups can also set
+  `OTEL_EXPORTER_OTLP_ENDPOINT` for OTLP/HTTP collectors or run in-process with
+  zero network traffic. `GET /api/operations` surfaces the active exporter,
+  service name, current `traceId` and target SLO table.
+- **Target production SLOs vs. observed pilot timings:**
+
+| Signal | Target production SLO | Observed pilot / arena evidence |
+|---|---|---|
+| API read latency (p95) | ≤ 250 ms | Local/live health & portfolio reads sub-100 ms; not load-tested at production concurrency |
+| API command commit (p95) | ≤ 500 ms | Single SQL transaction per importer; Basic-tier pilot is not a throughput benchmark |
+| Document extraction E2E (p95) | ≤ 15 s | Arena `gpt-6-luna` holdout p50 2.4 s / p95 3.1 s; unstructured prose p50 3.17 s / max 7.75 s (excl. OCR/scheduler dispatch) |
+| Opportunity radar scan E2E (p95) | ≤ 75 s | Arena in-process p50 13.2 s / p95 15.7 s; historical managed-scheduler live scan 60–68 s (`gpt-4.1-mini`) |
+| Ledger digest audit job | 0 failed hourly runs | Azure Monitor alert `ch-*-ledger-failed` defined in `infra/cbam/ledger.tf` (plan-validated; apply with next rollout) |
+| Dead outbox deliveries | 0 unresolved | `GET /api/operations` reported 0 unpublished and 0 dead entries on `harbor-1029` pre-rollout checks |
 
 ## Decisions and evidence
 

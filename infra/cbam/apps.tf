@@ -1,21 +1,25 @@
 locals {
   image = "${azurerm_container_registry.pilot.login_server}/carbon-harbor@${var.image_digest}"
   environment = {
-    CBAM_MODE             = "azure"
-    SQL_SERVER            = azurerm_mssql_server.pilot.fully_qualified_domain_name
-    SQL_DATABASE          = azurerm_mssql_database.pilot.name
-    SERVICEBUS_NAMESPACE  = "${azurerm_servicebus_namespace.pilot.name}.servicebus.windows.net"
-    BLOB_URL              = "https://${azapi_resource.storage.name}.blob.core.windows.net/"
-    FOUNDRY_ENDPOINT      = azurerm_cognitive_account.foundry.endpoint
-    MODEL_FAMILY          = var.model_name
-    DOCUMENT_ENDPOINT     = azurerm_cognitive_account.documents.endpoint
-    ENTRA_TENANT_ID       = var.tenant_id
-    ENTRA_CLIENT_ID       = azuread_application.pilot.client_id
-    ENTRA_PERMISSIONS     = jsonencode({ (var.operator_object_id) = ["importer-a.operator", "importer-a.finance", "importer-a.declarant", "importer-a.commercial"] })
-    DURABLE_TASK_ENDPOINT = azapi_resource.scheduler.output.properties.endpoint
-    DURABLE_TASK_HUB      = azapi_resource.taskhub.name
-    CBAM_EXPIRES_AT       = var.expires_at
-    CBAM_MAX_PAID_CALLS   = "500"
+    CBAM_MODE            = "azure"
+    SQL_SERVER           = azurerm_mssql_server.pilot.fully_qualified_domain_name
+    SQL_DATABASE         = azurerm_mssql_database.pilot.name
+    SERVICEBUS_NAMESPACE = "${azurerm_servicebus_namespace.pilot.name}.servicebus.windows.net"
+    BLOB_URL             = "https://${azapi_resource.storage.name}.blob.core.windows.net/"
+    FOUNDRY_ENDPOINT     = azurerm_cognitive_account.foundry.endpoint
+    MODEL_FAMILY         = var.model_name
+    DOCUMENT_ENDPOINT    = azurerm_cognitive_account.documents.endpoint
+    ENTRA_TENANT_ID      = var.tenant_id
+    ENTRA_CLIENT_ID      = azuread_application.pilot.client_id
+    ENTRA_PERMISSIONS = jsonencode(merge(
+      { (var.operator_object_id) = ["importer-a.operator", "importer-a.finance", "importer-a.declarant", "importer-a.commercial"] },
+      var.extra_permissions
+    ))
+    DURABLE_TASK_ENDPOINT                 = azapi_resource.scheduler.output.properties.endpoint
+    DURABLE_TASK_HUB                      = azapi_resource.taskhub.name
+    CBAM_EXPIRES_AT                       = var.expires_at
+    CBAM_MAX_PAID_CALLS                   = "500"
+    APPLICATIONINSIGHTS_CONNECTION_STRING = azurerm_application_insights.pilot.connection_string
   }
 }
 
@@ -110,11 +114,18 @@ resource "azapi_resource" "app" {
           ] : []
         }]
         scale = {
-          minReplicas     = each.key == "api" ? 1 : 0
+          minReplicas     = 0
           maxReplicas     = each.key == "execution" ? 2 : 1
-          cooldownPeriod  = 60
+          cooldownPeriod  = each.key == "api" ? 300 : 60
           pollingInterval = 15
-          rules = concat(each.key == "business" ? [{
+          rules = concat(each.key == "api" ? [{
+            name = "http-scaling"
+            http = {
+              metadata = {
+                concurrentRequests = "10"
+              }
+            }
+            }] : [], each.key == "business" ? [{
             name = "service-bus"
             custom = {
               type     = "azure-servicebus"

@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from datetime import UTC, datetime
 
-from .auth import Actor, authorize
+from .auth import Actor, authorize, authorize_any
 from .domain import (
     PILOT_RULES,
     decimal,
@@ -482,7 +482,7 @@ class Service:
         return self.store.redrive(scope, value["id"], actor.id, value["reason"])
 
     def snapshot(self, scope: str, actor: Actor, cutoff: str | None = None) -> dict:
-        authorize(actor, scope)
+        authorize_any(actor, scope, ("operator", "compliance_reader", "growth_reader"))
         if cutoff is not None:
             require(
                 isinstance(cutoff, str) and 0 < len(cutoff) <= 40,

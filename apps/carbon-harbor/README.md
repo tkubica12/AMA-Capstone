@@ -106,7 +106,7 @@ The check creates its own database, runs the synthetic business journey, then
 checks guidance, retained source/trace/receipt, no navigation writes, original
 work-context restoration, cinematic camera travel, fixed shadow projection,
 pixel-identical paused frames across refreshes, absent presenter notes, diagram
-text bounds, all 34 scenes at five viewport sizes (1920x1080, 2560x1440, 3840x2160,
+text bounds, all 35 scenes at five viewport sizes (1920x1080, 2560x1440, 3840x2160,
 1366x768, 390x844) and a constant slide share across the three large screens. It
 then drives two complete guided journeys by clicking only the outlined control:
 one normal and one with rehearsal faults (failed corrected-file extraction,

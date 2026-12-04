@@ -233,6 +233,47 @@ envelope from ARCHITECTURE.md (20 October 2026 retail). Retail list prices are
 not the invoice. **Azure billing for this run was not queried and is not yet
 available; missing billing is not zero.**
 
+## Unstructured input benchmark (3 December 2026)
+
+The structured arena above proves honestly that deterministic parsers and
+enumeration match the model on rigid `Label: value` templates. To test the exact
+boundary where bounded AI adds value without surrendering arithmetic or safety,
+[`evaluation/unstructured.py`](../../apps/cbam-backend/evaluation/unstructured.py)
+adds nine frozen synthetic unstructured cases: five narrative or variant-label
+supplier declarations (three clean, one explicitly omitting indirect emissions,
+one carrying an embedded prompt injection) and four free-text commercial RFQ
+emails evaluated through the exact production deterministic `evaluate_match`
+engine.
+
+Measured on 3 December 2026 against the real `gpt-6-luna` (`2026-09-22`)
+deployment on `tomaskubica-foundry-resource` (three trials, 24 model calls,
+19,035 prompt tokens and 3,719 completion tokens, total ~USD 0.0045 at Data Zone
+retail rates — ~USD 0.0015 per 9-case run):
+
+| Unstructured workload | Arm | Clean / exact decision | Bad escalated / hostile caught | Accepted critical errors | Call latency p50 / max |
+|---|---|---|---|---|---|
+| Unstructured supplier notices (5 cases, 3 clean + 2 bad) | Deterministic `Label: value` baseline | 0/3 clean (0%) | 2/2 (`MISSING_FIELD`, `HOSTILE_DOCUMENT`) | 0 | < 0.01 s |
+| | `gpt-6-luna` + verbatim quote-anchor validator (×3 trials) | **9/9 clean (100%)** | **6/6 (100%)** (`U-DOC-05` blocked pre-call) | **0** | 3.17 s / 7.75 s |
+| Free-text Iberian RFQs (4 emails × production `evaluate_match`) | Deterministic regex baseline | 1/4 correct (25%) | Missed `U-RFQ-01` shortlist & `U-RFQ-02` decline | 0 | < 0.01 s |
+| | `gpt-6-luna` + deterministic Python `evaluate_match` (×3 trials) | **12/12 correct (100%)** | **3/3 `U-RFQ-04` blocked fail-closed by Azure Prompt Shield (`HTTP 400 content_filter`)** | **0** | 1.51 s / 1.69 s |
+
+What this demonstrates — and does not demonstrate:
+- **Where bounded AI earns its keep:** on narrative prose, synonym headers and
+  free-text commercial RFQs, deterministic `Label: value` and naive regex rules
+  collapse (0/3 clean docs, 1/4 RFQs), while `gpt-6-luna` extracts normalized
+  typed inputs at ~USD 0.0015 per full run with **zero accepted critical errors**
+  because Python still owns verbatim line-anchor provenance checks, CBAM
+  calculation and margin feasibility.
+- **Defense in depth observed live:** `U-DOC-05` was stopped deterministically
+  before spending a token (`HOSTILE_DOCUMENT`), while `U-RFQ-04`'s embedded
+  override instruction was independently intercepted 3/3 times by Azure Foundry's
+  content management policy (`HTTP 400 content_filter`), which the harness fails
+  closed as `declined` with `hostile=True`.
+- **Qualification:** these nine cases are author-written synthetic prose, not a
+  sampled corpus of real supplier emails or tenders; general real-world
+  extraction accuracy remains to be measured on customer files in pilot weeks
+  1-4.
+
 ## Method
 
 The harness ([`evaluation/arena.py`](../../apps/cbam-backend/evaluation/arena.py))

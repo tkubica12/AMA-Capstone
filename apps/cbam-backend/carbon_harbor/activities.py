@@ -5,11 +5,13 @@ from __future__ import annotations
 import json
 import logging
 import math
+import time
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 
 import httpx
+from opentelemetry.trace import SpanKind, Status, StatusCode
 
 from .commercial import TOOLS, commercial_dependencies, execute_tool
 from .config import Config
@@ -30,6 +32,7 @@ from .growth import current_dependencies as growth_dependencies
 from .growth import execute_tool as growth_execute
 from .models import model_identity, model_request
 from .store import Store, Transaction
+from .telemetry import get_instruments
 
 LOG = logging.getLogger("carbon_harbor.activities")
 
@@ -160,63 +163,116 @@ class Activities:
             "request": body if body is not None else {"sourceDigest": digest(data or b"")},
             "contentType": content_type,
         }
-        claim = self.store.claim(
-            work["scope"],
-            operation_id,
-            inputs,
-            cap=self.config.max_paid_calls,
-            validate=lambda transaction: self.guard(work, transaction),
-        )
-        if "cached" in claim:
-            return claim["cached"]
-        token = self.credential.get_token("https://cognitiveservices.azure.com/.default").token
-        try:
-            response = self.http.post(
-                url,
-                json=body,
-                content=data,
-                headers={"Authorization": f"Bearer {token}", "Content-Type": content_type},
-            )
-        except httpx.TransportError as error:
-            self.store.finish(
+        instruments = get_instruments()
+        with instruments.tracer.start_as_current_span(
+            f"ai.paid_post {step}",
+            kind=SpanKind.CLIENT,
+            attributes={
+                "cbam.instance_id": work["instanceId"],
+                "cbam.step": step,
+                "cbam.model_family": self.config.model_family,
+                "cbam.scope": work["scope"],
+            },
+        ) as span:
+            claim = self.store.claim(
                 work["scope"],
                 operation_id,
-                {
-                    "code": "AI_OUTCOME_UNKNOWN",
-                    "message": "Transport failed after a paid operation was claimed.",
-                },
-                "OutcomeUnknown",
+                inputs,
+                cap=self.config.max_paid_calls,
+                validate=lambda transaction: self.guard(work, transaction),
             )
-            raise DomainError(
-                "AI_OUTCOME_UNKNOWN", "The provider may have processed the request. No blind retry.", 502
-            ) from error
-        try:
-            payload = response.json() if response.content else None
-        except json.JSONDecodeError:
-            payload = {"unparsed": response.text[:24_000]}
-        result = {
-            "status": response.status_code,
-            "body": payload,
-            "observedAt": now(),
-            "requestId": response.headers.get("apim-request-id") or response.headers.get("x-request-id"),
-            "operationLocation": response.headers.get("operation-location"),
-        }
-        if response.status_code == 429:
+            if "cached" in claim:
+                span.set_attribute("cbam.cached", True)
+                instruments.ai_calls.add(1, {"step": step, "outcome": "cached"})
+                return claim["cached"]
+            span.set_attribute("cbam.cached", False)
+            token = self.credential.get_token("https://cognitiveservices.azure.com/.default").token
+            started = time.perf_counter()
             try:
-                seconds = retry_delay(response.headers)
-            except DomainError:
-                self.store.finish(work["scope"], operation_id, result)
-                raise
-            result["retryNotBefore"] = (datetime.now(UTC) + timedelta(seconds=seconds)).isoformat()
-            self.store.finish(work["scope"], operation_id, result, "Retryable")
-            raise DomainError(
-                "AI_RATE_LIMIT",
-                "Known rejected request; bounded durable retry respects Retry-After.",
-                429,
-                retry_after_seconds=seconds,
+                response = self.http.post(
+                    url,
+                    json=body,
+                    content=data,
+                    headers={"Authorization": f"Bearer {token}", "Content-Type": content_type},
+                )
+            except httpx.TransportError as error:
+                elapsed_ms = (time.perf_counter() - started) * 1000.0
+                instruments.ai_duration.record(
+                    elapsed_ms, {"step": step, "model_family": self.config.model_family}
+                )
+                instruments.ai_calls.add(1, {"step": step, "outcome": "unknown"})
+                span.set_status(Status(StatusCode.ERROR, "AI_OUTCOME_UNKNOWN"))
+                self.store.finish(
+                    work["scope"],
+                    operation_id,
+                    {
+                        "code": "AI_OUTCOME_UNKNOWN",
+                        "message": "Transport failed after a paid operation was claimed.",
+                    },
+                    "OutcomeUnknown",
+                )
+                raise DomainError(
+                    "AI_OUTCOME_UNKNOWN", "The provider may have processed the request. No blind retry.", 502
+                ) from error
+            elapsed_ms = (time.perf_counter() - started) * 1000.0
+            span.set_attribute("http.response.status_code", response.status_code)
+            instruments.ai_duration.record(
+                elapsed_ms, {"step": step, "model_family": self.config.model_family}
             )
-        self.store.finish(work["scope"], operation_id, result)
-        return result
+            try:
+                payload = response.json() if response.content else None
+            except json.JSONDecodeError:
+                payload = {"unparsed": response.text[:24_000]}
+            if isinstance(payload, dict) and isinstance(payload.get("usage"), dict):
+                usage = payload["usage"]
+                prompt_tokens = int(usage.get("prompt_tokens") or 0)
+                completion_tokens = int(usage.get("completion_tokens") or 0)
+                cached_tokens = int((usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
+                span.set_attribute("ai.prompt_tokens", prompt_tokens)
+                span.set_attribute("ai.completion_tokens", completion_tokens)
+                span.set_attribute("ai.cached_tokens", cached_tokens)
+                if prompt_tokens:
+                    instruments.ai_tokens.add(
+                        prompt_tokens, {"kind": "input", "model_family": self.config.model_family}
+                    )
+                if completion_tokens:
+                    instruments.ai_tokens.add(
+                        completion_tokens, {"kind": "output", "model_family": self.config.model_family}
+                    )
+                if cached_tokens:
+                    instruments.ai_tokens.add(
+                        cached_tokens, {"kind": "cached", "model_family": self.config.model_family}
+                    )
+            result = {
+                "status": response.status_code,
+                "body": payload,
+                "observedAt": now(),
+                "requestId": response.headers.get("apim-request-id") or response.headers.get("x-request-id"),
+                "operationLocation": response.headers.get("operation-location"),
+            }
+            if response.status_code == 429:
+                instruments.ai_calls.add(1, {"step": step, "outcome": "retryable_429"})
+                span.set_status(Status(StatusCode.ERROR, "AI_RATE_LIMIT"))
+                try:
+                    seconds = retry_delay(response.headers)
+                except DomainError:
+                    self.store.finish(work["scope"], operation_id, result)
+                    raise
+                result["retryNotBefore"] = (datetime.now(UTC) + timedelta(seconds=seconds)).isoformat()
+                self.store.finish(work["scope"], operation_id, result, "Retryable")
+                raise DomainError(
+                    "AI_RATE_LIMIT",
+                    "Known rejected request; bounded durable retry respects Retry-After.",
+                    429,
+                    retry_after_seconds=seconds,
+                )
+            instruments.ai_calls.add(
+                1, {"step": step, "outcome": "completed" if response.is_success else "error"}
+            )
+            if not response.is_success:
+                span.set_status(Status(StatusCode.ERROR, f"HTTP_{response.status_code}"))
+            self.store.finish(work["scope"], operation_id, result)
+            return result
 
     def document_open(self, context, work: dict) -> dict:
         self.guard(work)

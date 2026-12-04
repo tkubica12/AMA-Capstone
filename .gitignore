@@ -9,6 +9,7 @@
 **/*.tfplan
 **/*.auto.tfvars
 /artifacts/cbam-runs/
+/.raw-video/
 /apps/cbam-backend/var/
 /apps/cbam-backend/public/
 /apps/cbam-backend/.deploy/
@@ -16,6 +17,7 @@
 **/__pycache__/
 **/.pytest_cache/
 **/.ruff_cache/
+**/*.egg-info/
 **/node_modules/
 /tools/ui-framework-tools/test-results/
 /tools/ui-framework-tools/playwright-report/

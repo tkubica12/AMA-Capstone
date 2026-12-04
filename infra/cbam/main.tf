@@ -39,6 +39,23 @@ resource "azurerm_log_analytics_workspace" "pilot" {
   tags                = local.tags
 }
 
+resource "azurerm_application_insights" "pilot" {
+  name                = local.name
+  location            = var.location
+  resource_group_name = azurerm_resource_group.pilot.name
+  workspace_id        = azurerm_log_analytics_workspace.pilot.id
+  application_type    = "web"
+  retention_in_days   = 30
+  tags                = local.tags
+}
+
+resource "azurerm_role_assignment" "telemetry" {
+  for_each             = toset(["api", "business", "execution", "audit"])
+  scope                = azurerm_application_insights.pilot.id
+  role_definition_name = "Monitoring Metrics Publisher"
+  principal_id         = azurerm_user_assigned_identity.app[each.key].principal_id
+}
+
 resource "azurerm_container_registry" "pilot" {
   name                = local.compact
   location            = var.location

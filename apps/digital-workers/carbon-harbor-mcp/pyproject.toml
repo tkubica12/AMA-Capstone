@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carbon-harbor-mcp"
+version = "0.1.0"
+description = "Read-only role-owned MCP server connecting Hermes Digital Workers to Azure Carbon Harbor."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastmcp>=3.4,<4",
+    "httpx",
+    "PyJWT",
+    "uvicorn",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["carbon_harbor_mcp*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+
+[tool.uv]
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[[tool.uv.index]]
+name = "protected-pypi"
+url = "https://packagefeedproxy.microsoft.io/pypi/simple"
+default = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+]

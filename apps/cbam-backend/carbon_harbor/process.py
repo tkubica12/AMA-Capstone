@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from .domain import digest, now, require
 from .store import Transaction
+from .telemetry import get_instruments
 
 
 class ProcessManager:
@@ -11,6 +12,7 @@ class ProcessManager:
         self, transaction: Transaction, stream: str, kind: str, data: dict, expected: int | None = None
     ) -> dict:
         event = transaction.append(stream, kind, data, expected)
+        get_instruments().business_events.add(1, {"kind": kind})
         if kind == "RulesInstalled":
             for item in transaction.list("shipment/"):
                 if item.get("evidence"):

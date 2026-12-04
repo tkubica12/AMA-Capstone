@@ -338,6 +338,9 @@
 .presentation-options th[data-recommended]{color:var(--success)}
 .presentation-options th small{display:block;font-size:12px;letter-spacing:.04em;color:var(--success);text-transform:none}
 .presentation-options tr.shared td{color:var(--text);background:#70c8ae14}
+.presentation-alternatives td[data-chosen]{color:var(--success);font-weight:500}
+.presentation-technical .presentation-alternatives{font-size:18px;line-height:1.38}
+.presentation-technical .presentation-alternatives td small{color:var(--cyan);font-size:15px;margin-top:4px}
 .presentation-gates td:first-child{font-size:22px;color:var(--copper);width:64px}
 .presentation-gates td:nth-child(3){color:var(--text)}
 .presentation-gates td:nth-child(4),.presentation-gates td:nth-child(5){color:var(--muted)}

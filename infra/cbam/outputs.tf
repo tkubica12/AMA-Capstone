@@ -6,3 +6,4 @@ output "foundry_endpoint" { value = azurerm_cognitive_account.foundry.endpoint }
 output "document_endpoint" { value = azurerm_cognitive_account.documents.endpoint }
 output "application_client_id" { value = azuread_application.pilot.client_id }
 output "tenant_id" { value = var.tenant_id }
+output "application_insights" { value = azurerm_application_insights.pilot.name }

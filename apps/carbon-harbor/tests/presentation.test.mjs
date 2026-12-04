@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { Business } from '../src/business.mjs';
 import { WORKSPACES } from '../src/model.mjs';
 import { PRESENTATION_SCENES, PresentationSession, presentationReport, presentationValue, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop, slideScale, SLIDE_REFERENCE,
-  businessCaseTitle, OPTIONS, PILOT_GATES, PILOT_THRESHOLDS } from '../src/presentation.mjs';
+  businessCaseTitle, ARCHITECTURE_TRADEOFFS, OPTIONS, PILOT_GATES, PILOT_THRESHOLDS } from '../src/presentation.mjs';
 import { PRESENTATION_ARCHITECTURE, renderArchitectureSvg } from '../src/presentation-architecture.mjs';
 import { settleProgress, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } from '../src/motion.mjs';
 import { portfolioFigures, referenceFigures, effortEstimate, businessCase, businessBridge, breakEvenCurve, growthFigures, BUSINESS_CASE, REFERENCE_RUN, eur, percent } from '../src/presentation-figures.mjs';
@@ -53,8 +53,8 @@ test('opening, role-based demo, results, growth, architecture and close form one
   assert.deepEqual(ids.slice(4, 13), ['arrive', 'gap', 'repair', 'customs', 'verified', 'draft', 'funding', 'sign', 'file']);
   assert.deepEqual(ids.slice(13, 16), ['results', 'business-case', 'next-level']);
   assert.deepEqual(ids.slice(16, 22), ['radar', 'scan', 'opportunities', 'offer', 'offer-approval', 'growth-result']);
-  assert.deepEqual(ids.slice(-12), ['mechanisms', 'history', 'ledger', 'extension', 'agent-runtime',
-    'paid-io', 'scaling', 'resilience', 'azure-data', 'azure', 'options', 'decision']);
+  assert.deepEqual(ids.slice(-14), ['mechanisms', 'history', 'ledger', 'extension', 'agent-runtime',
+    'paid-io', 'scaling', 'resilience', 'azure-data', 'azure', 'two-patterns', 'alternatives', 'options', 'decision']);
   for (const item of PRESENTATION_SCENES) {
     assert.ok(Object.isFrozen(item));
     assert.ok(item.note && item.title);
@@ -186,6 +186,11 @@ test('live figures come from persisted read-back and stated assumptions', () => 
   assert.match(renderPresentationScene(scene('business-case'), business), /Cash-positive in the first declaration cycle, if 20% of exposure is verified\..*Feb-Sep 2027/s);
   assert.doesNotMatch(renderPresentationScene(scene('business-case'), business), /[Pp]ayback/);
   assert.match(renderPresentationScene(scene('decision')), /Approve up to EUR 200k \(estimate\), proposed as the first tranche of the EUR 650k build\. Sponsor: CFO office\./);
+  assert.equal(ARCHITECTURE_TRADEOFFS.length, 5);
+  const altHtml = renderPresentationScene(scene('alternatives'));
+  for (const term of ['Azure SQL append-only Ledger', 'Microsoft Fabric', 'Foundry Agent Service', 'MCP / A2A', 'gpt-6-luna', 'OpenTelemetry']) {
+    assert.ok(altHtml.includes(term), `alternatives slide must name ${term}`);
+  }
 });
 
 test('a live results chart compares only calculated imports and uses their normalized tonnes', () => {
@@ -404,7 +409,8 @@ test('technical diagrams connect real responsibilities and describe benefits and
   assert.match(PRESENTATION_ARCHITECTURE.extension.boundary, /proposed, not deployed/);
   assert.match(PRESENTATION_ARCHITECTURE.scaling.boundary, /still cost money/);
   assert.match(PRESENTATION_ARCHITECTURE.resilience.boundary, /not multi-region/);
-  assert.match(PRESENTATION_ARCHITECTURE.azure.boundary, /API: 1.*Business: 0-1.*Execution: 0-2/);
+  assert.match(PRESENTATION_ARCHITECTURE.azure.boundary, /API: 0-1.*Business: 0-1.*Execution: 0-2/);
+  assert.match(PRESENTATION_ARCHITECTURE['two-patterns'].boundary, /Workers never write ledger state/);
   const agent = PRESENTATION_ARCHITECTURE['agent-runtime'];
   assert.match(agent.nodes.find(node => node.id === 'runner').title, /Orchestration/);
   assert.match(agent.boundary, /not exactly-once/);
@@ -424,10 +430,15 @@ test('technical diagrams connect real responsibilities and describe benefits and
 
 test('technical narrative leads with principles and keeps Azure products at the end', () => {
   const technical = PRESENTATION_SCENES.filter(item => item.technical);
-  assert.equal(technical.length, 10);
-  assert.deepEqual(technical.slice(-2).map(item => item.id), ['azure-data', 'azure']);
+  assert.equal(technical.length, 12);
+  assert.deepEqual(technical.slice(-4).map(item => item.id), ['azure-data', 'azure', 'two-patterns', 'alternatives']);
   for (const item of technical) {
     const graph = PRESENTATION_ARCHITECTURE[item.id];
+    if (!graph) {
+      assert.equal(item.id, 'alternatives');
+      assert.equal(item.layout, 'table');
+      continue;
+    }
     const visible = [item.section, item.title, item.lead, ...graph.nodes.map(node => node.title),
       ...graph.edges.map(edge => edge.label), ...graph.benefits.flat(), graph.boundary,
       ...(graph.groups ?? []).map(group => group.label)].join(' ');
@@ -442,6 +453,7 @@ test('technical narrative leads with principles and keeps Azure products at the 
   assert.match(scene('paid-io').note, /at-least-once.*unknown.*must not blindly/i);
   assert.match(scene('ledger').note, /not personal signatures.*unlocked, not immutable WORM/i);
   assert.match(scene('azure').note, /do not deploy a Durable Functions Function App/i);
+  assert.match(scene('alternatives').note, /Fabric.*Foundry Agent Service.*MCP/s);
   assert.match(scene('resilience').note, /not.*production availability guarantee|not proof of uninterrupted service/i);
 });
 
