@@ -1,35 +1,17 @@
-# ADR 0001: separate business orchestration from case execution
+# ADR 0001: Separate Business Orchestration from AI Execution
 
-Status: Accepted. Date: 2026-10-20.
+**Status:** Accepted  
+**Files:** `apps/cbam-backend/carbon_harbor/process.py`, `service.py`, `runtime.py`, `workflows.py`
 
 ## Context
-
-Compliance and commercial work combines nondeterministic AI execution with
-long-lived business facts, input corrections and consequential human decisions.
-A worker choosing and publishing the next business worker obscures ownership.
-Managed task history has a different purpose and retention from a business archive.
+CBAM work spans months for evidence, corrections, and approvals. AI document extraction and opportunity scans run in seconds or minutes and produce nondeterministic output.
 
 ## Decision
+1. One `ProcessManager` owns business state, revisions, and stage transitions.
+2. Commands, accepted results, and approvals append events to Azure SQL with transactional projections and outbox rows.
+3. Durable Task Python runs each bounded AI or calculation case asynchronously and returns results through Service Bus.
+4. Workers never choose the next business stage. Rebuilding projections reads SQL events without calling AI.
 
-One application-owned `ProcessManager` routes business work. Business commands,
-accepted results and approvals append SQL domain events with transactional
-projections and outbox intents. An inner Durable Task orchestration executes each
-authorized document, calculation or bounded commercial case asynchronously.
-Workers return retained results to the outer manager through Service Bus.
-
-Durable execution history supplies restart/replay and activity results. It does
-not replace source retention, business events or artifact-bound approvals.
-Business `execution/<id>` records ownership and acceptance, not duplicate task
-history. Domain projection rebuild makes no external calls.
-
-## Alternatives and consequences
-
-Worker-to-worker choreography was rejected for the core regulated journey:
-the next stage must have one owner. Future independent analytics/integrations
-may subscribe to intentionally published business events; no unused event mesh
-is added now. One month-long inner workflow owning all approvals was rejected
-because it couples business evolution and retention to one execution/version.
-Separate histories require explicit correlation and stale-result checks, but
-make replay, authority and audit boundaries defensible.
-
-Implementation: `process.py`, `service.py`, `runtime.py`, `workflows.py`.
+## Trade-offs
+- **Rejected:** Worker-to-worker choreography (obscures ownership) and one long-running workflow for all approvals (couples audit retention to task history).
+- **Cost:** Explicit correlation and stale-input checks between outer and inner histories.

@@ -88,20 +88,19 @@ try {
     ['business-case', '05-business-case.jpg'],
     ['radar', '06b-radar-3d.jpg'],
     ['opportunities', '06-radar.jpg'],
-    ['mechanisms', '07-arch-mechanisms.jpg'],
+    ['ledger', '07-arch-mechanisms.jpg'],
     ['two-patterns', '08-arch-two-patterns.jpg'],
     ['alternatives', '09-arch-alternatives.jpg'],
     ['decision', '10-decision.jpg'],
   ];
 
-  // Capture ALL presentation narrative/technical slides + key live scenes for the 16:9 landscape deck PDF!
+  // Capture streamlined narrative/architecture/close slides + key live scenes for the 16:9 landscape deck PDF!
   const deckSceneIds = [
-    'opening', 'economics', 'foundation', 'cast',
-    'arrive', 'verified', 'file',
-    'results', 'business-case', 'next-level',
-    'radar', 'opportunities', 'growth-result',
-    'mechanisms', 'history', 'ledger', 'extension', 'agent-runtime', 'paid-io', 'scaling', 'resilience', 'azure-data', 'azure', 'two-patterns', 'alternatives',
-    'options', 'decision',
+    'title', 'opening', 'axis-value', 'axis-work', 'cast',
+    'arrive', 'verified', 'file', 'results',
+    'radar', 'opportunities',
+    'two-patterns', 'mechanisms', 'ledger', 'agent-runtime', 'azure', 'azure-proof-infra', 'azure-proof-durable', 'hermes-arch', 'alternatives',
+    'business-case', 'summary-value', 'decision', 'closing',
   ];
 
   const deckDataUrls = [];

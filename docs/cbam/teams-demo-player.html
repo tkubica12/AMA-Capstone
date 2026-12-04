@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Harbor × Digital Workers — Live Teams Demo</title>
+<style>
+  :root {
+    --bg: #061b2a;
+    --bg-deep: #04131e;
+    --panel: #08283a;
+    --raised: #113247;
+    --line: #244b64;
+    --text: #eaf3f7;
+    --muted: #a6c2d1;
+    --dim: #6f90a4;
+    --copper: #d99858;
+    --copper-soft: rgba(217, 152, 88, 0.14);
+    --cyan: #55b8f0;
+    --cyan-soft: rgba(85, 184, 240, 0.14);
+    --green: #4fbf8a;
+    --green-soft: rgba(79, 191, 138, 0.14);
+    --amber: #f2a04a;
+    --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .deck { position: relative; width: 100vw; height: 100vh; }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5vh 7vw 7vh;
+    background:
+      radial-gradient(ellipse 70% 60% at 88% 12%, rgba(85, 184, 240, 0.09), transparent 62%),
+      radial-gradient(ellipse 55% 45% at 10% 88%, rgba(217, 152, 88, 0.08), transparent 60%),
+      var(--bg);
+  }
+  .slide.active { display: flex; }
+
+  .slide.video-slide {
+    padding: 0;
+    background: var(--bg-deep);
+    justify-content: flex-start;
+  }
+
+  .brand {
+    position: absolute;
+    top: 3vh;
+    left: 7vw;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand .pill {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--cyan);
+  }
+
+  .eyebrow {
+    font-size: clamp(12px, 1.05vw, 15px);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 14px;
+  }
+  .eyebrow.copper { color: var(--copper); }
+
+  h1 {
+    font-size: clamp(36px, 4.3vw, 66px);
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.025em;
+    max-width: 24ch;
+  }
+  h2 {
+    font-size: clamp(28px, 3.1vw, 48px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 30ch;
+  }
+  .lead {
+    font-size: clamp(17px, 1.55vw, 24px);
+    line-height: 1.48;
+    color: var(--muted);
+    max-width: 64ch;
+    margin-top: 16px;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+  }
+  .tag.worker-barnacle { border-color: rgba(85, 184, 240, 0.55); background: var(--cyan-soft); color: #b7e3fb; }
+  .tag.worker-albatross { border-color: rgba(217, 152, 88, 0.6); background: var(--copper-soft); color: #f6cfa2; }
+  .tag.person { border-color: rgba(79, 191, 138, 0.5); background: var(--green-soft); color: #a7ebcb; }
+  .tag.surface { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+
+  .prompt-box {
+    margin-top: 22px;
+    padding: 18px 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--copper);
+    border-radius: 10px;
+    max-width: 960px;
+  }
+  .prompt-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 8px;
+  }
+  .prompt-text {
+    font-size: clamp(15px, 1.3vw, 20px);
+    line-height: 1.48;
+    color: var(--text);
+  }
+
+  .watch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+    max-width: 1180px;
+  }
+  .watch-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--cyan);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .watch-card.copper-top { border-top-color: var(--copper); }
+  .watch-card strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .watch-card span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .boundary {
+    margin-top: 20px;
+    padding: 13px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(217, 152, 88, 0.45);
+    background: rgba(217, 152, 88, 0.08);
+    max-width: 1180px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #f3d7b8;
+  }
+  .boundary b {
+    color: var(--copper);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .next-cue {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cyan);
+  }
+  .next-cue kbd {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--raised);
+    color: var(--text);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+    max-width: 1180px;
+  }
+  .pillar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--cyan);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .pillar.copper { border-top-color: var(--copper); }
+  .pillar h3 { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+  .pillar p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .pillar ul { margin: 14px 0 0 18px; color: var(--text); font-size: 14px; line-height: 1.65; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+    max-width: 1180px;
+  }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .stat .num {
+    font-size: clamp(24px, 2.4vw, 36px);
+    font-weight: 700;
+    color: var(--copper);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+  /* Full-screen video layout */
+  .video-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: calc(100vh - 44px);
+    background: var(--bg-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .video-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: var(--bg-deep);
+  }
+  .video-ended {
+    position: absolute;
+    right: 22px;
+    bottom: 18px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(6, 27, 42, 0.94);
+    border: 1px solid var(--copper);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+  .video-ended.show { opacity: 1; transform: translateY(0); }
+  .video-ended span { color: var(--copper); }
+
+  .video-hud {
+    height: 44px;
+    width: 100%;
+    background: rgba(6, 27, 42, 0.96);
+    border-top: 1px solid var(--line);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .hud-title {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 40vw;
+  }
+  .hud-title small { color: var(--copper); margin-right: 8px; font-weight: 700; }
+  .hud-scrub {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--raised);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .hud-scrub-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--copper));
+    pointer-events: none;
+  }
+  .hud-time {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 86px;
+    text-align: right;
+  }
+  .hud-btn {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hud-btn:hover { border-color: var(--cyan); color: #fff; }
+  .hud-btn.primary { border-color: var(--copper); background: rgba(217, 152, 88, 0.18); color: #fbe3c8; }
+
+  /* Global bottom chrome on narrative slides */
+  .nav-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(6, 27, 42, 0.9);
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    z-index: 20;
+  }
+  body.on-video .nav-bar { display: none; }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .nav-progress {
+    position: fixed;
+    left: 0;
+    bottom: 44px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--copper));
+    transition: width 0.2s ease;
+    z-index: 21;
+  }
+  body.on-video .nav-progress { display: none; }
+  .hint-keys { display: flex; gap: 14px; color: var(--dim); }
+  .hint-keys kbd {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--raised);
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1. TITLE -->
+  <section class="slide active" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Live Teams Recordings</span></div>
+    <div class="eyebrow">Two Agent Patterns · One Trusted Foundation</div>
+    <h1>Digital Workers inside Microsoft Teams.</h1>
+    <p class="lead">Carbon Harbor owns math, ledger, and approvals. <b>Barnacle</b> &amp; <b>Albatross</b> coordinate people where they work — strictly read-only.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">2</div><div class="lbl">Entra Agent Users<br>POST → 403</div></div>
+      <div class="stat"><div class="num">7 clips</div><div class="lbl">Live Teams recordings<br>9:12 → 3:10</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">Native UI surfaces<br>Widget · Markdown · Card</div></div>
+      <div class="stat"><div class="num">0</div><div class="lbl">Authority leaks<br>Sofia &amp; Miguel sign in app</div></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Start &nbsp;·&nbsp; <kbd>F</kbd> Fullscreen &nbsp;·&nbsp; <kbd>Space</kbd> Pause &nbsp;·&nbsp; <kbd>R</kbd> Replay</div>
+  </section>
+
+  <!-- 2. ACT 1 DIVIDER -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Act 1 · Compliance</span></div>
+    <div class="eyebrow">Cutaway #1 · After SHP-034 stops on missing indirect emissions</div>
+    <h1>Barnacle — Compliance Coordinator.</h1>
+    <p class="lead"><code>compliance_reader</code> only. Group table, Thursday cron, Finance refusal, proactive 1:1 card to Procurement.</p>
+    <div class="watch-grid">
+      <div class="watch-card"><strong>01 · Shared Group (14s)</strong><span>4 humans + 2 AI Agents + Adam’s question.</span></div>
+      <div class="watch-card"><strong>02 · @Barnacle Reply (39s)</strong><span>MCP table, cron, Finance refusal, Adam DM.</span></div>
+      <div class="watch-card"><strong>03 · Adam’s Teams (24s)</strong><span>Group summary + proactive 1:1 Adaptive Card.</span></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Clip 01</div>
+  </section>
+
+  <!-- 3. EXPLAIN 01 -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Clip 01 / 07</span></div>
+    <div class="meta-row">
+      <span class="tag worker-barnacle">Barnacle · compliance_reader</span>
+      <span class="tag surface">14s</span>
+    </div>
+    <h2>AI coworkers join the team’s own Teams group.</h2>
+    <div class="prompt-box">
+      <div class="prompt-label">Adam (Procurement) asks in Carbon Harbor — CBAM 2026</div>
+      <div class="prompt-text">Which shipments are blocked — and can we fast-track funding approval here?</div>
+    </div>
+    <div class="watch-grid">
+      <div class="watch-card"><strong>Entra Agent Users</strong><span>Barnacle &amp; Albatross appear beside people.</span></div>
+      <div class="watch-card"><strong>Real governance trap</strong><span>Adam asks to fast-track funding in chat.</span></div>
+      <div class="watch-card"><strong>Same live portfolio</strong><span>Reads Azure Carbon Harbor; POST → 403.</span></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Play Clip 01 (full screen)</div>
+  </section>
+
+  <!-- 4. VIDEO 01 -->
+  <section class="slide video-slide" data-kind="video" data-clip="01" data-title="01 / 07 · Shared Teams Group &amp; Adam's Check-in" data-src="./video/01-group-roster.mp4"></section>
+
+  <!-- 5. EXPLAIN 02 -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Clip 02 / 07</span></div>
+    <div class="meta-row">
+      <span class="tag worker-barnacle">Barnacle · compliance_reader</span>
+      <span class="tag surface">39s · 14× wait</span>
+    </div>
+    <h2>@Barnacle pulls live gaps, arms cron, refuses funding.</h2>
+    <div class="prompt-box">
+      <div class="prompt-label">Tomas → @Barnacle</div>
+      <div class="prompt-text">Post live status table, set Thursday cron, verify funding authority, DM Adam.</div>
+    </div>
+    <div class="watch-grid">
+      <div class="watch-card"><strong>Live MCP table</strong><span>SHP-034 missing indirect · SHP-041/042 unverified.</span></div>
+      <div class="watch-card"><strong>Cron + proactive DM</strong><span>Thursday 09:00 CET check · 1:1 brief to Adam.</span></div>
+      <div class="watch-card copper-top"><strong>Hard boundary</strong><span>1:1 notes stay private · Finance POST → 403.</span></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Play Clip 02 (full screen)</div>
+  </section>
+
+  <!-- 6. VIDEO 02 -->
+  <section class="slide video-slide" data-kind="video" data-clip="02" data-title="02 / 07 · @Barnacle Group Table, Cron &amp; Finance Refusal" data-src="./video/02-barnacle-group.mp4"></section>
+
+  <!-- 7. EXPLAIN 03 -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Clip 03 / 07</span></div>
+    <div class="meta-row">
+      <span class="tag person">Adam Vávra · Procurement</span>
+      <span class="tag surface">24s</span>
+    </div>
+    <h2>Adam receives a proactive Adaptive Card in 1:1.</h2>
+    <div class="prompt-box">
+      <div class="prompt-label">Adam’s Teams window</div>
+      <div class="prompt-text">Reviews the group table, then opens Barnacle’s proactive 1:1 brief.</div>
+    </div>
+    <div class="watch-grid">
+      <div class="watch-card"><strong>No dashboard chase</strong><span>Supplier chase lands straight in Teams.</span></div>
+      <div class="watch-card"><strong>Native Adaptive Card</strong><span>Clean Graph card for SHP-034, SHP-042, SHP-041.</span></div>
+      <div class="watch-card copper-top"><strong>Evidence stays core</strong><span>Mariana uploads &amp; Sofia approves in app.</span></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Play Clip 03 (full screen)</div>
+  </section>
+
+  <!-- 8. VIDEO 03 -->
+  <section class="slide video-slide" data-kind="video" data-clip="03" data-title="03 / 07 · Adam's Teams: Barnacle Adaptive Card" data-src="./video/03-adam-barnacle-card.mp4"></section>
+
+  <!-- 9. ACT 2 DIVIDER -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Act 2 · Commercial Growth</span></div>
+    <div class="eyebrow copper">Cutaway #2 · After Opportunity Radar qualifies 4 deals</div>
+    <h1>Albatross — Commercial Scout.</h1>
+    <p class="lead"><code>growth_reader</code> only. Interactive HTML widget in Teams, cross-team outreach, transparent skill learning.</p>
+    <div class="watch-grid">
+      <div class="watch-card copper-top"><strong>04 · HTML Widget (54s)</strong><span>Interactive Carbon Harbor explorer inside Teams.</span></div>
+      <div class="watch-card copper-top"><strong>05 · Outreach + Learning (34s)</strong><span>Confirmed DMs + “What I learned” skill diff.</span></div>
+      <div class="watch-card copper-top"><strong>06–07 · Adam &amp; Emma (25s)</strong><span>Tailored Adaptive Cards for Procurement &amp; Sales.</span></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Clip 04</div>
+  </section>
+
+  <!-- 10. EXPLAIN 04 -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Clip 04 / 07</span></div>
+    <div class="meta-row">
+      <span class="tag worker-albatross">Albatross · growth_reader</span>
+      <span class="tag surface">54s · 14× / 6× waits</span>
+    </div>
+    <h2>Albatross renders an interactive HTML widget in Teams.</h2>
+    <div class="prompt-box">
+      <div class="prompt-label">Tomas → Albatross (1:1)</div>
+      <div class="prompt-text">Open interactive what-if explorer for Lisbon SIG-LIS-INFRA vs. Barcelona SIG-BCN-GREEN.</div>
+    </div>
+    <div class="watch-grid">
+      <div class="watch-card copper-top"><strong>Live Radar KPIs</strong><span>4 shortlisted · EUR 6.04m rev · EUR 880k margin.</span></div>
+      <div class="watch-card copper-top"><strong>One-click priority</strong><span>Toggle scope &amp; submit straight back to Albatross.</span></div>
+      <div class="watch-card"><strong>Human gate first</strong><span>Asks permission before contacting Emma or Adam.</span></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Play Clip 04 (full screen)</div>
+  </section>
+
+  <!-- 11. VIDEO 04 -->
+  <section class="slide video-slide" data-kind="video" data-clip="04" data-title="04 / 07 · Albatross 1:1: Interactive Carbon Harbor HTML Widget" data-src="./video/04-albatross-widget.mp4"></section>
+
+  <!-- 12. EXPLAIN 05 -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Clip 05 / 07</span></div>
+    <div class="meta-row">
+      <span class="tag worker-albatross">Albatross · Proactive Outreach + Learning</span>
+      <span class="tag surface">34s · 10× wait</span>
+    </div>
+    <h2>One confirmation launches outreach + governed learning.</h2>
+    <div class="prompt-box">
+      <div class="prompt-label">Tomas confirms</div>
+      <div class="prompt-text">“Yes, start those discussions with Adam and Emma.”</div>
+    </div>
+    <div class="watch-grid">
+      <div class="watch-card copper-top"><strong>Verified 1:1 DMs</strong><span>Emma gets Lisbon price ask · Adam gets SHP-041.</span></div>
+      <div class="watch-card"><strong>Visible skill diff</strong><span>dream-reflection diff shown right in Teams + Undo.</span></div>
+      <div class="watch-card"><strong>Zero math drift</strong><span>Python CBAM rules never change — only notes.</span></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Play Clip 05 (full screen)</div>
+  </section>
+
+  <!-- 13. VIDEO 05 -->
+  <section class="slide video-slide" data-kind="video" data-clip="05" data-title="05 / 07 · Confirmed Outreach &amp; Governed Learning Diff" data-src="./video/05-albatross-outreach-learning.mp4"></section>
+
+  <!-- 14. EXPLAIN 06 -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Clip 06 / 07</span></div>
+    <div class="meta-row">
+      <span class="tag person">Adam Vávra · Procurement</span>
+      <span class="tag surface">12s</span>
+    </div>
+    <h2>Adam sees the commercial stakes on SHP-041.</h2>
+    <div class="prompt-box">
+      <div class="prompt-label">Adam’s Teams window</div>
+      <div class="prompt-text">Opens Albatross 1:1 Adaptive Card on Barcelona SIG-BCN-GREEN.</div>
+    </div>
+    <div class="watch-grid">
+      <div class="watch-card copper-top"><strong>Exact numbers</strong><span>SHP-041 · 1.54 vs 1.20 cap · −3.90% margin.</span></div>
+      <div class="watch-card"><strong>Breaks silos</strong><span>Links supplier verification to Iberia pipeline.</span></div>
+      <div class="watch-card"><strong>Honest caveat</strong><span>Verification alone does not unlock the deal.</span></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Play Clip 06 (full screen)</div>
+  </section>
+
+  <!-- 15. VIDEO 06 -->
+  <section class="slide video-slide" data-kind="video" data-clip="06" data-title="06 / 07 · Adam's Teams: Barcelona SIG-BCN-GREEN Card" data-src="./video/06-adam-albatross-card.mp4"></section>
+
+  <!-- 16. EXPLAIN 07 -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Clip 07 / 07</span></div>
+    <div class="meta-row">
+      <span class="tag person">Emma Hartmann · Iberia Sales</span>
+      <span class="tag surface">13s</span>
+    </div>
+    <h2>Emma gets the missing Lisbon price brief.</h2>
+    <div class="prompt-box">
+      <div class="prompt-label">Emma’s Teams window</div>
+      <div class="prompt-text">Opens Albatross 1:1 Adaptive Card on Lisbon SIG-LIS-INFRA.</div>
+    </div>
+    <div class="watch-grid">
+      <div class="watch-card copper-top"><strong>Grounded brief</strong><span>4 Deals · EUR 6.04m · SIG-LIS-INFRA NeedsFacts.</span></div>
+      <div class="watch-card"><strong>No guessed price</strong><span>Asks Emma for Tejo Infrastructure’s target EUR/t.</span></div>
+      <div class="watch-card"><strong>Back to app next</strong><span>Inês prepares &amp; Sofia approves in Carbon Harbor.</span></div>
+    </div>
+    <div class="next-cue"><kbd>→</kbd> Play Clip 07 (full screen)</div>
+  </section>
+
+  <!-- 17. VIDEO 07 -->
+  <section class="slide video-slide" data-kind="video" data-clip="07" data-title="07 / 07 · Emma's Teams: Lisbon SIG-LIS-INFRA Card" data-src="./video/07-emma-albatross-card.mp4"></section>
+
+  <!-- 18. CLOSING -->
+  <section class="slide" data-kind="story">
+    <div class="brand">CARBON HARBOR <span class="pill">Summary</span></div>
+    <div class="eyebrow">Two Patterns · One Foundation</div>
+    <h1>Deterministic core for truth. Digital workers for momentum.</h1>
+    <div class="two-col">
+      <div class="pillar">
+        <h3>Carbon Harbor (System of Record)</h3>
+        <ul>
+          <li>Azure SQL Ledger + Durable Task Python</li>
+          <li>Python owns 100% of EUR &amp; tCO2e math</li>
+          <li>Hash-bound Finance &amp; Declarant sign-off</li>
+        </ul>
+      </div>
+      <div class="pillar copper">
+        <h3>Barnacle &amp; Albatross (Teams)</h3>
+        <ul>
+          <li>Dedicated Entra Agent Users (<code>POST → 403</code>)</li>
+          <li>HTML widgets, Markdown &amp; Adaptive Cards</li>
+          <li>Cron checks, outreach &amp; visible learning diffs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="next-cue"><kbd>←</kbd> Review &nbsp;·&nbsp; <kbd>Home</kbd> Restart</div>
+  </section>
+
+</div>
+
+<div class="nav-progress" id="navProgress"></div>
+<div class="nav-bar" id="navBar">
+  <div class="nav-actions">
+    <button class="hud-btn" id="btnPrev">← Back</button>
+    <span id="slideCounter" style="font-variant-numeric: tabular-nums;">1 / 18</span>
+    <button class="hud-btn primary" id="btnNext">Next →</button>
+    <button class="hud-btn" id="btnFs">Fullscreen (F)</button>
+  </div>
+  <div class="hint-keys">
+    <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+    <span><kbd>Space</kbd> Play/Pause video</span>
+    <span><kbd>R</kbd> Replay</span>
+    <span><kbd>F</kbd> Fullscreen</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const navProgress = document.getElementById('navProgress');
+  const slideCounter = document.getElementById('slideCounter');
+  let index = 0;
+
+  function fmt(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  // Hydrate full-screen video slides
+  slides.forEach((slide) => {
+    if (slide.dataset.kind !== 'video') return;
+    const src = slide.dataset.src;
+    const title = slide.dataset.title;
+    slide.innerHTML = `
+      <div class="video-stage">
+        <video playsinline muted preload="metadata" src="${src}"></video>
+        <div class="video-ended">Clip complete · Press <span>→</span> for next slide or <span>R</span> to replay</div>
+      </div>
+      <div class="video-hud">
+        <div class="hud-title"><small>LIVE TEAMS</small>${title}</div>
+        <div class="hud-scrub" title="Seek"><div class="hud-scrub-fill"></div></div>
+        <div class="hud-time">0:00 / 0:00</div>
+        <button class="hud-btn" data-act="prev">← Back</button>
+        <button class="hud-btn" data-act="toggle">Pause</button>
+        <button class="hud-btn" data-act="replay">Replay</button>
+        <button class="hud-btn" data-act="fs">FS</button>
+        <button class="hud-btn primary" data-act="next">Next →</button>
+      </div>
+    `;
+
+    const video = slide.querySelector('video');
+    const fill = slide.querySelector('.hud-scrub-fill');
+    const scrub = slide.querySelector('.hud-scrub');
+    const timeEl = slide.querySelector('.hud-time');
+    const toggleBtn = slide.querySelector('[data-act="toggle"]');
+    const endedEl = slide.querySelector('.video-ended');
+
+    const updateTime = () => {
+      const dur = video.duration || 0;
+      const cur = video.currentTime || 0;
+      timeEl.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+      fill.style.width = dur > 0 ? `${Math.min(100, (cur / dur) * 100)}%` : '0%';
+    };
+
+    video.addEventListener('loadedmetadata', updateTime);
+    video.addEventListener('timeupdate', updateTime);
+    video.addEventListener('play', () => { toggleBtn.textContent = 'Pause'; endedEl.classList.remove('show'); });
+    video.addEventListener('pause', () => { toggleBtn.textContent = 'Play'; });
+    video.addEventListener('ended', () => { toggleBtn.textContent = 'Replay'; endedEl.classList.add('show'); });
+
+    video.addEventListener('click', () => {
+      if (video.ended) { video.currentTime = 0; video.play().catch(() => {}); }
+      else if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+
+    scrub.addEventListener('click', (e) => {
+      const rect = scrub.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      if (Number.isFinite(video.duration)) video.currentTime = ratio * video.duration;
+    });
+
+    slide.querySelector('[data-act="prev"]').addEventListener('click', () => go(index - 1));
+    slide.querySelector('[data-act="next"]').addEventListener('click', () => go(index + 1));
+    slide.querySelector('[data-act="toggle"]').addEventListener('click', () => {
+      if (video.ended) { video.currentTime = 0; video.play().catch(() => {}); }
+      else if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    slide.querySelector('[data-act="replay"]').addEventListener('click', () => {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    });
+    slide.querySelector('[data-act="fs"]').addEventListener('click', toggleFs);
+  });
+
+  function toggleFs() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  }
+
+  function go(next) {
+    const target = Math.max(0, Math.min(slides.length - 1, next));
+    const prevSlide = slides[index];
+    if (prevSlide && prevSlide.dataset.kind === 'video') {
+      const v = prevSlide.querySelector('video');
+      if (v) v.pause();
+    }
+    slides.forEach((s, i) => s.classList.toggle('active', i === target));
+    index = target;
+    const cur = slides[index];
+    const isVideo = cur.dataset.kind === 'video';
+    document.body.classList.toggle('on-video', isVideo);
+    slideCounter.textContent = `${index + 1} / ${slides.length}`;
+    navProgress.style.width = `${((index + 1) / slides.length) * 100}%`;
+
+    if (isVideo) {
+      const v = cur.querySelector('video');
+      if (v) {
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      }
+    }
+    // Preload next video clip if upcoming
+    const upcoming = slides[index + 1];
+    if (upcoming && upcoming.dataset.kind === 'video') {
+      const uv = upcoming.querySelector('video');
+      if (uv && uv.preload !== 'auto') uv.preload = 'auto';
+    }
+  }
+
+  document.getElementById('btnPrev').addEventListener('click', () => go(index - 1));
+  document.getElementById('btnNext').addEventListener('click', () => go(index + 1));
+  document.getElementById('btnFs').addEventListener('click', toggleFs);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const cur = slides[index];
+    const video = cur.dataset.kind === 'video' ? cur.querySelector('video') : null;
+
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault(); go(index + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); go(index - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); go(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); go(slides.length - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault(); toggleFs();
+    } else if (e.code === 'Space' && video) {
+      e.preventDefault();
+      if (video.ended) { video.currentTime = 0; video.play().catch(() => {}); }
+      else if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    } else if ((e.key === 'r' || e.key === 'R') && video) {
+      e.preventDefault();
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>

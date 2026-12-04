@@ -32,7 +32,7 @@ from .documents import Documents
 from .domain import DomainError, canonical, digest, importer_of, require, valid_partition
 from .service import Service
 from .store import SCOPES, Store
-from .telemetry import extract_context, get_instruments, inject_traceparent
+from .telemetry import extract_context, get_instruments, inject_traceparent, recall_delivery_trace
 
 LOG = logging.getLogger("carbon_harbor.runtime")
 VERSION = "1.0.0"
@@ -222,6 +222,12 @@ class Runtime:
                         version=VERSION,
                         reuse_id_policy=OrchestrationIdReusePolicy(replaceableStatus=[]),
                     )
+                    LOG.info(
+                        "durable_scheduled kind=%s instance=%s scope=%s",
+                        work["kind"],
+                        work["instanceId"],
+                        scope,
+                    )
                     return
                 except grpc.RpcError as error:
                     if error.code() != grpc.StatusCode.ALREADY_EXISTS:
@@ -262,14 +268,20 @@ class Runtime:
             while not self.stopping.is_set():
                 cache: dict[str, tuple[bool, list[str]]] = {}
                 for message in self.store.pending(100):
+                    parent_context = recall_delivery_trace(message["id"])
+                    relay_attrs: dict[str, str] = {
+                        "cbam.delivery_id": message["id"],
+                        "cbam.scope": message["scope"],
+                        "cbam.target": message["target"],
+                    }
+                    if message["target"] == "business":
+                        relay_attrs["messaging.system"] = "azure.servicebus"
+                        relay_attrs["messaging.destination.name"] = "business"
                     with instruments.tracer.start_as_current_span(
                         f"outbox.relay {message['target']}",
+                        context=parent_context,
                         kind=SpanKind.PRODUCER,
-                        attributes={
-                            "cbam.delivery_id": message["id"],
-                            "cbam.scope": message["scope"],
-                            "cbam.target": message["target"],
-                        },
+                        attributes=relay_attrs,
                     ) as span:
                         try:
                             hold = self.held(message, cache)
@@ -306,6 +318,12 @@ class Runtime:
                             self.store.published(message["id"])
                             instruments.outbox_deliveries.add(
                                 1, {"target": message["target"], "outcome": "published"}
+                            )
+                            LOG.info(
+                                "outbox_published id=%s target=%s scope=%s",
+                                message["id"],
+                                message["target"],
+                                message["scope"],
                             )
                         except (AzureError, grpc.RpcError, DomainError) as error:
                             span.set_status(Status(StatusCode.ERROR, type(error).__name__))
@@ -365,7 +383,12 @@ class Runtime:
                         "servicebus.consume business",
                         context=parent_context,
                         kind=SpanKind.CONSUMER,
-                        attributes={"messaging.message.id": str(message.message_id or "")},
+                        attributes={
+                            "messaging.system": "azure.servicebus",
+                            "messaging.destination.name": "business",
+                            "messaging.operation.type": "receive",
+                            "messaging.message.id": str(message.message_id or ""),
+                        },
                     ) as span:
                         try:
                             value = json.loads(str(message))
@@ -382,6 +405,12 @@ class Runtime:
                             span.set_attribute("cbam.scope", value["scope"])
                             self.service.process(value)
                             receiver.complete_message(message)
+                            LOG.info(
+                                "business_message_processed id=%s scope=%s kind=%s",
+                                value["id"],
+                                value["scope"],
+                                value["body"].get("kind", "unknown"),
+                            )
                         except (ValueError, DomainError) as error:
                             span.set_status(Status(StatusCode.ERROR, getattr(error, "code", "BUS_SCHEMA")))
                             LOG.exception("business_message_rejected id=%s", message.message_id)

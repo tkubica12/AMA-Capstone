@@ -83,6 +83,13 @@ variable "extra_permissions" {
   default     = {}
 }
 
+variable "reviewer_passcode" {
+  description = "Optional evaluator read-only passcode for Azure mode (empty disables passcode login; writes always require Entra ID)."
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
 variable "data_epoch" {
   description = "Disposable SQL database and business task-hub generation. Changing it destroys synthetic data/history."
   type        = string

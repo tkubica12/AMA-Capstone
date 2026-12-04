@@ -20,6 +20,7 @@ locals {
     CBAM_EXPIRES_AT                       = var.expires_at
     CBAM_MAX_PAID_CALLS                   = "500"
     APPLICATIONINSIGHTS_CONNECTION_STRING = azurerm_application_insights.pilot.connection_string
+    APPLICATIONINSIGHTS_EXPERIMENTAL_FEATURES = "gen_ai_input_output_limit_increase"
   }
 }
 
@@ -90,7 +91,7 @@ resource "azapi_resource" "app" {
           server   = azurerm_container_registry.pilot.login_server
           identity = azurerm_user_assigned_identity.app[each.key].id
         }]
-        }, each.key == "api" ? {
+        }, each.key == "api" ? merge({
         ingress = {
           external      = true
           targetPort    = 8080
@@ -98,15 +99,19 @@ resource "azapi_resource" "app" {
           allowInsecure = false
           traffic       = [{ weight = 100, latestRevision = true }]
         }
-      } : {})
+        }, var.reviewer_passcode != "" ? {
+        secrets = [{ name = "reviewer-passcode", value = var.reviewer_passcode }]
+      } : {}) : {})
       template = {
         containers = [{
           name      = each.key
           image     = local.image
           resources = { cpu = 0.5, memory = "1Gi" }
-          env = [for name, value in merge(local.environment, {
+          env = concat([for name, value in merge(local.environment, {
             CBAM_ROLE = each.key, AZURE_CLIENT_ID = azurerm_user_assigned_identity.app[each.key].client_id
-          }) : { name = name, value = value }]
+            }) : { name = name, value = value }],
+            each.key == "api" && var.reviewer_passcode != "" ? [{ name = "REVIEWER_PASSCODE", secretRef = "reviewer-passcode" }] : []
+          )
           probes = each.key == "api" ? [
             { type = "Liveness", httpGet = { path = "/healthz", port = 8080 }, periodSeconds = 10, timeoutSeconds = 3, failureThreshold = 3 },
             { type = "Readiness", httpGet = { path = "/readyz", port = 8080 }, periodSeconds = 10, timeoutSeconds = 5, failureThreshold = 3 },

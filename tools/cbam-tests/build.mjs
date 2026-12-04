@@ -20,4 +20,16 @@ const demo = path.join(target, 'demo'); await mkdir(demo, { recursive: true });
 for (const item of manifest.demo) for (const name of [item.source, item.clean, item.customs]) await cp(path.join(fixtureRoot, name), path.join(demo, name));
 await writeFile(path.join(demo, 'manifest.json'), JSON.stringify({ seed: manifest.seed, qualification: 'SYNTHETIC_ONLY',
   demo: manifest.demo.map(({ shipment, source, clean, customs }) => ({ shipment, source, clean, customs })) }, null, 2) + '\n');
+const videoSource = path.join(root, 'docs', 'cbam', 'video');
+try {
+  await cp(videoSource, path.join(target, 'video'), { recursive: true });
+} catch (error) {
+  if (error?.code !== 'ENOENT') throw error;
+}
+const proofSource = path.join(root, 'docs', 'cbam', 'screenshots', 'azure-proof');
+try {
+  await cp(proofSource, path.join(target, 'azure-proof'), { recursive: true });
+} catch (error) {
+  if (error?.code !== 'ENOENT') throw error;
+}
 console.log(JSON.stringify({ event: 'pilot_ui_built', target, fixtureRoot, holdoutPublished: false }));

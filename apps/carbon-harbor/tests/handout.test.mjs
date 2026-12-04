@@ -14,7 +14,7 @@ test('standalone executive handout is self-contained and includes all architectu
   }
   for (const needle of [
     'Built in Pilot vs. Production Target',
-    'What we chose — and what we deliberately left out.',
+    'What we chose — and deliberately left out.',
     'Two agent patterns, one trust boundary.',
     '9/9 clean (100%)',
     '12/12 (100%)',

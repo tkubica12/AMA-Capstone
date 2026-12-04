@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import hmac
 import secrets
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
@@ -47,6 +49,11 @@ def authorize_any(actor: Actor, scope: str, roles: tuple[str, ...]) -> None:
 class Auth:
     def __init__(self, config: Config):
         self.config, self.key = config, secrets.token_bytes(32)
+        self.reviewer_key = (
+            hashlib.sha256(f"carbon-harbor-reviewer:{config.reviewer_passcode}".encode()).digest()
+            if config.reviewer_passcode
+            else None
+        )
         self.jwks = (
             jwt.PyJWKClient(
                 f"https://login.microsoftonline.com/{config.tenant_id}/discovery/v2.0/keys",
@@ -56,6 +63,39 @@ class Auth:
             )
             if config.mode == "azure"
             else None
+        )
+
+    def reviewer_session(self, passcode: str, scope: str = "importer-a") -> str:
+        require(
+            bool(self.reviewer_key and self.config.reviewer_passcode),
+            "REVIEWER_DISABLED",
+            "Evaluator passcode access is not enabled.",
+            403,
+        )
+        require(
+            scope in ("importer-a", "importer-b"),
+            "IMPORTER",
+            "Unknown importer.",
+            404,
+        )
+        require(
+            isinstance(passcode, str) and hmac.compare_digest(passcode.strip(), self.config.reviewer_passcode),
+            "INVALID_PASSCODE",
+            "Incorrect evaluator passcode.",
+            401,
+        )
+        issued = datetime.now(UTC)
+        return jwt.encode(
+            {
+                "roles": [f"{scope}.compliance_reader", f"{scope}.growth_reader"],
+                "oid": "evaluator-readonly",
+                "iss": "carbon-harbor-reviewer",
+                "aud": "carbon-harbor-reviewer",
+                "iat": issued,
+                "exp": issued + timedelta(hours=8),
+            },
+            self.reviewer_key,
+            algorithm="HS256",
         )
 
     def session(self, role: str, scope: str) -> str:
@@ -93,6 +133,31 @@ class Auth:
         )
         token = header[7:]
         try:
+            if self.reviewer_key and jwt.get_unverified_header(token).get("alg") == "HS256":
+                unverified_iss = jwt.decode(token, options={"verify_signature": False}).get("iss")
+                if unverified_iss == "carbon-harbor-reviewer":
+                    payload = jwt.decode(
+                        token,
+                        self.reviewer_key,
+                        algorithms=["HS256"],
+                        issuer="carbon-harbor-reviewer",
+                        audience="carbon-harbor-reviewer",
+                        options={"require": ["exp", "iat", "iss", "aud", "oid"]},
+                    )
+                    roles = payload.get("roles")
+                    require(
+                        isinstance(payload.get("oid"), str)
+                        and isinstance(roles, list)
+                        and roles
+                        and all(
+                            isinstance(role, str) and role.endswith(tuple(f".{r}" for r in READER_ROLES))
+                            for role in roles
+                        ),
+                        "INVALID_PRINCIPAL",
+                        "Invalid evaluator token scope.",
+                        403,
+                    )
+                    return Actor(payload["oid"], roles, "Evaluator read-only passcode (writes require Entra ID)")
             if self.jwks:
                 payload = jwt.decode(
                     token,

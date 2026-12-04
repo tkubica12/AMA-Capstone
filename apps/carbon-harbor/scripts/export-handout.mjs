@@ -64,9 +64,9 @@ export async function buildHandoutHtml() {
     return src ? `<figure class="shot"><img src="${src}" alt="${escape(caption)}"><figcaption>${escape(caption)}</figcaption></figure>` : '';
   }))).filter(Boolean).join('\n');
 
-  const narrativeScenes = PRESENTATION_SCENES.filter(s => s.kind !== 'live');
-  const keySlides = narrativeScenes.filter(s => ['opening', 'cast', 'results', 'business-case', 'options', 'decision'].includes(s.id));
-  const technicalScenes = narrativeScenes.filter(s => s.technical);
+  const narrativeScenes = PRESENTATION_SCENES.filter(s => s.kind === 'narrative');
+  const keySlides = narrativeScenes.filter(s => ['opening', 'axis-value', 'axis-work', 'results', 'business-case', 'summary-value', 'decision'].includes(s.id));
+  const technicalScenes = narrativeScenes.filter(s => s.technical && s.layout !== 'proof');
 
   const renderCard = scene => {
     const html = renderPresentationScene(scene);

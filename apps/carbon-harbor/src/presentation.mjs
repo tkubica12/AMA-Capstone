@@ -1,6 +1,7 @@
 import { escape } from './views.mjs';
 import { PRESENTATION_ARCHITECTURE, renderArchitecture } from './presentation-architecture.mjs';
 import { TECHNICAL_SCENES } from './presentation-technical.mjs';
+import { COWORKER_COMPLIANCE_SCENES, COWORKER_GROWTH_SCENES, renderWorkerIntro, renderWorkerVideo } from './presentation-workers.mjs';
 import { PERSONAS, PERSONA_ORDER, avatar } from './personas.mjs';
 import { portfolioFigures, referenceFigures, effortEstimate, businessCase, growthFigures, BUSINESS_CASE, VERIFIER_REPORT_IMPORTS, eur, percent, exposureChange } from './presentation-figures.mjs';
 import { renderEvidenceChart, renderBridgeChart, renderBreakEvenChart } from './presentation-charts.mjs';
@@ -84,6 +85,13 @@ export const ARCHITECTURE_TRADEOFFS = Object.freeze([
     why: 'AzAPI supports Durable scaler cleanly; W3C traceparent correlates API, Service Bus and Foundry.',
     when: 'Add locked immutable WORM anchor and multi-region failover for production SLA.',
   },
+  {
+    area: 'Digital Workers (Teams)',
+    chosen: 'ACA Sandboxes (Memory hibernate) + Agent 365 + Read-only MCP',
+    omitted: 'Always-on VMs / direct Ledger write / shared service account',
+    why: '~1-2 s wake from idle, isolated Entra Agent Identity per coworker, governed Learning PRs, zero write path.',
+    when: 'Expand role blueprints & enterprise Teams channels behind the same read-only contract (ADR 0007).',
+  },
 ].map(row => Object.freeze(row)));
 
 // Three options compared at equal evidence quality. Basis: 'validate' marks a comparative claim not yet evidenced.
@@ -102,100 +110,103 @@ export const OPTIONS = Object.freeze({
 });
 
 const OPENING = [
-  { id: 'opening', section: 'The opportunity', title: 'From compliance obligation to commercial advantage.',
-    lead: 'Protect margin. Reduce manual work. Enable growth.', visual: 'opening',
-    note: 'Your brief starts with CBAM: supplier evidence, reliable calculations and accountable approval. We solve that obligation first, then test whether the same trusted foundation can win new business.' },
-  { id: 'economics', section: 'The opportunity', title: 'Missing evidence becomes a margin problem.',
-    lead: 'Without eligible supplier evidence, default values set the certificate bill. Verified supplier data can lower it.', visual: 'economics',
-    note: 'These are the figures from your brief. The mechanism: better eligible evidence means fewer default values and, where actual emissions are below the defaults, a lower and defensible obligation, plus less manual work. Default values are not always higher. AI prepares documents and exceptions; versioned tools calculate; accountable people approve.' },
-  { id: 'foundation', section: 'The opportunity', title: 'One trusted foundation. More valuable decisions.',
-    lead: 'Solve the declaration first. Then test whether the same evidence wins business.', visual: 'foundation',
-    note: 'The strategic investment is not a chatbot. It is controlled access to company evidence, tools and authority. The first use is the obligation you have today; the next use tests whether the same evidence can become a commercial advantage.' },
-  { id: 'cast', section: 'The demo', title: 'One annual declaration, start to finish.',
-    lead: 'Six imports from four countries. Four people decide; AI does the legwork.', visual: 'cast',
-    note: `Goal of the demo: take the 2026 imports from raw supplier files to a filed declaration, using verified data wherever we can get it. First the outcome, from a reference run recorded on ${REFERENCE.recorded}, not live: the same imports, rules and prices cost ${eur(REFERENCE.baselineEUR, 2)} on default values and ${eur(REFERENCE.achievedEUR, 2)} with ${REFERENCE.verified} of ${REFERENCE.imports} imports on verified supplier data. The difference is eligible evidence. AI read the files; the (synthetic) verifier reports did the verifying, and nothing was bought. Now we do it live. Mariana starts, hands over to Sofia for the money, Miguel signs and files. Ines joins later for growth. Each person has only the authority their role needs.` },
+  { id: 'title', section: 'Azure Master Architect Capstone', title: 'Carbon Harbor.',
+    lead: 'From CBAM compliance to commercial advantage.', visual: 'title',
+    note: 'Opening title slide. Tomáš Kubica — Carbon Harbor: an auditable AI platform for EU CBAM compliance and commercial opportunity discovery, paired with autonomous Digital Workers in Microsoft Teams.' },
+  { id: 'opening', section: 'First principles', title: 'CBAM is an information problem.',
+    lead: 'Not knowing triggers default values. Getting it wrong risks penalties.', visual: 'opening',
+    note: 'Start from first principles: CBAM compliance comes down to collecting, verifying, and proving supplier emissions data. Missing evidence falls back to EU default values (EUR 40m/yr exposure in the brief). Wrong or unprovable numbers create audit and penalty risk. The solution is one auditable system that acquires, verifies, and proves every fact and approval.' },
+  { id: 'axis-value', section: 'From cost to growth', title: 'Defend margin first. Then compete to grow.',
+    lead: 'Auditable compliance cuts cost. Verified advantage lets AI hunt new business.', visual: 'axis-value',
+    note: 'Value horizon: first solve the obligation — verified supplier data targets EUR 4-6m/yr in certificate savings (10-15% of EUR 40m brief exposure; break-even at 4.4% verified against EUR 650k build + EUR 430k Year-1 run; EUR 200k pilot cap) and about 70% less manual effort. Then the twist: once we hold verified supply intelligence, unleash AI research and creativity to win low-carbon tenders, earn Scope 3 premiums, and explore new B2B models such as third-party low-carbon supply or transport. Commercial upside is tested in weeks 9-12.' },
+  { id: 'axis-work', section: 'Two ways AI works', title: 'Formal AI platform. AI coworkers in between.',
+    lead: 'Bounded AI runs milestones in the app. Digital workers coordinate teamwork in Teams.', visual: 'axis-work',
+    note: 'Two complementary AI patterns: Carbon Harbor itself is an AI solution — using bounded AI extraction and opportunity scanning alongside deterministic math, SQL Ledger, and accountable approvals for formal milestones (contracts, filings, handoffs). Between those milestones, autonomous Digital Workers (AI juniors / autopilots — @Barnacle and @Albatross) join mixed human teams in Microsoft Teams, maintain persistent memory, communicate across chats/groups/email, and learn on the job while staying strictly read-only to the ledger.' },
+  { id: 'cast', section: 'The demo', title: 'One year of CBAM, live.',
+    lead: 'Accountable people with bounded AI — plus two AI juniors in Teams.', visual: 'cast',
+    note: `Goal of the demo: take 2026 imports from raw supplier files to a filed declaration on verified data, then explore commercial opportunities. Reference outcome recorded on ${REFERENCE.recorded} (not live): ${eur(REFERENCE.baselineEUR, 2)} on defaults vs ${eur(REFERENCE.achievedEUR, 2)} with ${REFERENCE.verified} of ${REFERENCE.imports} verified. Mariana operates compliance, Sofia approves finance, Miguel signs and files, Ines drives commercial growth; @Barnacle and @Albatross assist in Teams.` },
 ];
 
 const COMPLIANCE = [
-  live({ id: 'arrive', section: 'Evidence', title: 'Six imports arrive. AI reads the supplier evidence.',
-    cue: 'Load the six imports. Supplier files are read automatically, each value anchored to its source.',
-    note: 'Mariana loads the 2026 imports with their supplier files and customs records. AI extraction runs in the background: each value keeps its page or cell anchor. Five imports go straight through; one needs a look.' }, 'Trade', 'operator', 'arrive'),
-  live({ id: 'gap', section: 'Evidence', title: 'A missing value is caught, not guessed.',
-    cue: 'SHP-034: the supplier file has no indirect emissions line. Ask the supplier for it; nothing is invented.',
-    note: 'The Odesa supplier left out indirect emissions. The system does not guess or silently apply defaults: the import waits for evidence and the gap is explicit. A gap like this can cost money if it silently falls back to default values, and creates audit risk if someone fills it in by hand. Teams cutaway #1 (2–2.5 min): in the shared Carbon Harbor Teams group (Tomas, Adam as Procurement & Supplier Onboarding Lead, Emma as Iberia Account Manager), @Barnacle reads SHP-034 via read-only MCP, posts a privacy-safe group status (keeping its supplier Private Playbook strictly in 1:1), schedules a Thursday cron check, refuses funding approval (Sofia owns Finance), and proactively messages Adam directly in 1:1 Teams with the SHP-034 Odesa gap and SHP-041/SHP-042 verification priority.' }, 'Evidence', 'operator', 'gap', { shipment: 'SHP-034' }),
-  live({ id: 'repair', section: 'Evidence', title: 'The corrected supplier file closes the gap.',
-    cue: 'Upload the corrected file. AI extracts it, validates it and recalculates.',
-    note: 'The corrected supplier file is a new source revision. Extraction, validation and recalculation run again automatically; the original stays in the history for audit.' }, 'Evidence', 'operator', 'repair', { shipment: 'SHP-034' }),
-  live({ id: 'customs', section: 'Evidence', title: 'Customs matched automatically. One difference needs a decision.',
-    cue: 'Supplier says 5,200 t, customs says 5,100 t. Record the reviewed correction.',
-    note: 'Identifiers, origin, product, period and mass are matched to customs records automatically. A difference is never corrected silently: a person records the reviewed value and the calculation reruns.' }, 'Trade', 'operator', 'customs', { shipment: 'SHP-034' }),
-  live({ id: 'verified', section: 'Evidence', title: 'Verified supplier data replaces default values.',
-    cue: 'Attach the verification reports received from four suppliers and watch the exposure fall.',
-    note: 'Four suppliers sent verification reports for their installations. With verified actual emissions the calculation no longer needs default values. Same imports, same rules, same quarter prices: the difference is the evidence. In the pilot the verifier reports are synthetic fixtures.' }, 'Insights', 'operator', 'verified'),
-  live({ id: 'draft', section: 'Declaration', title: 'One click assembles the annual declaration.',
-    cue: 'Prepare the annual draft, then hand over to Sofia in Finance.',
-    note: 'The draft binds every line to its source hash, input revision and calculation. Mariana cannot approve money; she hands over to Finance.' }, 'Declarations', 'operator', 'draft'),
-  live({ id: 'funding', section: 'Declaration', title: 'Finance sees the money before anyone commits it.',
-    cue: 'Review the funding need and its timing, then approve funding.',
-    note: 'Sofia approves the funding proposal for this exact draft. Certificates for 2026 imports are bought from February 2027 at the import-quarter price; no purchase happens here.' }, 'Declarations', 'finance', 'funding'),
-  live({ id: 'sign', section: 'Declaration', title: 'The declarant signs exactly this version.',
-    cue: 'Approve the hash-bound draft. Any later change voids the signature.',
-    note: 'Miguel approves the exact artifact that Finance approved. If any input changes afterwards, both approvals become stale automatically.' }, 'Declarations', 'declarant', 'declarant'),
-  live({ id: 'file', section: 'Declaration', title: 'Filed, with a receipt and an audit-ready evidence pack.',
-    cue: 'File to the registry, wait for the receipt, then export the evidence pack.',
-    note: 'The registry connector is simulated in the pilot. The receipt, approvals, sources and calculations export as one evidence pack for verifiers and auditors.' }, 'Declarations', 'declarant', 'receipt'),
+  live({ id: 'arrive', section: 'Compliance · Evidence', title: 'Six imports arrive. AI extracts & anchors files.',
+    cue: 'Load six imports — AI reads supplier PDFs and binds each value to its source.',
+    note: 'Mariana (Compliance operator) loads the 2026 imports with supplier files and customs records. AI extraction runs asynchronously; every value keeps its exact page or cell anchor. Five pass cleanly; SHP-034 stops on a gap.' }, 'Trade', 'operator', 'arrive'),
+  live({ id: 'gap', section: 'Compliance · Evidence', title: 'Missing indirect emissions caught — never guessed.',
+    cue: 'SHP-034 lacks indirect emissions. Stop explicitly and ask the supplier.',
+    note: 'Mariana inspects SHP-034 (Odesa). The supplier omitted indirect emissions. Carbon Harbor never invents values or silently applies defaults — it stops with an explicit exception. Next scenes show Barnacle handling the messy cross-team follow-up in Microsoft Teams.' }, 'Evidence', 'operator', 'gap', { shipment: 'SHP-034' }),
+  ...COWORKER_COMPLIANCE_SCENES,
+  live({ id: 'repair', section: 'Compliance · Evidence', title: 'Corrected supplier file closes the gap.',
+    cue: 'Upload the corrected file — AI re-extracts and recalculates while keeping history.',
+    note: 'Mariana uploads the corrected Odesa file as a new immutable source revision. Extraction, validation, and recalculation rerun automatically; the original gap remains preserved in audit history.' }, 'Evidence', 'operator', 'repair', { shipment: 'SHP-034' }),
+  live({ id: 'customs', section: 'Compliance · Evidence', title: 'Customs reconciled. One mismatch needs review.',
+    cue: 'Supplier says 5,200 t vs. customs 5,100 t — record the reviewed mass.',
+    note: 'Mariana reviews the single customs mismatch on SHP-034. Five imports matched automatically; discrepancies require an explicit human decision before recalculation.' }, 'Trade', 'operator', 'customs', { shipment: 'SHP-034' }),
+  live({ id: 'verified', section: 'Compliance · Evidence', title: 'Verified supplier data replaces default values.',
+    cue: 'Attach four verifier reports and watch certificate exposure drop live.',
+    note: 'Mariana attaches four received supplier verification reports (synthetic fixtures). Verified actual emissions replace EU defaults on the exact same imports, rules, and quarter prices.' }, 'Insights', 'operator', 'verified'),
+  live({ id: 'draft', section: 'Compliance · Declaration', title: 'Assemble the hash-bound annual declaration.',
+    cue: 'Prepare the 2026 draft and hand over to Sofia in Finance.',
+    note: 'Mariana prepares the annual draft binding every line to source hashes, input revisions, and calculation versions. Mariana cannot approve funding — she hands off to Finance.' }, 'Declarations', 'operator', 'draft'),
+  live({ id: 'funding', section: 'Compliance · Declaration', title: 'Finance approves funding for this exact draft.',
+    cue: 'Review the funding need and timing, then approve funding.',
+    note: 'Sofia (Finance) reviews the exact certificate cash requirement (bought Feb–Sep 2027 at import-quarter prices) and approves funding for this hash-bound draft.' }, 'Declarations', 'finance', 'funding'),
+  live({ id: 'sign', section: 'Compliance · Declaration', title: 'Declarant signs this exact version.',
+    cue: 'Approve the hash-bound draft — any later change voids both approvals.',
+    note: 'Miguel (Authorised Declarant) signs the exact artifact Finance approved. Separation of duties is enforced server-side; any later input edit automatically stales both approvals.' }, 'Declarations', 'declarant', 'declarant'),
+  live({ id: 'file', section: 'Compliance · Declaration', title: 'Filed, with receipt and audit evidence pack.',
+    cue: 'File to the mock registry and export the verifier-ready evidence pack.',
+    note: 'Miguel files the signed declaration to the simulated registry, records the receipt, and exports one self-contained audit pack with sources, calculations, and approvals.' }, 'Declarations', 'declarant', 'receipt'),
 ];
 
 const RESULTS = [
-  { id: 'results', section: 'Results', title: 'What this run delivered.', lead: 'Measured on the imports we just processed.', visual: 'results', layout: 'chart',
+  { id: 'results', section: 'Compliance · Outcome', title: 'What this run delivered.', lead: 'Same imports, rules, and prices — only verified evidence changed.', visual: 'results', layout: 'chart',
     adapt: business => {
       const figures = resultFigures(business);
       if (figures.reference) return { title: 'What the reference run delivered.',
-        lead: `Recorded on ${REFERENCE.recorded} with the same ${REFERENCE.imports} demo imports. Not measured in this session.` };
+        lead: `Recorded ${REFERENCE.recorded} on the same ${REFERENCE.imports} imports (not live).` };
       return figures.calculated < figures.imports ? { title: 'Results so far.',
-        lead: `Calculated imports: ${figures.calculated} of ${figures.imports}. The chart excludes the rest; their exposure is unknown.` } : {};
+        lead: `Calculated imports: ${figures.calculated} of ${figures.imports}. The rest stay excluded.` } : {};
     },
-    note: `Same portfolio, different evidence: the imports, tonnes, rules and import-quarter prices are identical on both sides; only the verified supplier reports differ. The verified imports cost ${percent(REFERENCE.unitReduction)} less per verified euro in the reference run; imports without reports are unchanged. Cost figures are read from the persisted calculations of this run, or come from the reference run recorded on ${REFERENCE.recorded}, labelled as such, if this session has none. Effort is an estimate from the stated time model, not a measurement. The verifier reports are synthetic fixtures: AI read the files, it did not verify them. The pilot data is synthetic; the mechanism is real.` },
-  { id: 'business-case', section: 'Results', title: 'Your business case, on stated assumptions.',
-    lead: `Your ${EXPOSURE} exposure, the reduction we just measured, and the stated cost estimates.`, visual: 'business-case', layout: 'chart',
-    adapt: business => {
-      const { plan } = planFor(business);
-      return { title: businessCaseTitle(plan), lead: plan.measured ? `Your ${EXPOSURE} exposure, the reduction measured in this session, and the stated cost estimates.`
-        : `Your ${EXPOSURE} exposure, the reduction of the reference run recorded on ${REFERENCE.recorded}, and the stated cost estimates.` };
-    },
-    note: `Talk track at the reference reduction (a measured run changes the numbers on the slide). Three levels: the brief expects ${percent(BUSINESS_CASE.briefRange[0])}-${percent(BUSINESS_CASE.briefRange[1])} lower certificate cost; the pilot sample shows about ${percent(REFERENCE.savingShare)} (${REFERENCE.verified} of ${REFERENCE.imports} imports verified, ${percent(REFERENCE.unitReduction)} lower per verified euro); the plan assumes only ${percent(REFERENCE_PLAN.coverage)} of default-value exposure gets verified data in year 1, which gives ${percent(REFERENCE_PLAN.shareOfExposure, 1)} of exposure, inside the brief. That the reduction transfers to your suppliers is an assumption to validate. Downside: break-even is about ${percent(REFERENCE_PLAN.breakEvenCoverage, 1)} of exposure verified; at ${percent(BUSINESS_CASE.coverage.stress)} the first cycle nets only ${eur(REFERENCE_PLAN.stressNetEUR)}. Be clear who earns the saving: verified supplier data earns it in any option, ${eur(REFERENCE_PLAN.verificationNetEUR)} net of its programme in the first cycle. The platform adds ${eur(REFERENCE_PLAN.platformFirstCycleEUR)} in the first cycle and ${eur(REFERENCE_PLAN.platformRunEUR)} a year after; its own case is effort, control and reuse, not the saving: the gates test effort and control, weeks 9-12 test reuse. Q&A detail: the brief's EUR ${REFERENCE_PLAN.briefSavingEUR.map(value => value / 1e6).join('-')}m needs about ${percent(REFERENCE_PLAN.coverageForBrief[0])}-${percent(REFERENCE_PLAN.coverageForBrief[1])} coverage at this reduction; the pilot portfolio is synthetic and its product mix is not proven to match yours. At ${percent(BUSINESS_CASE.coverage.stress)} the first cycle saves ${eur(REFERENCE_PLAN.stressSavingsEUR, 2)}. Against manual work with an adviser and the same verification programme, the platform alone is not cash-positive in the first cycle: ${eur(REFERENCE_PLAN.platformFirstCycleEUR)} against ${eur(BUSINESS_CASE.capacityFreedEUR)} a year of freed capacity (assumed: a 4-person team at the brief's ${percent(BUSINESS_CASE.briefEffortReduction)} target, not cash) plus adviser fees avoided (to validate). If a pilot gate fails, platform spending stops at ${eur(BUSINESS_CASE.pilotCapEUR)}, proposed as ${TRANCHE}; supplier verification is decided separately. Costs are estimates: build, platform, operations and a supplier verification programme. Certificates for 2026 imports are bought February to September 2027, so first-cycle savings settle in that window, and only if verified 2026 supplier data arrives before the 30 September 2027 surrender; that timing is to validate with suppliers. From 2027 imports, quarterly holdings spread the cash across the year. At ${percent(BUSINESS_CASE.coverage.year2)} coverage the next cycle nets about ${eur(REFERENCE_PLAN.year2NetEUR)} on run costs, assuming the verification programme still costs ${eur(RUN_EUR.verification)} a year at that coverage. Freed team capacity (${eur(BUSINESS_CASE.capacityFreedEUR)} a year) is not counted as cash. Default values are not always higher, and the pilot data is synthetic.` },  { id: 'next-level', section: 'Growth', title: 'Now take it further: the same evidence can win business.',
-    lead: 'Where default values exceed actual emissions, rivals on defaults pay more CBAM per tonne. Verified evidence lets us document ours.', visual: 'next-level',
-    note: 'You asked for lower compliance cost. Once you hold verified emissions per supplier, they can become a sales asset: low-carbon tenders, Scope 3 programmes and price competition against importers on default values, where those defaults are above actual emissions. Whether customers reward it is what the growth phase of the pilot tests.' },
+    note: `Same portfolio, different evidence: the imports, tonnes, rules and import-quarter prices are identical on both sides; only the verified supplier reports differ. The verified imports cost ${percent(REFERENCE.unitReduction)} less per verified euro in the reference run; imports without reports are unchanged. Cost figures are read from the persisted calculations of this run, or come from the reference run recorded on ${REFERENCE.recorded}, labelled as such, if this session has none. Effort is an estimate from the stated time model, not a measurement. The verifier reports are synthetic fixtures: AI read the files, it did not verify them. The pilot data is synthetic; the mechanism is real. Transition: now that compliance is audited and verified, we move to Opportunity Radar to turn this exact same verified advantage into commercial growth.` },
 ];
 
 const GROWTH = [
-  live({ id: 'radar', section: 'Growth', title: 'Eight market signals. Which can we win, profitably?',
-    cue: 'Load the market signals, then start the AI opportunity scan.',
-    note: 'Ines sees tenders, customer requests and sustainability programmes across Iberia. The radar matches them against our supply, using the verified evidence Mariana just collected.' }, 'Growth', 'commercial', 'radar'),
-  live({ id: 'scan', section: 'Growth', title: 'The agent investigates with our numbers, not its guesses.',
-    cue: 'Follow it reading signals, checking supply and evaluating each match.',
-    note: 'A real model chooses which tool to call next; deterministic tools calculate CBAM, landed cost and margin. Source text is data, so an instruction hidden in a tender cannot grant authority. If the evaluator rejects a conclusion, show it: the agent corrects course, it never overrides the numbers. Why an agent at all: real signals arrive as unstructured tenders and e-mails that need reading and routing. With these structured synthetic fields a plain enumeration would reach the same shortlist; the pilot measures whether the agent adds value in quality, latency and cost over that baseline.' }, 'Growth', 'commercial', 'scan'),
-  live({ id: 'opportunities', section: 'Growth', title: 'Verified evidence qualifies new opportunities.',
-    cue: 'Compare our cost with a default-value competitor. See what we decline, and why.',
-    note: 'Qualified pipeline, not orders and not revenue attributable to AI yet. Each opportunity shows our margin and the same supply and price modelled on default values, a counterpart rather than a market observation. The Scope 3 premium is a condition of this synthetic customer. Declines are explicit: a threshold we cannot meet, a supplier still unverified, a delivery date we cannot hit. Teams cutaway #2 (2–2.5 min): in 1:1 Teams chat, Albatross shows the interactive HTML prioritization widget; one click triggers autonomous 1:1 outreach to Emma (Iberia Account Manager, confirming Tejo Infrastructure target pricing for Lisbon SIG-LIS-INFRA) plus a shared group update connecting Adam (Procurement) and Emma (Sales) around expediting SHP-041 White Cement verification to unblock Barcelona SIG-BCN-GREEN, while keeping offer approval strictly with Sofia in Carbon Harbor, followed by a 10-second /learning digest view.' }, 'Growth', 'commercial', 'opportunities'),
-  live({ id: 'offer', section: 'Growth', title: 'From opportunity to an evidence-backed offer.',
-    cue: 'Prepare the offer for the top opportunity and submit it to Finance.',
-    note: 'The customer view is assembled only from approved fields: price, volume, delivery and the verified emissions statement. The agent rationale, our supplier and our margin stay internal. Ines can prepare and submit, not approve.' }, 'Growth', 'commercial', 'offer'),
-  live({ id: 'offer-approval', section: 'Growth', title: 'Finance approves the margin. The offer is ready.',
-    cue: 'Approve the offer.',
-    note: 'Sofia approves the exact offer version. Changed evidence or supply would make it stale. Sending stays a separate human action outside the demo.' }, 'Growth', 'finance', 'offer-approval'),
-  { id: 'growth-result', section: 'Growth', title: 'Lower cost and a qualified pipeline, from one foundation.',
-    lead: 'The evidence you need for compliance can also be a sales argument.', visual: 'growth-result',
-    note: 'One foundation now serves two decisions: the declaration that protects margin and the offer that could grow the top line. Both use the same evidence, tools and accountable people. The pipeline is qualified, not won; the pilot tests whether customers pay for documented emissions.' },
+  live({ id: 'radar', section: 'Commercial · Growth', title: 'Eight market signals. Which can we win profitably?',
+    cue: 'Load Iberian tenders and launch the AI opportunity scan.',
+    note: 'Ines (Commercial) loads eight tenders, customer requests, and sustainability programmes across Iberia and starts the opportunity scan on top of the verified compliance supply.' }, 'Growth', 'commercial', 'radar'),
+  live({ id: 'scan', section: 'Commercial · Growth', title: 'AI explores signals; deterministic tools own the math.',
+    cue: 'Watch the agent choose tools while Python calculates every euro and tonne.',
+    note: 'Ines watches the bounded commercial agent inspect unstructured demand and check supply. Prompt injection stays data; Python tools own CBAM, landed cost, and margin; the evaluator rejects unsupported conclusions.' }, 'Growth', 'commercial', 'scan'),
+  live({ id: 'opportunities', section: 'Commercial · Growth', title: 'Verified evidence qualifies four opportunities.',
+    cue: 'Compare our margin vs. a default-value rival; inspect declines and NeedsFacts.',
+    note: 'Ines reviews the qualified pipeline (not booked revenue): four shortlisted deals with verified CBAM advantage, three explicit declines, and one NeedsFacts. Next scenes show Albatross coordinating Sales & Procurement in Teams.' }, 'Growth', 'commercial', 'opportunities'),
+  ...COWORKER_GROWTH_SCENES,
+  live({ id: 'offer', section: 'Commercial · Growth', title: 'Build an evidence-backed customer offer.',
+    cue: 'Assemble customer-safe offer (margin stays internal) and submit to Finance.',
+    note: 'Ines prepares the offer from approved fields only (price, volume, delivery, verified emissions statement). Supplier cost and margin stay internal; Ines submits to Finance.' }, 'Growth', 'commercial', 'offer'),
+  live({ id: 'offer-approval', section: 'Commercial · Growth', title: 'Finance approves the margin. Offer ready.',
+    cue: 'Review margin and approve this exact offer version.',
+    note: 'Sofia (Finance) approves the exact offer version. Changed supply or evidence stales the approval; sending to the customer stays an explicit human step outside the demo.' }, 'Growth', 'finance', 'offer-approval'),
 ];
 
 const CLOSE = [
-  { id: 'options', section: 'The next decision', title: 'Three ways to meet CBAM, at equal evidence quality.',
-    lead: 'Verified supplier data drives the saving in every option. We recommend the controlled platform, gated by a pilot.', visual: 'options', layout: 'table',
-    note: `Compare the options at equal evidence quality. Verified supplier data, not the software, drives the euro saving, and it needs the same supplier verification programme (${eur(RUN_EUR.verification)} a year in the business case, an estimate) whichever option you choose. Automation is the second, separate value: less effort and fewer keying errors; our time model says about ${percent(REFERENCE_EFFORT.reduction)} less, which the pilot measures. The adaptive agent is the third and least proven value. Recommendation: our own platform, gated by the pilot. Off-the-shelf is the better choice if a vendor trial on your real documents matches the effort reduction, exports evidence and approvals in an open format, and costs less over three years than ${eur(BUSINESS_CASE.oneOffEUR + 3 * PLATFORM_RUN_EUR, 2)} (build plus three years of platform and operations), or if our week-4 gate fails. Q&A detail: the time model gives ${hours(REFERENCE_EFFORT.manualHours)} manual against ${hours(REFERENCE_EFFORT.assistedHours)} assisted on the demo run; it is a model, not a measurement, and the pilot measures today's baseline in weeks 1-4. Off-the-shelf products likely automate part of this too; how much, at what licence and integration cost, and whether evidence and approvals export cleanly is to validate in a vendor trial. This is not a vendor evaluation. The pilot compares the agent with a deterministic baseline before we claim anything. Manual with an adviser remains the fallback for the first declaration.` },
-  { id: 'decision', section: 'The next decision', title: 'A 12-week pilot with hard go/no-go gates.',
+  { id: 'business-case', section: 'Business close', title: 'Your business case, on stated assumptions.',
+    lead: `${EXPOSURE} exposure, measured reduction, and transparent cost estimates.`, visual: 'business-case', layout: 'chart',
+    adapt: business => {
+      const { plan } = planFor(business);
+      return { title: businessCaseTitle(plan), lead: plan.measured ? `${EXPOSURE} exposure, session reduction, and stated cost estimates.`
+        : `${EXPOSURE} exposure, reference reduction (${REFERENCE.recorded}), and stated cost estimates.` };
+    },
+    note: `Talk track at the reference reduction (a measured run changes the numbers on the slide). Three levels: the brief expects ${percent(BUSINESS_CASE.briefRange[0])}-${percent(BUSINESS_CASE.briefRange[1])} lower certificate cost; the pilot sample shows about ${percent(REFERENCE.savingShare)} (${REFERENCE.verified} of ${REFERENCE.imports} imports verified, ${percent(REFERENCE.unitReduction)} lower per verified euro); the plan assumes only ${percent(REFERENCE_PLAN.coverage)} of default-value exposure gets verified data in year 1, which gives ${percent(REFERENCE_PLAN.shareOfExposure, 1)} of exposure, inside the brief. That the reduction transfers to your suppliers is an assumption to validate. Downside: break-even is about ${percent(REFERENCE_PLAN.breakEvenCoverage, 1)} of exposure verified; at ${percent(BUSINESS_CASE.coverage.stress)} the first cycle nets only ${eur(REFERENCE_PLAN.stressNetEUR)}. Be clear who earns the saving: verified supplier data earns it in any option, ${eur(REFERENCE_PLAN.verificationNetEUR)} net of its programme in the first cycle. The platform adds ${eur(REFERENCE_PLAN.platformFirstCycleEUR)} in the first cycle and ${eur(REFERENCE_PLAN.platformRunEUR)} a year after; its own case is effort, control and reuse, not the saving: the gates test effort and control, weeks 9-12 test reuse. Q&A detail: the brief's EUR ${REFERENCE_PLAN.briefSavingEUR.map(value => value / 1e6).join('-')}m needs about ${percent(REFERENCE_PLAN.coverageForBrief[0])}-${percent(REFERENCE_PLAN.coverageForBrief[1])} coverage at this reduction; the pilot portfolio is synthetic and its product mix is not proven to match yours. At ${percent(BUSINESS_CASE.coverage.stress)} the first cycle saves ${eur(REFERENCE_PLAN.stressSavingsEUR, 2)}. Against manual work with an adviser and the same verification programme, the platform alone is not cash-positive in the first cycle: ${eur(REFERENCE_PLAN.platformFirstCycleEUR)} against ${eur(BUSINESS_CASE.capacityFreedEUR)} a year of freed capacity (assumed: a 4-person team at the brief's ${percent(BUSINESS_CASE.briefEffortReduction)} target, not cash) plus adviser fees avoided (to validate). If a pilot gate fails, platform spending stops at ${eur(BUSINESS_CASE.pilotCapEUR)}, proposed as ${TRANCHE}; supplier verification is decided separately. Costs are estimates: build, platform, operations and a supplier verification programme. Certificates for 2026 imports are bought February to September 2027, so first-cycle savings settle in that window, and only if verified 2026 supplier data arrives before the 30 September 2027 surrender; that timing is to validate with suppliers. From 2027 imports, quarterly holdings spread the cash across the year. At ${percent(BUSINESS_CASE.coverage.year2)} coverage the next cycle nets about ${eur(REFERENCE_PLAN.year2NetEUR)} on run costs, assuming the verification programme still costs ${eur(RUN_EUR.verification)} a year at that coverage. Freed team capacity (${eur(BUSINESS_CASE.capacityFreedEUR)} a year) is not counted as cash. Default values are not always higher, and the pilot data is synthetic.` },
+  { id: 'summary-value', section: 'Business close', title: 'Why this wins: control, speed, and optionality.',
+    lead: 'Verified data earns the saving. One owned platform protects margin and opens growth.', visual: 'summary-value',
+    note: `Executive conclusion (keep Build-vs-Buy details ready for Q&A: verified supplier data drives the euro saving in every option; off-the-shelf is preferable if a vendor trial on real files matches our ~${percent(REFERENCE_EFFORT.reduction)} effort reduction, exports evidence/approvals openly, and costs under ${eur(BUSINESS_CASE.oneOffEUR + 3 * PLATFORM_RUN_EUR, 2)} over 3 years). Three pillars: (1) Defensible economics — break-even at ${percent(REFERENCE_PLAN.breakEvenCoverage, 1)} verified vs ${eur(REFERENCE_PLAN.year1Cost, 2)} Year-1 cost; (2) Dual-pattern AI — bounded AI + SQL Ledger for formal milestones, Teams Digital Workers for everyday teamwork; (3) De-risked path — ${eur(BUSINESS_CASE.pilotCapEUR)} gated pilot cap, full IP and audit evidence inside your Azure tenant.` },
+  { id: 'decision', section: 'Business close', title: '12-week pilot with five hard go/no-go gates.',
     lead: `Approve up to ${eur(BUSINESS_CASE.pilotCapEUR)} (estimate), proposed as ${TRANCHE}. Sponsor: CFO office.`, visual: 'decision', layout: 'table',
     note: `Recommendation, not a commitment by the customer. Weeks 1-4: connect real imports and measure today's baseline. Weeks 5-8: onboard the top suppliers into verification. Weeks 9-12: run the opportunity radar on real demand, only after the week-8 gate, and compare it with a deterministic baseline. Each gate has an owner and a fixed consequence; the thresholds are proposals to agree with you. The pilot cap of about ${eur(BUSINESS_CASE.pilotCapEUR)} is an estimate and, as proposed, ${BUSINESS_CASE.pilotInOneOff ? `part of the ${eur(BUSINESS_CASE.oneOffEUR)} one-off build rather than an additional cost: if a gate fails, platform spending stops there` : `in addition to the ${eur(BUSINESS_CASE.oneOffEUR)} one-off build`}. Supplier onboarding (Procurement, with the suppliers' accredited verifiers), legal review of controls and the evidence pack (Compliance and legal counsel) and operations (Operations lead) need named owners before week 1. The cap covers the platform work; supplier verification co-funding is decided separately at the week-8 gate. Q&A detail: ${PILOT_GATES.map(gate => `week ${gate.week}, ${gate.metric.toLowerCase()}: baseline is ${gate.baseline}; proposed threshold: ${gate.threshold.replace(/^A/, 'a')}; owner: ${gate.owner}; if missed: ${gate.missed.toLowerCase()}.`).join(' ')}` },
+  { id: 'closing', section: 'Carbon Harbor', title: 'Evidence into control. Control into growth.',
+    lead: 'Thank you — Questions & Discussion.', visual: 'closing',
+    note: 'Closing slide. Tomáš Kubica — Azure Master Architect Capstone. Ready for CEO, CFO, and CTO Q&A (live Azure environment and interactive Teams workers available if requested).' },
 ];
 export const PRESENTATION_SCENES = Object.freeze([...OPENING, ...COMPLIANCE, ...RESULTS, ...GROWTH, ...TECHNICAL_SCENES, ...CLOSE]
   .map(scene => Object.freeze({ kind: 'narrative', ...scene })));
@@ -206,12 +217,19 @@ const port = (view, label, az, distance = 4.2, elevation = .68) => ({ view, labe
 const preset = (view, label, orbit = 0, zoom = 1) => ({ view, label, orbit, zoom });
 const geo = (label, lon, lat, distance, az = 0, elevation = .9) => ({ view: 'geo', label, lon, lat, distance, az, elevation });
 const SHOTS = {
+  title: preset('overview', 'Carbon Harbor / Mediterranean trade', -.12, 1.04),
   opening: preset('overview', 'Mediterranean network'),
-  economics: port('port-sines', 'Sines / funding and trade', .25, 4.6, .62),
-  foundation: port('port-ain-sokhna', 'Ain Sokhna / evidence at origin', .95, 4, .7),
+  'axis-value': port('port-sines', 'Sines / cost saving to commercial growth', .25, 4.6, .62),
+  'axis-work': port('port-ain-sokhna', 'Ain Sokhna / formal ledger & Teams coworkers', .95, 4, .7),
   cast: preset('overview', 'Six imports / four origins', -.32, 1.12),
   arrive: port('port-sines', 'Sines / imports arriving', -.45, 4.4, .66),
   gap: port('port-odesa', 'Odesa / supplier evidence', .5, 3.8, .72),
+  'dw-01-intro': port('port-odesa', 'Teams / Digital Workers', .72, 4.1, .68),
+  'dw-01-video': port('port-odesa', 'Teams / live clip 01', .88, 4.2, .65),
+  'dw-02-intro': port('port-sines', 'Teams / @Barnacle Compliance Autopilot', -.15, 4.3, .66),
+  'dw-02-video': port('port-sines', 'Teams / live clip 02', -.02, 4.5, .64),
+  'dw-03-intro': port('port-tangier', 'Teams / Adam Vávra Procurement brief', .12, 4.2, .68),
+  'dw-03-video': port('port-tangier', 'Teams / live clip 03', .24, 4.3, .66),
   repair: port('port-odesa', 'Odesa / corrected source', 1.35, 4.6, .58),
   customs: port('port-sines', 'Sines / customs reconciliation', .95, 3.6, .74),
   verified: port('port-tangier', 'Tangier / verified installation data', .35, 4.4, .64),
@@ -220,29 +238,33 @@ const SHOTS = {
   sign: port('port-barcelona', 'Barcelona / exact approval', 1.2, 3.6, .74),
   file: port('port-barcelona', 'Barcelona / evidence chain', 2.05, 4.8, .6),
   results: geo('Results / CBAM where the imports land', -4.1, 39.6, 46, -.3, .9),
-  'business-case': port('port-sines', 'Sines / business case', -.85, 5, .55),
-  'next-level': geo('Iberia / new demand', -4.2, 40.2, 34, .2, .95),
   // Growth live scenes frame all eight signals inside the gap between the product panels (beside 1080p panels).
   radar: geo('Iberia / market signals', -1.4, 40.3, 44, -.15, 1),
   scan: geo('Iberia / agent investigation', -1.2, 39.9, 42, .25, .88),
   opportunities: geo('Iberia / opportunities', -1.6, 39.7, 40, -.3, .85),
+  'dw-04-intro': geo('Teams / @Albatross Growth Autopilot', -2.4, 39.9, 38, .12, .88),
+  'dw-04-video': geo('Teams / live clip 04', -2.8, 40.0, 39, .24, .86),
+  'dw-05-intro': geo('Teams / outreach & on-the-job learning', -3.3, 40.2, 37, -.18, .9),
+  'dw-05-video': geo('Teams / live clip 05', -3.6, 40.3, 38, -.06, .88),
+  'dw-06-intro': port('port-barcelona', 'Teams / Adam Barcelona SHP-041 triage', .65, 4.1, .68),
+  'dw-06-video': port('port-barcelona', 'Teams / live clip 06', .82, 4.3, .65),
+  'dw-07-intro': port('port-sines', 'Teams / Emma Lisbon SIG-LIS-INFRA pricing', .22, 4.0, .68),
+  'dw-07-video': port('port-sines', 'Teams / live clip 07', .38, 4.1, .67),
   offer: port('port-sines', 'Sines / Lisbon supply', .55, 4.2, .66),
   'offer-approval': port('port-sines', 'Sines / approved offer', 1.45, 3.8, .7),
-  'growth-result': preset('overview', 'One foundation / two decisions', -.2, 1.08),
-  mechanisms: preset('overview', 'Connected Mediterranean operations', .15),
-  history: port('port-ain-sokhna', 'Ain Sokhna / source history', .35),
-  ledger: port('port-ain-sokhna', 'Ain Sokhna / verifiable history', 1.1, 3.8, .74),
-  extension: preset('overview', 'One foundation / future capabilities', -.25, 1.06),
-  'agent-runtime': port('port-tangier', 'Tangier / bounded exploration', .6),
-  'paid-io': port('port-tangier', 'Tangier / retained AI outcomes', 1.4, 3.8, .72),
-  scaling: preset('overview', 'Workload-driven execution', .3, 1.04),
-  resilience: port('port-barcelona', 'Barcelona / durable progress', .7),
-  'azure-data': preset('reverse-network', 'Azure / data and delivery'),
-  azure: preset('reverse-network', 'Same network / different perspective', .3, 1.06),
-  'two-patterns': geo('Iberia / system of record and coworkers', -3.7, 40.4, 38, .4, .92),
-  alternatives: port('port-tangier', 'Tangier / deliberate boundaries', 2.0, 4.4, .64),
-  options: port('port-barcelona', 'Barcelona / three options', 1.5, 4.6, .6),
+  'two-patterns': geo('Architecture / formal AI platform & Teams workers', -3.7, 40.4, 38, .4, .92),
+  mechanisms: preset('overview', 'Architecture / business facts vs AI execution', .15),
+  ledger: port('port-ain-sokhna', 'Architecture / append-only SQL Ledger', 1.1, 3.8, .74),
+  'agent-runtime': port('port-tangier', 'Architecture / durable execution & paid-I/O guard', .6, 4.2, .68),
+  azure: preset('reverse-network', 'Azure / live deployment in Sweden Central', .3, 1.06),
+  'azure-proof-infra': port('port-sines', 'Azure / live Sweden Central resources', -.3, 4.5, .64),
+  'azure-proof-durable': port('port-odesa', 'Azure / Durable Task Scheduler traces', .9, 4.3, .66),
+  'hermes-arch': port('port-barcelona', 'Azure / Hermes Digital Worker architecture', 1.1, 4.4, .66),
+  alternatives: port('port-tangier', 'Architecture / ADRs & deliberate boundaries', 2.0, 4.4, .64),
+  'business-case': port('port-sines', 'Sines / business case', -.85, 5, .55),
+  'summary-value': port('port-barcelona', 'Barcelona / why this wins', 1.5, 4.6, .6),
   decision: preset('overview', 'One foundation / next decision', 0, 1.02),
+  closing: preset('reverse-network', 'Carbon Harbor / Thank you', -.15, 1.04),
 };
 const geoWorld = (lon, lat) => [2 * (lon - 15), 0, -2 * (lat - 36)];
 export function presentationBackdrop(step, source, anchor) {
@@ -277,19 +299,12 @@ const tiles = (entries, className = '') => `<div class="presentation-tiles ${cla
   `<div><strong>${escape(title)}</strong><span>${escape(text)}</span>${detail ? `<small>${escape(detail)}</small>` : ''}</div>`).join('')}</div>`;
 const note = text => `<p class="presentation-qualification">${escape(text)}</p>`;
 
-function castVisual(business) {
-  const snapshot = business?.snapshot, loaded = snapshot?.shipments?.length ?? 0;
-  const state = !snapshot ? '' : loaded ? `Demo data: ${loaded} imports loaded${snapshot.declaration ? `, declaration ${snapshot.declaration.status}` : ''}. Use Start fresh demo below to begin from an empty state.`
-    : 'Demo data: empty, ready to start.';
-  // Executive hook: the outcome of the recorded reference run, explicitly labelled and never presented as live.
-  const hook = `<div class="presentation-hook" data-reference="true"><strong>Reference run</strong><span><em>Recorded ${escape(REFERENCE.recorded)}, not live.</em>
-    Same imports, rules and prices: <b>${escape(eur(REFERENCE.baselineEUR, 2))}</b> on default values vs <b>${escape(eur(REFERENCE.achievedEUR, 2))}</b> with ${REFERENCE.verified} of ${REFERENCE.imports} imports verified.
-    The difference is eligible evidence; AI did not verify it and bought nothing.</span></div>`;
-  return `<div class="presentation-goal"><strong>Goal</strong><span>2026 annual CBAM declaration: raw supplier files to a filed declaration, on verified data wherever possible.</span></div>
-    ${hook}<div class="presentation-cast">${PERSONA_ORDER.map(role => {
+function castVisual() {
+  return `<div class="presentation-cast">${PERSONA_ORDER.map(role => {
       const person = PERSONAS[role];
       return `<div class="presentation-person${role === 'commercial' ? ' later' : ''}">${avatar(person)}<div><strong>${escape(person.name)}</strong><em>${escape(person.title)}</em><span>${escape(person.duty)}</span><small>${escape(person.ai)}</small></div></div>`;
-    }).join('')}</div>${state ? `<p class="presentation-demo-state">${escape(state)}</p>` : ''}`;
+    }).join('')}</div>
+    <div class="presentation-shared">Plus in Teams: <strong>@Barnacle</strong> (Compliance Autopilot) &amp; <strong>@Albatross</strong> (Growth Autopilot)</div>`;
 }
 function resultsVisual(business) {
   const figures = resultFigures(business);
@@ -303,7 +318,8 @@ function resultsVisual(business) {
   return `<div class="presentation-results">${renderEvidenceChart(figures)}<div class="presentation-results-side">
     <div class="chart-held"><strong>Held constant</strong>${list([`Same ${plural(figures.calculated, 'import')}, ${figures.tonnes == null ? 'mass unavailable' : `${figures.tonnes.toLocaleString('en-GB', { maximumFractionDigits: 6 })} t`}`, 'Same rules and import-quarter prices'])}
     <strong>Changed</strong>${list([`${plural(figures.verified, 'verifier report')} attached (synthetic)`])}</div>
-    <dl class="presentation-stats">${stats.map(([title, text]) => `<div><dt>${escape(title)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl></div></div>`;
+    <dl class="presentation-stats">${stats.map(([title, text]) => `<div><dt>${escape(title)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl></div></div>
+    <div class="presentation-bridge"><strong>Next chapter</strong><span>Compliance is verified and filed. Now we turn this same verified advantage into commercial growth — <b>Opportunity Radar →</b></span></div>`;
 }
 function businessCaseVisual(business) {
   const { plan, source } = planFor(business);
@@ -315,17 +331,27 @@ function businessCaseVisual(business) {
       ['First-cycle net', `${eur(plan.firstCycleNetEUR)} after ${eur(plan.year1Cost)} in build and running costs. No break-even at this rate.`],
     ]) + note('These are scenario costs, not a purchase. Accurate evidence is still required even when it does not lower exposure.');
   }
-  // Who earns it: verified data earns the saving in any option; the platform's own case is effort, control and reuse.
-  const split = `<div class="presentation-split"><strong>Who earns it</strong><span>Verified supplier data earns the saving in any option:
-    ${escape(eur(plan.verificationNetEUR))} net of its programme in the first cycle. The platform adds ${escape(eur(plan.platformFirstCycleEUR))};
-    its case is effort (${escape(eur(BUSINESS_CASE.capacityFreedEUR))} a year, assumed, not cash) and control, tested at the gates, and reuse, tested in weeks 9-12.</span></div>`;
-  return `<div class="presentation-charts">${renderBridgeChart(plan, source)}${renderBreakEvenChart(plan)}</div>${split}`
-    + note(`Savings settle when 2026 certificates are bought, Feb-Sep 2027. If a pilot gate fails, platform spending stops at ${eur(BUSINESS_CASE.pilotCapEUR)}, proposed as ${TRANCHE}; supplier verification is decided separately.`);
+  const growth = growthFigures(business?.growth?.snapshot);
+  const pipeRev = growth ? eur(growth.revenueEUR, 2) : 'EUR 6.04m';
+  const pipeMargin = growth ? eur(growth.marginEUR, 0) : 'EUR 880k';
+  return `<div class="presentation-charts">${renderBridgeChart(plan, source)}${renderBreakEvenChart(plan)}</div>
+    <div class="presentation-kpis">
+      <div class="kpi-saving"><em>Compliance saving (Year 1)</em><strong>${escape(eur(plan.year1SavingsEUR))} gross · ${escape(eur(plan.firstCycleNetEUR))} net</strong><span>20% verified · break-even at ${escape(percent(plan.breakEvenCoverage, 1))} (settles Feb–Sep 2027)</span></div>
+      <div class="kpi-cost"><em>Investment</em><strong>${escape(eur(BUSINESS_CASE.oneOffEUR))} build · ${escape(eur(BUSINESS_CASE.pilotCapEUR))} pilot cap</strong><span>+${escape(eur(PLATFORM_RUN_EUR))}/yr platform &amp; ops · ${escape(eur(RUN_EUR.verification))}/yr verification</span></div>
+      <div class="kpi-growth"><em>Growth upside* (pilot radar)</em><strong>${escape(pipeRev)} pipeline · ${escape(pipeMargin)} margin*</strong><span>*Illustrative synthetic pilot; validated in weeks 9–12, excluded from break-even.</span></div>
+    </div>`;
 }
 function alternativesVisual() {
   return `<table class="presentation-table presentation-alternatives"><thead><tr><th scope="col">Boundary</th><th scope="col">Chosen for pilot</th><th scope="col">Deliberately omitted</th><th scope="col">Why &amp; when production adds it</th></tr></thead>
     <tbody>${ARCHITECTURE_TRADEOFFS.map(row => `<tr><th scope="row">${escape(row.area)}</th><td data-chosen="true">${escape(row.chosen)}</td><td>${escape(row.omitted)}</td><td>${escape(row.why)}<small>${escape(row.when)}</small></td></tr>`).join('')}</tbody></table>`
-    + note('Every choice is documented in ADRs 0001–0006 and backed by measured evaluation runs.');
+    + note('Documented in ADRs 0001–0007 and backed by measured evaluation runs.');
+}
+function proofVisual(items, layout = 'grid') {
+  return `<div class="presentation-proof-grid proof-${layout}">${items.map(([file, title, caption]) =>
+    `<figure class="proof-card"><button type="button" class="proof-trigger" data-proof-zoom="./azure-proof/${escape(file)}" data-proof-title="${escape(title)} — ${escape(caption)}">
+      <img src="./azure-proof/${escape(file)}" alt="${escape(title)}" loading="eager">
+      <figcaption><strong>${escape(title)}</strong><span>${escape(caption)}</span></figcaption>
+    </button></figure>`).join('')}</div>`;
 }
 function optionsVisual() {
   const cell = ([text, basis]) => `<td${basis ? ` data-basis="${basis === 'validate' ? 'validate' : 'source'}"` : ''}>${escape(text)}${basis ? `<small>${escape(basis === 'validate' ? 'to validate' : basis)}</small>` : ''}</td>`;
@@ -351,15 +377,51 @@ function growthResultVisual(business) {
 }
 
 export function renderPresentationScene(scene, business = null) {
+  if (scene.kind === 'video') return renderWorkerVideo(scene);
+  const briefSaving = `EUR ${BUSINESS_CASE.briefRange.map(share => share * BUSINESS_CASE.annualDefaultExposureEUR / 1e6).join('-')}m / year`;
   const visuals = {
-    opening: () => tiles([['Protect margin', 'Defensible CBAM numbers'], ['Reduce effort', 'AI prepares, people decide'], ['Enable growth', 'Evidence that can win business']]),
-    economics: () => tiles([[`${EXPOSURE} / year`, 'CBAM exposure on default values'], [`EUR ${BUSINESS_CASE.briefRange.map(share => share * BUSINESS_CASE.annualDefaultExposureEUR / 1e6).join('-')}m`, 'Target with verified supplier data'], [`${percent(BUSINESS_CASE.briefEffortReduction)} less effort`, 'Target for declaration work']]) + note('Figures from your brief.'),
-    foundation: () => `<div class="presentation-two-uses"><div>Prepare the declaration</div><div>Compete for new business</div></div><div class="presentation-shared">Traceable evidence / controlled calculations / accountable people</div>`,
-    cast: () => castVisual(business),
+    title: () => `<div class="presentation-hero-meta">
+      <div class="hero-presenter"><strong>Tomáš Kubica</strong><span>Solution Engineer, Czechia, EMEA</span></div>
+      <div class="hero-pillars"><span>Auditable CBAM Platform</span><span>Opportunity Radar</span><span>Teams Digital Workers</span></div>
+    </div>`,
+    opening: () => tiles([
+      ['No verified evidence', `${EXPOSURE} / year exposure on EU default values`],
+      ['Unprovable records', 'Audit failure and penalty risk'],
+      ['The solution', 'Collect, verify, and prove every fact'],
+    ]),
+    'axis-value': () => `<div class="presentation-two-uses presentation-axis">
+      <div><em>1 · Protect &amp; Save</em><strong>${escape(briefSaving)} target</strong><span>Auditable compliance replaces defaults · ${percent(BUSINESS_CASE.briefEffortReduction)} less effort</span></div>
+      <div class="accent"><em>2 · Compete &amp; Grow</em><strong>New tenders &amp; B2B models</strong><span>Use verified advantage for low-carbon bids, Scope 3 premiums &amp; third-party supply</span></div>
+    </div>
+    <div class="presentation-cfo-strip">
+      <div><strong>${escape(EXPOSURE)}</strong><span>Annual default exposure</span></div>
+      <div><strong>${escape(percent(REFERENCE_PLAN.breakEvenCoverage, 1))}</strong><span>Break-even coverage</span></div>
+      <div><strong>${escape(eur(BUSINESS_CASE.pilotCapEUR))} cap</strong><span>Gated pilot (${escape(eur(BUSINESS_CASE.oneOffEUR))} build)</span></div>
+    </div>`,
+    'axis-work': () => `<div class="presentation-two-uses presentation-axis">
+      <div><em>Formal AI platform</em><strong>Carbon Harbor</strong><span>Bounded AI extraction &amp; radar, deterministic math, SQL Ledger &amp; legal approvals</span></div>
+      <div class="accent"><em>Teams coworkers</em><strong>AI Digital Workers</strong><span>Autopilots in mixed teams: long-term memory, multi-channel chats &amp; learning on the job</span></div>
+    </div><div class="presentation-shared">Bounded AI commits formal milestones · Digital workers coordinate teamwork in between</div>`,
+    cast: () => castVisual(),
     results: () => resultsVisual(business),
     'business-case': () => businessCaseVisual(business),
-    'next-level': () => tiles([['Qualify for low-carbon tenders', 'Where documented emissions are below the threshold'], ['Compete on CBAM cost', 'Lower CBAM per tonne than the same supply on default values, where defaults are higher'], ['Earn Scope 3 premiums', 'Where customers reward documented emissions']]),
-    'growth-result': () => growthResultVisual(business),
+    'summary-value': () => tiles([
+      ['Defensible economics', `Break-even at ${percent(REFERENCE_PLAN.breakEvenCoverage, 1)} verified; verified supplier data earns the saving.`],
+      ['Dual-pattern AI', 'Bounded AI + SQL Ledger for compliance; Teams Digital Workers for everyday execution.'],
+      ['De-risked path', `${eur(BUSINESS_CASE.pilotCapEUR)} gated pilot cap; owned IP and audit evidence in your Azure tenant.`],
+    ]),
+    closing: () => `<div class="presentation-closing-meta"><strong>Tomáš Kubica</strong><span>Carbon Harbor · Azure Master Architect Capstone</span></div>`,
+    'worker-intro': () => renderWorkerIntro(scene),
+    'azure-proof-infra': () => proofVisual([
+      ['01-resources.jpg', 'Sweden Central Resource Group', 'SQL Ledger, Container Apps, Durable Scheduler, App Insights, Service Bus'],
+      ['02-scale-to-zero.jpg', 'Scale-to-Zero Workers', 'ch-d9e41e-business idle at 0 replicas · SHA-256 pinned image'],
+      ['03-ledger-audit.jpg', 'Hourly SQL Ledger Audit Job', '100/101 hourly digest verification runs succeeded (avg 37 s)'],
+      ['01b-resources-ai.jpg', 'Foundry, Document Intelligence & Private DNS', 'Private endpoints for SQL & Blob + Foundry project'],
+    ], 'grid'),
+    'azure-proof-durable': () => proofVisual([
+      ['04-durable-orchestrations.jpg', 'Durable Task Scheduler · Orchestrations', '15 completed (document_case, calculation_case, growth_scan), 0 failed, 0 idle workers'],
+      ['05-durable-timeline.jpg', 'Live growth_scan 34 s Gantt Timeline', 'Step-by-step growth_model turns interleaved with deterministic growth_tool activities'],
+    ], 'two'),
     alternatives: alternativesVisual,
     options: optionsVisual,
     decision: decisionVisual,
@@ -368,7 +430,10 @@ export function renderPresentationScene(scene, business = null) {
   if (!render) throw new Error(`No presentation visual for ${scene.id}`);
   // Scenes whose claim depends on recorded data adapt their title and lead to it (e.g. a conditional business-case claim).
   const copy = { title: scene.title, lead: scene.lead, ...(scene.adapt?.(business) ?? {}) };
-  const layout = scene.visual === 'cast' ? ' presentation-cast-scene' : scene.layout ? ` presentation-${scene.layout}-scene` : '';
+  const layout = scene.visual === 'cast' ? ' presentation-cast-scene'
+    : scene.visual === 'title' || scene.visual === 'closing' ? ' presentation-hero-scene'
+    : scene.visual === 'worker-intro' ? ' presentation-worker-scene'
+    : scene.layout ? ` presentation-${scene.layout}-scene` : '';
   return `<div class="story-brand">CARBON HARBOR <span class="demo-label">Synthetic pilot data</span></div>
     <div class="story-content presentation-content${layout}"><div class="eyebrow">${escape(scene.section)}</div>
     <h1 tabindex="-1" id="presentation-heading">${escape(copy.title)}</h1><p class="story-lead">${escape(copy.lead)}</p>
@@ -633,37 +698,47 @@ export function presentationValue(scene, business) {
 }
 
 export function renderPresentationGuide(scene, result, business) {
-  const identity = business?.config?.mode === 'local'
-    ? 'Local demo people' : business?.config?.mode === 'azure' ? 'Entra-assigned permissions' : 'No connected backend';
+  const walkthrough = Boolean(business?.walkthrough);
+  const identity = walkthrough ? 'Guided walkthrough'
+    : business?.config?.mode === 'local' ? 'Local demo people'
+    : business?.config?.mode === 'azure' ? 'Entra-assigned permissions' : 'No connected backend';
   const person = scene.role ? PERSONAS[scene.role] : null, value = presentationValue(scene, business);
+  if (walkthrough) {
+    return `<div class="presentation-guide-copy">${person ? `<div class="presentation-persona">${avatar(person)}<span><strong>${escape(person.name)}</strong><small>${escape(person.title)} · ${escape(identity)}</small></span></div>` : ''}
+      <div class="eyebrow">${escape(scene.section)}</div>
+      <h1 tabindex="-1" id="presentation-heading">${escape(scene.title)}</h1>
+      <p id="presentation-cue">${escape(scene.cue)}</p></div>
+      ${value ? `<div class="presentation-value"><strong>Achieved</strong><p>${escape(value)}</p></div>` : ''}`;
+  }
   const handoff = result.status === 'handoff' && business?.config?.mode === 'local';
   const action = result.action;
-  return `<div class="presentation-guide-copy">${person ? `<div class="presentation-persona">${avatar(person)}<span><strong>${escape(person.name)}</strong><small>${escape(person.title)}</small></span></div>` : ''}
+  return `<div class="presentation-guide-copy">${person ? `<div class="presentation-persona">${avatar(person)}<span><strong>${escape(person.name)}</strong><small>${escape(person.title)} · ${escape(identity)}</small></span></div>` : ''}
     <div class="eyebrow">${escape(scene.section)}</div>
     <h1 tabindex="-1" id="presentation-heading">${escape(scene.title)}</h1>
     <p id="presentation-cue">${escape(scene.cue)}</p></div>
     ${handoff ? `<div class="presentation-handoff">${avatar(person)}<div><strong>Hand over to ${escape(person.name)}</strong><span>${escape(person.title)}: ${escape(person.duty.toLowerCase())}</span></div>
       <button class="primary" data-business="role-${scene.role}"${business.busy ? ' disabled' : ''}>Switch to ${escape(person.name.split(' ')[0])}</button></div>` : ''}
-    ${value && !handoff ? `<div class="presentation-value"><strong>Why it matters</strong><p>${escape(value)}</p></div>` : ''}
+    ${value && !handoff ? `<div class="presentation-value"><strong>Achieved</strong><p>${escape(value)}</p></div>` : ''}
     <div class="presentation-guide-status" data-status="${result.status}"${result.fallback ? ' data-fallback="true"' : ''}><strong>${escape(result.label)}</strong>
     <p role="status">${escape(result.text)}</p>
     ${result.click ? `<p class="presentation-click">Click <strong>${escape(result.click)}</strong></p>` : ''}
     ${action ? `<button class="primary${result.fallback ? ' fallback' : ''}" data-business="${escape(action.business)}" data-business-id="${escape(action.id ?? '')}" data-guide-action${business?.busy ? ' disabled' : ''}>${escape(action.label)}</button>` : ''}
-    <small>${escape(identity)}</small>
     <div class="presentation-guide-actions">${control('Show next action', 'focus', !result.target)}
     ${result.label === 'Outside the guided view' || result.label === 'Another import is selected' ? control('Return to guided view', 'return') : ''}</div></div>`;
 }
 
 export function renderPresentationControls(session, result, busy = false, motion = {}, demo = {}) {
   const scene = session.scene, index = PRESENTATION_SCENES.indexOf(scene);
-  const skip = scene.kind === 'live' && ['unavailable', 'attention', 'pending', 'handoff'].includes(result.status);
+  const walkthrough = Boolean(demo.walkthrough);
+  const skip = !walkthrough && scene.kind === 'live' && ['unavailable', 'attention', 'pending', 'handoff'].includes(result.status);
   return `<div class="presentation-controls" aria-label="Presentation navigation">
     ${control('Back', 'back', index === 0 || busy)}
     <label class="presentation-scene-picker"><span class="sr-only">Presentation scene</span><select data-presentation-picker${busy ? ' disabled' : ''}>${PRESENTATION_SCENES.map(item =>
       `<option value="${item.id}"${item === scene ? ' selected' : ''}>${escape(item.section)} / ${escape(item.title)}</option>`).join('')}</select></label>
     <span class="presentation-counter">${index + 1} / ${PRESENTATION_SCENES.length}${session.skipped.size ? ` / ${session.skipped.size} skipped` : ''}</span>
+    ${scene.kind === 'live' && demo.hasBackend ? control(walkthrough ? 'Mode: Walkthrough' : 'Mode: Live clicks', 'walkthrough', busy, 'quiet') : ''}
     ${motion.available ? control(motion.reduced ? 'Motion reduced' : motion.paused ? 'Resume 3D' : 'Pause 3D', 'motion', motion.reduced, 'quiet') : ''}
-    ${scene.id === 'cast' && demo.reset ? control('Start fresh demo', 'reset', busy, 'quiet') : ''}
+    ${scene.id === 'cast' && demo.reset && !walkthrough ? control('Start fresh demo', 'reset', busy, 'quiet') : ''}
     ${index < PRESENTATION_SCENES.length - 1 ? control(skip ? 'Skip live step' : 'Next scene', skip ? 'skip' : 'next', busy, 'primary') : ''}
     ${control('Exit presentation', 'exit', busy, 'quiet')}</div>`;
 }

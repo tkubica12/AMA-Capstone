@@ -25,6 +25,7 @@ from .domain import (
     require,
     valid_partition,
 )
+from .telemetry import remember_delivery_trace
 
 T = TypeVar("T")
 SCOPES = IMPORTERS
@@ -624,6 +625,7 @@ class Transaction:
             "INSERT INTO outbox(id,scope,target,body,published,attempts,dead,created_at) VALUES(?,?,?,?,0,0,0,?)",
             (identifier, self.scope, target, canonical(body), now()),
         )
+        remember_delivery_trace(identifier)
         return identifier
 
     def reserve(self, identifier: str, cap: int) -> int:

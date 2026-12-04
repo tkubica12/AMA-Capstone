@@ -1,0 +1,124 @@
+{
+  "description": "Carbon Harbor Digital Workers (Barnacle & Albatross) live Microsoft Teams demo clips",
+  "raw_dir": "../../../.raw-video",
+  "out_dir": "../../../docs/cbam/video",
+  "defaults": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "crf": 21,
+    "preset": "medium",
+    "pad_color": "061b2a"
+  },
+  "clips": [
+    {
+      "id": "01-group-roster",
+      "source": "01.mp4",
+      "act": 1,
+      "worker": "Barnacle",
+      "title": "Shared Teams Group: 4 Humans + 2 AI Agent Users",
+      "segments": [
+        { "start": 4.5, "end": 18.2, "speed": 1.1 }
+      ],
+      "hold_end": 1.2
+    },
+    {
+      "id": "02-barnacle-group",
+      "source": "02.mp4",
+      "act": 1,
+      "worker": "Barnacle",
+      "title": "@Barnacle in Group: Live MCP Table, Cron, Finance Refusal & Proactive DM",
+      "segments": [
+        { "start": 0.0, "end": 9.5, "speed": 1.6 },
+        { "start": 9.5, "end": 22.0, "speed": 2.6 },
+        { "start": 22.0, "end": 26.5, "speed": 1.0 },
+        {
+          "start": 26.5,
+          "end": 153.5,
+          "speed": 14.0,
+          "badge": "Barnacle reads Carbon Harbor, arms cron & DMs Adam · 14×"
+        },
+        { "start": 153.5, "end": 166.7, "speed": 1.0 }
+      ],
+      "hold_end": 1.5
+    },
+    {
+      "id": "03-adam-barnacle-card",
+      "source": "03.mp4",
+      "act": 1,
+      "worker": "Barnacle",
+      "title": "Adam's Teams: Group Update + Barnacle's Proactive 1:1 Adaptive Card",
+      "segments": [
+        { "start": 0.0, "end": 9.5, "speed": 1.5 },
+        { "start": 9.5, "end": 26.8, "speed": 1.05 }
+      ],
+      "hold_end": 1.5
+    },
+    {
+      "id": "04-albatross-widget",
+      "source": "04.mp4",
+      "act": 2,
+      "worker": "Albatross",
+      "title": "Albatross 1:1: Interactive Carbon Harbor HTML Widget inside Teams",
+      "segments": [
+        { "start": 0.0, "end": 17.5, "speed": 2.0 },
+        { "start": 35.0, "end": 41.0, "speed": 1.0 },
+        {
+          "start": 41.0,
+          "end": 145.5,
+          "speed": 14.0,
+          "badge": "Albatross reads Opportunity Radar & builds HTML widget · 14×"
+        },
+        { "start": 145.5, "end": 166.5, "speed": 1.1 },
+        {
+          "start": 166.5,
+          "end": 189.5,
+          "speed": 6.0,
+          "badge": "Widget selection sent back to Albatross · 6×"
+        },
+        { "start": 189.5, "end": 197.2, "speed": 1.0 }
+      ],
+      "hold_end": 1.5
+    },
+    {
+      "id": "05-albatross-outreach-learning",
+      "source": "05.mp4",
+      "act": 2,
+      "worker": "Albatross",
+      "title": "Confirmed Cross-Team Outreach + Governed 'What I Learned' Skill Diff",
+      "segments": [
+        { "start": 1.5, "end": 14.0, "speed": 2.0 },
+        {
+          "start": 14.0,
+          "end": 81.5,
+          "speed": 10.0,
+          "badge": "Albatross messages Emma & Adam and updates learning · 10×"
+        },
+        { "start": 81.5, "end": 105.5, "speed": 1.25 }
+      ],
+      "hold_end": 1.5
+    },
+    {
+      "id": "06-adam-albatross-card",
+      "source": "06.mp4",
+      "act": 2,
+      "worker": "Albatross",
+      "title": "Adam's Teams: Albatross Adaptive Card on Barcelona SIG-BCN-GREEN / SHP-041",
+      "segments": [
+        { "start": 0.0, "end": 11.6, "speed": 1.15 }
+      ],
+      "hold_end": 1.5
+    },
+    {
+      "id": "07-emma-albatross-card",
+      "source": "07.mp4",
+      "act": 2,
+      "worker": "Albatross",
+      "title": "Emma's Teams: Albatross Adaptive Card on Lisbon SIG-LIS-INFRA & Sync",
+      "segments": [
+        { "start": 0.0, "end": 14.4, "speed": 1.2 }
+      ],
+      "hold_end": 1.5
+    }
+  ]
+}

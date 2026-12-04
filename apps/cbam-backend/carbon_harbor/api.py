@@ -101,19 +101,40 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
 
     @app.middleware("http")
     async def response_headers(request, call_next):
+        if request.url.path in ("/healthz", "/readyz"):
+            response = await call_next(request)
+            if response.status_code >= 500:
+                LOG.warning("probe_unhealthy path=%s status=%d", request.url.path, response.status_code)
+            headers = {
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "DENY",
+                "Referrer-Policy": "no-referrer",
+                "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+                "Content-Security-Policy": CSP,
+            }
+            if "cache-control" not in response.headers:
+                headers["Cache-Control"] = "no-store"
+            response.headers.update(headers)
+            return response
+
         instruments = get_instruments()
         parent_context = extract_context(request.headers)
         started = time.perf_counter()
         route_label = re.sub(r"SHP-\d{3,6}|[a-f0-9]{32}", ":id", request.url.path)
+        span_attributes = {
+            "http.request.method": request.method,
+            "http.route": route_label,
+            "url.path": route_label,
+            "url.scheme": request.url.scheme,
+            "cbam.role": config.role,
+        }
+        if request.url.hostname:
+            span_attributes["server.address"] = request.url.hostname
         with instruments.tracer.start_as_current_span(
             f"http {request.method} {route_label}",
             context=parent_context,
             kind=SpanKind.SERVER,
-            attributes={
-                "http.request.method": request.method,
-                "url.path": route_label,
-                "cbam.role": config.role,
-            },
+            attributes=span_attributes,
         ) as span:
             response = await call_next(request)
             elapsed_ms = (time.perf_counter() - started) * 1000.0
@@ -128,6 +149,15 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                     "status": response.status_code,
                 },
             )
+            if request.url.path.startswith("/api/") or response.status_code >= 400:
+                log_fn = LOG.warning if response.status_code >= 400 else LOG.info
+                log_fn(
+                    "api_request method=%s path=%s status=%d duration_ms=%.1f",
+                    request.method,
+                    route_label,
+                    response.status_code,
+                    elapsed_ms,
+                )
             trace_id = current_trace_id()
             headers = {
                 "X-Content-Type-Options": "nosniff",
@@ -177,8 +207,11 @@ def create_app(config: Config, store: Store, documents: Documents, *, runtime=No
                 "clientId": config.client_id,
                 "simulated": True,
                 "expiresAt": config.expires_at,
+                "reviewerEnabled": bool(config.reviewer_passcode),
                 "execution": "Azure Durable Task Scheduler / Python SDK",
             }
+        if path == "reviewer-session" and method == "POST":
+            return {"token": auth.reviewer_session(str(value.get("passcode") or ""), value.get("importer", scope))}
         if path == "local-session" and method == "POST":
             require(config.mode == "local", "LOCAL_ONLY", "Local identities are disabled in Azure.", 403)
             client = request.client.host if request.client else ""

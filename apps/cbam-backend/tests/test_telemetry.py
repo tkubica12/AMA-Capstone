@@ -11,6 +11,7 @@ import httpx
 import pytest
 from conftest import Harness, actor
 from fastapi.testclient import TestClient
+from opentelemetry.sdk._logs.export import InMemoryLogRecordExporter
 from opentelemetry.sdk.metrics.export import InMemoryMetricReader
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
@@ -25,6 +26,8 @@ from carbon_harbor.telemetry import (
     extract_context,
     get_instruments,
     inject_traceparent,
+    recall_delivery_trace,
+    remember_delivery_trace,
 )
 
 
@@ -187,5 +190,120 @@ def test_paid_post_records_ai_spans_tokens_cache_and_failure_metrics(tmp_path):
         assert _metric_sum(metrics_reader, "cbam.ai.tokens") == 230
         assert _metric_sum(metrics_reader, "cbam.ai.paid_calls") == 4
         assert _metric_sum(metrics_reader, "cbam.business.events") >= 1
+    finally:
+        telemetry.shutdown()
+
+
+def test_genai_foundry_spans_otel_logs_and_health_probe_filtering(tmp_path):
+    spans = InMemorySpanExporter()
+    metrics_reader = InMemoryMetricReader()
+    logs = InMemoryLogRecordExporter()
+    telemetry = configure_telemetry(
+        Config(mode="local", role="execution", directory=tmp_path),
+        span_exporter=spans,
+        metric_reader=metrics_reader,
+        log_exporter=logs,
+        configure_logging=False,
+    )
+    try:
+        harness = Harness(tmp_path / "genai")
+        app = create_app(harness.config, harness.store, harness.documents)
+        client = TestClient(app)
+        assert client.get("/healthz").status_code == 200
+        assert client.get("/readyz").status_code == 200
+        assert not any(
+            span.name in ("http GET /healthz", "http GET /readyz") for span in spans.get_finished_spans()
+        )
+
+        # Delivery trace bridge preserves parent trace across outbox and result/<id> return path
+        tracer = get_instruments().tracer
+        with tracer.start_as_current_span("http POST /api/growth/scan") as root_span:
+            root_trace_id = format(root_span.get_span_context().trace_id, "032x")
+            remember_delivery_trace("ch-abc123")
+        with tracer.start_as_current_span(
+            "outbox.relay business", context=recall_delivery_trace("result/ch-abc123")
+        ) as relayed:
+            assert format(relayed.get_span_context().trace_id, "032x") == root_trace_id
+
+        # Real chat payload emits OTel GenAI semconv spans + correlated OTel log records
+        item = fixture(0)
+        shipment = item["shipment"]
+        harness.service.register("importer-a", shipment, actor())
+        doc = harness.documents.retain(
+            "importer-a", shipment["id"], f"{shipment['id']}.pdf", render_document(shipment, item["facts"])
+        )
+        harness.service.attach("importer-a", shipment["id"], doc, actor(), 1)
+        execution = harness.store.list("importer-a", "execution/")[0]
+        work = {key: execution[key] for key in ("instanceId", "scope", "kind", "input")}
+
+        def respond(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(
+                200,
+                json={
+                    "id": "chatcmpl-test-42",
+                    "model": "gpt-6-luna-2026-09-22",
+                    "usage": {
+                        "prompt_tokens": 210,
+                        "completion_tokens": 45,
+                        "prompt_tokens_details": {"cached_tokens": 64},
+                    },
+                    "choices": [
+                        {
+                            "finish_reason": "tool_calls",
+                            "message": {
+                                "role": "assistant",
+                                "content": None,
+                                "tool_calls": [
+                                    {
+                                        "id": "call_1",
+                                        "type": "function",
+                                        "function": {"name": "list_signals", "arguments": "{}"},
+                                    }
+                                ],
+                            },
+                        }
+                    ],
+                },
+            )
+
+        activities = Activities(
+            replace(harness.config, foundry_endpoint="https://ch-foundry.cognitiveservices.azure.com"),
+            harness.store,
+            harness.documents,
+            _Cred(),
+            httpx.Client(transport=httpx.MockTransport(respond)),
+        )
+        activities.paid_post(
+            work,
+            "evidence-model",
+            "https://ch-foundry.cognitiveservices.azure.com/openai/deployments/evidence/chat/completions",
+            body={"messages": [{"role": "user", "content": "extract"}], "max_completion_tokens": 1800},
+        )
+        activities.retain_result(None, {"work": work, "result": {"status": "Completed"}})
+
+        finished = spans.get_finished_spans()
+        chat_span = next(span for span in finished if span.name == "chat gpt-6-luna")
+        assert chat_span.attributes["gen_ai.operation.name"] == "chat"
+        assert chat_span.attributes["gen_ai.system"] == "azure.ai.openai"
+        assert chat_span.attributes["gen_ai.provider.name"] == "azure.ai.openai"
+        assert chat_span.attributes["gen_ai.request.model"] == "gpt-6-luna"
+        assert chat_span.attributes["gen_ai.response.model"] == "gpt-6-luna-2026-09-22"
+        assert chat_span.attributes["gen_ai.response.id"] == "chatcmpl-test-42"
+        assert chat_span.attributes["gen_ai.usage.input_tokens"] == 210
+        assert chat_span.attributes["gen_ai.usage.output_tokens"] == 45
+        assert chat_span.attributes["gen_ai.usage.cache_read.input_tokens"] == 64
+        assert chat_span.attributes["gen_ai.agent.name"] == "cbam-evidence-extractor"
+        assert chat_span.attributes["gen_ai.conversation.id"] == work["instanceId"]
+        assert "gen_ai.input.messages" in chat_span.attributes
+        assert "gen_ai.output.messages" in chat_span.attributes
+
+        agent_span = next(span for span in finished if span.name == "invoke_agent cbam-evidence-extractor")
+        assert agent_span.attributes["gen_ai.operation.name"] == "invoke_agent"
+        assert agent_span.attributes["gen_ai.system"] == "azure.ai.openai"
+        assert agent_span.attributes["gen_ai.agent.id"] == "cbam-evidence-extractor:1.0.0"
+
+        exported_logs = logs.get_finished_logs()
+        assert any("genai_chat_completed" in str(entry.log_record.body) for entry in exported_logs)
+        assert any("agent_run_completed" in str(entry.log_record.body) for entry in exported_logs)
     finally:
         telemetry.shutdown()

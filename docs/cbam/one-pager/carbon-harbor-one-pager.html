@@ -1,0 +1,318 @@
+<!doctype html>
+<!--
+  Carbon Harbor Executive One-Pager
+  Runtime derived from html-docs (MIT License; see LICENSE in source folder).
+  Copyright (c) html-docs contributors. Permission is hereby granted, free of charge,
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies.
+-->
+<html lang="en" data-default-accent="blue" data-default-theme="light" data-paper="a4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Harbor — Executive One-Pager</title>
+<meta name="description" content="Auditable AI platform for EU CBAM compliance and commercial opportunity discovery, paired with read-only Digital Workers in Microsoft Teams.">
+<meta name="doc-id" content="carbon-harbor-one-pager">
+
+<!-- 1. Theme bootstrap. Synchronized via assets/sync-head.js. -->
+<script data-doc-bootstrap>
+/* Inline in the head before styles with sync-head.js. No deferred bootstrap. */
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  const id = document.querySelector('meta[name="doc-id"]')?.content ||
+    location.pathname.replace(/\.standalone(?=\.html$)/i, "");
+  const prefix = "html-docs:" + id + ":";
+  const choices = { theme: ["light", "dark"], accent: ["blue", "red", "green", "yellow"],
+    "print-theme": ["light", "dark"] };
+  const read = (name) => {
+    try { return localStorage.getItem(prefix + name); }
+    catch { return null; /* Storage may be unavailable for local files. */ }
+  };
+  const write = (name, value) => {
+    try { localStorage.setItem(prefix + name, value); }
+    catch { /* The current view still works without persistence. */ }
+  };
+  function refresh() {
+    for (const name of Object.keys(choices)) {
+      const current = root.getAttribute("data-" + name);
+      const next = choices[name][(choices[name].indexOf(current) + 1) % choices[name].length];
+      document.querySelectorAll('[data-action="toggle-' + name + '"]').forEach(button => {
+        button.textContent = name === "print-theme" ? "PDF theme: " + (current === "dark" ? "Dark" : "Light") :
+          name === "theme" ? (next === "dark" ? "Dark" : "Light") :
+          "Accent: " + current[0].toUpperCase() + current.slice(1);
+        button.setAttribute("aria-label", name === "print-theme" ? "PDF theme: " + current + ". Switch to " + next :
+          name === "theme" ? "Switch to " + next + " theme" :
+          "Accent: " + current + ". Switch to " + next);
+      });
+    }
+  }
+  for (const [name, values] of Object.entries(choices)) {
+    const fallback = name === "theme" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : values[0];
+    const value = [params.get(name), read(name),
+      root.getAttribute(name === "print-theme" ? "data-print-theme" : "data-default-" + name), fallback]
+      .map(candidate => name === "accent" && candidate === "orange" ? "red" : candidate)
+      .find(candidate => values.includes(candidate));
+    root.setAttribute("data-" + name, value);
+  }
+  root.classList.add("js");
+  if (["slides", "sheet"].includes(params.get("view"))) root.setAttribute("data-view", params.get("view"));
+
+  // Print what is on screen. data-print selects the matching print stylesheet.
+  const printTarget = () => {
+    if (document.querySelector(".deck-stage")) return "slides";
+    const view = root.getAttribute("data-view");
+    if (view === "slides" || (view === "sheet" && document.querySelector(".sheet"))) return view;
+    return document.querySelector(".doc") || !document.querySelector(".sheet") ? "read" : "sheet";
+  };
+  let printing = null;
+  addEventListener("beforeprint", () => {
+    if (root.hasAttribute("data-print")) return; // Set by an automated export.
+    const target = printTarget();
+    printing = document.title;
+    root.setAttribute("data-print", target);
+    // The browser proposes the title as the PDF file name.
+    if (target !== "read" && document.querySelector(".doc")) {
+      document.title += target === "slides" ? " - Slides" : " - Sheet";
+    }
+  });
+  addEventListener("afterprint", () => {
+    if (printing === null) return;
+    root.removeAttribute("data-print");
+    document.title = printing;
+    printing = null;
+  });
+
+  // Keep the display awake while presenting, like presentation software does.
+  let lock = null;
+  let awake = false;
+  async function holdScreen() {
+    if (!awake || lock || document.visibilityState !== "visible" || !navigator.wakeLock) return;
+    try {
+      const sentinel = await navigator.wakeLock.request("screen");
+      if (!awake || lock) { sentinel.release(); return; }
+      lock = sentinel;
+      root.setAttribute("data-awake", "");
+      sentinel.addEventListener("release", () => {
+        if (lock !== sentinel) return;
+        lock = null;
+        root.removeAttribute("data-awake");
+      });
+    } catch { /* Denied by battery saver or an embedding policy; retried on input. */ }
+  }
+  function keepAwake(on) {
+    awake = !!on;
+    if (awake) holdScreen();
+    else if (lock) lock.release();
+  }
+  // The browser drops the lock when the tab is hidden; some require a gesture.
+  document.addEventListener("visibilitychange", holdScreen);
+  document.addEventListener("pointerdown", holdScreen);
+  document.addEventListener("keydown", holdScreen);
+
+  window.HtmlDocs = { read, write, refresh, keepAwake };
+  document.addEventListener("DOMContentLoaded", refresh);
+  document.addEventListener("click", event => {
+    if (event.target.closest('[data-action="print"]')) window.print();
+  });
+  document.addEventListener("click", event => {
+    const button = event.target.closest('[data-action="toggle-theme"], [data-action="toggle-accent"], [data-action="toggle-print-theme"]');
+    if (!button) return;
+    const name = button.getAttribute("data-action").slice(7);
+    const values = choices[name];
+    const next = values[(values.indexOf(root.getAttribute("data-" + name)) + 1) % values.length];
+    root.setAttribute("data-" + name, next);
+    write(name, next);
+    // Replace a URL override too, so reloading preserves a deliberate change.
+    const url = new URL(location.href);
+    if (url.searchParams.has(name)) {
+      url.searchParams.set(name, next);
+      history.replaceState(null, "", url.href);
+    }
+    refresh();
+  });
+})();
+</script>
+
+<!-- 2. Canonical design tokens. Synchronized via assets/sync-head.js. -->
+<style data-doc-tokens>
+/* Canonical tokens. Inline with sync-head.js; one accent family at a time. */
+:root {
+  color-scheme: light;
+  --bg: #fafafa; --surface: #ffffff; --surface-2: #f2f2f2; --surface-3: #e8e8e8;
+  --border: #dedede; --border-strong: #b8b8b8;
+  --text: #161616; --text-muted: #565656; --text-faint: #686868;
+  --accent-light: #006da0; --accent-dark: #00a4ef;
+  --accent: var(--accent-light);
+  --accent-strong: var(--accent);
+  --accent-quiet: var(--accent);
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  --accent-border: color-mix(in srgb, var(--accent) 36%, var(--bg));
+  --warn: var(--accent); --warn-soft: var(--accent-soft); --warn-border: var(--accent-border);
+  --code-bg: var(--surface-2); --code-border: var(--border);
+  --focus: var(--accent);
+  --shadow-1: 0 1px 2px rgba(0,0,0,.04);
+  --shadow-2: 0 2px 4px rgba(0,0,0,.04), 0 12px 28px rgba(0,0,0,.06);
+  --radius: 10px; --radius-sm: 6px; --canvas: 1160px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", ui-monospace, Consolas, "SF Mono", "Liberation Mono", Menlo, monospace;
+}
+/* Screen theme and print theme are independent; print stays light by default. */
+@media screen {
+  [data-theme="dark"], :root:not([data-theme])[data-default-theme="dark"] {
+    color-scheme: dark;
+    --bg: #101010; --surface: #191919; --surface-2: #232323; --surface-3: #2c2c2c;
+    --border: #363636; --border-strong: #595959;
+    --text: #f2f2f2; --text-muted: #b5b5b5; --text-faint: #a0a0a0;
+    --accent: var(--accent-dark);
+    --shadow-1: 0 1px 2px rgba(0,0,0,.3);
+    --shadow-2: 0 2px 4px rgba(0,0,0,.3), 0 12px 28px rgba(0,0,0,.4);
+  }
+}
+@media print {
+  :root[data-print-theme="dark"] {
+    color-scheme: dark;
+    --bg: #101010; --surface: #191919; --surface-2: #232323; --surface-3: #2c2c2c;
+    --border: #363636; --border-strong: #595959;
+    --text: #f2f2f2; --text-muted: #b5b5b5; --text-faint: #a0a0a0;
+    --accent: var(--accent-dark);
+    --shadow-1: 0 1px 2px rgba(0,0,0,.3);
+    --shadow-2: 0 2px 4px rgba(0,0,0,.3), 0 12px 28px rgba(0,0,0,.4);
+  }
+}
+[data-accent="red"], :root:not([data-accent])[data-default-accent="red"],
+[data-accent="orange"], :root:not([data-accent])[data-default-accent="orange"] {
+  --accent-light: #bc3a16; --accent-dark: #f25022;
+}
+[data-accent="green"], :root:not([data-accent])[data-default-accent="green"] {
+  --accent-light: #4c7100; --accent-dark: #7fba00;
+}
+[data-accent="yellow"], :root:not([data-accent])[data-default-accent="yellow"] {
+  --accent-light: #805b00; --accent-dark: #ffb900;
+}
+</style>
+
+<!-- 3. Shared html-docs sheet runtime. -->
+<link rel="stylesheet" href="assets/article.css">
+<link rel="stylesheet" href="assets/sheet.css">
+<style>
+  .ch-brand-bar { display: flex; align-items: center; justify-content: space-between; gap: 4mm; margin-bottom: 3mm; }
+  .ch-brand { display: inline-flex; align-items: center; gap: 2.5mm; }
+  .ch-brand-mark { width: 28px; height: 28px; border-radius: 6px; background: #061b2a; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .ch-brand-mark svg { width: 20px; height: 20px; display: block; }
+  .ch-brand-name { font-size: 9pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
+  .ch-brand-meta { font-size: 8pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-align: right; }
+</style>
+<script src="assets/sheet.js" defer></script>
+</head>
+
+<body>
+
+<div class="controls" role="group" aria-label="Sheet controls">
+  <button type="button" class="ctrl" data-action="print" aria-label="Save as PDF or print">PDF</button>
+  <button type="button" class="ctrl" data-action="toggle-print-theme">PDF theme: Light</button>
+  <button type="button" class="ctrl" data-action="toggle-theme">Dark</button>
+  <button type="button" class="ctrl" data-action="toggle-accent">Accent: Blue</button>
+</div>
+
+<section class="sheet" aria-label="Carbon Harbor Executive One-Pager">
+
+  <article class="sheet-page" id="page-summary">
+    <header class="sheet-head">
+      <div class="ch-brand-bar">
+        <div class="ch-brand">
+          <span class="ch-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#d99858" stroke-width="3">
+              <path d="M24 4 44 15 24 26 4 15Z M4 24 24 35 44 24 M4 33 24 44 44 33"/>
+            </svg>
+          </span>
+          <span class="ch-brand-name">Carbon Harbor</span>
+        </div>
+        <span class="ch-brand-meta">Tomáš Kubica · AZURE MASTER ARCHITECT CAPSTONE</span>
+      </div>
+      <h1 class="sheet-title">Evidence into control.<br><em>Control into growth.</em></h1>
+      <p class="sheet-lead">An auditable AI platform for EU CBAM compliance and low-carbon commercial growth, paired with Digital Workers in Microsoft Teams.</p>
+    </header>
+
+    <ul class="sheet-stats" aria-label="Key financial and technical indicators">
+      <li><span class="sheet-stat-value">EUR 40m</span><span class="sheet-stat-label">Annual CBAM exposure on EU default values<sup>1</sup></span></li>
+      <li><span class="sheet-stat-value">EUR 4.9m</span><span class="sheet-stat-label">Year-1 gross saving at 20% verified (4.4% break-even)<sup>1</sup></span></li>
+      <li><span class="sheet-stat-value">EUR 6.0m*</span><span class="sheet-stat-label">Pilot Opportunity Radar pipeline (EUR 880k margin)<sup>2</sup></span></li>
+      <li><span class="sheet-stat-value">Read-only</span><span class="sheet-stat-label">Teams coworkers never alter records or approve funds<sup>3</sup></span></li>
+    </ul>
+
+    <figure class="sheet-figure">
+      <svg viewBox="0 0 720 98" role="img" aria-labelledby="ch-arch-title ch-arch-desc">
+        <title id="ch-arch-title">Carbon Harbor formal AI platform and read-only Teams Digital Workers</title>
+        <desc id="ch-arch-desc">Bounded AI and deterministic Python tools feed an append-only Azure SQL Ledger and Durable Task runtime inside Carbon Harbor. Dedicated Entra Agent Users @Barnacle and @Albatross in Microsoft Teams read scoped snapshots over a read-only MCP API.</desc>
+        <defs>
+          <marker id="ch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+        <rect x="2" y="3" width="474" height="92" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-dasharray="4 3"/>
+        <text x="14" y="20" font-size="11" font-weight="700" fill="var(--text-muted)">CARBON HARBOR · FORMAL AI PLATFORM</text>
+        <rect x="14" y="29" width="122" height="58" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="75" y="53" text-anchor="middle" font-size="12" font-weight="650" fill="var(--text)">Bounded AI</text>
+        <text x="75" y="71" text-anchor="middle" font-size="11" fill="var(--text-muted)">Foundry · OCR</text>
+
+        <rect x="160" y="29" width="186" height="58" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="253" y="53" text-anchor="middle" font-size="12" font-weight="650" fill="var(--text)">Ledger and orchestration</text>
+        <text x="253" y="71" text-anchor="middle" font-size="11" fill="var(--text-muted)">Events · SQL Ledger</text>
+
+        <rect x="370" y="29" width="94" height="58" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+        <text x="417" y="53" text-anchor="middle" font-size="12" font-weight="650" fill="var(--text)">API</text>
+        <text x="417" y="71" text-anchor="middle" font-size="11" fill="var(--text-muted)">RBAC · OTel</text>
+
+        <path d="M136 58 H158" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ch-arrow)"/>
+        <path d="M346 58 H368" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ch-arrow)"/>
+
+        <rect x="512" y="3" width="206" height="92" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="524" y="20" font-size="11" font-weight="700" fill="var(--accent)">TEAMS AI WORKERS</text>
+        <rect x="524" y="29" width="182" height="58" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="615" y="53" text-anchor="middle" font-size="12" font-weight="650" fill="var(--text)">@Barnacle · @Albatross</text>
+        <text x="615" y="71" text-anchor="middle" font-size="11" fill="var(--text-muted)">ACA Sandboxes, Hermes</text>
+
+        <path d="M524 58 H466" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ch-arrow)"/>
+      </svg>
+    </figure>
+
+    <div class="sheet-grid">
+      <section class="sheet-block">
+        <h3>CBAM is an information problem</h3>
+        <p>Missing evidence triggers EU defaults; unprovable claims risk penalties. <strong>Auditable AI</strong> extracts, validates, and anchors every fact to its source line in an append-only ledger.</p>
+      </section>
+      <section class="sheet-block">
+        <h3>Protect margin and cut compliance cost</h3>
+        <p>Verified actual emissions cut certificate cost by <strong>61% per verified euro</strong> (EUR 2.78m to EUR 1.26m; EUR 4.9m/yr at 20% verified, 4.4% break-even).<sup>1</sup></p>
+      </section>
+      <section class="sheet-block">
+        <h3>Turn proven data into new business</h3>
+        <p>Once emissions are verified, an AI Opportunity Radar targets low-carbon tenders, Scope 3 premiums, and new B2B models — <strong>EUR 6.0m pipeline / EUR 880k margin*</strong> in the pilot.<sup>2</sup></p>
+      </section>
+      <section class="sheet-block">
+        <h3>Bounded AI core plus Teams Digital Workers</h3>
+        <p>A <strong>strictly orchestrated, auditable AI core</strong> owns milestones, math, and approvals; <strong>reasoning Digital Workers</strong> join Teams to coordinate people and learn on the job.<sup>3</sup></p>
+      </section>
+    </div>
+
+    <aside class="sheet-actions" aria-label="12-week gated pilot">
+      <h3>Recommended path: 12-week gated pilot (EUR 200k cap, CFO sponsor)</h3>
+      <ul>
+        <li><strong>Weeks 1–4:</strong> Connect 2026 imports; pass ≥98% accuracy and ≥50% effort reduction.</li>
+        <li><strong>Weeks 5–8:</strong> Verify top suppliers; pass ≥10% exposure verified (break-even 4.4%).</li>
+        <li><strong>Weeks 9–12:</strong> Validate Opportunity Radar on real tenders; full build EUR 650k (+EUR 180k/yr ops).</li>
+      </ul>
+    </aside>
+
+    <p class="sheet-close">Verified evidence protects margin today; <em>the same foundation opens growth tomorrow.</em></p>
+
+    <footer class="sheet-notes">
+      <p><sup>1</sup> Reference run (2026-10-29, 6 synthetic imports, 40,400 t); Year-1 cost EUR 1.08m; savings settle Feb–Sep 2027. <sup>2</sup> *Synthetic pilot radar (4 deals); validated weeks 9–12, excluded from break-even. <sup>3</sup> Verified live on ch-d9e41e-api (ADRs 0001–0007).</p>
+    </footer>
+  </article>
+
+</section>
+
+</body>
+</html>

@@ -49,12 +49,22 @@ const NEXT = '#context [data-presentation="next"]', GUIDE_ACTION = '#presentatio
 test('opening, role-based demo, results, growth, architecture and close form one stable sequence', () => {
   const ids = PRESENTATION_SCENES.map(item => item.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual(ids.slice(0, 4), ['opening', 'economics', 'foundation', 'cast']);
-  assert.deepEqual(ids.slice(4, 13), ['arrive', 'gap', 'repair', 'customs', 'verified', 'draft', 'funding', 'sign', 'file']);
-  assert.deepEqual(ids.slice(13, 16), ['results', 'business-case', 'next-level']);
-  assert.deepEqual(ids.slice(16, 22), ['radar', 'scan', 'opportunities', 'offer', 'offer-approval', 'growth-result']);
-  assert.deepEqual(ids.slice(-14), ['mechanisms', 'history', 'ledger', 'extension', 'agent-runtime',
-    'paid-io', 'scaling', 'resilience', 'azure-data', 'azure', 'two-patterns', 'alternatives', 'options', 'decision']);
+  assert.deepEqual(ids.slice(0, 5), ['title', 'opening', 'axis-value', 'axis-work', 'cast']);
+  assert.deepEqual(ids.slice(5, 20), [
+    'arrive', 'gap',
+    'dw-01-intro', 'dw-01-video', 'dw-02-intro', 'dw-02-video', 'dw-03-intro', 'dw-03-video',
+    'repair', 'customs', 'verified', 'draft', 'funding', 'sign', 'file',
+  ]);
+  assert.deepEqual(ids.slice(20, 21), ['results']);
+  assert.deepEqual(ids.slice(21, 34), [
+    'radar', 'scan', 'opportunities',
+    'dw-04-intro', 'dw-04-video', 'dw-05-intro', 'dw-05-video', 'dw-06-intro', 'dw-06-video', 'dw-07-intro', 'dw-07-video',
+    'offer', 'offer-approval',
+  ]);
+  assert.deepEqual(ids.slice(-13), [
+    'two-patterns', 'mechanisms', 'ledger', 'agent-runtime', 'azure', 'azure-proof-infra', 'azure-proof-durable', 'hermes-arch', 'alternatives',
+    'business-case', 'summary-value', 'decision', 'closing',
+  ]);
   for (const item of PRESENTATION_SCENES) {
     assert.ok(Object.isFrozen(item));
     assert.ok(item.note && item.title);
@@ -65,12 +75,28 @@ test('opening, role-based demo, results, growth, architecture and close form one
       assert.match(html, /Synthetic pilot data/);
       assert.doesNotMatch(html, /presentation-notes|Presenter notes|assumptions and boundaries/);
       assert.doesNotMatch(html, /data-business=|data-action="(?:file|finance-review)"/);
+      if (item.kind === 'video') {
+        assert.match(html, /id="presentation-video"/);
+        assert.match(html, /src="\.\/video\/0[1-7]-[a-z-]+\.mp4"/);
+        assert.match(html, /data-video="toggle"/);
+        assert.match(html, /data-presentation="next"/);
+      }
     }
   }
   const roles = PRESENTATION_SCENES.filter(item => item.kind === 'live').map(item => item.role);
   assert.deepEqual([...new Set(roles)], ['operator', 'finance', 'declarant', 'commercial', 'finance'].filter((role, index, all) => all.indexOf(role) === index));
+  assert.match(renderPresentationScene(scene('title')), /Carbon Harbor.*Tomáš Kubica/s);
   assert.match(renderPresentationScene(scene('cast')), /Mariana Silva.*Sofia Costa.*Miguel Santos.*Inês Ferreira/s);
-  assert.match(renderPresentationScene(scene('economics')), /Figures from your brief/);
+  assert.doesNotMatch(renderPresentationScene(scene('cast')), /Reference run|Demo data:/);
+  assert.match(renderPresentationScene(scene('opening')), /EUR 40m \/ year exposure/);
+  assert.doesNotMatch(renderPresentationScene(scene('opening')), /Figures from your brief/);
+  assert.match(renderPresentationScene(scene('axis-value')), /EUR 4-6m \/ year target.*4\.4%/s);
+  assert.match(renderPresentationScene(scene('axis-work')), /Formal AI platform.*AI Digital Workers/s);
+  assert.doesNotMatch(renderPresentationScene(scene('axis-work')), /POST → 403|messy/i);
+  assert.match(renderPresentationScene(scene('dw-02-intro')), /@Barnacle.*Long-term memory.*Multi-channel reach/s);
+  assert.match(renderPresentationScene(scene('dw-04-intro')), /@Albatross.*Growth Autopilot/is);
+  assert.doesNotMatch(renderPresentationScene(scene('dw-02-intro')), /Press.*for full-screen/);
+  assert.match(renderPresentationScene(scene('closing')), /Evidence into control.*Tomáš Kubica/s);
   assert.doesNotMatch(renderPresentationScene(scene('opening')), /CEO|CFO|CTO/);
 });
 
@@ -173,7 +199,7 @@ test('live figures come from persisted read-back and stated assumptions', () => 
   assert.match(measured, /Measured in this session/);
   assert.match(measured, /−EUR 60<\/text>.*−40% in total.*−60% per verified euro/s);
   assert.match(measured, /What this run delivered\./);
-  assert.match(renderPresentationScene(scene('business-case'), business), /the reduction measured in this session/);
+  assert.match(renderPresentationScene(scene('business-case'), business), /session reduction/);
   const reference = renderPresentationScene(scene('results'));
   assert.match(reference, /What the reference run delivered\./);
   assert.match(reference, /Reference run, recorded 29 Oct 2026\. Not this session/);
@@ -183,12 +209,12 @@ test('live figures come from persisted read-back and stated assumptions', () => 
   assert.match(presentationValue(scene('customs'), business), /1 matched automatically, 1 after a reviewed decision: 2 of 2 reconciled/);
   assert.match(presentationValue(scene('arrive'), business), /Estimated manual entry saved.*time model/);
   assert.match(measured, /Time model, not a measurement/);
-  assert.match(renderPresentationScene(scene('business-case'), business), /Cash-positive in the first declaration cycle, if 20% of exposure is verified\..*Feb-Sep 2027/s);
+  assert.match(renderPresentationScene(scene('business-case'), business), /Cash-positive in the first declaration cycle, if 20% of exposure is verified\..*Feb[–-]Sep 2027/s);
   assert.doesNotMatch(renderPresentationScene(scene('business-case'), business), /[Pp]ayback/);
   assert.match(renderPresentationScene(scene('decision')), /Approve up to EUR 200k \(estimate\), proposed as the first tranche of the EUR 650k build\. Sponsor: CFO office\./);
-  assert.equal(ARCHITECTURE_TRADEOFFS.length, 5);
+  assert.equal(ARCHITECTURE_TRADEOFFS.length, 6);
   const altHtml = renderPresentationScene(scene('alternatives'));
-  for (const term of ['Azure SQL append-only Ledger', 'Microsoft Fabric', 'Foundry Agent Service', 'MCP / A2A', 'gpt-6-luna', 'OpenTelemetry']) {
+  for (const term of ['Azure SQL append-only Ledger', 'Microsoft Fabric', 'Foundry Agent Service', 'MCP / A2A', 'gpt-6-luna', 'OpenTelemetry', 'ACA Sandboxes']) {
     assert.ok(altHtml.includes(term), `alternatives slide must name ${term}`);
   }
 });
@@ -324,37 +350,26 @@ test('decision charts draw computed figures inside their canvas and label refere
   assert.match(higher, />\+EUR 219k</, 'A higher verified exposure is shown as higher, never as a saving.');
   const business = renderPresentationScene(scene('business-case'));
   assert.ok(business.indexOf('data-chart="bridge"') < business.indexOf('data-chart="break-even"'));
-  assert.match(business, /If a pilot gate fails, platform spending stops at EUR 200k, proposed as the first tranche of the EUR 650k build; supplier verification is decided separately\./);
-  assert.match(business, /Who earns it<\/strong><span>Verified supplier data earns the saving in any option:\s+EUR 4\.7m net of its programme in the first cycle\. The platform adds EUR 830k;\s+its case is effort \(EUR 210k a year, assumed, not cash\) and control, tested at the gates, and reuse, tested in weeks 9-12\./);
+  assert.match(business, /EUR 4\.9m gross · EUR 3\.8m net/);
+  assert.match(business, /EUR 650k build · EUR 200k pilot cap/);
+  assert.match(business, /EUR 6\.04m pipeline · EUR 880k margin\*/);
 });
 
-test('the demo intro lands the outcome early as a labelled reference run, never as live', () => {
+test('the demo intro introduces the four roles and two Teams autopilots cleanly', () => {
   const { business } = businessFixture();
   for (const html of [renderPresentationScene(scene('cast')), renderPresentationScene(scene('cast'), business)]) {
-    const hook = html.indexOf('data-reference="true"');
-    assert.ok(html.indexOf('presentation-goal') < hook && hook < html.indexOf('presentation-cast"'), 'Goal, then outcome, then the people.');
-    assert.match(html, /Reference run<\/strong><span><em>Recorded 29 Oct 2026, not live\.<\/em>/);
-    assert.match(html, /Same imports, rules and prices: <b>EUR 2\.78m<\/b> on default values vs <b>EUR 1\.26m<\/b> with 4 of 6 imports verified\./);
-    assert.match(html, /AI did not verify it and bought nothing/);
+    assert.match(html, /One year of CBAM, live\./);
+    assert.match(html, /Mariana Silva.*Sofia Costa.*Miguel Santos.*Inês Ferreira/s);
+    assert.match(html, /@Barnacle.*@Albatross/s);
+    assert.doesNotMatch(html, /data-reference="true"|Demo data:/);
   }
-  assert.match(scene('cast').note, /reference run recorded on 29 Oct 2026, not live.*Now we do it live\. Mariana starts/s);
 });
 
-test('options are compared at equal evidence quality and unevidenced claims are marked', () => {
-  assert.deepEqual(OPTIONS.columns, ['Manual + adviser', 'Off-the-shelf CBAM product', 'Own controlled platform']);
-  assert.match(OPTIONS.shared[1], /Same lever in all three.*drives the saving, not the tool/);
-  for (const [, ...cells] of OPTIONS.rows) assert.equal(cells.length, 3);
-  const vendor = OPTIONS.rows.map(([, , cell]) => cell);
-  assert.ok(vendor.every(([, basis]) => basis === 'validate'), 'Every off-the-shelf comparison is marked to validate.');
-  const validate = OPTIONS.rows.flatMap(([, ...cells]) => cells).filter(([, basis]) => basis === 'validate').length;
-  const html = renderPresentationScene(scene('options'));
-  assert.equal((html.match(/data-basis="validate"/g) ?? []).length, validate);
-  assert.match(html, /Recommended, gated/);
-  assert.match(html, /About 80% lower<small>time model<\/small>/);
-  assert.match(html, /EUR 650k build \+ EUR 180k a year; about 6 months<small>estimate<\/small>/);
-  assert.match(html, /Built; added value not yet proven<small>to validate<\/small>/);
-  assert.match(scene('options').note, /Off-the-shelf is the better choice if .*EUR 1\.19m/);
-  assert.match(scene('options').note, /drives the euro saving.*whichever option you choose/);
+test('business close summarizes defensible economics, dual-pattern AI, and de-risked path', () => {
+  const html = renderPresentationScene(scene('summary-value'));
+  assert.match(html, /Defensible economics.*Dual-pattern AI.*De-risked path/s);
+  assert.match(html, /4\.4% verified/);
+  assert.match(html, /EUR 200k gated pilot cap/);
 });
 
 test('the pilot ends in hard gates with a baseline, proposed threshold, owner, week and consequence', () => {
@@ -404,57 +419,57 @@ test('technical diagrams connect real responsibilities and describe benefits and
     assert.ok(graph.sources.length && graph.boundary);
     assert.match(renderPresentationScene(scene(id)), /data-architecture=/);
   }
-  assert.match(PRESENTATION_ARCHITECTURE.history.boundary, /One transaction/);
-  assert.match(PRESENTATION_ARCHITECTURE.ledger.boundary, /not signatures.*unlocked/);
-  assert.match(PRESENTATION_ARCHITECTURE.extension.boundary, /proposed, not deployed/);
-  assert.match(PRESENTATION_ARCHITECTURE.scaling.boundary, /still cost money/);
-  assert.match(PRESENTATION_ARCHITECTURE.resilience.boundary, /not multi-region/);
-  assert.match(PRESENTATION_ARCHITECTURE.azure.boundary, /API: 0-1.*Business: 0-1.*Execution: 0-2/);
   assert.match(PRESENTATION_ARCHITECTURE['two-patterns'].boundary, /Workers never write ledger state/);
+  assert.match(PRESENTATION_ARCHITECTURE.ledger.boundary, /not signatures.*unlocked/);
+  assert.match(PRESENTATION_ARCHITECTURE['agent-runtime'].boundary, /not exactly-once.*single-region/i);
+  assert.match(PRESENTATION_ARCHITECTURE.azure.boundary, /API: 0-1.*Business: 0-1.*Execution: 0-2/);
   const agent = PRESENTATION_ARCHITECTURE['agent-runtime'];
   assert.match(agent.nodes.find(node => node.id === 'runner').title, /Orchestration/);
-  assert.match(agent.boundary, /not exactly-once/);
   assert.ok(agent.edges.some(edge => edge.from === 'results' && edge.to === 'runner' && edge.dashed));
-  assert.ok(!PRESENTATION_ARCHITECTURE['paid-io'].edges.some(edge => edge.from === 'unknown'));
-  const rebuild = PRESENTATION_ARCHITECTURE.history.edges.filter(edge => edge.dashed);
+  assert.ok(!agent.edges.some(edge => edge.from === 'unknown'));
+  assert.match(agent.benefits.flat().join(' '), /known 429 retries/);
+  const rebuild = PRESENTATION_ARCHITECTURE.ledger.edges.filter(edge => edge.dashed);
   assert.equal(rebuild.length, 1);
   assert.equal(rebuild[0].from, 'events');
   assert.equal(rebuild[0].to, 'state');
   assert.match(rebuild[0].label, /rebuild only/);
-  assert.ok(PRESENTATION_ARCHITECTURE['azure-data'].edges.some(edge =>
-    edge.from === 'digests' && edge.to === 'audit' && edge.label === 'read prior'));
-  assert.match(PRESENTATION_ARCHITECTURE['paid-io'].benefits.flat().join(' '), /Known 429 rejection/);
-  assert.match(scene('azure').lead, /Dispatch view/);
-  assert.match(scene('ledger').note, /Observed.*37368/);
+  assert.match(scene('ledger').note, /37368/);
 });
 
 test('technical narrative leads with principles and keeps Azure products at the end', () => {
   const technical = PRESENTATION_SCENES.filter(item => item.technical);
-  assert.equal(technical.length, 12);
-  assert.deepEqual(technical.slice(-4).map(item => item.id), ['azure-data', 'azure', 'two-patterns', 'alternatives']);
+  assert.equal(technical.length, 9);
+  assert.deepEqual(technical.map(item => item.id), ['two-patterns', 'mechanisms', 'ledger', 'agent-runtime', 'azure', 'azure-proof-infra', 'azure-proof-durable', 'hermes-arch', 'alternatives']);
   for (const item of technical) {
     const graph = PRESENTATION_ARCHITECTURE[item.id];
     if (!graph) {
-      assert.equal(item.id, 'alternatives');
-      assert.equal(item.layout, 'table');
+      assert.ok(['alternatives', 'azure-proof-infra', 'azure-proof-durable'].includes(item.id));
+      assert.ok(['table', 'proof'].includes(item.layout));
       continue;
     }
     const visible = [item.section, item.title, item.lead, ...graph.nodes.map(node => node.title),
-      ...graph.edges.map(edge => edge.label), ...graph.benefits.flat(), graph.boundary,
+      ...graph.edges.map(edge => edge.label), ...(graph.hideBenefits ? [] : graph.benefits.flat()),
+      ...(graph.hideCaption ? [] : [graph.boundary]),
       ...(graph.groups ?? []).map(group => group.label)].join(' ');
-    assert.ok(visible.split(/\s+/).filter(Boolean).length <= 45, `${item.id} must stay a spacious speaker-led slide.`);
-    assert.ok(graph.nodes.length >= 3 && graph.nodes.length <= 5);
+    assert.ok(visible.split(/\s+/).filter(Boolean).length <= 64, `${item.id} must stay a spacious speaker-led slide.`);
+    assert.ok(graph.nodes.length >= 4 && graph.nodes.length <= 6);
     assert.ok(graph.nodes.every(node => graph.edges.some(edge => edge.from === node.id || edge.to === node.id)),
       `${item.id} has an unexplained disconnected component.`);
-    if (!item.id.startsWith('azure'))
+    if (!['azure', 'hermes-arch'].includes(item.id))
       assert.doesNotMatch(visible, /Azure|Foundry|Container Apps|Service Bus|Document Intelligence/);
   }
+  assert.doesNotMatch(renderPresentationScene(scene('two-patterns')), /Workers never write ledger state|architecture-benefits|messy/i);
+  assert.doesNotMatch(renderPresentationScene(scene('ledger')), /Hashes, not signatures/);
+  assert.doesNotMatch(renderPresentationScene(scene('agent-runtime')), /Not exactly-once/);
+  assert.match(renderPresentationScene(scene('azure-proof-infra')), /01-resources\.jpg.*02-scale-to-zero\.jpg.*03-ledger-audit\.jpg/s);
+  assert.match(renderPresentationScene(scene('azure-proof-durable')), /04-durable-orchestrations\.jpg.*05-durable-timeline\.jpg/s);
+  assert.match(renderPresentationScene(scene('hermes-arch')), /ACA Sandbox MicroVM.*Private MCP.*Sandbox.*Governed Learning PR/s);
   assert.match(scene('agent-runtime').note, /nondeterministic.*different from idempotency/i);
-  assert.match(scene('paid-io').note, /at-least-once.*unknown.*must not blindly/i);
-  assert.match(scene('ledger').note, /not personal signatures.*unlocked, not immutable WORM/i);
+  assert.match(scene('agent-runtime').note, /at-least-once.*OutcomeUnknown.*must not blindly/i);
+  assert.match(scene('agent-runtime').note, /not proof of uninterrupted/i);
+  assert.match(scene('ledger').note, /not personal signatures.*unlocked/i);
   assert.match(scene('azure').note, /do not deploy a Durable Functions Function App/i);
-  assert.match(scene('alternatives').note, /Fabric.*Foundry Agent Service.*MCP/s);
-  assert.match(scene('resilience').note, /not.*production availability guarantee|not proof of uninterrupted service/i);
+  assert.match(scene('alternatives').note, /Fabric.*Foundry Agent Service.*MCP.*ACA Sandboxes/s);
 });
 
 
@@ -671,7 +686,7 @@ test('navigation captures once, changes only scenes and restores the original wo
   });
   session.start(); session.start();
   assert.equal(captures, 1);
-  session.step(1); assert.equal(session.scene.id, 'economics');
+  session.step(1); assert.equal(session.scene.id, 'opening');
   session.go('gap'); session.step(1, true);
   assert.deepEqual([...session.skipped], ['gap']);
   session.step(-1); assert.equal(session.scene.id, 'gap');
@@ -684,8 +699,8 @@ test('navigation captures once, changes only scenes and restores the original wo
   assert.equal(session.active, false);
   session.start(); assert.equal(captures, 2);
   assert.equal(session.scene.id, 'gap', 'Re-entry preserves the narrative position.');
-  session.go('decision'); session.step(1);
-  assert.equal(session.scene.id, 'decision');
+  session.go('closing'); session.step(1);
+  assert.equal(session.scene.id, 'closing');
 });
 
 test('guide escapes backend text, offers explicit skips and a fresh start on the demo intro', () => {
@@ -706,9 +721,8 @@ test('guide escapes backend text, offers explicit skips and a fresh start on the
   assert.match(renderPresentationControls(cast, narrative, false, {}, { reset: true }), /data-presentation="reset"[^>]*>Start fresh demo/);
   assert.doesNotMatch(renderPresentationControls(cast, narrative, false, {}, {}), /data-presentation="reset"/);
   assert.doesNotMatch(renderPresentationControls({ scene: scene('arrive'), skipped: new Set() }, get('arrive'), false, {}, { reset: true }), /data-presentation="reset"/);
-  assert.match(renderPresentationScene(scene('cast'), business), /Demo data: 6 imports loaded, declaration Draft/);
-  business.snapshot.shipments = []; business.snapshot.declaration = null;
-  assert.match(renderPresentationScene(scene('cast'), business), /Demo data: empty, ready to start/);
+  assert.doesNotMatch(renderPresentationScene(scene('cast'), business), /Demo data:/);
+  assert.match(renderPresentationControls({ scene: scene('arrive'), skipped: new Set() }, get('arrive'), false, {}, { walkthrough: true, hasBackend: true }), /Mode: Walkthrough/);
   business.dialogKind = 'reset';
   assert.equal(get('arrive').target, '#detail [data-business="demo-reset-confirm"]');
 });

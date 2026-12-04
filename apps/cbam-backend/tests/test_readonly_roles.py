@@ -88,3 +88,46 @@ def test_growth_reader_allows_only_growth_reads_and_forbids_mutations_and_compli
         resp = client.post(path, json=body, headers=headers)
         assert resp.status_code == 403, f"Expected 403 on POST {path}, got {resp.status_code}"
         assert resp.json()["code"] == "FORBIDDEN"
+
+
+def test_reviewer_passcode_allows_readonly_review_and_forbids_all_mutations(tmp_path):
+    from dataclasses import replace
+
+    harness = Harness(tmp_path)
+    harness.ingest(fixture(0))
+
+    # Disabled when REVIEWER_PASSCODE is empty.
+    disabled = TestClient(create_app(harness.config, harness.store, harness.documents))
+    assert disabled.get("/api/config").json()["reviewerEnabled"] is False
+    assert disabled.post("/api/reviewer-session", json={"passcode": "anything"}).status_code == 403
+
+    # Enabled with configured passcode.
+    cfg = replace(harness.config, reviewer_passcode="EvalSecret123")
+    client = TestClient(create_app(cfg, harness.store, harness.documents))
+    assert client.get("/api/config").json()["reviewerEnabled"] is True
+    assert client.post("/api/reviewer-session", json={"passcode": "wrong"}).status_code == 401
+
+    login = client.post("/api/reviewer-session", json={"passcode": "EvalSecret123"})
+    assert login.status_code == 200
+    headers = {"Authorization": f"Bearer {login.json()['token']}"}
+
+    me = client.get("/api/me", headers=headers)
+    assert me.status_code == 200
+    assert me.json()["id"] == "evaluator-readonly"
+
+    # Full read-only visibility across compliance and growth snapshots.
+    assert client.get("/api/portfolio?importer=importer-a", headers=headers).status_code == 200
+    assert client.get("/api/growth?importer=importer-a", headers=headers).status_code == 200
+    assert client.get("/api/commercial?importer=importer-a", headers=headers).status_code == 200
+    assert client.get("/api/shipments/SHP-026/source-lines?importer=importer-a", headers=headers).status_code == 200
+
+    # Hard write boundary: every POST mutation returns 403 FORBIDDEN.
+    for path, body in (
+        ("/api/shipments?importer=importer-a", fixture(1)["shipment"]),
+        ("/api/declaration/prepare?importer=importer-a", {}),
+        ("/api/growth/seed?importer=importer-a", {}),
+        ("/api/demo/reset?importer=importer-a", {"epoch": 0}),
+    ):
+        resp = client.post(path, json=body, headers=headers)
+        assert resp.status_code == 403, f"Expected 403 on POST {path}, got {resp.status_code}"
+        assert resp.json()["code"] == "FORBIDDEN"

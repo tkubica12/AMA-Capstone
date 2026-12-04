@@ -9,6 +9,7 @@ import { MiniatureViews } from './miniatures.mjs';
 import terrainDetailSource from './terrain-detail.json' with { type: 'json' };
 import { Business } from './business.mjs';
 import { PresentationSession, presentationReport, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop, slideScale } from './presentation.mjs';
+import { walkthroughBusiness } from './presentation-walkthrough.mjs';
 import { evidenceStacks, EVIDENCE_SCENES, EVIDENCE_LABELS, STACK } from './story-data.mjs';
 
 // Optional illustrative terrain detail; the atlas keeps its legacy surface if it is unavailable.
@@ -46,7 +47,7 @@ const shortNames = {
 const inputLog = [], intents = [];
 const renderedMarkup = new WeakMap();
 let state, scene, scenarios, world, miniatures, savedWork = null, savedStory = null, notificationTimer, disposed = false;
-let business, presentation, presentationTarget, presentationMotionPaused = false, lastPresentationTarget = null, lastPresentationElement = null, restartGuide = false;
+let business, presentation, presentationTarget, presentationMotionPaused = false, presentationWalkthrough = true, lastPresentationTarget = null, lastPresentationElement = null, restartGuide = false;
 let evidence = [], spatialCallbacks;
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const storyDesktop = matchMedia('(min-width:1200px)');
@@ -176,7 +177,7 @@ function placeStoryTags(tags) {
 }
 function markPresentationTarget() {
   clearPresentationTarget();
-  if (!presentation?.active || presentation.scene.kind !== 'live') { lastPresentationTarget = null; return; }
+  if (!presentation?.active || presentation.scene.kind !== 'live' || presentationWalkthrough && business?.snapshot) { lastPresentationTarget = null; return; }
   const selector = presentationResult().target;
   const element = selector && $(selector);
   if (!element || element.disabled || !element.getClientRects().length) return;
@@ -197,7 +198,77 @@ function openWorkspace(workspace) {
     emit('workspace.open', { workspaceId: workspace }); render();
   } else throw new Error(`No configured view for workspace ${workspace}`);
 }
+function formatVideoTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+function stopPresentationVideo() {
+  const video = $('#presentation-video');
+  if (video) { try { video.pause(); } catch {} }
+  const story = $('#story');
+  if (story) delete story.dataset.videoScene;
+}
+function videoControl(name) {
+  const video = $('#presentation-video');
+  if (name === 'fullscreen') {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+    return;
+  }
+  if (!video) return;
+  if (name === 'toggle') {
+    if (video.ended) { video.currentTime = 0; video.play().catch(() => {}); }
+    else if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  } else if (name === 'replay') {
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  }
+}
+function mountPresentationVideo() {
+  const video = $('#presentation-video');
+  if (!video) return;
+  const fill = $('[data-video-fill]'), scrub = $('[data-video-scrub]'), timeEl = $('[data-video-time]');
+  const toggleBtn = $('[data-video="toggle"]'), endedEl = $('[data-video-ended]'), errorEl = $('[data-video-error]');
+  const update = () => {
+    const dur = video.duration || 0, cur = video.currentTime || 0;
+    if (timeEl) timeEl.textContent = `${formatVideoTime(cur)} / ${formatVideoTime(dur)}`;
+    if (fill) fill.style.width = dur > 0 ? `${Math.min(100, (cur / dur) * 100)}%` : '0%';
+  };
+  video.addEventListener('loadedmetadata', update);
+  video.addEventListener('timeupdate', update);
+  video.addEventListener('play', () => { if (toggleBtn) toggleBtn.textContent = 'Pause'; if (endedEl) endedEl.hidden = true; });
+  video.addEventListener('pause', () => { if (toggleBtn) toggleBtn.textContent = 'Play'; });
+  video.addEventListener('ended', () => { if (toggleBtn) toggleBtn.textContent = 'Replay'; if (endedEl) endedEl.hidden = false; });
+  video.addEventListener('error', () => { if (errorEl) errorEl.hidden = false; });
+  video.addEventListener('click', () => videoControl('toggle'));
+  if (scrub) {
+    scrub.addEventListener('click', event => {
+      const rect = scrub.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      if (Number.isFinite(video.duration)) video.currentTime = ratio * video.duration;
+    });
+  }
+  video.play().catch(() => {});
+}
+function closeProofLightbox() {
+  const box = document.getElementById('proof-lightbox');
+  if (!box) return false;
+  box.remove();
+  return true;
+}
+function openProofLightbox(src, title) {
+  closeProofLightbox();
+  const box = document.createElement('div');
+  box.id = 'proof-lightbox';
+  box.className = 'proof-lightbox';
+  box.innerHTML = `<img src="${escape(src)}" alt="${escape(title)}"><p>${escape(title)}</p><small>Click anywhere or press Esc to close</small>`;
+  box.addEventListener('click', closeProofLightbox);
+  document.body.appendChild(box);
+}
 function showPresentationScene(step) {
+  closeProofLightbox();
   if (business?.feedback && business.feedback.kind !== 'error') business.feedback = null;
   const selected = step.shipment ?? business?.selected;
   if (step.kind === 'live') {
@@ -225,6 +296,9 @@ function presentationAction(name) {
     case 'return': presentation.go(presentation.scene.id); break;
     case 'exit': presentation.exit(); break;
     case 'reset': business?.command('demo-reset').catch(error => business.fail(error, true)); break;
+    case 'walkthrough':
+      presentationWalkthrough = !presentationWalkthrough;
+      render(); break;
     case 'motion':
       presentationMotionPaused = !presentationMotionPaused;
       world.pause(); render(); break;
@@ -246,26 +320,31 @@ function render({ resetTime = false } = {}) {
   const focusRegion = focused?.closest('[id]')?.id;
   const focusAttributes = focused?.matches('button') ? focused.getAttributeNames().filter(name => name.startsWith('data-')).map(name => [name, focused.getAttribute(name)]) : [];
   const presenting = Boolean(presentation?.active), live = presenting && presentation.scene.kind === 'live';
+  const videoMode = presenting && presentation.scene.kind === 'video';
+  const walkthrough = live && presentationWalkthrough && Boolean(business?.snapshot);
+  const viewBusiness = walkthrough ? walkthroughBusiness(presentation.scene, business) : business;
   if (business) business.guided = live;
   if (restartGuide && presenting && !business?.busy) {
     restartGuide = false; presentation.skipped.clear(); lastPresentationTarget = null;
     if (presentation.scene.id !== 'cast') { presentation.go('cast'); return; }
   }
-  const result = presenting ? presentationResult() : null;
+  const result = presenting ? (walkthrough ? { status: 'recorded', label: 'Walkthrough', text: 'Guided walkthrough step.', target: null } : presentationResult()) : null;
   const scenario = scenarios.find(item => item.id === state.viewId), spatial = presenting || (business && state.mode === 'work' && state.workspace === 'Trade' ? false : spatialFor(scenario));
   const backdrop = presenting && world.available ? presentationBackdrop(presentation.scene, scene, id => world.portViewAnchor(id)) : null;
   world.setPresentationFlight?.(backdrop);
-  const growthMap = state.workspace === 'Growth' && (!presenting || live) || presenting && ['next-level', 'growth-result'].includes(presentation.scene.id);
-  const growthOverlay = growthMap ? business?.growth?.overlay() ?? null : null;
+  const growthMap = state.workspace === 'Growth' && (!presenting || live);
+  const growthOverlay = growthMap ? viewBusiness?.growth?.overlay() ?? null : null;
   world.setGrowthOverlay?.(growthOverlay);
   // Evidence stacks read the persisted portfolio only; the last persisted value is held while an import recalculates.
-  evidence = evidenceStacks(business?.snapshot, evidence);
+  evidence = evidenceStacks(viewBusiness?.snapshot, evidence);
   const evidenceMap = presenting && EVIDENCE_SCENES.includes(presentation.scene.id) && evidence.length > 0;
   world.setEvidenceStacks?.(evidenceMap ? evidence : null, { replay: evidenceMap && presentation.scene.id === 'results' ? 'results' : null });
   document.body.classList.toggle('story-mode', state.mode === 'story');
   document.body.classList.toggle('presentation-mode', presenting && !live);
+  document.body.classList.toggle('presentation-video', videoMode);
+  document.body.classList.toggle('presentation-walkthrough', walkthrough);
   document.body.classList.toggle('guided-live', live);
-  document.body.classList.toggle('presentation-unavailable', live && result.status === 'unavailable');
+  document.body.classList.toggle('presentation-unavailable', live && !walkthrough && result.status === 'unavailable');
   document.body.classList.toggle('presentation-technical', presenting && Boolean(presentation.scene.technical));
   document.body.classList.toggle('precise', !spatial);
   main.classList.toggle('focus', state.focus);
@@ -280,26 +359,40 @@ function render({ resetTime = false } = {}) {
   $('#story-spatial-context').hidden = $('#story-link-leader').hidden = presenting || state.mode !== 'story' || state.chapter !== 'evidence' || !world.available;
   markup('#navigation', WORKSPACES.map((workspace, index) => `<button data-workspace="${workspace}" aria-pressed="${state.workspace === workspace}"><span class="glyph" aria-hidden="true">${icons[index] ?? '+'}</span>${workspace}</button>`).join('') +
     `<button class="secondary" data-action="settings"><span class="glyph" aria-hidden="true">+</span>Settings</button><button data-action="help"><span class="glyph" aria-hidden="true">?</span>Help</button>`);
-  markup('#register', business?.register(state) ?? renderRegister(scene, state));
-  markup('#inspector', business?.inspector(state) ?? renderInspector(scene, state));
+  markup('#register', viewBusiness?.register(state) ?? renderRegister(scene, state));
+  markup('#inspector', viewBusiness?.inspector(state) ?? renderInspector(scene, state));
   $('#inspector').dataset.entityId = state.selectedId ?? '';
-  markup('#workspace', live && result.status === 'unavailable'
+  markup('#workspace', live && !walkthrough && result.status === 'unavailable'
     ? `<section class="presentation-guide-unavailable"><div class="eyebrow">Not demonstrated / no fallback result</div><h1>${escape(result.label)}</h1><p>${escape(result.text)}</p><p class="qualifier">Use the normal account control or explicitly skip this scene. Navigation does not seed data, run a model or approve anything.</p></section>`
-    : business?.workspace(state) ?? (['Commercial', 'Growth'].includes(state.workspace)
+    : viewBusiness?.workspace(state) ?? (['Commercial', 'Growth'].includes(state.workspace)
       ? `<section class="card"><h1>${state.workspace} backend unavailable</h1><p>Connect the Python backend to inspect actual signals, offers and investigations. No result is supplied by the view-only framework.</p></section>`
       : renderWorkspace(scene, state, scenario)));
   markup('#layers', ['trade', 'evidence', 'finance'].map(layer => `<button data-layer="${layer}" aria-pressed="${state.layer === layer}">${layer[0].toUpperCase() + layer.slice(1)}</button>`).join(''));
   markup('#context', presenting ? renderPresentationControls(presentation, result, Boolean(business?.busy || business?.commercial?.busy),
-    { available: world.available, reduced: state.reducedMotion, paused: presentationMotionPaused }, { reset: Boolean(business?.principal) })
+    { available: world.available, reduced: state.reducedMotion, paused: presentationMotionPaused }, { reset: Boolean(business?.principal), walkthrough: presentationWalkthrough, hasBackend: Boolean(business?.snapshot) })
     : business?.context(state) ?? renderContext(scene, state, spatial));
   $('#presentation-guide').hidden = !live;
-  markup('#presentation-guide', live ? renderPresentationGuide(presentation.scene, result, business) : '');
+  markup('#presentation-guide', live ? renderPresentationGuide(presentation.scene, result, viewBusiness) : '');
   const connectedAccount = business && state.mode === 'work';
   markup('[data-action="account"]', connectedAccount ? business.accountButton() : 'Demo account');
-  $('[data-action="account"]').classList.toggle('account-trigger', Boolean(connectedAccount && business.config?.mode === 'local' && business.principal));
+  $('[data-action="account"]').classList.toggle('account-trigger', Boolean(connectedAccount && (business.config?.mode === 'local' || business.isReviewer?.()) && business.principal));
   business?.renderAccount();
-  if (state.mode === 'story') markup('#story', presenting ? renderPresentationScene(presentation.scene, business) : renderStory(state));
-  else if (presenting) markup('#story', '');
+  if (state.mode === 'story') {
+    if (videoMode) {
+      if ($('#story').dataset.videoScene !== presentation.scene.id) {
+        stopPresentationVideo();
+        markup('#story', renderPresentationScene(presentation.scene, business));
+        $('#story').dataset.videoScene = presentation.scene.id;
+        mountPresentationVideo();
+      }
+    } else {
+      stopPresentationVideo();
+      markup('#story', presenting ? renderPresentationScene(presentation.scene, business) : renderStory(state));
+    }
+  } else {
+    stopPresentationVideo();
+    if (presenting) markup('#story', '');
+  }
   markup('#story-spatial-context', presenting ? '' : renderStoryInstallation(scene, state));
   const storyCanvas = $('#story-spatial-context canvas');
   const harbor = !presenting && state.mode === 'story' && state.chapter === 'evidence' && storyDesktop.matches && world.available && Boolean(storyCanvas);
@@ -315,9 +408,9 @@ function render({ resetTime = false } = {}) {
   $('[data-action=focus]').textContent = state.focus ? 'Restore panels' : 'Expand atlas';
   $('[data-action=focus]').setAttribute('aria-pressed', state.focus);
   $('[data-action=motion]').setAttribute('aria-pressed', state.reducedMotion);
-  world.setVisible(spatial && !harbor);
+  world.setVisible(spatial && !harbor && !videoMode);
   world.setContext(state);
-  if (spatial && !harbor) world.resize();
+  if (spatial && !harbor && !videoMode) world.resize();
   miniatures?.sync(app, state.reducedMotion, state.mode === 'story' ? state.paused : null);
   if (focusRegion && focusAttributes.length && !focused.isConnected) {
     const replacement = [...document.getElementById(focusRegion).querySelectorAll('button')].find(button => focusAttributes.every(([name, value]) => button.getAttribute(name) === value));
@@ -631,7 +724,9 @@ async function start() {
     const start = performance.now();
     try {
       if (element.matches('a.brand')) { event.preventDefault(); if (presentation.active) presentation.exit(); applyView('world-approved-overview'); }
+      else if (element.dataset.proofZoom) openProofLightbox(element.dataset.proofZoom, element.dataset.proofTitle ?? '');
       else if (element.dataset.presentation) presentationAction(element.dataset.presentation);
+      else if (element.dataset.video) videoControl(element.dataset.video);
       else if (element.dataset.searchSelect) {
         dialog.close(); applyView('world-approved-overview'); select(element.dataset.searchSelect);
       }
@@ -666,13 +761,20 @@ async function start() {
   listen(document, 'keydown', event => {
     if (presentation.active) {
       if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input,select,textarea,[contenteditable="true"]')) return;
-      const direction = event.key === 'PageDown' || presentation.scene.kind !== 'live' && event.key === 'ArrowRight' ? 1
-        : event.key === 'PageUp' || presentation.scene.kind !== 'live' && event.key === 'ArrowLeft' ? -1 : null;
+      if (event.key === 'Escape' && closeProofLightbox()) { event.preventDefault(); return; }
+      if (presentation.scene.kind === 'video') {
+        if (event.code === 'Space') { event.preventDefault(); videoControl('toggle'); return; }
+        if (event.key === 'r' || event.key === 'R') { event.preventDefault(); videoControl('replay'); return; }
+        if (event.key === 'f' || event.key === 'F') { event.preventDefault(); videoControl('fullscreen'); return; }
+      }
+      const walkthroughLive = presentation.scene.kind === 'live' && presentationWalkthrough && Boolean(business?.snapshot);
+      const direction = event.key === 'PageDown' || (presentation.scene.kind !== 'live' || walkthroughLive) && event.key === 'ArrowRight' ? 1
+        : event.key === 'PageUp' || (presentation.scene.kind !== 'live' || walkthroughLive) && event.key === 'ArrowLeft' ? -1 : null;
       if (event.key !== 'Escape' && direction === null) return;
       event.preventDefault();
       try {
         if (event.key === 'Escape') presentation.exit();
-        else if (direction === 1 && ['unavailable', 'attention', 'pending', 'handoff'].includes(presentationResult().status)) {
+        else if (direction === 1 && !walkthroughLive && ['unavailable', 'attention', 'pending', 'handoff'].includes(presentationResult().status)) {
           announce('This live step is not demonstrated. Use the explicit Skip live step control to continue without claiming success.');
         } else presentation.step(direction);
       } catch (error) { announce(`Presentation navigation failed: ${error.message}`); }

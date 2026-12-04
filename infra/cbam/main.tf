@@ -275,9 +275,44 @@ resource "azapi_resource" "foundry_project" {
   parent_id = azurerm_cognitive_account.foundry.id
   location  = var.location
   identity { type = "SystemAssigned" }
-  body       = { properties = { displayName = "Carbon Harbor", description = "Bounded extraction and grounded explanation; synthetic pilot." } }
-  tags       = local.tags
-  depends_on = [azurerm_cognitive_deployment.extraction]
+  body                   = { properties = { displayName = "Carbon Harbor", description = "Bounded extraction and grounded explanation; synthetic pilot." } }
+  response_export_values = ["identity.principalId"]
+  tags                   = local.tags
+  depends_on             = [azurerm_cognitive_deployment.extraction]
+}
+resource "azapi_resource" "foundry_appinsights_connection" {
+  type                      = "Microsoft.CognitiveServices/accounts/projects/connections@2025-06-01"
+  name                      = "${local.name}-appinsights"
+  parent_id                 = azapi_resource.foundry_project.id
+  schema_validation_enabled = false
+  body = {
+    properties = {
+      category  = "AppInsights"
+      target    = azurerm_application_insights.pilot.id
+      authType  = "ProjectManagedIdentity"
+      isDefault = true
+      metadata = {
+        ApiType                             = "Azure"
+        ResourceId                          = azurerm_application_insights.pilot.id
+        ApplicationInsightsConnectionString = azurerm_application_insights.pilot.connection_string
+      }
+    }
+  }
+}
+resource "azurerm_role_assignment" "foundry_telemetry_publisher" {
+  scope                = azurerm_application_insights.pilot.id
+  role_definition_name = "Monitoring Metrics Publisher"
+  principal_id         = azapi_resource.foundry_project.output.identity.principalId
+}
+resource "azurerm_role_assignment" "foundry_telemetry_reader" {
+  scope                = azurerm_application_insights.pilot.id
+  role_definition_name = "Reader"
+  principal_id         = azapi_resource.foundry_project.output.identity.principalId
+}
+resource "azurerm_role_assignment" "foundry_logs_reader" {
+  scope                = azurerm_log_analytics_workspace.pilot.id
+  role_definition_name = "Log Analytics Reader"
+  principal_id         = azapi_resource.foundry_project.output.identity.principalId
 }
 resource "azurerm_cognitive_deployment" "extraction" {
   name                   = "evidence"

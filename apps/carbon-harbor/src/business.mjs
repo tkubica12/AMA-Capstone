@@ -59,7 +59,15 @@ export class Business {
       if (!control || control.disabled) return;
       this.command(control.dataset.business, control.dataset.businessId).catch(error => this.fail(error, true));
     };
+    this.onSubmit = event => {
+      const form = event.target.closest('[data-reviewer-form]');
+      if (!form) return;
+      event.preventDefault();
+      const input = form.querySelector('#reviewer-passcode');
+      this.reviewerLogin(input?.value ?? '').catch(error => this.fail(error, false));
+    };
   }
+  isReviewer() { return this.principal?.id === 'evaluator-readonly'; }
   async request(route, value = undefined, raw = false, token = this.token) {
     const response = await fetch(`/api${route}${route.includes('?') ? '&' : '?'}importer=${this.importer}`, {
       method: value === undefined ? 'GET' : 'POST',
@@ -125,17 +133,69 @@ export class Business {
         sessionStorage.removeItem('cbam-pkce'); history.replaceState(null, '', '/');
       } else {
         const stored = JSON.parse(sessionStorage.getItem('cbam-session') ?? 'null');
-        if (stored?.clientId === this.config.clientId) this.token = stored.token;
+        if (stored?.clientId === this.config.clientId) {
+          this.token = stored.token;
+          if (stored.role) this.role = stored.role;
+        }
       }
-      if (this.token) { this.principal = await this.request('/me'); await this.refresh(); }
+      if (this.token) {
+        try {
+          this.principal = await this.request('/me');
+          if (this.isReviewer() && !this.role) this.role = 'operator';
+          await this.refresh();
+        } catch {
+          this.token = null; this.principal = null; this.role = null;
+          sessionStorage.removeItem('cbam-session');
+        }
+      }
     }
     document.getElementById('app').addEventListener('click', this.onClick);
+    document.getElementById('app').addEventListener('submit', this.onSubmit);
     document.getElementById('app').addEventListener('input', this.commercial.onInput);
     this.loadManifest();
     this.timer = setInterval(() => { if (this.token && !this.busy) this.refresh().catch(error => this.fail(error)); }, 2000);
     this.render();
+    if (this.config.mode === 'azure' && !this.token && this.config.reviewerEnabled) this.showAccount();
   }
-  dispose() { clearInterval(this.timer); document.getElementById('app').removeEventListener('click', this.onClick); document.getElementById('app').removeEventListener('input', this.commercial.onInput); }
+  dispose() {
+    clearInterval(this.timer);
+    document.getElementById('app').removeEventListener('click', this.onClick);
+    document.getElementById('app').removeEventListener('submit', this.onSubmit);
+    document.getElementById('app').removeEventListener('input', this.commercial.onInput);
+  }
+  async reviewerLogin(passcode) {
+    if (!passcode?.trim()) { this.error = 'Enter the evaluator passcode.'; this.render(); return; }
+    this.busy = true; this.error = null; this.render();
+    try {
+      const result = await this.request('/reviewer-session', { passcode: passcode.trim(), importer: this.importer }, false, null);
+      const principal = await this.request('/me', undefined, false, result.token);
+      const [snapshot, commercial, growth] = await Promise.all([
+        this.request('/portfolio', undefined, false, result.token),
+        this.commercial.read(result.token),
+        this.growthRead(result.token),
+      ]);
+      this.refreshGeneration++;
+      this.token = result.token; this.principal = principal; this.role = 'operator';
+      this.commercial.snapshot = commercial; this.growth.snapshot = growth;
+      sessionStorage.setItem('cbam-session', JSON.stringify({ token: this.token, clientId: this.config.clientId, role: this.role }));
+      this.dialogKind = null;
+      document.getElementById('detail')?.close();
+      this.applySnapshot(snapshot);
+    } catch (error) {
+      this.error = error.message;
+      this.render();
+      throw error;
+    } finally {
+      this.busy = false;
+      this.render();
+    }
+  }
+  logout() {
+    this.token = null; this.principal = null; this.role = null; this.snapshot = null; this.identity = null;
+    this.commercial.snapshot = null; this.growth.snapshot = null; this.error = null;
+    sessionStorage.removeItem('cbam-session');
+    this.render();
+  }
   async localRole(role) {
     if (this.config?.mode !== 'local') throw new Error('Demo people are available only in local mode. Entra permissions cannot be selected.');
     if (!demoPeople.some(person => person.role === role)) throw new Error('Unknown demo person. Choose Operations, Finance, Declarant or Commercial.');
@@ -186,10 +246,42 @@ export class Business {
     this.detail('Imports', items.map(item => `<p>${button(escape(`${item.shipment.id} / ${item.shipment.supplier}`), 'select', item.shipment.id)}</p>`).join('') || '<p>No matching import.</p>');
   }
   accountButton() {
-    const person = this.config?.mode === 'local' && this.principal && demoPeople.find(person => person.role === this.role);
-    return person ? `${avatar(person)}<span class="account-person"><strong>${person.name}</strong><small>${person.title} / Demo</small></span><span class="account-chevron" aria-hidden="true"></span>` : 'Pilot account';
+    const canSwitch = this.config?.mode === 'local' || this.isReviewer();
+    const person = canSwitch && this.principal && demoPeople.find(person => person.role === (this.role ?? 'operator'));
+    if (person) {
+      const suffix = this.isReviewer() ? 'Read-only' : 'Demo';
+      return `${avatar(person)}<span class="account-person"><strong>${person.name}</strong><small>${person.title} / ${suffix}</small></span><span class="account-chevron" aria-hidden="true"></span>`;
+    }
+    return 'Pilot account';
   }
   accountPanel() {
+    if (this.config?.mode !== 'local' && !this.token) {
+      return `<div class="reviewer-access">
+        <div class="reviewer-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 15 24 26 4 15Z M4 24 24 35 44 24 M4 33 24 44 44 33"/></svg><div><strong>CARBON HARBOR</strong><span>Evidence into control</span></div></div>
+        ${this.config?.reviewerEnabled ? `<form class="reviewer-form" data-reviewer-form>
+          <label for="reviewer-passcode">Evaluator Read-Only Passcode</label>
+          <p class="qualifier">Inspect the live Azure 3D atlas, workspaces, persona views, and Present mode. All writes stay server-blocked.</p>
+          <div class="reviewer-row">
+            <input id="reviewer-passcode" type="password" placeholder="Enter evaluator passcode" autocomplete="current-password" required${this.busy ? ' disabled' : ''}>
+            <button type="submit" class="primary"${this.busy ? ' disabled' : ''}>${this.busy ? 'Checking...' : 'Enter Review'}</button>
+          </div>
+          ${this.error ? `<p role="alert" class="notice">${escape(this.error)}</p>` : ''}
+        </form><div class="reviewer-divider"><span>or</span></div>` : ''}
+        <div class="reviewer-entra">
+          <p class="qualifier">Full operator &amp; approval access requires Microsoft Entra ID in the pilot tenant.</p>
+          <div class="inspector-actions">${button('Sign in with Entra ID', 'login', '', this.busy)}</div>
+        </div>
+      </div>`;
+    }
+    if (this.isReviewer()) {
+      const person = demoPeople.find(candidate => candidate.role === (this.role ?? 'operator'));
+      return `<p class="reviewer-badge"><strong>Evaluator Read-Only Mode</strong> — Server enforces HTTP 403 on all write requests. Switch perspective below to inspect each role.</p>
+        <div class="demo-people" role="group" aria-label="Choose a persona perspective">${demoPeople.map(candidate => {
+          const active = candidate === person;
+          return `<button class="demo-person" data-business="role-${candidate.role}" aria-pressed="${active}"${this.busy ? ' disabled' : ''}>${avatar(candidate)}<span class="demo-person-copy"><strong>${candidate.name}</strong><span class="demo-person-title">${candidate.title}</span><span class="demo-person-permissions">${candidate.permissions}</span></span><span class="demo-person-state">${active ? 'Viewing' : 'Preview role'}</span></button>`;
+        }).join('')}</div>
+        <div class="inspector-actions">${button('Sign in with Entra ID', 'login', '', this.busy)}${button('Sign out', 'logout', '', this.busy)}</div>`;
+    }
     if (this.config?.mode !== 'local') return `<p class="qualifier">Entra ID determines your identity and assigned permissions. Demo people are unavailable in Azure.</p>${this.controls()}`;
     const person = this.principal && demoPeople.find(person => person.role === this.role);
     const changing = demoPeople.find(person => person.role === this.switchingRole);
@@ -209,8 +301,10 @@ export class Business {
   }
   showAccount() {
     this.dialogKind = 'account';
-    this.detail(this.config?.mode === 'local' ? 'Demo people and permissions' : 'Pilot authentication and roles',
-      `<div id="business-account">${this.accountPanel()}</div>`);
+    const heading = this.config?.mode === 'local' ? 'Demo people and permissions'
+      : this.isReviewer() ? 'Evaluator read-only review'
+      : this.token ? 'Pilot authentication and roles' : 'Carbon Harbor — Access';
+    this.detail(heading, `<div id="business-account">${this.accountPanel()}</div>`);
   }
   renderAccount() {
     const panel = document.getElementById('business-account');
@@ -371,6 +465,9 @@ export class Business {
   }
   workspace(state) {
     if (state.mode === 'story') return null;
+    if (this.config?.mode === 'azure' && !this.token) {
+      return `<section class="card reviewer-gate"><h2>Sign in to explore Carbon Harbor</h2><p class="qualifier">Use the evaluator read-only passcode or Microsoft Entra ID to inspect the live Azure 3D atlas, compliance ledger, Opportunity Radar, and Present mode.</p><div class="inspector-actions">${button('Open sign-in', 'account', '', this.busy, 'primary')}<button data-action="story">Open Present mode</button></div></section>`;
+    }
     if (state.workspace === 'Commercial') return this.commercial.panel();
     if (state.workspace === 'Growth') return this.growth.panel();
     const snapshot = this.snapshot, item = this.item(state), insights = snapshot?.insights;
@@ -405,9 +502,17 @@ export class Business {
       if (action.startsWith('growth-')) return await this.growth.command(action.slice(7), id);
       if (action === 'select') { this.selected = id; document.getElementById('detail').close(); this.select(id); return; }
       if (action === 'login') return await this.login();
+      if (action === 'logout') { this.logout(); document.getElementById('detail')?.close(); return; }
       if (action === 'account') return this.showAccount();
       if (action.startsWith('role-')) {
         const role = action.slice(5), person = demoPeople.find(person => person.role === role);
+        if (this.isReviewer() && person) {
+          this.role = role;
+          sessionStorage.setItem('cbam-session', JSON.stringify({ token: this.token, clientId: this.config.clientId, role }));
+          document.getElementById('detail')?.close();
+          this.render();
+          return;
+        }
         if (this.config?.mode !== 'local' || !person) throw new Error('Choose a known local demo person. Entra permissions cannot be selected.');
         this.switchingRole = role; this.render();
         await this.localRole(role);

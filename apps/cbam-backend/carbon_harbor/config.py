@@ -32,6 +32,7 @@ class Config:
     max_paid_calls: int = 500
     appinsights_connection_string: str = ""
     otlp_endpoint: str = ""
+    reviewer_passcode: str = ""
     public: Path = Path("public")
     port: int = 8080
 
@@ -59,6 +60,7 @@ class Config:
             max_paid_calls=int(os.getenv("CBAM_MAX_PAID_CALLS", "500")),
             appinsights_connection_string=os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING", ""),
             otlp_endpoint=os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", ""),
+            reviewer_passcode=os.getenv("REVIEWER_PASSCODE", "").strip(),
             public=Path(os.getenv("CBAM_PUBLIC", "public")),
             port=int(os.getenv("PORT", "8080")),
         )

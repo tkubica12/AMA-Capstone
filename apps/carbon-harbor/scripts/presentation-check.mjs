@@ -25,7 +25,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   await page.locator('#header [data-action="story"]').click();
   assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'opening');
   await page.keyboard.press('ArrowRight');
-  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'economics');
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'axis-value');
   await page.keyboard.press('ArrowLeft');
   assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'opening');
   assert.equal(await page.locator('[data-presentation-picker] option').count(), PRESENTATION_SCENES.length);
@@ -131,8 +131,8 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
         assert.match(await page.locator('#presentation-guide').innerText(), /Hand over|Load the eight|Prepare and submit|Complete the opportunity scan|Start the AI/);
         assert.equal(await page.locator('[data-presentation="skip"]').isVisible(), true, `Unseeded radar must offer an explicit skip: ${scene.id}`);
       }
-      if ((scene.technical || ['opening', 'economics', 'foundation', 'cast', 'repair', 'funding', 'results', 'business-case', 'decision'].includes(scene.id))
-        && (viewport.width < 2000 || ['cast', 'mechanisms'].includes(scene.id))) {
+      if ((scene.technical || ['opening', 'axis-value', 'axis-work', 'cast', 'repair', 'funding', 'results', 'business-case', 'decision'].includes(scene.id))
+        && (viewport.width < 2000 || ['cast', 'two-patterns'].includes(scene.id))) {
         const name = `${scene.id}-${viewport.width}x${viewport.height}.png`;
         await page.screenshot({ path: path.join(destination, name), fullPage: true });
         frames.push(name);
@@ -236,7 +236,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   await page.locator('[data-presentation="skip"]').click();
   assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'scan');
   assert.ok((await page.locator('#context').innerText()).includes('1 skipped'));
-  await select('mechanisms');
+  await select('two-patterns');
   await page.locator('[data-presentation="exit"]').click();
   await page.waitForFunction(() => window.cityFramework.getState().worldMetrics.presentationShadow === null);
   const restored = await page.evaluate(() => window.cityFramework.getState());
@@ -251,7 +251,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
   assert.equal(await page.locator('.presentation-target').count(), 0);
 
   await page.locator('#header [data-action="story"]').click();
-  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'mechanisms');
+  assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), 'two-patterns');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#app').getAttribute('data-presentation-scene'), '');
   await page.locator('#view-select').selectOption('presentation-evidence-journey');
@@ -306,7 +306,7 @@ const result = await browserJourney(fixtureRoot, destination, runtimeRoot, { ins
     for (let clicks = 0; ; clicks++) {
       assert.ok(clicks < 160 && Date.now() - started < 25 * 60000, `${name}: the guided journey did not converge.`);
       const id = await current();
-      if (id === 'growth-result') break;
+      if (id === 'two-patterns') break;
       if (!live.has(id)) {
         await page.locator('#context [data-presentation="next"]').click();
         await page.waitForFunction(previous => document.getElementById('app').dataset.presentationScene !== previous, id);
