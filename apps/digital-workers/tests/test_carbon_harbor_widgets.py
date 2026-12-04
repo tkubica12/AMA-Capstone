@@ -91,6 +91,17 @@ class CarbonHarborWidgetTemplateTests(unittest.TestCase):
                 self.assertIn("data-widget-field", validated["html"])
                 self.assertGreaterEqual(len(validated["actions"]), 2)
 
+                # Also verify the proactive workiq-teams Adaptive Card JSON template parses cleanly
+                text = skill_path.read_text(encoding="utf-8")
+                card_start = text.index("```json\n") + len("```json\n")
+                card_end = text.index("\n```", card_start)
+                card = json.loads(text[card_start:card_end])
+                self.assertIsInstance(card.get("body"), list)
+                self.assertGreaterEqual(len(card["body"]), 4)
+                self.assertTrue(any(a.get("type") == "Action.OpenUrl" for a in card.get("actions", [])))
+                self.assertIn("NEVER", text)
+                self.assertIn('contentType: "html"', text)
+
 
 if __name__ == "__main__":
     unittest.main()

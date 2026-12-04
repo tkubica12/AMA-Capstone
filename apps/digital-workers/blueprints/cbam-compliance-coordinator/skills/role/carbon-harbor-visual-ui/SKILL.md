@@ -7,10 +7,13 @@ description: Render Carbon Harbor-branded interactive HTML widgets in 1:1 person
 
 Match the dark maritime visual identity of the 3D Carbon Harbor application on every output. Never return plain unformatted walls of text.
 
-## 1. Delivery Surface Rule
+## 1. Delivery Surface Rule (Three Distinct Channels — Never Mix Formats!)
 
-- **1:1 personal Teams chat without attachments (status, gaps, verification coverage, coordination options):** **actively prefer** returning a short Carbon Harbor Structured Markdown fallback followed by **one** `<HTML_WIDGET_REQUEST>` JSON block styled with the Carbon Harbor tokens below. Do not wait to be explicitly asked for a widget.
-- **Shared group chats (`Carbon Harbor — CBAM 2026`), proactive `workiq-teams` DMs (`SendMessageToUser` / `SendMessageToChat`), attachment turns, cron outputs, and slash commands (`/learn`, `/learning`, `/new`):** **NEVER** emit `<HTML_WIDGET_REQUEST>`. Always use the **Carbon Harbor Structured Markdown** format below.
+1. **Direct 1:1 personal Teams chat reply (no attachments — e.g. Tomas, Adam, or Emma messaging you directly):** **actively prefer** returning a concise Structured Markdown fallback followed by **one** `<HTML_WIDGET_REQUEST>` JSON block styled with the Carbon Harbor tokens below. Do not wait to be explicitly asked for a widget.
+2. **Proactive `workiq-teams` tool calls (`SendMessageToUser` / `SendMessageToChat` — e.g. messaging Adam or posting proactively into `Carbon Harbor — CBAM 2026`):** **Microsoft Graph does NOT render Markdown (`###`, `**`, backticks, `|---|` appear as ugly flat text!) and cannot deliver `<HTML_WIDGET_REQUEST>`.** Therefore, on EVERY `SendMessageToUser` / `SendMessageToChat` call:
+   - **ALWAYS** pass a rich **`adaptiveCardJson`** (using the Carbon Harbor Adaptive Card template in Section 4 below) AND set **`contentType: "html"`** with clean Graph-supported HTML ONLY (`<p>`, `<b>`, `<i>`, `<ul>`, `<li>`, `<blockquote>`, `<br>` — **NEVER** `###`, `**`, `` ` ``, `|---|`, `<table>`, `<h1>–<h6>`, or `<div>`!).
+   - In proactive 1:1 DMs (`SendMessageToUser`), end the card with a 1-line invitation: *"Reply **Open cockpit** in this 1:1 chat anytime to launch your interactive Carbon Harbor HTML widget."*
+3. **Direct Activity Protocol reply in shared group chats (`@Barnacle` mention), attachment turns, cron outputs, and fallback text before `<HTML_WIDGET_REQUEST>`:** **NEVER** emit `<HTML_WIDGET_REQUEST>`. Use the **Carbon Harbor Structured Markdown** format in Section 5 (rendered natively by the Activity Protocol gateway).
 
 ## 2. Carbon Harbor Design Tokens
 
@@ -43,9 +46,66 @@ Reference `<HTML_WIDGET_REQUEST>` (populate live values from `list_open_complian
 </HTML_WIDGET_REQUEST>
 ```
 
-## 4. Carbon Harbor Structured Markdown Standard (Mandatory Outside 1:1 Widgets)
+## 4. Proactive `workiq-teams` Adaptive Card + Graph HTML Template (MANDATORY for `SendMessageToUser` / `SendMessageToChat`)
 
-Use this exact layout in shared group chats (`Carbon Harbor — CBAM 2026`), proactive `workiq-teams` DMs, attachment turns, cron notifications, and as the concise fallback before `<HTML_WIDGET_REQUEST>`:
+Whenever calling `workiq-teams` `SendMessageToUser` or `SendMessageToChat`, pass **`contentType: "html"`** (using ONLY `<p>`, `<b>`, `<ul>`, `<li>`, `<blockquote>`, `<br>` — **zero Markdown syntax!**) AND **`adaptiveCardJson`** populated with live Carbon Harbor MCP values:
+
+```json
+{
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {"type": "TextBlock", "text": "CARBON HARBOR · CBAM COMPLIANCE BRIEF", "size": "Small", "weight": "Bolder", "color": "Accent"},
+        {"type": "TextBlock", "text": "Importer-A · Procurement Priority Queue", "size": "Medium", "weight": "Bolder", "spacing": "None", "wrap": true}
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {"type": "Column", "width": "stretch", "items": [{"type": "TextBlock", "text": "VERIFIED", "size": "Small", "isSubtle": true}, {"type": "TextBlock", "text": "3 / 6", "size": "Large", "weight": "Bolder", "color": "Good", "spacing": "None"}]},
+        {"type": "Column", "width": "stretch", "items": [{"type": "TextBlock", "text": "OPEN GAP", "size": "Small", "isSubtle": true}, {"type": "TextBlock", "text": "SHP-034", "size": "Large", "weight": "Bolder", "color": "Warning", "spacing": "None"}]},
+        {"type": "Column", "width": "stretch", "items": [{"type": "TextBlock", "text": "UNVERIFIED", "size": "Small", "isSubtle": true}, {"type": "TextBlock", "text": "EUR 302.5k", "size": "Large", "weight": "Bolder", "color": "Attention", "spacing": "None"}]}
+      ]
+    },
+    {
+      "type": "FactSet",
+      "separator": true,
+      "facts": [
+        {"title": "SHP-034 (Odesa)", "value": "NeedsReview · MISSING_FIELD indirect emissions (exposure null)"},
+        {"title": "SHP-042 (Dnipro)", "value": "Unverified default route · EUR 167,668.80"},
+        {"title": "SHP-041 (White Cement)", "value": "Unverified default route · EUR 134,875.20"}
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Next step: Chase SHP-034 indirect emissions and prioritize SHP-042 / SHP-041 verifier reports before Week-8 gate. Reply 'Open cockpit' here anytime to launch your interactive Carbon Harbor HTML widget.",
+      "wrap": true,
+      "spacing": "Medium"
+    },
+    {
+      "type": "Container",
+      "style": "warning",
+      "items": [
+        {"type": "TextBlock", "text": "🔒 Read-only Carbon Harbor snapshot (synthetic pilot). Sofia (Finance) approves funding; Miguel signs & files declarations.", "size": "Small", "wrap": true}
+      ]
+    }
+  ],
+  "actions": [
+    {"type": "Action.OpenUrl", "title": "Open Carbon Harbor (Azure)", "url": "https://ch-d9e41e-api.redsmoke-968680e5.swedencentral.azurecontainerapps.io"}
+  ]
+}
+```
+
+Clean `content` parameter paired with `contentType: "html"` (never Markdown!):
+`<p><b>⚓ Carbon Harbor · CBAM Compliance Brief (importer-a)</b></p><p>Adam — live procurement priorities from Carbon Harbor:</p><ul><li><b>SHP-034 (Odesa):</b> NeedsReview — missing indirect emissions (exposure unavailable).</li><li><b>SHP-042 (Dnipro):</b> Unverified default — EUR 167,668.80.</li><li><b>SHP-041 (White Cement):</b> Unverified default — EUR 134,875.20.</li></ul><p>Reply <b>Open cockpit</b> here anytime for your interactive Carbon Harbor HTML widget.</p><blockquote>🔒 Read-only Carbon Harbor snapshot. Sofia (Finance) approves funding; Miguel signs and files declarations.</blockquote>`
+
+## 5. Carbon Harbor Structured Markdown Standard (Direct Activity Protocol Replies Only)
+
+Use this layout ONLY in direct Activity Protocol replies (shared group `@Barnacle` replies, attachment turns, cron notifications, and the fallback before `<HTML_WIDGET_REQUEST>` — **never** inside `workiq-teams` tool calls):
 
 ```markdown
 ### ⚓ Carbon Harbor · CBAM Compliance Snapshot (`importer-a`)

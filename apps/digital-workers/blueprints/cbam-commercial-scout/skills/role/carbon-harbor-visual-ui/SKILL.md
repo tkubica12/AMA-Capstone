@@ -7,10 +7,13 @@ description: Render Carbon Harbor-branded interactive HTML widgets in 1:1 person
 
 Match the dark maritime visual identity of the 3D Carbon Harbor application on every output. Never return plain unformatted walls of text.
 
-## 1. Delivery Surface Rule
+## 1. Delivery Surface Rule (Three Distinct Channels — Never Mix Formats!)
 
-- **1:1 personal Teams chat without attachments (Opportunity Radar summaries, bottleneck exploration, what-if prioritization):** **actively prefer** returning a short Carbon Harbor Structured Markdown fallback followed by **one** `<HTML_WIDGET_REQUEST>` JSON block styled with the Carbon Harbor tokens below. Do not wait to be explicitly asked for a widget.
-- **Shared group chats (`Carbon Harbor — CBAM 2026`), proactive `workiq-teams` DMs (`SendMessageToUser` / `SendMessageToChat`), attachment turns, cron outputs, and slash commands (`/learn`, `/learning`, `/new`):** **NEVER** emit `<HTML_WIDGET_REQUEST>`. Always use the **Carbon Harbor Structured Markdown** format below.
+1. **Direct 1:1 personal Teams chat reply (no attachments — e.g. Tomas, Emma, or Adam messaging you directly):** **actively prefer** returning a concise Structured Markdown fallback followed by **one** `<HTML_WIDGET_REQUEST>` JSON block styled with the Carbon Harbor tokens below. Do not wait to be explicitly asked for a widget.
+2. **Proactive `workiq-teams` tool calls (`SendMessageToUser` / `SendMessageToChat` — e.g. DMing Emma or posting proactively into `Carbon Harbor — CBAM 2026`):** **Microsoft Graph does NOT render Markdown (`###`, `**`, backticks, `|---|` appear as ugly flat text!) and cannot deliver `<HTML_WIDGET_REQUEST>`.** Therefore, on EVERY `SendMessageToUser` / `SendMessageToChat` call:
+   - **ALWAYS** pass a rich **`adaptiveCardJson`** (using the Carbon Harbor Adaptive Card template in Section 4 below) AND set **`contentType: "html"`** with clean Graph-supported HTML ONLY (`<p>`, `<b>`, `<i>`, `<ul>`, `<li>`, `<blockquote>`, `<br>` — **NEVER** `###`, `**`, `` ` ``, `|---|`, `<table>`, `<h1>–<h6>`, or `<div>`!).
+   - In proactive 1:1 DMs (`SendMessageToUser`), end the card with a 1-line invitation: *"Reply **Open radar** in this 1:1 chat anytime to launch your interactive Carbon Harbor HTML widget."*
+3. **Direct Activity Protocol reply in shared group chats (`@Albatross` mention), attachment turns, cron outputs, and fallback text before `<HTML_WIDGET_REQUEST>`:** **NEVER** emit `<HTML_WIDGET_REQUEST>`. Use the **Carbon Harbor Structured Markdown** format in Section 5 (rendered natively by the Activity Protocol gateway).
 
 ## 2. Carbon Harbor Design Tokens
 
@@ -43,9 +46,65 @@ Reference `<HTML_WIDGET_REQUEST>` (populate live values from Carbon Harbor MCP):
 </HTML_WIDGET_REQUEST>
 ```
 
-## 4. Carbon Harbor Structured Markdown Standard (Mandatory Outside 1:1 Widgets)
+## 4. Proactive `workiq-teams` Adaptive Card + Graph HTML Template (MANDATORY for `SendMessageToUser` / `SendMessageToChat`)
 
-Use this exact layout in shared group chats (`Carbon Harbor — CBAM 2026`), proactive `workiq-teams` DMs, attachment turns, cron notifications, and as the concise fallback before `<HTML_WIDGET_REQUEST>`:
+Whenever calling `workiq-teams` `SendMessageToUser` or `SendMessageToChat`, pass **`contentType: "html"`** (using ONLY `<p>`, `<b>`, `<ul>`, `<li>`, `<blockquote>`, `<br>` — **zero Markdown syntax!**) AND **`adaptiveCardJson`** populated with live Carbon Harbor MCP values (for group posts with `@mentions`, put `@Adam Vávra` and `@Emma Hartmann` in the clean HTML `content` alongside `mentions` + `adaptiveCardJson`):
+
+```json
+{
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {"type": "TextBlock", "text": "CARBON HARBOR · OPPORTUNITY RADAR BRIEF", "size": "Small", "weight": "Bolder", "color": "Accent"},
+        {"type": "TextBlock", "text": "Importer-A · Commercial Unblocking Priorities", "size": "Medium", "weight": "Bolder", "spacing": "None", "wrap": true}
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {"type": "Column", "width": "stretch", "items": [{"type": "TextBlock", "text": "SHORTLISTED", "size": "Small", "isSubtle": true}, {"type": "TextBlock", "text": "4 Deals", "size": "Large", "weight": "Bolder", "color": "Good", "spacing": "None"}]},
+        {"type": "Column", "width": "stretch", "items": [{"type": "TextBlock", "text": "REVENUE", "size": "Small", "isSubtle": true}, {"type": "TextBlock", "text": "EUR 6.04m", "size": "Large", "weight": "Bolder", "color": "Accent", "spacing": "None"}]},
+        {"type": "Column", "width": "stretch", "items": [{"type": "TextBlock", "text": "MARGIN", "size": "Small", "isSubtle": true}, {"type": "TextBlock", "text": "EUR 880k", "size": "Large", "weight": "Bolder", "color": "Good", "spacing": "None"}]}
+      ]
+    },
+    {
+      "type": "FactSet",
+      "separator": true,
+      "facts": [
+        {"title": "SIG-LIS-INFRA (Lisbon)", "value": "NeedsFacts · 8,000 t grey clinker — Emma (Sales) to confirm target EUR/t price"},
+        {"title": "SIG-BCN-GREEN (Barcelona)", "value": "Declined · 1,500 t white clinker — Adam (Proc.) + Emma on SHP-041 verification & cap"}
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Reply 'Open radar' in this 1:1 chat anytime to launch your interactive Carbon Harbor HTML widget.",
+      "wrap": true,
+      "spacing": "Medium"
+    },
+    {
+      "type": "Container",
+      "style": "warning",
+      "items": [
+        {"type": "TextBlock", "text": "🔒 Read-only exploratory brief. No offer approved or sent — Inês prepares/submits and Sofia (Finance) approves margin in Carbon Harbor.", "size": "Small", "wrap": true}
+      ]
+    }
+  ],
+  "actions": [
+    {"type": "Action.OpenUrl", "title": "Open Carbon Harbor (Azure)", "url": "https://ch-d9e41e-api.redsmoke-968680e5.swedencentral.azurecontainerapps.io"}
+  ]
+}
+```
+
+Clean `content` parameter paired with `contentType: "html"` (never Markdown!):
+`<p><b>🧭 Carbon Harbor · Opportunity Radar Brief (importer-a)</b></p><p>Emma — two commercial bottlenecks ready for action:</p><ul><li><b>SIG-LIS-INFRA (Lisbon, 8,000 t grey clinker):</b> NeedsFacts — confirm Demo Tejo Infrastructure target EUR/t price band.</li><li><b>SIG-BCN-GREEN (Barcelona, 1,500 t white clinker):</b> Sync with Adam (Procurement) on SHP-041 verification &amp; intensity cap.</li></ul><p>Reply <b>Open radar</b> here anytime for your interactive Carbon Harbor HTML widget.</p><blockquote>🔒 Read-only exploratory brief. Inês prepares/submits and Sofia (Finance) approves margin in Carbon Harbor.</blockquote>`
+
+## 5. Carbon Harbor Structured Markdown Standard (Direct Activity Protocol Replies Only)
+
+Use this layout ONLY in direct Activity Protocol replies (shared group `@Albatross` replies, attachment turns, cron notifications, and the fallback before `<HTML_WIDGET_REQUEST>` — **never** inside `workiq-teams` tool calls):
 
 ```markdown
 ### 🧭 Carbon Harbor · Opportunity Radar Update (`importer-a`)
