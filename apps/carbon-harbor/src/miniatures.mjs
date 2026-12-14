@@ -12,7 +12,7 @@ import { animatePort, animalVisit, ANIMAL_VISITS, sampleRoute } from './ambient.
 import { createAnimal, poseAnimal, disposeAnimal, ANIMAL_SPECIES } from './animals.mjs';
 import { dressAnimal, contactShadow, contactShadowTexture } from './animal-dress.mjs';
 
-const PREVIEW_SUN = new THREE.Vector3(-5, 7, -3), PREVIEW_FILL = new THREE.Vector3(5, 4, 4);
+const PREVIEW_SUN = new THREE.Vector3(-5, 4.8, -2.3), PREVIEW_FILL = new THREE.Vector3(5, 4, 4);
 
 function release(scene) {
   const geometries = new Set(), materials = new Set();
@@ -63,11 +63,11 @@ export class MiniatureViews {
     const key = `${kind}:${id}`;
     if (this.scenes.has(key)) return this.scenes.get(key);
     const scene = new THREE.Scene(); scene.background = new THREE.Color('#092b40');
-    if (kind === 'port') scene.fog = new THREE.Fog('#0c3147', 16, 52);
+    if (kind === 'port') scene.fog = new THREE.Fog('#839ea7', 14, 36);
     scene.environment = this.environment.texture; scene.environmentIntensity = .62;
     scene.add(new THREE.HemisphereLight('#dcecf7', '#566968', .74));
     const fill = new THREE.DirectionalLight('#8ec3e6', .42); fill.position.copy(PREVIEW_FILL); scene.add(fill);
-    const sun = new THREE.DirectionalLight('#ffefd6', 3.2); sun.position.copy(PREVIEW_SUN); sun.castShadow = true;
+    const sun = new THREE.DirectionalLight('#ffe5bf', 3.55); sun.position.copy(PREVIEW_SUN); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     if (kind === 'vessel') {
       Object.assign(sun.shadow.camera, { left: -2.2, right: 2.2, top: 2.2, bottom: -2.2, near: .1, far: 20 });

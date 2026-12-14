@@ -631,6 +631,18 @@ test('real vendor reflection keeps 768 target, 192 activation, one pass and call
   r.dispose();
 });
 
+test('the atlas fades berth reflections and skips the mirror pass entirely at regional scale', () => {
+  const r = rig(), { renderer, renders } = rendererFor(r);
+  try {
+    assert.equal(r.reflection.update(renderer, r.scene, r.camera, 900, 600, .35), true);
+    assert.equal(r.compiled.uniforms.harborReflectionEnabled.value, .35);
+    assert.equal(r.reflection.update(renderer, r.scene, r.camera, 900, 600, 0), false);
+    assert.equal(r.compiled.uniforms.harborReflectionEnabled.value, 0);
+    assert.equal(renders.length, 1);
+    assert.throws(() => r.reflection.update(renderer, r.scene, r.camera, 900, 600, NaN), /strength/);
+  } finally { r.dispose(); }
+});
+
 test('real vendor render restores caller state on success and thrown errors', () => {
   for (const fail of [false, true]) {
     const r = rig(), { renderer, state } = rendererFor(r, fail);

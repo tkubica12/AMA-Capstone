@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Line2 } from './vendor/lines/Line2.js';
 import { LineGeometry } from './vendor/lines/LineGeometry.js';
 import { LineMaterial } from './vendor/lines/LineMaterial.js';
-import { interpolatePose, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } from './motion.mjs';
+import { interpolatePose, portArrival, PORT_ARRIVAL_SECONDS, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } from './motion.mjs';
 import { portPlacement, portPoint, containsLand } from './spatial-geometry.mjs';
 import { WATER_LEVEL, VESSEL_DRAFT, VESSEL_BEVEL, VESSEL_MODEL_SCALE, VESSEL_MODEL_LIFT, VESSEL_BOOTSTRIPE_Y, vesselWorkingFrame, vesselOutline, vesselProfileForShipment, vesselProfileForPort, vesselProfileContract } from './vessel-contract.mjs';
 import { entityContext } from './model.mjs';
@@ -19,6 +19,7 @@ import { portProfile, portSpatialProfile } from './port-profiles.mjs';
 import { bulkTerminalSite } from './bulk-terminal-site.mjs';
 import { containerTerminalSite } from './container-terminal-site.mjs';
 import { waterSurfaceMaterial } from './water-surface.mjs';
+import { waterReflection } from './water-reflection.mjs';
 import { atmosphereClouds } from './atmosphere.mjs';
 import { studioEnvironment } from './maritime-light.mjs';
 export { studioEnvironment };
@@ -477,12 +478,13 @@ export function ocean(surfaceScale = 1, { regional = false, detail } = {}) {
   mesh.position.y = WATER_LEVEL; mesh.receiveShadow = true; mesh.userData.time = time; return mesh;
 }
 export class SpatialViewport {
-  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false, coverRects = () => [], storyTagsChanged = () => {} }, waterways, terrainDetail = null,
+  constructor(canvas, source, land, terrainData, { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused = () => false, slideReveal, coverRects = () => [], storyTagsChanged = () => {} }, waterways, terrainDetail = null,
     { fx = fxRequest(globalThis.location?.search ?? '') } = {}) {
-    this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused, coverRects, storyTagsChanged };
+    this.canvas = canvas; this.source = source; this.callbacks = { select, cameraChanged, labelsChanged, reducedMotion, presentationPaused, slideReveal, coverRects, storyTagsChanged };
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color('#0a2639');
     // Restrained maritime aerial perspective: distant relief softens toward a pale haze.
     this.scene.fog = new THREE.Fog('#3c5262', 95, 255);
+    this.harborHaze = new THREE.Color('#99bbcc');
     this.camera = new THREE.PerspectiveCamera(45, 1, .1, 420);
     this.target = new THREE.Vector3();
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -493,7 +495,7 @@ export class SpatialViewport {
     this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.scene.add(new THREE.HemisphereLight('#cfe4f4', '#7e8470', .52));
     const fill = new THREE.DirectionalLight('#8ec3e6', .38); fill.position.set(45, 22, 42); this.scene.add(fill);
-    const sun = new THREE.DirectionalLight('#ffecd0', 3.25); sun.position.set(-50, 38, -35);
+    const sun = new THREE.DirectionalLight('#ffe3bb', 3.65); sun.position.set(-50, 32, -23);
     this.environment = studioEnvironment(this.renderer, sun.position, fill.position); this.scene.environment = this.environment.texture; this.scene.environmentIntensity = .54;
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 40, bottom: -40, near: 1, far: 180 });
@@ -524,6 +526,8 @@ export class SpatialViewport {
     this.animalHolders = [];
     this.scene.updateMatrixWorld(true);
     this.portBounds = this.ports.map(port => new THREE.Box3().setFromObject(port));
+    // Anchor the shot to the original berth, not to a vessel that may be sailing away in Work.
+    this.berthAnchors = this.ports.map(port => port.userData.berth.getWorldPosition(new THREE.Vector3()).toArray());
     this.portLevels = this.ports.map(coarse => ({ coarse, detail: null, tier: 'coarse' }));
     // Data storytelling layers (evidence-volumes.mjs, radar-choreography.mjs): driven only by persisted read-backs.
     this.evidence = new EvidenceLayer(THREE); this.evidence.group.visible = false; this.scene.add(this.evidence.group);
@@ -706,13 +710,27 @@ export class SpatialViewport {
   presentationFraming() {
     if (this.flight && this.viewportSize) {
       const { width, height } = this.viewportSize;
-      this.camera.setViewOffset(width, height, width > 700 ? -width * (this.flight.offset ?? .23) : 0, 0, width, height);
+      const offset = (this.flight.offset ?? .23) * (this.flight.reveal ?? 1);
+      // Keep the whole quay in the right half of a narrower projector frame.
+      const fit = this.flight.arrival && width > 700 ? Math.max(1, 1.87 * height / width) : 1;
+      this.camera.setViewOffset(width, height, width * ((1 - fit) / 2 - (width > 700 ? fit * offset : 0)),
+        height * (1 - fit) / 2, width * fit, height * fit);
     } else this.camera.clearViewOffset();
   }
   setPresentationFlight(profile) {
-    if (profile?.id === this.flight?.id) return;
-    // Each scene starts moving from the current view and settles into its resting shot; ambient time carries over.
-    this.flight = profile ? { ...profile, from: this.pose(), elapsed: 0, ambient: this.ambient, settled: false } : null;
+    if (profile?.id === this.flight?.id) {
+      if (this.flight?.arrival && !this.flight.settled) {
+        if (this.callbacks.reducedMotion()) this.finishArrival();
+        else if (this.callbacks.presentationPaused()) {
+          this.flight.textShown = true;
+          this.callbacks.slideReveal?.(1);
+        }
+      }
+      return;
+    }
+    this.flight = profile ? { ...profile, from: profile.arrival ?? this.pose(), elapsed: 0, ambient: this.ambient,
+      reveal: profile.arrival ? 0 : 1, settled: false } : null;
+    this.callbacks.slideReveal?.(this.flight?.reveal ?? 1);
     this.evidence.covered = new Set(); this.evidence.placement = new Map(); this.coverageKey = null; this.coverageResult = null;
     if (this.radar) this.radar.hidden = new Set(); this.radarCoverageKey = null;
     this.metrics.presentationShadow = null;
@@ -724,8 +742,14 @@ export class SpatialViewport {
       object.material.polygonOffsetUnits = profile ? -1 : 0;
     });
     this.transition = null; this.lastRAF = null; this.lastFlightRender = null; this.presentationFraming();
-    if (profile && this.callbacks.reducedMotion()) { this.setPose(profile.pose, false); this.flight.settled = true; this.warmSettledShot(); }
+    if (profile?.arrival && (this.callbacks.reducedMotion() || this.callbacks.presentationPaused())) this.finishArrival();
+    else if (profile && this.callbacks.reducedMotion()) { this.setPose(profile.pose, false); this.flight.settled = true; this.warmSettledShot(); }
     else this.invalidate();
+  }
+  finishArrival() {
+    Object.assign(this.flight, { elapsed: PORT_ARRIVAL_SECONDS, reveal: 1, settled: true });
+    this.presentationFraming(); this.callbacks.slideReveal?.(1);
+    this.setPose(this.flight.pose); this.warmSettledShot();
   }
   pose() { return { position: this.camera.position.toArray(), target: this.target.toArray(), zoom: this.camera.zoom }; }
   // Opportunity radar: demand beacons whose state follows the agent's recorded tool calls (radar-choreography.mjs).
@@ -771,7 +795,7 @@ export class SpatialViewport {
     const index = this.source.ports.findIndex(port => port.id === id);
     if (index < 0) throw new Error(`Unknown spatial port ${id}`);
     const sphere = this.portBounds[index].getBoundingSphere(new THREE.Sphere());
-    return { target: sphere.center.toArray(), radius: sphere.radius };
+    return { target: sphere.center.toArray(), radius: sphere.radius, berth: this.berthAnchors[index] };
   }
   projectBounds(bounds) {
     const points = [];
@@ -876,7 +900,8 @@ export class SpatialViewport {
     const reduced = this.callbacks.reducedMotion(), simulating = !this.flight && !this.paused && !reduced;
     // Ambient life (water, clouds, cranes, berthed vessels, animals) runs in work and presentation modes;
     // Pause, Reduce motion and a deterministic capture hold it.
-    const ambient = !reduced && (this.flight ? !this.callbacks.presentationPaused() : !this.ambientHeld);
+    const held = this.flight ? this.callbacks.presentationPaused() || (this.flight.arrival && this.flight.settled) : this.ambientHeld;
+    const ambient = !reduced && !held;
     const settling = Boolean(this.flight) && ambient && !this.flight.settled;
     // Ambient-only frames need no more than 30 fps; camera work and simulation keep the full rate.
     if (ambient && !settling && !simulating && !this.transition && !this.drag && !this.dirty &&
@@ -897,14 +922,27 @@ export class SpatialViewport {
       }
     } else if (settling) {
       this.flight.elapsed += delta;
-      const pose = presentationSettlePose(this.flight.from, this.flight.pose, this.flight.elapsed);
+      const arrival = this.flight.arrival && portArrival(this.flight.from, this.flight.pose, this.flight.elapsed);
+      const pose = arrival ? arrival.pose : presentationSettlePose(this.flight.from, this.flight.pose, this.flight.elapsed);
+      if (arrival) {
+        this.flight.reveal = arrival.reveal;
+        this.presentationFraming();
+        if (!this.flight.textShown) this.callbacks.slideReveal?.(arrival.reveal);
+      }
       this.camera.position.fromArray(pose.position); this.target.fromArray(pose.target); this.camera.zoom = pose.zoom;
       this.camera.lookAt(this.target); this.camera.updateProjectionMatrix(); this.callbacks.cameraChanged(pose);
-      if (this.flight.elapsed >= PRESENTATION_SETTLE_SECONDS) { this.flight.settled = true; this.warmSettledShot(); }
+      if (arrival ? arrival.settled : this.flight.elapsed >= PRESENTATION_SETTLE_SECONDS) { this.flight.settled = true; this.warmSettledShot(); }
     }
     this.updatePortDetail();
-    // Fade port indicator rings smoothly out at close port zoom so they frame overview ports without cutting through close-up cargo/cranes.
-    const camDist = this.camera.position.distanceTo(this.target) / Math.max(.1, this.camera.zoom);
+    // At berth scale, let distant mountains recede without washing out the quay or the regional map.
+    const distance = this.camera.position.distanceTo(this.target), camDist = distance / Math.max(.1, this.camera.zoom);
+    const near = 1 - THREE.MathUtils.smoothstep(camDist, 7, 24);
+    this.scene.fog.near = THREE.MathUtils.lerp(95, Math.max(2, distance - 1.4), near);
+    this.scene.fog.far = THREE.MathUtils.lerp(255, distance + 12, near);
+    this.scene.fog.color.set('#3c5262').lerp(this.harborHaze, near);
+    this.scene.background.set('#0a2639').lerp(this.harborHaze, near);
+    this.clouds.material.uniforms.cloudOpacity.value = .56 - .38 * near;
+    // Fade port indicator rings out before they cut through the cargo and cranes.
     for (const [index, levels] of this.portLevels.entries()) {
       const portDist = this.camera.position.distanceTo(this.portSpheres[index].center) / Math.max(.1, this.camera.zoom);
       const fade = THREE.MathUtils.smoothstep(Math.min(camDist, portDist), 10, 22);
@@ -915,10 +953,11 @@ export class SpatialViewport {
         ring.material.opacity = fade * (selected ? .82 : .52);
       }
     }
-    const clock = this.ambient;
+    // The two staged port shots always open on a moored vessel, independent of the Work voyage clock.
+    const clock = this.flight?.arrival ? Math.min(this.flight.elapsed, PORT_ARRIVAL_SECONDS) : this.ambient;
     for (const levels of this.portLevels) animatePort(THREE, levels[levels.tier], clock, { lane: this.voyageHeadings.get(levels.coarse.userData.entityId) });
     this.animateAnimals(clock);
-    this.sea.userData.time.value = this.time + this.ambient;
+    this.sea.userData.time.value = this.time + clock;
     let storyMoving = false;
     if (this.radar?.group.visible) { storyMoving = this.radar.update({ dt: delta, animate: ambient, clock, camera: this.camera, target: this.target }); this.radar.face(this.camera); }
     if (this.evidence.group.visible) storyMoving = this.evidence.update({ camera: this.camera, target: this.target, dt: delta, animate: ambient, clock }) || storyMoving;
@@ -951,9 +990,13 @@ export class SpatialViewport {
     this.gpuTimer.begin();
     const start = performance.now();
     let triangles;
+    const reflection = this.pipeline && this.portLevels.some(levels => levels.tier === 'detail')
+      ? 1 - THREE.MathUtils.smoothstep(camDist, 8, 16) : 0;
+    if (reflection > 0) this.reflection ??= waterReflection(this.sea);
+    if (this.reflection) this.reflectHarbor(reflection);
     if (this.pipeline) {
       triangles = this.pipeline.render({ focus: focus && this.focusStrength > .001 ? { ...focus, strength: this.focusStrength } : null,
-        distance: this.camera.position.distanceTo(this.target) / this.camera.zoom });
+        distance: camDist });
       this.metrics.fx.frame = this.pipeline.lastFrame;
     } else { this.renderer.render(this.scene, this.camera); triangles = this.renderer.info.render.triangles; this.metrics.fx.frame = null; }
     this.gpuTimer.end();
@@ -997,8 +1040,18 @@ export class SpatialViewport {
       this.storyChanged = false;
     }
     this.labelCameraKey = cameraKey; this.dirty = false;
-    this.continuous = Boolean(this.transition || ambient || simulating);
-    if (this.transition || ambient || simulating) this.schedule();
+    this.continuous = Boolean(this.transition || simulating || (ambient && !(this.flight?.arrival && this.flight.settled)));
+    if (this.continuous) this.schedule();
+  }
+  reflectHarbor(strength) {
+    // Only reflect physical harbor geometry. Skip the regional terrain, clouds and illustrative overlays.
+    const hidden = strength ? [this.land, this.clouds, this.routes, this.evidence.group, this.radar?.group].filter(o => o?.visible) : [];
+    try {
+      for (const object of hidden) object.visible = false;
+      this.reflection.update(this.renderer, this.scene, this.camera, this.canvas.width, this.canvas.height, strength);
+    } finally {
+      for (const object of hidden) object.visible = true;
+    }
   }
   holdAmbient(held, reset = false) {
     this.ambientHeld = held; if (reset) this.ambient = 0;
@@ -1273,7 +1326,7 @@ export class SpatialViewport {
   // Prepare where this shot's animals will walk once the camera rests (never during camera travel).
   warmSettledShot() {
     const id = this.flight?.id;
-    if (!id || !this.animalHolders.length) return;
+    if (!id || this.flight.arrival || !this.animalHolders.length) return;
     setTimeout(() => this.warmAnimalPlans(id).catch(error => console.warn(`Animal plans: ${error.message}`)), 60);
   }
   chooseAnimalRoute(holder, visit, flight) {
@@ -1353,6 +1406,7 @@ export class SpatialViewport {
       disposeAnimal(holder.userData.animal); holder.userData.ground?.geometry.dispose(); holder.userData.ground?.material.dispose();
     }
     this.contactShadow?.dispose();
+    this.reflection?.dispose();
     for (const copy of this.fadePrograms ?? []) copy.dispose();
     for (const layer of [this.evidence, this.radar].filter(Boolean)) { this.scene.remove(layer.group); layer.dispose(); }
     const released = disposeModelResources(this.scene);

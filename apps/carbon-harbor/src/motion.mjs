@@ -14,7 +14,20 @@ const orbit = pose => {
 };
 // One continuous move from wherever the camera is into the scene's resting shot.
 export function presentationSettlePose(from, to, seconds, duration = PRESENTATION_SETTLE_SECONDS) {
-  const s = settleProgress(seconds, duration);
+  return orbitPose(from, to, settleProgress(seconds, duration));
+}
+
+// A cut to the berth, then one unbroken pullback. Camera, framing and text share the
+// presentation clock so that a pause, scene switch or reduced motion cannot leave a CSS timer running.
+export const PORT_ARRIVAL_SECONDS = 3.8;
+export function portArrival(from, to, seconds) {
+  const t = Math.min(1, Math.max(0, seconds / PORT_ARRIVAL_SECONDS));
+  const reveal = eased(Math.min(1, Math.max(0, (t - .22) / .43)));
+  return { pose: orbitPose(from, to, eased(t)), reveal, settled: t === 1 };
+}
+
+function orbitPose(from, to, s) {
+  if (s <= 0) return structuredClone(from);
   if (s >= 1) return structuredClone(to);
   const a = orbit(from), b = orbit(to), mix = (x, y) => x + (y - x) * s;
   const target = from.target.map((value, index) => mix(value, to.target[index]));

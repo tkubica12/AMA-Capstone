@@ -219,8 +219,9 @@ const geo = (label, lon, lat, distance, az = 0, elevation = .9) => ({ view: 'geo
 const SHOTS = {
   title: preset('overview', 'Carbon Harbor / Mediterranean trade', -.12, 1.04),
   opening: preset('overview', 'Mediterranean network'),
-  'axis-value': port('port-sines', 'Sines / cost saving to commercial growth', .25, 4.6, .62),
-  'axis-work': port('port-ain-sokhna', 'Ain Sokhna / formal ledger & Teams coworkers', .95, 4, .7),
+  'axis-value': { ...port('port-sines', 'Sines / cost saving to commercial growth', -1.03, 2.16, .42),
+    arrival: { az: -1.92, distance: .76, elevation: .58 } },
+  'axis-work': port('port-ain-sokhna', 'Ain Sokhna / formal ledger & Teams coworkers', .95, 2.85, .62),
   cast: preset('overview', 'Six imports / four origins', -.32, 1.12),
   arrive: port('port-sines', 'Sines / imports arriving', -.45, 4.4, .66),
   gap: port('port-odesa', 'Odesa / supplier evidence', .5, 3.8, .72),
@@ -262,7 +263,8 @@ const SHOTS = {
   'hermes-arch': port('port-barcelona', 'Azure / Hermes Digital Worker architecture', 1.1, 4.4, .66),
   alternatives: port('port-tangier', 'Architecture / ADRs & deliberate boundaries', 2.0, 4.4, .64),
   'business-case': port('port-sines', 'Sines / business case', -.85, 5, .55),
-  'summary-value': port('port-barcelona', 'Barcelona / why this wins', 1.5, 4.6, .6),
+  'summary-value': { ...port('port-barcelona', 'Barcelona / why this wins', .69, 2.32, .51),
+    arrival: { az: -.24, distance: .86, elevation: .48 } },
   decision: preset('overview', 'One foundation / next decision', 0, 1.02),
   closing: preset('reverse-network', 'Carbon Harbor / Thank you', -.15, 1.04),
 };
@@ -270,10 +272,18 @@ const geoWorld = (lon, lat) => [2 * (lon - 15), 0, -2 * (lat - 36)];
 export function presentationBackdrop(step, source, anchor) {
   const shot = SHOTS[step.id];
   if (!shot) throw new Error(`No 3D background for ${step.id}`);
-  let pose;
+  let pose, arrival;
   if (shot.view.startsWith('port-')) {
-    const { target, radius } = anchor(shot.view), distance = radius * shot.distance;
-    pose = { target, position: [target[0] + Math.sin(shot.az) * distance, target[1] + distance * shot.elevation, target[2] + Math.cos(shot.az) * distance], zoom: 1 };
+    const { target: center, radius, berth } = anchor(shot.view);
+    const portPose = (angle, berthWeight, lift) => {
+      const distance = radius * angle.distance;
+      const target = berthWeight ? center.map((v, i) => v + (berth[i] - v) * berthWeight) : [...center];
+      target[1] += lift * radius;
+      return { target, position: [target[0] + Math.sin(angle.az) * distance, target[1] + distance * angle.elevation,
+        target[2] + Math.cos(angle.az) * distance], zoom: 1 };
+    };
+    pose = shot.arrival ? portPose(shot, .16, -.048) : portPose(shot, 0, 0);
+    if (shot.arrival) arrival = portPose(shot.arrival, .87, .10);
   } else if (shot.view === 'geo') {
     const target = geoWorld(shot.lon, shot.lat);
     pose = { target, position: [target[0] + Math.sin(shot.az) * shot.distance, shot.distance * shot.elevation, target[2] + Math.cos(shot.az) * shot.distance], zoom: 1 };
@@ -283,9 +293,8 @@ export function presentationBackdrop(step, source, anchor) {
     const [x, y, z] = base.position.map((value, index) => value - base.target[index]), c = Math.cos(shot.orbit), s = Math.sin(shot.orbit);
     pose = { target: [...base.target], position: [base.target[0] + x * c + z * s, base.target[1] + y, base.target[2] + z * c - x * s], zoom: base.zoom * shot.zoom };
   }
-  // Horizontal view offset (share of the 3D viewport): slides fill about two thirds of the width, so the
-  // focus moves into the remaining right third; live scenes keep the product panels' framing.
-  return { id: step.id, label: shot.label, pose, offset: step.kind === 'live' ? .23 : .32 };
+  // The two berth reveals use a narrower text column than the data-heavy slides.
+  return { id: step.id, label: shot.label, pose, arrival, offset: step.kind === 'live' ? .23 : arrival ? .25 : .32 };
 }
 // Slides are authored for the story area of a 1920x1080 window (left rail 84 px, header + footer 144 px)
 // and scaled uniformly, so a slide covers the same share of any screen.
@@ -431,6 +440,7 @@ export function renderPresentationScene(scene, business = null) {
   // Scenes whose claim depends on recorded data adapt their title and lead to it (e.g. a conditional business-case claim).
   const copy = { title: scene.title, lead: scene.lead, ...(scene.adapt?.(business) ?? {}) };
   const layout = scene.visual === 'cast' ? ' presentation-cast-scene'
+    : SHOTS[scene.id]?.arrival ? ' presentation-port-scene'
     : scene.visual === 'title' || scene.visual === 'closing' ? ' presentation-hero-scene'
     : scene.visual === 'worker-intro' ? ' presentation-worker-scene'
     : scene.layout ? ` presentation-${scene.layout}-scene` : '';

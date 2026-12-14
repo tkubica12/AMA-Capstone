@@ -57,13 +57,11 @@ table.dossier tbody tr:last-child td, table.dossier tbody tr:last-child th { bor
 .presentation-mode #story{padding:26px 4vw 26px 112px;background:linear-gradient(90deg,#061b2af2 0%,#061b2ae8 35%,#061b2a70 64%,#061b2a00 90%)}
 .presentation-mode #spatial,.guided-live #spatial{display:block!important;inset:0 0 0 84px}
 .presentation-mode #story-spatial-context,.presentation-mode #story-link-leader{display:none!important}
-.presentation-mode #header,.presentation-mode #navigation{display:flex}
+.presentation-mode #header{display:flex}
 .presentation-mode #header .scope,.presentation-mode .view-picker,.presentation-mode #entity-search,.presentation-mode #header [data-action=account]{display:none}
 .presentation-mode #header>.quiet{margin-left:auto}
 .presentation-mode #story .story-brand{display:none}
-.presentation-mode #map-labels{display:block;opacity:.7}
-.presentation-mode #map-labels button{pointer-events:none}
-.presentation-mode #navigation{opacity:.85}
+.presentation-mode #navigation,.presentation-mode #map-labels{display:none}
 .presentation-mode #main::after{display:none}
 .presentation-mode #story .presentation-content{max-width:1000px;width:61%;padding:24px 0;margin:auto 0}
 .presentation-mode #story .presentation-content h1{font-size:clamp(36px,3.8vw,70px);max-width:100%;margin:0 0 20px}
@@ -97,14 +95,15 @@ table.dossier tbody tr:last-child td, table.dossier tbody tr:last-child th { bor
 .presentation-kpis .kpi-growth em{color:var(--copper)}
 .presentation-kpis strong{display:block;font-size:21px;font-weight:600;color:var(--text)}
 .presentation-kpis span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
-.presentation-hero-scene h1{font-size:clamp(54px,6vw,96px)!important;margin:0 0 18px!important}
-.presentation-hero-scene .story-lead{font-size:clamp(22px,2.1vw,34px)!important;margin:0 0 40px!important}
+.presentation-hero-scene h1{font-size:clamp(42px,6vw,96px)!important;margin:0 0 18px!important;font-weight:600;letter-spacing:-.04em}
+.presentation-hero-scene .story-lead{font-size:clamp(22px,2.1vw,34px)!important;margin:0 0 40px!important;text-wrap:balance}
 .presentation-hero-meta{display:flex;flex-direction:column;gap:26px;margin-top:8px}
 .hero-presenter{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:transparent}
 .hero-presenter strong{font-size:clamp(34px,3.2vw,52px);font-weight:600;color:var(--text);letter-spacing:-.02em}
 .hero-presenter span{font-size:clamp(18px,1.5vw,25px);color:var(--copper);letter-spacing:.04em}
 .hero-pillars{display:flex;flex-wrap:wrap;gap:12px}
-.hero-pillars span{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#08283ad8;font-size:15px;color:var(--muted)}
+.hero-pillars span{padding:6px 0;font-size:17px;color:#d2e6ef}
+.hero-pillars span+span::before{content:"";display:inline-block;width:5px;height:5px;margin:0 14px 3px 2px;background:var(--copper);transform:rotate(45deg)}
 .presentation-closing-meta{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:transparent;margin-top:16px}
 .presentation-closing-meta strong{font-size:36px;color:var(--text)}
 .presentation-closing-meta span{font-size:18px;color:var(--copper)}
@@ -231,11 +230,11 @@ table.dossier tbody tr:last-child td, table.dossier tbody tr:last-child th { bor
   .presentation-mode #main,.presentation-mode #story{min-height:0}
   .presentation-mode #header{grid-row:1}
   .presentation-mode #main{min-height:0;padding-top:0}
-  .presentation-mode #story{padding:300px 20px 28px;background:linear-gradient(0deg,#061b2af5 calc(100% - 300px),#061b2a00)}
+  .presentation-mode #story{padding:300px 20px 28px;background:linear-gradient(180deg,transparent 215px,#061b2a 300px)}
   .presentation-mode #story .presentation-content{padding:24px 0;width:100%}
   .presentation-mode #spatial,.guided-live #spatial{inset:0 0 auto;height:300px}
   .presentation-mode #navigation{display:none}
-  .presentation-mode #presentation-backdrop-caption{top:242px;bottom:auto;right:12px;max-width:90%;font-size:11px}
+  .presentation-mode #presentation-backdrop-caption{top:242px;bottom:auto;right:12px;max-width:90%;font-size:11px;z-index:5}
   .presentation-technical #story .presentation-content{width:100%}
   .presentation-technical #story .presentation-content h1{font-size:32px}
   .presentation-technical .architecture-svg{max-height:none}
@@ -364,7 +363,7 @@ footer.doc-foot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var
 <article class="handout-slide narrative" id="slide-axis-value">
       <div class="slide-meta"><span>From cost to growth</span><code>axis-value</code></div>
       <div class="story-brand">CARBON HARBOR <span class="demo-label">Synthetic pilot data</span></div>
-    <div class="story-content presentation-content"><div class="eyebrow">From cost to growth</div>
+    <div class="story-content presentation-content presentation-port-scene"><div class="eyebrow">From cost to growth</div>
     <h1 tabindex="-1" id="presentation-heading">Defend margin first. Then compete to grow.</h1><p class="story-lead">Auditable compliance cuts cost. Verified advantage lets AI hunt new business.</p>
     <div class="presentation-visual"><div class="presentation-two-uses presentation-axis">
       <div><em>1 · Protect &amp; Save</em><strong>EUR 4-6m / year target</strong><span>Auditable compliance replaces defaults · 70% less effort</span></div>
@@ -413,7 +412,7 @@ footer.doc-foot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var
 <article class="handout-slide narrative" id="slide-summary-value">
       <div class="slide-meta"><span>Business close</span><code>summary-value</code></div>
       <div class="story-brand">CARBON HARBOR <span class="demo-label">Synthetic pilot data</span></div>
-    <div class="story-content presentation-content"><div class="eyebrow">Business close</div>
+    <div class="story-content presentation-content presentation-port-scene"><div class="eyebrow">Business close</div>
     <h1 tabindex="-1" id="presentation-heading">Why this wins: control, speed, and optionality.</h1><p class="story-lead">Verified data earns the saving. One owned platform protects margin and opens growth.</p>
     <div class="presentation-visual"><div class="presentation-tiles "><div><strong>Defensible economics</strong><span>Break-even at 4.4% verified; verified supplier data earns the saving.</span></div><div><strong>Dual-pattern AI</strong><span>Bounded AI + SQL Ledger for compliance; Teams Digital Workers for everyday execution.</span></div><div><strong>De-risked path</strong><span>EUR 200k gated pilot cap; owned IP and audit evidence in your Azure tenant.</span></div></div></div></div>
     </article>

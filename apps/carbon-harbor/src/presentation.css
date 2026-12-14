@@ -5,13 +5,11 @@
 .presentation-mode #story{padding:26px 4vw 26px 112px;background:linear-gradient(90deg,#061b2af2 0%,#061b2ae8 35%,#061b2a70 64%,#061b2a00 90%)}
 .presentation-mode #spatial,.guided-live #spatial{display:block!important;inset:0 0 0 84px}
 .presentation-mode #story-spatial-context,.presentation-mode #story-link-leader{display:none!important}
-.presentation-mode #header,.presentation-mode #navigation{display:flex}
+.presentation-mode #header{display:flex}
 .presentation-mode #header .scope,.presentation-mode .view-picker,.presentation-mode #entity-search,.presentation-mode #header [data-action=account]{display:none}
 .presentation-mode #header>.quiet{margin-left:auto}
 .presentation-mode #story .story-brand{display:none}
-.presentation-mode #map-labels{display:block;opacity:.7}
-.presentation-mode #map-labels button{pointer-events:none}
-.presentation-mode #navigation{opacity:.85}
+.presentation-mode #navigation,.presentation-mode #map-labels{display:none}
 .presentation-mode #main::after{display:none}
 .presentation-mode #story .presentation-content{max-width:1000px;width:61%;padding:24px 0;margin:auto 0}
 .presentation-mode #story .presentation-content h1{font-size:clamp(36px,3.8vw,70px);max-width:100%;margin:0 0 20px}
@@ -45,14 +43,15 @@
 .presentation-kpis .kpi-growth em{color:var(--copper)}
 .presentation-kpis strong{display:block;font-size:21px;font-weight:600;color:var(--text)}
 .presentation-kpis span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
-.presentation-hero-scene h1{font-size:clamp(54px,6vw,96px)!important;margin:0 0 18px!important}
-.presentation-hero-scene .story-lead{font-size:clamp(22px,2.1vw,34px)!important;margin:0 0 40px!important}
+.presentation-hero-scene h1{font-size:clamp(42px,6vw,96px)!important;margin:0 0 18px!important;font-weight:600;letter-spacing:-.04em}
+.presentation-hero-scene .story-lead{font-size:clamp(22px,2.1vw,34px)!important;margin:0 0 40px!important;text-wrap:balance}
 .presentation-hero-meta{display:flex;flex-direction:column;gap:26px;margin-top:8px}
 .hero-presenter{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:transparent}
 .hero-presenter strong{font-size:clamp(34px,3.2vw,52px);font-weight:600;color:var(--text);letter-spacing:-.02em}
 .hero-presenter span{font-size:clamp(18px,1.5vw,25px);color:var(--copper);letter-spacing:.04em}
 .hero-pillars{display:flex;flex-wrap:wrap;gap:12px}
-.hero-pillars span{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#08283ad8;font-size:15px;color:var(--muted)}
+.hero-pillars span{padding:6px 0;font-size:17px;color:#d2e6ef}
+.hero-pillars span+span::before{content:"";display:inline-block;width:5px;height:5px;margin:0 14px 3px 2px;background:var(--copper);transform:rotate(45deg)}
 .presentation-closing-meta{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:transparent;margin-top:16px}
 .presentation-closing-meta strong{font-size:36px;color:var(--text)}
 .presentation-closing-meta span{font-size:18px;color:var(--copper)}
@@ -179,11 +178,11 @@
   .presentation-mode #main,.presentation-mode #story{min-height:0}
   .presentation-mode #header{grid-row:1}
   .presentation-mode #main{min-height:0;padding-top:0}
-  .presentation-mode #story{padding:300px 20px 28px;background:linear-gradient(0deg,#061b2af5 calc(100% - 300px),#061b2a00)}
+  .presentation-mode #story{padding:300px 20px 28px;background:linear-gradient(180deg,transparent 215px,#061b2a 300px)}
   .presentation-mode #story .presentation-content{padding:24px 0;width:100%}
   .presentation-mode #spatial,.guided-live #spatial{inset:0 0 auto;height:300px}
   .presentation-mode #navigation{display:none}
-  .presentation-mode #presentation-backdrop-caption{top:242px;bottom:auto;right:12px;max-width:90%;font-size:11px}
+  .presentation-mode #presentation-backdrop-caption{top:242px;bottom:auto;right:12px;max-width:90%;font-size:11px;z-index:5}
   .presentation-technical #story .presentation-content{width:100%}
   .presentation-technical #story .presentation-content h1{font-size:32px}
   .presentation-technical .architecture-svg{max-height:none}
@@ -247,10 +246,10 @@
    (1836x936 beside the 84 px rail) and zoomed by --slide-scale (set from the window size), so every
    slide covers the same share of the screen at 1080p, 1440p or 4K. Smaller windows keep the fluid rules above. */
 @media(min-width:1001px){
-  .presentation-mode #story{padding:0 0 0 84px;background:linear-gradient(90deg,#061b2af4 0%,#061b2aea 46%,#061b2a7a 66%,#061b2a00 84%)}
+  .presentation-mode #story{padding:0 0 0 84px;background:linear-gradient(90deg,#031621 0%,#041b29f7 42%,#041b29d9 63%,#041b2900 82%)}
   .presentation-mode #story .presentation-content{zoom:var(--slide-scale,1);width:1150px;max-width:none;margin:auto 0 auto 32px;padding:24px 0}
   .presentation-mode #story .presentation-content>.eyebrow{font-size:15px;letter-spacing:.2em;margin:0 0 18px}
-  .presentation-mode #story .presentation-content h1{font-size:66px;line-height:1.08;margin:0 0 22px;max-width:none}
+  .presentation-mode #story .presentation-content h1{font-size:66px;line-height:1.08;margin:0 0 22px;max-width:none;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
   .presentation-mode #story .presentation-content .story-lead{font-size:27px;line-height:1.45;max-width:1120px;margin:0 0 30px}
   .presentation-mode #story .presentation-visual{max-width:none}
   .presentation-mode #story .presentation-tiles{gap:22px}
@@ -262,6 +261,12 @@
   .presentation-mode #story .presentation-tiles.four strong{font-size:31px;margin-bottom:8px}
   .presentation-mode #story .presentation-shared{font-size:24px;padding:22px;margin-top:22px}
   .presentation-mode #story .presentation-two-uses{font-size:36px;gap:24px}
+  .presentation-mode #story .presentation-hero-scene h1{font-size:96px!important}
+  .presentation-mode #story .presentation-hero-scene .story-lead{font-size:34px!important}
+  .presentation-mode .hero-presenter strong{font-size:44px}
+  .presentation-mode .hero-presenter span{font-size:24px}
+  .presentation-mode .hero-pillars{margin-top:12px;border-top:1px solid #3e6072;padding-top:14px;width:fit-content}
+  .presentation-mode #presentation-backdrop-caption:not(:has(.story-legend)){font-size:calc(14px * clamp(1, var(--slide-scale, 1), 2));color:#ecf6fb;padding:9px 15px;border:0}
   .presentation-mode #story .presentation-qualification{font-size:17px;margin-top:18px}
   .presentation-mode #story .presentation-goal{font-size:21px;padding:16px 24px;margin-bottom:18px}
   .presentation-mode #story .presentation-goal strong{font-size:14px}
@@ -285,6 +290,42 @@
   .presentation-technical #story .architecture-benefits{gap:22px;margin-top:16px}
   .presentation-technical #story .architecture-benefits strong{font-size:21px}
   .presentation-technical #story .architecture-benefits span{font-size:18px;line-height:1.4}
+}
+/* The two berth shots open on the vessel, then share the screen equally with the claim. */
+.presentation-mode #main:has(.presentation-port-scene) #spatial{left:0}
+.presentation-mode #story:has(.presentation-port-scene){opacity:var(--port-reveal,1)}
+.presentation-mode .presentation-port-scene{opacity:clamp(0,calc(3 * var(--port-reveal,1) - 2),1)}
+@media(min-width:1001px){
+  .presentation-mode #story:has(.presentation-port-scene){
+    background:linear-gradient(90deg,#031621 0%,#041b29fc 32%,#031926f5 46%,#051d2ac9 53%,transparent 69%);
+    padding-left:calc(92px * var(--slide-scale,1));
+  }
+  .presentation-mode #story .presentation-port-scene{width:880px;margin-left:0}
+  .presentation-mode #story .presentation-port-scene h1{font-size:74px;line-height:1.05;margin-bottom:26px}
+  .presentation-mode #story .presentation-port-scene .story-lead{color:#c6dce5;font-size:29px;line-height:1.34;max-width:810px;text-wrap:pretty}
+  .presentation-mode #story .presentation-axis{gap:40px;margin:42px 0 36px}
+  .presentation-mode #story .presentation-axis>div,.presentation-mode #story .presentation-port-scene .presentation-tiles>div{
+    padding:22px 0 0;background:none;backdrop-filter:none;border:0;border-radius:0;border-top:1px solid #549bb8
+  }
+  .presentation-mode #story .presentation-axis>div.accent{border-color:var(--copper)}
+  .presentation-mode #story .presentation-axis em{font-size:17px;font-weight:600;letter-spacing:.09em;margin:0 0 14px}
+  .presentation-mode #story .presentation-axis strong{font-size:31px;font-weight:600;letter-spacing:-.025em;line-height:1.16}
+  .presentation-mode #story .presentation-axis span{font-size:21px;color:#c1d5df}
+  .presentation-mode .presentation-cfo-strip{padding:20px 0 0;gap:8px;border-top:1px solid #335262}
+  .presentation-mode .presentation-cfo-strip>div{padding:0;background:none;border:0;backdrop-filter:none}
+  .presentation-mode .presentation-cfo-strip strong{font-size:30px;color:#efb578;font-variant-numeric:tabular-nums}
+  .presentation-mode .presentation-cfo-strip span{font-size:17px}
+  .presentation-mode #story .presentation-port-scene .presentation-tiles{grid-template-columns:1fr}
+  .presentation-mode #story .presentation-port-scene .presentation-tiles>div{display:grid;grid-template-columns:310px 1fr;gap:24px;border-color:#365a6b}
+  .presentation-mode #story .presentation-port-scene .presentation-tiles strong{font-size:27px;font-weight:600;margin:0}
+  .presentation-mode #story .presentation-port-scene .presentation-tiles span{font-size:22px;color:#c6dce5}
+}
+@media(max-width:700px){
+  .hero-pillars{display:grid;gap:0}
+  .hero-pillars span+span::before{display:none}
+  .presentation-cfo-strip{grid-template-columns:1fr;gap:8px}
+  .presentation-cfo-strip>div{padding:10px 14px}
+  .presentation-mode #story .presentation-port-scene h1{font-size:34px}
 }
 /* Guided demo: one named control per step, outlined and scrolled into view; calm fallback only after failure or timeout */
 .presentation-click{font-size:14px!important;color:var(--text)!important;margin:8px 0 4px!important}.presentation-click strong{color:var(--copper)}

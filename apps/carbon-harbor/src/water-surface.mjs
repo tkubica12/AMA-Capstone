@@ -1,4 +1,4 @@
-export const WATER_SURFACE_MATERIAL_VERSION = 'water-projected-detail-v4';
+export const WATER_SURFACE_MATERIAL_VERSION = 'water-projected-detail-v5';
 
 const VERTEX_COMMON = '\nvarying vec3 waterPosition;';
 const WORLD_ANCHOR = '\nwaterPosition = (modelMatrix * vec4(transformed, 1.)).xyz;';
@@ -15,7 +15,7 @@ float harborWaterFieldFilter(vec2 p) {
   return 1. - smoothstep(.08, .45, harborWaterFootprint(p));
 }`;
 
-function fields(surfaceScale, detail = false) {
+function fields(surfaceScale, regional, detail) {
   return `
 vec2 waterP = waterPosition.xz * ${glslFloat(surfaceScale)};
 mat2 waterBodyTurn = mat2(.8, -.6, .6, .8);
@@ -28,7 +28,12 @@ vec2 waterCurrentUv = waterP * .16;
 float waterCurrentFilter = harborWaterFieldFilter(waterCurrentUv * 2.03);
 float waterCurrent = clamp(surfaceFbm(waterCurrentUv) / .8288, 0., 1.);
 float waterPatch = mix(.5, waterCurrent, waterCurrentFilter * waterBodyVisibility);${detail ? DETAIL_FIELD : ''}
-diffuseColor.rgb *= .98 + .04 * waterPatch;`;
+diffuseColor.rgb *= .98 + .04 * waterPatch;${regional ? `
+// Crosswind ripples resolve only at harbor scale. Filter raw UVs before perturbing the normal.
+float waterNear = 1. - smoothstep(9., 25., length(vViewPosition));
+vec2 waterWindUv = waterP * vec2(4.3, 15.) + vec2(.15, -.12) * waterTime;
+float waterWindVisibility = harborWaterFieldFilter(waterWindUv);
+diffuseColor.rgb += vec3(.002, .034, .043) * waterNear * (.5 + waterPatch);` : ''}`;
 }
 
 // Illustrative depth colour from baked ETOPO1-derived bathymetry; not navigation data.
@@ -46,9 +51,9 @@ waterDepth = mix(waterDepth, max(-sign(waterShelf) * waterShelf * waterShelf * 6
 waterDepth = mix(waterDepth, max(-sign(waterBroad) * waterBroad * waterBroad * 6000., 0.), .2);
 // Break contour-like bands with a gentle depth wobble before the colour ramp.
 waterDepth *= .8 + .4 * waterCurrent;
-vec3 waterDeep = pow(vec3(.025, .12, .24), vec3(2.2));
-vec3 waterOpen = pow(vec3(.045, .20, .34), vec3(2.2));
-vec3 waterShelfColor = pow(vec3(.08, .31, .43), vec3(2.2));
+vec3 waterDeep = pow(vec3(.026, .145, .255), vec3(2.2));
+vec3 waterOpen = pow(vec3(.043, .235, .36), vec3(2.2));
+vec3 waterShelfColor = pow(vec3(.075, .355, .45), vec3(2.2));
 vec3 waterShallow = pow(vec3(.18, .48, .53), vec3(2.2));
 vec3 waterTint = mix(waterShallow, waterShelfColor, smoothstep(2., 95., waterDepth));
 waterTint = mix(waterTint, waterOpen, smoothstep(45., 920., waterDepth));
@@ -73,7 +78,11 @@ vec2 waterBodySlope = transpose(waterBodyTurn) * (surfaceGradient(waterBodyUv) *
 vec2 waterFineSlope = transpose(waterFineTurn) * (surfaceGradient(waterFineUv) * vec2(.75, 1.));
 // Derivatives are taken only on raw coordinates, never on these already filtered slopes.
 vec2 combined = (waterBodySlope * ${regional ? '.05' : '.12'} * waterBodyVisibility
-  + waterFineSlope * ${regional ? '.012' : '.045'} * waterFineVisibility) * (.85 + .3 * waterPatch);
+  + waterFineSlope * ${regional ? '.012' : '.045'} * waterFineVisibility) * (.85 + .3 * waterPatch);${regional ? `
+if (waterNear > 0.) {
+  vec2 waterWindSlope = surfaceGradient(waterWindUv) * vec2(.32, 1.) * waterWindVisibility;
+  combined += waterNear * (combined * .85 + .066 * waterWindSlope);
+}` : ''}
 combined *= min(1., .24 / max(length(combined), 1e-6));
 normal = normalize(normal + mat3(viewMatrix) * vec3(-combined.x, 0., -combined.y));`;
 
@@ -183,7 +192,7 @@ export function transformWaterSurfaceShader(shader, noiseGLSL, options = {}) {
   let vertexShader = insert(shader.vertexShader, 'common', VERTEX_COMMON);
   vertexShader = insert(vertexShader, 'worldpos_vertex', WORLD_ANCHOR);
   let fragmentShader = insert(shader.fragmentShader, 'common', `${FRAGMENT_COMMON}${detail ? DETAIL_COMMON : ''}\n${noiseGLSL}`);
-  fragmentShader = insert(fragmentShader, 'color_fragment', fields(surfaceScale, Boolean(detail)));
+  fragmentShader = insert(fragmentShader, 'color_fragment', fields(surfaceScale, regional, detail));
   fragmentShader = insert(fragmentShader, 'roughnessmap_fragment', roughnessSource(regional));
   fragmentShader = insert(fragmentShader, 'normal_fragment_maps', normalSource(regional));
   const detailUniforms = detail ? {
@@ -226,7 +235,7 @@ export function waterSurfaceMaterial(THREE, noiseGLSL, options = {}) {
   material.onBeforeRender = () => validateTime(time);
   // Exact source identity, not a rounded scale or a collision-prone source hash.
   const key = JSON.stringify([WATER_SURFACE_MATERIAL_VERSION, surfaceScale, noiseGLSL,
-    VERTEX_COMMON, WORLD_ANCHOR, FRAGMENT_COMMON, fields(surfaceScale, Boolean(detail)), roughnessSource(regional), normalSource(regional)]);
+    VERTEX_COMMON, WORLD_ANCHOR, FRAGMENT_COMMON, fields(surfaceScale, regional, detail), roughnessSource(regional), normalSource(regional)]);
   material.customProgramCacheKey = () => key;
   return material;
 }

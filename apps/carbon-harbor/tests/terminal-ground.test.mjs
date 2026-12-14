@@ -16,6 +16,7 @@ const hooks = registerHooks({
   resolve(specifier, context, nextResolve) {
     let url;
     if (specifier === 'three') url = moduleURL;
+    else if (specifier === './vendor/Reflector.js') url = pathToFileURL(require.resolve('three/addons/objects/Reflector.js')).href;
     else if (specifier === './vendor/BufferGeometryUtils.js')
       url = pathToFileURL(require.resolve('three/addons/utils/BufferGeometryUtils.js')).href;
     else if (specifier.startsWith('./vendor/lines/'))

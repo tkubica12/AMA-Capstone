@@ -15,6 +15,12 @@ Browser UI and procedural Three.js Mediterranean atlas for Carbon Harbor. Served
 | `src/presentation-architecture.mjs`, `presentation-technical.mjs` | Visual SVG architecture diagrams, live Azure proof captures, and ADR trade-offs table |
 | `src/world.mjs`, `src/terrain-data.mjs`, `src/story-data.mjs` | Procedural Three.js coastline/ports/vessels, 3D CBAM exposure towers, and radar beacons |
 
+## Harbor close-ups
+
+In **Present**, “From cost to growth” (Sines) and “Why this wins” (Barcelona) open at the berth, pull back for 3.8 seconds, then hold the camera and harbor still. **Reduce motion** goes directly to the readable shot. **Pause 3D** holds the current frame and reveals the text. These illustrative shots use a local animation clock, not shipment positions or business events.
+
+The atlas and inset models share the detailed quays. The main atlas adds planar reflections only near detailed ports with effects enabled; the regional view and direct renderer skip the mirror pass.
+
 ## Build and Test
 
 ```powershell

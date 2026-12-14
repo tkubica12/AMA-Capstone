@@ -9,7 +9,7 @@ uniform sampler2D harborReflection;
 uniform mat4 harborReflectionMatrix;
 uniform float harborReflectionEnabled;`;
 const REFLECTION = `
-if (harborReflectionEnabled > .5) {
+if (harborReflectionEnabled > 0.) {
   vec4 mirrorPosition = harborReflectionMatrix * vec4(waterPosition, 1.);
   if (mirrorPosition.w > 1e-5) {
     vec2 mirrorUv = mirrorPosition.xy / mirrorPosition.w;
@@ -31,7 +31,7 @@ if (harborReflectionEnabled > .5) {
       float reflectionWeight = clamp(reflected.a, 0., 1.) * (.22 + .68 * fresnel)
         * smoothstep(0., 2. / 768., mirrorEdge);
       vec3 reflectedColor = reflected.rgb / max(reflected.a, .001);
-      outgoingLight = mix(outgoingLight, reflectedColor * vec3(.94, .98, 1.), reflectionWeight);
+      outgoingLight = mix(outgoingLight, reflectedColor * vec3(.94, .98, 1.), reflectionWeight * harborReflectionEnabled);
     }
   }
 }
@@ -149,13 +149,14 @@ export function waterReflection(water) {
   const viewport = new THREE.Vector4(), scissor = new THREE.Vector4(), clearColor = new THREE.Color();
   const cameraPosition = new THREE.Vector3();
   return {
-    update(renderer, scene, camera, width, height) {
+    update(renderer, scene, camera, width, height, strength = 1) {
       if (disposed) return false;
+      if (!Number.isFinite(strength) || strength < 0 || strength > 1) throw new RangeError('Invalid water reflection strength.');
       if (!Number.isFinite(width) || !Number.isFinite(height) || width < 0 || height < 0) {
         enabled.value = 0;
         throw new RangeError('waterReflection viewport dimensions must be finite and non-negative.');
       }
-      enabled.value = Math.min(width, height) >= 192 && camera.getWorldPosition(cameraPosition).y > water.position.y ? 1 : 0;
+      enabled.value = strength && Math.min(width, height) >= 192 && camera.getWorldPosition(cameraPosition).y > water.position.y ? strength : 0;
       if (!enabled.value) return false;
       renderer.getViewport(viewport); renderer.getScissor(scissor); renderer.getClearColor(clearColor);
       const scissorTest = renderer.getScissorTest(), background = scene.background, clearAlpha = renderer.getClearAlpha(), visible = water.visible;

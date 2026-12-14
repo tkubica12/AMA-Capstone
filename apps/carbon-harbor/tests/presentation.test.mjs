@@ -6,7 +6,7 @@ import { WORKSPACES } from '../src/model.mjs';
 import { PRESENTATION_SCENES, PresentationSession, presentationReport, presentationValue, renderPresentationScene, renderPresentationGuide, renderPresentationControls, presentationBackdrop, slideScale, SLIDE_REFERENCE,
   businessCaseTitle, ARCHITECTURE_TRADEOFFS, OPTIONS, PILOT_GATES, PILOT_THRESHOLDS } from '../src/presentation.mjs';
 import { PRESENTATION_ARCHITECTURE, renderArchitectureSvg } from '../src/presentation-architecture.mjs';
-import { settleProgress, presentationSettlePose, PRESENTATION_SETTLE_SECONDS } from '../src/motion.mjs';
+import { settleProgress, presentationSettlePose, PRESENTATION_SETTLE_SECONDS, portArrival, PORT_ARRIVAL_SECONDS } from '../src/motion.mjs';
 import { portfolioFigures, referenceFigures, effortEstimate, businessCase, businessBridge, breakEvenCurve, growthFigures, BUSINESS_CASE, REFERENCE_RUN, eur, percent } from '../src/presentation-figures.mjs';
 import { renderEvidenceChart, renderBridgeChart, renderBreakEvenChart } from '../src/presentation-charts.mjs';
 
@@ -109,18 +109,43 @@ test('every scene has a distinct resting shot from its predecessor without mutat
   for (const step of PRESENTATION_SCENES) {
     const backdrop = presentationBackdrop(step, source, id => {
       assert.match(id, /^port-(sines|ain-sokhna|barcelona|odesa|tangier)$/);
-      return { target: [12, .17, 25], radius: 2 };
+      return { target: [12, .17, 25], radius: 2, berth: [11, 0, 26] };
     });
     assert.equal(backdrop.id, step.id);
     assert.ok(backdrop.label);
     assert.ok([...backdrop.pose.position, ...backdrop.pose.target, backdrop.pose.zoom].every(Number.isFinite));
-    assert.equal(backdrop.offset, step.kind === 'live' ? .23 : .32, `${step.id} 3D focus must clear the slide`);
+    const hasArrival = ['axis-value', 'summary-value'].includes(step.id);
+    assert.equal(Boolean(backdrop.arrival), hasArrival);
+    assert.equal(backdrop.offset, step.kind === 'live' ? .23 : hasArrival ? .25 : .32, `${step.id} 3D focus must clear the slide`);
     poses.push(JSON.stringify(backdrop.pose));
   }
   for (let index = 1; index < poses.length; index++)
     assert.notEqual(poses[index], poses[index - 1], `${PRESENTATION_SCENES[index].id} must move away from the previous shot`);
   assert.ok(new Set(poses).size >= 20);
   assert.deepEqual(source, original);
+});
+
+test('berth reveals start on the vessel, pull back continuously and hold the exact readable shot', () => {
+  const dock = { target: [3, .7, 4], berth: [2, -.1, 5], radius: 2.4 };
+  const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+  for (const id of ['axis-value', 'summary-value']) {
+    const { arrival, pose } = presentationBackdrop(scene(id), {}, () => dock);
+    const start = portArrival(arrival, pose, 0);
+    assert.deepEqual(start, { pose: arrival, reveal: 0, settled: false });
+    assert.ok(distance(arrival.target, dock.berth) < .5);
+    assert.ok(distance(arrival.position, arrival.target) < dock.radius);
+    let last = start;
+    for (let i = 1; i < 120; i++) {
+      const frame = portArrival(arrival, pose, PORT_ARRIVAL_SECONDS * i / 120);
+      assert.ok(frame.reveal >= last.reveal && frame.reveal <= 1);
+      assert.ok(frame.pose.position[1] > 0 && distance(frame.pose.position, last.pose.position) < .16);
+      if (i >= 80) assert.equal(frame.reveal, 1);
+      last = frame;
+    }
+    for (const time of [PORT_ARRIVAL_SECONDS, 30]) {
+      assert.deepEqual(portArrival(arrival, pose, time), { pose, reveal: 1, settled: true });
+    }
+  }
 });
 
 test('slides scale uniformly from the 1920x1080 reference, limited by the tighter axis', () => {

@@ -11,6 +11,7 @@ const threeUrl = pathToFileURL(require.resolve('three')).href.replace('three.cjs
 registerHooks({
   resolve(specifier, context, next) {
     if (specifier === 'three') return { url: threeUrl, shortCircuit: true };
+    if (specifier === './vendor/Reflector.js') return { url: new URL('../examples/jsm/objects/Reflector.js', threeUrl).href, shortCircuit: true };
     if (specifier.startsWith('./vendor/')) {
       const path = specifier.endsWith('BufferGeometryUtils.js') ? 'utils/BufferGeometryUtils.js' : specifier.slice(9);
       return { url: new URL(`../examples/jsm/${path}`, threeUrl).href, shortCircuit: true };

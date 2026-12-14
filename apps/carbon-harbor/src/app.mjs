@@ -31,7 +31,23 @@ async function loadTerrainDetail() {
 
 const $ = selector => document.querySelector(selector);
 const app = $('#app'), main = $('#main'), dialog = $('#detail');
-const icons = ['◎', '≋', '▥', '▤', '◇', '⌘', '€', '!', '↗', '▦', '◈', '⇄'];
+const icons = {
+  World: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 3c-5 4-5 14 0 18 5-4 5-14 0-18ZM3 12h18',
+  Shipments: 'M5 17l-2-5 9-3 9 3-2 5M6 11V6h12v5M10 6V3h4v3M12 9v7M2 20q2.5 1.5 5 0t5 0 5 0 5 0',
+  Installations: 'M3 20V10l6-4v5l6-4v5l3-1V3h3v17ZM7 16h1m3 0h1m3 0h1',
+  Documents: 'M6 3h8l5 5v13H6ZM14 3v6h5M9 13h7m-7 4h5',
+  Trade: 'M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4',
+  Evidence: 'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 6 5 5M7 10l2.5 2.5L14 8',
+  Finance: 'M19 5a8 9 0 1 0 0 14M3 10h12M3 14h10',
+  Alerts: 'M12 3 2 20h20ZM12 9v5m0 3v.1',
+  Insights: 'M3 20h18M5 16v-3m6 3V9m6 7V6M4 9l6-5 4 1 5-3',
+  Declarations: 'M8 5H5v16h14V5h-3M8 3h8v4H8ZM8 13l3 3 5-5',
+  Growth: 'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 8-8m-4 0h4v4',
+  Commercial: 'M3 7h18v13H3ZM8 7V4h8v3M3 11q9 5 18 0M12 12v3',
+  Settings: 'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8ZM14 10h4v4h-4ZM6 16h4v4H6Z',
+  Help: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 4 2.83q-1 .35-1 2.17m0 3v.1',
+};
+const navIcon = name => `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 const shortNames = {
   'world-port-angle': '01 / Western ports', 'shipment-tracking-declaration': '02 / Shipment & declaration',
   'finance-same-portfolio': '03 / CFO comparison', 'alerts-financial-priority': '04 / Exception priority',
@@ -357,8 +373,8 @@ function render({ resetTime = false } = {}) {
   $('#header [data-action="story"]').setAttribute('aria-pressed', presenting || state.mode === 'story');
   $('#story').hidden = state.mode !== 'story';
   $('#story-spatial-context').hidden = $('#story-link-leader').hidden = presenting || state.mode !== 'story' || state.chapter !== 'evidence' || !world.available;
-  markup('#navigation', WORKSPACES.map((workspace, index) => `<button data-workspace="${workspace}" aria-pressed="${state.workspace === workspace}"><span class="glyph" aria-hidden="true">${icons[index] ?? '+'}</span>${workspace}</button>`).join('') +
-    `<button class="secondary" data-action="settings"><span class="glyph" aria-hidden="true">+</span>Settings</button><button data-action="help"><span class="glyph" aria-hidden="true">?</span>Help</button>`);
+  markup('#navigation', WORKSPACES.map(workspace => `<button data-workspace="${workspace}" aria-pressed="${state.workspace === workspace}">${navIcon(workspace)}${workspace}</button>`).join('') +
+    `<button class="secondary" data-action="settings">${navIcon('Settings')}Settings</button><button data-action="help">${navIcon('Help')}Help</button>`);
   markup('#register', viewBusiness?.register(state) ?? renderRegister(scene, state));
   markup('#inspector', viewBusiness?.inspector(state) ?? renderInspector(scene, state));
   $('#inspector').dataset.entityId = state.selectedId ?? '';
@@ -582,6 +598,7 @@ async function start() {
   spatialCallbacks = {
     select, reducedMotion: () => state.reducedMotion,
     presentationPaused: () => presentationMotionPaused,
+    slideReveal: opacity => { $('#story').style.setProperty('--port-reveal', opacity); },
     storyTagsChanged: tags => placeStoryTags(tags),
     // Opaque UI over the 3D view; ambient animals only perform where the audience can see them.
     coverRects: () => {
