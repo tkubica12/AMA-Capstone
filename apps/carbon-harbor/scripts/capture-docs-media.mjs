@@ -42,13 +42,9 @@ try {
 
   const require = createRequire(path.join(root, 'tools', 'ui-framework-tools', 'package.json'));
   const { chromium } = require('playwright');
-  browser = await chromium.launch({
-    channel: 'msedge',
-    headless: true,
-    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
-  });
+  browser = await chromium.launch({ channel: 'msedge', headless: true });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, reducedMotion: 'reduce' });
-  const baseUrl = `http://127.0.0.1:${port}/?fx=low`;
+  const baseUrl = `http://127.0.0.1:${port}/?fx=high`;
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => window.carbonHarborBusiness?.snapshot()?.shipments?.length === 6 && window.cityFramework?.getState()?.triangles > 0, null, { timeout: 90000 });
   await page.waitForTimeout(1200);
@@ -61,8 +57,13 @@ try {
   };
 
   // 1. Live Work Mode: 3D Atlas Hero + Trade workspace
-  await page.locator('button[data-workspace="World"]').click();
-  await page.waitForTimeout(900);
+  // Keep the README's oblique Iberian framing and the Sines inspector, not the default World preset.
+  await page.evaluate(() => window.cityFramework.capture({
+    scenarioId: 'world-approved-overview', selectedId: 'port-sines', time: 0,
+    camera: { target: [-32, 0, -5], position: [-34, 29, 43], zoom: 1 },
+  }));
+  await page.locator('#inspector canvas[data-model-id="port-sines"]').waitFor();
+  await page.waitForFunction(() => document.querySelector('#inspector canvas').width > 0 && window.cityFramework.getState().miniatures.renders > 0);
   await snap('00-hero-3d.jpg');
 
   await page.locator('button[data-workspace="Trade"]').click();
@@ -85,8 +86,15 @@ try {
       picker.value = target;
       picker.dispatchEvent(new Event('change', { bubbles: true }));
     }, id);
-    await page.waitForFunction(target => document.getElementById('app')?.getAttribute('data-presentation-scene') === target, id, { timeout: 30000 });
-    await page.waitForTimeout(700);
+    await page.waitForFunction(target => {
+      const flight = window.cityFramework.getState().presentationFlight;
+      return flight?.id === target && flight.settled;
+    }, id, { timeout: 30000 });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all([...document.querySelectorAll('#story img')].map(image => image.decode()));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
   };
 
   // Named showcase screenshots for README & docs
@@ -105,10 +113,10 @@ try {
   // Exact mid-video hero timestamps (seconds) so PDF shows the sharpest Teams widget / Adaptive Card / Markdown frame
   const videoFrames = new Map([
     ['dw-01-video', 9.5],
-    ['dw-02-video', 35.0],
+    ['dw-02-video', 37.5],
     ['dw-03-video', 21.5],
     ['dw-04-video', 30.0],
-    ['dw-05-video', 27.0],
+    ['dw-05-video', 32.4],
     ['dw-06-video', 9.5],
     ['dw-07-video', 10.5],
   ]);
@@ -142,14 +150,19 @@ try {
         const v = document.getElementById('presentation-video');
         return v && v.readyState >= 2 && v.videoWidth > 0;
       }, null, { timeout: 25000 });
-      await page.evaluate(sec => {
+      const seekTime = await page.evaluate(sec => {
         const v = document.getElementById('presentation-video');
         v.pause();
         v.currentTime = Math.min(sec, Math.max(0, (v.duration || sec) - 0.5));
+        return v.currentTime;
       }, targetSec);
-      await page.waitForTimeout(450);
+      await page.waitForFunction(sec => {
+        const v = document.getElementById('presentation-video');
+        return !v.seeking && v.readyState >= 2 && Math.abs(v.currentTime - sec) < .1;
+      }, seekTime);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     }
-    const bytes = await page.screenshot({ type: 'jpeg', quality: 86 });
+    const bytes = await page.screenshot({ type: 'jpeg', quality: 92 });
     if (showcaseByScene.has(id)) {
       const fname = showcaseByScene.get(id);
       await writeFile(path.join(shotsDir, fname), bytes);
